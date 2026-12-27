@@ -1,6 +1,7 @@
 import { SkillShareDialog } from './sharing/SkillShareDialog'
 import { SkillInstallDialog } from './installation/SkillInstallDialog'
 import { SkillInstallManagementDialog } from './installation/SkillInstallManagementDialog'
+import { SkillMarketDialog } from './market/SkillMarketDialog'
 import type { DiscoveredSkill } from '../../../../shared/skills/discovery/skills'
 
 export function SkillsPageDialogs({
@@ -8,17 +9,23 @@ export function SkillsPageDialogs({
   installLink,
   installOpen,
   managementOpen,
+  marketOpen,
+  marketPreselect,
   onCloseShare,
   onInstallOpenChange,
-  onManagementOpenChange
+  onManagementOpenChange,
+  onMarketOpenChange
 }: {
   shareSkills: DiscoveredSkill[]
   installLink: string
   installOpen: boolean
   managementOpen: boolean
+  marketOpen: boolean
+  marketPreselect: string | null
   onCloseShare: () => void
   onInstallOpenChange: (open: boolean) => void
   onManagementOpenChange: (open: boolean) => void
+  onMarketOpenChange: (open: boolean) => void
 }): React.JSX.Element {
   return (
     <>
@@ -38,6 +45,11 @@ export function SkillsPageDialogs({
         onOpenChange={onInstallOpenChange}
       />
       <SkillInstallManagementDialog open={managementOpen} onOpenChange={onManagementOpenChange} />
+      <SkillMarketDialog
+        open={marketOpen}
+        preselectName={marketPreselect}
+        onOpenChange={onMarketOpenChange}
+      />
     </>
   )
 }

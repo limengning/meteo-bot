@@ -265,6 +265,9 @@ export type UISliceCore = {
   pendingSkillShareId: string | null
   openSkillShare: (shareId: string) => void
   clearPendingSkillShare: () => void
+  pendingMarketInstall: string | null
+  openMarketInstall: (skillName: string) => void
+  clearPendingMarketInstall: () => void
   /** Set when another surface links straight to the page's shared-links view. */
   pendingSkillsSharedView: boolean
   openSkillsSharedLinks: () => void

@@ -1,4 +1,4 @@
-import { Download, History, Link2, Share2, Trash2 } from 'lucide-react'
+import { Download, History, Link2, Share2, Store, Trash2 } from 'lucide-react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
@@ -25,6 +25,7 @@ export function SkillsPageHeader({
   deleteUnsupportedReason,
   onStartDelete,
   onInstallFromLink,
+  onOpenMarket,
   onManageInstalls,
   onOpenSharedLinks
 }: {
@@ -41,6 +42,7 @@ export function SkillsPageHeader({
   deleteUnsupportedReason: string | null
   onStartDelete: () => void
   onInstallFromLink: () => void
+  onOpenMarket: () => void
   onManageInstalls: () => void
   onOpenSharedLinks: () => void
 }): React.JSX.Element {
@@ -85,6 +87,10 @@ export function SkillsPageHeader({
             onClick={onStartShare}
           />
           <RailPageMoreMenu>
+            <DropdownMenuItem onSelect={onOpenMarket}>
+              <Store />
+              {t('auto.components.skills.market.title', 'Skill marketplace')}
+            </DropdownMenuItem>
             <DropdownMenuItem onSelect={onManageInstalls}>
               <History />
               {t('auto.components.skills.SkillsPage.c13b82793c', 'Manage installs')}

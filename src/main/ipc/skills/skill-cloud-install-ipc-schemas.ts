@@ -44,6 +44,15 @@ export const skillCloudBundleShareInstallSchema = lazyZodSchema(() =>
     .strict()
 )
 
+export const skillMarketInstallSchema = lazyZodSchema(() =>
+  z
+    .object({
+      skillName: z.string().min(1).max(128),
+      ...createInstallDestinationFields()
+    })
+    .strict()
+)
+
 export const skillCloudPackageVersionInstallSchema = lazyZodSchema(() =>
   z
     .object({

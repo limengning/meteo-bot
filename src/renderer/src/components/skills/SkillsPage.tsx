@@ -91,6 +91,10 @@ export default function SkillsPage(): React.JSX.Element {
   const [selectedSkillIds, setSelectedSkillIds] = useState<Set<string>>(() => new Set())
   const [installOpen, setInstallOpen] = useState(false)
   const [installLink, setInstallLink] = useState('')
+  const [marketOpen, setMarketOpen] = useState(false)
+  const [marketPreselect, setMarketPreselect] = useState<string | null>(null)
+  const pendingMarketInstallName = useAppStoreKey('pendingMarketInstall')
+  const clearPendingMarketInstall = appStoreActions.clearPendingMarketInstall
   const [managementOpen, setManagementOpen] = useState(false)
   const [filters, setFilters] = useState<SkillsFilterState>(NO_FILTERS)
   const [view, setView] = useState<SkillsPageView>('skills')
@@ -173,6 +177,20 @@ export default function SkillsPage(): React.JSX.Element {
     setInstallOpen(true)
     clearPendingSkillShare()
   }, [clearPendingSkillShare, pendingSkillShareId])
+
+  useEffect(() => {
+    if (!pendingMarketInstallName) {
+      return
+    }
+    setMarketPreselect(pendingMarketInstallName)
+    setMarketOpen(true)
+    clearPendingMarketInstall()
+  }, [clearPendingMarketInstall, pendingMarketInstallName])
+
+  const openMarketDialog = (): void => {
+    setMarketPreselect(null)
+    setMarketOpen(true)
+  }
 
   const exitSelection = useCallback((): void => {
     setSelectionMode(null)
@@ -323,6 +341,7 @@ export default function SkillsPage(): React.JSX.Element {
           deleteUnsupportedReason={deleteFlow.unsupportedReason}
           onStartDelete={() => startSelection('delete')}
           onInstallFromLink={openInstallDialog}
+          onOpenMarket={openMarketDialog}
           onManageInstalls={() => setManagementOpen(true)}
           onOpenSharedLinks={openSharedLinks}
         />
@@ -411,9 +430,12 @@ export default function SkillsPage(): React.JSX.Element {
         installLink={installLink}
         installOpen={installOpen}
         managementOpen={managementOpen}
+        marketOpen={marketOpen}
+        marketPreselect={marketPreselect}
         onCloseShare={closeShare}
         onInstallOpenChange={changeInstallOpen}
         onManagementOpenChange={setManagementOpen}
+        onMarketOpenChange={setMarketOpen}
       />
     </RailPage>
   )

@@ -6,6 +6,8 @@ import type {
 } from '#shared/skills/sharing/skill-cloud-contract'
 import type {
   ManagedSkillInstallListOperation,
+  MarketSkillInstallInput,
+  MarketSkillItem,
   SkillBundleInstallPreviewInput,
   SkillBundleInstallPreviewOperation,
   SkillBundlePackageVersionInstallInput,
@@ -58,6 +60,8 @@ export type SkillsApi = {
   releaseShare: (preparationId: string) => Promise<void>
   resolveShare: (shareId: string) => Promise<SkillShareResolvedOperation>
   installShare: (input: SkillShareInstallInput) => Promise<SkillShareInstallOperation>
+  marketList: (keyword?: string) => Promise<{ packages: MarketSkillItem[] }>
+  marketInstall: (input: MarketSkillInstallInput) => Promise<SkillShareInstallOperation>
   installBundleShare: (
     input: SkillBundleShareInstallInput
   ) => Promise<SkillBundleShareInstallOperation>

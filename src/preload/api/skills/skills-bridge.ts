@@ -20,6 +20,8 @@ import type {
   SkillInstallPreviewInput,
   SkillInstallPreviewOperation,
   ManagedSkillInstallListOperation,
+  MarketSkillInstallInput,
+  MarketSkillItem,
   SkillPackageVersionInstallInput,
   SkillRemoveInput,
   SkillRemoveOperation,
@@ -68,6 +70,10 @@ export const skillsApi = {
     ipcRenderer.invoke('skills:resolveShare', shareId),
   installShare: (input: SkillShareInstallInput): Promise<SkillShareInstallOperation> =>
     ipcRenderer.invoke('skills:installShare', input),
+  marketList: (keyword?: string): Promise<{ packages: MarketSkillItem[] }> =>
+    ipcRenderer.invoke('skills:marketList', keyword ? { keyword } : {}),
+  marketInstall: (input: MarketSkillInstallInput): Promise<SkillShareInstallOperation> =>
+    ipcRenderer.invoke('skills:marketInstall', input),
   installBundleShare: (
     input: SkillBundleShareInstallInput
   ): Promise<SkillBundleShareInstallOperation> =>

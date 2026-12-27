@@ -17,12 +17,19 @@ import { PendingDeepLinkState } from './open-routing/skill-share-deep-link-state
 
 export type DeepLink =
   | { kind: 'skill-share'; shareId: string }
+  | { kind: 'market-install'; skillName: string }
   | { kind: 'bot-share'; shareId: string }
   | { kind: 'bot'; link: BotDeepLink }
   | { kind: 'connector-link'; link: ConnectorLinkDeepLink }
   | { kind: 'access-request'; link: BotAccessRequestDeepLink }
 
+const MARKET_INSTALL_RE = /^orca:\/\/market\/install\/([A-Za-z0-9][A-Za-z0-9._-]{0,127})$/
+
 function deepLinkOf(value: string): DeepLink | null {
+  const marketInstall = MARKET_INSTALL_RE.exec(value)
+  if (marketInstall) {
+    return { kind: 'market-install', skillName: marketInstall[1] }
+  }
   const accessRequest = parseBotAccessRequestDeepLink(value)
   if (accessRequest) {
     return { kind: 'access-request', link: accessRequest }
@@ -48,6 +55,7 @@ export class DeepLinkState {
   // Skill and bot shares keep the shared repeat-click and burst guard.
   private readonly skillShares: PendingDeepLinkState
   private readonly botShares: PendingDeepLinkState
+  private pendingMarketInstall: string | null = null
   private pendingBotLink: BotDeepLink | null = null
   // The latest link of each service, so a GitHub link never replaces a Linear one.
   private readonly pendingConnectorLinks = new Map<ConnectorLinkSource, ConnectorLinkDeepLink>()
@@ -75,7 +83,9 @@ export class DeepLinkState {
         this.botShares.capture([link.shareId], () => publish?.(link))
         continue
       }
-      if (link.kind === 'bot') {
+      if (link.kind === 'market-install') {
+        this.pendingMarketInstall = link.skillName
+      } else if (link.kind === 'bot') {
         this.pendingBotLink = link.link
       } else if (link.kind === 'access-request') {
         this.pendingAccessRequest = link.link
@@ -85,6 +95,12 @@ export class DeepLinkState {
       publish?.(link)
     }
     return links.length > 0
+  }
+
+  consumeMarketInstall(): string | null {
+    const skillName = this.pendingMarketInstall
+    this.pendingMarketInstall = null
+    return skillName
   }
 
   consumeSkillShare(): string | null {
@@ -127,6 +143,7 @@ export class DeepLinkState {
   /** Pending links as launch arguments for another instance. */
   drainArguments(): string[] {
     const shareId = this.consumeSkillShare()
+    const marketName = this.consumeMarketInstall()
     const bot = this.consumeBotLink()
     const connectorLinks = [...this.pendingConnectorLinks.values()]
     this.pendingConnectorLinks.clear()
@@ -134,6 +151,7 @@ export class DeepLinkState {
     const botShareId = this.consumeBotShare()
     return [
       ...(shareId ? [`orca://skills/share/${shareId}`] : []),
+      ...(marketName ? [`orca://market/install/${marketName}`] : []),
       ...(bot ? [formatBotDeepLink(bot)] : []),
       ...connectorLinks.map(formatConnectorLinkDeepLink),
       ...(accessRequest ? [formatBotAccessRequestDeepLink(accessRequest)] : []),

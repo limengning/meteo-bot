@@ -95,6 +95,20 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
       .catch(() => {})
   }
 
+  const openMarketInstall = (skillName: string): void =>
+    openSkillsAfterSettings(unsubs, () => appStoreActions.openMarketInstall(skillName))
+  unsubs.push(window.api.ui.onOpenMarketInstall?.(openMarketInstall) ?? (() => {}))
+  const pendingMarketInstall = window.api.ui.consumePendingMarketInstall?.()
+  if (pendingMarketInstall && typeof pendingMarketInstall.then === 'function') {
+    void pendingMarketInstall
+      .then((skillName) => {
+        if (skillName) {
+          openMarketInstall(skillName)
+        }
+      })
+      .catch(() => {})
+  }
+
   unsubs.push(window.api.ui.onOpenPluginInstallLink?.(openPluginInstallLink) ?? (() => {}))
   const pendingPluginLink = window.api.ui.consumePendingPluginInstallLink?.()
   if (pendingPluginLink && typeof pendingPluginLink.then === 'function') {

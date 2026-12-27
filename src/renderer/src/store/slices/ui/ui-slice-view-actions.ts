@@ -134,6 +134,19 @@ export function createUiViewActions(set: AppStoreSet, get: AppStoreGet): Partial
       }))
     },
     clearPendingSkillShare: () => set({ pendingSkillShareId: null }),
+    openMarketInstall: (skillName) => {
+      if (!get().settings?.skillsPageAvailable) {
+        return
+      }
+      get().recordViewVisit('skills')
+      set((state) => ({
+        activeView: 'skills',
+        previousViewBeforeSkills:
+          state.activeView === 'skills' ? state.previousViewBeforeSkills : state.activeView,
+        pendingMarketInstall: skillName
+      }))
+    },
+    clearPendingMarketInstall: () => set({ pendingMarketInstall: null }),
     openSkillsSharedLinks: () => {
       if (!get().settings?.skillsPageAvailable) {
         return

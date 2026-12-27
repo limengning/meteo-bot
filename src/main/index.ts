@@ -115,6 +115,8 @@ setMobilePairingUiOpener((envId) =>
 function publishDeepLink(link: DeepLink): void {
   if (link.kind === 'skill-share') {
     sendToMainWindow('ui:openSkillShare', link.shareId)
+  } else if (link.kind === 'market-install') {
+    sendToMainWindow('ui:openMarketInstall', link.skillName)
   } else {
     // Only a doorbell: the renderer pulls the link, so it is delivered exactly once.
     sendToMainWindow('ui:botLinkPending')

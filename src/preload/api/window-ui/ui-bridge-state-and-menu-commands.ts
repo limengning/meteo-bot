@@ -62,6 +62,13 @@ export const uiStateAndMenuCommandsApi = {
   },
   consumePendingSkillShare: (): Promise<string | null> =>
     ipcRenderer.invoke('ui:consumePendingSkillShare'),
+  onOpenMarketInstall: (callback: (skillName: string) => void): (() => void) => {
+    const listener = (_event: Electron.IpcRendererEvent, skillName: string): void =>
+      callback(skillName)
+    return subscribeToIpc('ui:openMarketInstall', listener)
+  },
+  consumePendingMarketInstall: (): Promise<string | null> =>
+    ipcRenderer.invoke('ui:consumePendingMarketInstall'),
   onBotLinkPending: (callback: () => void): (() => void) => {
     const listener = (): void => callback()
     return subscribeToIpc('ui:botLinkPending', listener)
