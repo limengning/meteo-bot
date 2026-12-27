@@ -137,6 +137,7 @@ section { padding: 88px 0; }
 .alt { background: var(--bg-alt); }
 
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 .card {
   background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
   padding: 28px 26px; transition: transform .18s ease, box-shadow .18s ease;
@@ -151,6 +152,15 @@ section { padding: 88px 0; }
 .card.violet .icon-tile { background: #f3ebff; color: var(--brand-2); }
 .card.teal .icon-tile { background: #e7f6f4; color: #0e9384; }
 .card.amber .icon-tile { background: #fff3e0; color: #d97706; }
+
+/* scenarios */
+.scene { display: flex; gap: 18px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+.scene b { font-size: 17px; display: block; margin-bottom: 6px; }
+.scene p { font-size: 14px; color: var(--ink-2); }
+.scene-num {
+  flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-2));
+}
 
 /* download */
 .dl { background: linear-gradient(140deg, #171a3a 0%, #232a63 55%, #3a2f7d 100%); color: #fff; border-radius: 28px; padding: 64px 48px; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
@@ -170,40 +180,6 @@ section { padding: 88px 0; }
 .open-cta { text-align: center; margin-top: 34px; }
 .open-cta .sub { margin-top: 10px; font-size: 13px; color: #9aa0b4; }
 
-/* role marquees */
-.group-label {
-  display: flex; align-items: center; gap: 10px;
-  font-size: 15px; font-weight: 700; margin: 30px 0 14px;
-}
-.group-label:first-of-type { margin-top: 0; }
-.group-label::before {
-  content: ""; width: 4px; height: 16px; border-radius: 2px;
-  background: linear-gradient(180deg, var(--brand), var(--brand-2));
-}
-.marquee {
-  overflow: hidden; position: relative;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-}
-.marquee-track { display: flex; width: max-content; animation: marquee-scroll 42s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee-scroll { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
-.role-card {
-  display: flex; gap: 12px; align-items: flex-start;
-  width: 292px; flex: none; margin-right: 14px;
-  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 16px;
-}
-.role-ava { width: 46px; height: 46px; flex: none; border-radius: 50%; }
-.role-body { min-width: 0; }
-.role-body h3 { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
-.role-body p {
-  font-size: 12.5px; line-height: 1.55; color: var(--ink-2);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-.role-body .meta { margin-top: 8px; font-size: 11.5px; color: #8a90a6; }
-
 /* footer */
 footer { border-top: 1px solid var(--line); padding: 40px 0 48px; font-size: 13.5px; color: var(--ink-2); }
 .foot-grid { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
@@ -218,7 +194,7 @@ footer a:hover { color: var(--ink); }
   .dl { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 620px) {
-  .grid-3 { grid-template-columns: 1fr; }
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .hero { padding-top: 56px; }
   .hero-stats { flex-wrap: wrap; gap: 22px; }
   .stage { height: 470px; }
@@ -243,13 +219,13 @@ footer a:hover { color: var(--ink); }
       气象智云
     </a>
     <div class="nav-links">
-      <a href="#scenes">数字员工</a>
+      <a href="#features">产品能力</a>
+      <a href="#scenes">应用场景</a>
       <a href="#open">开放平台</a>
       <a href="#download">下载</a>
     </div>
     <div class="nav-cta">
-      <a class="btn btn-ghost" href="/console/register">注册</a>
-      <a class="btn btn-ghost" href="/console/login">登录</a>
+      <a class="btn btn-ghost" href="https://bot.6980.site/v1/desktop/auth/authorize?client_id=orca-desktop" title="桌面端登录入口">登录</a>
       <a class="btn btn-primary" href="#download">免费下载</a>
     </div>
   </div>
@@ -264,7 +240,7 @@ footer a:hover { color: var(--ink); }
       <p class="lead">「气象智云」是面向气象业务的数字员工平台：给数字员工派个任务，播报视频、业务问答、图文报告即刻交付，成果一键云端分享。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#download">免费下载桌面端</a>
-        <a class="btn btn-ghost" href="#scenes">了解数字员工</a>
+        <a class="btn btn-ghost" href="#features">了解产品能力</a>
       </div>
       <div class="hero-note">支持 Windows / macOS · 注册登录即可创建数字员工</div>
       <div class="hero-stats">
@@ -316,128 +292,65 @@ footer a:hover { color: var(--ink); }
   </div>
 </header>
 
-<section id="scenes" class="alt">
+<section id="features" class="alt">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-kicker">PRODUCT</div>
       <h2>一个平台，配齐气象业务的数字员工</h2>
-      <p>按气象台与服务中心的真实业务岗位配齐数字员工——选定岗位，即刻按业务节奏到岗干活。</p>
+      <p>播报、问答、报告、值守——按岗位配置数字员工，AI 成为气象业务团队的正式成员。</p>
     </div>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-      <symbol id="ava-bust" viewBox="0 0 48 48">
-        <circle cx="24" cy="24" r="24" fill="var(--ava-bg)"/>
-        <path d="M10.5 48c0-8.4 5.6-13.5 13.5-13.5S37.5 39.6 37.5 48z" fill="var(--ava-suit)"/>
-        <path d="M21 33.6l3 4.4 3-4.4-3-2.6z" fill="#fff" opacity=".92"/>
-        <circle cx="24" cy="21" r="8.2" fill="#ffe3cf"/>
-        <path d="M15.8 20.2c0-6.6 3.6-10.4 8.2-10.4s8.2 3.8 8.2 10.4c0 1.4-.5 2.2-1.1 2.2.4-4.2-2.8-7-7.1-7s-7.5 2.8-7.1 7c-.6 0-1.1-.8-1.1-2.2z" fill="#3a2f55"/>
-        <circle cx="21.2" cy="22" r="1" fill="#3a2f55"/><circle cx="26.8" cy="22" r="1" fill="#3a2f55"/>
-        <path d="M21.8 25.2q2.2 1.8 4.4 0" stroke="#d99b78" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-      </symbol>
-    </defs></svg>
-    <div class="group-label">气象台</div>
-    <div class="marquee"><div class="marquee-track">      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#e6ebff;--ava-suit:#4d6bfe" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>值班首席预报员</h3><p>守住一天的天气结论：班前分析、08时会商、晚间把关</p><div class="meta">每日 7:30 · 16:00 · 21:00</div></div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></div>
+        <h3>播报成片</h3>
+        <p>「播报员」数字员工根据实况与预报自动成稿并生成口播视频，风格统一、口径可控，分钟级交付。</p>
       </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#e3f2fd;--ava-suit:#2f86d6" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>短期预报员</h3><p>把会商结论变成当天预报产品，午后逐项订正晚间预报</p><div class="meta">每日 7:30 · 10:30 · 16:30</div></div>
+      <div class="card violet">
+        <div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 0-3.1 6.3L21 19l-.8-3.4A7.9 7.9 0 0 0 21 12z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg></div>
+        <h3>智能问答值守</h3>
+        <p>「客服」数字员工驻守问答窗口，基于气象知识库与实时数据即问即答，答案可溯源、口径统一。</p>
       </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#e0f5f1;--ava-suit:#0e9384" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>短临监视员</h3><p>逐小时盯雷达与实况，临近预警阈值主动提醒</p><div class="meta">每日 6:00–23:00 逐小时</div></div>
+      <div class="card teal">
+        <div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 16.5h4"/></svg></div>
+        <h3>报告一键成稿</h3>
+        <p>「分析师」数字员工撰写天气过程总结、行业专报；编辑润色后一键生成网页报告，链接直达业务方。</p>
       </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#f0e9ff;--ava-suit:#8b5cf6" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>延伸期展望</h3><p>每周产出未来两周天气过程展望，附置信度说明</p><div class="meta">每周一 8:00</div></div>
+      <div class="card amber">
+        <div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16v-5M11 16V8M16 16v-8"/><circle cx="18" cy="6" r="2"/></svg></div>
+        <h3>数据可视化</h3>
+        <p>降水、气温、雷达回波等要素动态呈现；播报与报告中自动嵌入图表，让数据开口说话。</p>
       </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#fff3df;--ava-suit:#d97706" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>决策服务岗</h3><p>工作日早间政府决策专报，周五自动过程复盘</p><div class="meta">工作日 9:00 · 周五 17:30</div></div>
+      <div class="card">
+        <div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="16" r="2.5"/><path d="M7.8 8.6L10.5 14M16.2 8.6L13.5 14"/></svg></div>
+        <h3>数字员工团队</h3>
+        <p>多个数字员工按岗位协作：资料收集、成稿、审核、播报流水线作业，复杂任务自动拆解推进。</p>
       </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#ffe9ee;--ava-suit:#e11d48" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>预警台账岗</h3><p>预警从签发到解除全程登记，夜间交班清点</p><div class="meta">逐小时 · 22:00 交班清点</div></div>
+      <div class="card violet">
+        <div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="13" height="9" rx="2"/><rect x="14" y="11" width="8" height="9" rx="2"/><path d="M6 20h5"/></svg></div>
+        <h3>多端协同</h3>
+        <p>Windows / macOS 桌面端随时管理你的数字员工；支持本地与远程主机协同，接入现有业务流程。</p>
       </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#e6ebff;--ava-suit:#4d6bfe" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>值班首席预报员</h3><p>守住一天的天气结论：班前分析、08时会商、晚间把关</p><div class="meta">每日 7:30 · 16:00 · 21:00</div></div>
-      </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#e3f2fd;--ava-suit:#2f86d6" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>短期预报员</h3><p>把会商结论变成当天预报产品，午后逐项订正晚间预报</p><div class="meta">每日 7:30 · 10:30 · 16:30</div></div>
-      </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#e0f5f1;--ava-suit:#0e9384" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>短临监视员</h3><p>逐小时盯雷达与实况，临近预警阈值主动提醒</p><div class="meta">每日 6:00–23:00 逐小时</div></div>
-      </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#f0e9ff;--ava-suit:#8b5cf6" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>延伸期展望</h3><p>每周产出未来两周天气过程展望，附置信度说明</p><div class="meta">每周一 8:00</div></div>
-      </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#fff3df;--ava-suit:#d97706" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>决策服务岗</h3><p>工作日早间政府决策专报，周五自动过程复盘</p><div class="meta">工作日 9:00 · 周五 17:30</div></div>
-      </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#ffe9ee;--ava-suit:#e11d48" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>预警台账岗</h3><p>预警从签发到解除全程登记，夜间交班清点</p><div class="meta">逐小时 · 22:00 交班清点</div></div>
-      </div>
-</div></div>
-    <div class="group-label">服务中心</div>
-    <div class="marquee"><div class="marquee-track">      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#e8f1ff;--ava-suit:#2563eb" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>预警传播岗</h3><p>各渠道待发文案一拟到底，只拟不发、发布人工把关</p><div class="meta">预警即响应 · 21:00 台账</div></div>
-      </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#f3ebff;--ava-suit:#7c3aed" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>影视媒体岗</h3><p>晨间新媒体文案与晚间电视播报脚本</p><div class="meta">每日 7:00 · 16:30</div></div>
-      </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#e4f6ee;--ava-suit:#059669" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>行业服务岗</h3><p>电力、交通、农业等行业服务周报</p><div class="meta">每周一 10:00</div></div>
-      </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#fff0e2;--ava-suit:#ea580c" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>科普宣传岗</h3><p>每周一条天气热点科普，附配图与安全提示</p><div class="meta">每周三 9:00</div></div>
-      </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#e8f1ff;--ava-suit:#2563eb" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>预警传播岗</h3><p>各渠道待发文案一拟到底，只拟不发、发布人工把关</p><div class="meta">预警即响应 · 21:00 台账</div></div>
-      </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#f3ebff;--ava-suit:#7c3aed" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>影视媒体岗</h3><p>晨间新媒体文案与晚间电视播报脚本</p><div class="meta">每日 7:00 · 16:30</div></div>
-      </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#e4f6ee;--ava-suit:#059669" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>行业服务岗</h3><p>电力、交通、农业等行业服务周报</p><div class="meta">每周一 10:00</div></div>
-      </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#fff0e2;--ava-suit:#ea580c" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>科普宣传岗</h3><p>每周一条天气热点科普，附配图与安全提示</p><div class="meta">每周三 9:00</div></div>
-      </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#e8f1ff;--ava-suit:#2563eb" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>预警传播岗</h3><p>各渠道待发文案一拟到底，只拟不发、发布人工把关</p><div class="meta">预警即响应 · 21:00 台账</div></div>
-      </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#f3ebff;--ava-suit:#7c3aed" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>影视媒体岗</h3><p>晨间新媒体文案与晚间电视播报脚本</p><div class="meta">每日 7:00 · 16:30</div></div>
-      </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#e4f6ee;--ava-suit:#059669" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>行业服务岗</h3><p>电力、交通、农业等行业服务周报</p><div class="meta">每周一 10:00</div></div>
-      </div>
-      <div class="role-card">
-        <svg class="role-ava" viewBox="0 0 48 48" style="--ava-bg:#fff0e2;--ava-suit:#ea580c" aria-hidden="true"><use href="#ava-bust"/></svg>
-        <div class="role-body"><h3>科普宣传岗</h3><p>每周一条天气热点科普，附配图与安全提示</p><div class="meta">每周三 9:00</div></div>
-      </div>
-</div></div>
+    </div>
   </div>
 </section>
 
-<section id="open">
+<section id="scenes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">SCENARIOS</div>
+      <h2>数字员工，即刻上岗</h2>
+      <p>给每个业务触点配一名对口的数字员工，从公众服务到行业支撑全面覆盖。</p>
+    </div>
+    <div class="grid-2">
+      <div class="scene"><span class="scene-num">01</span><div><b>播报员 · 天气预报播报</b><p>每日定时自动产出播报视频，节假日极端天气加更不费力，风格统一、口径可控。</p></div></div>
+      <div class="scene"><span class="scene-num">02</span><div><b>通讯员 · 应急预警发布</b><p>预警信息分钟级转译为播报与图文，多渠道分发，让预警跑在灾害前面。</p></div></div>
+      <div class="scene"><span class="scene-num">03</span><div><b>客服 · 政务服务窗口</b><p>气象问答进驻服务大厅与热线，口径统一、全年无休，显著减轻咨询压力。</p></div></div>
+      <div class="scene"><span class="scene-num">04</span><div><b>分析师 · 行业气象服务</b><p>面向农业、交通、能源等行业定制专报与风险提示，服务产品批量产出。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="open" class="alt">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-kicker">OPEN PLATFORM</div>
@@ -499,10 +412,10 @@ footer a:hover { color: var(--ink); }
       <div style="margin-top:10px;color:#9aa0b4">© 2026 气象智云 · 冀云气象</div>
     </div>
     <div class="foot-links">
-      <a href="#scenes">数字员工</a>
+      <a href="#features">产品能力</a>
+      <a href="#scenes">应用场景</a>
       <a href="#download">下载</a>
-      <a href="/console/register">注册</a>
-      <a href="/console/login">登录</a>
+      <a href="https://bot.6980.site/v1/desktop/auth/authorize?client_id=orca-desktop">登录</a>
     </div>
   </div>
 </footer>
