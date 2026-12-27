@@ -35,6 +35,11 @@ the validation required before rolling out the updated images and host pins.
   connector service, which receives Slack, Linear and GitHub events for signed-in
   Orcas. The hosted service is run by Orca and is not in this repository; Orca
   talks to it only through this contract.
+- `apps/botcloud`: the self-hosted cloud behind bot.6980.site — the public
+  portal (气象数字员工 landing page), the unified account system (web console
+  plus OAuth/PKCE for the desktop app), artifact sharing, and the open-platform
+  proxy in front of Nacos (Skill/MCP Registry). Python/FastAPI + SQLite,
+  deployed on the same host as its nginx. See `apps/botcloud/README.md`.
 
 ## Mobile push gateway
 

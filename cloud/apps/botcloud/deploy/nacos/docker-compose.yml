@@ -1,0 +1,31 @@
+# Nacos 3.3 standalone —— 开放平台内容后端（Skill Registry + MCP Registry）
+# 安全原则：三个端口全部只绑定 127.0.0.1，仅同机 bot-cloud 代理访问 + 运维 SSH 隧道；
+# 严禁通过 nginx 暴露到公网（Nacos 官方明确不建议公网部署）。
+services:
+  nacos:
+    image: nacos/nacos-server:v3.3.0
+    container_name: nacos
+    restart: unless-stopped
+    environment:
+      MODE: standalone
+      NACOS_AUTH_ENABLE: 'true'
+      # JWT 密钥（openssl rand -base64 48 生成），见 .env
+      NACOS_AUTH_TOKEN: ${NACOS_AUTH_TOKEN}
+      # Server 内部 API 身份标识（非空即可）
+      NACOS_AUTH_IDENTITY_KEY: ${NACOS_AUTH_IDENTITY_KEY}
+      NACOS_AUTH_IDENTITY_VALUE: ${NACOS_AUTH_IDENTITY_VALUE}
+      # 单机内存预算：512m 堆足够门户代理场景
+      JVM_XMS: 512m
+      JVM_XMX: 512m
+      JVM_XMN: 256m
+      # 中文内容（SKILL.md 等）必须 UTF-8 解码，否则入库即乱码
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      JAVA_TOOL_OPTIONS: '-Dfile.encoding=UTF-8'
+    ports:
+      - '127.0.0.1:8848:8848' # OpenAPI v3（bot-cloud 调用）
+      - '127.0.0.1:9848:9848' # gRPC（SDK/CLI 客户端）
+      - '127.0.0.1:8080:8080' # 控制台（SSH 隧道访问）
+    volumes:
+      - ./data:/home/nacos/data
+      - ./logs:/home/nacos/logs

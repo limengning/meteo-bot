@@ -1,0 +1,9 @@
+# 含 JWT 密钥，禁止入库
+config.json
+.env
+deploy/nacos/.env
+data/
+.venv/
+__pycache__/
+*.pyc
+*.db*

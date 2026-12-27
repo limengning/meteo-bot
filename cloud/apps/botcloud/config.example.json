@@ -1,0 +1,9 @@
+{
+  "baseUrl": "http://127.0.0.1:8710",
+  "siteName": "气象数字员工",
+  "clientId": "orca-desktop",
+  "secret": "生成方式：python -c \"import secrets; print(secrets.token_urlsafe(48))\"",
+  "dbPath": "data/botcloud.db",
+  "host": "127.0.0.1",
+  "port": 8710
+}
