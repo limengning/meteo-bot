@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Orca mobile companion"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Orca mobile companion"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Orca"
+    }
+  ]
+}

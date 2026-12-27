@@ -1,0 +1,121 @@
+export class OrcaTheme {
+  dark: boolean = false;
+  background: string = '#FFFFFF';
+  foreground: string = '#0A0A0A';
+  textSecondary: string = '#525252';
+  textMuted: string = '#696969';
+  card: string = '#FFFFFF';
+  cardForeground: string = '#0A0A0A';
+  panel: string = '#FAFAFA';
+  raised: string = '#F5F5F5';
+  groupedPage: string = '#F5F5F5';
+  group: string = '#FFFFFF';
+  primary: string = '#171717';
+  primaryForeground: string = '#FAFAFA';
+  secondary: string = '#F5F5F5';
+  secondaryForeground: string = '#171717';
+  muted: string = '#F5F5F5';
+  mutedForeground: string = '#696969';
+  accent: string = '#F5F5F5';
+  accentForeground: string = '#171717';
+  accentBlue: string = '#225BE3';
+  onAccent: string = '#FFFFFF';
+  statusGreen: string = '#147638';
+  statusRed: string = '#E40014';
+  onStatusRed: string = '#FFFFFF';
+  border: string = '#E5E5E5';
+  borderSubtle: string = '#E5E5E5';
+  separator: string = '#D4D4D4';
+  floatingCardBorder: string = '#240A0A0A';
+  input: string = '#E5E5E5';
+  inputBorder: string = '#737373';
+  ring: string = '#A1A1A1';
+  destructive: string = '#E40014';
+  destructiveForeground: string = '#FFFFFF';
+  scrim: string = '#66000000';
+  bannerSurface: string = '#FAFAFA';
+  inputSurface: string = '#FFFFFF';
+  translucentFill: string = '#29787880';
+}
+
+export function themeFor(dark: boolean): OrcaTheme {
+  const theme = new OrcaTheme();
+  theme.dark = dark;
+  if (dark) {
+    theme.background = '#0A0A0A';
+    theme.foreground = '#FAFAFA';
+    theme.textSecondary = '#ACACAC';
+    theme.textMuted = '#8F8F8F';
+    theme.card = '#171717';
+    theme.cardForeground = '#FAFAFA';
+    theme.panel = '#171717';
+    theme.raised = '#262626';
+    theme.groupedPage = '#0A0A0A';
+    theme.group = '#262626';
+    theme.primary = '#E5E5E5';
+    theme.primaryForeground = '#0A0A0A';
+    theme.secondary = '#262626';
+    theme.secondaryForeground = '#FAFAFA';
+    theme.muted = '#262626';
+    theme.mutedForeground = '#8F8F8F';
+    theme.accent = '#262626';
+    theme.accentForeground = '#FAFAFA';
+    theme.accentBlue = '#3276F2';
+    theme.onAccent = '#FFFFFF';
+    theme.statusGreen = '#86EFAC';
+    theme.statusRed = '#FF6568';
+    theme.onStatusRed = '#450A0A';
+    theme.border = '#12FFFFFF';
+    theme.borderSubtle = '#12FFFFFF';
+    theme.separator = '#12FFFFFF';
+    theme.floatingCardBorder = '#29FAFAFA';
+    theme.input = '#12FFFFFF';
+    theme.inputBorder = '#737373';
+    theme.ring = '#737373';
+    theme.destructive = '#FF6568';
+    theme.destructiveForeground = '#450A0A';
+    theme.scrim = '#99000000';
+    theme.bannerSurface = '#171717';
+    theme.inputSurface = '#171717';
+    theme.translucentFill = '#5C787880';
+  }
+  return theme;
+}
+
+export const ORCA_SPACE_XXS: number = 2;
+export const ORCA_SPACE_XS: number = 4;
+export const ORCA_SPACE_XSM: number = 6;
+export const ORCA_SPACE_SM: number = 8;
+export const ORCA_SPACE_MD: number = 12;
+export const ORCA_SPACE_LG: number = 16;
+export const ORCA_SPACE_LGX: number = 20;
+export const ORCA_SPACE_XL: number = 24;
+export const ORCA_SPACE_XXL: number = 32;
+
+export const ORCA_RADIUS_MARK: number = 4;
+export const ORCA_RADIUS_TILE: number = 10;
+export const ORCA_RADIUS_CONTROL: number = 12;
+export const ORCA_RADIUS_SURFACE: number = 16;
+export const ORCA_RADIUS_FLOATING: number = 24;
+export const ORCA_RADIUS_PILL: number = 999;
+
+export const ORCA_FONT_PAGE_TITLE: number = 25;
+export const ORCA_FONT_DETAIL_TITLE: number = 19;
+export const ORCA_FONT_EMPTY_TITLE: number = 18;
+export const ORCA_FONT_NAV_TITLE: number = 17;
+export const ORCA_FONT_FIELD: number = 17;
+export const ORCA_FONT_SECTION: number = 14;
+export const ORCA_FONT_ROW_TITLE: number = 16;
+export const ORCA_FONT_ROW_SUBTITLE: number = 14;
+export const ORCA_FONT_META: number = 13;
+export const ORCA_FONT_BODY: number = 16;
+export const ORCA_FONT_STATE: number = 15;
+export const ORCA_FONT_FOOTNOTE: number = 14;
+export const ORCA_FONT_BUTTON: number = 16;
+export const ORCA_FONT_BUTTON_COMPACT: number = 14;
+export const ORCA_FONT_BADGE: number = 11;
+export const ORCA_FONT_CODE: number = 15;
+export const ORCA_FONT_CODE_DENSE: number = 13;
+
+export const ORCA_TOUCH_TARGET: number = 44;
+export const ORCA_CONTENT_MAX_WIDTH: number = 720;
