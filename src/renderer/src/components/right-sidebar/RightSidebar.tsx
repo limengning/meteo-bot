@@ -25,7 +25,6 @@ import {
   moveStripActivity,
   reorderActivityOrders
 } from './activity-bar/activity-bar-arrangement'
-import { getActiveChecksStatus } from './checks-panel/status/active-checks-status'
 import { useShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import {
   RIGHT_SIDEBAR_MIN_WIDTH,
@@ -91,9 +90,6 @@ function RightSidebarInner(): React.JSX.Element {
   // Creation keeps the prior worktree active until handoff, so its panels would show that worktree.
   const creatingWorktree = useAppStore(selectWorktreeCreationSurfaceShown)
   const pendingBot = useSharedBotPendingBot()
-  const checksStatus = useAppStore((s) =>
-    s.rightSidebarOpen && !creatingWorktree ? getActiveChecksStatus(s) : null
-  )
   const activityBarPosition = useAppStoreKey('activityBarPosition')
   const setActivityBarPosition = appStoreActions.setActivityBarPosition
   const [topActivityStripWidth, setTopActivityStripWidth] = useState<number | null>(null)
@@ -249,7 +245,6 @@ function RightSidebarInner(): React.JSX.Element {
       layout="side"
       active={effectiveTab === item.id}
       onClick={(fromKeyboard) => selectActivityTab(item.id, fromKeyboard)}
-      statusIndicator={item.id === 'checks' ? checksStatus : null}
     />
   ))
 
@@ -280,7 +275,6 @@ function RightSidebarInner(): React.JSX.Element {
     topActivityLayout,
     effectiveTab,
     onSelectTab: selectActivityTab,
-    checksStatus,
     closeButton,
     activityBarPosition,
     onChangeActivityBarPosition: setActivityBarPosition,
@@ -386,7 +380,6 @@ function RightSidebarInner(): React.JSX.Element {
                       items={[hiddenActiveItem]}
                       activeTab={effectiveTab}
                       onSelect={selectActivityTab}
-                      checksStatus={checksStatus}
                       arrangementItems={orderedItems}
                       activityBarPosition={activityBarPosition}
                       onChangeActivityBarPosition={setActivityBarPosition}

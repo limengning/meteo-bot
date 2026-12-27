@@ -1,6 +1,4 @@
-import { getStoredRepoExecutionHostId } from '../execution-host/repo-execution-host'
 import type { BranchPrefixStrategy } from '../../../shared/ui-chrome/ui-chrome-types'
-import type { Repo } from '../../../shared/repository/repo-types'
 import type { GitAdmissionTier } from '../../../shared/rpc-contract/source-control/git-admission-tier-params'
 import { gitExecFileAsync } from '../../git/command-runner/git-exec-file'
 import {
@@ -18,14 +16,8 @@ import { exactNameBranchConflict } from './worktree-create-exact-name'
 import { listWorktrees } from '../../git/worktrees/catalog/worktree-scan-cache'
 import { computeValidatedBranchName } from './worktree-branch-name'
 import { getWorktreeNameGitPlatform } from '../paths/worktree-name-sanitization'
-import {
-  getSelectedReviewBranch,
-  getSelectedReviewLookupHints,
-  type SelectedReviewBranchInput
-} from './selected-review-branch'
 import { resolveRemoteTrackingBase } from '../../runtime/repositories/remote-tracking-base-resolution'
 import { normalizeLocalBranchName } from '../../runtime/workspaces/catalog/runtime-worktree-selection'
-import type { HostedReviewExecutionOptions } from '../../source-control/hosted-review-git-options'
 
 export async function resolveCreateBranchName(
   repoPath: string,
@@ -212,31 +204,4 @@ export async function resolveCandidateBranchConflict(args: {
       )
   })
   return { ...resolved, checkoutExistingBranch }
-}
-
-export async function getSelectedHostedReviewForBranch(
-  repo: Pick<Repo, 'path' | 'connectionId' | 'executionHostId'>,
-  branchName: string,
-  args: SelectedReviewBranchInput,
-  executionOptions: HostedReviewExecutionOptions
-): Promise<{ matchesSelected: boolean; number: number } | null> {
-  const selectedReview = getSelectedReviewBranch(args)
-  if (!selectedReview) {
-    return null
-  }
-  const { getHostedReviewForBranch } = await import('../../source-control/hosted-review')
-  const review = await getHostedReviewForBranch({
-    repoPath: repo.path,
-    executionHostId: getStoredRepoExecutionHostId(repo),
-    branch: branchName,
-    ...executionOptions,
-    ...getSelectedReviewLookupHints(args)
-  })
-  return review
-    ? {
-        matchesSelected:
-          review.provider === selectedReview.provider && review.number === selectedReview.number,
-        number: review.number
-      }
-    : null
 }

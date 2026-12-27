@@ -35,8 +35,9 @@ const LazyTabBarCreateRowCustomizer = lazyWithRetry(
 )
 import { useCreateRowScroller } from './use-create-row-scroller'
 import { isPressedPointer, useCreateRowHoverTooltip } from './use-create-row-hover-tooltip'
-import type { IntroArrowAnchor } from '../../emulator-pane/tab-intro/use-intro-arrow'
 import { appStoreActions } from '@/store/actions'
+
+type IntroArrowAnchor = { scroller: HTMLElement | null; order: string }
 
 const EMPTY_LAYOUT: NewTabMenuLayout = { order: [], hidden: [] }
 

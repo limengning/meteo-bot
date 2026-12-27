@@ -17,7 +17,7 @@ export const TaskResumeState = lazyZodSchema(() =>
         .object({
           kind: z.enum(['project', 'view']),
           id: z.string(),
-          workspaceId: z.string(),
+          workspaceId: z.string().optional(),
           model: z.enum(['issue', 'project']).optional()
         })
         .strict()

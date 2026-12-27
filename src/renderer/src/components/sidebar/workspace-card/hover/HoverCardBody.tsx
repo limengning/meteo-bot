@@ -14,20 +14,13 @@ import { WorktreeTitleInlineRename } from '../identity/WorktreeTitleInlineRename
 import { hasComment } from '../metadata/WorktreeCardMetaBadges'
 import { MetadataActionIcon } from '../metadata/WorktreeCardMetadataControls'
 import type { WorktreeCardDetailsHoverProps } from '../metadata/worktree-card-meta-types'
-import { WorktreeCardLinkedReviewActions } from '../review/WorktreeCardReviewActions'
-import { WorktreeCardTaskActions } from '../review/WorktreeCardTaskDetailSection'
-import { getWorktreeCardTaskActions } from '../review/worktree-card-task-actions'
-import { useWslHostOffForRepo } from '../review/use-wsl-host-off-review'
-import type { WorkspaceLinkedItemRow } from '../review/workspace-hover-attachments'
 import { WslMoveStayedWorkspaceText } from '../../../wsl-move/WslMoveStayedWorkspaceNotice'
 import { useStayedWorkspace } from '../../../wsl-move/wsl-move-stayed-workspace-store'
 import { HoverCardAgentLines } from './HoverCardAgentLines'
 import { HoverCardOriginLines } from './HoverCardOriginLines'
 import { HoverCardPortLine } from './HoverCardPortLine'
-import { HoverCardReferenceLine } from './HoverCardReferenceLine'
 import { isSameName } from './hover-agent-lines'
 import { HoverCardCopyIcon, HoverCardGlyph, HoverCardLineAction } from './hover-card-line'
-import { getHoverReferences, type HoverReferenceSource } from './hover-references'
 
 const LazyWorktreeCardAutoNameFailureSection = lazyWithRetry(
   () =>
@@ -41,62 +34,31 @@ const TITLE = 'text-[13px] leading-5 font-semibold text-foreground'
 
 export type HoverCardBodyProps = Omit<
   WorktreeCardDetailsHoverProps,
-  'children' | 'openDelay' | 'closeDelay' | 'hoverControl' | 'linkedItems'
-> &
-  Pick<HoverReferenceSource, 'showAttachmentCollection' | 'linkedItemsFilter'> & {
-    detailsHoverControl: WorktreeCardDetailsHoverControl
-  }
+  'children' | 'openDelay' | 'closeDelay' | 'hoverControl'
+> & {
+  detailsHoverControl: WorktreeCardDetailsHoverControl
+}
 
 /** The name, where it lives, then one line per thing. Mounted only while the card is open. */
 export function HoverCardBody({
-  onOpenLink,
+  onOpenLink: _onOpenLink,
   ...props
 }: HoverCardBodyProps & {
-  onOpenLink: (url: string, event: React.MouseEvent) => void
+  onOpenLink?: (url: string, event: React.MouseEvent) => void
 }): React.JSX.Element {
   const t = useTranslate()
   const { workspace, repo, ports = [], portTarget, comment, detailsHoverControl } = props
-  const { closeHover, handleIssueMenuOpenChange, handleReviewMenuOpenChange } = detailsHoverControl
-  const { onManageLinks, onUnlinkReview, onOpenAutomation, onOpenAutomationRun } = props
+  const { closeHover } = detailsHoverControl
+  const { onOpenAutomation, onOpenAutomationRun } = props
   const menuScope = React.useContext(WorktreeContextMenuPortalScope)
-  const hostOff = useWslHostOffForRepo(repo)
   const stayed = useStayedWorkspace(workspace?.id, { withClosed: true })
   const title = props.workspaceTitle || props.branchName
-  const taskActions = getWorktreeCardTaskActions(closeHover, props)
   const dismissing = (handler: ((event: React.MouseEvent) => void) | undefined) =>
     handler &&
     ((event: React.MouseEvent) => {
       closeHover()
       handler(event)
     })
-  const manageLinks = dismissing(onManageLinks)
-
-  const referenceActions = (row: WorkspaceLinkedItemRow): React.JSX.Element => {
-    if (row.item.type === 'issue') {
-      return (
-        <WorktreeCardTaskActions
-          item={row.item}
-          url={row.url}
-          isCardTask={Boolean(row.liveTask)}
-          actions={taskActions}
-          onOpenChange={handleIssueMenuOpenChange}
-        />
-      )
-    }
-    // An unstored live row can only be hidden by GitHub's suppression; others have no link to drop.
-    const canUnlink =
-      !props.showAttachmentCollection || row.storedItem || row.live?.provider === 'github'
-    return (
-      <WorktreeCardLinkedReviewActions
-        item={row.item}
-        review={row.live}
-        onOpenChange={handleReviewMenuOpenChange}
-        onOpenInOrca={props.onOpenReviewInOrca}
-        onUnlink={onUnlinkReview && canUnlink ? () => onUnlinkReview(row.storedItem) : undefined}
-        closeHover={closeHover}
-      />
-    )
-  }
 
   const lines = (
     <div
@@ -123,16 +85,6 @@ export function HoverCardBody({
       {title && workspace ? (
         <HoverCardAgentLines workspace={workspace} cardTitle={title} closeHover={closeHover} />
       ) : null}
-      {getHoverReferences(props, { cardTitle: title, hostOff, t }).map(({ row, ...reference }) => (
-        <HoverCardReferenceLine
-          key={row.key}
-          row={row}
-          {...reference}
-          actions={referenceActions(row)}
-          onOpenLink={onOpenLink}
-          onManageLinks={manageLinks}
-        />
-      ))}
       {portTarget
         ? ports.map((port) => (
             <HoverCardPortLine key={port.id} port={port} runtimeTarget={portTarget} />

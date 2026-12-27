@@ -63,7 +63,6 @@ export type GitRpcResults = {
   'git.bulkStage': Ok & Partial<GitStageWorktreeScopeReceipt>
   'git.bulkUnstage': Ok
   'git.cancelGenerateCommitMessage': Ok
-  'git.cancelGeneratePullRequestFields': Ok
   'git.checkIgnored': string[]
   'git.checkout': RuntimeGitCheckoutResult
   'git.cherryPick': GitCommitActionResult
@@ -80,7 +79,6 @@ export type GitRpcResults = {
   'git.fetch': Ok
   'git.forkSync': GitForkSyncResult
   'git.generateCommitMessage': RuntimeGenerateCommitMessageResult
-  'git.generatePullRequestFields': RuntimeGeneratePullRequestFieldsResult
   'git.history': GitHistoryResult
   'git.localBaseBranchSyncStatus': LocalBaseBranchSyncResult | { status: 'running' | 'unknown' }
   'git.localBranches': RuntimeGitLocalBranches

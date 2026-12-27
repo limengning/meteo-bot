@@ -285,8 +285,6 @@ describe('a workspace teammate on a shared agent', () => {
     const events: RuntimeClientEvent[] = [
       { type: 'worktreesChanged', repoId: 'repo-agent' },
       { type: 'worktreesChanged', repoId: 'repo-owner' },
-      { type: 'pullRequestChanged', worktreeId: OWNERS, repoId: 'repo-owner', branch: 'b' },
-      { type: 'pullRequestChanged', worktreeId: WORKER, repoId: 'repo-agent', branch: 'b' },
       {
         type: 'terminalSideEffects',
         batch: { ptyId: 'p1', seq: 1, facts: [{ kind: 'bell' }], worktreeId: HOME }
@@ -306,7 +304,6 @@ describe('a workspace teammate on a shared agent', () => {
     // A terminal in the Home that is not in their own list (the owner's) is not theirs to hear.
     expect((await clientEvents(TEAMMATE, events)).map(summarize)).toEqual([
       'worktreesChanged:repo-agent',
-      `pullRequestChanged:${WORKER}`,
       `terminalSideEffects:${WORKER}`
     ])
     expect(await clientEvents(OWNER, events)).toHaveLength(10)

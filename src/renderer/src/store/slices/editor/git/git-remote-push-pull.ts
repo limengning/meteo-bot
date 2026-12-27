@@ -1,5 +1,5 @@
 import type { EditorSlice } from '../types/editor-slice'
-import { gitOperationExecutionHostId, resolveGitOperationTarget } from './git-operation-target'
+import { resolveGitOperationTarget } from './git-operation-target'
 import { toast } from 'sonner'
 import { refreshUpstreamAfterRemoteMutation } from './git-remote-mutation-upstream-refresh'
 import { warnPullAutostashConflict } from './git-pull-autostash-warning'
@@ -80,13 +80,6 @@ export function createGitRemotePushPull(
         connectionId,
         pushTarget
       })
-      const refreshGitHubForWorktree = get().refreshGitHubForWorktree
-      if (typeof refreshGitHubForWorktree === 'function') {
-        refreshGitHubForWorktree(
-          worktreeId,
-          gitOperationExecutionHostId(runtimeTarget, connectionId)
-        )
-      }
     },
     pullBranch: async (worktreeId, worktreePath, connectionId, pushTarget, options) => {
       const runtimeTarget = resolveGitOperationTarget(get(), worktreeId, options)
@@ -113,13 +106,6 @@ export function createGitRemotePushPull(
         connectionId,
         pushTarget
       })
-      const refreshGitHubForWorktree = get().refreshGitHubForWorktree
-      if (typeof refreshGitHubForWorktree === 'function') {
-        refreshGitHubForWorktree(
-          worktreeId,
-          gitOperationExecutionHostId(runtimeTarget, connectionId)
-        )
-      }
       if (autostashConflict) {
         warnPullAutostashConflict()
       }
@@ -149,13 +135,6 @@ export function createGitRemotePushPull(
         connectionId,
         pushTarget
       })
-      const refreshGitHubForWorktree = get().refreshGitHubForWorktree
-      if (typeof refreshGitHubForWorktree === 'function') {
-        refreshGitHubForWorktree(
-          worktreeId,
-          gitOperationExecutionHostId(runtimeTarget, connectionId)
-        )
-      }
       if (result.autostashConflict === true) {
         warnPullAutostashConflict()
       }

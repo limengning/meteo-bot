@@ -1,17 +1,13 @@
 import { advanceBotPaletteGeneration } from '@/components/bots/sidebar/reveal-bot-sidebar-row'
 import type { WorktreeJumpPaletteBotScope } from '../use-worktree-jump-palette-bot-scope'
 import { skipPaletteExitAnimation } from './worktree-jump-palette-exit-animation'
-import { useWorktreeJumpPaletteTaskSelection } from '../tasks/use-worktree-jump-palette-task-selection'
-import type { WorktreeJumpPaletteTaskSearch } from '../tasks/use-worktree-jump-palette-task-search'
 import { useCallback } from 'react'
 import { toast } from 'sonner'
 import { activateBrowserPagePaletteResult } from '@/lib/browser/palette/browser-page-palette-activation'
-import { activateSimulatorTabPaletteResult } from '@/lib/simulator/tabs/simulator-tab-palette-activation'
 import { activateWorkspaceTabPaletteResult } from '@/lib/workspace/search/tabs/workspace-tab-palette-activation'
 import { activateAndRevealWorkspace } from '@/lib/workspace/activation/worktree-activation'
 import { queueWorkspaceActivationTerminalFocus } from '@/lib/workspace/activation/workspace-activation-terminal-focus'
 import type { BrowserPaletteSearchResult } from '@/lib/browser/palette/browser-palette-search'
-import type { SimulatorPaletteSearchResult } from '@/lib/simulator/search/simulator-palette-search-types'
 import type { WorkspaceTabPaletteSearchResult } from '@/lib/workspace/search/tabs/workspace-tab-palette-results'
 import type { CmdJActionResult, CmdJSettingsResult } from '@/components/cmd-j/palette-results'
 import { getUnavailableQuickActionMessage } from '../../cmd-j/quick-action-context'
@@ -34,7 +30,6 @@ import type { WorktreeJumpPaletteSelectionLifecycle } from './use-worktree-jump-
 import type { WorktreeJumpPaletteStoreState } from '../state/use-worktree-jump-palette-store-state'
 
 type WorktreeJumpPaletteSelectionActionsInput = WorktreeJumpPaletteStoreState &
-  Pick<WorktreeJumpPaletteTaskSearch, 'taskItems'> &
   WorktreeJumpPaletteLocalState &
   Pick<WorktreeJumpPaletteQuickActions, 'buildQuickActionContext'> &
   Pick<WorktreeJumpPaletteSelectionLifecycle, 'focusFallbackSurface' | 'requestBrowserFocus'> & {
@@ -42,9 +37,6 @@ type WorktreeJumpPaletteSelectionActionsInput = WorktreeJumpPaletteStoreState &
   }
 
 export function useWorktreeJumpPaletteSelectionActions({
-  visible,
-  taskItems,
-  workspaces,
   closeModal,
   recordFeatureInteraction,
   skipRestoreFocusRef,
@@ -131,30 +123,6 @@ export function useWorktreeJumpPaletteSelectionActions({
       requestBrowserFocus({ pageId: activation.pageId, target: activation.focusTarget })
     },
     [dismissForSelection, recordFeatureInteraction, requestBrowserFocus]
-  )
-  const handleSelectSimulatorTab = useCallback(
-    (result: SimulatorPaletteSearchResult) => {
-      const activation = activateSimulatorTabPaletteResult(result)
-      if (activation.status === 'blocked') {
-        return
-      }
-      if (activation.status === 'failed') {
-        toast.error(
-          activation.reason === 'missing-tab'
-            ? translate(
-                'auto.components.WorktreeJumpPalette.7726ce9970',
-                'Mobile emulator tab no longer exists'
-              )
-            : translate(
-                'auto.components.WorktreeJumpPalette.2c38630a01',
-                'Workspace no longer exists'
-              )
-        )
-        return
-      }
-      dismissForSelection()
-    },
-    [dismissForSelection]
   )
   const handleSelectWorkspaceTab = useCallback(
     (result: WorkspaceTabPaletteSearchResult) => {
@@ -243,14 +211,6 @@ export function useWorktreeJumpPaletteSelectionActions({
     requestBrowserFocus,
     revealSidebarRow
   })
-  const handleSelectTask = useWorktreeJumpPaletteTaskSelection({
-    visible,
-    taskItems,
-    workspaces,
-    handleSelectWorktree,
-    recordFeatureInteraction,
-    dismissForSelection
-  })
   const handleSelectItem = useCallback(
     (item: PaletteItem) => {
       // Any selection supersedes a bot reveal still waiting from an earlier one.
@@ -264,12 +224,8 @@ export function useWorktreeJumpPaletteSelectionActions({
         handleSelectProjectTarget(item.result)
       } else if (item.type === 'browser-page') {
         handleSelectBrowserPage(item.result)
-      } else if (item.type === 'simulator-tab') {
-        handleSelectSimulatorTab(item.result)
       } else if (item.type === 'workspace-tab') {
         handleSelectWorkspaceTab(item.result)
-      } else if (item.type === 'task') {
-        handleSelectTask(item.result)
       } else if (item.type === 'settings') {
         handleSelectSettings(item.result)
       } else if (item.type === 'bot-scope-action') {
@@ -284,15 +240,13 @@ export function useWorktreeJumpPaletteSelectionActions({
     [
       botScope,
       dismissForSelection,
-      handleSelectTask,
       handleSelectBrowserPage,
       handleSelectProjectTarget,
       handleSelectQuickAction,
       handleSelectSettings,
-      handleSelectSimulatorTab,
       handleSelectWorkspaceTab,
       handleSelectWorktree
     ]
   )
-  return { handleSelectItem, handleSelectTask, dismissForSelection }
+  return { handleSelectItem, dismissForSelection }
 }

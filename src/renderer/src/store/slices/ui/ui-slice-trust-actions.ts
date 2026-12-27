@@ -53,24 +53,6 @@ export function createUiTrustActions(set: AppStoreSet, get: AppStoreGet): Partia
         window.api.ui.set({ browserImportHintHidden: hidden }).catch(console.error)
         return { browserImportHintHidden: hidden }
       }),
-    mobileEmulatorTabIntroDismissed: false,
-    dismissMobileEmulatorTabIntro: () =>
-      set((s) => {
-        if (s.mobileEmulatorTabIntroDismissed) {
-          return s
-        }
-        window.api.ui.set({ mobileEmulatorTabIntroDismissed: true }).catch(console.error)
-        return { mobileEmulatorTabIntroDismissed: true }
-      }),
-    mobileEmulatorAgentSetupDismissed: false,
-    dismissMobileEmulatorAgentSetup: () =>
-      set((s) => {
-        if (s.mobileEmulatorAgentSetupDismissed) {
-          return s
-        }
-        window.api.ui.set({ mobileEmulatorAgentSetupDismissed: true }).catch(console.error)
-        return { mobileEmulatorAgentSetupDismissed: true }
-      }),
     projectOrderManualDefaultNoticeDismissed: true,
     dismissProjectOrderManualDefaultNotice: () =>
       set((s) => {
@@ -203,7 +185,6 @@ export function createUiTrustActions(set: AppStoreSet, get: AppStoreGet): Partia
                   worktreeNavHistoryIndex: s.worktreeNavHistoryIndex
                 },
                 page: {
-                  previousViewBeforeTasks: s.previousViewBeforeTasks,
                   previousViewBeforeAutomations: s.previousViewBeforeAutomations,
                   previousViewBeforeSettings: s.previousViewBeforeSettings,
                   previousViewBeforeActivity: s.previousViewBeforeActivity,
@@ -212,8 +193,6 @@ export function createUiTrustActions(set: AppStoreSet, get: AppStoreGet): Partia
                   previousViewBeforeSkills: s.previousViewBeforeSkills,
                   previousViewBeforePlugins: s.previousViewBeforePlugins,
                   previousViewBeforeArtifacts: s.previousViewBeforeArtifacts,
-                  taskPageData: s.taskPageData,
-                  githubTaskDrawerWorkItem: s.githubTaskDrawerWorkItem,
                   automationsPageBotFilterRequest: s.automationsPageBotFilterRequest,
                   automationsPageLocationRequest: s.automationsPageLocationRequest,
                   pendingAutomationRunNavigation: s.pendingAutomationRunNavigation

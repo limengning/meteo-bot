@@ -3,9 +3,6 @@ import { AGENT_HANDLER_GROUPS } from '../agents/agent-handler-groups'
 import { AUTH_HANDLER_GROUP } from '../accounts/auth-handler-group'
 import { BOT_HANDLER_GROUPS } from '../bots/bot-handler-groups'
 import { BROWSER_HANDLER_GROUPS } from '../browser/browser-handler-groups'
-import { JIRA_HANDLER_GROUP } from '../jira/jira-handler-group'
-import { LINEAR_HANDLER_GROUP } from '../linear/linear-handler-group'
-import { REFERENCE_HANDLER_GROUP } from '../references/reference-handler-group'
 import { SERVE_PAIRING_HANDLER_GROUPS } from '../server/serve-pairing-handler-groups'
 import { PLUGIN_HANDLER_GROUPS } from '../plugins/plugin-handler-groups'
 import { HOST_HANDLER_GROUPS } from '../hosts/host-handler-groups'
@@ -19,9 +16,6 @@ export type HandlerGroup = {
 }
 
 export const HANDLER_GROUPS: readonly HandlerGroup[] = [
-  JIRA_HANDLER_GROUP,
-  LINEAR_HANDLER_GROUP,
-  REFERENCE_HANDLER_GROUP,
   {
     name: 'core',
     keys: ['claude-teams', 'open', 'serve', 'status'],
@@ -62,7 +56,6 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
       'automations list',
       'automations show',
       'automations create',
-      'automations watch-pr',
       'automations edit',
       'automations remove',
       'automations run',
@@ -161,35 +154,6 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     ],
     load: async () =>
       (await import('../orchestration/orchestration-handlers.js')).ORCHESTRATION_HANDLERS
-  },
-  {
-    name: 'emulator',
-    keys: [
-      'emulator list',
-      'emulator devices',
-      'emulator attach',
-      'emulator tap',
-      'emulator wait',
-      'emulator type',
-      'emulator key',
-      'emulator gesture',
-      'emulator button',
-      'emulator rotate',
-      'emulator shake',
-      'emulator open-url',
-      'emulator screenshot',
-      'emulator exec',
-      'emulator kill',
-      'emulator shutdown',
-      'emulator tabs',
-      'emulator close-tab',
-      'emulator install',
-      'emulator launch',
-      'emulator permissions',
-      'emulator ax',
-      'emulator logcat'
-    ],
-    load: async () => (await import('../emulator/emulator.js')).EMULATOR_HANDLERS
   },
   {
     name: 'computer',

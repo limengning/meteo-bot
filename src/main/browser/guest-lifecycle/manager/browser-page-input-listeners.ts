@@ -144,7 +144,6 @@ export class BrowserPageInputListeners {
       resolveRenderer,
       isLocalRenderer: isTrustedBrowserRenderer,
       shouldForwardDictationShortcut: () => this.host.shouldForwardDictationShortcut(),
-      isMobileEmulatorEnabled: () => this.host.settings()?.mobileEmulatorEnabled !== false,
       getKeybindings: () => this.host.settings()?.keybindings,
       getFloatingWorkspaceShortcutsActive: () => this.host.floatingWorkspaceShortcutsActive(),
       resolveWorktreeId: (tabId) => this.host.worktreeIdByPageId.get(tabId) ?? null,

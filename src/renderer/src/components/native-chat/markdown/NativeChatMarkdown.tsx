@@ -55,7 +55,6 @@ import {
   withBoundBotMentions
 } from '../native-chat-markdown-mentions'
 import type { SlackPeople } from '../../../../../shared/connectors/slack-message-markup'
-import { NativeChatLinkPeekContext } from '../links/previews/native-chat-link-peek-context'
 import { useNativeChatLinkClick } from '../links/actions/native-chat-link-click-context'
 import { renderNativeChatFindDrawnSource } from '../viewport/find/NativeChatFindDrawnSource'
 import './native-chat-markdown.css'
@@ -138,7 +137,7 @@ function withFileDestinations(
     sanitizeAttributes: {
       ...visualExtension?.sanitizeAttributes,
       ...mentions?.sanitizeAttributes,
-      a: [NATIVE_CHAT_PREVIEWED_LINK_PROPERTY, 'dataGithubRef'],
+      a: [NATIVE_CHAT_PREVIEWED_LINK_PROPERTY],
       span: [
         ...(visualExtension?.sanitizeAttributes.span ?? []),
         ...(mentions?.sanitizeAttributes.span ?? []),
@@ -297,7 +296,6 @@ function createNativeChatImageExtension(
           return documentVariant ? (
             <NativeChatLinkPeek
               href={props.href}
-              markdownLink={props.node}
               imageShown={renderImages && 'data-native-chat-image-previewed' in props}
             >
               {anchor}
@@ -386,9 +384,6 @@ export function NativeChatMarkdown({
   )
   const fileLinkWindowsHost = useNativeChatFileLinkWindowsHost()
   const fileLinkRootName = useNativeChatFileLinkRootName()
-  const { githubRepo: chatRepo } = useContext(NativeChatLinkPeekContext)
-  // Only the document variant's links can peek; bare #123 links follow it.
-  const githubRepo = variant === 'document' ? chatRepo : null
   const contentGrowing = growing || streaming
   const cardContent = streaming ? withoutPendingCodexAutomationCard(content) : content
   const shownContent =
@@ -409,8 +404,6 @@ export function NativeChatMarkdown({
           {...props}
           variant={variant}
           growing={contentGrowing}
-          githubRepo={githubRepo?.referenceRepo}
-          linkQualifiedGitHubReferences={githubRepo?.linkQualifiedGitHubReferences}
           onLinkClick={onLinkClick}
           allowFileUriLinks={onLinkClick !== undefined}
           content={shown.content}

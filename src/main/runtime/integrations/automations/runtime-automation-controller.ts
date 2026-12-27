@@ -31,9 +31,6 @@ import type {
   RuntimeAutomationUpdateInput
 } from './runtime-automation-run-context'
 import type { ConnectorRefResolver } from '../../../connector-cloud/connector-ref-resolution'
-import type { Bot } from '../../../../shared/bot-types'
-import type { TriggerPeopleSearch } from '../../../automations/bot-trigger-people'
-import { NO_CLOUD_TRIGGERS } from '../../../automations/bot-trigger-people'
 import type { BotChatLookup, RuntimeAutomationTargetResolvers } from './runtime-automation-target'
 import type { AutomationChatSupport } from './runtime-automation-default-surface'
 
@@ -47,10 +44,6 @@ export class RuntimeAutomationController {
   takesThreadReplies: () => boolean = () => false
   /** Looks places up as refs where this host's Orca Cloud takes them; set with the connector. */
   placeRefs: () => ConnectorRefResolver | null = () => null
-  /** Who a rule's from= names, where this host's Orca Cloud takes it; set with the connector. */
-  triggerPeople: (bot: Bot) => TriggerPeopleSearch | null = () => null
-  /** Which rules this host's Orca Cloud takes (CloudTriggers); set with the connector. */
-  cloudTriggers = () => NO_CLOUD_TRIGGERS
   /** A bot's chat a run may continue; set with the runtime, which reads its chats. */
   botChat: BotChatLookup = async () => null
   /** Told which prompts a delete withdrew from a chat; set with the runtime, which owns the rooms. */

@@ -60,12 +60,6 @@ export const BOT_ITEMS_OPS = [
   'owedCommentAttachmentUploads',
   'commentAttachmentUploads',
   'markMailSent',
-  'prWatchByPr',
-  'prWatchArm',
-  'prWatchUpdate',
-  'prWatchMarkTerminal',
-  'prWatchSync',
-  'prWatchForgetBot',
   'forgetBot'
 ] as const satisfies readonly (keyof BotItemsStore)[]
 

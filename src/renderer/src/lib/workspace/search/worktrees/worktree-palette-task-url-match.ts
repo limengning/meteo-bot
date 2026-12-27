@@ -17,14 +17,9 @@ import {
   parseJiraIssueUrl,
   type ParsedJiraIssueUrl
 } from '../../../../../../shared/jira/jira-issue-url'
-import {
-  parseLinearIssueUrlIntent,
-  type LinearIssueUrlIntent
-} from '../../../../../../shared/linear/links'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import { getWorkspaceAttachments } from '../../../../../../shared/workspace-attachments/workspace-attachments'
 import type { Worktree } from '../../../../../../shared/worktree/types'
-import { normalizeLinearIdentifier } from '../../../work-items/linear/linear-issue-workspace-attachment'
 import {
   worktreeMatchesGitLabUrl,
   type GitLabIssueOrMRLink
@@ -38,7 +33,6 @@ import type { Translate } from '@/i18n/use-translate'
 
 export type CmdJTaskSourceUrl =
   | { provider: 'github'; link: GitHubIssueOrPRLink }
-  | { provider: 'linear'; intent: LinearIssueUrlIntent }
   | { provider: 'gitlab'; link: GitLabIssueOrMRLink }
   | { provider: 'jira'; parsed: ParsedJiraIssueUrl }
 
@@ -143,11 +137,6 @@ export function parseCmdJTaskSourceUrl(query: string): CmdJTaskSourceUrl | null 
     return null
   }
 
-  const linear = parseLinearIssueUrlIntent(trimmed)
-  if (linear) {
-    return { provider: 'linear', intent: linear }
-  }
-
   const github = parseGitHubIssueOrPRLink(trimmed)
   if (github) {
     return { provider: 'github', link: github }
@@ -170,9 +159,6 @@ export function getCmdJTaskUrlCreatePreview(
   intent: CmdJTaskSourceUrl,
   t: Translate = translate
 ): CmdJTaskUrlCreatePreview | null {
-  if (intent.provider === 'linear') {
-    return null
-  }
   if (intent.provider === 'github') {
     const { slug, number, type } = intent.link
     const repo = `${slug.owner}/${slug.repo}`
@@ -247,26 +233,6 @@ function worktreeMatchesGitHubUrl(
   )
 }
 
-function worktreeMatchesLinearUrl(worktree: Worktree, intent: LinearIssueUrlIntent): boolean {
-  const identifier = normalizeLinearIdentifier(intent.identifier)
-  return getWorkspaceAttachments(worktree).some((item) => {
-    if (item.provider !== 'linear') {
-      return false
-    }
-    const linkedUrl = item.url ? parseLinearIssueUrlIntent(item.url) : null
-    const linkedIdentifier = normalizeLinearIdentifier(
-      item.identifier ?? item.linearIdentifier ?? linkedUrl?.identifier
-    )
-    if (!identifier || linkedIdentifier !== identifier) {
-      return false
-    }
-    const org = (item.linearOrganizationUrlKey ?? linkedUrl?.organizationUrlKey)
-      ?.trim()
-      .toLowerCase()
-    return !org || org === intent.organizationUrlKey.toLowerCase()
-  })
-}
-
 function worktreeMatchesJiraUrl(worktree: Worktree, parsed: ParsedJiraIssueUrl): boolean {
   return getWorkspaceAttachments(worktree).some((item) => {
     if (item.provider !== 'jira') {
@@ -305,11 +271,6 @@ export function matchWorktreePaletteTaskUrl(args: {
           intent.link.type === 'pr' ? 'pr' : 'issue',
           `${intent.link.type === 'pr' ? 'PR' : 'Issue'} #${intent.link.number}`
         )
-      : null
-  }
-  if (intent.provider === 'linear') {
-    return worktreeMatchesLinearUrl(worktree, intent.intent)
-      ? buildResult('issue', intent.intent.identifier)
       : null
   }
   if (intent.provider === 'gitlab') {

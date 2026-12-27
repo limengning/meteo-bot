@@ -18,23 +18,12 @@ type NewWorkspaceComposerNameSectionProps = Pick<
   | 'name'
   | 'onNameValueChange'
   | 'pendingEmojiShortcodes'
-  | 'onSmartGitHubItemSelect'
-  | 'onSmartGitLabItemSelect'
   | 'onSmartBranchSelect'
-  | 'onSmartLinearIssueSelect'
-  | 'onSmartJiraIssueSelect'
-  | 'onOpenJiraSettings'
-  | 'smartNameSelection'
-  | 'onClearSmartNameSelection'
-  | 'smartNameGitHubSourceContext'
-  | 'smartNameJiraSourceContext'
   | 'selectedRepoRequiresConnection'
   | 'selectedRepoIsGit'
   | 'branchesEnabled'
   | 'repoBackedSourcesDisabled'
   | 'repoBackedSearchRepos'
-  | 'allowSmartNameAddProject'
-  | 'smartNameRepoSwitchTarget'
   | 'onSmartNameModeChange'
   | 'smartNameMode'
   | 'forkPushWarning'
@@ -61,23 +50,12 @@ export function NewWorkspaceComposerNameSection({
   name,
   onNameValueChange,
   pendingEmojiShortcodes,
-  onSmartGitHubItemSelect,
-  onSmartGitLabItemSelect,
   onSmartBranchSelect,
-  onSmartLinearIssueSelect,
-  onSmartJiraIssueSelect,
-  onOpenJiraSettings,
-  smartNameSelection,
-  onClearSmartNameSelection,
-  smartNameGitHubSourceContext,
-  smartNameJiraSourceContext,
   selectedRepoRequiresConnection,
   selectedRepoIsGit,
   branchesEnabled = true,
   repoBackedSourcesDisabled = false,
   repoBackedSearchRepos,
-  allowSmartNameAddProject = true,
-  smartNameRepoSwitchTarget = 'project',
   onSmartNameModeChange,
   smartNameMode,
   onNamePlainEnter,
@@ -101,7 +79,7 @@ export function NewWorkspaceComposerNameSection({
       selectedRepoIsGit,
       branchesEnabled,
       smartNameMode: smartNameMode ?? 'smart',
-      smartNameSelectionKind: smartNameSelection?.kind ?? null
+      smartNameSelectionKind: null
     })
   return (
     <div className="min-w-0 space-y-1" data-contextual-tour-target="workspace-creation-name">
@@ -137,16 +115,7 @@ export function NewWorkspaceComposerNameSection({
         value={name}
         onValueChange={onNameValueChange}
         pendingEmojiShortcodes={pendingEmojiShortcodes}
-        onGitHubItemSelect={onSmartGitHubItemSelect}
-        onGitLabItemSelect={onSmartGitLabItemSelect}
         onBranchSelect={onSmartBranchSelect}
-        onLinearIssueSelect={onSmartLinearIssueSelect}
-        onJiraIssueSelect={onSmartJiraIssueSelect}
-        onOpenJiraSettings={onOpenJiraSettings}
-        selectedSource={smartNameSelection}
-        onClearSelectedSource={onClearSmartNameSelection}
-        githubSourceContext={smartNameGitHubSourceContext}
-        jiraSourceContext={smartNameJiraSourceContext}
         disabled={selectedRepoRequiresConnection}
         disabledPlaceholder={t(
           'auto.components.NewWorkspaceComposerCard.connectProjectFirst',
@@ -156,8 +125,6 @@ export function NewWorkspaceComposerNameSection({
         branchesEnabled={branchesEnabled}
         repoBackedSourcesDisabled={repoBackedSourcesDisabled}
         repoBackedSearchRepos={repoBackedSearchRepos}
-        allowCrossRepoProjectAdd={allowSmartNameAddProject}
-        crossRepoSwitchTarget={smartNameRepoSwitchTarget}
         onActiveSourceModeChange={onSmartNameModeChange}
         onPlainEnter={onNamePlainEnter}
       />
@@ -178,7 +145,7 @@ export function NewWorkspaceComposerNameSection({
         <div className="min-h-0">
           <div className="pt-3">
             <ComposerBranchChoice
-              existingBranchName={reuseEligibleBranch ?? smartNameSelection?.label}
+              existingBranchName={reuseEligibleBranch}
               reuseSelectedBranch={reuseSelectedBranch}
               onReuseSelectedBranchChange={onReuseSelectedBranchChange}
               branchNameOverride={branchNameOverride}

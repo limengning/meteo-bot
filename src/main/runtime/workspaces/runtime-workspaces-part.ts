@@ -18,7 +18,6 @@ import { WorkspaceLifecycleQueue } from './lifecycle/workspace-lifecycle-queue'
 import type { ManagedWorktreeMetadataUpdates } from './metadata/managed-worktree-metadata-updates'
 import { persistRuntimeManagedWorktreeSortOrder } from './metadata/runtime-managed-worktree-metadata'
 import { RuntimeWorktreeBaseReconciliation } from './metadata/runtime-worktree-base-reconciliation'
-import type { RuntimeWorktreeReviewBase } from './metadata/runtime-worktree-review-base'
 import { watchUnreadStateWrites } from './metadata/unread-state-writes'
 import { countUnreadWorkspaces } from './metadata/unread-workspace-count'
 import {
@@ -52,7 +51,6 @@ export class RuntimeWorkspacesPart implements RuntimeWorkspaces {
     () => this.workspaceSleep
   )
   private readonly activation: ManagedWorktreeActivation
-  private readonly reviewBase: RuntimeWorktreeReviewBase
   private readonly provisionedAdoption: RuntimeProvisionedWorkspaceAdoption
   private readonly workspaceArchive: RuntimeWorkspaceArchive
 
@@ -66,7 +64,6 @@ export class RuntimeWorkspacesPart implements RuntimeWorkspaces {
     this.activation = controls.activation
     this.provisionedTabs = controls.provisionedTabs
     this.metadataUpdates = controls.metadataUpdates
-    this.reviewBase = controls.reviewBase
     this.provisionedAdoption = controls.provisionedAdoption
     this.workspaceArchive = controls.workspaceArchive
   }
@@ -236,18 +233,6 @@ export class RuntimeWorkspacesPart implements RuntimeWorkspaces {
       resolveRepo: (selector) => this.deps.catalog.resolveRepoSelector(selector),
       remoteFetches: this.remoteFetches
     })
-  }
-
-  resolveManagedPrBase(
-    ...args: Parameters<RuntimeWorktreeReviewBase['resolveForPullRequest']>
-  ): ReturnType<RuntimeWorktreeReviewBase['resolveForPullRequest']> {
-    return this.reviewBase.resolveForPullRequest(...args)
-  }
-
-  resolveManagedMrBase(
-    ...args: Parameters<RuntimeWorktreeReviewBase['resolveForMergeRequest']>
-  ): ReturnType<RuntimeWorktreeReviewBase['resolveForMergeRequest']> {
-    return this.reviewBase.resolveForMergeRequest(...args)
   }
 
   clearOptimisticReconcileToken(worktreeId: string): void {

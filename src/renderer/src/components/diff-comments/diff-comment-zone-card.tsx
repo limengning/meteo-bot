@@ -1,4 +1,3 @@
-import type { GitHubImageIntake } from '@/components/github/use-github-image-uploads'
 import {
   diffCommentOwnerKey,
   type DiffCommentOwner
@@ -145,7 +144,6 @@ export function renderDiffCommentZoneCard(
 }
 
 export type DiffCommentDraftCardContext = {
-  imageUploadAddress?: GitHubImageIntake['address']
   placeholder?: string
   submitLabel?: string
   submittingLabel?: string
@@ -160,7 +158,6 @@ export function renderDiffCommentDraftCard(
   root: Root,
   draft: { lineNumber: number; startLine?: number },
   {
-    imageUploadAddress,
     placeholder,
     submitLabel,
     submittingLabel,
@@ -175,7 +172,6 @@ export function renderDiffCommentDraftCard(
     <TranslationScopeProvider>
       <TooltipProvider>
         <DiffCommentDraftCard
-          imageUploadAddress={imageUploadAddress}
           lineNumber={draft.lineNumber}
           startLine={draft.startLine}
           placeholder={placeholder}

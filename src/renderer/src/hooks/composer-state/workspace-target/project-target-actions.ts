@@ -3,7 +3,6 @@ import type { ProjectGroup } from '../../../../../shared/project/groups/project-
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type { ComposerGroups } from '../composer-groups'
 import { useCallback } from 'react'
-import { shouldPreserveWorkspaceSourceOnRepoChange } from '../../../../../shared/new-workspace/workspace-source'
 import {
   getProjectGroupIdFromNewWorkspaceOptionId,
   getProjectRowHostSetups,
@@ -46,17 +45,12 @@ export function useProjectTargetActions(
   } = groups.initialTargetState
   const { isProjectGroupTarget, projectOptions, selectedWorkspaceTarget } =
     groups.runtimeTargetSelection
-  const { linkedWorkItem, setLinkedTaskSourceContext, setLinkedWorkItem, setRepoId } =
-    groups.sourceContextState
+  const { setRepoId } = groups.sourceContextState
   const {
     setBaseBranch,
     setBranchNameOverride,
     setBranchNameOverridePreservesNameEdits,
     setForkPushWarning,
-    setLinkedGitLabIssue,
-    setLinkedGitLabMR,
-    setLinkedIssue,
-    setLinkedPR,
     setPushTarget,
     setReuseEligibleBranch,
     setReuseSelectedBranch,
@@ -81,14 +75,6 @@ export function useProjectTargetActions(
       setSelectedProjectGroupId(group.id)
       setProjectError(null)
       setRepoId(nextSourceRepo?.id ?? '')
-      setLinkedIssue('')
-      setLinkedPR(null)
-      setLinkedGitLabIssue(null)
-      setLinkedGitLabMR(null)
-      if (linkedWorkItem && !shouldPreserveWorkspaceSourceOnRepoChange(linkedWorkItem)) {
-        setLinkedWorkItem(null)
-        setLinkedTaskSourceContext(null)
-      }
       setSparseEnabled(false)
       setSparseDirectories('')
       setSparseSelectedPresetId(null)
@@ -103,16 +89,9 @@ export function useProjectTargetActions(
       setStartFromResetHint(null)
     },
     [
-      linkedWorkItem,
       setRepoId,
       setSelectedProjectGroupId,
       setProjectError,
-      setLinkedIssue,
-      setLinkedPR,
-      setLinkedGitLabIssue,
-      setLinkedGitLabMR,
-      setLinkedWorkItem,
-      setLinkedTaskSourceContext,
       setSparseEnabled,
       setSparseDirectories,
       setSparseSelectedPresetId,

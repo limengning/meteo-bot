@@ -1,10 +1,8 @@
 import { launchSessionForkInWindow } from '@/components/terminal-pane/session-fork/terminal-agent-session-fork-launch'
 import { translate } from '@/i18n/i18n'
-import { startFixChecksAgent } from '@/lib/source-control/checks/fix-checks-agent-launch'
 import { openRunChat } from '@/components/automations/runs/automation-run-workspace-action'
 import { resumeAiVaultSessionInNewChat } from '@/lib/agent-session/resume/history/ai-vault-session-resume-in-chat-launch'
 import { activateAndRevealWorkspace } from '@/lib/workspace/activation/worktree-activation'
-import { launchWorkItemDirectFromCrossWindowPayload } from '@/lib/workspace/creation/work-item/launch-work-item-direct-cross-window'
 import { launchCreatedWorktreeFromCrossWindowPayload } from '@/lib/workspace/creation/worktree-creation-flow-launch'
 import {
   isWorkspaceOwnedByThisWindow,
@@ -50,16 +48,8 @@ async function executeOwnerWindowAgentLaunch(
     case 'foreground': {
       const payload = request.payload
       if (payload.action === 'fix-checks') {
-        return {
-          ok: await startFixChecksAgent({
-            worktreeId,
-            ownerHostId: hostId,
-            requestId: request.requestId,
-            repoId: payload.repoId,
-            basePrompt: payload.basePrompt,
-            launchSource: 'task_page'
-          })
-        }
+        // The checks review surface is gone; the shared wire format still names it.
+        return { ok: false, message: 'Checks review is no longer available.' }
       }
       if (payload.action === 'resume') {
         void resumeAiVaultSessionInNewChat(
@@ -81,12 +71,8 @@ async function executeOwnerWindowAgentLaunch(
       return { ok: true }
     }
     case 'work-item-direct':
-      return launchWorkItemDirectFromCrossWindowPayload(
-        request.requestId,
-        worktreeId,
-        hostId,
-        request.payload
-      )
+      // Work items are gone; the shared wire format still names the launch kind.
+      return { ok: false, message: 'Work-item launches are no longer available.' }
     case 'session-fork': {
       const { accepted } = launchSessionForkInWindow({
         requestId: request.requestId,

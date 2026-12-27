@@ -12,7 +12,6 @@ import {
   BACKEND_RUNTIME_CLEANUP_CONNECTION_METHOD,
   BACKEND_RUNTIME_CORE_IPC_HOST_METHOD,
   BACKEND_RUNTIME_CORE_IPC_INVOKE_METHOD,
-  BACKEND_RUNTIME_JIRA_IMAGE_METHOD,
   BACKEND_RUNTIME_STREAM_EVENT_METHOD,
   BACKEND_RUNTIME_SUBSCRIBE_METHOD,
   BACKEND_RUNTIME_TERMINAL_INVOKE_METHOD,
@@ -49,7 +48,6 @@ import { createBackendCoreIpcHost } from './backend-core-ipc-host'
 import { installBackendAgentStatusPublisher } from './backend-core-ipc-registration'
 import { registerBackendIpcRows } from './backend-ipc-rows'
 import { sendBackendHostPush } from './backend-window-broadcast'
-import { installBackendJiraBridge, readBackendJiraImage } from './backend-jira-bridge'
 import { BACKEND_RUNTIME_MEDIA_PREVIEW_METHOD } from '../media/backend-media-preview-reader'
 import { createBackendTerminalIpcHost } from './backend-terminal-ipc-host'
 import { prepareDesktopBackendSecrets } from './desktop-backend-secret-store'
@@ -167,7 +165,6 @@ export async function startDesktopBackendRuntimeHost(args: {
   void notifyHost({ op: 'profileSaveDelay', delayed: profileSaveDelayed })
   setNetworkProxySettingsSource(() => store.getSettings())
   registerCleanup(() => setNetworkProxySettingsSource(null))
-  registerCleanup(installBackendJiraBridge(control, abortSignal))
   terminalIpcHost.attachRuntime(runtime)
   const previews = new BackendTerminalPreview(runtime)
   registerCleanup(() => previews.dispose())
@@ -212,9 +209,6 @@ export async function startDesktopBackendRuntimeHost(args: {
         const notify = BackendRuntimeControlNotifyParamsSchema.parse(params)
         coreIpcHost.notify(notify)
         return null
-      }
-      if (method === BACKEND_RUNTIME_JIRA_IMAGE_METHOD) {
-        return readBackendJiraImage(params, signal)
       }
       if (method === BACKEND_RUNTIME_MEDIA_PREVIEW_METHOD) {
         const { readBackendMediaPreviewRange } =

@@ -27,7 +27,6 @@ import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
 import {
   buildHeldFileWorktreeIds,
   collectWorktreePrItemRefs,
-  hasOpenOrUnverifiedReviewHold,
   normalizePathForContainment
 } from './scan/workspace-cleanup-bot-holds'
 import { readBotItemsCleanupHolds } from './scan/workspace-cleanup-bot-item-holds'
@@ -217,108 +216,6 @@ describe('bot worktree auto-cleanup mandatory safety invariants', () => {
         NOW
       )
     ).toEqual({ action: 'keep', cause: 'bot-storage-unverified', reason: 'merged' })
-  })
-
-  it('Safety #3: holds same-number cross-repo review attachments identified by repoId or taskSourceContext even without URL', () => {
-    const repo: Repo = {
-      id: 'repo-1',
-      path: '/tmp/repo-1',
-      displayName: 'repo-1',
-      badgeColor: '#000',
-      addedAt: 0
-    }
-    const prCache = { 'repo-1::bot/pr-42': { data: makePR() } }
-
-    expect(
-      hasOpenOrUnverifiedReviewHold({
-        repo,
-        prCache,
-        worktree: {
-          branch: 'refs/heads/bot/pr-42',
-          linkedPR: 42,
-          linkedItems: [{ provider: 'github', type: 'pr', number: 42, repoId: 'repo-1' }]
-        }
-      })
-    ).toBe(false)
-
-    expect(
-      hasOpenOrUnverifiedReviewHold({
-        repo,
-        prCache,
-        worktree: {
-          branch: 'refs/heads/bot/pr-42',
-          linkedPR: 42,
-          linkedItems: [{ provider: 'github', type: 'pr', number: 42, repoId: 'repo-other' }]
-        }
-      })
-    ).toBe(true)
-
-    expect(
-      hasOpenOrUnverifiedReviewHold({
-        repo,
-        prCache,
-        worktree: {
-          branch: 'refs/heads/bot/pr-42',
-          linkedPR: 42,
-          linkedItems: [
-            {
-              provider: 'github',
-              type: 'pr',
-              number: 42,
-              taskSourceContext: {
-                kind: 'task-source',
-                provider: 'github',
-                projectId: 'proj-other',
-                hostId: 'local',
-                providerIdentity: {
-                  provider: 'github',
-                  host: 'github.com',
-                  owner: 'other-org',
-                  repo: 'other-repo'
-                }
-              }
-            }
-          ]
-        }
-      })
-    ).toBe(true)
-
-    expect(
-      hasOpenOrUnverifiedReviewHold({
-        repo,
-        prCache,
-        worktree: {
-          branch: 'refs/heads/bot/pr-42',
-          linkedPR: 42,
-          linkedItems: [
-            {
-              provider: 'github',
-              type: 'pr',
-              number: 42,
-              taskSourceContext: {
-                kind: 'task-source',
-                provider: 'github',
-                projectId: 'proj-other',
-                hostId: 'local',
-                repoId: 'repo-other'
-              }
-            }
-          ]
-        }
-      })
-    ).toBe(true)
-
-    expect(
-      hasOpenOrUnverifiedReviewHold({
-        repo,
-        prCache,
-        worktree: {
-          branch: 'refs/heads/bot/pr-42',
-          linkedPR: 42,
-          linkedItems: [{ provider: 'gitlab', type: 'mr', number: 42 }]
-        }
-      })
-    ).toBe(true)
   })
 
   it('Safety #4: unfinished bot automations block general merged cleanup even with no live agent row', async () => {

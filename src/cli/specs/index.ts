@@ -17,7 +17,6 @@ import { ENVIRONMENT_COMMAND_SPECS } from './environment'
 import { MANAGED_SERVER_COMMAND_SPECS } from './managed-server'
 import { AGENT_HOOK_COMMAND_SPECS } from './agent-hooks'
 import { AGENT_LAUNCH_COMMAND_SPECS } from './agent-launch'
-import { SLACK_COMMAND_SPECS } from './slack'
 import { DISCORD_COMMAND_SPECS } from './discord'
 import { LARK_COMMAND_SPECS } from './lark'
 import { TELEGRAM_COMMAND_SPECS } from './telegram'
@@ -35,17 +34,13 @@ import { AGENT_CONVERSATION_COMMAND_SPECS } from './agent-conversations'
 import { DIAGNOSTICS_COMMAND_SPECS } from './diagnostics'
 import { SPEECH_COMMAND_SPECS } from './speech'
 import { TERMINAL_DAEMON_COMMAND_SPECS } from './terminal-daemon'
-import { EMULATOR_COMMAND_SPECS } from './emulator'
 import { INTROSPECTION_COMMAND_SPECS } from './introspection'
-import { JIRA_COMMAND_SPECS } from './jira'
-import { LINEAR_COMMAND_SPECS } from './linear'
 import { VM_COMMAND_SPECS } from './vm'
 import { VM_ENV_COMMAND_SPECS } from './vm-env'
 import { SKILL_COMMAND_SPECS } from './skills'
 import { ARTIFACT_COMMAND_SPECS } from './artifacts'
 import { SEARCH_COMMAND_SPECS } from './search'
 import { PROFILE_STATE_COMMAND_SPECS } from './profile-state'
-import { REFERENCE_COMMAND_SPECS } from './reference'
 import { PORTS_COMMAND_SPECS } from './ports'
 import { PLUGIN_AUTHORING_COMMAND_SPECS } from './plugin'
 import { PLUGIN_RUNTIME_COMMAND_SPECS } from './plugin-runtime'
@@ -58,7 +53,6 @@ import { WINDOW_COMMAND_SPECS } from './window'
 
 export const COMMAND_SPECS: CommandSpec[] = [
   ...CORE_COMMAND_SPECS,
-  ...REFERENCE_COMMAND_SPECS,
   ...ARTIFACT_COMMAND_SPECS,
   ...ACCOUNT_COMMAND_SPECS,
   ...AUTH_COMMAND_SPECS,
@@ -77,7 +71,6 @@ export const COMMAND_SPECS: CommandSpec[] = [
   ...AGENT_LAUNCH_COMMAND_SPECS,
   ...AGENT_CONVERSATION_COMMAND_SPECS,
   ...CHAT_COMMAND_SPECS,
-  ...SLACK_COMMAND_SPECS,
   ...DISCORD_COMMAND_SPECS,
   ...LARK_COMMAND_SPECS,
   ...TELEGRAM_COMMAND_SPECS,
@@ -97,11 +90,8 @@ export const COMMAND_SPECS: CommandSpec[] = [
   ...INTROSPECTION_COMMAND_SPECS,
   ...ENVIRONMENT_COMMAND_SPECS,
   ...MANAGED_SERVER_COMMAND_SPECS,
-  ...JIRA_COMMAND_SPECS,
-  ...LINEAR_COMMAND_SPECS,
   ...VM_COMMAND_SPECS,
   ...VM_ENV_COMMAND_SPECS,
-  ...EMULATOR_COMMAND_SPECS,
   ...SKILL_COMMAND_SPECS,
   ...SEARCH_COMMAND_SPECS,
   ...PROFILE_STATE_COMMAND_SPECS,

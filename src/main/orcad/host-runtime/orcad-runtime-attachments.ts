@@ -55,15 +55,6 @@ export async function attachOrcadRuntimeServices(args: {
     await import('../../ipc/worktrees/listing/lazy-folder-repo-git-upgrade')
   startLazyFolderRepoGitUpgradeWatch(store, null)
   registerCleanup(stopLazyFolderRepoGitUpgradeWatch)
-  const { wireGitHubIssueLinkTitleFill } =
-    await import('../../github/workspace-links/github-issue-link-title-wiring')
-  registerCleanup(wireGitHubIssueLinkTitleFill(store, runtime))
-  // No renderer writes this host's PR cache; served reads fill it for worktree.ps and cleanup (#50758).
-  const { installHostPRCache } =
-    await import('../../github/pull-requests/refresh/host-pr-cache-backfill')
-  installHostPRCache(store, runtime)
-  const { installOrcadEmulatorBridge } = await import('./orcad-emulator-bridge')
-  installOrcadEmulatorBridge(runtime, registerCleanup)
   const relay = await installOrcadRelayAndAccount(runtime, registerCleanup)
   const { configureSharedCloudServices } = await import('../../backend/shared-runtime-construction')
   configureSharedCloudServices(runtime, {

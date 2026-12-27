@@ -20,8 +20,6 @@ function fakeGit(remotes: Record<string, string>): { execGit: GitRemoteExec; cal
   return { execGit, calls }
 }
 
-const notAuthenticated = async (): Promise<boolean> => false
-
 function addedRemote(calls: string[][]): string[] | undefined {
   return calls.find((args) => args[0] === 'remote' && args[1] === 'add')
 }
@@ -40,8 +38,7 @@ describe('prepareWorktreePushTargetWithExec fork remote hosts', () => {
         branchName: 'feature',
         remoteUrl: 'https://ghe.example.com/fork/app.git'
       },
-      () => false,
-      notAuthenticated
+      () => false
     )
     expect(addedRemote(calls)?.at(-1)).toBe('https://ghe.example.com/fork/app.git')
   })
@@ -57,8 +54,7 @@ describe('prepareWorktreePushTargetWithExec fork remote hosts', () => {
           branchName: 'feature',
           remoteUrl: 'https://attacker.example.net/fork/app.git'
         },
-        () => false,
-        notAuthenticated
+        () => false
       )
     ).rejects.toThrow('Invalid PR push target remote URL.')
     expect(addedRemote(calls)).toBeUndefined()

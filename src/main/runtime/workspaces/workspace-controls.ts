@@ -4,7 +4,6 @@ import { RuntimeWorkspaceArchive } from './archive/runtime-workspace-archive'
 import type { RuntimeWorktreeRemovalTarget } from './catalog/runtime-worktree-selection'
 import { RuntimeProvisionedWorkspaceAdoption } from './creation/runtime-provisioned-workspace-adoption'
 import { ManagedWorktreeMetadataUpdates } from './metadata/managed-worktree-metadata-updates'
-import { RuntimeWorktreeReviewBase } from './metadata/runtime-worktree-review-base'
 import type { RuntimeWorkspacesDeps } from './runtime-workspaces-contract'
 import { ManagedWorktreeActivation } from './startup/managed-worktree-activation'
 import { ProvisionedTabLayout } from './startup/provisioned-tab-layout'
@@ -22,7 +21,6 @@ export type WorkspaceControls = {
   activation: ManagedWorktreeActivation
   provisionedTabs: ProvisionedTabLayout
   metadataUpdates: ManagedWorktreeMetadataUpdates
-  reviewBase: RuntimeWorktreeReviewBase
   provisionedAdoption: RuntimeProvisionedWorkspaceAdoption
   workspaceArchive: RuntimeWorkspaceArchive
 }
@@ -35,10 +33,6 @@ export function createWorkspaceControls(
     activation: createActivation(deps, actions),
     provisionedTabs: createProvisionedTabs(deps),
     metadataUpdates: createMetadataUpdates(deps),
-    reviewBase: new RuntimeWorktreeReviewBase({
-      getStore: () => deps.host.store,
-      resolveRepoSelector: (selector) => deps.catalog.resolveRepoSelector(selector)
-    }),
     provisionedAdoption: createProvisionedAdoption(deps),
     workspaceArchive: createWorkspaceArchive(deps, actions)
   }

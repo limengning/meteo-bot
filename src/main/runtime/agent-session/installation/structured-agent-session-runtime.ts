@@ -1,6 +1,5 @@
 // Install lazily after Electron finalizes the profile path; runtimes without structured requests need no store. Journal-open failures install a refusal.
 
-import { stopPRWatchRuntime, withPRWatchRecovery } from '../lifecycle/pr-watch-runtime'
 import { isHostShuttingDown } from '../../../host/host-shutdown-state'
 import type { AgentSessionResumeTrigger } from '../../../../shared/agent-session/lifecycle/resume/agent-session-resume-marker'
 import {
@@ -189,7 +188,6 @@ export function stopStructuredAgentSessionRuntime(options?: {
 }
 
 async function finishStop(trigger: AgentSessionResumeTrigger): Promise<void> {
-  stopPRWatchRuntime()
   const pending = installing
   installingAttempt?.controller.abort()
   installing = null
@@ -265,15 +263,14 @@ async function install(
   // The store launch admission may already have opened; a failed install leaves it to that slot.
   const { stateDirectory, resolveAgentFullAccess } = deps
   attempt.stage = 'opening chat record store'
-  const recordStorePromise = openAgentSessionRecordStoreOnce(
-    withPRWatchRecovery({
-      stateDirectory,
-      legacySessionTabIds: deps.legacySessionTabIds ?? [],
-      teammateHomeBots: deps.teammateHomeBots,
-      hostId: deps.hostId,
-      logger
-    })
-  )
+  const recordStorePromise = openAgentSessionRecordStoreOnce({
+    stateDirectory,
+    legacySessionTabIds: deps.legacySessionTabIds ?? [],
+    teammateHomeBots: deps.teammateHomeBots,
+    hostId: deps.hostId,
+    logger,
+    onMaintenanceTick: () => {}
+  })
   // Overlap independent I/O and module loading with cold record-store/worker startup.
   const { signal } = attempt.controller
   const visualsMigration = migrateLegacyNativeChatVisualsFolders(stateDirectory, logger, signal)

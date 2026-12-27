@@ -2,35 +2,6 @@ import type { BotTemplate } from '../create/bot-templates'
 
 export const BOT_TEMPLATES_OPS: readonly BotTemplate[] = [
   {
-    id: 'incident-notes',
-    category: 'ops',
-    name: 'Incident notes',
-    line: 'Keeps a timeline in an incident channel and drafts the write-up.',
-    firstChat:
-      'Follows the incident channel you pick and its threads, keeps a timestamped timeline, and drafts a blameless write-up when it’s over.',
-    mascot: 'H2',
-    watches: 'The incident channel you pick, and its threads',
-    does: 'Keeps a timestamped timeline, then drafts a blameless write-up.',
-    reports: 'Here, during and after an incident',
-    connectors: ['slack'],
-    schedules: [],
-    events: [
-      {
-        id: 'incident-posted',
-        name: 'When someone posts in an incident channel: add it to the timeline',
-        source: 'slack',
-        event: 'message',
-        prompt:
-          'Someone posted in the incident channel. Add what matters to the timeline with the incident-timeline skill, and read the thread it starts too. Post only when the timeline changes.'
-      }
-    ],
-    skills: ['incident-timeline'],
-    example: [
-      '14:02 alert fired; 14:09 rollback started; 14:21 errors back to normal.',
-      'Write-up draft ready.'
-    ]
-  },
-  {
     id: 'oncall-handoff',
     category: 'ops',
     name: 'On-call handoff',
@@ -38,10 +9,10 @@ export const BOT_TEMPLATES_OPS: readonly BotTemplate[] = [
     firstChat:
       'Reads your alert channel and incident issues from the past week and writes the handoff.',
     mascot: 'B1',
-    watches: 'Your alert channel and incident issues',
+    watches: 'Your alert channel and follow-ups',
     does: 'Summarizes the week’s alerts and incidents, and lists open follow-ups.',
     reports: 'Here, Fridays at 4 PM',
-    connectors: ['slack', 'linear'],
+    connectors: [],
     schedules: [
       {
         id: 'weekly-handoff',
@@ -54,7 +25,7 @@ export const BOT_TEMPLATES_OPS: readonly BotTemplate[] = [
     ],
     events: [],
     skills: ['incident-timeline'],
-    needsSetup: 'No paging-tool connector: it reads alerts only where they’re posted in Slack.',
+    needsSetup: 'No paging-tool connector: it reads alerts only where they’re posted.',
     example: [
       '12 alerts, 2 incidents. Disk alert on cell-3 fired 5 times.',
       '3 follow-ups still open.'
@@ -69,12 +40,12 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     name: 'Replies you owe',
     line: 'Reminds you of replies you still owe.',
     firstChat:
-      'Finds questions to you with no reply, and things you said you’d do, in Slack threads and issue comments.',
+      'Finds questions to you with no reply, and things you said you’d do, in the threads you hand it.',
     mascot: 'E1',
-    watches: 'Slack threads and Linear comments',
+    watches: 'The threads you hand it',
     does: 'Finds questions to you with no reply, and things you said you’d do.',
     reports: 'Here, daily at 4 PM',
-    connectors: ['slack', 'linear'],
+    connectors: [],
     schedules: [
       {
         id: 'daily-owed',
@@ -82,7 +53,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
         what: 'What you still owe',
         rrule: '0 16 * * *',
         prompt:
-          'Find questions to my owner with no reply, and things my owner said they’d do, in Slack threads and Linear comments. Oldest first, with links.'
+          'Find questions to my owner with no reply, and things my owner said they’d do, in the threads you hand it. Oldest first, with links.'
       }
     ],
     events: [],
@@ -103,7 +74,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     watches: 'Your workspaces, pull requests and issues',
     does: 'Writes yesterday’s notes and today’s plan.',
     reports: 'Here, weekdays at 9 AM',
-    connectors: ['github', 'linear'],
+    connectors: [],
     schedules: [
       {
         id: 'daily-notes',
@@ -168,7 +139,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     watches: 'Your calendar',
     does: 'Before each meeting, lists the issues, pull requests and docs it is about.',
     reports: 'Here, before each meeting',
-    connectors: ['google', 'github', 'linear'],
+    connectors: ['google'],
     schedules: [],
     events: [
       {

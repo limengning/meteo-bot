@@ -62,8 +62,6 @@ export class RuntimeGitCommands {
   readonly completeRuntimeGitMerge: RuntimeGitSyncCommands['completeRuntimeGitMerge']
   readonly generateRuntimeCommitMessage: RuntimeGitGenerationCommands['generateRuntimeCommitMessage']
   readonly cancelRuntimeGenerateCommitMessage: RuntimeGitGenerationCommands['cancelRuntimeGenerateCommitMessage']
-  readonly generateRuntimePullRequestFields: RuntimeGitGenerationCommands['generateRuntimePullRequestFields']
-  readonly cancelRuntimeGeneratePullRequestFields: RuntimeGitGenerationCommands['cancelRuntimeGeneratePullRequestFields']
   readonly discoverRuntimeCommitMessageModels: RuntimeGitGenerationCommands['discoverRuntimeCommitMessageModels']
   readonly stageRuntimeGitPath: RuntimeGitStagingCommands['stageRuntimeGitPath']
   readonly resolveRuntimeGitConflict: RuntimeGitStagingCommands['resolveRuntimeGitConflict']
@@ -175,10 +173,6 @@ export class RuntimeGitCommands {
       (await getGeneration()).generateRuntimeCommitMessage(...args)
     this.cancelRuntimeGenerateCommitMessage = async (...args) =>
       (await getGeneration()).cancelRuntimeGenerateCommitMessage(...args)
-    this.generateRuntimePullRequestFields = async (...args) =>
-      (await getGeneration()).generateRuntimePullRequestFields(...args)
-    this.cancelRuntimeGeneratePullRequestFields = async (...args) =>
-      (await getGeneration()).cancelRuntimeGeneratePullRequestFields(...args)
     this.discoverRuntimeCommitMessageModels = async (...args) =>
       (await getGeneration()).discoverRuntimeCommitMessageModels(...args)
 

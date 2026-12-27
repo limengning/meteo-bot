@@ -16,7 +16,6 @@ import {
 import { startWslHostAndReloadProjects } from '@/runtime/hosts/wsl/wsl-host-user-start'
 import { useErrorBesideWslBridgeOfflineStrip } from '@/components/wsl-move/wsl-bridge-offline-strip-shown'
 import { paneHostConnectTarget } from './pane-host-connect-target'
-import { findWorktreeById } from '@/store/github/refresh/worktree-refresh'
 import { parseWslUncPath } from '../../../../../shared/file-access/wsl-paths'
 
 const TerminalSearch = lazy(() => import('@/components/terminal-pane/search/TerminalSearch'))
@@ -120,9 +119,13 @@ export function TerminalPaneLazyOverlays({
   const errorWorktreeId = visibleTerminalError ? tabSurface.worktreeId : null
   const wslBridgeDistro = useAppStoreFieldsWhen(
     Boolean(errorWorktreeId),
-    ['activeWorktreeId', 'activeWorkspaceExecutionHostId', 'repos', 'worktreesByRepo'],
+    ['worktreesByRepo'],
     (state) => {
-      const worktree = errorWorktreeId ? findWorktreeById(state, errorWorktreeId) : null
+      const worktree = errorWorktreeId
+        ? (Object.values(state.worktreesByRepo)
+            .flat()
+            .find((candidate) => candidate.id === errorWorktreeId) ?? null)
+        : null
       return worktree ? (parseWslUncPath(worktree.path)?.distro ?? null) : null
     },
     null

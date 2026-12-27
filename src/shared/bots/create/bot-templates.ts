@@ -6,7 +6,6 @@ import type { BotMascotId } from '../../bot-avatar'
 import { BOT_CREATED_KICKOFF } from '../../bot-created-kickoff'
 import type { BotPackageConnector } from '../sharing/bot-package'
 import { BOT_SHARED_SETUP_FILE } from '../sharing/bot-shared-from'
-import { BOT_TEMPLATES_CODING } from '../bot-template-catalog/coding'
 import { BOT_TEMPLATES_OPS, BOT_TEMPLATES_PERSONAL } from '../bot-template-catalog/ops-personal'
 import { BOT_TEMPLATES_PLANNING } from '../bot-template-catalog/planning'
 import { BOT_TEMPLATES_RELEASES } from '../bot-template-catalog/releases'
@@ -93,15 +92,11 @@ export type BotTemplate = {
 
 /** Connector names as product names; never translated. */
 export const BOT_CONNECTOR_NAMES: Record<BotPackageConnector, string> = {
-  github: 'GitHub',
-  slack: 'Slack',
-  linear: 'Linear',
   google: 'Google',
   composio: 'Apps'
 }
 
 export const BOT_TEMPLATES: readonly BotTemplate[] = [
-  ...BOT_TEMPLATES_CODING,
   ...BOT_TEMPLATES_RELEASES,
   ...BOT_TEMPLATES_SUPPORT,
   ...BOT_TEMPLATES_PLANNING,

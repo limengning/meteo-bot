@@ -5,7 +5,6 @@ import type { OrcaRuntimeService } from '../orca-runtime'
 import type { RuntimeParts } from '../parts/runtime-part-list'
 import { installRuntimeRepositoryCommandSurface } from '../repositories/runtime-repository-command-surface'
 import { installRuntimeFileCommandSurface } from './runtime-file-command-surface'
-import { installRuntimeReviewCommandSurface } from './runtime-review-command-surface'
 import { installRuntimeServiceCommandSurface } from './runtime-service-command-surface'
 
 /** Gives the service the commands that a part's controllers hold, each under its own name. */
@@ -18,11 +17,8 @@ export function installCommandSurfaces(
   installRuntimeRepositoryCommandSurface(service, {
     repositories: projects.repositories,
     projectGroups: projects.projectGroups,
-    reviews: commands.reviews,
-    repositoryHooks: commands.repositoryHooks,
-    repositoryIssueCommand: commands.repositoryIssueCommand
+    repositoryHooks: commands.repositoryHooks
   })
-  installRuntimeReviewCommandSurface(service, commands.reviews)
   installRuntimeServiceCommandSurface(service, {
     aiVault: commands.aiVault,
     sessionSearchSettings: new RuntimeSessionSearchSettingsController(

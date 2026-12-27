@@ -14,13 +14,7 @@ import { getPresentStringFlag, getRequiredStringFlag } from '../arguments/flags'
 import type { CommandHandler, HandlerContext } from '../dispatch/dispatch'
 import { printResult } from '../output/command-result-output'
 import { RuntimeClientError } from '../runtime/connection/types'
-import {
-  localFile,
-  newPostId,
-  saveDownload,
-  uploadArgs,
-  uploadFile
-} from '../slack/slack-action-files'
+import { localFile, newPostId, saveDownload, uploadArgs, uploadFile } from './chat-app-files'
 import { coreChatActionArgs, readMessageText, type CoreNonAttachVerb } from './chat-app-args'
 import {
   formatCoreActionResult,

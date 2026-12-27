@@ -179,10 +179,8 @@ function createProjectTerminalStop({
       stopTerminalsForWorktree: (selector, options) =>
         stops.stopTerminalsForWorktree(selector, options),
       getBrowserPages: () => getRuntimeBrowserPageRegistry(host.key),
-      listEdgeSessionWorktreeIds: () => [
-        ...browser.edgeCommands.emulatorWorktreeIds(),
-        ...(browser.agentBrowserBridge?.tabWorktreeIds?.() ?? []).map((id) => id ?? '')
-      ],
+      listEdgeSessionWorktreeIds: () =>
+        (browser.agentBrowserBridge?.tabWorktreeIds?.() ?? []).map((id) => id ?? ''),
       releaseRemovedWorktreeHostSessions: (id, entryPoint) =>
         browser.releaseRemovedWorktreeHostSessions(id, entryPoint),
       chatTabs: host.service

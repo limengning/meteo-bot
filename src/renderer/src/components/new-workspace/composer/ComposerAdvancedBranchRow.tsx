@@ -1,6 +1,5 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { useTranslate } from '@/i18n/use-translate'
-import type { SmartWorkspaceNameSelection } from '@/lib/workspace/creation/smart-workspace-name-field-model'
 import {
   PROPERTY_INPUT_CLASS,
   PROPERTY_KEY_CLASS,
@@ -14,19 +13,12 @@ export function ComposerAdvancedBranchRow({
   onValueChange
 }: {
   inputId: string
-  sourceKind: SmartWorkspaceNameSelection['kind'] | undefined
+  sourceKind?: string
   value: string | undefined
   onValueChange: (value: string | undefined) => void
 }): React.JSX.Element | null {
   const t = useTranslate()
-  const [focused, setFocused] = useState(false)
-  const [shownForJira, setShownForJira] = useState(false)
-  // Why: a Jira URL can link while a branch is being typed; hiding the row on blur would then shift the dialog under the next click.
-  const keptForJira = sourceKind === 'jira' && (shownForJira || focused || Boolean(value))
-  if (shownForJira !== keptForJira) {
-    setShownForJira(keptForJira)
-  }
-  if (sourceKind && sourceKind !== 'branch' && !keptForJira) {
+  if (sourceKind && sourceKind !== 'branch') {
     return null
   }
   return (
@@ -40,8 +32,6 @@ export function ComposerAdvancedBranchRow({
           type="text"
           value={value ?? ''}
           onChange={(event) => onValueChange(event.target.value)}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
           placeholder={t('auto.components.NewWorkspaceComposerCard.branchAuto', 'Auto')}
           className={PROPERTY_INPUT_CLASS}
         />

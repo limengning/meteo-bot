@@ -1,16 +1,13 @@
 import type { EditorSlice } from '../types/editor-slice'
 import { translate } from '@/i18n/i18n'
-import { checkRunDetailsReadError } from '@/store/github/checks/check-run-details-read-error'
 import {
   buildCheckRunDetailsTabId,
-  createCheckRunDetailsRequestId,
   getCheckRunDetailsTabLabel,
   isSameGitHubRepository,
   type CheckRunDetailsTabPatch
 } from '@/store/slices/editor/checks/check-run-details-tab'
 import { isSameGitLabProjectRef } from '../../../../../../shared/gitlab/gitlab-project-ref'
 import type { OpenCheckRunDetailsState } from '../../../../../../shared/editor/views/editor-tab-view-types'
-import { forgeOwnerHostIdForWorkspace } from '@/runtime/source-control/forge/forge-credential-target'
 import type { OpenFile } from '../types/open-file'
 import { openWorkspaceEditorItem } from '../tabs/workspace-editor-item'
 import { reconcileCheckDetailsReadingCache } from '@/lib/editor/view-state/check-details-reading-cache'
@@ -224,87 +221,22 @@ export function createCheckRunDetailsActions(
       patchCheckRunDetailsTab(id, contextKey, check, state)
     },
 
-    reloadOpenCheckRunDetailsTab: async (fileId, options) => {
+    // The GitHub/GitLab checks fetches are retired; a stale tab only ever reports no details.
+    reloadOpenCheckRunDetailsTab: async (fileId) => {
       const target = captureCheckRunReload(get(), fileId)
       if (!target) {
         return
       }
-      const { checkRunDetails, owner } = target
+      const { checkRunDetails } = target
       const { contextKey, check } = checkRunDetails
-      const requestId = createCheckRunDetailsRequestId()
-      const patch = (next: CheckRunDetailsTabPatch): void => {
-        const current = get().openFiles.find(
-          (candidate) => candidate.id === fileId
-        )?.checkRunDetails
-        const details =
-          next.details ?? (current?.contextKey === contextKey ? current.details : null)
-        // Why: the active host can differ from the tab's owner, so patch this tab rather than re-deriving its id.
-        patchCheckRunDetailsTab(fileId, contextKey, check, {
-          ...next,
-          details,
-          requestId
-        })
-      }
-      const worktree = owner?.worktree
-      const repo = owner?.repo
-      if (!repo?.path) {
-        patch({
-          details: checkRunDetails.details,
-          loading: false,
-          error: translate(
-            'auto.store.slices.editor.checkRunDetailsRepoUnavailable',
-            'Repository details are unavailable for this check.'
-          )
-        })
-        return
-      }
-      if (checkRunDetails.loading) {
-        return
-      }
-      patch({ details: checkRunDetails.details, loading: true, error: null })
-      try {
-        const repoOwnerExecutionHostId = forgeOwnerHostIdForWorkspace(repo, worktree)
-        // GitLab jobs require GitLab trace; GitHub check-runs returns null and blanks the refreshed tab.
-        const details = check.gitlabJobId
-          ? await import('@/runtime/repository-gitlab/gitlab-job-trace-client').then(
-              ({ loadGitLabJobLogDetails }) =>
-                loadGitLabJobLogDetails({
-                  repoPath: repo.path,
-                  repoId: repo.id,
-                  repoOwnerExecutionHostId,
-                  check,
-                  // Why: a fork MR's job lives in the source project, not the repo's own.
-                  projectRef: checkRunDetails.gitlabProjectRef ?? null
-                })
-            )
-          : await get().fetchPRCheckDetails(
-              repo.path,
-              {
-                checkRunId: check.checkRunId,
-                workflowRunId: check.workflowRunId,
-                checkName: check.name,
-                url: check.url,
-                prRepo: checkRunDetails.githubRepository ?? null
-              },
-              {
-                repoId: repo.id,
-                repoOwnerExecutionHostId,
-                ...(options?.wakeWslDistro ? { wakeWslDistro: true } : {})
-              }
-            )
-        patch({
-          details,
-          loading: false,
-          error: details
-            ? null
-            : translate(
-                'auto.store.slices.editor.checkRunDetailsUnavailable',
-                'No details are available for this check.'
-              )
-        })
-      } catch (error) {
-        patch({ details: null, loading: false, error: checkRunDetailsReadError(error).message })
-      }
+      patchCheckRunDetailsTab(fileId, contextKey, check, {
+        details: checkRunDetails.details,
+        loading: false,
+        error: translate(
+          'auto.store.slices.editor.checkRunDetailsUnavailable',
+          'No details are available for this check.'
+        )
+      })
     }
   }
 }

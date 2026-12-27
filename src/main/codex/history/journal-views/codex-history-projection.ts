@@ -1,9 +1,8 @@
-import { readCodexCappedOutputMeta } from '../../structured/items/codex-item-result-readers'
+import { isCapCut } from '../../../native-chat/agent-session-journal/output/journal-tool-output-cap'
 import {
   utf8Head,
   JOURNAL_RUNNING_PREVIEW_LIMITS
 } from '../../../native-chat/agent-session-journal/item-lifecycle/journal-payload-bounds'
-import { isCapCut } from '../../../native-chat/agent-session-journal/output/journal-tool-output-cap'
 import { journalLifecycleItemMutation } from '../../../native-chat/agent-session-journal/writing/journal-lifecycle-mutation'
 import type { AgentJournalItemIdentity } from '../../../../shared/agent-session/journal/agent-session-journal-identity'
 import { historicalTurnLifecycle } from '../../structured/journal/codex-structured-journal-translation-restore'
@@ -176,37 +175,11 @@ export function codexHistoryMutation(
   attribution: AgentJournalRowAttribution,
   identity: AgentJournalItemIdentity,
   body: AgentJournalItemBody,
-  source?: CodexThreadItem
+  _source?: CodexThreadItem
 ) {
   const mutation = journalLifecycleItemMutation(attribution, identity, body)
   if (body.kind === 'message' && body.role === 'user') {
     mutation.echoOf = null
-  }
-  if (
-    body.kind === 'tool-call' &&
-    body.output?.truncated &&
-    body.input != null &&
-    source?.prActionOutput &&
-    readCodexCappedOutputMeta(source, body.output.head)?.digest === body.output.digest
-  ) {
-    const { urls, updates, omitted } = readRecord(source.prActionOutput)
-    if (
-      (typeof urls === 'string' || urls === null) &&
-      (typeof updates === 'string' || updates === null)
-    ) {
-      mutation.prActionOutput = {
-        urls,
-        updates,
-        ...(omitted === 'github' || omitted === 'gitlab' ? { omitted } : {})
-      }
-    }
-  } else if (
-    body.kind === 'tool-call' &&
-    body.output?.truncated &&
-    (source?.type === 'dynamicToolCall' || body.incompletePrEvidence || !isCapCut(body.output))
-  ) {
-    // A sparse completion may retain a preview. Do not serialize a second copy of it.
-    mutation.prActionOutput = { urls: null, updates: null, preview: true }
   }
   return mutation
 }

@@ -1,14 +1,12 @@
 import type { Automation } from './automations/automation-definition'
 import type { AutomationRun } from './automations/history/automation-run'
 import { hookIdOfRule, type WebhookFilters } from './connector-webhook-contract'
+import type { ConnectorSource } from './connectors/external-conversation-link'
 import { assertAutomationOnce } from './automation-once'
-import { assertTriggerFilters } from './automation-trigger-filters'
-import { assertGitHubFilters, assertWorkflowWait } from './automation-github-triggers'
 import {
   assertGoogleTrigger,
   isGoogleTrigger,
-  type AutomationGoogleTrigger,
-  type GoogleEventSource
+  type AutomationGoogleTrigger
 } from './automation-google-triggers'
 
 /**
@@ -16,50 +14,12 @@ import {
  * fire one, unless its `from` names people; Who can ask gates only asking the bot.
  */
 export const AUTOMATION_EVENT_KINDS = {
-  slack: ['mentioned', 'message', 'reaction'],
-  github: [
-    'issue_opened',
-    'pr_opened',
-    'pr_pushed',
-    'pr_merged',
-    'comment',
-    'review_comment',
-    'review',
-    'mentioned',
-    'review_requested',
-    'assigned',
-    'ci_failed',
-    'ci_passed',
-    'ci_finished',
-    'pr_conflicted',
-    'pr_closed',
-    'pr_ready',
-    'labeled',
-    'issue_closed',
-    'deploy_finished',
-    'security_alert',
-    'workflow_finished'
-  ],
-  linear: ['assigned', 'mentioned', 'issue_created', 'issue_moved'],
   // The automation's own URL; whoever holds its key or signature can call it.
   webhook: ['call'],
   // Checked on the host that holds the Google sign-in; never sent to Orca Cloud.
   gmail: ['new_email'],
   calendar: ['starting_soon']
 } as const
-
-/**
- * The one event a rule's `fromOwner` may take. On GitHub the bot works as its owner, so the owner's
- * other events (pushes, comments, reviews) would start it on its own work. Every pull request opened
- * under the owner's account counts as theirs, their agents' workers' included.
- */
-export const OWN_EVENT_KINDS = [{ source: 'github', event: 'pr_opened' }] as const
-
-export function takesOwnEvents(trigger: { source: string; event: string }): boolean {
-  return OWN_EVENT_KINDS.some(
-    (kind) => kind.source === trigger.source && kind.event === trigger.event
-  )
-}
 
 export type AutomationEventSource = keyof typeof AUTOMATION_EVENT_KINDS
 /** One source's event, as `AUTOMATION_EVENT_KINDS` lists it. */
@@ -83,58 +43,8 @@ export function automationEventKind(source: string, event: string): AutomationEv
   return { source, event } as AutomationEventKind
 }
 
-/** The sources Orca Cloud delivers: a connector app's events. */
-export type ConnectorEventSource = Exclude<AutomationEventSource, 'webhook' | GoogleEventSource>
-
 /** One rule that starts the automation; the filters narrow where it listens. */
-export type AutomationEventTrigger =
-  | AutomationConnectorEventTrigger
-  | AutomationWebhookTrigger
-  | AutomationGoogleTrigger
-
-export function isConnectorSource(source: AutomationEventSource): source is ConnectorEventSource {
-  return source !== 'webhook' && !isGoogleTrigger({ source })
-}
-
-/** A Slack, GitHub or Linear rule: the ones Orca Cloud matches. */
-export function isConnectorTrigger(
-  trigger: AutomationEventTrigger
-): trigger is AutomationConnectorEventTrigger {
-  return !isWebhookTrigger(trigger) && !isGoogleTrigger(trigger)
-}
-
-/** A Slack, GitHub or Linear rule. */
-export type AutomationConnectorEventTrigger = {
-  [Source in ConnectorEventSource]: {
-    /** Stable, so run history and the cloud's copy can name it. */
-    id: string
-    source: Source
-    event: (typeof AUTOMATION_EVENT_KINDS)[Source][number]
-    /** Slack channel ids, GitHub "owner/name" repos or Linear team keys ("ENG"); absent listens wherever the bot hears. */
-    in?: string[]
-    /** Linear only: issues in one of these projects, as refs (linear:<org>:project:<projectId>). */
-    project?: string[]
-    /** Matched case-insensitively against the event's text. */
-    textContains?: string
-    /** github.labeled only: that label, in any case. */
-    label?: string
-    /** github.workflow_finished only: the one GitHub Actions run, by its id, in the repo `in` names. */
-    run?: string
-    /** One PR or issue to follow: "owner/name#482" or "ENG-123". */
-    subject?: string
-    /** Only these people's events, by their id in the source; absent means anyone. */
-    from?: string[]
-    /** Never these people's events, by their id in the source, even when `from` names them. */
-    exceptFrom?: string[]
-    /** A Slack reaction only on a message the bot's owner wrote. */
-    onOwnerMessage?: true
-    /** The owner's own events count too, beside anyone `from` names; with no `from`, only theirs.
-     *  github.pr_opened only (OWN_EVENT_KINDS): the bot works as its owner on GitHub. */
-    fromOwner?: true
-    /** Display names ("#orca", "Nora") by the in, project, subject or people value they name; never matched. */
-    names?: Record<string, string>
-  }
-}[ConnectorEventSource]
+export type AutomationEventTrigger = AutomationWebhookTrigger | AutomationGoogleTrigger
 
 /**
  * The automation's webhook, id webhookRuleId(hookId); at most one per automation. A new one is sent
@@ -203,11 +113,11 @@ export type AutomationRunEvent = {
   /** A Gmail or Calendar event: the account it came on and Orca's ref for the mail or event. */
   google?: { account: string; ref: string }
   /** The cloud conversation the event came in; a run that answers in the thread links to it. */
-  conversation?: { source: AutomationConnectorEventTrigger['source']; externalId: string }
+  conversation?: { source: ConnectorSource; externalId: string }
   /** The chat that already owns that thread, and whom it acts for (null: not recorded, so the owner
    *  only), as the cloud found it; a run may go into it instead of taking the thread. */
   threadOwner?: {
-    conversation: { source: AutomationConnectorEventTrigger['source']; externalId: string }
+    conversation: { source: ConnectorSource; externalId: string }
     actsFor: string | null
   }
 }
@@ -325,15 +235,6 @@ export function assertAutomationEventTriggers(automation: Automation): void {
     }
     if (isGoogleTrigger(trigger)) {
       assertGoogleTrigger(trigger)
-      continue
-    }
-    assertTriggerFilters(trigger)
-    assertGitHubFilters(trigger)
-    assertWorkflowWait(trigger, automation)
-    if (trigger.fromOwner && !takesOwnEvents(trigger)) {
-      throw new Error(
-        `Your own events can start only github.pr_opened, not ${trigger.source}.${trigger.event}.`
-      )
     }
   }
 }

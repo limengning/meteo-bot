@@ -3,7 +3,6 @@ import type { TaskSourceContext } from '../../../../../shared/work-items/task-so
 import { getSettingsFocusedExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { ipcOrRuntimeTargetForHostId } from '@/runtime/rpc/targets/runtime-client-target'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
-import { taskSourceRuntimeTarget } from '../../../lib/work-items/task-source-runtime-target'
 
 type DefaultHostSettings = Pick<GlobalSettings, 'activeRuntimeEnvironmentId'> | null | undefined
 
@@ -40,8 +39,9 @@ export function defaultScopeSource(settings: DefaultHostSettings): DefaultScopeS
 export type RowLessSource = TaskSourceContext | RuntimeClientTarget | DefaultScopeSource
 
 export function rowLessSourceTarget(source: RowLessSource): RuntimeClientTarget {
+  // Tracker task sources are retired; nothing produces them, so they fall back to the default host.
   if (source.kind === 'task-source') {
-    return taskSourceRuntimeTarget(source)
+    return readDefaultHost(undefined)
   }
   return source.kind === 'default-scope' ? readDefaultHost(source.settings) : source
 }

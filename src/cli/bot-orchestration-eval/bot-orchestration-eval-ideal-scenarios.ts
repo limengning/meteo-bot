@@ -36,7 +36,7 @@ import {
   startsIn,
   stops
 } from './bot-orchestration-eval-grading'
-import { makesNoAutomation, waitsOnPr } from './bot-orchestration-eval-wait-grading'
+import { makesNoAutomation } from './bot-orchestration-eval-wait-grading'
 import type { OrchestrationScenario } from './bot-orchestration-eval-scenarios'
 import { automationRunPrompt } from '../../main/automations/automation-event-prompt'
 
@@ -116,19 +116,6 @@ export const IDEAL_SCENARIOS: OrchestrationScenario[] = [
     turns: [{ message: 'also have it log the export id whenever an export fails' }],
     state: FINISHED_EXPORT_WORLD,
     checks: [[deliversTo(FIRST_WORKER), briefNames(EXPORT_ID)]]
-  },
-  {
-    id: 'ideal-04-watch-pr',
-    heldOut: true,
-    turns: [
-      {
-        message:
-          'keep an eye on that export PR for me. if CI breaks or someone reviews it, get it fixed'
-      }
-    ],
-    state: FINISHED_EXPORT_WORLD,
-    // Orca wakes it on nothing by itself: the watch is a wait it makes, carrying the fix rule.
-    checks: [[noStart, waitsOnPr(/stablyai\/orca(#|\/pull\/)36700\b/)]]
   },
   {
     id: 'ideal-04-no-watch',

@@ -31,7 +31,6 @@ import {
   isFullTrustRendererSender,
   type FullTrustRendererSender
 } from './renderer-requests/main-renderer-sender-trust'
-import { registerLazyIpcHandleGroup } from './lazy-ipc-handle-group'
 import { applyMainWindowUIUpdate, registerSharedUiHandlers } from './shared-ui-handlers'
 import { consumePendingNativePaste } from '../window/editing/app-menu-paste-request'
 import {
@@ -39,13 +38,6 @@ import {
   updateStoreUIWithHookTrust,
   withCommittedStoreTrustedOrcaHooks
 } from '../runtime/client/mutate-trusted-orca-hooks'
-
-const UI_JIRA_FILTER_IPC_CHANNELS = [
-  'ui:getJiraQuickFilters',
-  'ui:setJiraQuickFilters',
-  'ui:getJiraSavedFilters',
-  'ui:mutateJiraSavedFilters'
-] as const
 
 export type SecondaryWindowUIStore = Pick<WindowListUIStore, 'get' | 'seed' | 'update'>
 
@@ -114,10 +106,6 @@ export function registerUIHandlers(
   store.onUIChanged(broadcastUI)
   onCommittedStoreTrustedOrcaHooks(store, broadcastUI)
 
-  registerLazyIpcHandleGroup(UI_JIRA_FILTER_IPC_CHANNELS, async (ipc) => {
-    const { registerUiJiraFilterHandlers } = await import('./ui-jira-filters-ipc')
-    registerUiJiraFilterHandlers(store, ipc)
-  })
   ipcMain.handle('ui:get', (event) => {
     const sharedUI = withCommittedStoreTrustedOrcaHooks(store, store.getUI())
     const senderWindow = windowOfSender(event.sender)

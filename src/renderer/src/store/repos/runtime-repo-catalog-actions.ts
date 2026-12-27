@@ -57,7 +57,6 @@ export function createRuntimeRepoCatalogActions(
           fetchRepoCatalogForTarget(
             target,
             get().repos,
-            undefined,
             discoverWorkspaces ? { deferInlineIcons: true } : undefined
           ),
           readRuntimeWorktreeVisibilitySnapshot(environmentId)

@@ -14,7 +14,6 @@ export function useComposerInitialTargetState(groups: Pick<ComposerGroups, 'comp
     eligibleRepos,
     initialProjectGroupId,
     initialRepoId,
-    initialTaskSourceContext,
     initialWorkspaceTarget,
     initialWorkspaceStatus,
     newWorkspaceDraft,
@@ -44,8 +43,7 @@ export function useComposerInitialTargetState(groups: Pick<ComposerGroups, 'comp
     draftProjectId,
     draftHostId,
     draftProjectHostSetupId,
-    initialWorkspaceTarget,
-    initialTaskSourceContext
+    initialWorkspaceTarget
   })
 
   const resolvedInitialWorkspaceStatus = useMemo(

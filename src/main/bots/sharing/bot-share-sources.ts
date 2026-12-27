@@ -2,7 +2,6 @@
 // and the ones that never go out.
 import { readdir, readFile, realpath } from 'node:fs/promises'
 import { basename, relative, sep } from 'node:path'
-import { isConnectorTrigger } from '../../../shared/automation-event-triggers'
 import { isGoogleTrigger } from '../../../shared/automation-google-triggers'
 import type { Automation } from '../../../shared/automations/automation-definition'
 import {
@@ -13,7 +12,7 @@ import {
 } from '../../../shared/bot-avatar'
 import { soulDescription } from '../../../shared/bot-soul'
 import type { BotToolServer } from '../../../shared/bot-tools'
-import { botLinearWorkspaces, botSlackApps, type Bot } from '../../../shared/bot-types'
+import type { Bot } from '../../../shared/bot-types'
 import {
   BOT_PACKAGE_PURPOSE_MAX,
   botPackageResults,
@@ -119,7 +118,7 @@ function readAutomations(
       continue
     }
     for (const trigger of automation.on) {
-      if (!isConnectorTrigger(trigger) && !isGoogleTrigger(trigger)) {
+      if (!isGoogleTrigger(trigger)) {
         leftOut.push({ kind: 'automation', name: automation.name, why: 'webhook' })
         continue
       }
@@ -133,7 +132,7 @@ function readAutomations(
         event: trigger.event,
         ...(textContains ? { textContains } : {}),
         results
-      })
+      } as BotShareable['eventSuggestions'][number])
     }
   }
   return { schedules, eventSuggestions }
@@ -223,24 +222,13 @@ export function deriveConnectors(
   parts: Pick<BotShareable, 'schedules' | 'eventSuggestions'>
 ): BotPackageConnector[] {
   const kinds = new Set<BotPackageConnector>()
-  const connected: [boolean, BotPackageConnector][] = [
-    [botSlackApps(bot).length > 0, 'slack'],
-    [botLinearWorkspaces(bot).length > 0, 'linear'],
-    [bot.github !== null, 'github'],
-    [bot.google === true, 'google']
-  ]
-  for (const [on, kind] of connected) {
-    if (on) {
-      kinds.add(kind)
-    }
-  }
-  for (const { results } of [...parts.schedules, ...parts.eventSuggestions]) {
-    if (results === 'slack-channel' || results === 'linear-issue') {
-      kinds.add(results === 'slack-channel' ? 'slack' : 'linear')
-    }
+  if (bot.google === true) {
+    kinds.add('google')
   }
   for (const { source } of parts.eventSuggestions) {
-    kinds.add(source === 'gmail' || source === 'calendar' ? 'google' : source)
+    if (source === 'gmail' || source === 'calendar') {
+      kinds.add('google')
+    }
   }
   return [...kinds].sort()
 }

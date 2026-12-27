@@ -5,11 +5,7 @@ import {
   cloudEventRules,
   type BotConnectors
 } from '../../../../../shared/bot-event-sources'
-import { CONNECTOR_SOURCE_NAMES } from '../../../../../shared/connectors/external-conversation-link'
-import {
-  hasAutomationSchedule,
-  isConnectorSource
-} from '../../../../../shared/automation-event-triggers'
+import { hasAutomationSchedule } from '../../../../../shared/automation-event-triggers'
 import {
   LOCAL_EXECUTION_HOST_ID,
   type ExecutionHostId
@@ -54,17 +50,7 @@ export function automationWontFire<B extends ListedBot>(
   // The caller's own bot, not the copy carrying the host's word.
   const bot = bots.find((entry) => entry.id === unheard.bot.id) ?? unheard.bot
   // Gmail and Calendar both come through the bot's one Google switch.
-  const names = [
-    ...new Set(
-      sources.flatMap((source) =>
-        isConnectorSource(source)
-          ? [CONNECTOR_SOURCE_NAMES[source]]
-          : source === 'webhook'
-            ? []
-            : ['Google']
-      )
-    )
-  ]
+  const names = [...new Set(sources.flatMap((source) => (source === 'webhook' ? [] : ['Google'])))]
   if (names.length === 0) {
     const label = scheduled
       ? translate(

@@ -4,7 +4,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
-import { observeOffscreenAnimation } from '@/lib/window-activity/offscreen-animation-pause'
 import { getWorktreeStatusLabel } from '@/lib/workspace/activity/worktree-status'
 import type { WorktreeStatus } from '../../../../../../shared/worktree/row-display/worktree-status-rollup'
 import { FilledBellIcon } from '../identity/worktree-card-glyphs'
@@ -13,15 +12,6 @@ import { useWorktreeCardSlotState } from './use-worktree-card-slot-state'
 import { laneStatusWithLineage } from './worktree-card-lineage-lane-status'
 import { getEphemeralVmHostState } from '../../../../../../shared/execution-host/execution-host-health'
 import { getVmStateLabel, VmStateIcon, WorktreeCardVmStateBadge } from './WorktreeCardVmStateBadge'
-import type { WorktreeCardPrDisplay } from '@/lib/workspace/references/worktree-card-pr-display'
-import { ReviewIcon } from '@/components/github/review-status-icon'
-import { getReviewStatusLabel, STALE_REVIEW_SHIMMER } from '../review/worktree-review-presentation'
-import { handleShimmerAnimationStart } from '@/components/ui/shared-animation-clock'
-import type { WorkspaceReviewChecksSummary } from '../../../../../../shared/workspace-attachments/workspace-review-checks'
-import {
-  WorkspaceReviewChecksIndicator,
-  workspaceReviewChecksLabel
-} from '../../workspace-status/presentation/WorkspaceReviewChecksIndicator'
 
 type WorktreeCardStatusSlotProps = {
   worktreeId: string
@@ -37,18 +27,13 @@ type WorktreeCardStatusSlotProps = {
   unreadTooltip: string
   onToggleUnread: React.MouseEventHandler<HTMLButtonElement>
   onPointerDown: React.PointerEventHandler<HTMLButtonElement>
-  prDisplay?: WorktreeCardPrDisplay | null
-  reviewChecks?: WorkspaceReviewChecksSummary
   newCardStyle?: boolean
   hasBranchIdentity?: boolean
   branchIdentityLabel?: string
-  /** The review status is the last known one (its WSL host is off). */
-  reviewStale?: boolean
   className?: string
 }
 
-const QUIET_REVIEW_REPLACEABLE_STATUSES = new Set<WorktreeStatus>(['active', 'done', 'inactive'])
-// Missing provider state cannot prove no review exists; label only the branch identity.
+const QUIET_REPLACEABLE_STATUSES = new Set<WorktreeStatus>(['active', 'done', 'inactive'])
 function getDefaultBranchIdentityLabel(t: Translate = translate): string {
   return t('auto.components.sidebar.WorktreeCardStatusSlot.branchIdentity', 'Branch')
 }
@@ -56,8 +41,8 @@ function getSleepingStatusLabel(t: Translate = translate): string {
   return t('auto.components.sidebar.WorktreeCardStatusSlot.sleeping', 'Sleeping')
 }
 // Offset optically left-heavy branch glyphs to align with centered activity dots.
-const compactReviewAndBranchStatusIconClassName = 'size-[13px] translate-x-px'
-export const branchStatusIconClassName = `${compactReviewAndBranchStatusIconClassName} text-muted-foreground opacity-70 forced-colors:opacity-100`
+const compactBranchStatusIconClassName = 'size-[13px] translate-x-px'
+export const branchStatusIconClassName = `${compactBranchStatusIconClassName} text-muted-foreground opacity-70 forced-colors:opacity-100`
 // The whole sleeping row is dimmed; extra glyph tint would double-dim it.
 const sleepingStatusIconClassName = 'size-[13px] text-muted-foreground'
 // Overlay unread on the glyph's corner without widening the lane; the ring separates it from busy glyphs.
@@ -102,59 +87,32 @@ export function WorktreeCardStatusSlot({
   unreadTooltip,
   onToggleUnread,
   onPointerDown,
-  prDisplay = null,
-  reviewChecks,
   newCardStyle = false,
   hasBranchIdentity = false,
   branchIdentityLabel,
-  reviewStale = false,
   className
 }: WorktreeCardStatusSlotProps): React.JSX.Element | null {
   const t = useTranslate()
-  const collectionChecks = reviewChecks && reviewChecks.total > 1 ? reviewChecks : undefined
-  const isReviewStale = reviewStale || Boolean(collectionChecks?.stale)
   const { activity, isSleeping, vmRuntime, vmWaking } = useWorktreeCardSlotState(worktreeId)
   const status = statusOverride ?? laneStatusWithLineage(activity, lineageStatus)
   const vmState = vmRuntime ? getEphemeralVmHostState(vmRuntime.status, vmWaking) : null
   const vmFailure = vmRuntime?.failure ?? null
   const statusLabel = getWorktreeStatusLabel(status) || status
-  const canShowReviewStatus =
-    newCardStyle &&
-    showStatus &&
-    (prDisplay !== null || Boolean(collectionChecks)) &&
-    QUIET_REVIEW_REPLACEABLE_STATUSES.has(status)
-  // Review outranks sleep: the dimmed row already shows sleep, only the glyph can show the PR.
+  // Review outranks sleep: the dimmed row already shows sleep, only the glyph can show the branch.
   const canShowSleepingStatus =
-    newCardStyle &&
-    showStatus &&
-    isSleeping &&
-    !canShowReviewStatus &&
-    QUIET_REVIEW_REPLACEABLE_STATUSES.has(status)
+    newCardStyle && showStatus && isSleeping && QUIET_REPLACEABLE_STATUSES.has(status)
   const canShowBranchStatus =
     newCardStyle &&
     showStatus &&
     hasBranchIdentity &&
-    prDisplay === null &&
-    !collectionChecks &&
     !canShowSleepingStatus &&
-    QUIET_REVIEW_REPLACEABLE_STATUSES.has(status)
+    QUIET_REPLACEABLE_STATUSES.has(status)
   const passiveStatusLabel = canShowSleepingStatus
     ? getSleepingStatusLabel(t)
-    : canShowReviewStatus && collectionChecks
-      ? workspaceReviewChecksLabel(collectionChecks, t)
-      : canShowReviewStatus && prDisplay
-        ? getReviewStatusLabel(prDisplay, t)
-        : canShowBranchStatus
-          ? (branchIdentityLabel ?? getDefaultBranchIdentityLabel(t))
-          : statusLabel
-  const reviewLabel =
-    isReviewStale && canShowReviewStatus && (collectionChecks || prDisplay)
-      ? `${passiveStatusLabel} · ${t('workspace.links.lastKnownStatus', 'Last known status')}`
-      : passiveStatusLabel
-  const laneLabel =
-    canShowReviewStatus && isSleeping
-      ? `${reviewLabel} · ${getSleepingStatusLabel(t)}`
-      : reviewLabel
+    : canShowBranchStatus
+      ? (branchIdentityLabel ?? getDefaultBranchIdentityLabel(t))
+      : statusLabel
+  const laneLabel = canShowSleepingStatus ? `${passiveStatusLabel}` : passiveStatusLabel
   const hasAlertDot = isUnread || hasHeldBrowserPrompt
   const pendingPromptLabel = t('browserTab.pendingPrompt', 'Page is waiting for a response')
   const statusWithUnread =
@@ -168,35 +126,11 @@ export function WorktreeCardStatusSlot({
   // stays on over working/permission glyphs; the corner ring keeps it legible against them.
   const showPassiveAlert = showStatus && (newCardStyle ? hasAlertDot : hasHeldBrowserPrompt)
   const passiveAlertSizeClassName = newCardStyle ? 'size-5' : 'size-4'
-  const reviewStaleProps = isReviewStale
-    ? { ref: observeOffscreenAnimation, onAnimationStart: handleShimmerAnimationStart }
-    : undefined
-  const reviewStatusIconClassName = cn(
-    compactReviewAndBranchStatusIconClassName,
-    isSleeping && 'contrast-75 saturate-60 forced-colors:filter-none',
-    // Same last-known treatment as the hover card's reference rows.
-    isReviewStale && STALE_REVIEW_SHIMMER
-  )
   const branchStatusIcon = <GitBranch className={branchStatusIconClassName} aria-hidden="true" />
   const sleepingStatusIcon = <Moon className={sleepingStatusIconClassName} aria-hidden="true" />
   const passiveStatus = canShowSleepingStatus ? (
     <span className={cn('inline-flex size-5 items-center justify-center p-0.5', className)}>
       {sleepingStatusIcon}
-      <span className="sr-only">{passiveStatusAnnouncement}</span>
-    </span>
-  ) : canShowReviewStatus && (collectionChecks || prDisplay) ? (
-    <span
-      {...reviewStaleProps}
-      className={cn('inline-flex size-5 items-center justify-center p-0.5', className)}
-    >
-      {collectionChecks ? (
-        <WorkspaceReviewChecksIndicator
-          summary={collectionChecks}
-          className={reviewStatusIconClassName}
-        />
-      ) : prDisplay ? (
-        <ReviewIcon review={prDisplay} className={reviewStatusIconClassName} variant="generic" />
-      ) : null}
       <span className="sr-only">{passiveStatusAnnouncement}</span>
     </span>
   ) : canShowBranchStatus ? (
@@ -304,18 +238,7 @@ export function WorktreeCardStatusSlot({
             aria-label={actionLabel}
           >
             {newCardStyle ? (
-              showStatus && canShowReviewStatus && prDisplay ? (
-                <span
-                  {...reviewStaleProps}
-                  className="inline-flex size-5 items-center justify-center p-0.5"
-                >
-                  <ReviewIcon
-                    review={prDisplay}
-                    className={reviewStatusIconClassName}
-                    variant="generic"
-                  />
-                </span>
-              ) : showStatus && canShowBranchStatus ? (
+              showStatus && canShowBranchStatus ? (
                 <span className="inline-flex size-5 items-center justify-center p-0.5">
                   {branchStatusIcon}
                 </span>

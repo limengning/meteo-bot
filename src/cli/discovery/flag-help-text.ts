@@ -46,13 +46,6 @@ export const FLAG_HELP_TEXT: Record<string, string> = {
   'keep-open': '--keep-open            Stay open after the worker finishes',
   'spec-file': '--spec-file <path|->  Read the spec from a file or stdin',
   id: '--id <id>             Identifier for a target item or permission',
-  issue: '--issue <number|null>  Linked GitHub issue number',
-  'gitlab-issue':
-    '--gitlab-issue <number|url|null> Linked GitLab issue number or URL; null clears on set',
-  'gitlab-mr':
-    '--gitlab-mr <number|url|null> Linked GitLab merge request number or URL; null clears on set',
-  'linear-issue':
-    '--linear-issue <id|url|null> Linked Linear issue identifier or URL; null clears on set',
   json: '--json                 Emit machine-readable JSON',
   key: '--key <key>            Key argument for this command',
   limit: '--limit <n>            Maximum number of rows to return',
@@ -79,7 +72,6 @@ export const FLAG_HELP_TEXT: Record<string, string> = {
   'parent-environment':
     "--parent-environment <environment> Environment holding --parent-worktree: local, or a saved environment id or name (default: the worktree's own)",
   path: '--path <path>          Path argument for the command',
-  pr: '--pr <number|null>     Linked GitHub pull request number; null clears on set',
   prompt: '--prompt <text>        Prompt text for agent-backed commands',
   query: '--query <text>        Search text for matching refs',
   ref: '--ref <ref>            Base ref to persist for the repo',
@@ -121,12 +113,6 @@ export const FLAG_HELP_TEXT: Record<string, string> = {
     '--timezone <tz>       IANA timezone its times are in on every host (default: host clock)',
   enabled: '--enabled              Enable the automation',
   disabled: '--disabled             Disable the automation',
-  current: '--current              Use the current Orca worktree linked Linear issue',
-  comments: '--comments             Include threaded Linear comments',
-  children: '--children             Include recursive child issues',
-  depth: '--depth <n>            Child issue depth for --children/--full',
-  attachments: '--attachments          Include attachment metadata and URLs',
-  relations: '--relations            Include blocking, related, and duplicate links',
   activity: '--activity             Include issue field-change history',
   full: '--full                 Include all supported V1 issue context within caps',
   'full-tree':

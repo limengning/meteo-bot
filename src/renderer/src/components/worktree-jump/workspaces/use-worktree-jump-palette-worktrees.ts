@@ -3,7 +3,6 @@ import { getStructuredChatWorktreeIds } from '@/lib/workspace/sidebar-visibility
 import { filterWorkspaceRows } from '../../../../../shared/workspace-view/workspace-row-filters'
 import { buildDesktopWorkspaceRowFactReader } from '@/lib/workspace/sidebar-visibility/desktop-workspace-row-facts'
 import { sortWorktreesSmart } from '../../../../../shared/sidebar-list/sorting/smart-sort'
-import { buildWorktreeChecksReviewIndex } from '@/components/cmd-j/worktree-checks-review-index'
 import { getLiveAgentStatusByWorktreeId } from '@/lib/workspace/activity/worktree-activity-state'
 import { orderEmptyQueryWorktrees } from '@/lib/workspace/search/palette/order-empty-query-worktrees'
 import {
@@ -64,10 +63,6 @@ export function useWorktreeJumpPaletteWorktrees({
   hostOptions,
   hostFilterActive,
   defaultHostId,
-  prCache,
-  hostedReviewCache,
-  settings,
-  issueCache,
   workspacePortScan
 }: WorktreeJumpPaletteWorktreesInput) {
   const hasQuery = paletteSearchQuery.length > 0
@@ -226,17 +221,6 @@ export function useWorktreeJumpPaletteWorktrees({
     () => buildWorktreeJumpPaletteWorktreeMaps(browserSortedWorktrees),
     [browserSortedWorktrees]
   )
-  const checksReviewByWorktree = useMemo(
-    () =>
-      buildWorktreeChecksReviewIndex({
-        worktrees: workspaces,
-        repoByHostIdentity,
-        prCache,
-        hostedReviewCache,
-        settings
-      }),
-    [workspaces, hostedReviewCache, prCache, repoByHostIdentity, settings]
-  )
   const worktreeDocuments = useMemo(
     () =>
       buildWorktreeJumpPaletteDocumentIndex({
@@ -245,22 +229,9 @@ export function useWorktreeJumpPaletteWorktrees({
         repoByHostIdentity,
         hostOptions,
         hostFilterActive,
-        prCache,
-        issueCache,
-        workspacePortScan,
-        checksReviewByWorktree
+        workspacePortScan
       }),
-    [
-      workspaces,
-      checksReviewByWorktree,
-      hostFilterActive,
-      hostOptions,
-      issueCache,
-      prCache,
-      repoByHostIdentity,
-      repoMap,
-      workspacePortScan
-    ]
+    [workspaces, hostFilterActive, hostOptions, repoByHostIdentity, repoMap, workspacePortScan]
   )
   const worktreeMatches = useMemo(
     () =>
@@ -270,12 +241,10 @@ export function useWorktreeJumpPaletteWorktrees({
         documents: worktreeDocuments,
         repoMap,
         repoMapByHostIdentity: repoByHostIdentity,
-        checksReviewByWorktree,
         context: paletteSearchContext,
         lastVisitedAtByWorktreeId
       }),
     [
-      checksReviewByWorktree,
       lastVisitedAtByWorktreeId,
       paletteSearchQuery,
       paletteSearchContext,

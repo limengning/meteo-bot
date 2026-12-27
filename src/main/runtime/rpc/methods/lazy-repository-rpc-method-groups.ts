@@ -19,7 +19,6 @@ export const LAZY_REPOSITORY_RPC_METHOD_GROUPS = [
   group(['orcaAccount.'], async () => (await import('./orca-account')).ORCA_ACCOUNT_METHODS, {
     streamingNames: ['orcaAccount.subscribe']
   }),
-  group(['github.'], async () => (await import('./source-control/github/github')).GITHUB_METHODS),
   group(['stats.'], async () => (await import('./host-management/stats')).STATS_METHODS),
   group(
     ['usage.'],
@@ -32,7 +31,6 @@ export const LAZY_REPOSITORY_RPC_METHOD_GROUPS = [
     ])
     return PAIRED_SERVER_ASKS_METHODS
   }),
-  group(['reference.'], async () => (await import('./reference/reference')).REFERENCE_METHODS),
   group(
     [],
     async () => (await import('./workspaces/worktree-archive-methods')).WORKTREE_ARCHIVE_METHODS,

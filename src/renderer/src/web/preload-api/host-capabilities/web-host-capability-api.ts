@@ -173,6 +173,9 @@ export function createSkillsApi(): NonNullable<Partial<PreloadApi>['skills']> {
       Promise.reject(new Error('Skill package management requires the desktop app.')),
     revokeShare: () =>
       Promise.reject(new Error('Skill package management requires the desktop app.')),
+    // The marketplace runs on the desktop app's cloud session; a web client has none.
+    marketList: () => Promise.reject(new Error('The skill marketplace requires the desktop app.')),
+    marketInstall: () => Promise.reject(new Error('Skill installation requires the desktop app.')),
     deletePackage: () =>
       Promise.reject(new Error('Skill package management requires the desktop app.')),
     listWslDistros: () => Promise.resolve([]),

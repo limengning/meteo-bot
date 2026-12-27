@@ -1,6 +1,5 @@
 import { extractExecError } from '../command-runner/process-capture/exec-error'
 import { ghExecFileAsync } from '../command-runner/hosted-cli/gh-exec-file'
-import { parseAuthStatus } from '../../github/accounts/auth-diagnose'
 import { gitExecFileAsync } from '../command-runner/git-exec-file'
 import type { GitExecOptions } from '../command-runner/git-exec-options'
 import { WslGitSkippedError } from '../command-runner/host-routing/local-git-runtime-route'
@@ -131,19 +130,8 @@ async function probeGhLoginOnce(): Promise<GhLoginOutcome> {
     // Avoid a second stuck keychain/network probe after the API probe times out.
     return { login: '', timedOut: true }
   }
-  let status = await runGhLoginProbe(['auth', 'status', '--hostname', 'github.com', '--active'])
-  if (!status.timedOut && /unknown flag:\s*--active/i.test(status.stderr)) {
-    status = await runGhLoginProbe(['auth', 'status', '--hostname', 'github.com'])
-  }
-  if (status.timedOut) {
-    return { login: '', timedOut: true }
-  }
-  const accounts = parseAuthStatus(`${status.stdout}\n${status.stderr}`).filter(
-    (account) => account.host === 'github.com'
-  )
-  const login = (accounts.find((account) => account.active) ?? accounts[0])?.user ?? ''
   // App tokens print `<app>[bot]`, which is not a valid branch prefix.
-  return { login: normalizeHostedLogin(login.replace(/\[bot\]$/, '')), timedOut: false }
+  return { login: apiLogin.replace(/\[bot\]$/, ''), timedOut: false }
 }
 
 async function getGhLoginOutcome(): Promise<GhLoginOutcome> {

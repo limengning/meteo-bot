@@ -13,7 +13,7 @@ import {
   sameGitHubRemoteUrl,
   type GitRemoteExec
 } from './worktree-push-target-cleanup'
-import { parseGitHubRemoteIdentity } from '../../github/repositories/github-remote-identity-parsing'
+import { parseGitHubRemoteIdentity } from './github-remote-identity-parsing'
 import {
   buildNarrowForkFetchRefspec,
   ensureRemoteAlsoTracksBranch,
@@ -30,12 +30,8 @@ async function readRemotesVerbose(execGit: GitRemoteExec, repoPath: string): Pro
   }
 }
 
-// Persisted push targets cross IPC; only github.com, a host this repo already uses, or a gh-authenticated host may gain a new remote.
-async function isKnownPushTargetHost(
-  remotesVerbose: string,
-  remoteUrl: string,
-  isAuthenticatedGitHubHost: (host: string) => Promise<boolean>
-): Promise<boolean> {
+// Persisted push targets cross IPC; only github.com or a host this repo already uses may gain a new remote.
+async function isKnownPushTargetHost(remotesVerbose: string, remoteUrl: string): Promise<boolean> {
   const host = parseGitHubRemoteIdentity(remoteUrl)?.host
   if (!host) {
     return false
@@ -50,8 +46,7 @@ async function isKnownPushTargetHost(
       return true
     }
   }
-  // SSH Host aliases hide the API host from remote URLs; the PR lookup already required gh auth for it.
-  return isAuthenticatedGitHubHost(host)
+  return false
 }
 
 // Named-remote probes keep repeated materialization independent of remote-table size.
@@ -163,8 +158,7 @@ export async function prepareWorktreePushTargetWithExec(
   execGit: GitRemoteExec,
   repoPath: string,
   target: GitPushTarget,
-  isRemoteCreatedByKnownWorktree: (existingRemote: string) => boolean,
-  isAuthenticatedGitHubHost: (host: string) => Promise<boolean>
+  isRemoteCreatedByKnownWorktree: (existingRemote: string) => boolean
 ): Promise<GitPushTarget> {
   const { remoteCreated: _ignoredRemoteCreated, ...sanitizedTarget } = target
   let remoteName = target.remoteName
@@ -184,11 +178,7 @@ export async function prepareWorktreePushTargetWithExec(
       // The migration sweep may drop a wide rule before this branch is stored, so narrow owned remotes now.
       await trackReusedForkBranch(execGit, repoPath, remoteName, target.branchName, remoteCreated)
     } else {
-      let checkedAuth = false
-      const known = await isKnownPushTargetHost(remotesVerbose, remoteUrl, (host) => {
-        checkedAuth = true
-        return isAuthenticatedGitHubHost(host)
-      })
+      const known = await isKnownPushTargetHost(remotesVerbose, remoteUrl)
       if (!known) {
         throw new Error('Invalid PR push target remote URL.')
       }
@@ -196,8 +186,7 @@ export async function prepareWorktreePushTargetWithExec(
         execGit,
         repoPath,
         target.remoteName,
-        // A separate auth check may have taken long enough for the remote list to change.
-        checkedAuth ? undefined : parseRemoteNamesFromVerbose(remotesVerbose)
+        parseRemoteNamesFromVerbose(remotesVerbose)
       )
       // Restrict branches and tags at creation so even transient config cannot import the whole fork.
       await execGit(

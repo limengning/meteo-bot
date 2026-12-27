@@ -42,8 +42,6 @@ type RuntimeGitCommandName =
   | 'generateRuntimeCommitMessage'
   | 'discoverRuntimeCommitMessageModels'
   | 'cancelRuntimeGenerateCommitMessage'
-  | 'generateRuntimePullRequestFields'
-  | 'cancelRuntimeGeneratePullRequestFields'
   | 'stageRuntimeGitPath'
   | 'resolveRuntimeGitConflict'
   | 'unstageRuntimeGitPath'
@@ -105,9 +103,6 @@ export function installRuntimeGitCommandSurface(
     generateRuntimeCommitMessage: commands.generateRuntimeCommitMessage.bind(commands),
     discoverRuntimeCommitMessageModels: commands.discoverRuntimeCommitMessageModels.bind(commands),
     cancelRuntimeGenerateCommitMessage: commands.cancelRuntimeGenerateCommitMessage.bind(commands),
-    generateRuntimePullRequestFields: commands.generateRuntimePullRequestFields.bind(commands),
-    cancelRuntimeGeneratePullRequestFields:
-      commands.cancelRuntimeGeneratePullRequestFields.bind(commands),
     stageRuntimeGitPath: commands.stageRuntimeGitPath.bind(commands),
     resolveRuntimeGitConflict: commands.resolveRuntimeGitConflict.bind(commands),
     unstageRuntimeGitPath: commands.unstageRuntimeGitPath.bind(commands),

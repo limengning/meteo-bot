@@ -8,7 +8,6 @@ import {
 } from 'lucide-react'
 import { BotFaceIcon } from '@/components/icons/BotFaceIcon'
 import { useTranslate } from '@/i18n/use-translate'
-import { getReviewStateTone } from '@/components/github/review-state-presentation'
 import {
   WorkspaceCleanupMetadataChip,
   WorkspaceCleanupMetadataText
@@ -24,6 +23,9 @@ const REASON_ICONS: Record<WorkspaceCleanupRuleReason, LucideIcon> = {
   'automation-run': CalendarClock,
   'orchestration-worker': Network
 }
+
+const MERGED_REASON_TONE_CLASS =
+  'border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-300'
 
 /** The rule that removes, or would remove, a workspace. */
 export function WorkspaceCleanupReasonChip({
@@ -62,7 +64,7 @@ export function WorkspaceCleanupReasonChip({
       icon={REASON_ICONS[reason] ?? Clock}
       label={label}
       value={label}
-      toneClassName={reason === 'merged' ? getReviewStateTone('merged') : undefined}
+      toneClassName={reason === 'merged' ? MERGED_REASON_TONE_CLASS : undefined}
       wrap={wrap}
     />
   )

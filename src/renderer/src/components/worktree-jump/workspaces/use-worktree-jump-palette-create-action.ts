@@ -12,7 +12,6 @@ import type { WorktreeJumpPaletteSections } from '../results/use-worktree-jump-p
 import type { useWorktreeJumpPaletteSelectionActions } from '../selection/use-worktree-jump-palette-selection-actions'
 import type { WorktreeJumpPaletteSelectionLifecycle } from '../selection/use-worktree-jump-palette-selection-lifecycle'
 import type { WorktreeJumpPaletteStoreState } from '../state/use-worktree-jump-palette-store-state'
-import type { WorktreeJumpPaletteTaskUrl } from '../tasks/use-worktree-jump-palette-task-url'
 import { createWorktreeJumpPaletteWorktreeHandler } from './worktree-jump-palette-create-worktree'
 
 type WorktreeJumpPaletteCreateActionInput = WorktreeJumpPaletteStoreState &
@@ -21,8 +20,7 @@ type WorktreeJumpPaletteCreateActionInput = WorktreeJumpPaletteStoreState &
   WorktreeJumpPaletteQuickActions &
   WorktreeJumpPaletteSections &
   ReturnType<typeof useWorktreeJumpPaletteSelectionActions> &
-  WorktreeJumpPaletteSelectionLifecycle &
-  WorktreeJumpPaletteTaskUrl & {
+  WorktreeJumpPaletteSelectionLifecycle & {
     pendingShortcodes: PendingWorkspaceEmojiShortcodes
     recentTabsReady: boolean
     revealResultsNow: () => void

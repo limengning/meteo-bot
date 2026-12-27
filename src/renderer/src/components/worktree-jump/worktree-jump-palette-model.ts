@@ -1,6 +1,5 @@
 import type { BrowserPaletteSearchResult } from '@/lib/browser/palette/browser-palette-search'
 import type { PaletteSearchResult } from '@/lib/workspace/search/worktrees/worktree-palette-search'
-import type { SimulatorPaletteSearchResult } from '@/lib/simulator/search/simulator-palette-search-types'
 import type { WorkspaceTabPaletteSearchResult } from '@/lib/workspace/search/tabs/workspace-tab-palette-results'
 import type {
   CmdJActionResult,
@@ -16,10 +15,7 @@ import type { Worktree } from '../../../../shared/worktree/types'
 import { CREATE_WORKSPACE_QUICK_ACTION_ID } from '@/components/cmd-j/quick-actions'
 import type { CREATE_WORKTREE_ITEM_ID } from '@/lib/workspace/search/worktrees/worktree-palette-create-action'
 
-import type { CmdJTaskSearchResult } from '../cmd-j/task-search-results'
 import type { PaletteExtraResult } from '../cmd-j/palette-extra-results'
-
-export type TaskPaletteItem = { id: string; type: 'task'; result: CmdJTaskSearchResult }
 
 export type WorktreePaletteItem = {
   id: string
@@ -32,12 +28,6 @@ export type BrowserPaletteItem = {
   id: string
   type: 'browser-page'
   result: BrowserPaletteSearchResult
-}
-
-export type SimulatorPaletteItem = {
-  id: string
-  type: 'simulator-tab'
-  result: SimulatorPaletteSearchResult
 }
 
 export type WorkspaceTabPaletteItem = {
@@ -91,19 +81,17 @@ export type CreateWorktreePaletteItem = {
 }
 
 export type PaletteItem =
-  | TaskPaletteItem
   | WorktreePaletteItem
   | ProjectTargetPaletteItem
   | SettingsPaletteItem
   | QuickActionPaletteItem
   | BrowserPaletteItem
-  | SimulatorPaletteItem
   | WorkspaceTabPaletteItem
   | ExtraPaletteItem
   | BotScopeActionItem
 
 export type PaletteListEntry = PaletteItem | CreateWorktreePaletteItem | SectionHeader | HintRow
-export type OpenTabPaletteItem = BrowserPaletteItem | SimulatorPaletteItem | WorkspaceTabPaletteItem
+export type OpenTabPaletteItem = BrowserPaletteItem | WorkspaceTabPaletteItem
 
 export type OpenTabRecentRow = {
   item: OpenTabPaletteItem

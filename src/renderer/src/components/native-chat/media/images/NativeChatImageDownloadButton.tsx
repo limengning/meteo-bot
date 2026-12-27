@@ -2,7 +2,6 @@ import { Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
-import { jiraImageReference } from '../../../../../../shared/jira/jira-attachment-image'
 import type { NativeChatNotesSource } from '../notes/native-chat-media-notes'
 import {
   downloadRemoteNativeChatImageOnClick,
@@ -20,10 +19,6 @@ export function NativeChatImageDownloadButton({
   source: Pick<NativeChatNotesSource, 'path' | 'url'>
 }): React.JSX.Element | null {
   const t = useTranslate()
-  // Why: a cross-origin Jira attachment anchor ignores `download`, so the button would do nothing.
-  if (jiraImageReference(src) !== null) {
-    return null
-  }
   const label = t('components.native-chat.notes.download', 'Download')
   const name = imageDownloadName(title, source)
   return (

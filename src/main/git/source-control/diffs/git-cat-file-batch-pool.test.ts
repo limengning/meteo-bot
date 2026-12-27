@@ -21,7 +21,7 @@ import { GitCatFileBatchParser } from './git-cat-file-batch-framing'
 import { hasTextconvDriver } from './textconv-driver'
 import { parseStampedGitConfigList } from '../input-stamps/stamped-git-config-parser'
 import { findEnclosingGitDir } from '../resolve-git-dir'
-import { parseIncludedConfigPaths } from '../../../github/repositories/local-git-config-include-parser'
+import { parseIncludedConfigPaths } from '../../remotes/local-git-config-include-parser'
 import {
   _resetRemoteVerboseCache,
   readCachedRemoteVerbose

@@ -11,7 +11,6 @@ import {
 import type { GitFileStatus } from '../../../../../shared/git/status/git-status-types'
 import { getEditorDisplayLabel } from '@/store/slices/editor/presentation/editor-labels'
 import { getBrowserTabLabel } from '../browser-tabs/browser-tab-label'
-import { formatSimulatorTabLabel } from '@/lib/simulator/tabs/simulator-tab-label'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { isBotGroupThreadId, type BotGroup } from '../../../../../shared/bots/groups/bot-group'
@@ -54,7 +53,7 @@ export function tabItemLabel(
     )
   }
   if (item.type === 'simulator') {
-    return formatSimulatorTabLabel(item.data.label, t)
+    return item.data.label
   }
   return getEditorDisplayLabel(item.data, undefined, t)
 }

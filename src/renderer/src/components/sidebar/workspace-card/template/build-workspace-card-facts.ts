@@ -1,4 +1,3 @@
-import { getReadonlyWorkspaceAttachments } from '../../../../../../shared/workspace-attachments/workspace-attachments'
 import type { WorktreeCardProperty } from '../../../../../../shared/ui-chrome/ui-chrome-types'
 import type {
   WorkspaceCardFacts,
@@ -39,17 +38,7 @@ export function workspaceCardShowOptions(
 
 /** Projects the card controller into the documented fact model a template reads. */
 export function buildWorkspaceCardFacts(card: WorktreeCardController): WorkspaceCardFacts {
-  const { worktree, repo, hoverReview } = card
-  const attachments = getReadonlyWorkspaceAttachments(worktree)
-  let nonReviewCount = 0
-  let reviewAttachmentCount = 0
-  for (let index = 0; index < attachments.length; index += 1) {
-    if (attachments[index].type === 'issue') {
-      nonReviewCount += 1
-    } else {
-      reviewAttachmentCount += 1
-    }
-  }
+  const { worktree, repo } = card
   const runtimeHost =
     !repo?.connectionId && (card.parsedRepoHost?.kind === 'runtime' || Boolean(card.runtimeHostId))
   return {
@@ -90,29 +79,15 @@ export function buildWorkspaceCardFacts(card: WorktreeCardController): Workspace
         : null,
       cacheTimerActive: card.cacheStartedAt != null
     },
-    review: hoverReview
-      ? {
-          provider: hoverReview.provider,
-          number: hoverReview.number,
-          title: hoverReview.title,
-          state: hoverReview.state ?? null,
-          status: hoverReview.status ?? null,
-          url: hoverReview.url ?? null
-        }
-      : null,
-    checks: {
-      total: card.reviewChecks.total,
-      passing: card.reviewChecks.passed,
-      failing: card.reviewChecks.failed,
-      pending: card.reviewChecks.pending
-    },
+    review: null,
+    checks: { total: 0, passing: 0, failing: 0, pending: 0 },
     links: {
-      count: attachments.length,
-      nonReviewCount,
-      hasReview: reviewAttachmentCount > 0 || card.statusLaneReview != null,
-      issue: Boolean(card.hoverIssue),
-      linearIssue: Boolean(card.hoverLinearIssue),
-      jiraIssue: Boolean(card.hoverJiraIssue)
+      count: 0,
+      nonReviewCount: 0,
+      hasReview: false,
+      issue: false,
+      linearIssue: false,
+      jiraIssue: false
     },
     provenance: {
       automation: Boolean(worktree.automationProvenance),

@@ -13,8 +13,6 @@ import { useWorktreeJumpPaletteListEntries } from './results/use-worktree-jump-p
 import { useWorktreeJumpPaletteSelectionLifecycle } from './selection/use-worktree-jump-palette-selection-lifecycle'
 import { useWorktreeJumpPaletteSelectionActions } from './selection/use-worktree-jump-palette-selection-actions'
 import { useWorktreeJumpPaletteCreateAction } from './workspaces/use-worktree-jump-palette-create-action'
-import { useWorktreeJumpPaletteTaskSearch } from './tasks/use-worktree-jump-palette-task-search'
-import { useWorktreeJumpPaletteTaskUrl } from './tasks/use-worktree-jump-palette-task-url'
 import { useWorktreeJumpPaletteBotScope } from './use-worktree-jump-palette-bot-scope'
 import { useWorktreeJumpPaletteBotScopeEntries } from './worktree-jump-palette-bot-scope-entries'
 import { useWorkspaceEmojiShortcodeInput } from '@/components/workspace-emoji/useWorkspaceEmojiShortcodeInput'
@@ -81,20 +79,7 @@ export function useWorktreeJumpPaletteController({
   )
   const paletteSearchContext = usePaletteSearchEvaluationContext(paletteEvaluationSnapshot)
   const evaluation = { paletteSearchContext }
-  const taskUrl = useWorktreeJumpPaletteTaskUrl({
-    openSession: localState.openSession,
-    createWorktreeName: othersLocal.createWorktreeName,
-    taskSourceUrl: localState.taskSourceUrl,
-    createLookupGuard
-  })
   const filter = useWorktreeJumpPaletteFilter({ ...storeState, ...localState })
-  // Showing only bots, task search is off: pending and debounced requests abort and no status shows.
-  const taskSearch = useWorktreeJumpPaletteTaskSearch({
-    ...storeState,
-    ...othersLocal,
-    ...filter,
-    visible: visible && !scoped
-  })
   const worktrees = useWorktreeJumpPaletteWorktrees({
     ...storeState,
     ...othersLocal,
@@ -145,7 +130,6 @@ export function useWorktreeJumpPaletteController({
     ...projectTargets,
     ...quickActions,
     ...extraResults,
-    ...taskUrl,
     scoped
   })
   const botScopeEntries = useWorktreeJumpPaletteBotScopeEntries({
@@ -160,9 +144,7 @@ export function useWorktreeJumpPaletteController({
     ...botScopeEntries,
     ...worktrees,
     ...openTabs,
-    ...sections,
-    ...taskSearch,
-    ...taskUrl
+    ...sections
   })
   const selectionLifecycle = useWorktreeJumpPaletteSelectionLifecycle({
     ...storeState,
@@ -174,9 +156,7 @@ export function useWorktreeJumpPaletteController({
     ...projectTargets,
     ...quickActions,
     ...sections,
-    ...listEntries,
-    ...taskSearch,
-    ...taskUrl
+    ...listEntries
   })
   const botScope = useWorktreeJumpPaletteBotScope({
     ...localState,
@@ -187,7 +167,6 @@ export function useWorktreeJumpPaletteController({
     ...storeState,
     ...localState,
     ...quickActions,
-    ...taskSearch,
     ...selectionLifecycle,
     botScope
   })
@@ -216,15 +195,12 @@ export function useWorktreeJumpPaletteController({
     ...quickActions,
     ...sections,
     ...selectionLifecycle,
-    ...selectionActions,
-    ...taskUrl
+    ...selectionActions
   })
 
   return {
     ...storeState,
     ...localState,
-    ...taskUrl,
-    ...taskSearch,
     ...filter,
     ...worktrees,
     ...openTabs,

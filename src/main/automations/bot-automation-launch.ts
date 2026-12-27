@@ -6,7 +6,6 @@ import type { AutomationRun } from '../../shared/automations/history/automation-
 import { onceDueAt } from '../../shared/automation-once'
 import { automationRunMemoryLabel } from '../bots/turns/bot-turn-source'
 import { automationRunOperationId } from './launch/automation-run-operation'
-import { LINEAR_ISSUE_KEY_PATTERN } from '../../shared/connector-bot-linear-contract'
 import { opaqueSlackPlaceFromEvent } from '../../shared/connectors/slack-place'
 import type { LinkableChat } from '../external-conversations/external-conversation-chat-delivery'
 import type { ConversationKey } from '../external-conversations/external-conversation-types'
@@ -143,10 +142,9 @@ async function threadRoute(
 }
 
 /**
- * Where a run that answers in the event's thread sends its result. A linked Slack or GitHub thread
- * posts the final message itself; a Linear issue takes it as the bot's comment. Run now replays the
- * last event for its prompt only, so it, and an event the cloud bound to no thread, keeps the result
- * in its own conversation.
+ * Where a run that answers in the event's thread sends its result. A linked thread posts the final
+ * message itself. Run now replays the last event for its prompt only, so it, and an event the cloud
+ * bound to no thread, keeps the result in its own conversation.
  */
 function threadResults(
   threads: BotRunThreads | undefined,
@@ -157,9 +155,6 @@ function threadResults(
   const { event } = run
   if (run.trigger === 'manual') {
     return 'none'
-  }
-  if (event?.source === 'linear' && event.subject && LINEAR_ISSUE_KEY_PATTERN.test(event.subject)) {
-    return { linearIssue: event.subject }
   }
   const slackPlace = opaqueSlackPlaceFromEvent(event)
   const chat: LinkableChat = {

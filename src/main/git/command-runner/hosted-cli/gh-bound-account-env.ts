@@ -1,6 +1,4 @@
-import { normalizeGhAccountBinding } from '../../../../shared/github/accounts/account-binding'
 import type { GhExecOptions } from './gh-exec-file'
-import { collectGhArgvHostSignals } from './gh-host-args'
 import type { ResolvedCommand } from '../host-routing/wsl-command-resolution'
 import type { GhCaptureLifetimeHooks } from './gh-capture-lifetime'
 
@@ -24,42 +22,10 @@ export function isGhBoundAccountError(error: unknown): boolean {
 /** Pin the host and inject the bound account token into this child only. */
 export async function resolveBoundGhExecEnv(
   options: GhExecOptions,
-  resolved: ResolvedCommand,
-  args: readonly string[],
-  hooks?: GhCaptureLifetimeHooks
+  _resolved: ResolvedCommand,
+  _args: readonly string[],
+  _hooks?: GhCaptureLifetimeHooks
 ): Promise<NodeJS.ProcessEnv | undefined> {
-  const binding = options.ghAccount
-  if (!binding || args[0] === 'auth') {
-    return options.env
-  }
-  // Dynamic import breaks the runner/token-module load cycle.
-  const {
-    buildBoundGhChildEnv,
-    createGhBoundAccountHostMismatchError,
-    createGhBoundAccountUnavailableError,
-    resolveGhAccountToken
-  } = await import('../../../github/accounts/gh-account-token')
-  const normalized = normalizeGhAccountBinding(binding)
-  if (!normalized) {
-    throw createGhBoundAccountUnavailableError(binding)
-  }
-  const optionsHost = options.host?.trim().toLowerCase()
-  if (!optionsHost || optionsHost !== normalized.host) {
-    throw createGhBoundAccountHostMismatchError(normalized, options.host)
-  }
-  for (const host of collectGhArgvHostSignals(args)) {
-    if (host !== normalized.host) {
-      throw createGhBoundAccountHostMismatchError(normalized, host)
-    }
-  }
-  const target = { cwd: options.cwd, wslDistro: resolved.wsl?.distro ?? options.wslDistro }
-  const token = hooks
-    ? await resolveGhAccountToken(normalized, target, undefined, hooks)
-    : await resolveGhAccountToken(normalized, target)
-  return buildBoundGhChildEnv({
-    baseEnv: options.env ?? process.env,
-    binding: normalized,
-    token,
-    forWsl: resolved.wsl !== null
-  })
+  // Token injection left with the removed GitHub accounts module; children run on ambient auth.
+  return options.env
 }

@@ -1,6 +1,5 @@
 import type { AgentLaunchPreferences } from '@/runtime/agent-launch-settings/host-agent-launch-preferences-resource'
 import type { AgentLaunchChoice } from '@/lib/agent-session/launch/routing/agent-menu-selection'
-import type { DirectWorkItemLaunchResult } from '@/lib/workspace/creation/work-item/direct-work-item-setup'
 import type { RuntimeGitContext } from '@/runtime/source-control/git/runtime-git-client-context'
 import type { TuiAgent } from '#shared/agent-launch/catalog/tui-agent'
 import type { Repo } from '#shared/repository/repo-types'
@@ -49,7 +48,7 @@ export type RunSourceControlAgentActionStartArgs = {
     preferredSurface?: 'chat'
     launchChoice?: AgentLaunchChoice
     sessionOptionsYieldToAgentArgs?: true
-  }) => DirectWorkItemLaunchResult | Promise<DirectWorkItemLaunchResult>
+  }) => boolean | 'cancelled' | Promise<boolean | 'cancelled'>
   onSaveAgentDefault?: (
     target: SourceControlAiWriteTarget,
     actionId: SourceControlLaunchActionId,

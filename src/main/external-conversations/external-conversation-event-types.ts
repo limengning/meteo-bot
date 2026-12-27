@@ -22,7 +22,7 @@ import type { SnapshotEntryTrace } from './external-conversation-snapshot-prompt
 import type { ActivityEvent, ConversationTurnActivity } from './external-conversation-turn-activity'
 import type { ConversationPane } from './external-conversation-types'
 import type { ConversationWorkersDeps, WorkersSnapshot } from './external-conversation-workers'
-import type { SlackMirrorTurn } from './slack-mirror'
+import type { SlackMirrorTurn } from './external-conversation-turn-ends'
 
 export type ConversationEvent =
   // actsFor: whom the linked chat acts for, once Orca recorded it.

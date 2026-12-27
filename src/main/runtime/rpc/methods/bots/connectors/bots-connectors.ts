@@ -10,7 +10,6 @@ import {
 } from '../../../../../../shared/bots/connectors/bot-connectors-view'
 import { CONNECTOR_SOURCE_NAMES } from '../../../../../../shared/connectors/external-conversation-link'
 import { BotConnectors } from '../../../../../../shared/rpc-contract/bots-look-around-params'
-import { readGhSignIn } from '../../../../../bots/connectors/bot-local-sign-ins'
 import { orcaSignInServer } from '../../../../../bots/hosts/orca-sign-in-server'
 import { resolveGoogleConnect } from '../../../../../google/google-connect-slot'
 import { readGoogleDefaultAccount } from '../../../../../google/google-credential-store'
@@ -193,8 +192,7 @@ export const BOT_CONNECTORS_METHOD = defineMethod({
     // The cloud's own words when it can't answer: signed out, not connected yet, or an older cloud.
     const act = (verb: 'capabilities' | 'places') =>
       CONNECTOR_ACT_METHOD.handler({ sessionId: callerSessionId, verb, args: {} }, context)
-    const [gh, capabilities, places, localChat] = await Promise.all([
-      readGhSignIn(),
+    const [capabilities, places, localChat] = await Promise.all([
       act('capabilities').catch((error: unknown) => (error instanceof Error ? error : null)),
       act('places').catch((error: unknown) => (error instanceof Error ? error : null)),
       readLocalChatConnectors(bot, runtime)
@@ -225,7 +223,6 @@ export const BOT_CONNECTORS_METHOD = defineMethod({
       services: botConnectorServices(
         bot,
         {
-          gh,
           server: orcaSignInServer(runtime),
           cloudFailure:
             capabilities instanceof Error
@@ -233,7 +230,6 @@ export const BOT_CONNECTORS_METHOD = defineMethod({
               : capabilities && !capabilities.ok
                 ? capabilities.message
                 : undefined,
-          linear: (await runtime.linearStatus()).connected,
           google: (await googleConnect?.accounts()) ?? [],
           googleApp: Boolean(await googleConnect?.client()),
           googleDefault: googleConnect ? await readGoogleDefaultAccount() : { email: null },

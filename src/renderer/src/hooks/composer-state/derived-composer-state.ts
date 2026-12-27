@@ -6,11 +6,6 @@ import {
   normalizeSparseDirectoryLines,
   sparseDirectoriesMatch
 } from '../../../../shared/worktree/creation/sparse-directory-paths'
-import {
-  parseGitHubIssueOrPRNumber,
-  parseGitHubIssueOrPRLink
-} from '../../../../shared/github/repositories/links'
-import { githubRepoIdentityKey } from '../../../../shared/github/repositories/repository-identity-key'
 import { getWorkspaceSeedName } from '@/lib/workspace/creation/new-workspace'
 import { getSetupConfig } from '../../../../shared/workspace-setup/hooks/orca-hook-setup-config'
 import { deriveWorkspaceSetupState } from '@/lib/workspace/creation/setup/workspace-setup-preparation'
@@ -42,10 +37,8 @@ export function useDerivedComposerState(
     selectedRepoIsGit
   } = groups.runtimeTargetSelection
   const { agentPrompt, name } = groups.sourceContextState
-  const { linkedGitLabMR, linkedIssue, linkedPR } = groups.workspaceIdentityState
   const {
     checkedHooksContextKey,
-    selectedRepoSlug,
     setupDecision,
     sparseDirectories,
     sparseEnabled,
@@ -108,29 +101,6 @@ export function useDerivedComposerState(
     return null
   }, [normalizedSparseDirectories, selectedRepo?.connectionId, selectedRepoIsGit, sparseEnabled, t])
 
-  const parsedLinkedIssueNumber = useMemo(
-    () => (linkedIssue.trim() ? parseGitHubIssueOrPRNumber(linkedIssue) : null),
-    [linkedIssue]
-  )
-
-  // Recover pasted PR numbers when no picker populated linkedPR.
-  const effectiveLinkedPR = useMemo<number | null>(() => {
-    if (linkedPR !== null) {
-      return linkedPR
-    }
-    const fromName = parseGitHubIssueOrPRLink(name)
-    // Require the resolved selected-repo slug to match, preventing links to a foreign same-numbered PR.
-    if (
-      fromName &&
-      fromName.type === 'pr' &&
-      selectedRepoSlug &&
-      githubRepoIdentityKey(fromName.slug) === githubRepoIdentityKey(selectedRepoSlug)
-    ) {
-      return fromName.number
-    }
-    return null
-  }, [linkedPR, name, selectedRepoSlug])
-
   const currentYamlHooks = checkedHooksContextKey === selectedRepoHookContextKey ? yamlHooks : null
 
   const setupSupport = useFolderSetupSupport(selectedRepo)
@@ -180,12 +150,11 @@ export function useDerivedComposerState(
       getWorkspaceSeedName({
         explicitName: name,
         prompt: agentPrompt,
-        linkedIssueNumber: parsedLinkedIssueNumber,
-        linkedPR,
-        linkedGitLabMR,
+        linkedIssueNumber: null,
+        linkedPR: null,
         fallbackName: fallbackCreatureName
       }),
-    [agentPrompt, fallbackCreatureName, linkedGitLabMR, linkedPR, name, parsedLinkedIssueNumber]
+    [agentPrompt, fallbackCreatureName, name]
   )
 
   return {
@@ -194,8 +163,6 @@ export function useDerivedComposerState(
     normalizedSparseDirectories,
     effectivePresetId,
     sparseError,
-    parsedLinkedIssueNumber,
-    effectiveLinkedPR,
     setupConfig,
     setupSupport,
     setupPolicy,

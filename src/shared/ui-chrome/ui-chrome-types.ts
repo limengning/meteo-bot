@@ -1,6 +1,3 @@
-import type { LinearConcreteWorkspaceId } from '../linear/workspace-types'
-import type { LinearCustomViewModel } from '../linear/project-types'
-
 export type TaskViewPresetId = 'all' | 'issues' | 'review' | 'my-issues' | 'my-prs' | 'prs'
 
 export type OpenInApplication = {
@@ -88,8 +85,6 @@ export type TaskResumeState = {
   linearContext?: {
     kind: 'project' | 'view'
     id: string
-    workspaceId: LinearConcreteWorkspaceId
-    model?: LinearCustomViewModel
   }
   jiraPreset?: 'assigned' | 'reported' | 'all' | 'done'
   jiraQuery?: string
@@ -100,9 +95,7 @@ export const STATIC_RIGHT_SIDEBAR_TABS = [
   'search',
   'vault',
   'workspaces',
-  'pr-checks',
   'source-control',
-  'checks',
   'ports',
   'bot-activity',
   'bot-automations',

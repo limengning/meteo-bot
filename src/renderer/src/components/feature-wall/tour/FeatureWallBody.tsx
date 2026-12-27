@@ -16,7 +16,6 @@ import { EditorAnimatedVisual } from '../editor-storyboard/EditorAnimatedVisual'
 import { BrowserAnimatedVisual } from '../browser-storyboard/BrowserAnimatedVisual'
 import { AgentsOrchestrationVisual } from '../agents-orchestration/AgentsOrchestrationVisual'
 import { ReviewAnimatedVisual } from '../review-storyboard/ReviewAnimatedVisual'
-import { GitHubRow, LinearRow } from '../../onboarding/IntegrationsStep'
 import { OrchestrationSetupCard } from '../setup/agent-capabilities/OrchestrationSetupCard'
 import { BrowserUseSkillSetupCard } from '../setup/agent-capabilities/BrowserUseSkillSetupCard'
 import { UsageAccountsCard } from '../agents-orchestration/UsageAccountsCard'
@@ -119,24 +118,18 @@ export function FeatureWallBody(props: {
                 ? 'max-w-[340px]'
                 : 'max-w-[400px]'
               : 'max-w-[480px]'
-  const settingContent = isTasks ? (
-    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-      <LinearRow compact />
-      <GitHubRow compact />
-    </div>
-  ) : isAgentsStatuses && props.settings ? (
-    <KeepAwakeCard settings={props.settings} updateSettings={props.updateSettings} />
-  ) : isAgentsUsage ? (
-    <UsageAccountsCard onAccountStateChange={onUsageAccountStateChange} />
-  ) : isAgentsOrchestration ? (
-    <OrchestrationSetupCard compact skill={orchestrationSkill} />
-  ) : isWorkbenchBrowser ? (
-    <BrowserUseSkillSetupCard compact skill={browserUseSkill} />
-  ) : isReviewPrView ? (
-    <GitHubRow compact />
-  ) : isReviewShip ? (
-    <AiCommitPrSettingsCard />
-  ) : null
+  const settingContent =
+    isAgentsStatuses && props.settings ? (
+      <KeepAwakeCard settings={props.settings} updateSettings={props.updateSettings} />
+    ) : isAgentsUsage ? (
+      <UsageAccountsCard onAccountStateChange={onUsageAccountStateChange} />
+    ) : isAgentsOrchestration ? (
+      <OrchestrationSetupCard compact skill={orchestrationSkill} />
+    ) : isWorkbenchBrowser ? (
+      <BrowserUseSkillSetupCard compact skill={browserUseSkill} />
+    ) : isReviewShip ? (
+      <AiCommitPrSettingsCard />
+    ) : null
   const shouldUseOnboardingTourZones =
     source === 'onboarding' && hasAnimatedVisual && Boolean(settingContent)
   const shouldStickSetupToBottom = shouldUseOnboardingTourZones

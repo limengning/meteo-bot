@@ -27,9 +27,7 @@ import type { BotShareDownloadPolicy } from '../../bots/sharing/bot-share-receiv
 import type { BotShareService } from '../../bots/sharing/bot-share-service'
 import type { BotInviteCloudCall } from '../../bots/team-share/bot-invite-email'
 import type { ConnectorCloud } from '../../connector-cloud/connector-cloud'
-import type { ConnectorGitHubInstallations } from '../../connector-cloud/connector-github-installations'
 import type { ExternalConversationSeam } from '../../external-conversations/external-conversation-seam'
-import type { SlackMirror } from '../../external-conversations/slack-mirror'
 import type { IMessageHost } from '../../imessage/imessage-host'
 import type { InstalledLarkHost, LarkHostService } from '../../lark/lark-host-install'
 import type { AdmittedMessage } from '../../native-chat/agent-session-wire/host/structured-agent-session-host-types'
@@ -65,7 +63,6 @@ export class RuntimeBotsPart implements RuntimeBots, BotMessagingHosts {
   botAccessWatch: Pick<BotAccessRequestWatch, 'list' | 'answered' | 'cachedPendingCount'> | null =
     null
   /** The host's GitHub orgs as its connector says them; null on a host without a connector. */
-  connectorGitHubInstallations: Pick<ConnectorGitHubInstallations, 'track'> | null = null
   /** Null until Telegram is configured or its setup starts. */
   telegramHost: TelegramHostService | null = null
   telegramHostLifecycle: Omit<InstalledTelegramHost, 'stop'> | null = null
@@ -303,9 +300,6 @@ export class RuntimeBotsPart implements RuntimeBots, BotMessagingHosts {
   }
 
   /** Posts the owner's Orca-typed messages to their bot chats' Slack threads; null without a store. */
-  getSlackMirror(): SlackMirror | null {
-    return this.externalConversations.slackMirror()
-  }
 
   onChatMessageAdmitted(message: AdmittedMessage): void {
     this.externalConversations.current()?.messageAdmitted(message)

@@ -2,7 +2,7 @@ import {
   isBehindOnlyUpstream,
   shouldForcePushWithLeaseForUpstream
 } from '../../git/remotes/git-upstream-status'
-import { supportsHostedReviewCreation } from '../hosted-review/hosted-review-creation-providers'
+import { supportsHostedReviewCreation } from '../../worktree/review-state-contracts'
 import type { GitUpstreamStatus } from '../../git/status/git-status-types'
 
 export type CreateReviewIntentKind =

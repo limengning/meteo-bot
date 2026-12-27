@@ -16,6 +16,7 @@ import {
   botItemLinkPage,
   botItemLinkRows,
   botItemWorkerRow,
+  type BotItemGitHubRow,
   type BotItemLinkRow
 } from '../../../../../../shared/bots/items/bot-item-link-rows'
 import { botItemLinkChipOrder } from '../../../../../../shared/bots/items/bot-item-link-order'
@@ -30,9 +31,7 @@ import type { BotItemFileContext } from '../opening/bot-item-file-open'
 import { useBotItemFileContext } from './bot-item-link-context'
 import { useBotItemLinkOpened } from './bot-item-link-opened'
 import { BotItemChipButton as ChipButton } from './BotItemChipButton'
-import { BotItemGitHubChip as GitHubChip } from './BotItemGitHubChip'
-import { BotItemLinkRowList, useLinearTitle, useOpenBotItemFile, useOpenWeb } from './BotItemLinks'
-import { useBotItemPrWorkspacesVisible } from './use-bot-item-live-pr'
+import { BotItemLinkRowList, useOpenBotItemFile, useOpenWeb } from './BotItemLinks'
 import { ItemAutomationChip } from './ItemAutomationChip'
 import { useBotItemOffline } from '../bot-item-offline-context'
 import { useChipsThatFit } from './use-bot-item-chips-that-fit'
@@ -72,7 +71,6 @@ function LinkChips({
     [links]
   )
   const total = useMemo(() => botItemLinkRows(links).length, [links])
-  useBotItemPrWorkspacesVisible(rows)
   const fileContext = useBotItemFileContext(bot)
   const list = useRef<HTMLUListElement | null>(null)
   const overflow = useRef<HTMLDivElement | null>(null)
@@ -98,14 +96,7 @@ function LinkChips({
             aria-hidden={index >= shown || undefined}
             className="flex min-w-0 max-w-full"
           >
-            <Chip
-              bot={bot}
-              chat={chat}
-              row={row}
-              fileContext={fileContext}
-              visible={measured !== null && index < shown}
-              offline={offline}
-            />
+            <Chip bot={bot} chat={chat} row={row} fileContext={fileContext} offline={offline} />
           </li>
         ))}
       </ul>
@@ -232,14 +223,12 @@ function Chip({
   chat,
   row,
   fileContext,
-  visible,
   offline
 }: {
   bot: Bot
   chat: string
   row: BotItemLinkRow
   fileContext: BotItemFileContext | undefined
-  visible: boolean
   offline: boolean
 }): React.JSX.Element {
   const t = useTranslate()
@@ -247,7 +236,7 @@ function Chip({
     case 'worker':
       return <WorkerChip bot={bot} chat={chat} link={row.link} offline={offline} />
     case 'github':
-      return <GitHubChip row={row} visible={visible} />
+      return <GitHubChip row={row} />
     case 'server-pr':
       return (
         <ChipButton
@@ -265,8 +254,26 @@ function Chip({
   }
 }
 
+/** A link chip for a saved PR or issue, without a live read of its state. */
+function GitHubChip({ row }: { row: BotItemGitHubRow }): React.JSX.Element {
+  const t = useTranslate()
+  const openWeb = useOpenWeb()
+  const name =
+    row.title ??
+    (row.type === 'pr'
+      ? t('bots.items.link.pr', 'PR #{{number}}', { number: row.number })
+      : t('bots.items.link.issue', 'Issue #{{number}}', { number: row.number }))
+  return (
+    <ChipButton
+      icon={<GitPullRequest className="size-3.5 text-muted-foreground" />}
+      label={name}
+      tip={row.repo}
+      onClick={(event) => openWeb(row.url, event)}
+    />
+  )
+}
+
 function WebChip({ row }: { row: Extract<BotItemLinkRow, { kind: 'web' }> }): React.JSX.Element {
-  const linearTitle = useLinearTitle(row.linear)
   const openWeb = useOpenWeb()
   return (
     <ChipButton
@@ -277,8 +284,7 @@ function WebChip({ row }: { row: Extract<BotItemLinkRow, { kind: 'web' }> }): Re
           <Link2 className="size-3.5 text-muted-foreground" />
         )
       }
-      label={linearTitle ?? row.title}
-      suffix={linearTitle ? row.title : null}
+      label={row.title}
       tip={row.tip}
       onClick={(event) => openWeb(row.url, event)}
     />

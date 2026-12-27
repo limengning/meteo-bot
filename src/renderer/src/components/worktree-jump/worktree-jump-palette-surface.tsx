@@ -1,6 +1,5 @@
 import { handlePaletteButtonKeyDown } from '@/components/cmd-j/palette-button-keydown'
 import { ShortcutKeyCombo } from '../ui/ShortcutKeyCombo'
-import { WorktreeJumpPaletteTaskSearchStatus } from './tasks/worktree-jump-palette-task-search-status'
 import { useRef } from 'react'
 import { flushSync } from 'react-dom'
 import type React from 'react'
@@ -57,8 +56,6 @@ export function WorktreeJumpPaletteSurface({
   const resultCount = getWorktreeJumpPaletteResultCount(controller)
   const noLocalResults = controller.selectableItems.length === 0 && !controller.showCreateAction
   const showLoadingSkeleton = !resultsReady || (controller.isLoading && noLocalResults)
-  // Task sources may still answer: say so now instead of implying nothing matched.
-  const awaitingTaskResults = resultCount === 0 && controller.taskSearchPending
   const { scoped, botsEnabled } = controller.botScope
   const scopeHintId = 'worktree-jump-palette-bot-scope-hint'
   const placeholder = scoped
@@ -238,7 +235,7 @@ export function WorktreeJumpPaletteSurface({
         {/* The opening frame paints input + skeleton; results glide in once ready. */}
         {showLoadingSkeleton ? (
           <WorktreeJumpPaletteLoadingSkeleton />
-        ) : noLocalResults && awaitingTaskResults ? null : noLocalResults ? (
+        ) : noLocalResults ? (
           <CommandEmpty className="py-0">
             <PaletteState title={emptyState.title} subtitle={emptyState.subtitle} />
           </CommandEmpty>
@@ -258,17 +255,6 @@ export function WorktreeJumpPaletteSurface({
               />
             ))}
           </>
-        )}
-        {!showLoadingSkeleton && (
-          <WorktreeJumpPaletteTaskSearchStatus
-            loading={controller.taskSearchLoading || awaitingTaskResults}
-            failures={controller.taskSearchFailures}
-            wslRefusals={controller.taskSearchWslRefusals}
-            onRetry={() => {
-              controller.retryTaskSearch()
-              controller.focusPaletteInput()
-            }}
-          />
         )}
       </PaletteList>
       {includesSettings && (settingsStatus === 'slow' || settingsStatus === 'retrying') ? (
@@ -300,7 +286,7 @@ export function WorktreeJumpPaletteSurface({
       >
         {/* Wraps on narrow windows and long translations instead of clipping its first keys. */}
         <div className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1">
-          {pendingEnter.selectedTask ? (
+          {controller.showCreateAction ? (
             <span
               data-slot="palette-footer-create-hint"
               className="hidden items-center gap-[3px] whitespace-nowrap @[441px]/palette:inline-flex"
@@ -365,8 +351,7 @@ export function WorktreeJumpPaletteSurface({
                   defaultValue_one: 'Filter: {{count}} active.'
                 })} `
               : ''}
-            {/* The task status row announces the search while results may still come. */}
-            {scoped || awaitingTaskResults
+            {scoped
               ? null
               : controller.deferredQuery.trim()
                 ? t(

@@ -50,11 +50,7 @@ import {
   keepUnchangedHydratedFields,
   hydratedFieldsAreState
 } from './ui-slice-hydration-sanitizers'
-import {
-  hydrateOneShotNoticesSeen,
-  hydrateReadAndBotState,
-  sanitizeTaskResumeState
-} from './ui-slice-bot-sidebar-hydration'
+import { hydrateOneShotNoticesSeen, hydrateReadAndBotState } from './ui-slice-bot-sidebar-hydration'
 import { hydratePet } from './pet-hydration'
 import { hydrateWslMovedSection } from './ui-slice-wsl-moved-section-actions'
 import { hydrateBrowserPaneLayout } from './browser-pane-layout-hydration'
@@ -178,7 +174,6 @@ export function createUiHydrationActions(set: AppStoreSet, _get: AppStoreGet): P
           browserDefaultZoomLevel: normalizeBrowserPageZoomLevel(ui.browserDefaultZoomLevel),
           browserKagiSessionLink: normalizeKagiSessionLink(ui.browserKagiSessionLink ?? ''),
           ...hydrateBrowserPaneLayout(ui),
-          taskResumeState: sanitizeTaskResumeState(ui.taskResumeState),
           featureTipsSeenIds: normalizeFeatureTipIds(ui.featureTipsSeenIds),
           ...hydrateFeatureInteractions(s.workspaceBoardUsedBeforeLaunch, ui),
           contextualToursSeenIds: normalizeContextualTourIds(ui.contextualToursSeenIds),
@@ -203,8 +198,6 @@ export function createUiHydrationActions(set: AppStoreSet, _get: AppStoreGet): P
           setupGuideBrowserMilestoneLegacyComplete:
             ui.setupGuideBrowserMilestoneLegacyComplete === true,
           browserImportHintHidden: ui.browserImportHintHidden === true,
-          mobileEmulatorTabIntroDismissed: ui.mobileEmulatorTabIntroDismissed === true,
-          mobileEmulatorAgentSetupDismissed: ui.mobileEmulatorAgentSetupDismissed === true,
           projectOrderManualDefaultNoticeDismissed:
             ui.projectOrderManualDefaultNoticeDismissed === true,
           // Why: treat only explicit true as dismissed so a false from migration still surfaces.

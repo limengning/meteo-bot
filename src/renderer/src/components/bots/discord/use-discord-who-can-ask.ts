@@ -13,7 +13,7 @@ import {
   discordPeopleFound,
   discordServerRoles
 } from '../../../../../shared/bots/access/bot-people-found'
-import { BOT_SLACK_DESKTOP_ERRORS } from '../../../../../shared/connector-bot-slack-contract'
+import { CONNECTOR_DESKTOP_ERRORS } from '@/lib/connector-call-result'
 import { CONNECTOR_CLIENT_LIMITS } from '../../../../../shared/connectors/connector-cloud-contract'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import type { BotWhoCanAskService } from '../access/BotWhoCanAskList'
@@ -45,7 +45,7 @@ export function discordCardFace(
   if (view.status === 'loading') {
     return mk(name, t('settings.bots.discordStatus.checking', 'Checking'))
   }
-  if (view.status === 'failed' && view.error === BOT_SLACK_DESKTOP_ERRORS.signedOut) {
+  if (view.status === 'failed' && view.error === CONNECTOR_DESKTOP_ERRORS.signedOut) {
     return { ...signedOutConnectorFace(), linked: false, installed: false }
   }
   if (view.status !== 'ready') {

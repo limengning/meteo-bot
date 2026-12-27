@@ -6,8 +6,6 @@ import type Database from '../../sqlite/sync-database'
 import type { AgentSessionRecord } from '../../../shared/agent-session/lifecycle/agent-session-record'
 import type { AutomationRun } from '../../../shared/automations/history/automation-run'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
-import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
-import type { PRInfo } from '../../../shared/github/pull-requests/pull-request-types'
 import type { Repo } from '../../../shared/repository/repo-types'
 import type { RuntimeWorktreePsSummary } from '../../../shared/worktree/catalog/runtime-worktree-contracts'
 import { folderWorkspaceKey } from '../../../shared/workspace/identity/workspace-scope'
@@ -22,13 +20,8 @@ import { BotItemsStore } from '../../bots/items/bot-items-store'
 import { OrchestrationDb } from '../../runtime/orchestration/db/orchestration-db'
 import { partialRuntimeStore } from '../../runtime/construction/test-context/runtime-store-partial-fixture'
 import {
-  createHostPRCache,
-  HOST_PR_BACKFILL_TTL_MS
-} from '../../github/pull-requests/refresh/host-pr-cache-backfill'
-import {
   buildBotAutomationIndex,
-  evaluateBotWorkspaceEvidence,
-  hasOpenOrUnverifiedReviewHold
+  evaluateBotWorkspaceEvidence
 } from './scan/workspace-cleanup-bot-holds'
 import { readBotOrchestrationSnapshot } from './scan/workspace-cleanup-bot-orchestration'
 import {
@@ -50,19 +43,6 @@ const OLD_ACTIVITY = NOW - WORKSPACE_CLEANUP_RULE_GRACE_MS - 60_000
 const openDbs: { close?: () => void }[] = []
 
 installRealWorkerThreadChildProcesses()
-
-function makePR(overrides: Partial<PRInfo> = {}): PRInfo {
-  return {
-    number: 88,
-    title: 'Bot PR',
-    state: 'closed',
-    url: 'https://github.com/org/repo-1/pull/88',
-    checksStatus: 'success',
-    updatedAt: '',
-    mergeable: 'UNKNOWN',
-    ...overrides
-  }
-}
 
 function makeSummary(
   worktreeId: string,
@@ -201,7 +181,7 @@ describe('bot worktree auto-cleanup recheck and freshness invariants', () => {
     expect(evaluated.qualifiesForBotWorkspace).toBe(false)
   })
 
-  it('holds expired closed PRs when refresh fails, allows freshly verified unchanged closed PRs, and handles store throws / undefined botWorkspaces', async () => {
+  it('returns unverified on store throws inside usage-limit checks and preserves a botWorkspaces opt-out through rule merges', async () => {
     const repo: Repo = {
       id: 'repo-1',
       path: '/tmp/repo-1',
@@ -209,101 +189,7 @@ describe('bot worktree auto-cleanup recheck and freshness invariants', () => {
       badgeColor: '#000',
       addedAt: 0
     }
-    const closedPr = makePR()
-    const expiredAt = NOW - HOST_PR_BACKFILL_TTL_MS - 60_000
-    let githubCache: PersistedState['githubCache'] = {
-      pr: {
-        'repo-1::bot/closed-branch': { data: closedPr, fetchedAt: expiredAt }
-      },
-      issue: {}
-    }
-    const worktree = {
-      branch: 'refs/heads/bot/closed-branch',
-      linkedPR: 88
-    }
-
-    // 1. Expired closed PR with a failed refresh must fail closed (open-pr hold).
-    const failedCache = createHostPRCache({
-      store: {
-        getGitHubCache: () => githubCache,
-        setGitHubCache: (next) => {
-          githubCache = next
-        }
-      },
-      listWorktrees: async () => ({
-        worktrees: [
-          {
-            id: 'repo-1::/tmp/wt-closed',
-            repoId: repo.id,
-            branch: 'refs/heads/bot/closed-branch',
-            head: 'abc123',
-            linkedPR: 88,
-            isMainWorktree: false
-          }
-        ],
-        repos: [repo]
-      }),
-      readPR: async () => {
-        throw new Error('GitHub API unreachable')
-      },
-      now: () => NOW
-    })
-    await failedCache.backfill({ wait: true })
-    expect(
-      hasOpenOrUnverifiedReviewHold({
-        worktree,
-        repo,
-        prCache: githubCache.pr,
-        now: NOW,
-        readPrVerifiedAt: (r, b, n) => failedCache.verifiedAt?.(r, b, n)
-      })
-    ).toBe(true)
-
-    // 2. Expired closed PR whose refresh succeeds with unchanged closed state (disk fetchedAt unchanged)
-    //    is confirmed via verifiedAt and no longer held.
-    const verifiedCache = createHostPRCache({
-      store: {
-        getGitHubCache: () => githubCache,
-        setGitHubCache: (next) => {
-          githubCache = next
-        }
-      },
-      listWorktrees: async () => ({
-        worktrees: [
-          {
-            id: 'repo-1::/tmp/wt-closed',
-            repoId: repo.id,
-            branch: 'refs/heads/bot/closed-branch',
-            head: 'abc123',
-            linkedPR: 88,
-            isMainWorktree: false
-          }
-        ],
-        repos: [repo]
-      }),
-      readPR: async (r, b, linkedPR) => {
-        verifiedCache.record(
-          r,
-          b,
-          { kind: 'found', pr: closedPr, fetchedAt: NOW },
-          { linkedPRNumber: linkedPR }
-        )
-      },
-      now: () => NOW
-    })
-    await verifiedCache.backfill({ wait: true })
-    expect(githubCache.pr['repo-1::bot/closed-branch']!.fetchedAt).toBe(expiredAt)
-    expect(
-      hasOpenOrUnverifiedReviewHold({
-        worktree,
-        repo,
-        prCache: githubCache.pr,
-        now: NOW,
-        readPrVerifiedAt: (r, b, n) => verifiedCache.verifiedAt?.(r, b, n)
-      })
-    ).toBe(false)
-
-    // 3. Synchronous record-store errors inside checkWorkspace return 'unverified', never throw.
+    // 1. Synchronous record-store errors inside checkWorkspace return 'unverified', never throw.
     const store = partialRuntimeStore({
       getProjects: () => [],
       getRepos: () => [repo],
@@ -331,7 +217,7 @@ describe('bot worktree auto-cleanup recheck and freshness invariants', () => {
       await throwingChecker.checkWorkspace({ worktreeId: 'repo-1::/tmp/w', path: '/tmp/w', repo })
     ).toBe('unverified')
 
-    // 4. Explicit botWorkspaces: undefined in mergeWorkspaceCleanupRulesInput preserves an opt-out.
+    // 2. Explicit botWorkspaces: undefined in mergeWorkspaceCleanupRulesInput preserves an opt-out.
     const optedOut = { ...getDefaultWorkspaceCleanupRules(), botWorkspaces: { enabled: false } }
     const merged = mergeWorkspaceCleanupRulesInput(optedOut, {
       ...optedOut,
@@ -553,7 +439,6 @@ describe('bot worktree auto-cleanup recheck and freshness invariants', () => {
           }
         },
         getExistingOrchestrationDb: () => null,
-        listHostPRCacheWorktrees: async () => ({ worktrees: [], repos: [] }),
         notifyWorkspaceCleanupRunFinished: notifySpy
       } as unknown as OrcaRuntimeService,
       store: partialRuntimeStore({

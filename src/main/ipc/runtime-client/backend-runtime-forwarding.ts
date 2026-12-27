@@ -36,7 +36,6 @@ export type BackendRuntimeForwarder = {
   handleRuntimeControl(method: string, params: unknown, signal?: AbortSignal): Promise<unknown>
   noteAiVaultScanProgress(scanKey: string, active: boolean): void
   clearActiveAiVaultScanProgress(): void
-  advancePRRefreshSequenceEpoch(): void
   trackSender(sender: WebContents): void
   activeStreamCount(): number
   dispose(): void
@@ -60,8 +59,6 @@ export function createBackendRuntimeForwarder(
   let catalogConnected: boolean | undefined
   const activeStreams = new Map<string, ActiveStream>()
   const activeAiVaultScanKeys = new Set<string>()
-  let prRefreshSequenceOffset = 0
-  let highestPrRefreshSequence = 0
   const noteAiVaultScanProgress = (scanKey: string, active: boolean): void => {
     activeAiVaultScanKeys[active ? 'add' : 'delete'](scanKey)
   }
@@ -216,21 +213,7 @@ export function createBackendRuntimeForwarder(
         }
         routeBackendHostSend(parsed, {
           broadcastToWindows,
-          noteAiVaultScanProgress,
-          translatePRRefreshEvent: (rawEvent) => {
-            if (
-              typeof rawEvent === 'object' &&
-              rawEvent !== null &&
-              'sequence' in rawEvent &&
-              typeof rawEvent.sequence === 'number' &&
-              Number.isFinite(rawEvent.sequence)
-            ) {
-              const sequence = prRefreshSequenceOffset + rawEvent.sequence
-              highestPrRefreshSequence = Math.max(highestPrRefreshSequence, sequence)
-              return { ...rawEvent, sequence }
-            }
-            return rawEvent
-          }
+          noteAiVaultScanProgress
         })
         return null
       }
@@ -263,10 +246,6 @@ export function createBackendRuntimeForwarder(
       for (const scanKey of keys) {
         broadcastToWindows('aiVault:scanProgress', [{ scanKey, progress: null }])
       }
-    },
-
-    advancePRRefreshSequenceEpoch(): void {
-      prRefreshSequenceOffset = highestPrRefreshSequence
     },
 
     trackSender(sender: WebContents): void {

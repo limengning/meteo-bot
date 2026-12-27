@@ -51,7 +51,6 @@ import { initOnboardingCohortClassifier } from '../telemetry/onboarding-cohort-c
 import { StatsCollector } from '../stats/collector'
 import { UsageWorktreeHistory } from '../usage/worktree-attribution/usage-worktree-history'
 import { feedAgentSessionStats } from '../stats/agent-session-stats-feed'
-import { feedPRRefreshStats } from '../stats/pr-refresh-stats-feed'
 import { getCanonicalUserDataPath } from '../persistence/loading-store/user-data-path'
 
 import type {
@@ -83,7 +82,6 @@ function startCoreObservers(core: DesktopCore, store: Store, deps: DesktopCoreCo
   initOnboardingCohortClassifier(store)
   core.stats = new StatsCollector()
   feedAgentSessionStats(core.stats, agentHookServer)
-  feedPRRefreshStats(core.stats, () => store.getRepos())
   const usageWorktrees = new UsageWorktreeHistory(
     store,
     join(getCanonicalUserDataPath(), 'orca-usage-worktree-history.json')
@@ -120,7 +118,6 @@ async function sweepOrphanedAgentBrowserSessionsIfPresent(
 }
 
 function startBrowserAutomation(
-  core: DesktopCore,
   runtime: OrcaRuntimeService,
   native: DesktopCoreNative,
   userDataPath: string
@@ -184,13 +181,6 @@ function startBrowserAutomation(
       })
     }
     return response.result
-  })
-  // Only Orca-managed emulator helpers belong to workspaces; external serve-sim stays independent. macOS capability gates live in CLI/runtime.
-  runtime.setEmulatorBridgeLoader(async () => {
-    const { EmulatorBridge } = await import('../emulator/emulator-bridge')
-    const bridge = new EmulatorBridge()
-    core.emulatorBridge = bridge
-    return bridge
   })
 }
 
@@ -264,7 +254,7 @@ export async function composeDesktopCore(
   })
   installFirstWorkRenameHookSubscription(firstWorkRenameDeps(store, runtime))
   await setupMainProcessPlugins(core, store)
-  startBrowserAutomation(core, runtime, native, paths.userData)
+  startBrowserAutomation(runtime, native, paths.userData)
   const { promise: providerMaintenanceReady, resolve: releaseProviderMaintenance } =
     Promise.withResolvers<void>()
   registerDeferredDesktopCoreServices(

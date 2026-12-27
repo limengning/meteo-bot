@@ -1,4 +1,4 @@
-import type { HostedReviewCreationEligibility } from '../hosted-review/hosted-review-contracts'
+import type { HostedReviewCreationEligibility } from '../../worktree/review-state-contracts'
 import type { GitUpstreamStatus } from '../../git/status/git-status-types'
 import type { PRState } from '../../github/pull-requests/pull-request-types'
 

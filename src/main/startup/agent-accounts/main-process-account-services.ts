@@ -13,7 +13,6 @@ import {
 } from '../../opencode/accounts/opencode-go-api-key-store'
 import { agentHookServer } from '../../agent-hooks/server/agent-hook-server'
 import { setAgentBrowserUseEnabledResolver } from '../../browser/browser-team-policy'
-import { setGiteaApiBaseUrlResolver } from '../../gitea/auth-config'
 import { whenBrowserHubLoaded } from '../../browser/hub/browser-hub-loader'
 import type { DesktopCore } from '../../core-desktop/desktop-core'
 import type { Store } from '../../persistence/loading-store/store'
@@ -108,5 +107,4 @@ export async function initializeMainProcessAccountServices(
     }))
   )
   setAgentBrowserUseEnabledResolver(() => store.getSettings().agentBrowserUseEnabled !== false)
-  setGiteaApiBaseUrlResolver(() => store.getSettings().giteaApiBaseUrl)
 }

@@ -265,7 +265,6 @@ export async function runCleanupScenario(args: {
     parts: { overview: { getWorktreePs } },
     getExistingOrchestrationDb: () => db,
     onClientEvent: () => () => {},
-    listHostPRCacheWorktrees: async () => ({ worktrees: [], repos: [] }),
     notifyWorkspaceCleanupRunFinished: () => {},
     listConnectedClientSessions: () => [],
     registerSubscriptionCleanup: () => {},

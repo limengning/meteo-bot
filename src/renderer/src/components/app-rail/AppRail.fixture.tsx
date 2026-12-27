@@ -87,7 +87,6 @@ export const otherPageNoReveal = defineFixture({
   width: 300,
   setup: () => {
     echoSettingsWrites()
-    useAppStore.setState({ activeView: 'tasks' })
   },
   render: () => <RailFrame height={TALL_PX} />
 })

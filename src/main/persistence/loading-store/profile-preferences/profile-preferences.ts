@@ -154,13 +154,6 @@ export class ProfilePreferences {
     return this.runtime.state.ui ?? {}
   }
 
-  saveStarNagCleanAgentRuns(runs: number): void {
-    // Main-only accounting must not broadcast the whole UI snapshot to every window.
-    const { runtime, scheduling } = this
-    runtime.state.ui = { ...runtime.state.ui, starNagCleanAgentRuns: runs }
-    scheduling.scheduleSave(['ui'])
-  }
-
   getUI(): PersistedState['ui'] {
     const { state, activeViewPreference } = this.runtime
     return getPersistedUI(state, activeViewPreference.get())

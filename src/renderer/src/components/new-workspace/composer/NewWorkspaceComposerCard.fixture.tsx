@@ -155,12 +155,7 @@ function ComposerDialogHarness({
         onParentWorktreeIdChange={setParentWorktreeId}
         selectedRepoExecutionHostId="local"
         selectedRepoProjectId={repo.id}
-        onSmartGitHubItemSelect={() => {}}
-        onSmartGitLabItemSelect={() => {}}
         onSmartBranchSelect={() => {}}
-        onSmartLinearIssueSelect={() => {}}
-        smartNameSelection={null}
-        onClearSmartNameSelection={() => {}}
         canReuseSelectedBranch={false}
         reuseSelectedBranch={false}
         onReuseSelectedBranchChange={() => {}}

@@ -6,9 +6,6 @@ import type { PausedAccounts } from './paused-accounts'
 import type { WorkspaceChatHistorySettings } from './workspace-chat-history-settings'
 import type { ProjectGroupingClientSettings } from '../project/grouping/project-grouping-settings'
 import type { AntigravityChatAuthSettings } from '../agent-accounts/antigravity/antigravity-chat-auth-config'
-import type { EmulatorOpeningSettings } from '../emulator/emulator-opening-preferences'
-import type { EmulatorBootSettings } from '../emulator/emulator-boot-settings'
-import type { EmulatorClipboardSettings } from '../emulator/emulator-clipboard-settings'
 import type { BrowserExtensionGlobalSettings } from '../browser/extensions/browser-extension-settings'
 import type { ClaudeAgentViewSettings } from '../agent-hook-listener/providers/claude/view/claude-agent-view'
 import type { WorktreeCardDisplaySettings } from '../worktree/card-display-settings-types'
@@ -47,7 +44,7 @@ import type { AgentHookConsentGlobalSettings } from '../agent-hook-listener/conf
 import type { FloatingWorkspaceRolloutSettings } from './floating-workspace-settings-types'
 import type { WorkspaceBoardRolloutSettings } from './workspace-board-availability'
 import type { WorkspaceCleanupPolicySettings } from '../workspace-cleanup/workspace-cleanup-policy'
-import type { PRAutoRefreshSettings } from '../source-control/hosted-review/review-refresh-policy'
+import type { PRAutoRefreshSettings } from './pr-auto-refresh-cadence'
 import type { GiteaGlobalSettings } from '../source-control/gitea-settings'
 import type { ManagedAccountNameSettings } from '../agent-accounts/managed-account-display-names'
 import type { NewTabMenuSettings } from '../new-tab-menu/new-tab-menu-layout'
@@ -88,9 +85,6 @@ export type GlobalSettingsBase = AntigravityChatAuthSettings &
   UpdateGlobalSettings &
   WorkspaceChatHistorySettings &
   ProjectGroupingClientSettings &
-  EmulatorOpeningSettings &
-  EmulatorClipboardSettings &
-  EmulatorBootSettings &
   SshRemoteControlSettings &
   ClaudeAgentViewSettings &
   NativeChatGlobalSettings &

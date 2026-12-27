@@ -17,10 +17,6 @@ import type { StatsCollector } from '../../stats/collector'
 import { registerFilesystemHandlers } from '../filesystem/filesystem'
 import type { CommitMessageAgentEnvironmentResolvers } from '../../text-generation/execution/commit-message-agent-environment'
 import { registerFilesystemWatcherHandlers } from '../filesystem/watchers/filesystem-watcher-handlers'
-import { registerGitHubHandlers } from '../source-control/github'
-import { registerLazyGitLabHandlers } from '../source-control/lazy-gitlab-handlers'
-import { registerLazyLinearHandlers } from '../linear/lazy-linear-handlers'
-import { registerLazyJiraHandlers } from '../jira/lazy-jira-handlers'
 import { registerLazyCrashReportingHandlers } from '../crash-reporting/lazy-crash-reporting-handlers'
 import { registerStatsHandlers } from '../stats'
 import { registerLazyRateLimitHandlers } from '../lazy-rate-limits-handlers'
@@ -49,7 +45,6 @@ import { registerLazyKeybindingHandlers } from '../lazy-keybindings-handlers'
 import { registerTelemetryHandlers } from '../telemetry'
 import { registerLazyPluginHandlers } from '../plugins/lazy-plugins-ipc'
 import { registerUIHandlers } from '../ui'
-import { registerLazyEmulatorHandlers } from '../emulator/lazy-emulator-handlers'
 import { registerLazySpeechHandlers } from '../lazy-speech-handlers'
 import { registerOrcaProfileHandlers } from '../profiles/orca-profiles'
 import { registerLazyCodexAccountHandlers } from '../accounts/lazy-codex-accounts-handlers'
@@ -132,11 +127,7 @@ export async function registerCoreHandlers(
     )
     registerLazyAccountAndDiagnosticIpcHandlers(rateLimits)
     registerLazyRateLimitHandlers(rateLimits, codexAccounts, () => store.getSettings())
-    registerGitHubHandlers(store, stats, runtime)
-    registerLazyGitLabHandlers(store)
     registerLazySecondaryIpcHandlers(store, stats, runtime, keybindings)
-    registerLazyLinearHandlers()
-    registerLazyJiraHandlers(store, commitMessageAgentEnv)
     if (crashReports) {
       registerLazyCrashReportingHandlers(crashReports)
     }
@@ -208,21 +199,6 @@ export async function registerCoreHandlers(
           }
     })
     registerUIHandlers(store)
-    registerLazyEmulatorHandlers(
-      (id) => runtime.getEmulatorBridge()?.getIosVideoStreamUrl(id),
-      (url) => runtime.getEmulatorBridge()?.getIosDeviceForStreamUrl(url),
-      () => store.getSettings().mobileEmulatorAndroidClipboardSync !== false,
-      () => store.getSettings().mobileEmulatorIosClipboardSync === true,
-      (stop) =>
-        store.onSettingsChanged((updates) => {
-          if (
-            'mobileEmulatorIosClipboardSync' in updates &&
-            updates.mobileEmulatorIosClipboardSync !== true
-          ) {
-            stop()
-          }
-        })
-    )
     registerLazyWorkspacePortHandlers(store, ipcMain)
     registerFilesystemHandlers(store, commitMessageAgentEnv, (path) =>
       runtime.beforeEditorSave(path)

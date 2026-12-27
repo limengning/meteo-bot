@@ -1,12 +1,4 @@
-import {
-  Bot,
-  ExternalLink,
-  FileWarning,
-  GitBranch,
-  GitPullRequest,
-  Terminal,
-  Trash2
-} from 'lucide-react'
+import { Bot, ExternalLink, FileWarning, GitBranch, Terminal, Trash2 } from 'lucide-react'
 import type { WorkspaceSpaceWorktree } from '../../../../../../shared/workspace-disk-space/workspace-space-types'
 import { cn } from '@/lib/class-names'
 import { Button } from '../../../ui/button'
@@ -17,7 +9,6 @@ import { useTranslate } from '@/i18n/use-translate'
 import type { WorkspaceDecisionDetails } from './workspace-space-decision-details'
 import type { WorkspaceGitRefreshState } from '../manager/workspace-space-manager-state-types'
 import { WorkspaceSpaceStatusBadge } from './workspace-space-status-badge'
-import { WorkspaceSpaceIssueFreshness } from './workspace-space-issue-freshness'
 import {
   getAgentDecisionLabel,
   getDeleteDecisionLabel,
@@ -72,9 +63,6 @@ export function WorkspaceDecisionHoverCard({
 }): React.JSX.Element {
   const t = useTranslate()
   const deleteDecision = getDeleteDecisionLabel(worktree, details, t)
-  const issueLabel =
-    [details.issueLabel, details.linearIssueLabel].filter(Boolean).join(' · ') ||
-    t('auto.components.status.bar.workspaceSpaceDecision.noLinkedIssue', 'No linked issue')
   return (
     <HoverCardContent
       align="end"
@@ -83,11 +71,6 @@ export function WorkspaceDecisionHoverCard({
       collisionPadding={12}
       className="max-h-[min(34rem,calc(100vh-1.5rem))] w-[min(24rem,calc(100vw-1.5rem))] overflow-y-auto p-0 scrollbar-sleek"
     >
-      <WorkspaceSpaceIssueFreshness
-        worktreeId={worktree.worktreeId}
-        executionHostId={worktree.executionHostId}
-        issueCacheKey={details.issueCacheKey}
-      />
       <div className="border-b border-border/60 px-4 py-3">
         <div className="flex min-w-0 items-start justify-between gap-3">
           <div className="min-w-0">
@@ -147,19 +130,6 @@ export function WorkspaceDecisionHoverCard({
             details.branchStatus ??
             getWorkspaceSpaceBranchLabel(worktree, t, details.inspectedBranch)
           }
-        />
-        <DecisionLine
-          icon={<GitPullRequest />}
-          label={t('auto.components.status.bar.WorkspaceSpaceManagerPanel.fb2069acb7', 'Review')}
-          value={
-            details.reviewLabel ??
-            t('auto.components.status.bar.workspaceSpaceDecision.noLinkedReview', 'No linked PR')
-          }
-        />
-        <DecisionLine
-          icon={<ExternalLink />}
-          label={t('auto.components.status.bar.WorkspaceSpaceManagerPanel.66870929fb', 'Issue')}
-          value={issueLabel}
         />
       </div>
 

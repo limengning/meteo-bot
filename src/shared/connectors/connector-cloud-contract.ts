@@ -9,7 +9,6 @@ import type { ConnectorFailure } from './connector-failure-contract'
 import type { AgentCard } from '../bots/sharing/agent-card-contract'
 import type { ConnectorWebhookTrigger } from '../connector-webhook-contract'
 import type { ConnectorWorkLink } from '../connector-work-link-contract'
-import type { AutomationConnectorEventTrigger } from '../automation-event-triggers'
 import type { JournalConnectorReplyOutcome } from '../agent-session/journal/journal-connector-reply'
 import type { ConnectorBotShare } from '../connector-share-contract'
 import type { ConnectorActsFor, ConnectorConversation } from './connector-cloud-schemas'
@@ -116,22 +115,7 @@ export type ConnectorBot = {
 }
 
 /** One event rule of a bot automation here; the cloud sends a match to this machine alone. */
-export type ConnectorTrigger = ConnectorEventTrigger | ConnectorWebhookTrigger
-
-/** The rule's id and filters as the automation keeps them, without its display names. */
-export type ConnectorEventTrigger = Omit<
-  AutomationConnectorEventTrigger,
-  'source' | 'event' | 'names'
-> & {
-  automationId: string
-  botId: string
-  source: ConnectorConversation['source']
-  event: string
-  /** The automation's missed-run grace: how long an event may wait for this machine. */
-  graceMinutes: number
-  /** Its run answers in the event's thread, so the cloud binds the run's conversation there. */
-  inThread?: true
-}
+export type ConnectorTrigger = ConnectorWebhookTrigger
 
 export type ConnectorBotWorkspace = {
   source: ConnectorConversation['source']

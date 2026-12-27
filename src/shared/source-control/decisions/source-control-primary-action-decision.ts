@@ -1,5 +1,4 @@
 import { shouldForcePushWithLeaseForUpstream } from '../../git/remotes/git-upstream-status'
-import { supportsHostedReviewCreation } from '../hosted-review/hosted-review-creation-providers'
 import { resolveCreateReviewIntentEligibility } from './source-control-create-review-intent'
 import { resolveSourceControlPrimaryActionDuringRemoteOp } from './source-control-primary-action-in-flight'
 import type {
@@ -233,10 +232,9 @@ export function resolveSourceControlPrimaryActionDecision(
 function shouldOfferCreateReviewLoadingAction(
   hostedReviewCreation: SourceControlPrimaryActionDecisionInputs['hostedReviewCreation']
 ): boolean {
-  if (!supportsHostedReviewCreation(hostedReviewCreation?.provider)) {
-    return false
-  }
   return (
+    hostedReviewCreation !== null &&
+    hostedReviewCreation !== undefined &&
     hostedReviewCreation.blockedReason !== 'existing_review' &&
     hostedReviewCreation.blockedReason !== 'unsupported_provider'
   )

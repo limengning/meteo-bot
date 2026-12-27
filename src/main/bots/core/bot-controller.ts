@@ -38,7 +38,6 @@ import {
   readBotRoster,
   writeBotHome
 } from '../workspaces/bot-home'
-import { type BotSlackIcons, botSlackIconsOf } from '../connectors/bot-slack-icon-store'
 import { type BotMemoryRecord, hostBotMemoryRecord } from '../soul-memory/bot-memory-record'
 import { stampBotLinkOwners } from '../../../shared/bot-link-owners'
 import {
@@ -74,7 +73,6 @@ export type BotControllerDependencies = {
   leaveBotGroups?: (botId: string) => Promise<void>
   botsRoot: () => string
   /** App-owned folder for the bots' drawn Slack icons, outside their homes. */
-  slackIconsRoot: () => string
   filesystem: BotHomeFilesystem
   /** The Orca account signed in now, recorded on the links a bot gets. */
   accountUserId?: () => string | null
@@ -91,14 +89,12 @@ export class BotController {
   /** Each bot's MEMORY.md as Orca last recorded it: turn ends restore against it, Forget edits it. */
   readonly memory: BotMemoryRecord
   /** The drawn Slack icons of colored or dressed mascots, kept in Orca's app data. */
-  readonly slackIcons: BotSlackIcons
 
   /** Fires when a teammate Home's title changes (bot-share-name-changes.ts). */
   readonly shareNames = new BotShareNameChanges()
 
   constructor(private readonly deps: BotControllerDependencies) {
     this.memory = hostBotMemoryRecord(deps.filesystem)
-    this.slackIcons = botSlackIconsOf(this, deps, (work) => this.serialize(work))
     this.avatarUploads = new BotAvatarUploadGate(
       {
         filesystem: deps.filesystem,

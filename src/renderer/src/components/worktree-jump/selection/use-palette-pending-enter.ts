@@ -36,9 +36,7 @@ export function usePalettePendingEnter({
   selectedItemId,
   missingExplicitItemId,
   commandSelectedItemId,
-  listRef,
-  taskItems,
-  handleSelectTask
+  listRef
 }: WorktreeJumpPaletteController) {
   const parserStatus = useListedDomainParserReady()
   const waitingForHost =
@@ -112,19 +110,12 @@ export function usePalettePendingEnter({
       if (!row || row.dataset.value === CREATE_WORKTREE_ITEM_ID) {
         return
       }
-      const task = intent.openInComposer && taskItems.find((item) => item.id === row.dataset.value)
-      if (task) {
-        handleSelectTask(task.result, true)
-      } else {
-        row.click()
-      }
+      row.click()
     })
-  }, [cancel, handleSelectTask, listRef, rankingReady, tabsReady, taskItems])
+  }, [cancel, listRef, rankingReady, tabsReady])
 
-  const selectedTask = resultsReady && taskItems.find((item) => item.id === commandSelectedItemId)
   return {
     cancel,
-    selectedTask,
     onKeyDown: (event: React.KeyboardEvent, skeleton: boolean) => {
       if (isPaletteNavigationKey(event) || event.key === 'PageUp' || event.key === 'PageDown') {
         cancel()
@@ -140,19 +131,17 @@ export function usePalettePendingEnter({
       }
       const openInComposer = navigator.userAgent.includes('Mac') ? event.metaKey : event.ctrlKey
       cancel()
-      const taskToCompose = openInComposer && selectedTask
       const action = getPaletteEnterAction({
         query,
         deferredQuery,
         openInComposer,
-        // The composer shortcut targets the highlighted task even during a retry.
-        waitingForSettings: waitingForDefault && !taskToCompose,
+        waitingForSettings: waitingForDefault,
         selectedItemId:
           resultsReady && selectedItemId === commandSelectedItemId ? selectedItemId : null,
         explicitSelection: explicitSelectionRef.current,
         droppedNavigation: droppedNavigation.current && !rankingReady
       })
-      if (action === 'activate' && !taskToCompose && !missingExplicitItemId) {
+      if (action === 'activate' && !missingExplicitItemId) {
         return
       }
       event.preventDefault()
@@ -162,8 +151,6 @@ export function usePalettePendingEnter({
       }
       if (action === 'defer' || missingExplicitItemId) {
         pending.current = { openInComposer, itemId: missingExplicitItemId }
-      } else if (taskToCompose) {
-        handleSelectTask(taskToCompose.result, true)
       }
     }
   }

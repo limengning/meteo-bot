@@ -1,29 +1,21 @@
-// Who can ask the bot, every connector at once: each Slack workspace, Linear workspace, Discord server, Telegram bot, Feishu/Lark app and GitHub org's own whole list.
+// Who can ask the bot, every connector at once: each Discord server, Telegram bot and Feishu/Lark app's own whole list.
 import type {
   Bot,
   BotDiscordServer,
   BotLarkApp,
-  BotLinear,
   BotTelegramLink
 } from '../../../../../shared/bot-types'
-import type { ConnectorGitHubInstallation } from '../../../../../shared/connector-bot-github-contract'
 import { BotNoConnectors } from '../../settings/bots/BotConnectorsSection'
 import { type BotConnectorEntry, useBotConnectorEntries } from '../connectors/bot-connector-entries'
 import { botConnectorTitleText } from '../connectors/bot-connector-titles'
 import { ACCOUNT_CONNECTORS } from '../connectors/bot-connectors'
 import { BotWhoCanAskList, type BotWhoCanAskService } from '../access/BotWhoCanAskList'
 import { useDiscordCard } from '../discord/BotDiscordCard'
-import { useGitHubCard } from '../github/BotGitHubCard'
 import { LarkHearAppsNote } from '../lark/LarkHearAppsNote'
 import { useLarkWhoCanAsk } from '../lark/use-lark-who-can-ask'
-import { useLinearCard } from '../linear/BotLinearCard'
-import { useSlackWhoCanAsk } from '../slack/use-slack-who-can-ask'
 import { useTelegramWhoCanAsk } from '../telegram/use-telegram-who-can-ask'
 
-type PeopleEntry = Extract<
-  BotConnectorEntry,
-  { kind: 'slack' | 'linear' | 'discord' | 'telegram' | 'lark' | 'github' }
->
+type PeopleEntry = Extract<BotConnectorEntry, { kind: 'discord' | 'telegram' | 'lark' }>
 
 function ConnectorPeople({
   bot,
@@ -49,28 +41,6 @@ function ConnectorPeople({
       </div>
     </section>
   )
-}
-
-function SlackPeople({
-  bot,
-  entry
-}: {
-  bot: Bot
-  entry: PeopleEntry & { kind: 'slack' }
-}): React.JSX.Element {
-  return <ConnectorPeople bot={bot} entry={entry} people={useSlackWhoCanAsk(bot, entry.teamId)} />
-}
-
-function LinearPeople({
-  bot,
-  entry,
-  linear
-}: {
-  bot: Bot
-  entry: PeopleEntry
-  linear: BotLinear
-}): React.JSX.Element {
-  return <ConnectorPeople bot={bot} entry={entry} people={useLinearCard(bot, linear).people} />
 }
 
 function DiscordPeople(p: { bot: Bot; entry: PeopleEntry; server: BotDiscordServer }) {
@@ -110,29 +80,10 @@ function LarkPeople({
   )
 }
 
-function GitHubPeople({
-  bot,
-  entry,
-  installation
-}: {
-  bot: Bot
-  entry: PeopleEntry
-  installation: ConnectorGitHubInstallation | undefined
-}): React.JSX.Element {
-  return (
-    <ConnectorPeople bot={bot} entry={entry} people={useGitHubCard(bot, installation).people} />
-  )
-}
-
 export function BotWhoCanAskPage({ bot }: { bot: Bot }): React.JSX.Element {
   const entries = useBotConnectorEntries(bot).filter(
     (entry): entry is PeopleEntry =>
-      entry.kind === 'slack' ||
-      entry.kind === 'linear' ||
-      entry.kind === 'discord' ||
-      entry.kind === 'telegram' ||
-      entry.kind === 'lark' ||
-      entry.kind === 'github'
+      entry.kind === 'discord' || entry.kind === 'telegram' || entry.kind === 'lark'
   )
   if (entries.length === 0) {
     return <BotNoConnectors bot={bot} />
@@ -141,25 +92,12 @@ export function BotWhoCanAskPage({ bot }: { bot: Bot }): React.JSX.Element {
     <>
       {entries.map((entry) => {
         switch (entry.kind) {
-          case 'slack':
-            return <SlackPeople key={entry.key} bot={bot} entry={entry} />
-          case 'linear':
-            return <LinearPeople key={entry.key} bot={bot} entry={entry} linear={entry.linear} />
           case 'discord':
             return <DiscordPeople key={entry.key} bot={bot} entry={entry} server={entry.discord} />
           case 'telegram':
             return <TelegramPeople key={entry.key} bot={bot} entry={entry} link={entry.telegram} />
           case 'lark':
             return <LarkPeople key={entry.key} bot={bot} entry={entry} app={entry.lark} />
-          case 'github':
-            return (
-              <GitHubPeople
-                key={entry.key}
-                bot={bot}
-                entry={entry}
-                installation={entry.installation}
-              />
-            )
         }
       })}
     </>

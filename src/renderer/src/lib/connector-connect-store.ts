@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { useAppStore } from '@/store'
 import { signedInOrcaAccount } from './signed-in-orca-account'
-import type { BotSlackResult } from '../../../shared/connector-bot-slack-contract'
+import type { ConnectorCallResult } from './connector-call-result'
 import {
   CONNECTOR_CONNECT_SOURCES,
   type ConnectorConnectSource
@@ -31,7 +31,7 @@ type Trip = {
     request: number
     generation: number
     token: string
-    result: Promise<BotSlackResult<ConnectorConnectRedeem>>
+    result: Promise<ConnectorCallResult<ConnectorConnectRedeem>>
   }
 }
 
@@ -67,9 +67,9 @@ export function trackConnectorRedemption(
   trip: Trip,
   request: number,
   token: string,
-  result: Promise<BotSlackResult<ConnectorConnectRedeem>>,
+  result: Promise<ConnectorCallResult<ConnectorConnectRedeem>>,
   generation = request
-): Promise<BotSlackResult<ConnectorConnectRedeem>> {
+): Promise<ConnectorCallResult<ConnectorConnectRedeem>> {
   const settled = result.finally(() => {
     if (trip.redemption?.request === request) {
       trip.redemption = undefined
@@ -83,8 +83,8 @@ export async function followConnectorRedemption(
   trip: Trip,
   active: NonNullable<Trip['redemption']>,
   token: string,
-  retry: (generation: number) => Promise<BotSlackResult<ConnectorConnectRedeem>> | null
-): Promise<BotSlackResult<ConnectorConnectRedeem>> {
+  retry: (generation: number) => Promise<ConnectorCallResult<ConnectorConnectRedeem>> | null
+): Promise<ConnectorCallResult<ConnectorConnectRedeem>> {
   const redeemed = await active.result
   const next = trip.redemption
   const sameTrip =

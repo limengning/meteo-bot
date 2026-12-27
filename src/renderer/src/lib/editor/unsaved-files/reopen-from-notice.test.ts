@@ -68,7 +68,6 @@ async function setUp(
     executionHostId
   })
   useAppStore.setState({
-    refreshGitHubForWorktreeIfStale: () => {},
     hydrationSucceeded: true,
     workspaceSessionReady: true,
     repos: [repo('own', host), repo('else', elseHost)],

@@ -5,7 +5,6 @@ import { emitCmdJRowIndexJump } from '@/lib/workspace/search/palette/cmd-j-row-i
 import { getVisibleWorktreeShortcutTargets } from '@/components/sidebar/worktree-list/listing/visible-worktrees'
 import { activateAndRevealWorkspace } from '@/lib/workspace/activation/worktree-activation'
 import { focusWindowByKey } from '@/lib/workspace/ownership/window-ownership-client'
-import { isGitRepoKind } from '../../../../shared/repository/repo-kind'
 import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
 import { useAppStore } from '@/store/index'
 import { leaveRailPageForWorkspaces } from '@/components/app-rail/app-rail-navigation'
@@ -38,14 +37,6 @@ export function toggleAgentDashboardFromWindowShortcut(): void {
   toggleAgentDashboardFromShortcut(useAppStore.getState(), () => {
     void window.api.dashboard.openPopout()
   })
-}
-
-export function openTasksFromShortcut(): void {
-  const store = useAppStore.getState()
-  if (store.activeView === 'settings' || !store.repos.some((repo) => isGitRepoKind(repo))) {
-    return
-  }
-  runBuiltInOrReplacement('view.tasks', () => store.openTaskPage())
 }
 
 export function jumpToWorktreeIndexFromShortcut(index: number): void {
@@ -115,7 +106,6 @@ export function registerWorkspaceShortcutIpcBridge(unsubs: (() => void)[]): void
   if (window.api.ui.onToggleAgentDashboard) {
     unsubs.push(window.api.ui.onToggleAgentDashboard(toggleAgentDashboardFromWindowShortcut))
   }
-  unsubs.push(window.api.ui.onOpenTasks(openTasksFromShortcut))
   unsubs.push(window.api.ui.onJumpToWorktreeIndex(jumpToWorktreeIndexFromShortcut))
   unsubs.push(window.api.ui.onJumpToTabIndex(jumpToTabIndexFromShortcut))
   unsubs.push(window.api.ui.onWorktreeHistoryNavigate(navigateWorktreeHistoryFromShortcut))

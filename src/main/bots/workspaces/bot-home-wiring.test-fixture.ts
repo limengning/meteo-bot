@@ -49,7 +49,6 @@ export async function createBotHarness(
     deleteBotAutomations: async () => {},
     botAgentChanged: (next) => agentChangedCalls.push(next),
     botsRoot: () => botsRoot,
-    slackIconsRoot: () => join(botsRoot, 'icons'),
     filesystem: localBotHomeFilesystem
   })
   const rootBySession = new Map<string, string>()

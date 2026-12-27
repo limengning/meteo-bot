@@ -55,8 +55,8 @@ function facts(fields: Partial<BotAutomationFacts> & Pick<BotAutomationFacts, 'i
 const deadline = nextFriday5pm()
 const nora = facts({
   id: 'wait-nora',
-  name: 'Nora’s reply in your #orca thread',
-  on: [{ id: 't1', source: 'slack', event: 'message', subject: 'T1:C1:1700.01' }],
+  name: 'The Sentry webhook’s call',
+  on: [{ id: 't1', source: 'webhook', event: 'call' }],
   once: { by: deadline }
 })
 const row = (automation: BotAutomationFacts) => ({ key: automation.id, automation, failing: false })
@@ -66,12 +66,12 @@ const activity: BotActivity = {
   inProgress: [],
   completed: [],
   waits: [
-    row({ ...nora, name: 'Nora’s reply in #orca' }),
+    row({ ...nora, name: 'The Sentry webhook’s call' }),
     row(
       facts({
-        id: 'wait-ci',
-        name: 'CI on stablyai/orca#400',
-        on: [{ id: 't2', source: 'github', event: 'ci_failed', subject: 'stablyai/orca#400' }],
+        id: 'wait-deploy',
+        name: 'Deploy finished on the deploy hook',
+        on: [{ id: 't2', source: 'webhook', event: 'call' }],
         once: {}
       })
     )

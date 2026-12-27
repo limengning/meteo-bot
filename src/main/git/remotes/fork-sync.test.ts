@@ -43,7 +43,7 @@ vi.mock('../command-runner/git-exec-file', () => ({
   }
 }))
 
-vi.mock('../../github/repositories/github-ssh-host-alias-resolution', () => ({
+vi.mock('./github-ssh-host-alias-resolution', () => ({
   resolveSshConfigHostname: async (alias: string) => {
     state.resolvedAliases.push(alias)
     const hostname = state.sshHostnames[alias] ?? null

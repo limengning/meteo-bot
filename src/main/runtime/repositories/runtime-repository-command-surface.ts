@@ -1,11 +1,4 @@
-import type {
-  GitHubRepositoryQueryCommandName,
-  HostedReviewCommandName,
-  RuntimeGitHubRepositoryQuerySurface,
-  RuntimeHostedReviewSurface,
-  RuntimeRepositoryHooksSurface,
-  RuntimeRepositoryIssueCommandSurface
-} from './lazy-runtime-repository-review-commands'
+import type { RuntimeRepositoryHooksSurface } from './lazy-runtime-repository-hooks-commands'
 import type { ExecutionHostId } from '../../../shared/execution-host/execution-host'
 import type { Repo } from '../../../shared/repository/repo-types'
 import { getProjectGroupSubtreeIds } from '../../../shared/project/groups/project-groups'
@@ -14,7 +7,6 @@ import type { RuntimeNestedRepoImport } from './runtime-nested-repo-import'
 import type { RuntimeProjectGroupController } from './runtime-project-group-controller'
 import type { RuntimeProjectHostSetupController } from './runtime-project-host-setup-controller'
 import type { RuntimeRepositoryCommands } from './runtime-repository-commands'
-import type { RuntimeReviewCommands } from './runtime-review-commands'
 import type { RuntimeRepositoryCloneController } from './runtime-repository-clone-controller'
 import type { RuntimeRepositoryRefQueries } from './runtime-repository-ref-queries'
 import type { RuntimeRepositoryRegistrationController } from './runtime-repository-registration-controller'
@@ -73,17 +65,12 @@ export type RuntimeRepositoryCommandSurface = {
   getRepoHooks: RuntimeRepositoryHooksSurface['getRepoHooks']
   checkRepoHooks: RuntimeRepositoryHooksSurface['checkRepoHooks']
   inspectRepoSetupScriptImports: RuntimeRepositoryHooksSurface['inspectRepoSetupScriptImports']
-  readRepoIssueCommand: RuntimeRepositoryIssueCommandSurface['read']
-  writeRepoIssueCommand: RuntimeRepositoryIssueCommandSurface['write']
-} & Pick<RuntimeHostedReviewSurface, HostedReviewCommandName> &
-  Pick<RuntimeGitHubRepositoryQuerySurface, GitHubRepositoryQueryCommandName>
+}
 
 type RuntimeRepositoryCommandOwners = {
   repositories: RuntimeRepositoryCommands
   projectGroups: RuntimeProjectGroupController
-  reviews: Pick<RuntimeReviewCommands, 'hostedReviews' | 'gitHubRepositoryQueries'>
   repositoryHooks: RuntimeRepositoryHooksSurface
-  repositoryIssueCommand: RuntimeRepositoryIssueCommandSurface
 }
 
 export function installRuntimeRepositoryCommandSurface(
@@ -104,11 +91,7 @@ export function installRuntimeRepositoryCommandSurface(
   const clones = owners.repositories.clones
   const settings = owners.repositories.settings
   const refs = owners.repositories.refQueries
-  const reviews = owners.reviews.hostedReviews
-  const queries = owners.reviews.gitHubRepositoryQueries
-  const forkBackfill = owners.repositories.forkBackfill
   const hooks = owners.repositoryHooks
-  const issueCommand = owners.repositoryIssueCommand
   Object.assign(target, {
     listProjects: host.listProjects.bind(host),
     updateProject: host.updateProject.bind(host),
@@ -157,32 +140,18 @@ export function installRuntimeRepositoryCommandSurface(
     removeSparsePreset: sparse.remove.bind(sparse),
     addRepo: async (...args: Parameters<typeof registrations.add>) => {
       const { repo, created } = await registrations.add(...args)
-      void forkBackfill.enqueue([repo])
       // Plain Add project commits here; setup flows that can still roll back start this after linking.
       if (created) {
         void host.restoreOrphanedChats(repo)
       }
       return repo
     },
-    createRepo: async (...args: Parameters<typeof registrations.create>) => {
-      const result = await registrations.create(...args)
-      if ('repo' in result) {
-        void forkBackfill.enqueue([result.repo])
-      }
-      return result
-    },
+    createRepo: async (...args: Parameters<typeof registrations.create>) =>
+      registrations.create(...args),
     getDefaultCreateProjectParent: registrations.defaultCreateParent.bind(registrations),
     findGitRepoRoot: registrations.findGitRepoRoot.bind(registrations),
-    cloneRepo: async (...args: Parameters<typeof clones.clone>) => {
-      const repo = await clones.clone(...args)
-      void forkBackfill.enqueue([repo])
-      return repo
-    },
-    cloneRepoForDevice: async (...args: Parameters<typeof clones.cloneForDevice>) => {
-      const repo = await clones.cloneForDevice(...args)
-      void forkBackfill.enqueue([repo])
-      return repo
-    },
+    cloneRepo: clones.clone.bind(clones),
+    cloneRepoForDevice: clones.cloneForDevice.bind(clones),
     cancelRepoCloneForDevice: clones.cancelForDevice.bind(clones),
     cancelRepoCloneForDeviceWithOutcome: clones.cancelForDeviceWithOutcome.bind(clones),
     checkCloneTarget: clones.checkTarget.bind(clones),
@@ -193,31 +162,8 @@ export function installRuntimeRepositoryCommandSurface(
     removeProject: settings.remove.bind(settings),
     reorderRepos: settings.reorder.bind(settings),
     getRepoBaseRefDefault: refs.getDefault.bind(refs),
-    getRepoSlug: reviews.getRepoSlug.bind(reviews),
-    getRepoUpstream: reviews.getRepoUpstream.bind(reviews),
-    getRepoPRForBranch: reviews.getRepoPRForBranch.bind(reviews),
-    detectHostedReviewProvider: reviews.detectHostedReviewProvider.bind(reviews),
-    getHostedReviewForBranch: reviews.getHostedReviewForBranch.bind(reviews),
-    getHostedReviewCreationEligibility: reviews.getHostedReviewCreationEligibility.bind(reviews),
-    createHostedReview: reviews.createHostedReview.bind(reviews),
-    createStackedHostedReview: reviews.createStackedHostedReview.bind(reviews),
-    listRepoWorkItems: queries.listRepoWorkItems.bind(queries),
-    listRepoWorkItemsBatch: queries.listRepoWorkItemsBatch.bind(queries),
-    listRepoIssues: queries.listRepoIssues.bind(queries),
-    getRepoWorkItem: queries.getRepoWorkItem.bind(queries),
-    getRepoWorkItemByOwnerRepo: queries.getRepoWorkItemByOwnerRepo.bind(queries),
-    getRepoWorkItemDetails: queries.getRepoWorkItemDetails.bind(queries),
-    countRepoWorkItems: queries.countRepoWorkItems.bind(queries),
-    getRepoIssueSource: queries.getRepoIssueSource.bind(queries),
-    listRepoLabels: queries.listRepoLabels.bind(queries),
-    listRepoAssignableUsers: queries.listRepoAssignableUsers.bind(queries),
-    getGitHubRateLimit: queries.getGitHubRateLimit.bind(queries),
-    listGitHubBindableAccounts: queries.listGitHubBindableAccounts.bind(queries),
-    validateGitHubAccountBinding: queries.validateGitHubAccountBinding.bind(queries),
     getRepoHooks: hooks.getRepoHooks.bind(hooks),
     checkRepoHooks: hooks.checkRepoHooks.bind(hooks),
-    inspectRepoSetupScriptImports: hooks.inspectRepoSetupScriptImports.bind(hooks),
-    readRepoIssueCommand: issueCommand.read.bind(issueCommand),
-    writeRepoIssueCommand: issueCommand.write.bind(issueCommand)
+    inspectRepoSetupScriptImports: hooks.inspectRepoSetupScriptImports.bind(hooks)
   } satisfies Partial<RuntimeRepositoryCommandSurface>)
 }

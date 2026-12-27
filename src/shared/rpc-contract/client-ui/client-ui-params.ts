@@ -262,8 +262,6 @@ export const UiUpdateFields = lazyZodSchema(() =>
       setupGuideBrowserMilestoneMigrated: z.boolean().optional(),
       setupGuideBrowserMilestoneLegacyComplete: z.boolean().optional(),
       browserImportHintHidden: z.boolean().optional(),
-      mobileEmulatorTabIntroDismissed: z.boolean().optional(),
-      mobileEmulatorAgentSetupDismissed: z.boolean().optional(),
       projectOrderManualDefaultNoticeDismissed: z.boolean().optional(),
       usagePercentageDisplayChangeNoticeDismissed: z.boolean().optional(),
       statusBarCompactChangeNoticeDismissed: z.boolean().optional(),

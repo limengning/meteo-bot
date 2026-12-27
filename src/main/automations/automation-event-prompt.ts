@@ -5,12 +5,9 @@ import type {
 import { MAX_AUTOMATION_EVENT_TEXT_LENGTH } from '../../shared/automation-event-triggers'
 import { fenceQuotedText } from '../../shared/quoted-text-fence'
 import { sliceAtCodeUnitLimit } from '../../shared/text/surrogate-safe-text-slice'
-import { botMembersFrom, type BotMember } from '../../shared/bot-types'
+import type { BotMember } from '../../shared/bot-types'
 
 export const AUTOMATION_EVENT_SOURCE_NAMES: Record<AutomationRunEvent['source'], string> = {
-  slack: 'Slack',
-  github: 'GitHub',
-  linear: 'Linear',
   webhook: 'Webhook',
   gmail: 'Gmail',
   calendar: 'Google Calendar'
@@ -49,52 +46,15 @@ function webhookLines(call: AutomationRunWebhookCall): string[] {
   ]
 }
 
-// The cloud's Slack keys are team:channel:ts (a reaction adds its own ts); checked, they are Slack's ids, not anyone's words.
-const SLACK_CHANNEL_ID = /^[CGD][A-Z0-9]+$/
-const SLACK_TS = /^\d+\.\d+$/
-
-/** The Slack channel and message a bot needs to act on the event: its channel, ts and thread ts. */
-function slackLines(event: AutomationRunEvent): string[] {
-  const [, channel, ts] = event.key.split(':')
-  const threadTs = event.subject?.split(':')[2]
-  if (!channel || !ts || !SLACK_CHANNEL_ID.test(channel) || !SLACK_TS.test(ts)) {
-    return []
-  }
-  const thread =
-    threadTs && threadTs !== ts && SLACK_TS.test(threadTs) ? `, thread ts ${threadTs}` : ''
-  return [`Slack channel ${channel}, message ts ${ts}${thread}`]
-}
-
-/** Who a GitHub event's person is to the bot, by the id the cloud stamped; one it can't tell is not
- *  a member. Null where nobody asked anything (a CI result) and for other sources, whose runs say
- *  nothing of it yet. */
+/** Who an event's person is to the bot. Null where nobody asked anything: a webhook's call and a
+ *  Google event's runs say nothing of it yet. */
 export type AutomationEventAsker = 'owner' | 'member' | 'other'
 
-// What GitHub itself reports (a check, a pull request's state, a deployment, an alert): nobody asked.
-const NO_ASKER_EVENTS = new Set<string>([
-  'ci_failed',
-  'ci_passed',
-  'ci_finished',
-  'pr_conflicted',
-  'deploy_finished',
-  'security_alert',
-  'workflow_finished'
-])
-
 export function automationEventAsker(
-  event: AutomationRunEvent,
-  members: readonly BotMember[]
+  _event: AutomationRunEvent,
+  _members: readonly BotMember[]
 ): AutomationEventAsker | null {
-  if (event.source !== 'github' || NO_ASKER_EVENTS.has(event.event)) {
-    return null
-  }
-  if (event.fromOwner) {
-    return 'owner'
-  }
-  const member = botMembersFrom(members, event.source).some(
-    (entry) => event.actorId !== undefined && entry.id === event.actorId
-  )
-  return member ? 'member' : 'other'
+  return null
 }
 
 // Orca's own words, outside the fence: who asked can't be claimed from inside it.
@@ -120,7 +80,6 @@ export function automationRunPrompt(
   }
   const header = [
     `[Orca event: ${AUTOMATION_EVENT_SOURCE_NAMES[event.source]} · ${event.event.replaceAll('_', ' ')} · ${new Date(event.occurredAt).toISOString()}]`,
-    ...(event.source === 'slack' ? slackLines(event) : []),
     ...(event.webhook ? webhookLines(event.webhook) : []),
     ...googleLines(event),
     ...(asker ? [ASKER_LINES[asker]] : [])

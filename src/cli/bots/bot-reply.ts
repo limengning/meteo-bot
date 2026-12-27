@@ -1,13 +1,11 @@
 import { randomUUID } from 'node:crypto'
 import { readInjectedAgentSessionId } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
-import { hasHtmlFenceCandidate } from '../../shared/markdown/html-document-fences'
 import {
   CONNECTOR_REPLY_MAX_FILES,
   type ConnectorActionArgs
 } from '../../shared/connector-action-contract'
 import {
   CONNECTOR_REPLY_CLOUD_FILES,
-  CONNECTOR_REPLY_HTML_PAGE_AS_FILE,
   CONNECTOR_REPLY_UNAVAILABLE
 } from '../../shared/rpc-contract/connectors/connector-params'
 import type { CommandHandler, HandlerContext } from '../dispatch/dispatch'
@@ -17,7 +15,6 @@ import { RuntimeClientError } from '../runtime/connection/types'
 import { replyCaller, type ReplyCaller } from './bot-reply-caller'
 import { readReplyNotes } from './bot-reply-notes'
 import { readReplyChoices } from './bot-reply-choices'
-import { readReplyCard } from './bot-reply-card'
 import { leaveThread } from './bot-reply-leave-thread'
 import type { RuntimeRpcSuccess } from '../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import {
@@ -26,13 +23,10 @@ import {
   uploadArgs,
   uploadFile,
   type LocalFile
-} from '../slack/slack-action-files'
-import { readMessageText } from '../slack/slack-action-args'
-import type { ActionResult } from '../slack/slack-action-format'
-import { replyWithHtmlPages } from './bot-reply-html-pages'
+} from '../chat-apps/chat-app-files'
+import { readMessageText, type ActionResult } from '../chat-apps/chat-app-cli'
 import {
   formatAttached,
-  formatCard,
   formatOffered,
   formatReply,
   REPLY_REFUSALS,
@@ -180,8 +174,8 @@ function refuseFlags(flags: HandlerContext['flags']): void {
       : !has('text')
         ? 'Line notes need --text, the review they go with.'
         : null
-    : !has('text') && !has('react') && !has('file') && !flags.has('card-file')
-      ? 'Give --text, --file, --card-file or --react.'
+    : !has('text') && !has('react') && !has('file')
+      ? 'Give --text, --file or --react.'
       : null
   if (refusal) {
     throw new RuntimeClientError('invalid_argument', refusal)
@@ -193,7 +187,6 @@ export const BOT_REPLY_HANDLERS: Record<string, CommandHandler> = {
     if (flags.has('leave-thread')) {
       return leaveThread({ client, flags, json })
     }
-    const card = await readReplyCard(flags, cwd)
     const choices = readReplyChoices(flags)
     refuseFlags(flags)
     const caller = replyCaller()
@@ -208,10 +201,10 @@ export const BOT_REPLY_HANDLERS: Record<string, CommandHandler> = {
     }
     const notes = readReplyNotes(flags)
     const sessionId = readInjectedAgentSessionId()
-    if ((emoji || paths.length > 0 || choices || card) && !sessionId) {
+    if ((emoji || paths.length > 0 || choices) && !sessionId) {
       throw new RuntimeClientError(
         'invalid_argument',
-        "--react, --file, --choice and --card-file work only in a bot's chat."
+        "--react, --file and --choice work only in a bot's chat."
       )
     }
     // All found before anything posts, so a missing file posts nothing.
@@ -236,10 +229,6 @@ export const BOT_REPLY_HANDLERS: Record<string, CommandHandler> = {
       choices && text && sessionId
         ? await settledReply(client, sessionId, { text, choices, postId: newPostId() })
         : undefined
-    const cardReply =
-      card && sessionId
-        ? await settledReply(client, sessionId, { card, postId: newPostId() })
-        : undefined
     const reply = (pagesAsFiles: boolean) =>
       client.call<ConnectorReply>(
         'connector.reply',
@@ -253,32 +242,9 @@ export const BOT_REPLY_HANDLERS: Record<string, CommandHandler> = {
         },
         { timeoutMs: REPLY_TIMEOUT_MS }
       )
-    let pages: { files: number; sent: Awaited<ReturnType<typeof replyWithFiles>> } | undefined
     const replied =
-      text && files.length === 0 && !offered && !cardReply
-        ? await reply(sessionId !== undefined && hasHtmlFenceCandidate(text)).catch(
-            async (error: unknown) => {
-              if (
-                !(
-                  error instanceof RuntimeClientError &&
-                  error.code === CONNECTOR_REPLY_HTML_PAGE_AS_FILE
-                ) ||
-                !sessionId
-              ) {
-                return refusalOf(error)
-              }
-              // Whole HTML pages go to Slack as files with the rest of the words, or inline as before.
-              pages =
-                (await replyWithHtmlPages(
-                  text,
-                  (found) => stageReplyFiles(client, sessionId, found),
-                  (ids, rest) => postStaged(client, sessionId, ids, rest)
-                )) ?? undefined
-              return pages ? undefined : reply(false).catch(refusalOf)
-            }
-          )
-        : undefined
-    const envelope = replied ?? attached ?? pages?.sent ?? offered ?? cardReply ?? reacted
+      text && files.length === 0 && !offered ? await reply(false).catch(refusalOf) : undefined
+    const envelope = replied ?? attached ?? offered ?? reacted
     if (!envelope) {
       return
     }
@@ -286,27 +252,14 @@ export const BOT_REPLY_HANDLERS: Record<string, CommandHandler> = {
       ...(reacted && emoji ? { reacted: emoji } : {}),
       ...(replied ? { reply: replied.result } : {}),
       ...(attached ? { attached: { ...attached.result, files: files.length } } : {}),
-      ...(pages ? { attached: { ...pages.sent.result, files: pages.files } } : {}),
-      ...(offered && choices ? { offered: { ...offered.result, choices: choices.length } } : {}),
-      ...(cardReply
-        ? {
-            card: {
-              status: cardReply.result.queued ? 'queued' : 'posted',
-              place: cardReply.result.place ?? cardReply.result.target?.label ?? 'the thread',
-              ...(cardReply.result.url ? { url: cardReply.result.url } : {}),
-              ...(cardReply.result.unconfirmed ? { unconfirmed: true } : {}),
-              ...(cardReply.result.notices ? { notices: cardReply.result.notices } : {})
-            }
-          }
-        : {})
+      ...(offered && choices ? { offered: { ...offered.result, choices: choices.length } } : {})
     }
     printResult({ ...envelope, result }, json, (value) =>
       [
         ...(value.reacted ? [`Reacted ${value.reacted}.`] : []),
         ...(value.reply ? [formatReply(value.reply)] : []),
         ...(value.attached ? [formatAttached(value.attached)] : []),
-        ...(value.offered ? [formatOffered(value.offered)] : []),
-        ...(value.card ? [formatCard(value.card)] : [])
+        ...(value.offered ? [formatOffered(value.offered)] : [])
       ].join('\n')
     )
   }

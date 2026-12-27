@@ -1,64 +1,31 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type React from 'react'
 import { useOpeningFocusRing } from '@/lib/keyboard/use-opening-focus-ring'
-import type { SmartWorkspaceNameFieldProps } from '@/lib/workspace/creation/smart-workspace-name-field-model'
 import type { SmartNameMode } from '../../../../../shared/new-workspace/smart-workspace-source-results'
 
-type FieldState = { mode: SmartNameMode; crossRepoPrompt?: unknown }
-
 export function useSmartWorkspaceFieldFocusControls({
-  props,
-  state
+  disabled,
+  inputRef
 }: {
-  props: Pick<SmartWorkspaceNameFieldProps, 'selectedSource' | 'inputRef'> & { disabled: boolean }
-  state: FieldState
+  disabled: boolean
+  inputRef?: React.RefObject<HTMLInputElement | null>
 }) {
-  const { disabled, selectedSource, inputRef } = props
-  const { mode, crossRepoPrompt } = state
   const [open, setOpen] = useState(false)
-  // The composer dialog opens focused on the name input, unless a source pill replaces it or a
-  // disconnected project leaves it disabled (focus() on a disabled input does nothing).
-  const nameInputFocusRing = useOpeningFocusRing(selectedSource === null && !disabled)
+  // The composer dialog opens focused on the name input, unless a disconnected project leaves it
+  // disabled (focus() on a disabled input does nothing).
+  const nameInputFocusRing = useOpeningFocusRing(!disabled)
   const [emojiCommandValue, setEmojiCommandValue] = useState('')
   const [emojiCursor, setEmojiCursor] = useState<number | null>(null)
   const fieldRef = useRef<HTMLDivElement | null>(null)
   const localInputRef = useRef<HTMLInputElement | null>(null)
-  const focusedSelectedSourceKeyRef = useRef<string | null>(null)
-  const focusToKeepOnAutoSelectRef = useRef<Element | null>(null)
   const tabsListRef = useRef<HTMLDivElement | null>(null)
   const localInputFocusFrameRef = useRef<number | null>(null)
   const deferSourcePopoverUntilInteractionRef = useRef(true)
   useEffect(() => {
-    if (disabled || mode === 'text' || crossRepoPrompt) {
+    if (disabled) {
       setOpen(false)
     }
-  }, [disabled, mode, crossRepoPrompt])
-  const selectedSourceFocusKey = selectedSource
-    ? `${selectedSource.kind}:${selectedSource.label}:${selectedSource.url ?? ''}`
-    : null
-  const setSelectedSourceNode = useCallback(
-    (node: HTMLDivElement | null) => {
-      if (!node) {
-        focusedSelectedSourceKeyRef.current = null
-        return
-      }
-      if (
-        !selectedSourceFocusKey ||
-        focusedSelectedSourceKeyRef.current === selectedSourceFocusKey
-      ) {
-        return
-      }
-      focusedSelectedSourceKeyRef.current = selectedSourceFocusKey
-      const focusToKeep = focusToKeepOnAutoSelectRef.current
-      focusToKeepOnAutoSelectRef.current = null
-      // Why: a background auto-select must not pull focus from a control the user moved to.
-      if (focusToKeep !== null && focusToKeep === document.activeElement) {
-        return
-      }
-      // Why: input unmounts after row acceptance; focus the pill so the next Enter advances.
-      node.focus({ preventScroll: true })
-    },
-    [focusToKeepOnAutoSelectRef, focusedSelectedSourceKeyRef, selectedSourceFocusKey]
-  )
+  }, [disabled])
   const cancelLocalInputFocusFrame = useCallback((): void => {
     if (localInputFocusFrameRef.current === null) {
       return
@@ -67,17 +34,17 @@ export function useSmartWorkspaceFieldFocusControls({
     localInputFocusFrameRef.current = null
   }, [localInputFocusFrameRef])
   const openSourcePopover = useCallback(
-    (nextMode = mode): void => {
+    (nextMode: SmartNameMode): void => {
       if (!disabled && nextMode !== 'text') {
         deferSourcePopoverUntilInteractionRef.current = false
         setOpen(true)
       }
     },
-    [disabled, mode]
+    [disabled]
   )
   const handleSourcePopoverOpenChange = useCallback(
     (next: boolean): void => {
-      if (disabled || selectedSource) {
+      if (disabled) {
         setOpen(false)
         return
       }
@@ -86,7 +53,7 @@ export function useSmartWorkspaceFieldFocusControls({
       }
       setOpen(next)
     },
-    [deferSourcePopoverUntilInteractionRef, disabled, selectedSource, setOpen]
+    [deferSourcePopoverUntilInteractionRef, disabled, setOpen]
   )
   // Stable so the memoized emoji picker button skips re-rendering on every keystroke.
   const handleEmojiPickerOpenChange = useCallback((pickerOpen: boolean): void => {
@@ -121,8 +88,6 @@ export function useSmartWorkspaceFieldFocusControls({
     localInputRef,
     tabsListRef,
     localInputFocusFrameRef,
-    focusToKeepOnAutoSelectRef,
-    setSelectedSourceNode,
     cancelLocalInputFocusFrame,
     openSourcePopover,
     handleSourcePopoverOpenChange,

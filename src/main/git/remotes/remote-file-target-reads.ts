@@ -1,9 +1,7 @@
 import { waitForPromiseWithSignal } from '#shared/concurrency/abort-signal-reason'
-import type { GitHubHostAuthBatch } from '../../github/repositories/github-enterprise-repository'
 import { gitExecFileAsync } from '../command-runner/git-exec-file'
 import { gitExecOptions, type LocalGitExecOptions } from '../refs/resolution/repo-default-base-ref'
 import { withRepositoryGitCause } from '../repository-git-cause'
-import { resolveEnterpriseGitHubRemote } from './enterprise-github-remote'
 import { parseHostedRemote, type HostedRemote } from './hosted-remote-url'
 
 /** Git reads that share one deadline. A failed read is empty; `checkpoint` throws once time is up. */
@@ -54,9 +52,6 @@ export function createDeadlineGit(
 }
 
 export async function readHostedRemotes(
-  git: DeadlineGit,
-  repoPath: string,
-  options: LocalGitExecOptions,
   urls: ReadonlyMap<string, string>
 ): Promise<Map<string, HostedRemote>> {
   const hostedRemotes = new Map<string, HostedRemote>()
@@ -64,19 +59,6 @@ export async function readHostedRemotes(
     const hosted = parseHostedRemote(url)
     if (hosted) {
       hostedRemotes.set(remote, hosted)
-    }
-  }
-  // Public forges never pay for the gh sign-in probe.
-  if (hostedRemotes.size === 0) {
-    const authBatch: GitHubHostAuthBatch = new Map()
-    for (const [remote, url] of urls) {
-      git.checkpoint()
-      const enterprise = await git.waitFor(
-        resolveEnterpriseGitHubRemote(repoPath, url, options, authBatch)
-      )
-      if (enterprise) {
-        hostedRemotes.set(remote, enterprise)
-      }
     }
   }
   return hostedRemotes

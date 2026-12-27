@@ -83,11 +83,17 @@ export async function readRuntimeIssueCommand(
   const wake = options.wakeWslDistro ? { wakeWslDistro: true } : {}
   const target = getHookInspectionTarget(hostId)
   if (target.kind !== 'environment') {
-    return window.api.hooks.readIssueCommand({ repoId, hostId, ...wake })
+    // The preload bridge types this IPC as a broad RPC result union since the tracker integration left.
+    return (await window.api.hooks.readIssueCommand({
+      repoId,
+      hostId,
+      ...wake
+    })) as IssueCommandReadResult
   }
-  return callRuntimeRpc(
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the shared RPC contract dropped this tracker-only method.
+  return callRuntimeRpc<IssueCommandReadResult>(
     target,
-    'repo.issueCommandRead',
+    'repo.issueCommandRead' as Parameters<typeof callRuntimeRpc>[1],
     { repo: toRuntimeRepoIdSelector(repoId), ...wake },
     { timeoutMs: 15_000 }
   )
@@ -106,9 +112,10 @@ export async function writeRuntimeIssueCommand(
     await window.api.hooks.writeIssueCommand({ repoId, content, hostId, ...wake })
     return
   }
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the shared RPC contract dropped this tracker-only method.
   await callRuntimeRpc(
     target,
-    'repo.issueCommandWrite',
+    'repo.issueCommandWrite' as Parameters<typeof callRuntimeRpc>[1],
     { repo: toRuntimeRepoIdSelector(repoId), content, ...wake },
     { timeoutMs: 15_000 }
   )

@@ -30,7 +30,7 @@ import { structuredAgentSettingGates } from '../launch/structured-agent-setting-
 import { structuredChatWorkspaceTrustDecision } from '../../../agent-launch/trust/agent-workspace-trust-spawn'
 import { claudeCliFlagSupport } from '../../../claude/cli-capabilities/claude-cli-flag-support'
 import { nativeChatIdleStopMs } from '../../../../shared/native-chat/settings/native-chat-idle-stop'
-import type { prWatchWorkspaceSources } from '../lifecycle/pr-watch-workspace-sources'
+import type { RuntimeCommands } from '../../construction/runtime-commands-contract'
 import { workerDockFailureSink } from '../../orchestration/dock/worker-dock-provider-failures'
 import { botStructuredSessionWiring } from '../../../bots/chats/bot-structured-session-wiring'
 import { workerDockSourceOfSession } from '../../orchestration/dock/worker-dock-source'
@@ -55,14 +55,14 @@ type FirstWorkRenameStore = Parameters<typeof firstWorkRenameDeps>[0]
 type FirstWorkRenameRuntime = Parameters<typeof firstWorkRenameDeps>[1]
 type NamingStore = ReturnType<Parameters<typeof structuredChatNamingDeps>[0]>
 type NamingRuntime = Parameters<typeof structuredChatNamingDeps>[1]
-type PrWatchSourcesRuntime = Parameters<typeof prWatchWorkspaceSources>[0]
+type RuntimeFileTargetResolver = RuntimeCommands['resolveRuntimeFileTarget']
 
 export type RuntimeStructuredAgentSessionHostBootstrapContext = {
   legacySessionTabIds: StructuredHostDeps['legacySessionTabIds']
   teammateHomeBots: StructuredHostDeps['teammateHomeBots']
   claimKeyId: StructuredHostDeps['claimKeyId']
   requireStore: () => RuntimeStore & FirstWorkRenameStore & NamingStore
-  resolveRuntimeFileTarget: PrWatchSourcesRuntime['resolveRuntimeFileTarget']
+  resolveRuntimeFileTarget: RuntimeFileTargetResolver
   getCommitMessageAgentEnvironmentResolvers: NamingRuntime['getAgentEnvResolvers']
   openedDb: () => OrchestrationDb | null
   getExistingOrchestrationDb: () => OrchestrationDb | null

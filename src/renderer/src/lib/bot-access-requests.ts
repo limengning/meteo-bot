@@ -8,10 +8,7 @@ import type {
   BotAccessDecision,
   ConnectorAccessRequest
 } from '../../../shared/connector-bot-access-contract'
-import {
-  BOT_SLACK_DESKTOP_ERRORS,
-  type BotSlackResult
-} from '../../../shared/connector-bot-slack-contract'
+import { CONNECTOR_DESKTOP_ERRORS, type ConnectorCallResult } from './connector-call-result'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import { BOT_ACCESS_COPY } from '../../../shared/bots/access/bot-access-copy'
 import { readBots, readBotsEnabled, refreshBotHost } from './bot-catalog'
@@ -170,9 +167,9 @@ export async function decideAccessRequest(
   const result = await callRuntimeRpc(botHostTarget(request.hostId), 'bots.access.decide', {
     requestId: request.requestId,
     decision
-  }).catch((): BotSlackResult<undefined> => ({
+  }).catch((): ConnectorCallResult<undefined> => ({
     ok: false,
-    error: BOT_SLACK_DESKTOP_ERRORS.unreachable
+    error: CONNECTOR_DESKTOP_ERRORS.unreachable
   }))
   if (decision === 'granted') {
     await refreshBotHost(request.hostId)

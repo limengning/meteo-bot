@@ -192,7 +192,6 @@ type PassOpts = {
   summaryExtra?: Partial<RuntimeWorktreePsSummary>
   wtLineage?: Record<string, ReturnType<typeof manualEdge>>
   botItems?: BotItemsHost
-  onBackfill?: (ids: readonly string[]) => void
 }
 
 async function runPass(wt: ReturnType<typeof createWt>, branch: string, a: PassOpts = {}) {
@@ -205,11 +204,6 @@ async function runPass(wt: ReturnType<typeof createWt>, branch: string, a: PassO
     getAllWorktreeLineage: () => a.wtLineage ?? {},
     getGitHubCache: () => ({ pr: a.prCache ?? {}, issue: {} })
   })
-  const { onBackfill } = a
-  const backfill = onBackfill
-    ? async (o?: { worktreeIds?: readonly string[] }) => onBackfill(o?.worktreeIds ?? [])
-    : undefined
-  const hostPRCache = backfill ? { record: () => {}, backfill } : undefined
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: stub supplies cleanup host methods.
   const runtime = {
     readStoreInstallationId: async () => a.instId ?? INST,
@@ -222,8 +216,7 @@ async function runPass(wt: ReturnType<typeof createWt>, branch: string, a: PassO
       }
     },
     getExistingOrchestrationDb: () => a.db ?? null,
-    ...(a.botItems ? { botItems: a.botItems } : {}),
-    ...(hostPRCache ? { hostPRCache } : {})
+    ...(a.botItems ? { botItems: a.botItems } : {})
   } as unknown as OrcaRuntimeService
   const [ws] = await collectWorkspaceCleanupWorkspaces({
     store,
@@ -270,21 +263,10 @@ describe('bot durable provenance, paired-server fail-closed, host-scoped meta, a
 
     const direct = createWt('bot/direct')
     const { items, host } = openItems()
-    const backfilled: string[] = []
-    const onBackfill = (ids: readonly string[]) => backfilled.push(...ids)
-    const runD = (o?: PassOpts) =>
-      runPass(direct, 'refs/heads/bot/direct', { meta: B_META, onBackfill, ...o })
+    const runD = (o?: PassOpts) => runPass(direct, 'refs/heads/bot/direct', { meta: B_META, ...o })
     expect(await runD()).toEqual(DEL)
-    expect(backfilled).toEqual([])
-    expect(
-      await runD({
-        prCache: { 'repo-1::bot/direct': { data: { ...BASE_PR, state: 'open' }, fetchedAt: 0 } }
-      })
-    ).toEqual(keep('open-pr'))
-    expect(backfilled).toContain(direct.id)
     expect(await runD({ lastActivityAt: NOW - 300_000 })).toEqual(keep('recently-active'))
     expect(await runD({ summaryExtra: { isPinned: true } })).toEqual(PIN)
-    expect(await runD({ prCache: prOf('bot/direct', { state: 'open' }) })).toEqual(keep('open-pr'))
     addItem(items, 'pr', 'org/repo-1#42')
     expect(await runD({ botItems: host, prCache: prOf('bot/direct') })).toEqual(HOLD)
     writeFileSync(join(direct.wtPath, 'wip.txt'), 'wip\n')
@@ -295,10 +277,7 @@ describe('bot durable provenance, paired-server fail-closed, host-scoped meta, a
     const [wt, db] = [createWt('bot/remote', true), openDb()]
     const fMeta = mkMeta({ botOwner: { ...CREATED, installationId: 'remote-home' } })
     const mRules = { ...getDefaultWorkspaceCleanupRules(), merged: { enabled: true } }
-    const inact = { enabled: true, afterDays: 1, action: 'delete' as const }
-    const iRules = { ...mRules, inactive: inact }
     const merged = prOf('bot/remote', { headSha: wt.headOid })
-    const open = prOf('bot/remote', { state: 'open', headSha: wt.headOid })
     const onOrcad = (o?: PassOpts) =>
       runPass(wt, 'refs/heads/bot/remote', { meta: fMeta, instId: 'orcad-inst', db, ...o })
 
@@ -319,8 +298,6 @@ describe('bot durable provenance, paired-server fail-closed, host-scoped meta, a
       expect(await onOrcad({ rules: mRules, prCache: merged })).toEqual(mHold)
     }
     db.db.exec(`UPDATE federation_relay_items SET acked_at=datetime('now');`)
-    const openHold = keep('open-pr', 'inactive')
-    expect(await onOrcad({ rules: iRules, prCache: open, now: OLD + 2 * DAY })).toEqual(openHold)
     expect(await onOrcad({ prCache: merged })).toEqual(UNMATCHED)
     const clearSql = `DELETE FROM federation_relay_items; DELETE FROM remote_questions; DELETE FROM worker_terminal_resources; DELETE FROM remote_dispatch_attachments;`
     db.db.exec(clearSql)
@@ -352,13 +329,12 @@ describe('bot durable provenance, paired-server fail-closed, host-scoped meta, a
         ownInstallationId: INST
       })
       const ev = evalBot(store, summary, prCache)
-      return [potential, ev.blockers.includes('open-pr'), ev.qualifiesForBotWorkspace]
+      return [potential, ev.qualifiesForBotWorkspace]
     }
-    const pr99 = (state: 'open' | 'merged') => prOf('feat/twin', { number: 99, state })
+    const pr99 = () => prOf('feat/twin', { number: 99 })
     const lBot = mkMeta({ botOwner: CREATED, linkedPR: 99 })
-    expect(evalTwin(mkMeta(), B_META)).toEqual([false, false, false])
-    expect(evalTwin(lBot, mkMeta(), pr99('open'))).toEqual([true, true, true])
-    expect(evalTwin(lBot, mkMeta(), pr99('merged'))).toEqual([true, false, true])
+    expect(evalTwin(mkMeta(), B_META)).toEqual([false, false])
+    expect(evalTwin(lBot, mkMeta(), pr99())).toEqual([true, true])
 
     const cli = { kind: 'created-by-cli' as const, createdAt: OLD }
     const prev = mkMeta({ instanceId: 'bot-i1', botOwner: CREATED, cliProvenance: cli })

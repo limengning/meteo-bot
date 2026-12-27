@@ -37,7 +37,6 @@ import { sendToAllFullWindows } from '../window/app-window-routing'
 import { createBackendWindowHostBridge } from '../window/ownership/backend-window-host-bridge'
 import { appWindowList } from '../window/window-list/app-window-list-coordinator'
 import { configureMacMenuDeadKeyGuard } from '../menu/macos-menu-dead-key'
-import { createBackendJiraImageReader } from '../jira/attachments/backend-image-reader'
 import { handleElectronProxyLogin } from '../network/electron-proxy-credentials'
 import { installElectronProxyRequestGuard } from '../network/electron-proxy-request-guard'
 import { applyElectronProxySettings } from '../network/proxy-settings'
@@ -156,16 +155,12 @@ export async function initializeBackendOwnedMainProcessReady(
         : Promise.reject(new Error('Runtime control handler is not registered.'))
   })
   state.backend = backend
-  const jiraImages = createBackendJiraImageReader({
-    callRuntimeControl: backend.callRuntimeControl,
-    getIncarnation: () => backend.getConnectionState().incarnation
-  })
-  installPreviewProtocolHandlers(jiraImages.read, async (request) => {
+  installPreviewProtocolHandlers(async (request) => {
     const { handleBackendMediaPreviewRequest } =
       await import('../media/backend-media-preview-reader')
     return handleBackendMediaPreviewRequest(request, backend.callRuntimeControl)
   })
-  const forwarder = createBackendRuntimeForwarder(backend, jiraImages.recordGrants)
+  const forwarder = createBackendRuntimeForwarder(backend)
   const coreIpcForwarder = createBackendCoreIpcForwarder(backend, {
     trackSender: (sender) => forwarder.trackSender(sender),
     getBackendIncarnation: () => backend.getConnectionState().incarnation,
@@ -243,7 +238,6 @@ export async function initializeBackendOwnedMainProcessReady(
     }
     if (!next.connected) {
       forwarder.clearActiveAiVaultScanProgress()
-      forwarder.advancePRRefreshSequenceEpoch()
       clearClosedMainEffectDelegateState()
       state.agentAwakeService?.setStatuses([])
       if (next.unavailable && !state.isQuitting) {
@@ -271,7 +265,6 @@ export async function initializeBackendOwnedMainProcessReady(
     disposeBackendNativeIpc()
     disposeSettingsGetSync()
     disposeShutdownCheckpoint()
-    jiraImages.clear()
     unsubscribeBackendState()
     windowGraphLifecycle.dispose()
     visibility.dispose()

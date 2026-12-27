@@ -53,15 +53,7 @@ export type BotsListResult = {
 
 /** The bot, with what its host's Orca Cloud takes. */
 export type HostBot = Bot &
-  Pick<
-    BotConnectors,
-    | 'webhooks'
-    | 'cloudSignedOut'
-    | 'signInServer'
-    | 'githubEvents2'
-    | 'githubWorkflows'
-    | 'githubCiFinished'
-  > & {
+  Pick<BotConnectors, 'webhooks' | 'cloudSignedOut' | 'signInServer'> & {
     threadReplies: boolean
   }
 
@@ -82,9 +74,6 @@ export async function findBot(
     ...bot,
     webhooks: result.webhooks,
     threadReplies: result.threadReplies,
-    githubEvents2: result.githubEvents2 === true,
-    githubWorkflows: result.githubWorkflows === true,
-    githubCiFinished: result.githubCiFinished === true,
     cloudSignedOut: orcaCloudNeedsSignIn(result.connectorStatus),
     ...(result.signInServer !== undefined ? { signInServer: result.signInServer } : {})
   }

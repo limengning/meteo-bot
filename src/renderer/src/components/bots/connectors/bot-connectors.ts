@@ -15,43 +15,27 @@ import { IMESSAGE_HOST_CAPABILITY } from '../../../../../shared/connector-imessa
 import { MessageCircle, Webhook } from 'lucide-react'
 import { translate } from '@/i18n/i18n'
 import { useBotDiscord } from '@/lib/bot-discord-state'
-import { useBotGitHub } from '@/lib/bot-github-state'
 import { useBotLark } from '@/lib/bot-lark-state'
-import { useBotLinear } from '@/lib/bot-linear-state'
 import { imessageState } from '@/lib/bot-imessage-state'
 import { useBotTelegram } from '@/lib/bot-telegram-state'
 import {
   botDiscordServers,
   botLarkApps,
-  botLinearWorkspaces,
-  botSlackApps,
   botTelegramBots,
   type Bot
 } from '../../../../../shared/bot-types'
 import { localConnectorStartupError } from './bot-connector-status'
 import { DiscordIcon } from '../../icons/DiscordIcon'
-import { GitHubIcon } from '../../icons/GitHubIcon'
 import { GoogleIcon } from '../../icons/GoogleIcon'
 import { LarkIcon } from '../../icons/LarkIcon'
-import { LinearIcon } from '../../icons/LinearIcon'
-import { SlackIcon } from '../../icons/SlackIcon'
 import { TelegramIcon } from '../../icons/TelegramIcon'
 import { useWebhooksConnector } from '../webhooks/use-webhooks-connector'
 
 export type BotConnector = {
-  id:
-    | 'imessage'
-    | 'slack'
-    | 'discord'
-    | 'telegram'
-    | 'lark'
-    | 'google'
-    | 'linear'
-    | 'github'
-    | 'webhooks'
+  id: 'imessage' | 'discord' | 'telegram' | 'lark' | 'google' | 'webhooks'
   label: string
   Icon: ComponentType<{ className?: string }>
-  /** False shows the connector as "Coming soon"; see useBotConnectorAvailable for Linear and GitHub. */
+  /** False shows the connector as "Coming soon"; see useBotConnectorAvailable for Discord. */
   available: boolean
   /** link: an account the connector list links. chat: set up by asking the bot in its Chat. */
   add: 'link' | 'chat'
@@ -59,7 +43,6 @@ export type BotConnector = {
 
 /** Where people can reach a bot, in the order every connector list shows them. */
 export const BOT_CONNECTORS: readonly BotConnector[] = [
-  { id: 'slack', label: 'Slack', Icon: SlackIcon, available: true, add: 'link' },
   { id: 'discord', label: 'Discord', Icon: DiscordIcon, available: true, add: 'link' },
   {
     id: 'telegram',
@@ -80,8 +63,6 @@ export const BOT_CONNECTORS: readonly BotConnector[] = [
     add: 'link'
   },
   { id: 'google', label: 'Google', Icon: GoogleIcon, available: true, add: 'link' },
-  { id: 'linear', label: 'Linear', Icon: LinearIcon, available: true, add: 'link' },
-  { id: 'github', label: 'GitHub', Icon: GitHubIcon, available: true, add: 'link' },
   {
     id: 'webhooks',
     get label() {
@@ -96,18 +77,14 @@ export const BOT_CONNECTORS: readonly BotConnector[] = [
 /** The connectors that link an account, for lists of linked accounts across bots. */
 export const ACCOUNT_CONNECTORS = BOT_CONNECTORS.filter((connector) => connector.add === 'link')
 
-/** Whether an account connector can be added now on the host: Linear, GitHub and Discord also wait for its cloud. */
+/** Whether an account connector can be added now on the host: Discord also waits for its cloud. */
 export function useBotConnectorAvailable(
   hostId: ExecutionHostId = LOCAL_EXECUTION_HOST_ID
 ): (connector: BotConnector) => boolean {
-  const linear = useBotLinear(hostId)
-  const github = useBotGitHub(hostId)
   const discord = useBotDiscord(hostId)
   const telegram = useBotTelegram(hostId)
   const lark = useBotLark(hostId)
   const cloudOn = {
-    linear: cloudHasIt(linear.status),
-    github: cloudHasIt(github.status),
     // A teammate on a shared bot, or a blocked account, can't set Discord up.
     discord: cloudHasIt(discord.status) && (discord.status !== 'ready' || discord.discord.allowed),
     telegram: localConnectorAvailable(telegram),
@@ -116,11 +93,7 @@ export function useBotConnectorAvailable(
   return (connector) =>
     connector.available &&
     connector.add === 'link' &&
-    (connector.id === 'linear' ||
-    connector.id === 'github' ||
-    connector.id === 'discord' ||
-    connector.id === 'telegram' ||
-    connector.id === 'lark'
+    (connector.id === 'discord' || connector.id === 'telegram' || connector.id === 'lark'
       ? cloudOn[connector.id]
       : true)
 }
@@ -133,12 +106,9 @@ export function connectorAdded(
 ): boolean {
   return (
     (id === 'imessage' && linkedId === bot.id) ||
-    (id === 'slack' && botSlackApps(bot).length > 0) ||
     (id === 'discord' && botDiscordServers(bot).length > 0) ||
     (id === 'telegram' && botTelegramBots(bot).length > 0) ||
     (id === 'lark' && botLarkApps(bot).length > 0) ||
-    (id === 'linear' && botLinearWorkspaces(bot).length > 0) ||
-    (id === 'github' && bot.github !== null) ||
     (id === 'google' && bot.google === true)
   )
 }
@@ -181,7 +151,7 @@ export function useBotConnectorState(bot: Bot): {
     : BOT_CONNECTORS
   const accountAvailable = useBotConnectorAvailable(bot.hostId)
   const webhooks = useWebhooksConnector(bot)
-  // Slack, Linear and GitHub set up on the bot's host; an older one can't from here.
+  // Account connectors set up on the bot's host; an older one can't from here.
   const setUpHere = useBotHostHas(bot.hostId, BOTS_CONNECTORS_RUNTIME_CAPABILITY)
   return {
     catalog: catalog.filter(
@@ -209,12 +179,9 @@ export function localConnectorAvailable(view: { status: string; error?: string }
   return view.status === 'ready' || localConnectorStartupError(view) !== undefined
 }
 
-/** The action that adds access to a connected account connector, on its chat card and its row: GitHub's
- *  install page adds repositories or organizations, Slack and Linear another workspace. */
-export function connectorAddAccessLabel(id: 'slack' | 'linear' | 'github' | 'discord'): string {
-  if (id === 'github') {
-    return translate('bots.connectors.addGitHubAccess', 'Add repositories or organizations')
-  }
+/** The action that adds access to a connected account connector, on its chat card and its row:
+ *  Discord another server, the rest another workspace. */
+export function connectorAddAccessLabel(id: BotConnector['id']): string {
   if (id === 'discord') {
     return translate('bots.connectors.addAnotherServer', 'Add another server')
   }

@@ -29,18 +29,10 @@ import type { OrcaUninstallApi } from './api/orca-uninstall/orca-uninstall-api'
 import type { CrashReportsApi, FeedbackApi } from './api/diagnostics/crash-report-api'
 import type { DashboardApi, TerminalPreviewApi } from './api/window-ui/dashboard-api'
 import type { DocPreviewApi } from './api/document-preview/doc-preview-api'
-import type { EmulatorApi } from './api/emulator/emulator-api'
 import type { EphemeralVmApi } from './api/cloud-workspaces/ephemeral-vm-api'
 import type { ExportApi, FilesystemApi } from './api/filesystem/filesystem-api'
 import type { GitInspectionApi } from './api/source-control/git-inspection-api'
 import type { GitOperationApi } from './api/source-control/git-operation-api'
-import type { GithubAccountApi } from './api/github/github-account-api'
-import type { GithubPullRequestApi } from './api/github/github-pull-request-api'
-import type { GithubWorkItemApi } from './api/github/github-work-item-api'
-import type { GitLabApi } from './api/gitlab/gitlab-api'
-import type { BitbucketApi, HostedReviewApi } from './api/hosted-review/hosted-review-api'
-import type { JiraApi } from './api/work-items/jira-api'
-import type { LinearApi } from './api/work-items/linear-api'
 import type { MobileApi } from './api/mobile/mobile-api'
 import type { NativeChatApi } from './api/native-chat/native-chat-api'
 import type { OnboardingApi, StarNagApi } from './api/onboarding/onboarding-api'
@@ -69,7 +61,6 @@ import type { ShellApi } from './api/terminal/shell-api'
 import type { BotChangesApi } from './api/bot-changes-api'
 import type { GoogleSetupApi } from './api/google-setup-api'
 import type { OauthLoopbackApi } from '../shared/oauth-loopback-ipc'
-import type { SlackHandOffApi } from './api/slack-hand-off-api'
 import type { SharedBotHostsApi } from './api/shared-bot-hosts-api'
 import type { AvatarGenerationApi } from '../shared/avatar-generation/avatar-generation-contract'
 import type { SpeechApi } from './api/speech/speech-api'
@@ -124,12 +115,6 @@ export type PreloadApi = {
   feedback: FeedbackApi
   crashReports: CrashReportsApi
   export: ExportApi
-  gh: Merged<GithubPullRequestApi & GithubWorkItemApi & GithubAccountApi>
-  hostedReview: HostedReviewApi
-  gl: GitLabApi
-  bitbucket: BitbucketApi
-  linear: LinearApi
-  jira: JiraApi
   starNag: StarNagApi
   telemetryTrack: TelemetryApi['telemetryTrack']
   telemetrySetOptIn: TelemetryApi['telemetrySetOptIn']
@@ -163,7 +148,6 @@ export type PreloadApi = {
   googleSetup: GoogleSetupApi
   /** Desktop only: catches local loopback OAuth redirects and relays them to remote hosts. */
   oauthLoopback?: OauthLoopbackApi
-  slackHandOff: SlackHandOffApi
   sharedBotHosts: SharedBotHostsApi
   avatarGeneration: AvatarGenerationApi
   skills: SkillsApi
@@ -172,10 +156,8 @@ export type PreloadApi = {
   appIcon: AppIconApi
   browser: BrowserApi
   browserPasswords: BrowserPasswordsApi
-  emulator: EmulatorApi
   hooks: HooksApi
   ephemeralVm: EphemeralVmApi
-  cache: WorkspaceSessionApi['cache']
   session: WorkspaceSessionApi['session']
   updater: UpdaterApi
   notebook: FilesystemApi['notebook']

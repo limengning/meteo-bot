@@ -15,13 +15,10 @@ import {
 
 type Saved = NonNullable<NativeChatMessage['automationSaved']>
 
-const HELP = 'slack:T1:C1'
-const SLACK: AutomationEventTrigger = {
+const GMAIL: AutomationEventTrigger = {
   id: 'on-1',
-  source: 'slack',
-  event: 'message',
-  in: [HELP],
-  names: { [HELP]: '#help' }
+  source: 'gmail',
+  event: 'new_email'
 }
 const DAILY = { dtstart: 0, rrule: 'FREQ=DAILY;BYHOUR=8;BYMINUTE=30' }
 
@@ -36,7 +33,7 @@ const triage: Saved = {
     updatedAt: 0,
     ...EVENT_ONLY_SCHEDULE,
     workspaceId: null,
-    on: [SLACK],
+    on: [GMAIL],
     bot: { botId: 'bot-1' }
   }
 }
@@ -77,7 +74,7 @@ function stubHost(): void {
       prompt: 'Read the message, label it, reply in thread.',
       agentId: 'claude',
       ...EVENT_ONLY_SCHEDULE,
-      on: [SLACK],
+      on: [GMAIL],
       bot: { botId: 'bot-1', runsIn: 'new', resultsTo: 'chat' }
     }),
     'auto-digest': makeAutomation({

@@ -10,7 +10,7 @@ import {
 } from '../arguments/flags'
 import type { HandlerContext } from '../dispatch/dispatch'
 import { RuntimeClientError } from '../runtime/connection/types'
-import { refuseForwardedShell } from '../slack/slack-action-files'
+import { refuseForwardedShell } from './chat-app-files'
 
 type MessageFileReader = (path: string, cwd: string) => Promise<string>
 export type CoreNonAttachVerb = Exclude<CoreChatVerb, 'attach'>

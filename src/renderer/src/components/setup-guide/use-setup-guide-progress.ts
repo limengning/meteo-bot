@@ -63,14 +63,6 @@ export function useSetupGuideProgress(
   const preflightStatusLoading = useAppStoreKey('preflightStatusLoading')
   const refreshPreflightStatus = appStoreActions.refreshPreflightStatus
   const activeSkillRuntime = useOnboardingSkillRuntime()
-  const linearStatus = useAppStoreKey('linearStatus')
-  const linearStatusChecked = useAppStoreKey('linearStatusChecked')
-  const linearStatusContextKey = useAppStoreKey('linearStatusContextKey')
-  const checkLinearConnection = appStoreActions.checkLinearConnection
-  const jiraStatus = useAppStoreKey('jiraStatus')
-  const jiraStatusChecked = useAppStoreKey('jiraStatusChecked')
-  const jiraStatusContextKey = useAppStoreKey('jiraStatusContextKey')
-  const checkJiraConnection = appStoreActions.checkJiraConnection
   const repos = useAppStoreKey('repos')
   const expectedPreflightContextKey = useAppStore((s) =>
     localPreflightContextKey(getLocalPreflightContext(s))
@@ -104,8 +96,6 @@ export function useSetupGuideProgress(
     loading: detectedOrchestrationSkillLoading
   } = useInstalledAgentSkill(ORCHESTRATION_SKILL_NAME, skillOptions)
   const providerRuntimeContextKey = getProviderRuntimeContextKey(settings)
-  const linearStatusCurrent = linearStatusContextKey === providerRuntimeContextKey
-  const jiraStatusCurrent = jiraStatusContextKey === providerRuntimeContextKey
   const preflightStatusCurrent = preflightStatusContextKey === expectedPreflightContextKey
 
   useEffect(() => {
@@ -115,21 +105,7 @@ export function useSetupGuideProgress(
     if (!preflightStatusCurrent || !preflightStatusChecked) {
       void refreshPreflightStatus()
     }
-    if (!linearStatusCurrent || !linearStatusChecked) {
-      void checkLinearConnection()
-    }
-    if (!jiraStatusCurrent || !jiraStatusChecked) {
-      void checkJiraConnection()
-    }
   }, [
-    checkJiraConnection,
-    checkLinearConnection,
-    jiraStatusCurrent,
-    jiraStatusChecked,
-    jiraStatusContextKey,
-    linearStatusCurrent,
-    linearStatusChecked,
-    linearStatusContextKey,
     expectedPreflightContextKey,
     preflightStatusContextKey,
     preflightStatusCurrent,
@@ -175,12 +151,6 @@ export function useSetupGuideProgress(
     preflightStatusError,
     preflightStatusLoading,
     expectedPreflightContextKey,
-    linearStatus,
-    linearStatusChecked,
-    linearStatusContextKey,
-    jiraStatus,
-    jiraStatusChecked,
-    jiraStatusContextKey,
     providerRuntimeContextKey
   })
   const hasConnectedTaskSource = taskSourceStatus.trackerConnected

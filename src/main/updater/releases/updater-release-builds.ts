@@ -1,3 +1,4 @@
+import { parseRetryAfterHeaderMs } from '../../../shared/network/retry-after-header'
 import {
   findInstallerAssetName,
   getReleaseRepoForChannel,
@@ -16,7 +17,21 @@ import {
 import { isValidVersion } from './updater-fallback'
 import { rejectReleaseApiToken, resolveReleaseApiToken } from './updater-release-api-token'
 import { UpdaterCodedError } from '../lifecycle/updater-coded-error'
-import { rateLimitResetAtMs } from '../../github/api/github-rate-limit-reset'
+const RETRY_AFTER_MAX_MS = 60 * 60_000
+
+// Retry-After gives the requested wait; the primary reset can overstate a secondary throttle.
+function rateLimitResetAtMs(headers: Headers, nowMs: number): number | null {
+  const retryAfterMs = parseRetryAfterHeaderMs(
+    headers.get('retry-after'),
+    RETRY_AFTER_MAX_MS,
+    nowMs
+  )
+  if (retryAfterMs !== null) {
+    return nowMs + retryAfterMs
+  }
+  const resetEpochSeconds = Number(headers.get('x-ratelimit-reset'))
+  return resetEpochSeconds > 0 ? resetEpochSeconds * 1000 : null
+}
 
 const FETCH_TIMEOUT_MS = 8000
 const MAX_LISTED_BUILDS = 100

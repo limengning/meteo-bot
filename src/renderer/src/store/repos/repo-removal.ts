@@ -150,17 +150,9 @@ export function createRemoveProjectBody(
         } else {
           get().clearOrcaHookTrustForRepo(projectId, ownerHostId, { silent: true })
         }
-        const evictCaches = async () => {
-          get().evictGitHubRepoCaches(projectId, ownerRepo.path, ownerHostId)
-          const { clearRepoSlugCacheEntry } =
-            await import('../../lib/workspace/catalog/repo-slug-index')
-          clearRepoSlugCacheEntry(projectId)
-        }
-        // SSH cleanup is committed. Retire drafts before tab teardown and cache invalidation can fail.
+        // SSH cleanup is committed. Retire drafts before tab teardown can fail.
         if (removedSshProjects) {
           chatDrafts.deleteWorkspaceChatDrafts(chatDraftKeys)
-        } else {
-          await evictCaches()
         }
 
         const worktreeIds = [
@@ -283,9 +275,6 @@ export function createRemoveProjectBody(
               : {})
           }
         })
-        if (removedSshProjects) {
-          await evictCaches()
-        }
       } catch (err) {
         console.error('Failed to remove repo:', err)
         // Why: bulk and background callers aggregate their own failures, so only opted-in single-project entry points toast (#11994).

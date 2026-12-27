@@ -15,7 +15,6 @@ import {
 } from '../../../../shared/git/remotes/git-push-target-resolution'
 import { errorMessage } from '../../../../shared/errors/error-message'
 import { submodulePushMode } from './task-folder-submodule-push'
-import { buildComparePrUrl } from './companion-compare-url'
 import { assertSafeGitArg, runTaskFolderGit } from './task-folder-git'
 import { assertMemberIdentity, reviewedStatus } from './reviewed-member-action'
 
@@ -287,28 +286,10 @@ export async function pushFoundCompanionMember(
       )
     }
   }
-  const pushUrl = (
-    await runTaskFolderGit(member.checkoutPath, [
-      'remote',
-      'get-url',
-      '--push',
-      '--',
-      effectiveRemote
-    ]).catch(() => '')
-  ).trim()
-  const remoteUrl =
-    pushUrl ||
-    (
-      await runTaskFolderGit(member.checkoutPath, [
-        'remote',
-        'get-url',
-        '--',
-        effectiveRemote
-      ]).catch(() => '')
-    ).trim()
+  // compareUrl went with the hosted-provider integrations.
   return {
     branch: destinationBranch,
     remote: effectiveRemote,
-    compareUrl: remoteUrl ? buildComparePrUrl(remoteUrl, destinationBranch, gitOptions) : null
+    compareUrl: null
   }
 }

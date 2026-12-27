@@ -15,11 +15,11 @@ import type { ThemeLookSettings } from './onboarding-theme-look-settings'
 
 type TaskSourcesSnapshotProps = EventProps<'onboarding_task_sources_snapshot'>
 type TaskSourcesGithubStatus = TaskSourcesSnapshotProps['github_status']
-type TaskSourcesLinearStatus = TaskSourcesSnapshotProps['linear_status']
 export type TaskSourcesExitAction = TaskSourcesSnapshotProps['exit_action']
 
-export function shouldSkipIntegrationsStep(status: AppState['preflightStatus']): boolean {
-  return status?.gh.installed === true
+/** Integrations were removed from the product; the persisted step slot always skips. */
+export function shouldSkipIntegrationsStep(_status: AppState['preflightStatus']): boolean {
+  return true
 }
 
 export function shouldSkipWindowsTerminalStep(isWindows: boolean): boolean {
@@ -67,16 +67,6 @@ export function getGitHubTaskSourceStatus(
     return 'not_installed'
   }
   return status.gh.authenticated ? 'connected' : 'not_authenticated'
-}
-
-export function getLinearTaskSourceStatus(
-  status: AppState['linearStatus'],
-  checked: boolean
-): TaskSourcesLinearStatus {
-  if (status.connected) {
-    return 'connected'
-  }
-  return checked ? 'not_connected' : 'checking'
 }
 
 type OnboardingStepId = (typeof STEPS)[number]['id']

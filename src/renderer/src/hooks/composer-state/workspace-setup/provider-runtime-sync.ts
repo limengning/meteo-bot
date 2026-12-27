@@ -10,7 +10,6 @@ import { isGitRepoKind } from '../../../../../shared/repository/repo-kind'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import { checkRuntimeHooks } from '@/runtime/repo-hooks/runtime-hooks-client'
-import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import {
   getRepoSetupAgentStartupPolicy,
   buildSetupAgentStartupHookSettings
@@ -23,16 +22,9 @@ export function useComposerProviderRuntimeSync(
   >
 ) {
   const { updateRepo } = groups.composerTargetStore
+  const { repoId, selectedRepo, selectedRepoExecutionHostId, selectedRepoHookContextKey } =
+    groups.runtimeTargetSelection
   const {
-    repoId,
-    selectedRepo,
-    selectedRepoExecutionHostId,
-    selectedRepoHookContextKey,
-    selectedRepoIsGit,
-    selectedRepoTarget
-  } = groups.runtimeTargetSelection
-  const {
-    selectedRepoPath,
     setCheckedHooksContextKey,
     setSelectedRepoSlug,
     setSetupAgentStartupPolicy,
@@ -197,44 +189,9 @@ export function useComposerProviderRuntimeSync(
   )
 
   useEffect(() => {
-    if (!selectedRepo || !selectedRepoPath || !selectedRepoIsGit) {
-      setSelectedRepoSlug(null)
-      return
-    }
-    let cancelled = false
-    const target = selectedRepoTarget
-    if (!target) {
-      setSelectedRepoSlug(null)
-      return
-    }
-    const slugRequest =
-      target.kind === 'environment'
-        ? callRuntimeRpc(target, 'github.repoSlug', { repo: repoId }, { timeoutMs: 30_000 })
-        : // Opening the composer is not a user act on the repo's WSL distro.
-          window.api.gh.repoSlug({ repoPath: selectedRepoPath, repoId })
-    void slugRequest
-      .then((result) => {
-        if (cancelled) {
-          return
-        }
-        setSelectedRepoSlug(result)
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setSelectedRepoSlug(null)
-        }
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [
-    repoId,
-    selectedRepo,
-    selectedRepoIsGit,
-    selectedRepoPath,
-    selectedRepoTarget,
-    setSelectedRepoSlug
-  ])
+    // GitHub identity matching is gone with the integration; keep the slot null.
+    setSelectedRepoSlug(null)
+  }, [setSelectedRepoSlug])
 
   return {
     persistSetupAgentStartupPolicy,

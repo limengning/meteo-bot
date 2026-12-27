@@ -1,7 +1,10 @@
 import type { RefObject } from 'react'
+import type { LucideIcon } from 'lucide-react'
 import {
+  CloudSun,
   CodeXml,
   FileText,
+  Headset,
   LayoutGrid,
   MessagesSquare,
   Rocket,
@@ -27,13 +30,15 @@ import {
 } from '../../../../../shared/bots/create/bot-templates'
 import { botTemplateCategoryLabel } from './bot-template-labels'
 
-export const CATEGORY_ICONS = {
+export const CATEGORY_ICONS: Record<BotTemplateCategory, LucideIcon> = {
   coding: CodeXml,
   releases: Rocket,
   support: MessagesSquare,
   planning: FileText,
   ops: Wrench,
-  personal: UserRoundCheck
+  personal: UserRoundCheck,
+  weather: CloudSun,
+  'service-center': Headset
 }
 
 export function BotTemplatesToolbar({

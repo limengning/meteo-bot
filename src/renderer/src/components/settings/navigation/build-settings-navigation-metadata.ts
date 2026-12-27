@@ -46,7 +46,6 @@ export function buildSettingsNavigationMetadata(
     skillsPageAvailable = false,
     isDev = import.meta.env.DEV,
     showAgentDashboardExperiment = false,
-    isLinearConnected = false,
     accountSelfDeleteAvailable = false,
     mcpServersAvailable = false,
     defaultWorktreeHostAvailable = false,
@@ -104,7 +103,6 @@ export function buildSettingsNavigationMetadata(
     optInOnlyExperiments: {
       agentDashboard: showAgentDashboardExperiment
     },
-    isLinearConnected,
     accountSelfDeleteAvailable,
     mcpServersAvailable,
     defaultWorktreeHostAvailable,

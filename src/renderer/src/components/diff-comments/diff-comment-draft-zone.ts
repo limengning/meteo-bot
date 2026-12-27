@@ -1,4 +1,3 @@
-import type { GitHubImageIntake } from '@/components/github/use-github-image-uploads'
 import { useCallback, useEffect, useRef } from 'react'
 import type { editor as monacoEditor } from 'monaco-editor'
 import { renderDiffCommentDraftCard } from './diff-comment-zone-card'
@@ -30,7 +29,6 @@ export type UseDiffCommentDraftZoneArgs = {
   canOpenDraft?: boolean
   captureCreateComment?: boolean
   onCreateComment?: DraftZoneEntry['createComment']
-  imageUploadAddress?: GitHubImageIntake['address']
   draftPlaceholder?: string
   draftSubmitLabel?: string
   onAddCommentClick?: (args: { lineNumber: number; startLine?: number; top: number }) => void
@@ -50,7 +48,6 @@ export function useDiffCommentDraftZone({
   canOpenDraft = true,
   captureCreateComment = false,
   onCreateComment,
-  imageUploadAddress,
   draftPlaceholder,
   draftSubmitLabel,
   onAddCommentClick
@@ -171,7 +168,6 @@ export function useDiffCommentDraftZone({
         syncDraftProtection(editor.getDomNode?.() ?? null)
 
         renderDiffCommentDraftCard(entry.root, draft, {
-          imageUploadAddress,
           placeholder: draftPlaceholder,
           submitLabel: draftSubmitLabel,
           initialBody,
@@ -222,7 +218,6 @@ export function useDiffCommentDraftZone({
       canOpenDraft,
       captureCreateComment,
       disposeDraftZone,
-      imageUploadAddress,
       draftPlaceholder,
       draftSubmitLabel,
       editor,

@@ -7,7 +7,6 @@ import { selectRailPageHidesWorkspaceList } from './app-rail-layout'
 
 type PageCloseActions = Pick<
   UISlice,
-  | 'closeTaskPage'
   | 'closeAutomationsPage'
   | 'closeArtifactsPage'
   | 'closeSkillsPage'
@@ -24,8 +23,9 @@ export type RailNavigationStore = {
   setState: (partial: Pick<AppState, 'worktreeNavHistoryIndex'>) => void
 }
 
-const CLOSE_PAGE: Record<Exclude<UISlice['activeView'], 'terminal'>, keyof PageCloseActions> = {
-  tasks: 'closeTaskPage',
+type PageView = Exclude<UISlice['activeView'], 'terminal'>
+
+const CLOSE_PAGE: Record<PageView, keyof PageCloseActions> = {
   automations: 'closeAutomationsPage',
   artifacts: 'closeArtifactsPage',
   skills: 'closeSkillsPage',
@@ -34,7 +34,8 @@ const CLOSE_PAGE: Record<Exclude<UISlice['activeView'], 'terminal'>, keyof PageC
   space: 'closeSpacePage',
   mobile: 'closeMobilePage',
   plugins: 'closePluginsPage'
-}
+  // 'tasks' still names a shared TopLevelView though its page was removed.
+} as Record<PageView, keyof PageCloseActions>
 
 /** Nearest earlier entry that is a live workspace (folder workspaces included), never a page view. */
 function findPrevLiveWorkspaceHistoryIndex(state: AppState): number | null {
@@ -60,7 +61,11 @@ export function returnToTerminalView(store: RailNavigationStore): void {
   }
   while (view !== 'terminal' && !closed.has(view)) {
     closed.add(view)
-    getState()[CLOSE_PAGE[view]]()
+    const close = CLOSE_PAGE[view as PageView]
+    if (!close) {
+      break
+    }
+    getState()[close]()
     view = getState().activeView
   }
   // Only a stale or cyclic previous-view chain gets here, after every page in it has already closed once.

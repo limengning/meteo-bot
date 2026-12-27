@@ -1,5 +1,4 @@
 import { isPermanentJournalFailure } from '../recovery/structured-agent-session-recovery-retry'
-import { prWatchStorage } from '../../../github/pr-watch/pr-watch-storage'
 // Open and settle the crash boundary before any reader, command or child: damaged journals fail;
 // handed-over sends remain permanently unknown. Unhanded personal text becomes a paused card,
 // other unhanded sends are rejected (journal-unsent-send-hold.ts / queued-message-pause.ts).
@@ -189,25 +188,8 @@ export async function openStructuredAgentSessionConversationJournal(
     if (!options.acquisition && !kept) {
       settled = await settleGoneGeneration(deps, record, journal, { ...options, readHistory: true })
     }
-    try {
-      if (options.signal?.aborted) {
-        return { session }
-      }
-      // CI lines that landed while the chat was closed go in before any new turn can start.
-      const delivery = await import('../../../github/pr-watch/pr-event-delivery')
-      await delivery.deliverPendingPullRequestEvents({
-        database: prWatchStorage(deps.journalDatabase),
-        journal,
-        sessionId,
-        fence,
-        signal: options.signal
-      })
-    } catch (error) {
-      deps.logger.warn('appending CI lines on open failed', {
-        scope: 'open-pr-events',
-        sessionId,
-        error
-      })
+    if (options.signal?.aborted) {
+      return { session }
     }
     // A switch that committed before its divider row landed gets the row now.
     const switched = keptWriter || options.signal?.aborted ? null : store?.getRecord?.(sessionId)

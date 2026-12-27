@@ -9,7 +9,6 @@ import { AgentAwakeService } from '../power/agent-awake-service'
 import { bindAgentAwakeToHookStatus } from '../power/agent-awake-hook-status-binding'
 import { normalizeComputerAwakeMode } from '../../shared/app-lifecycle/computer-awake-mode'
 import { registerSystemResumeBroadcast } from '../power/system-resume-broadcast'
-import { startPRRefreshEaseMonitor } from '../power/pr-refresh-ease-monitor'
 import { recordWakeSignal } from '../power/wake-signal-clock'
 import { installBackgroundRunAwakeHold } from '../power/background-run-awake-hold'
 import { holdPowerSaveBlocker } from '../power/power-save-blocker-hold'
@@ -102,9 +101,8 @@ export function initializeMainProcessObservers(store: Store): void {
       ? holdWindowsAwakeWithFallback('An Orca bot is working')
       : holdPowerSaveBlocker('prevent-app-suspension')
   })
-  const prRefreshEase = startPRRefreshEaseMonitor()
   const stopPresenceReporter = startDesktopPresenceReporter({
-    onSample: prRefreshEase.sample,
+    onSample: () => {},
     readAway: (recentInputSeconds) => readDesktopAwayState(powerMonitor, recentInputSeconds),
     listTargets: listCapableSharedControlSockets,
     subscribePowerEvents: ({ away, back }) => {
@@ -122,7 +120,6 @@ export function initializeMainProcessObservers(store: Store): void {
   })
   state.stopDesktopPresenceReporter = () => {
     stopPresenceReporter()
-    prRefreshEase.stop()
   }
   if (process.platform === 'linux') {
     // Chromium 156 lazily sends ext_idle_notifier_v1.get_idle_notification(5000) without calling

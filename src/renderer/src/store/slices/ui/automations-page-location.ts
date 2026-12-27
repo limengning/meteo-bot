@@ -31,7 +31,12 @@ export type AutomationListBotFilter = {
 /** How the next recorded sub-page enters history: a new step, or a step back to its parent. */
 export type AutomationsPageVisitMode = 'push' | 'return'
 
-/** Identity for de-duplication; the run origin is how the user got there, not where they are. */
+/** One Automations sub-page entry in app back/forward history. */
+export type WorktreeNavHistoryAutomationsPageEntry = {
+  kind: 'automations-page'
+  location: AutomationsPageLocation
+}
+
 export function automationsPageLocationKey(location: AutomationsPageLocation): string {
   switch (location.page) {
     case 'list':

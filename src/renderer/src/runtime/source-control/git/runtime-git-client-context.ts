@@ -12,19 +12,9 @@ import {
   pickCommitMessageGenerationSettings,
   type CommitMessageGenerationSettings
 } from '../../../../../shared/source-control/ai/generation/commit-message-generation-settings'
-import type { HostedReviewProvider } from '../../../../../shared/source-control/hosted-review/hosted-review-contracts'
 import type { ResolvedSourceControlAiGenerationParams } from '../../../../../shared/source-control/ai/source-control-ai-operation-resolution'
 import { splitWorktreeIdForFilesystem } from '../../../../../shared/worktree/id'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
-
-export type RuntimePullRequestGenerationInput = {
-  base: string
-  title: string
-  body: string
-  draft: boolean
-  provider?: HostedReviewProvider
-  useTemplate?: boolean
-}
 
 /** Generation preferences only; routing comes from the context's `target`. */
 export type RuntimeGitPrefs = CommitMessageGenerationSettings
@@ -55,8 +45,6 @@ export type RuntimeGenerateCommitMessageOverrides = {
   sourceControlAi?: GlobalSettings['sourceControlAi']
   agentCmdOverrides?: GlobalSettings['agentCmdOverrides']
 }
-
-export type RuntimeGeneratePullRequestFieldsOverrides = RuntimeGenerateCommitMessageOverrides
 
 export function resolveLocalWorktreePath(context: RuntimeGitContext): string {
   return context.worktreeId

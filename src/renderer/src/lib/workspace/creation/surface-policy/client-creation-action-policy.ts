@@ -1,6 +1,5 @@
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../../shared/workspace/identity/floating-workspace-id'
 import { BROWSER_SCREENCAST_RUNTIME_CAPABILITY } from '../../../../../../shared/browser/runtime/browser-runtime-capabilities'
-import { EMULATOR_SHARED_WORKSPACE_STREAM_CAPABILITY } from '../../../../../../shared/remote-runtime/protocol/emulator-runtime-capabilities'
 import { sharedBotHostFor } from '@/runtime/hosts/shared-bot-hosts/shared-bot-host-catalog'
 import { isPairedWebClientWindow } from '../../../../app-shell/chrome/desktop-window-chrome'
 import { runtimeEnvironmentIdOrLocalUnlessTwin } from '../../ownership/worktree-runtime-owner'
@@ -54,13 +53,6 @@ function getMobileEmulatorUnavailableMessage(): string {
   )
 }
 
-function getSharedHostEmulatorUnavailableMessage(): string {
-  return translate(
-    'auto.lib.clientCreationActionPolicy.sharedHostEmulatorUnavailable',
-    "Mobile Emulator needs a newer Orca on this shared workspace's computer."
-  )
-}
-
 export type ClientCreationAction = 'managed-browser' | 'mobile-emulator'
 export type ClientCreationActionProvider = 'local-client' | 'paired-runtime'
 
@@ -95,12 +87,8 @@ export function resolveClientCreationActionPolicy(args: {
             ? 'paired-runtime'
             : 'local-client'
       },
-      // A shared workspace's host from before collaborators could stream its simulator refuses them.
-      'mobile-emulator':
-        args.sharedWorkspaceHost &&
-        !args.runtimeStatus?.capabilities?.includes(EMULATOR_SHARED_WORKSPACE_STREAM_CAPABILITY)
-          ? { state: 'hidden', reason: getSharedHostEmulatorUnavailableMessage() }
-          : { state: 'enabled', provider: 'local-client' }
+      // The emulator runtime was removed; no surface can create simulator workspaces.
+      'mobile-emulator': { state: 'hidden', reason: getMobileEmulatorUnavailableMessage() }
     }
   }
 

@@ -40,7 +40,6 @@ import { BOT_RUN_RESULT_COPY as COPY } from './bot-run-result-note'
 import type { BotHomeOf } from '../../../shared/bots/chats/bot-home-of'
 import { automationHome } from '../access/bot-conversation-acts-for'
 import { writeStructuredAgentSessionOrcaNote } from '../../native-chat/agent-session-wire/structured-agent-session-orca-note'
-import { resultPlaceValue } from '../../automations/bot-automation-place-refs'
 import { botTurnFailureFields } from '../turns/bot-turn-failure-fields'
 import { automationRunProviderDetail } from '../../../shared/automations/history/automation-run-failure-copy'
 import { watchBotTurnEnds, type BotTurnEnd } from './bot-run-turn-watch'
@@ -237,39 +236,8 @@ export async function deliverBotRunResult(
     })
     return posted?.ok ? completed : failNotDelivered(posted?.message || COPY.postFailed)
   }
-  if (typeof resultsTo !== 'object') {
-    return failNotDelivered(COPY.postFailed)
-  }
-  // The ref where the host saved one; the id or key where it saved only that.
-  const place = resultPlaceValue(resultsTo)
-  // Said where the result shows, not only in run history afterwards.
-  if (deps.cloudSignedOut()) {
-    const error = COPY.signedOut(
-      'channel' in resultsTo ? 'Slack' : 'Linear',
-      deps.signInServer?.(),
-      bot.name
-    )
-    await deps
-      .noteToRun(result.sessionId, `result-not-posted:${result.run.id}`, error)
-      .catch((noteError: unknown) =>
-        console.warn('[bots] could not note an unposted result in its run', noteError)
-      )
-    return failNotDelivered(error)
-  }
-  const turnFor = 'channel' in resultsTo ? await deps.turnForOf(result.sessionId) : undefined
-  const posted = await deps.postAsBot(
-    bot,
-    resultsTo.ref
-      ? { postId, ref: resultsTo.ref, text, ...(turnFor ? { turnFor } : {}) }
-      : 'channel' in resultsTo
-        ? { postId, channelId: place, text, ...(turnFor ? { turnFor } : {}) }
-        : { postId, issue: place, text }
-  )
-  if (!posted?.ok) {
-    return failNotDelivered(posted ? COPY.postFailed : COPY.cloudOff)
-  }
-  await resultNote.noteNotices(deps.noteToRun, result, posted.value?.notices)
-  return completed
+  // 'chat'/'none' were handled above; nothing else posts to a place any more.
+  return failNotDelivered(COPY.postFailed)
 }
 
 export function runtimeBotRunResults(runtime: OrcaRuntimeService): BotRunResults {

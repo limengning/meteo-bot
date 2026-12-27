@@ -3,7 +3,7 @@ import {
   BOT_TELEGRAM_OFF,
   type ConnectorTelegramState
 } from '../../../shared/connector-bot-telegram-contract'
-import { BOT_SLACK_DESKTOP_ERRORS } from '../../../shared/connector-bot-slack-contract'
+import { CONNECTOR_DESKTOP_ERRORS } from './connector-call-result'
 import type { ExecutionHostId } from '../../../shared/execution-host/execution-host'
 import { botTelegramCalls } from './bot-connector-host-calls'
 import { createConnectorHostState } from './connector-host-state'
@@ -23,7 +23,7 @@ async function askTelegram(hostId: ExecutionHostId): Promise<BotTelegramView> {
         ? { status: 'off' }
         : { status: 'failed', error: result.error }
   } catch {
-    return { status: 'failed', error: BOT_SLACK_DESKTOP_ERRORS.failed }
+    return { status: 'failed', error: CONNECTOR_DESKTOP_ERRORS.failed }
   }
 }
 

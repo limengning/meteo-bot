@@ -7,7 +7,6 @@ import type React from 'react'
 import type { BotWorkspaceTask } from '../../../../../../shared/bots/chat-tree/bot-chat-tree'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type { WorkspaceStatus, Worktree } from '../../../../../../shared/worktree/types'
-import type { WorktreeCardPrDisplay } from '@/lib/workspace/references/worktree-card-pr-display'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 
@@ -77,7 +76,6 @@ export type WorktreeCardProps = {
   onCardDragEnd?: (event: React.DragEvent<HTMLDivElement>) => void
   nativeDragEnabled?: boolean
   affiliateListMode?: boolean
-  statusPrDisplay?: WorktreeCardPrDisplay | null
   /** Non-null when this row is a nested marker pointing at another owning window. */
   windowMarkerLabel?: string | null
   windowMarkerOwnerKey?: string | null
@@ -97,7 +95,6 @@ type DefaultedWorktreeCardProp =
   | 'lineageCollapsed'
   | 'isLineageDropTarget'
   | 'affiliateListMode'
-  | 'statusPrDisplay'
   | 'compactLine'
 
 export type ResolvedWorktreeCardProps = Omit<WorktreeCardProps, DefaultedWorktreeCardProp> & {
@@ -114,7 +111,6 @@ export type ResolvedWorktreeCardProps = Omit<WorktreeCardProps, DefaultedWorktre
   lineageCollapsed: boolean
   isLineageDropTarget: boolean
   affiliateListMode: boolean
-  statusPrDisplay: WorktreeCardPrDisplay | null
   compactLine: boolean
 }
 

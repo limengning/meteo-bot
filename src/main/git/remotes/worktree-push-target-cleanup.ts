@@ -10,7 +10,7 @@ import type { WorktreePushTargetRow } from '../../persistence/loading-store/work
 import type { Store } from '../../persistence/loading-store/store'
 import type { WorktreeMeta } from '../../../shared/worktree/meta-types'
 import type { GitPushTarget } from '../../../shared/worktree/types'
-import { parseGitHubRemoteIdentity } from '../../github/repositories/github-remote-identity-parsing'
+import { parseGitHubRemoteIdentity } from './github-remote-identity-parsing'
 import { githubRepoIdentityKey } from '../../../shared/github/repositories/repository-identity-key'
 import { getRepoIdFromWorktreeId } from '../../../shared/worktree/id'
 import { iterateProcessOutputLines } from '../../../shared/process-observation/process-output-field-scanner'

@@ -1,13 +1,6 @@
 // Typed registry of chat apps shared by the CLI engine, host routing, discovery, and bot rules.
-import {
-  botDiscordServers,
-  botLarkApps,
-  botSlackApps,
-  botTelegramBots,
-  type Bot
-} from '../bot-types'
+import { botDiscordServers, botLarkApps, botTelegramBots, type Bot } from '../bot-types'
 import type { CoreChatVerb } from './connector-action-metadata'
-import { parseLinearIssueInput } from '../linear/links'
 import {
   CONNECTOR_SOURCE_NAMES,
   CONNECTOR_SOURCES,
@@ -16,7 +9,7 @@ import {
 
 export { CORE_CHAT_VERBS, type CoreChatVerb } from './connector-action-metadata'
 
-export const CHAT_APP_SOURCES = ['slack', 'discord', 'lark', 'telegram', 'imessage'] as const
+export const CHAT_APP_SOURCES = ['discord', 'lark', 'telegram', 'imessage'] as const
 export type ChatAppSource = (typeof CHAT_APP_SOURCES)[number]
 
 export type ChatAppDescriptor = {
@@ -31,12 +24,6 @@ export type ChatAppDescriptor = {
 }
 
 export const CHAT_APPS: Readonly<Record<ChatAppSource, ChatAppDescriptor>> = {
-  slack: {
-    source: 'slack',
-    label: CONNECTOR_SOURCE_NAMES.slack,
-    command: 'slack',
-    verbs: ['find', 'check', 'read', 'post', 'react', 'edit', 'delete']
-  },
   discord: {
     source: 'discord',
     label: CONNECTOR_SOURCE_NAMES.discord,
@@ -113,7 +100,7 @@ export function explicitRefSourceOf(input: string): ConnectorSource | null {
   return null
 }
 
-/** Identifies the connector source named by a ref, URL, or unambiguous GitHub/Linear shorthand; null for bare names. */
+/** Identifies the connector source named by a ref or URL, or a GitHub issue shorthand; null for bare names. */
 export function refSourceOf(input: string): ConnectorSource | null {
   const explicit = explicitRefSourceOf(input)
   if (explicit) {
@@ -126,10 +113,6 @@ export function refSourceOf(input: string): ConnectorSource | null {
   if (GITHUB_ISSUE_SHORTHAND.test(trimmed)) {
     return 'github'
   }
-  // Upper-case Linear key (ENG-42, 4K-12); lower-case word-number may be a channel name.
-  if (parseLinearIssueInput(trimmed)?.identifier === trimmed) {
-    return 'linear'
-  }
   return null
 }
 
@@ -138,7 +121,7 @@ export type WrongSourceRefusal = {
   readonly message: string
 }
 
-/** Refusal when a ref or link belongs to another app; preserves base `invalid_argument` for GitHub/Linear. */
+/** Refusal when a ref or link belongs to another app; preserves base `invalid_argument` for GitHub/Linear links. */
 export function wrongSourceRefusal(
   expected: ConnectorSource,
   input: string | undefined,
@@ -179,7 +162,7 @@ export function wrongSourceRefusal(
 }
 
 export type BotChatAppLinks = Partial<
-  Pick<Bot, 'id' | 'slack' | 'slackApps' | 'discordServers' | 'larkApps' | 'telegramBots'>
+  Pick<Bot, 'id' | 'discordServers' | 'larkApps' | 'telegramBots'>
 >
 
 /** Connected chat apps for one bot from synchronous trusted host metadata (zero network calls). */
@@ -188,9 +171,6 @@ export function botConnectedChatApps(
   options?: { imessageBotId?: string | null }
 ): ChatAppSource[] {
   const connected: ChatAppSource[] = []
-  if (botSlackApps({ slack: bot.slack ?? null, slackApps: bot.slackApps }).length > 0) {
-    connected.push('slack')
-  }
   if (botDiscordServers({ discordServers: bot.discordServers }).length > 0) {
     connected.push('discord')
   }

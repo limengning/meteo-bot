@@ -2,7 +2,8 @@ import { useCallback, useEffect } from 'react'
 import { useAppStore } from '@/store'
 import { useSourceControlAi } from '../ai/use-ai'
 import { useSourceControlFileListing } from '../listing/use-file-listing'
-import { useSourceControlReviewContext } from '../review/use-review-context'
+import { useSourceControlBaseRefs } from '../sync/use-base-refs'
+import { useSourceControlBranchCompare } from '../sync/use-branch-compare'
 import { useSourceControlPanelState } from './use-panel-state'
 
 /** Keep data foundation separate from action hooks so flows cannot become dependencies of the state they mutate. */
@@ -13,7 +14,31 @@ export function useSourceControlPanelFoundation() {
       useAppStore.getState().updateSettingsOrThrow(...args),
     []
   )
-  const reviewContext = useSourceControlReviewContext(panelState)
+  const baseRefs = useSourceControlBaseRefs({
+    activeRepoConnectionId: panelState.activeRepoConnectionId,
+    activeRepoExecutionHostId: panelState.activeRepoExecutionHostId,
+    activeRepoId: panelState.activeRepo?.id ?? null,
+    activeRepoWorktreeBaseRef: panelState.activeRepo?.worktreeBaseRef,
+    activeWorktreeBaseRef: panelState.activeWorktree?.baseRef,
+    activeWorktreeId: panelState.activeWorktreeId,
+    isBranchVisible: panelState.isBranchVisible,
+    isFolder: panelState.isFolder,
+    remoteStatus: panelState.remoteStatus,
+    settings: panelState.settings
+  })
+  const { compareBaseRef } = baseRefs
+  const branchCompare = useSourceControlBranchCompare({
+    activeRepoTarget: panelState.activeRepoTarget,
+    activeWorktreeId: panelState.activeWorktreeId,
+    worktreePath: panelState.worktreePath,
+    compareBaseRef,
+    reviewCompareBase: null,
+    isFolder: panelState.isFolder,
+    branchName: panelState.branchName,
+    isBranchVisible: panelState.isBranchVisible,
+    activeGitStatusHead: panelState.activeGitStatusHead,
+    remoteStatus: panelState.remoteStatus
+  })
   const {
     activeConnectionId,
     activeGroupId,
@@ -65,7 +90,7 @@ export function useSourceControlPanelFoundation() {
     collapsedSections,
     collapsedTreeDirs,
     commitScopeFiles,
-    compareBaseRef: reviewContext.compareBaseRef,
+    compareBaseRef,
     entries,
     filterQuery,
     headOid: gitStatusLoaded ? (activeGitStatusHead ?? null) : undefined,
@@ -125,7 +150,7 @@ export function useSourceControlPanelFoundation() {
     sourceControlAiActionsVisible
   ])
 
-  return { ...panelState, ...reviewContext, ...listing, ...ai }
+  return { ...panelState, ...baseRefs, ...branchCompare, ...listing, ...ai }
 }
 
 export type SourceControlPanelFoundation = ReturnType<typeof useSourceControlPanelFoundation>

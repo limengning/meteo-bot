@@ -4,14 +4,7 @@ import { preloadWorktreeCreationExecute } from '@/lib/workspace/creation/worktre
 import { useComposerAsyncState } from './async-composer-state'
 import { useComposerNavigationActions } from './card-projection/composer-navigation-actions'
 import { useDerivedComposerState } from './derived-composer-state'
-import { useGitHubProviderSelection } from './linked-work-items/github-provider-selection'
-import { useGitHubSourceApplication } from './linked-work-items/github-source-application'
-import { useGitHubSubmitResolution } from './linked-work-items/github-submit-resolution'
-import { useGitLabProviderSelection } from './linked-work-items/gitlab-provider-selection'
-import { useIssueSourceActions } from './linked-work-items/issue-source-actions'
-import { useSourcePrefetchEffects } from './linked-work-items/source-prefetch-effects'
 import { useComposerSourceContextState } from './linked-work-items/source-context-state'
-import { useSourceIdentityActions } from './linked-work-items/source-identity-actions'
 import { useFolderSubmitOrchestration } from './submission/folder-submit-orchestration'
 import { useMultipleCreateReset } from './submission/multiple-create-reset'
 import { useQuickCreationExecution } from './submission/quick-creation-execution'
@@ -95,29 +88,6 @@ export function useComposerGroups(options: ComposerStateInput): ComposerGroups {
     asyncComposerState,
     providerRuntimeSync
   })
-  useSourcePrefetchEffects({
-    composerTargetStore,
-    runtimeTargetSelection,
-    workspaceIdentityState,
-    asyncComposerState,
-    derivedComposerState
-  })
-  const githubSourceApplication = useGitHubSourceApplication({
-    sourceContextState,
-    workspaceIdentityState,
-    asyncComposerState
-  })
-  const githubSubmitResolution = useGitHubSubmitResolution({
-    runtimeTargetSelection,
-    sourceContextState,
-    workspaceIdentityState,
-    asyncComposerState
-  })
-  const sourceIdentityActions = useSourceIdentityActions({
-    sourceContextState,
-    workspaceIdentityState,
-    asyncComposerState
-  })
   const targetChangeActions = useTargetChangeActions({
     composerTargetStore,
     initialTargetState,
@@ -140,36 +110,10 @@ export function useComposerGroups(options: ComposerStateInput): ComposerGroups {
     sourceContextState,
     workspaceIdentityState,
     asyncComposerState,
-    githubSourceApplication,
-    sourceIdentityActions,
     targetChangeActions
-  })
-  const githubProviderSelection = useGitHubProviderSelection({
-    composerTargetStore,
-    runtimeTargetSelection,
-    sourceContextState,
-    workspaceIdentityState,
-    asyncComposerState,
-    githubSourceApplication,
-    branchStartPointActions
-  })
-  const gitlabProviderSelection = useGitLabProviderSelection({
-    composerTargetStore,
-    runtimeTargetSelection,
-    sourceContextState,
-    workspaceIdentityState,
-    asyncComposerState,
-    sourceIdentityActions,
-    branchStartPointActions
   })
   const workItemSourceActions = useWorkItemSourceActions({
     composerTargetStore,
-    runtimeTargetSelection,
-    sourceContextState,
-    workspaceIdentityState,
-    asyncComposerState
-  })
-  const issueSourceActions = useIssueSourceActions({
     runtimeTargetSelection,
     sourceContextState,
     workspaceIdentityState,
@@ -193,13 +137,11 @@ export function useComposerGroups(options: ComposerStateInput): ComposerGroups {
     workspaceIdentityState,
     asyncComposerState,
     derivedComposerState,
-    githubSubmitResolution,
     composerNavigationActions
   })
   const multipleCreateReset = useMultipleCreateReset({
     sourceContextState,
-    asyncComposerState,
-    issueSourceActions
+    asyncComposerState
   })
   const quickSubmitSourcePreparation = useQuickSubmitSourcePreparation({
     sourceContextState,
@@ -236,7 +178,6 @@ export function useComposerGroups(options: ComposerStateInput): ComposerGroups {
     workspaceIdentityState,
     asyncComposerState,
     derivedComposerState,
-    githubSubmitResolution,
     branchStartPointActions,
     folderSubmitOrchestration,
     quickCreationExecution
@@ -251,16 +192,10 @@ export function useComposerGroups(options: ComposerStateInput): ComposerGroups {
     providerRuntimeSync,
     derivedComposerState,
     hostRuntimeEffects,
-    githubSourceApplication,
-    githubSubmitResolution,
-    sourceIdentityActions,
     targetChangeActions,
     projectTargetActions,
     branchStartPointActions,
-    githubProviderSelection,
-    gitlabProviderSelection,
     workItemSourceActions,
-    issueSourceActions,
     composerNavigationActions,
     folderSubmitOrchestration,
     multipleCreateReset,

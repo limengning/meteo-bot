@@ -16,7 +16,7 @@ import {
   requiredString
 } from '../rpc-param-primitives'
 import { createRepoUpdateSchema } from './repo-update-params'
-import { RepoSelector, RepoWithHost } from '../github/github-repo-target-params'
+import { RepoSelector, RepoWithHost } from './repo-selector-params'
 
 export const RepoPath = lazyZodSchema(() =>
   z.object({

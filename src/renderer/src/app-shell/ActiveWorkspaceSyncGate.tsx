@@ -4,8 +4,6 @@ import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
 import { useSourceControlWatchConsumers } from '@/lib/editor/external-changes/watching/source-control-watch-consumers'
 import { useWebSessionTabsSync } from '../runtime/web-session-tabs-sync/use-web-session-tabs-sync'
-import { useVisibleReviewRefreshReporting } from '../store/slices/hosted-review/refresh/use-visible-review-refresh-reporting'
-import { useRemoteHostPRAutoRefreshCadence } from '../store/github/refresh/use-remote-host-pr-auto-refresh-cadence'
 import { useBotPanelMemory } from '../components/bots/panel/use-bot-panel-memory'
 import { LazyBackgroundService } from './LazyBackgroundService'
 
@@ -22,9 +20,6 @@ const EditorExternalWatch = lazy(() =>
 
 function ActiveWorkspaceSessionSync(): null {
   useWebSessionTabsSync()
-  // Learn each paired host's PR auto-refresh setting before the schedulers below plan with it.
-  useRemoteHostPRAutoRefreshCadence()
-  useVisibleReviewRefreshReporting()
   return null
 }
 

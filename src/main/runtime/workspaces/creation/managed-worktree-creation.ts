@@ -192,7 +192,6 @@ export class ManagedWorktreeCreation {
       repo,
       store: this.host.requireStore(),
       createdWithAgent: startup.effectiveCreatedWithAgent,
-      hostedReviewExecutionContext: this.host.gitOptions.hostedReview(repo),
       resolveRemoteTrackingBase: (path, base, ...options) =>
         this.remoteFetches.resolveRemoteTrackingBase(path, base, ...options),
       hasRemoteTrackingRef: (path, base, ...options) =>

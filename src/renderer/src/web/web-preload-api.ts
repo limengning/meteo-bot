@@ -17,16 +17,13 @@ import { createWebAgentStatusApi } from './preload-api/agents/web-agent-status-a
 import { createWebAiVaultApi } from './preload-api/agents/web-ai-vault-api'
 import { createRuntimeUsageProviderApi } from '../runtime/usage-analytics/runtime-usage-provider-api'
 import { createWebAppApi } from './preload-api/app/web-app-api'
-import { createBrowserApi, createEmulatorApi } from './preload-api/browser/web-browser-api'
+import { createBrowserApi } from './preload-api/browser/web-browser-api'
 import { createCliApi } from './preload-api/host-capabilities/web-cli-api'
 import { createWebDiagnosticsApi } from './preload-api/diagnostics/web-diagnostics-api'
 import { withFallback } from './preload-api/web-fallback-api'
 import { createFileApi } from './preload-api/filesystem/web-filesystem-api'
 import { createWebExportApi } from './preload-api/filesystem/web-export-api'
 import { createGitApi } from './preload-api/git/web-git-api'
-import { createWebGithubCacheApi } from './preload-api/github/web-github-cache-api'
-import { createGitHubApi } from './preload-api/github/web-github-api'
-import { createGitLabApi } from './preload-api/gitlab/web-gitlab-api'
 import {
   createComputerUsePermissionsApi,
   createDeveloperPermissionsApi,
@@ -44,8 +41,7 @@ import { createWebPlatformApi } from './preload-api/host-capabilities/web-platfo
 import { createWebPluginsApi } from './preload-api/host-capabilities/web-plugins-api'
 import { createRateLimitsApi } from './preload-api/agents/web-rate-limits-api'
 import { createReposApi } from './preload-api/workspaces/web-repositories-api'
-import { createHooksApi, createRuntimeNamespaceApi } from './preload-api/web-review-api'
-import { createWebJiraApi } from './preload-api/jira/web-jira-api'
+import { createHooksApi } from './preload-api/web-review-api'
 import { callRuntimeResult } from './runtime/client/web-runtime-calls'
 import { createWebRuntimeApi } from './preload-api/runtime/web-runtime-api'
 import { createRuntimeEnvironmentsApi } from './preload-api/runtime/web-runtime-environments-api'
@@ -110,7 +106,6 @@ function createWebPreloadApi(): Omit<Partial<PreloadApi>, 'settings' | 'plugins'
     ...createWebDiagnosticsApi(),
     ...createWebWorkspaceSessionApi(),
     ...createWebOnboardingApi(),
-    ...createWebGithubCacheApi(),
     runtime: createWebRuntimeApi(),
     nativeChat: createWebNativeChatApi(),
     speech: createWebSpeechApi(),
@@ -123,12 +118,6 @@ function createWebPreloadApi(): Omit<Partial<PreloadApi>, 'settings' | 'plugins'
     export: createWebExportApi(),
     git: createGitApi(),
     browser: createBrowserApi(),
-    emulator: createEmulatorApi(),
-    gh: createGitHubApi(),
-    gl: createGitLabApi(),
-    hostedReview: createRuntimeNamespaceApi('hostedReview'),
-    linear: createRuntimeNamespaceApi('linear'),
-    jira: createWebJiraApi(),
     hooks: createHooksApi(),
     stats: {
       getSummary: async () =>

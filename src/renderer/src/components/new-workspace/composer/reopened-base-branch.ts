@@ -6,19 +6,14 @@ import type { ComposerModalData } from './composer-modal-data'
 export function reopenedBaseBranch(
   modalData: ComposerModalData,
   parentBranchPrefill: ParentBranchPrefill | undefined,
-  cardProps: Pick<ComposerCardProps, 'baseBranch' | 'smartNameSelection'>
+  cardProps: Pick<ComposerCardProps, 'baseBranch'>
 ): Pick<ComposerModalData, 'initialBaseBranch' | 'initialBaseBranchStartPoint'> {
   const initialBaseBranch = cardProps.baseBranch
   if (parentBranchPrefill) {
     return { initialBaseBranch, initialBaseBranchStartPoint: 'parent-branch' }
   }
-  // A branch or review picked as the source since then owns the base and its pill.
-  const sourceOwnsBase = ['branch', 'github-pr', 'gitlab-mr'].includes(
-    cardProps.smartNameSelection?.kind ?? ''
-  )
   return {
     initialBaseBranch,
-    initialBaseBranchStartPoint:
-      modalData.initialBaseBranchStartPoint && !sourceOwnsBase ? 'chosen' : undefined
+    initialBaseBranchStartPoint: modalData.initialBaseBranchStartPoint ? 'chosen' : undefined
   }
 }

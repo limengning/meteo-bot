@@ -1,6 +1,6 @@
 import { limitSection, truncateDiffForPrompt } from './commit-message-prompt'
 import { assertJsonTextStructureWithinLimits } from '../../../json-stream/json-text-structure-limit'
-import type { HostedReviewProvider } from '../../hosted-review/hosted-review-contracts'
+import type { HostedReviewProvider } from '../../../worktree/review-state-contracts'
 
 export const GENERATED_PULL_REQUEST_JSON_STRUCTURE_LIMITS = {
   structuralTokens: 64,

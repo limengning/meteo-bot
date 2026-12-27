@@ -39,11 +39,11 @@ const digest = automation(
   'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=9;BYMINUTE=0',
   { nextRunAt: tomorrowAt9 }
 )
-const prReview = automation('a-review', 'PR review', '', {
+const prReview = automation('a-review', 'Inbox review', '', {
   dtstart: EVENT_ONLY_SCHEDULE.dtstart,
   rrule: EVENT_ONLY_SCHEDULE.rrule,
   nextRunAt: 0,
-  on: [{ id: 'e1', source: 'github', event: 'review_requested' }]
+  on: [{ id: 'e1', source: 'gmail', event: 'new_email' }]
 })
 const releaseNotes = automation('a-release', 'Friday release notes', 'FREQ=WEEKLY;BYDAY=FR', {
   enabled: false

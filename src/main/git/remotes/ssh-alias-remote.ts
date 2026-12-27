@@ -1,8 +1,5 @@
-import {
-  rawSshTransportHost,
-  userlessScpHost
-} from '../../github/repositories/github-remote-identity-parsing'
-import { resolveSshConfigHostname } from '../../github/repositories/github-ssh-host-alias-resolution'
+import { rawSshTransportHost, userlessScpHost } from './github-remote-identity-parsing'
+import { resolveSshConfigHostname } from './github-ssh-host-alias-resolution'
 import type { LocalGitExecOptions } from '../refs/resolution/repo-default-base-ref'
 import { parseHostedRemote, type HostedRemote } from './hosted-remote-url'
 

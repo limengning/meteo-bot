@@ -8,9 +8,6 @@ import type { AutomationRunWording, SayAutomationRun } from './automation-run-ro
 
 /** The connector whose black-and-white logo the row draws, else a plain mark for what starts it. */
 export type AutomationRowMark =
-  | 'github'
-  | 'slack'
-  | 'linear'
   | 'google'
   | 'webhook'
   | 'schedule'
@@ -20,9 +17,6 @@ export type AutomationRowMark =
   | 'event'
 
 const SOURCE_MARKS = {
-  github: 'github',
-  slack: 'slack',
-  linear: 'linear',
   gmail: 'google',
   calendar: 'google',
   webhook: 'webhook'
@@ -145,23 +139,9 @@ export function waitRowLabel(state: WaitRowState, say: SayAutomationRun): string
   }
 }
 
-// Events where "replied" names what happened; others say only that it happened.
-const REPLY_EVENTS = new Set([
-  'slack.message',
-  'slack.mentioned',
-  'github.comment',
-  'github.review_comment',
-  'github.review',
-  'linear.mentioned'
-])
-
 // A reminder: a deadline and no event, so nothing can come before it.
 const isReminder = (automation: Pick<BotAutomationFacts, 'on'>) =>
   (automation.on ?? []).length === 0
-
-function waitsForReply(automation: Pick<BotAutomationFacts, 'on'>): boolean {
-  return (automation.on ?? []).some((rule) => REPLY_EVENTS.has(`${rule.source}.${rule.event}`))
-}
 
 /** "Until 5 PM", "No deadline", "Nora replied", "No reply by 5 PM", "After 30 days"; empty when cancelled, or when a reminder came due. */
 export function waitRowStatus(
@@ -180,16 +160,15 @@ export function waitRowStatus(
   const { ending } = state
   // How it ended reads from the rules it had then, so its cards agree after an edit.
   const rules = state.on ? { on: state.on } : automation
-  const reply = waitsForReply(rules)
   switch (ending.kind) {
     case 'event':
-      return reply && ending.actor ? say('replied', { actor: ending.actor }) : say('happened')
+      return say('happened')
     case 'deadline': {
       if (isReminder(rules)) {
         return ''
       }
       const time = formatTime(ending.at)
-      return reply ? say('noReplyBy', { time }) : say('nothingBy', { time })
+      return say('nothingBy', { time })
     }
     case 'expired':
       return say('afterThirtyDays')

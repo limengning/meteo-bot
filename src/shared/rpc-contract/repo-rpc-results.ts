@@ -40,7 +40,6 @@ export type RepoRpcResults = {
   'repo.enclosingGitRepo': { rootPath: string | null }
   'repo.gitAvailable': { available: boolean }
   'repo.hooksCheck': HookCheckResult
-  'repo.issueCommandRead': IssueCommandReadResult
   'repo.reorder': { status: 'applied' | 'rejected' }
   'repo.saveSparsePreset': { preset: SparsePreset }
   'repo.searchRefs': RuntimeRepoSearchRefs

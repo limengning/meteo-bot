@@ -8,10 +8,6 @@ import type {
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
 import { botAutomationSetup } from '../../../../shared/bots/settings/bot-agent-setup'
 import { withPatchPlaceRefs } from '../../../automations/bot-automation-place-refs'
-import {
-  assertCloudTakesTriggers,
-  withTriggerPeople
-} from '../../../automations/bot-trigger-people'
 import type { RuntimeAutomationController } from './runtime-automation-controller'
 import type {
   RuntimeAutomationCreateInput,
@@ -36,10 +32,7 @@ function withSavedHome(
   return saved.home ? { ...rest, home: saved.home } : rest
 }
 
-type BotAutomationLookups = Pick<
-  RuntimeAutomationController,
-  'webhooks' | 'triggerPeople' | 'cloudTriggers' | 'placeRefs' | 'botChat'
->
+type BotAutomationLookups = Pick<RuntimeAutomationController, 'webhooks' | 'placeRefs' | 'botChat'>
 
 /** The rules and bot target a new automation is saved with, looked up for its bot. */
 export async function botAutomationCreateRules(
@@ -47,26 +40,11 @@ export async function botAutomationCreateRules(
   bot: Bot | null,
   input: RuntimeAutomationCreateInput
 ) {
-  // Only a bot automation can take rules its owner's own pull requests start.
-  assertCloudTakesTriggers(
-    bot
-      ? lookups.cloudTriggers()
-      : {
-          own: true,
-          github2: true,
-          workflows: true,
-          ciFinished: true,
-          except: true,
-          project: true
-        },
-    input.on
-  )
-  const rules = bot ? await withTriggerPeople(lookups.triggerPeople(bot), input.on) : input.on
   const inChat = await withCheckedBotChat(input.bot, bot, lookups.botChat)
   const placed = bot
-    ? await withPatchPlaceRefs(lookups.placeRefs(), bot.id, { on: rules, bot: inChat })
+    ? await withPatchPlaceRefs(lookups.placeRefs(), bot.id, { on: input.on, bot: inChat })
     : {}
-  return { on: placed.on ?? rules, bot: placed.bot ?? inChat }
+  return { on: placed.on ?? input.on, bot: placed.bot ?? inChat }
 }
 
 export async function patchBotAutomationUpdate(
@@ -98,10 +76,6 @@ export async function patchBotAutomationUpdate(
     assertBotHearsEventTriggers(lookups.webhooks.hearing(bot), updates.on)
     patch.agentId = agent
     patch.workspaceId = botAutomationTarget(bot).workspaceId
-    if (patch.on) {
-      assertCloudTakesTriggers(lookups.cloudTriggers(), patch.on, current.on)
-      patch.on = await withTriggerPeople(lookups.triggerPeople(bot), patch.on, current.on)
-    }
   }
   Object.assign(
     patch,

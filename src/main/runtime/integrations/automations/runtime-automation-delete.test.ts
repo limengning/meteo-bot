@@ -45,8 +45,8 @@ vi.mock('electron', () => ({
 
 const CI_FINISHED = {
   triggerId: 'ci',
-  source: 'github',
-  event: 'ci_finished',
+  source: 'gmail',
+  event: 'new_email',
   key: 'ci-1',
   subject: 'stablyai/orca#1',
   occurredAt: NOW

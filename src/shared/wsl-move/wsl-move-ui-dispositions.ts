@@ -70,11 +70,6 @@ export const UI_STATE_DISPOSITIONS = {
     item: 38,
     note: 'Single-select: a filter on this desktop widens to All hosts once, if the move carried automations.'
   },
-  jiraQuickFilterState: notApplicableDisposition(38, 'Filters belong to the Jira host.'),
-  jiraSavedFilterState: notApplicableDisposition(
-    38,
-    'Filters belong to the Jira host, not a moved workspace.'
-  ),
   taskResumeState: notApplicableDisposition(38),
   hiddenWslMovedProjectKeys: notApplicableDisposition(
     38,
@@ -167,8 +162,6 @@ export const UI_STATE_GLOBAL_FIELDS = [
   'setupGuideBrowserMilestoneLegacyComplete',
   'browserImportHintHidden',
   'trayMinimizeNoticeShown',
-  'mobileEmulatorTabIntroDismissed',
-  'mobileEmulatorAgentSetupDismissed',
   'projectOrderManualDefaultNoticeDismissed',
   'usagePercentageDisplayChangeNoticeDismissed',
   'statusBarCompactChangeNoticeDismissed',
@@ -197,13 +190,6 @@ export const UI_STATE_GLOBAL_FIELDS = [
   'windowMaximized',
   'windowFullScreen',
   'dashboardPopoutBounds',
-  'starNagBaselineAgents',
-  'starNagAppVersion',
-  'starNagNextThreshold',
-  'starNagCompleted',
-  'starNagDeferredUntil',
-  'starNagAgentValueMomentAppVersion',
-  'starNagCleanAgentRuns',
   'petVisible',
   'petId',
   'customPets',
@@ -261,7 +247,6 @@ export const SETTINGS_KEYS_NAMING_A_PATH = {
   floatingTerminalTrustedCwds: 'Same as floatingTerminalCwd.',
   devPluginPaths: 'Desktop plugin paths.',
   agentStateRulesPath: 'Desktop file.',
-  androidSdkPath: 'Desktop SDK.',
   codexSessionSourceHome:
     "Per-distro Codex history home; the host's own history scan needs it (Track E), the mover does not."
 } as const satisfies Partial<Record<keyof GlobalSettings, string>>

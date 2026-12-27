@@ -80,7 +80,6 @@ function start(...texts: PersistedOpenFile[]): void {
   const workspace = (repoId: string, path: string, hostId: ExecutionHostId) =>
     makeWorktree({ id: `${repoId}::${path}`, repoId, path, hostId, displayName: path.slice(1) })
   useAppStore.setState({
-    refreshGitHubForWorktreeIfStale: () => {},
     hydrationSucceeded: true,
     workspaceSessionReady: true,
     repos: [project('here', 'local'), project('there', SERVER), project('far', SERVER)],

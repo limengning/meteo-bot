@@ -4,9 +4,6 @@ import type { AutomationRowMark } from '../../../../../shared/automations/automa
 
 // Connectors draw their own logo; the rest a plain mark.
 const PLAIN: Record<AutomationRowMark, LucideIcon | null> = {
-  github: null,
-  slack: null,
-  linear: null,
   google: null,
   schedule: Clock,
   webhook: Webhook,

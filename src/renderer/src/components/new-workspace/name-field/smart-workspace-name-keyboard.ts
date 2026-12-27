@@ -65,10 +65,6 @@ export function handleSmartWorkspaceNameKeyDown(
   if (!enter) {
     return
   }
-  if (controller.unresolvedLinearUrlIntent || controller.blockingTaskUrlResolution) {
-    event.preventDefault()
-    return
-  }
   const row =
     open && controller.rows.find((entry) => entry.value === controller.resolvedCommandValue)
   if (row) {
@@ -82,10 +78,6 @@ export function handleSmartWorkspaceNameKeyDown(
     } else {
       controller.showResultsLoadingRef.current?.()
     }
-    return
-  }
-  if (controller.mode === 'jira' || controller.jiraSource.intent) {
-    event.preventDefault()
     return
   }
   controller.onPlainEnter?.()

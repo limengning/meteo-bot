@@ -3,7 +3,6 @@ import { pasteDraftToAgentPtyWhenReady } from '@/lib/agent-session/messaging/pas
 import { sendFollowupPromptWhenAgentReady } from '@/lib/agent-session/messaging/paste/agent-followup-delivery'
 import { showAutomationPromptNotSentToast } from '@/lib/agent-session/launch/background/agent-background-session-timeout-toast'
 import type { AgentStartupPlan } from '../../../../../shared/agent-launch/startup/tui-agent-startup'
-import type { LinkedWorkItemContext } from '@/lib/work-items/linked-work-item-context'
 import {
   beginAgentStartupDeliveryAttempt,
   getAgentStartupTabPtyId,
@@ -25,7 +24,6 @@ export type LinkedWorkItemSummary = Omit<FolderWorkspaceLinkedTask, 'provider'> 
   linearWorkspaceId?: string
   linearOrganizationUrlKey?: string
   linearBranchName?: string
-  linkedContext?: LinkedWorkItemContext
 }
 
 export function canUseIssueCommandForLinkedItemProvider(

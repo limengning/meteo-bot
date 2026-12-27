@@ -1,45 +1,19 @@
-import { resolveWorkItemSourceRow } from './work-item-source-selection'
 import { useCallback, useEffect, useMemo } from 'react'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
-import { getJiraIssueSearchQuery } from '../../../../../shared/new-workspace/smart-workspace-source-results'
-import { isSmartWorkspaceSourceQueryWithinLimit } from '../../../../../shared/new-workspace/smart-workspace-source-query'
-import { parseBoundedSmartWorkspaceLinearIssueUrlIntent } from '../../../../../shared/new-workspace/smart-workspace-linear-intent'
-import {
-  EMPTY_REPO_SEARCH_REPOS,
-  type NormalizedWorkItemSourceSearchProps,
-  type WorkItemSourceSearchProps
-} from '@/lib/workspace/creation/smart-workspace-name-field-model'
+import { getBranchSearchRequest } from '../../../../../shared/new-workspace/smart-workspace-source-results'
+import { getRepoExecutionHostId } from '../../../../../shared/execution-host/execution-host'
+import { RESULT_LIMIT } from '@/lib/workspace/creation/smart-workspace-name-field-model'
+import { searchRuntimeRepoBaseRefDetails } from '@/runtime/source-control/references/runtime-repo-client'
+import { useSourceSearchRecovery } from './use-source-search-recovery'
 import { useWorkItemSourceFoundation } from './use-work-item-source-foundation'
-import { useSmartWorkspaceGithubSearch } from './use-smart-workspace-github-search'
-import { useSmartWorkspaceJiraSearch } from './use-smart-workspace-jira-search'
-import { useSmartWorkspaceGitlabSearch } from './use-smart-workspace-gitlab-search'
 import { useWorkItemSourcePresentation } from './use-work-item-source-presentation'
-import { useSmartWorkspaceSecondarySearches } from './use-smart-workspace-secondary-searches'
+import type { WorkItemSourceSearchProps } from './use-work-item-source-foundation'
 
-export function useWorkItemSourceSearch({
-  jiraSourceContext = null,
-  disabled = false,
-  textOnly = false,
-  branchesEnabled = true,
-  repoBackedSourcesDisabled = false,
-  repoBackedSearchRepos = EMPTY_REPO_SEARCH_REPOS,
-  crossRepoSwitchTarget = 'project',
-  ...props
-}: WorkItemSourceSearchProps) {
+export function useWorkItemSourceSearch(props: WorkItemSourceSearchProps) {
   // Why: translate()-based options must refresh on language changes without remounting.
   useUiLanguageRevision()
-  const normalizedProps: NormalizedWorkItemSourceSearchProps = {
-    ...props,
-    jiraSourceContext,
-    disabled,
-    textOnly,
-    branchesEnabled,
-    repoBackedSourcesDisabled,
-    repoBackedSearchRepos,
-    crossRepoSwitchTarget
-  }
-  const foundation = useWorkItemSourceFoundation(normalizedProps)
+  const foundation = useWorkItemSourceFoundation(props)
   const repoWorktrees = useAppStoreEntry('worktreesByRepo', foundation.selectedRepo?.id ?? null)
   const detectedRepoWorktrees = useAppStoreEntry(
     'detectedWorktreesByRepo',
@@ -61,135 +35,112 @@ export function useWorkItemSourceSearch({
     }
     return names
   }, [repoWorktrees, detectedRepoWorktrees])
-  const { linearLoading, setLinearUrlLoadingFeedbackQuery } = foundation
-  const linearUrlIntent = useMemo(
-    () => parseBoundedSmartWorkspaceLinearIssueUrlIntent(foundation.value),
-    [foundation.value]
-  )
-  const linearUrlIntentOwnsInput =
-    linearUrlIntent !== null && (foundation.mode === 'smart' || foundation.mode === 'linear')
-  const linearQuery = linearUrlIntentOwnsInput ? foundation.value : foundation.debouncedQuery
-  const sourceQueryWithinLimit = useMemo(
-    () => isSmartWorkspaceSourceQueryWithinLimit(foundation.debouncedQuery),
-    [foundation.debouncedQuery]
-  )
-  const linearQueryWithinLimit = useMemo(
-    () => isSmartWorkspaceSourceQueryWithinLimit(linearQuery),
-    [linearQuery]
-  )
-  useEffect(() => {
-    if (!linearUrlIntentOwnsInput || !linearLoading) {
-      setLinearUrlLoadingFeedbackQuery(null)
-      return
-    }
-    setLinearUrlLoadingFeedbackQuery(null)
-    const timer = window.setTimeout(() => setLinearUrlLoadingFeedbackQuery(linearQuery), 200)
-    return () => window.clearTimeout(timer)
-  }, [linearLoading, setLinearUrlLoadingFeedbackQuery, linearQuery, linearUrlIntentOwnsInput])
-  const shouldQueryGithub =
-    sourceQueryWithinLimit &&
-    !repoBackedSourcesDisabled &&
-    !foundation.jiraSource.intent &&
-    !linearUrlIntentOwnsInput &&
-    !textOnly &&
-    foundation.repoBackedSearchTargets.length > 0 &&
-    (foundation.mode === 'smart' || foundation.mode === 'github')
-  const shouldQueryLinear =
-    linearQueryWithinLimit &&
-    !foundation.jiraSource.intent &&
-    !textOnly &&
-    foundation.linearAvailable &&
-    (foundation.mode === 'smart' || foundation.mode === 'linear')
-  const jiraSearchQuery =
-    foundation.mode === 'jira' && !foundation.jiraSource.intent && sourceQueryWithinLimit
-      ? getJiraIssueSearchQuery(foundation.debouncedQuery)
-      : null
-  const shouldQueryJira =
-    !disabled &&
-    !textOnly &&
-    foundation.jiraSourceConnected &&
-    jiraSourceContext !== null &&
-    jiraSearchQuery !== null
-
-  const githubRecovery = useSmartWorkspaceGithubSearch({
-    foundation,
-    sourceQueryWithinLimit,
-    shouldQueryGithub
-  })
-  const branchesRecovery = useSmartWorkspaceSecondarySearches({
-    foundation,
-    excludedBranchCount: excludedBranchNames.size,
-    shouldQueryLinear,
-    linearQuery,
-    linearUrlIntent,
-    linearUrlIntentOwnsInput
-  })
-  const jiraRecovery = useSmartWorkspaceJiraSearch(
-    foundation,
-    shouldQueryJira ? jiraSearchQuery : null
-  )
-  const shouldQueryGitlab =
-    sourceQueryWithinLimit &&
-    !repoBackedSourcesDisabled &&
-    !foundation.jiraSource.intent &&
-    !linearUrlIntentOwnsInput &&
-    !textOnly &&
-    foundation.gitlabSourceAvailable &&
-    foundation.repoBackedSearchTargets.length > 0 &&
-    (foundation.mode === 'smart' || foundation.mode === 'gitlab')
-  const gitlabRecovery = useSmartWorkspaceGitlabSearch({
-    foundation,
-    sourceQueryWithinLimit,
-    shouldQueryGitlab
-  })
-  const presentation = useWorkItemSourcePresentation(foundation, {
-    excludedBranchNames,
-    linearUrlIntent,
-    linearUrlIntentOwnsInput,
-    linearQuery
-  })
-  const jiraConnectionFailed = foundation.mode === 'jira' && foundation.jiraConnection.failed
-  const queryChanged = foundation.value.trim() !== foundation.debouncedQuery.trim()
-  const failedSources =
-    disabled || queryChanged || foundation.jiraSource.intent
-      ? []
-      : [
-          { mode: 'github' as const, ...githubRecovery },
-          { mode: 'gitlab' as const, ...gitlabRecovery },
-          { mode: 'branches' as const, ...branchesRecovery },
-          {
-            mode: 'jira' as const,
-            failed: jiraConnectionFailed || jiraRecovery.failed,
-            retry: jiraConnectionFailed ? foundation.jiraConnection.retry : jiraRecovery.retry
-          }
-        ].filter(({ failed }) => failed)
-  const resolveRow = useCallback(
-    (row: (typeof presentation.rows)[number]) =>
-      resolveWorkItemSourceRow(
-        row,
-        {
-          github: foundation.githubSourceContext,
-          gitlab: foundation.gitlabSourceContext ?? null,
-          linear: foundation.linearSourceContext,
-          jira: foundation.jiraSource.boundSourceContext ?? foundation.jiraSourceContext
-        },
-        foundation.jiraConnectionStatus?.sites
-      ),
+  const {
+    disabled,
+    selectedRepo,
+    setBranches,
+    setBranchResultsSource,
+    setBranchesLoading,
+    branchesEnabled,
+    repoBackedSourcesDisabled,
+    textOnly,
+    mode,
+    debouncedQuery
+  } = foundation
+  const branchSearchRequest = useMemo(
+    () =>
+      getBranchSearchRequest({
+        disabled,
+        branchesEnabled: branchesEnabled && !repoBackedSourcesDisabled,
+        textOnly,
+        mode,
+        selectedRepoId: selectedRepo?.id ?? null,
+        query: debouncedQuery,
+        limit: RESULT_LIMIT,
+        excludedCount: excludedBranchNames.size
+      }),
     [
-      foundation.githubSourceContext,
-      foundation.gitlabSourceContext,
-      foundation.linearSourceContext,
-      foundation.jiraSource.boundSourceContext,
-      foundation.jiraSourceContext,
-      foundation.jiraConnectionStatus?.sites
+      branchesEnabled,
+      debouncedQuery,
+      disabled,
+      excludedBranchNames.size,
+      mode,
+      repoBackedSourcesDisabled,
+      selectedRepo?.id,
+      textOnly
     ]
   )
+  const selectedRepoHostId = selectedRepo ? getRepoExecutionHostId(selectedRepo) : null
+  const branchScope = useMemo(
+    () =>
+      branchSearchRequest && selectedRepoHostId
+        ? { branchSearchRequest, selectedRepoHostId }
+        : null,
+    [branchSearchRequest, selectedRepoHostId]
+  )
+  const branchesRecovery = useSourceSearchRecovery(branchScope)
+  const { setFailed: setBranchesFailed, takeRetry: takeBranchRetry } = branchesRecovery
+  useEffect(() => {
+    if (!branchSearchRequest || !selectedRepoHostId) {
+      setBranches([])
+      setBranchResultsSource(null)
+      setBranchesLoading(false)
+      return
+    }
+    let stale = false
+    const { repoId, query, limit } = branchSearchRequest
+    setBranchesFailed(false)
+    setBranchesLoading(true)
+    void searchRuntimeRepoBaseRefDetails(selectedRepoHostId, repoId, query, limit, {
+      wakeWslDistro: takeBranchRetry()
+    })
+      .then((results) => {
+        if (!stale) {
+          setBranches(results)
+          setBranchResultsSource({ repoId, query })
+        }
+      })
+      .catch(() => {
+        if (!stale) {
+          setBranchesFailed(true)
+          setBranches([])
+          setBranchResultsSource(null)
+        }
+      })
+      .finally(() => {
+        if (!stale) {
+          setBranchesLoading(false)
+        }
+      })
+    return () => {
+      stale = true
+    }
+  }, [
+    branchSearchRequest,
+    takeBranchRetry,
+    selectedRepoHostId,
+    setBranchesFailed,
+    setBranches,
+    setBranchResultsSource,
+    setBranchesLoading
+  ])
+  const presentation = useWorkItemSourcePresentation(foundation, { excludedBranchNames })
+  const failedSources =
+    disabled || foundation.value.trim() !== debouncedQuery.trim()
+      ? []
+      : [
+          {
+            mode: 'branches' as const,
+            failed: branchesRecovery.failed,
+            retry: branchesRecovery.retry
+          }
+        ].filter(({ failed }) => failed)
+  const resolveRow = useCallback(() => null, [])
   return {
     ...foundation,
     ...presentation,
     failedSources,
-    resolveRow,
-    linearStatusId: foundation.linearStatusId
+    resolveRow
   }
 }
 

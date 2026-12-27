@@ -13,10 +13,7 @@ import {
   legacyFilePresent
 } from '../../../native-chat/agent-session-journal/legacy-retirement/journal-legacy-retirement-files'
 
-type ServingRuntime = Pick<
-  OrcaRuntimeService,
-  'openAgentSessionRecordStore' | 'startPullRequestWatches'
-> &
+type ServingRuntime = Pick<OrcaRuntimeService, 'openAgentSessionRecordStore'> &
   Parameters<typeof listenForPairedServerAsksIfWanted>[0]
 
 const ABANDONED_DOMAIN_IMPORT_DIR_PATTERN = /^\.journal-domain-import-[1-9][0-9]*-[A-Za-z0-9]{6}$/
@@ -84,7 +81,6 @@ export function agentSessionRecordStoreHostServing(runtime: ServingRuntime): voi
     return
   }
   startOldChatHistoryCleanup(runtime)
-  runtime.startPullRequestWatches({ admit: true })
   listenForPairedServerAsksIfWanted(runtime)
   // Desktop and headless hosts both serve through here; a naming home a crash or a failed removal
   // left may hold a copy of the agent's login, whatever the naming settings now say.

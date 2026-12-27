@@ -8,34 +8,14 @@ import {
   mergePathSegments,
   type ShellPathForce
 } from '../shell-environment/hydrate-shell-path'
-import { getAzureDevOpsAuthStatus } from '../azure-devops/client'
-import { getBitbucketAuthStatus } from '../bitbucket/client'
-import { getGiteaAuthStatus } from '../gitea/client'
-import { _resetKnownHostsCache } from '../gitlab/projects/gitlab-known-host-probe'
 import type { WslPreflightTarget } from './preflight-wsl-agent-detection'
-import {
-  getPreflightWslTarget,
-  isWindowsHostDefault,
-  type PreflightRuntimeContext
-} from './preflight-runtime-target'
-import { defaultWslCliDistroAsync } from '../git/command-runner/host-routing/wsl-command-resolution'
-import {
-  isGhAuthenticated,
-  isGlabAuthenticated,
-  probeGhAuthentication
-} from './hosted-cli-auth-probe'
+import { getPreflightWslTarget, type PreflightRuntimeContext } from './preflight-runtime-target'
+import { assertWslDistroRunningForExec } from '../wsl/discovery/wsl-background-exec-gate'
 
 import { refreshAgentCommandSearchPath } from '../command-path/agent-detection-shell-path'
-import { isCliSelectionStale } from '../command-path/command-path-resolver'
 import { findRunnableLocalCommand, isCommandAvailable } from './preflight-command-exec'
-import {
-  _resetHostedCliOnlyCache,
-  readNativeAbsentHostedClisFromDefaultDistro,
-  WSL_PREFLIGHT_CACHE_TTL_MS
-} from './default-wsl-hosted-cli-preflight'
 import { invalidateWslGuestEnvironment } from '../wsl/execution/wsl-guest-environment'
 import { prunePreflightWslCache } from '../wsl/discovery/preflight-wsl-cache'
-import { assertWslDistroRunningForExec } from '../wsl/discovery/wsl-background-exec-gate'
 import {
   detectInstalledAgents,
   type InstalledAgentDetectionOptions
@@ -45,14 +25,12 @@ export {
   detectInstalledAgentsWithShellPathHydration
 } from './installed-agent-detection'
 
-import { rereadGitea, type LocalPreflightCache } from './local-preflight-cache'
-import type { PreflightStatus, ProviderCliStatus } from './preflight-status'
+import type { PreflightStatus } from './preflight-status'
 export type { PreflightStatus }
 
 const LOCAL_UNREADY_PREFLIGHT_TTL_MS = 30_000
+const WSL_PREFLIGHT_CACHE_TTL_MS = 30_000
 let cachedLocal: LocalPreflightCache | null = null
-// Statuses whose native probe found no CLI at all, as opposed to one that failed to run.
-const nativeAbsentClis = new WeakMap<PreflightStatus, Record<'gh' | 'glab', boolean>>()
 const MAX_WSL_PREFLIGHT_DISTRO_ENTRIES = 128
 const cachedByWslDistro = new Map<string, { result: PreflightStatus; expiresAt: number }>()
 const preflightInFlight = new Map<string, Promise<PreflightStatus>>()
@@ -61,6 +39,11 @@ const preflightInFlight = new Map<string, Promise<PreflightStatus>>()
 const latestPreflightRun = new Map<string, number>()
 let preflightRunCounter = 0
 let preflightCacheEpoch = 0
+
+type LocalPreflightCache = {
+  result: PreflightStatus
+  expiresAt: number
+}
 
 const LOCAL_PREFLIGHT_CACHE_KEY = 'local'
 
@@ -72,7 +55,6 @@ function preflightCacheKey(wslTarget: WslPreflightTarget | null): string {
 export function _resetPreflightCache(): void {
   cachedLocal = null
   cachedByWslDistro.clear()
-  _resetHostedCliOnlyCache()
   preflightInFlight.clear()
   latestPreflightRun.clear()
   // In-flight probes must not repopulate the cleared cache.
@@ -88,7 +70,7 @@ type CommandRuntime = {
 }
 
 async function detectCommandRuntime(
-  command: 'git' | 'gh' | 'glab',
+  command: 'git',
   context?: PreflightRuntimeContext
 ): Promise<CommandRuntime> {
   const wslTarget = getPreflightWslTarget(context)
@@ -98,7 +80,7 @@ async function detectCommandRuntime(
       : { installed: false }
   }
   // Pin auth to the copy that passed --version, so PATH cannot select the dead shim again.
-  const probe = await findRunnableLocalCommand(command, { terminationBarrier: command !== 'git' })
+  const probe = await findRunnableLocalCommand(command)
   return probe.status === 'available'
     ? { installed: true, binary: probe.binary }
     : { installed: false, absent: probe.status === 'absent' }
@@ -151,50 +133,11 @@ export async function refreshShellPathAndDetectAgents(
   }
 }
 
-async function readProviderCliStatus(
-  command: 'gh' | 'glab',
-  isAuthenticated: (probe: CommandRuntime) => ReturnType<typeof probeGhAuthentication>,
-  context: PreflightRuntimeContext | undefined,
-  previous: ProviderCliStatus | undefined
-): Promise<{ status: ProviderCliStatus; absent?: boolean }> {
-  // A refreshed PATH can invalidate the selected executable for a signed-in CLI.
-  if (previous?.authenticated && (process.platform === 'win32' || !isCliSelectionStale(command))) {
-    return { status: previous }
-  }
-  const probe = await detectCommandRuntime(command, context)
-  const auth = probe.installed && (await isAuthenticated(probe))
-  return {
-    status: {
-      installed: probe.installed,
-      ...(typeof auth === 'boolean' ? { authenticated: auth } : auth)
-    },
-    absent: probe.absent
-  }
-}
-
 export async function runPreflightCheck(
   force = false,
-  context?: PreflightRuntimeContext & { reuseWslHostedCli?: boolean }
+  context?: PreflightRuntimeContext
 ): Promise<PreflightStatus> {
-  const status = await readPreflightStatus(force, context)
-  const nativeAbsent = nativeAbsentClis.get(status)
-  if (!nativeAbsent || !isWindowsHostDefault(context)) {
-    return status
-  }
-  // A cwd-less hosted CLI call whose host copy is missing runs in the default distro; report that copy.
-  const distro = await defaultWslCliDistroAsync()
-  if (!distro) {
-    return status
-  }
-  const fullEntry = cachedByWslDistro.get(preflightCacheKey({ distro }))
-  const hosted = await readNativeAbsentHostedClisFromDefaultDistro(
-    status,
-    nativeAbsent,
-    distro,
-    force && !context?.reuseWslHostedCli,
-    fullEntry
-  )
-  return { ...status, ...hosted }
+  return await readPreflightStatus(force, context)
 }
 
 async function readPreflightStatus(
@@ -211,15 +154,9 @@ async function readPreflightStatus(
   )
 
   if (!force) {
-    if (wslTarget) {
-      const entry = cachedByWslDistro.get(cacheKey)
-      if (entry && entry.expiresAt > Date.now()) {
-        return entry.result
-      }
-    } else if (cachedLocal && cachedLocal.expiresAt > Date.now()) {
-      return cachedLocal.result.gitea?.loginShellPending
-        ? rereadGitea(cachedLocal)
-        : cachedLocal.result
+    const cached = wslTarget ? cachedByWslDistro.get(cacheKey) : cachedLocal
+    if (cached && cached.expiresAt > Date.now()) {
+      return cached.result
     }
     const inFlight = preflightInFlight.get(cacheKey)
     if (inFlight) {
@@ -231,8 +168,7 @@ async function readPreflightStatus(
   const epochAtStart = preflightCacheEpoch
   latestPreflightRun.set(cacheKey, runId)
 
-  const previousLocalStatus = !force && !wslTarget ? cachedLocal?.result : undefined
-  const run = executePreflightCheck(force, context, wslTarget, previousLocalStatus)
+  const run = executePreflightCheck(force, context, wslTarget)
   preflightInFlight.set(cacheKey, run)
   try {
     const result = await run
@@ -252,14 +188,8 @@ async function readPreflightStatus(
           MAX_WSL_PREFLIGHT_DISTRO_ENTRIES
         )
       } else {
-        // Installation and sign-in can change outside Orca while the host stays up.
-        cachedLocal = {
-          result,
-          expiresAt:
-            result.gh.authenticated && result.glab?.authenticated
-              ? Infinity
-              : Date.now() + LOCAL_UNREADY_PREFLIGHT_TTL_MS
-        }
+        // Git installation can change outside Orca while the host stays up.
+        cachedLocal = { result, expiresAt: Date.now() + LOCAL_UNREADY_PREFLIGHT_TTL_MS }
       }
     }
     return result
@@ -274,57 +204,14 @@ async function readPreflightStatus(
 async function executePreflightCheck(
   force: boolean,
   context: PreflightRuntimeContext | undefined,
-  wslTarget: WslPreflightTarget | null,
-  previousLocalStatus: PreflightStatus | undefined
+  wslTarget: WslPreflightTarget | null
 ): Promise<PreflightStatus> {
   if (wslTarget) {
     // Mounts and polls must not start a stopped distro; window focus and retry clicks wake it.
     await assertWslDistroRunningForExec(wslTarget.distro)
   }
   // A CLI installer may have added its directory to the PATH since the last probe.
-  const retryUnavailableCli =
-    previousLocalStatus?.gh.installed === false || previousLocalStatus?.glab?.installed === false
-  await refreshAgentCommandSearchPath(force || (retryUnavailableCli && 'if-idle'), context)
-
-  if (force) {
-    // Refresh GitLab host discovery too, or self-hosted login stays invisible until relaunch.
-    _resetKnownHostsCache()
-  }
-
-  const previousGhAuthenticated = wslTarget
-    ? cachedByWslDistro.get(preflightCacheKey(wslTarget))?.result.gh.authenticated
-    : cachedLocal?.result.gh.authenticated
-
-  // Preserve unrelated integration results on an automatic retry.
-  const [git, gh, glab, bitbucket, azureDevOps, gitea] = await Promise.all([
-    previousLocalStatus?.git ?? detectCommandRuntime('git', context),
-    readProviderCliStatus(
-      'gh',
-      (probe) =>
-        probe.wslTarget
-          ? probeGhAuthentication(probe, previousGhAuthenticated)
-          : isGhAuthenticated(probe, previousGhAuthenticated),
-      context,
-      previousLocalStatus?.gh
-    ),
-    readProviderCliStatus('glab', isGlabAuthenticated, context, previousLocalStatus?.glab),
-    previousLocalStatus ? previousLocalStatus.bitbucket : getBitbucketAuthStatus(),
-    previousLocalStatus ? previousLocalStatus.azureDevOps : getAzureDevOpsAuthStatus(),
-    previousLocalStatus && !previousLocalStatus.gitea?.loginShellPending
-      ? previousLocalStatus.gitea
-      : getGiteaAuthStatus()
-  ])
-
-  const status = {
-    git: { installed: git.installed },
-    gh: gh.status,
-    glab: glab.status,
-    bitbucket,
-    azureDevOps,
-    gitea
-  }
-  if (gh.absent || glab.absent) {
-    nativeAbsentClis.set(status, { gh: gh.absent === true, glab: glab.absent === true })
-  }
-  return status
+  await refreshAgentCommandSearchPath(force, context)
+  const git = await detectCommandRuntime('git', context)
+  return { git: { installed: git.installed } }
 }

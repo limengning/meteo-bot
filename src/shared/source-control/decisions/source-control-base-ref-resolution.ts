@@ -1,6 +1,6 @@
 import { gitRefTargetsBranchName } from '../../git/remotes/git-remote-branch-name'
 import type { GitUpstreamStatus } from '../../git/status/git-status-types'
-import type { HostedReviewInfo } from '../hosted-review/hosted-review-contracts'
+import type { HostedReviewInfo } from '../../worktree/review-state-contracts'
 
 /** The branch's PR or MR, as far as choosing a base needs it. */
 export type SourceControlReviewBase = Pick<HostedReviewInfo, 'state' | 'baseRefName'>

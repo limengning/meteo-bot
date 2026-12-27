@@ -12,14 +12,14 @@ describe('findMatchingTabCreateMenuOptions', () => {
   it('matches a Turkish query typed with an uppercase dotted I', () => {
     const options: TabCreateMenuOption[] = [
       {
-        id: 'new-simulator',
-        kind: 'new-simulator',
-        label: 'Yeni Mobil Emülatör',
-        keywords: ['mobil', 'iphone']
+        id: 'new-browser',
+        kind: 'new-browser',
+        label: 'Yeni Tarayıcı',
+        keywords: ['mobil', 'web']
       }
     ]
-    expect(matchingIds('MOBİL', options)).toEqual(['new-simulator'])
-    expect(matchingIds('İPHONE', options)).toEqual(['new-simulator'])
+    expect(matchingIds('MOBİL', options)).toEqual(['new-browser'])
+    expect(matchingIds('WEB', options)).toEqual(['new-browser'])
   })
 
   it('recomposes the marks left on a dotted i once its dot is dropped', () => {

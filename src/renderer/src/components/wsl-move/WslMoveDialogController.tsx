@@ -6,7 +6,6 @@ import { useWslMoveDialogStore } from './wsl-move-dialog-store'
 import { collectWslMoveSleptPaneBindings } from './wsl-move-slept-pane-bindings'
 import { followWslMoveOrchestratorStatus } from './wsl-move-orchestrator-status'
 import { takeRecentWorkspaceSwitchWake } from '@/lib/workspace/activation/workspace-switch-user-act'
-import { findWorktreeById } from '@/store/github/refresh/worktree-refresh'
 import { findFolderWorkspaceOwner } from '@/lib/workspace/ownership/folder-workspace-runtime-owner'
 import { parseWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
 import { getWslDistroFromPath } from '@/runtime/hosts/preflight/local-preflight-context'
@@ -44,7 +43,7 @@ export default function WslMoveDialogController(): React.JSX.Element | null {
     if (scope?.type === 'folder') {
       return findFolderWorkspaceOwner(s, scope.folderWorkspaceId)?.folderPath ?? null
     }
-    return s.activeWorktreeId ? (findWorktreeById(s, s.activeWorktreeId)?.path ?? null) : null
+    return s.activeWorktreeId ? (s.getKnownWorktreeById(s.activeWorktreeId)?.path ?? null) : null
   })
   const activeWslDistro = activePath ? getWslDistroFromPath(activePath) : null
   const activeWorktreeId = useAppStoreKey('activeWorktreeId')

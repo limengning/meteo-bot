@@ -26,12 +26,6 @@ import { ptyApi } from './api/terminal/pty-bridge'
 import { feedbackApi } from './api/diagnostics/feedback-bridge'
 import { crashReportsApi } from './api/diagnostics/crash-reports-bridge'
 import { exportApi } from './api/document-preview/export-bridge'
-import { ghApi } from './api/github/gh-bridge'
-import { hostedReviewApi } from './api/hosted-review/hosted-review-bridge'
-import { glApi } from './api/gitlab/gitlab'
-import { bitbucketApi } from './api/hosted-review/bitbucket-bridge'
-import { linearApi } from './api/work-items/linear-bridge'
-import { jiraApi } from './api/work-items/jira-bridge'
 import { starNagApi } from './api/onboarding/star-nag-bridge'
 import { diagnosticsApi } from './api/diagnostics/diagnostics-bridge'
 import { agentCliAutoUpdateApi, settingsApi } from './api/preferences/settings-bridge'
@@ -57,7 +51,6 @@ import { shellApi } from './api/terminal/shell-bridge'
 import { botChangesApi } from './api/bot-changes-bridge'
 import { googleSetupApi } from './api/google-setup-bridge'
 import { oauthLoopbackApi } from './api/oauth-loopback-bridge'
-import { slackHandOffApi } from './api/slack-hand-off-bridge'
 import { sharedBotHostsApi } from './api/shared-bot-hosts-bridge'
 import { avatarGenerationApi } from './api/avatar-generation-bridge'
 import { skillsApi } from './api/skills/skills-bridge'
@@ -66,10 +59,8 @@ import { petWindowApi } from './api/pets/pet-window-bridge'
 import { appIconApi } from './api/window-ui/app-icon-bridge'
 import { browserPasswordsApi } from './api/browser/browser-passwords-bridge'
 import { browserApi } from './api/browser/browser-bridge'
-import { emulatorApi } from './api/emulator/emulator-bridge'
 import { hooksApi } from './api/agent-hooks/hooks-bridge'
 import { ephemeralVmApi } from './api/cloud-workspaces/ephemeral-vm-bridge'
-import { cacheApi } from './api/github/cache-bridge'
 import { sessionApi } from './api/workspaces/session-bridge'
 import { updaterApi } from './api/updater/updater-bridge'
 import { docPreviewApi } from './api/document-preview/doc-preview-bridge'
@@ -145,12 +136,6 @@ const api = {
   feedback: feedbackApi,
   crashReports: crashReportsApi,
   export: exportApi,
-  gh: ghApi,
-  hostedReview: hostedReviewApi,
-  gl: glApi,
-  bitbucket: bitbucketApi,
-  linear: linearApi,
-  jira: jiraApi,
   starNag: starNagApi,
   telemetryTrack: telemetryTrackApi,
   telemetrySetOptIn: telemetrySetOptInApi,
@@ -183,7 +168,6 @@ const api = {
   botChanges: botChangesApi,
   googleSetup: googleSetupApi,
   oauthLoopback: oauthLoopbackApi,
-  slackHandOff: slackHandOffApi,
   sharedBotHosts: sharedBotHostsApi,
   avatarGeneration: avatarGenerationApi,
   skills: skillsApi,
@@ -192,10 +176,8 @@ const api = {
   appIcon: appIconApi,
   browser: browserApi,
   browserPasswords: browserPasswordsApi,
-  emulator: emulatorApi,
   hooks: hooksApi,
   ephemeralVm: ephemeralVmApi,
-  cache: cacheApi,
   session: sessionApi,
   updater: updaterApi,
   docPreview: docPreviewApi,

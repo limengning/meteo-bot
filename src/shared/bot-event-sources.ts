@@ -3,15 +3,12 @@ import {
   AUTOMATION_EVENT_KINDS,
   hasAutomationSchedule,
   type AutomationEventSource,
-  isConnectorSource,
-  type AutomationEventTrigger,
-  type ConnectorEventSource
+  type AutomationEventTrigger
 } from './automation-event-triggers'
 import { isGoogleTrigger } from './automation-google-triggers'
 import type { Automation } from './automations/automation-definition'
 import type { Bot } from './bot-types'
 import { quotePosixDoubleQuotedUnlessPlain } from './shell/launch/shell-argument-quoting'
-import { CONNECTOR_SOURCE_NAMES } from './connectors/external-conversation-link'
 import {
   hostNotSignedIn,
   unknownHostSignInHint,
@@ -23,18 +20,12 @@ import {
 // cloudSignedOut: the bot's host isn't signed in to Orca Cloud (orcaCloudNeedsSignIn), so nothing
 // reaches it through Orca Cloud.
 export type BotConnectors = Pick<Bot, 'name'> &
-  Partial<Pick<Bot, 'slack' | 'github' | 'linear' | 'google'>> & {
+  Partial<Pick<Bot, 'google'>> & {
     webhooks?: boolean
     cloudSignedOut?: boolean
     /** Its host is a headless Orca server by this name, whose signed-out copy names it; null on a
      *  computer with Orca's window; absent from an older host, which didn't say. */
     signInServer?: string | null
-    /** Its host's Orca Cloud sends GitHub's newer events and label= (`triggers.github2`). */
-    githubEvents2?: boolean
-    /** Its host's Orca Cloud sends github.workflow_finished (`triggers.workflows`). */
-    githubWorkflows?: boolean
-    /** Its host's Orca Cloud sends github.ci_finished (`triggers.ci_finished`). */
-    githubCiFinished?: boolean
   }
 
 type EventRule = Pick<AutomationEventTrigger, 'source' | 'event'>
@@ -44,9 +35,6 @@ const WEBHOOKS_OFF = "Orca Cloud doesn't support webhooks yet"
 /** The sources whose events can start this bot's automations. */
 export function botEventSources(bot: BotConnectors): AutomationEventSource[] {
   const connected: Record<AutomationEventSource, unknown> = {
-    slack: bot.slack,
-    github: bot.github,
-    linear: bot.linear,
     webhook: bot.webhooks === true,
     // Google events come from this host's own sign-in, once the owner turns Google on for the bot.
     gmail: bot.google === true,
@@ -73,38 +61,16 @@ export function unheardEventTriggers<Rule extends EventRule>(
 const googleOff = (bot: BotConnectors) =>
   `Google is off for ${bot.name}; its owner can turn it on with \`orca google bot ${quotePosixDoubleQuotedUnlessPlain(bot.name)} --on\``
 
-// "Slack", "Slack or GitHub", "Slack, GitHub or Linear".
-function connectorNames(
-  sources: readonly ConnectorEventSource[],
-  conjunction: 'or' | 'and'
-): string {
-  const names = [...new Set(sources.map((source) => CONNECTOR_SOURCE_NAMES[source]))]
-  return names.length > 1
-    ? `${names.slice(0, -1).join(', ')} ${conjunction} ${names.at(-1)}`
-    : (names[0] ?? '')
-}
-
-/** The rules whose events come through Orca Cloud: Slack, GitHub, Linear and webhooks. */
+/** The rules whose events come through Orca Cloud: webhooks. */
 export function cloudEventRules<Rule extends EventRule>(triggers: readonly Rule[]): Rule[] {
-  return triggers.filter(({ source }) => isConnectorSource(source) || source === 'webhook')
-}
-
-// "Slack events", "Slack and GitHub events", "webhooks", "Slack events and webhooks".
-function cloudEventNames(rules: readonly EventRule[]): string {
-  const connectors = rules.map(({ source }) => source).filter(isConnectorSource)
-  const names = [
-    ...(connectors.length > 0 ? [`${connectorNames(connectors, 'and')} events`] : []),
-    ...(rules.some(({ source }) => source === 'webhook') ? ['webhooks'] : [])
-  ]
-  return names.join(' and ')
+  return triggers.filter(({ source }) => source === 'webhook')
 }
 
 function signedOutRefusal(bot: BotConnectors, rules: readonly EventRule[]): string {
-  const offer = rules[0].source === 'webhook' ? 'webhook' : rules[0].source
   return withServerSignInSteps(
     [
       `${hostNotSignedIn(bot.signInServer)}, and ${cloudEventNames(rules)} reach ${bot.name} through Orca Cloud, so nothing was saved.`,
-      `Run \`orca bot connectors --offer ${offer}\` to show your owner a Sign in line in this chat, then save it again once they say they're signed in.`,
+      `Run \`orca bot connectors --offer webhook\` to show your owner a Sign in line in this chat, then save it again once they say they're signed in.`,
       unknownHostSignInHint(bot.signInServer)
     ]
       .filter(Boolean)
@@ -115,11 +81,24 @@ function signedOutRefusal(bot: BotConnectors, rules: readonly EventRule[]): stri
   )
 }
 
+// "webhooks", "webhooks and Gmail events".
+function cloudEventNames(rules: readonly EventRule[]): string {
+  const names = [
+    ...(rules.some(({ source }) => source === 'webhook') ? ['webhooks'] : []),
+    ...((['gmail', 'calendar'] as const).some((source) =>
+      rules.some(({ source: ruleSource }) => ruleSource === source)
+    )
+      ? ['Google events']
+      : [])
+  ]
+  return names.join(' and ')
+}
+
 /** `trigger-options`' line for a bot whose host isn't signed in to Orca Cloud. */
 export function signedOutTriggerOptionsNote(bot: BotConnectors): string {
   return withServerSignInSteps(
     [
-      `${hostNotSignedIn(bot.signInServer)}, and Slack, GitHub, Linear and webhook events reach ${bot.name} through Orca Cloud: before saving one, run \`orca bot connectors --offer <source>\` so your owner sees a Sign in line in this chat, and save it once they say they're signed in.`,
+      `${hostNotSignedIn(bot.signInServer)}, and webhook events reach ${bot.name} through Orca Cloud: before saving one, run \`orca bot connectors --offer webhook\` so your owner sees a Sign in line in this chat, and save it once they say they're signed in.`,
       // An older host doesn't say whether it is a headless server: keep its terminal sign-in in view.
       unknownHostSignInHint(bot.signInServer)
     ]
@@ -153,24 +132,7 @@ export function botEventTriggerRefusal(
     const events = [...new Set(google.map(({ source, event }) => `${source}.${event}`))]
     return `${googleOff(bot)}. Until then ${events.join(', ')} would never start it.`
   }
-  const events = [
-    ...new Set(
-      unheard
-        .filter(({ source }) => isConnectorSource(source))
-        .map(({ source, event }) => `${source}.${event}`)
-    )
-  ]
-  const heard = botEventSources(bot).filter(isConnectorSource)
-  return [
-    `${bot.name} has no ${connectorNames(
-      unheard.map(({ source }) => source).filter(isConnectorSource),
-      'or'
-    )} connector, so ${events.join(', ')} would never start it.`,
-    heard.length > 0
-      ? `It can start on ${connectorNames(heard, 'and')} events, on a schedule, or once at a time (\`--once --by\`); \`orca automations trigger-options --bot ${quotePosixDoubleQuotedUnlessPlain(bot.name)}\` lists them.`
-      : 'It has no connectors, so it can start only on a schedule or once at a time (`--once --by`).',
-    "Its owner can add a connector in the bot's settings."
-  ].join(' ')
+  return `It can start on a schedule or once at a time (\`--once --by\`); \`orca automations trigger-options --bot ${quotePosixDoubleQuotedUnlessPlain(bot.name)}\` lists them.`
 }
 
 /** Why a saved rule never fires, for a listing; null when it can. */
@@ -181,17 +143,8 @@ export function wontFireNote(bot: BotConnectors, triggers: readonly EventRule[])
   }
   // Only a host that says its cloud stopped taking webhooks; an older one doesn't say.
   const unheard = unheardEventTriggers({ ...bot, webhooks: bot.webhooks ?? true }, triggers)
-  const connectors = unheard.filter(({ source }) => isConnectorSource(source))
   const google = unheard.filter(({ source }) => isGoogleTrigger({ source }))
   const reasons = [
-    ...(connectors.length > 0
-      ? [
-          `${bot.name} has no ${connectorNames(
-            connectors.map(({ source }) => source).filter(isConnectorSource),
-            'or'
-          )} connector (${connectors.map(({ source, event }) => `${source}.${event}`).join(', ')})`
-        ]
-      : []),
     ...(google.length > 0
       ? [
           `Google is off for ${bot.name} (${google.map(({ source, event }) => `${source}.${event}`).join(', ')})`

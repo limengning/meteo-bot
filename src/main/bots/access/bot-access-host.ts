@@ -9,10 +9,7 @@ import type {
   BotAccessRedeemOutcome,
   ConnectorAccessRequest
 } from '../../../shared/connector-bot-access-contract'
-import {
-  BOT_SLACK_DESKTOP_ERRORS,
-  type BotSlackResult
-} from '../../../shared/connector-bot-slack-contract'
+import type { CloudAnswerResult } from '../../../shared/connector-cloud-answer-result'
 import type { BotUpdateParams } from '../../../shared/rpc-contract/bots-params'
 import { withBotsCloudClient } from '../../connector-cloud/bots-cloud-client'
 import type { ConnectorCloud } from '../../connector-cloud/connector-cloud'
@@ -59,7 +56,7 @@ export const BOT_ACCESS_HOST_ERRORS = {
  */
 export async function listHostAccessRequests(
   deps: BotAccessHostDeps
-): Promise<BotSlackResult<ConnectorAccessRequest[]>> {
+): Promise<CloudAnswerResult<ConnectorAccessRequest[]>> {
   const listed = await readHostAccessRequests(deps)
   if (!listed.ok) {
     return listed
@@ -78,7 +75,7 @@ export async function listHostAccessRequests(
 async function readHostAccessRequests(
   deps: BotAccessHostDeps
 ): Promise<
-  BotSlackResult<{ waiting: ConnectorAccessRequest[]; granted: ConnectorAccessRequest[] }>
+  CloudAnswerResult<{ waiting: ConnectorAccessRequest[]; granted: ConnectorAccessRequest[] }>
 > {
   const listed = await withBotsCloudClient(deps.cloud(), (client) => client.accessRequests())
   if (!listed.ok) {
@@ -104,7 +101,7 @@ export async function decideHostAccessRequest(
   deps: BotAccessHostDeps,
   input: { requestId: string; decision: BotAccessDecision },
   deviceId: string | null
-): Promise<BotSlackResult<undefined>> {
+): Promise<CloudAnswerResult<undefined>> {
   // Re-read, so a client can only answer a request the account is still waiting on, for a bot on this host.
   const listed = await readHostAccessRequests(deps)
   if (!listed.ok) {
@@ -160,7 +157,7 @@ async function addGrantedMember(
   request: ConnectorAccessRequest,
   deviceId: string | null,
   trigger: 'decided' | 'recovered' = 'decided'
-): Promise<BotSlackResult<undefined>> {
+): Promise<CloudAnswerResult<undefined>> {
   const added = await saveGrantedMember(deps, request)
   console.info('[bots] access request member added', {
     botId: request.botId,
@@ -221,7 +218,7 @@ export async function redeemHostAccessRequest(
       return { kind: 'not-here' }
     case 'expired':
       return { kind: 'expired' }
-    case BOT_SLACK_DESKTOP_ERRORS.signedOut:
+    case 'signed_out':
       return { kind: 'unsupported' }
     default:
       return { kind: 'failed' }

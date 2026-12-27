@@ -51,8 +51,6 @@ export function useOnboardingFlow(
   const preflightStatusChecked = useAppStoreKey('preflightStatusChecked')
   const preflightStatusLoading = useAppStoreKey('preflightStatusLoading')
   const refreshPreflightStatus = appStoreActions.refreshPreflightStatus
-  const linearStatus = useAppStoreKey('linearStatus')
-  const linearStatusChecked = useAppStoreKey('linearStatusChecked')
   // Why: renderToStaticMarkup uses Zustand's initial snapshot; the sync read keeps tests and the first client render aligned.
   const effectivePreflightStatus = preflightStatus ?? useAppStore.getState().preflightStatus
 
@@ -224,8 +222,6 @@ export function useOnboardingFlow(
     paintedThemeRef,
     preflightStatus,
     preflightStatusLoading,
-    linearStatus,
-    linearStatusChecked,
     waitingForSettings
   })
 

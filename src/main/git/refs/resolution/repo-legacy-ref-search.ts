@@ -7,7 +7,7 @@ import {
 } from '../../../../shared/git/refs/repo-search-limits'
 import { getRefSearchTokens } from '../../../../shared/git/refs/ref-search-tokens'
 import { isSafeGitRefName } from '../../../../shared/git/status/git-status-upstream-ref'
-import { isRemoteHeadRef } from '../../../../shared/source-control/hosted-review/hosted-review-refs'
+import { isRemoteHeadRef } from '../../../../shared/git/remotes/remote-head-ref'
 import { runSearchBaseRefsGit } from './repo-ref-search-command'
 
 import { gitExecOptions, type LocalGitExecOptions } from './repo-default-base-ref'

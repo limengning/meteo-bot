@@ -13,7 +13,7 @@ import type { SourceControlOperationTarget } from '../listing/operation-target'
 import type { SourceControlFileListing } from '../listing/use-file-listing'
 import type { SourceControlStoreActions } from '../listing/use-store-actions'
 import type { SourceControlWorktreeContext } from '../listing/use-worktree-context'
-import type { SourceControlLinkedReviews } from '../review/use-linked-reviews'
+import type { GitPushTarget } from '../../../../../../shared/worktree/types'
 import type { SourceControlWorktreeOperationState } from '../panel/use-worktree-operation-state'
 import { refreshSourceControlAfterRemoteAction, resolveRemoteActionError } from './remote-refresh'
 import { orcaRebaseMarkerFromResult } from './orca-rebase-marker'
@@ -78,7 +78,7 @@ export function useSourceControlRemoteActionRunner({
   refreshActiveGitStatusAfterMutation: SourceControlStatusRefresh['refreshActiveGitStatusAfterMutation']
   refreshBranchCompareRef: React.RefObject<() => Promise<void>>
   refreshGitHistoryRef: React.RefObject<() => Promise<void>>
-  reviewPushTarget: SourceControlLinkedReviews['reviewPushTarget']
+  reviewPushTarget: GitPushTarget | null
   syncBranch: SourceControlStoreActions['syncBranch']
   worktreePath: string | null
 }) {
@@ -101,7 +101,7 @@ export function useSourceControlRemoteActionRunner({
               worktreeId: activeWorktreeId,
               worktreePath,
               connectionId: sourceControlConnectionId(scope, activeWorktreeId),
-              pushTarget: reviewPushTarget
+              pushTarget: reviewPushTarget ?? undefined
             }
           : null)
       if (!target) {

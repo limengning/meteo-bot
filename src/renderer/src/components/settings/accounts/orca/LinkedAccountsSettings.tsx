@@ -8,8 +8,6 @@ import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrom
 import { connectorTripErrorMessage } from '@/components/bots/connectors/connector-trip-copy'
 import { connectorLinksCalls } from '@/lib/bot-connector-host-calls'
 import { refreshBotDiscord, useBotDiscord } from '@/lib/bot-discord-state'
-import { refreshBotGitHub } from '@/lib/bot-github-state'
-import { refreshBotLinear } from '@/lib/bot-linear-state'
 import {
   cancelConnectorConnect,
   startConnectorConnect,
@@ -17,7 +15,6 @@ import {
 } from '@/lib/connector-connect-state'
 import { refreshConnectorLinks, useConnectorLinks } from '@/lib/connector-links-state'
 import { BOT_DISCORD_OFF } from '../../../../../../shared/connector-bot-discord-contract'
-import { BOT_SLACK_SIGN_IN_OFF } from '../../../../../../shared/connector-bot-slack-contract'
 import {
   LOCAL_EXECUTION_HOST_ID,
   type ExecutionHostId
@@ -52,16 +49,7 @@ function linksErrorMessage(code: string, hostName: string | null): string {
 
 /** A link or unlink changes what the source's own settings show too. */
 function refreshSource(hostId: ExecutionHostId, source: ConnectorLinkSource): Promise<unknown> {
-  if (source === 'linear') {
-    return refreshBotLinear(hostId)
-  }
-  if (source === 'github') {
-    return refreshBotGitHub(hostId)
-  }
-  if (source === 'discord') {
-    return refreshBotDiscord(hostId)
-  }
-  return Promise.resolve()
+  return source === 'discord' ? refreshBotDiscord(hostId) : Promise.resolve()
 }
 
 function useTrip(
@@ -80,8 +68,8 @@ function useTrip(
   return {
     waiting: false,
     error: connectorTripErrorMessage(source, view.error, hostName),
-    // A cloud from before Sign in with Slack or with Discord off: no Link to offer.
-    canLink: view.error !== BOT_SLACK_SIGN_IN_OFF && view.error !== BOT_DISCORD_OFF
+    // A cloud with Discord off: no Link to offer.
+    canLink: view.error !== BOT_DISCORD_OFF
   }
 }
 
@@ -109,12 +97,9 @@ function LinkedAccountsSection({
   const discordLinkAllowed = discordView.status === 'ready'
   const rawDiscordTrip = useTrip(hostId, 'discord', hostName)
   const trips = {
-    slack: useTrip(hostId, 'slack', hostName),
-    github: useTrip(hostId, 'github', hostName),
-    linear: useTrip(hostId, 'linear', hostName),
     discord:
       rawDiscordTrip && !discordLinkAllowed ? { ...rawDiscordTrip, canLink: false } : rawDiscordTrip
-  } satisfies Record<ConnectorLinkSource, LinkedAccountsTrip>
+  }
 
   if (view.status === 'off' || view.status === 'loading') {
     return null
@@ -136,13 +121,20 @@ function LinkedAccountsSection({
 
   // A second account of a service lets the person pick another one there.
   const link = (source: ConnectorLinkSource): void => {
+    if (source !== 'discord') {
+      return
+    }
     const another = view.links.some((entry) => entry.source === source)
     void startConnectorConnect(hostId, source, {
       switchAccount: another,
       ...(hostId !== LOCAL_EXECUTION_HOST_ID ? { destination: 'regular' } : {})
     })
   }
-  const cancel = (source: ConnectorLinkSource): void => cancelConnectorConnect(hostId, source)
+  const cancel = (source: ConnectorLinkSource): void => {
+    if (source === 'discord') {
+      cancelConnectorConnect(hostId, source)
+    }
+  }
   // The list confirms in place before it asks to unlink.
   const unlink = async (entry: ConnectorLink): Promise<void> => {
     const result = await connectorLinksCalls(hostId).unlink({

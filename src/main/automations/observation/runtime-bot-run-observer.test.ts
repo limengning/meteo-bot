@@ -56,7 +56,7 @@ describe('observeRuntimeAutomationChatRun mid-turn restart delivery', () => {
       prompt: 'Summarize today.',
       enabled: true,
       dtstart: 1_000,
-      bot: { botId: BOT.id, runsIn: 'new', resultsTo: { linearIssue: 'ENG-7' } }
+      bot: { botId: BOT.id, runsIn: 'new', resultsTo: 'chat' }
     })
     const messageId = automationRunOperationId(run, 'run-message')
     let turnState: 'running' | 'completed' = 'running'

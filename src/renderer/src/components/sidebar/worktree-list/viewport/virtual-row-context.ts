@@ -144,8 +144,6 @@ export function buildWorktreeVirtualRowContext(args: BuildArgs): WorktreeVirtual
       repoMap: props.repoMap,
       worktreeMap: props.worktreeMap,
       childrenByParentIdentity: props.childrenByParentIdentity,
-      prCache: props.prCache,
-      hostedReviewCache: props.hostedReviewCache,
       getCachedFolderWorkspacePathStatus: args.getCachedFolderWorkspacePathStatus,
       onSelectionGesture: props.onSelectionGesture,
       onContextMenuSelect: props.onContextMenuSelect,

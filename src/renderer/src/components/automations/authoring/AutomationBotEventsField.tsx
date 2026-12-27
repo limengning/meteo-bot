@@ -3,47 +3,27 @@ import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import {
-  isConnectorTrigger,
   isWebhookTrigger,
   type AutomationEventTrigger
 } from '../../../../../shared/automation-event-triggers'
 import { isGoogleTrigger } from '../../../../../shared/automation-google-triggers'
 import { eventLabel } from '../../bots/automations/bot-automation-when'
-import {
-  googleTriggerPhrases,
-  exceptPhrase,
-  peoplePhrase,
-  placesPhrase,
-  projectPhrase,
-  subjectPhrase
-} from '../../bots/automations/bot-automation-event-places'
+import { googleTriggerPhrases } from '../../bots/automations/bot-automation-event-places'
 import { AUTOMATION_EDITOR_SECTION_LABEL_CLASS, Field } from '../automation-page-parts'
 
-/** "On a Slack message · in a thread in #orca · from Nora · containing “deploy”": one event, by name. */
+/** "Before a meeting starts · containing “deploy”": one event, by name. */
 export function eventTriggerLine(trigger: AutomationEventTrigger): string {
-  const rule = isConnectorTrigger(trigger) ? trigger : null
   const webhook = isWebhookTrigger(trigger) ? trigger : null
-  const contains = rule?.textContains ?? webhook?.textContains
+  const contains = webhook?.textContains
   return [
     eventLabel(trigger),
-    ...(rule
-      ? [
-          placesPhrase(rule),
-          projectPhrase(rule),
-          subjectPhrase(rule),
-          peoplePhrase(rule),
-          exceptPhrase(rule)
-        ].flatMap((part) => part ?? [])
-      : webhook?.subject
-        ? [
-            translate('automations.botEvents.subject', 'on {{subject}}', {
-              subject: webhook.subject
-            })
-          ]
-        : []),
     ...(isGoogleTrigger(trigger) ? googleTriggerPhrases(trigger) : []),
-    ...(rule?.onOwnerMessage
-      ? [translate('automations.botEvents.onOwnerMessage', 'on your messages')]
+    ...(webhook?.subject
+      ? [
+          translate('automations.botEvents.subject', 'on {{subject}}', {
+            subject: webhook.subject
+          })
+        ]
       : []),
     ...(contains
       ? [

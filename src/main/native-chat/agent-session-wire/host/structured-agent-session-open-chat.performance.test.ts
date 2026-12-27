@@ -11,8 +11,6 @@ import * as homes from '../../../codex/configuration/homes/codex-home-paths'
 import { CODEX_STRUCTURED_AGENT } from '../../../codex/structured/launch/codex-structured-agent-definition'
 import { CodexStructuredSessionAdapter } from '../../../codex/structured/session-lifecycle/codex-structured-session-adapter'
 import * as foreignReads from '../../../foreign-sqlite-readers/foreign-sqlite-reader-spawn'
-// Preload lazy import in structured-agent-session-conversation-open so module load is not counted as fs I/O.
-import '../../../github/pr-watch/pr-event-delivery'
 import { JournalSqlReaderPool } from '../../agent-session-journal/journal-sql-reader-pool'
 import {
   closeTestAgentSessionDatabase,

@@ -7,7 +7,6 @@ import { resolveRepoExecutionHostPlatform } from '@/runtime/hosts/platform/execu
 import type { ExecutionHostPlatformFact } from '@/runtime/hosts/platform/execution-host-platform-fact'
 import type { AppState } from '@/store/types'
 import type { RuntimeStatuses } from '@/store/slices/runtime-status/views/runtime-status-owner'
-import { resolveQuickCreateLinkedWorkItemPrompt } from '@/lib/work-items/linked-work-item-context'
 import {
   buildAgentDraftLaunchPlan,
   buildAgentStartupPlan,
@@ -40,8 +39,8 @@ export function resolveFolderWorkspaceLaunchDraft(
   linkedWorkItem: LinkedWorkItemSummary,
   note: string
 ): string | null {
-  const { prompt, draftPrompt } = resolveQuickCreateLinkedWorkItemPrompt(linkedWorkItem, note)
-  return (draftPrompt ?? prompt.trim()) || null
+  const linkedUrl = linkedWorkItem.url?.trim() || null
+  return [note.trim(), linkedUrl].filter(Boolean).join('\n\n') || null
 }
 
 export function buildFolderWorkspaceLinkedStartupPlan(args: {

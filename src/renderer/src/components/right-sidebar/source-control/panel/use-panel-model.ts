@@ -1,18 +1,10 @@
-import { useCallback } from 'react'
-import { openGitHubPRLinkModal } from '../../hosted-review/provider-actions/github-pr-link-modal'
-import { useGitHistoryCommitActions } from '../sync/use-git-history-commit-actions'
-import { useSourceControlCommitFlows } from '../commit/use-commit-flows'
-import { useSourceControlDiscardConfirmation } from '../commit/use-discard-confirmation'
-import { useSourceControlEntryMutations } from '../commit/use-entry-mutations'
-import { useSourceControlNoteOpening } from '../notes/use-note-opening'
-import { useSourceControlActionDispatch } from '../review/use-action-dispatch'
-import { useSourceControlActionModel } from '../review/use-action-model'
-import { useSourceControlCreatePrIntentFlows } from '../review/use-create-pr-intent-flows'
-import { useSourceControlReviewFlows } from '../review/use-review-flows'
-import { useSourceControlUpstreamStatusFetch } from '../sync/use-upstream-status-fetch'
-import { useRebaseAutoStashProbe } from '../sync/use-rebase-auto-stash-probe'
-import { useOrcaRebaseMarker } from '../sync/use-orca-rebase-marker'
-import { checksPanelDivergedTwins } from '../../checks-panel/presentation/checks-panel-empty-state'
+import { useCallback, useMemo } from 'react'
+import { isStageableStatusEntry } from '../../../../../../shared/source-control/listing/source-control-discard-all-sequence'
+import { resolveDropdownItems } from './source-control-dropdown-items'
+import type { SourceControlRebaseModel } from './base-rebase-state'
+import { resolveCommitAreaPrimaryAction } from '@/lib/source-control/actions/source-control-primary-action'
+import type { DropdownActionKind } from '../../../../../../shared/source-control/dropdown/source-control-dropdown-item-types'
+import { orcaRebaseMarkerMatchesCollisionHead } from '../sync/orca-rebase-marker'
 import { hasUpstreamPatchIdCollision } from '../../../../../../shared/git/remotes/git-upstream-status'
 import type {
   GitConflictOperation,
@@ -21,9 +13,19 @@ import type {
 import type { GitPushTarget } from '../../../../../../shared/worktree/types'
 import type { DivergedTwinsNextStep } from '../../../../../../shared/source-control/decisions/source-control-primary-action-decision-types'
 import type { OrcaRebaseMarker } from './worktree-operation-store'
+import { handleSourceControlCommitShortcut } from '../commit/commit-shortcut'
 import { resolveSourceControlRebaseModel } from './base-rebase-state'
 import { useSourceControlPanelFoundation } from './use-panel-foundation'
 import { useChangeScopeSync } from './use-change-scope-sync'
+import { useGitHistoryCommitActions } from '../sync/use-git-history-commit-actions'
+import { useSourceControlCommitFlows } from '../commit/use-commit-flows'
+import { useSourceControlNoteOpening } from '../notes/use-note-opening'
+import { useSourceControlEntryMutations } from '../commit/use-entry-mutations'
+import { useSourceControlDiscardConfirmation } from '../commit/use-discard-confirmation'
+import { useRebaseAutoStashProbe } from '../sync/use-rebase-auto-stash-probe'
+import { useSourceControlUpstreamStatusFetch } from '../sync/use-upstream-status-fetch'
+import { useOrcaRebaseMarker } from '../sync/use-orca-rebase-marker'
+import type React from 'react'
 
 /** Whitespace twins: Pull merges both; a paused merge or rebase owns the panel instead. */
 export function resolveDivergedTwinsNextStep(args: {
@@ -50,10 +52,14 @@ function resolveTwinsStep(
   if (args.conflictOperation !== 'unknown' || !hasUpstreamPatchIdCollision(args.remoteStatus)) {
     return undefined
   }
-  // Same rule as Checks: Force Push alone only after Orca's own rebase, when it lands on the upstream.
+  // Same rule as the panel's Sync: Force Push alone only after Orca's own rebase, when it lands on the upstream.
+  const pushesToUpstream = args.pushTarget
+    ? `${args.pushTarget.remoteName}/${args.pushTarget.branchName}` ===
+      args.remoteStatus?.upstreamName
+    : args.remoteStatus?.pushesToUpstream === true
   const forcePushResolves =
-    checksPanelDivergedTwins(args.remoteStatus, args.orcaRebase, args.branchName, args.pushTarget)
-      ?.action === 'force_push' &&
+    pushesToUpstream &&
+    orcaRebaseMarkerMatchesCollisionHead(args.orcaRebase, args.branchName, args.remoteStatus) &&
     // Status can observe a reset before the upstream probe catches up.
     (!args.statusHead || args.statusHead === args.orcaRebase?.headOid)
   return forcePushResolves ? 'force_push' : 'pull'
@@ -62,20 +68,12 @@ function resolveTwinsStep(
 export function useSourceControlPanelModel() {
   const foundation = useSourceControlPanelFoundation()
   const commitFlows = useSourceControlCommitFlows(foundation)
-  const reviewFlows = useSourceControlReviewFlows(foundation)
-  const createPrIntentFlows = useSourceControlCreatePrIntentFlows(
-    foundation,
-    commitFlows,
-    reviewFlows
-  )
   const {
-    activeRepoTarget,
     activeWorktree,
     activeWorktreeId,
     branchEntries,
     branchName,
     branchSummary,
-    canUseHostedReviewPushTarget,
     hasCommitMessage,
     compareBaseRef,
     conflictOperation,
@@ -85,25 +83,15 @@ export function useSourceControlPanelModel() {
     grouped,
     handleOpenDiff,
     handleStageAllPrimary,
-    hostedReview,
-    hostedReviewCreateCopy,
-    hostedReviewCreation,
-    hostedReviewCreationForHeader,
-    hostedReviewStateForActions,
     inFlightRemoteOpKind,
     isRemoteOperationInAnotherWorktree,
     isAbortingOperation,
     isBranchVisible,
     isCommitting,
-    isCreatePrIntentInFlight,
-    isCreatingPr,
     isExecutingBulk,
     bulkOperation,
     isFolder,
-    isHostedReviewCreationLoading,
-    isHostedReviewStateLoading,
     isRemoteOperationActive,
-    openModal,
     openCommittedDiff,
     refreshActiveGitStatusAfterMutation,
     remoteStatus,
@@ -111,10 +99,8 @@ export function useSourceControlPanelModel() {
     rebaseStopInspectFailure,
     activeGitStatusHead,
     rebaseAutoStash,
-    remoteStatusForActions,
     resolveSplitTargetGroupId,
     sourceControlRef,
-    suppressedGitHubPRState,
     unresolvedConflicts,
     worktreePath
   } = foundation
@@ -127,10 +113,10 @@ export function useSourceControlPanelModel() {
   const { nextStep: divergedTwinsNextStep, suppressPullAfterRebase } = resolveDivergedTwinsNextStep(
     {
       conflictOperation,
-      remoteStatus: remoteStatusForActions,
+      remoteStatus,
       orcaRebase: foundation.orcaRebase,
       branchName,
-      pushTarget: foundation.reviewPushTarget,
+      pushTarget: activeWorktree?.pushTarget,
       statusHead: activeGitStatusHead,
       orcaRebaseApplies
     }
@@ -143,7 +129,6 @@ export function useSourceControlPanelModel() {
     runCompoundCommitAction,
     runRemoteAction
   } = commitFlows
-  const { handleCreatePullRequest, prGenerating } = reviewFlows
 
   const rebaseModel = resolveSourceControlRebaseModel({
     summary: branchSummary,
@@ -156,81 +141,195 @@ export function useSourceControlPanelModel() {
     rebaseStop,
     rebaseStopInspectFailure,
     statusHead: activeGitStatusHead,
-    isBusy:
-      isCommitting ||
-      isRemoteOperationActive ||
-      isAbortingOperation ||
-      prGenerating ||
-      isCreatingPr ||
-      isCreatePrIntentInFlight
+    isBusy: isCommitting || isRemoteOperationActive || isAbortingOperation
   })
-  const actionModel = useSourceControlActionModel({
-    grouped,
-    hasCommitMessage,
-    unresolvedConflictCount: unresolvedConflicts.length,
-    isCommitting,
-    isRemoteOperationActive,
-    isAbortingOperation,
-    remoteStatusForActions,
-    hostedReviewStateForActions,
-    isHostedReviewStateLoading,
-    inFlightRemoteOpKind,
-    isRemoteOperationInAnotherWorktree,
-    hostedReviewCreation,
-    branchSummary,
-    branchName,
-    canUseHostedReviewPushTarget,
-    isCreatePrIntentInFlight,
-    remoteStatus,
-    hostedReviewState: hostedReview?.state ?? null,
-    hostedReviewCreationForHeader,
-    isHostedReviewCreationLoading,
-    prGenerating,
-    isCreatingPr,
-    hostedReviewReviewLabel: hostedReviewCreateCopy.reviewLabel,
-    hasSuppressedGitHubPRState: suppressedGitHubPRState !== null,
-    conflictOperation,
-    rebaseMenu: rebaseModel,
-    suppressPullAfterRebase,
-    divergedTwinsNextStep
-  })
-  const handleRelinkSuppressedGitHubPR = useCallback(() => {
-    if (!activeWorktree || !activeWorktreeId || suppressedGitHubPRState?.status !== 'matched') {
-      return
+
+  const hasUnstagedChanges = grouped.unstaged.length > 0 || grouped.untracked.length > 0
+  const hasStageableChanges = useMemo(
+    () =>
+      grouped.unstaged.some(isStageableStatusEntry) ||
+      grouped.untracked.some(isStageableStatusEntry),
+    [grouped.unstaged, grouped.untracked]
+  )
+  const hasPartiallyStagedChanges = useMemo(() => {
+    if (grouped.staged.length === 0 || grouped.unstaged.length === 0) {
+      return false
     }
-    openGitHubPRLinkModal({
-      openModal,
-      worktree: activeWorktree,
-      worktreeId: activeWorktreeId,
-      currentPR: suppressedGitHubPRState.number
-    })
-  }, [activeWorktree, activeWorktreeId, openModal, suppressedGitHubPRState])
-  const actionDispatch = useSourceControlActionDispatch({
-    createPrHeaderAction: actionModel.createPrHeaderAction,
-    handleAbortMerge,
-    handleAbortRebase,
-    handleCommit,
-    handleContinueRebase,
-    handleCreatePullRequest,
-    handleStageAllPrimary,
-    hostedReviewCreation: actionModel.createReviewEligibility,
-    isCreatePrIntentInFlight,
-    isCreatingPr,
-    primaryAction: actionModel.primaryAction,
-    prGenerating,
-    runCompoundCommitAction,
-    runCreatePrIntent: createPrIntentFlows.runCreatePrIntent,
-    runRemoteAction
-  })
+    const unstagedPaths = new Set(grouped.unstaged.map((entry) => entry.path))
+    return grouped.staged.some((entry) => unstagedPaths.has(entry.path))
+  }, [grouped.staged, grouped.unstaged])
+
+  const primaryAction = useMemo(
+    () =>
+      resolveCommitAreaPrimaryAction({
+        stagedCount: grouped.staged.length,
+        hasUnstagedChanges,
+        hasStageableChanges,
+        hasPartiallyStagedChanges,
+        hasMessage: hasCommitMessage,
+        hasUnresolvedConflicts: unresolvedConflicts.length > 0,
+        isCommitting,
+        isRemoteOperationActive: isRemoteOperationActive || isAbortingOperation,
+        upstreamStatus: remoteStatus,
+        inFlightRemoteOpKind,
+        isRemoteOperationInAnotherWorktree,
+        branchCommitsAhead:
+          branchSummary?.status === 'ready' ? (branchSummary.commitsAhead ?? 0) : undefined,
+        hasCurrentBranch: Boolean(branchName),
+        suppressPullAfterRebase,
+        divergedTwinsNextStep
+      }),
+    [
+      suppressPullAfterRebase,
+      divergedTwinsNextStep,
+      hasCommitMessage,
+      grouped.staged.length,
+      hasStageableChanges,
+      hasUnstagedChanges,
+      hasPartiallyStagedChanges,
+      isCommitting,
+      isAbortingOperation,
+      isRemoteOperationActive,
+      inFlightRemoteOpKind,
+      isRemoteOperationInAnotherWorktree,
+      branchSummary?.commitsAhead,
+      branchSummary?.status,
+      branchName,
+      remoteStatus,
+      unresolvedConflicts.length
+    ]
+  )
+
+  const { rebaseBaseRef, rebaseBehindCount, rebaseBlockedByDirtyTree, rebaseContinueState } =
+    rebaseMenuInputs(rebaseModel)
+  const dropdownItems = useMemo(
+    () =>
+      resolveDropdownItems({
+        stagedCount: grouped.staged.length,
+        hasUnstagedChanges,
+        hasStageableChanges,
+        hasPartiallyStagedChanges,
+        hasMessage: hasCommitMessage,
+        hasUnresolvedConflicts: unresolvedConflicts.length > 0,
+        isCommitting,
+        isRemoteOperationActive: isRemoteOperationActive || isAbortingOperation,
+        conflictOperation,
+        upstreamStatus: remoteStatus,
+        inFlightRemoteOpKind,
+        branchCommitsAhead:
+          branchSummary?.status === 'ready' ? (branchSummary.commitsAhead ?? 0) : undefined,
+        hasCurrentBranch: Boolean(branchName),
+        rebaseBaseRef,
+        rebaseBehindCount,
+        rebaseBlockedByDirtyTree,
+        rebaseContinueReady: rebaseContinueState === 'ready',
+        suppressPullAfterRebase,
+        divergedTwinsNextStep,
+        primaryActionKind: primaryAction.disabled ? undefined : primaryAction.kind,
+        primaryRequiresForceWithLease: primaryAction.requiresForceWithLease === true
+      }),
+    [
+      divergedTwinsNextStep,
+      primaryAction,
+      rebaseBehindCount,
+      rebaseContinueState,
+      rebaseBlockedByDirtyTree,
+      suppressPullAfterRebase,
+      hasCommitMessage,
+      grouped.staged.length,
+      hasStageableChanges,
+      hasUnstagedChanges,
+      hasPartiallyStagedChanges,
+      isCommitting,
+      conflictOperation,
+      isAbortingOperation,
+      isRemoteOperationActive,
+      inFlightRemoteOpKind,
+      branchSummary?.commitsAhead,
+      branchSummary?.status,
+      branchName,
+      rebaseBaseRef,
+      remoteStatus,
+      unresolvedConflicts.length
+    ]
+  )
+
+  const handleActionInvoke = useCallback(
+    (kind: DropdownActionKind): void => {
+      switch (kind) {
+        case 'commit':
+          void handleCommit()
+          return
+        case 'commit_push':
+          void runCompoundCommitAction('push')
+          return
+        case 'commit_sync':
+          void runCompoundCommitAction('sync')
+          return
+        case 'abort_merge':
+          void handleAbortMerge()
+          return
+        case 'abort_rebase':
+          void handleAbortRebase()
+          return
+        case 'continue_rebase':
+          void handleContinueRebase()
+          return
+        case 'push':
+        case 'force_push':
+        case 'pull':
+        case 'fast_forward':
+        case 'sync':
+        case 'fetch':
+        case 'publish':
+        case 'rebase_base':
+          void runRemoteAction(kind === 'rebase_base' ? 'rebase' : kind)
+      }
+    },
+    [
+      handleCommit,
+      handleAbortMerge,
+      handleAbortRebase,
+      handleContinueRebase,
+      runCompoundCommitAction,
+      runRemoteAction
+    ]
+  )
+
+  // Stage is primary-only; the dropdown dispatcher accepts compound commit kinds instead.
+  const handlePrimaryClick = useCallback((): void => {
+    switch (primaryAction.kind) {
+      case 'stage':
+        void handleStageAllPrimary()
+        return
+      case 'push':
+        // Force Push retains kind push in the primary model; dispatch the explicit force path.
+        handleActionInvoke(primaryAction.requiresForceWithLease ? 'force_push' : 'push')
+        return
+      case 'commit':
+      case 'pull':
+      case 'sync':
+      case 'publish':
+        handleActionInvoke(primaryAction.kind)
+    }
+  }, [handleActionInvoke, handleStageAllPrimary, primaryAction])
+
+  const handleSourceControlKeyDown = useCallback(
+    (event: React.KeyboardEvent<HTMLDivElement>): void => {
+      handleSourceControlCommitShortcut(event, primaryAction, handlePrimaryClick)
+    },
+    [handlePrimaryClick, primaryAction]
+  )
+
   useRebaseAutoStashProbe({
-    activeRepoTarget,
+    activeRepoTarget: foundation.activeRepoTarget,
     activeWorktreeId,
     operationStore: foundation.operationStore,
     shouldProbe: rebaseModel.shouldProbeRebaseAutoStash,
     worktreePath
   })
   useSourceControlUpstreamStatusFetch({
-    activeRepoTarget,
+    activeRepoTarget: foundation.activeRepoTarget,
     activeWorktree,
     activeWorktreeId,
     fetchUpstreamStatus,
@@ -241,7 +340,7 @@ export function useSourceControlPanelModel() {
   const gitHistoryCommitActions = useGitHistoryCommitActions({
     activeWorktreeId,
     worktreePath,
-    activeRepoTarget,
+    activeRepoTarget: foundation.activeRepoTarget,
     resolveSplitTargetGroupId
   })
   const retryCommitScopeFiles = useChangeScopeSync({
@@ -263,13 +362,13 @@ export function useSourceControlPanelModel() {
     sourceControlRef
   })
   const entryMutations = useSourceControlEntryMutations({
-    activeRepoTarget,
+    activeRepoTarget: foundation.activeRepoTarget,
     activeWorktreeId,
     worktreePath,
     refreshActiveGitStatusAfterMutation
   })
   const discardConfirmation = useSourceControlDiscardConfirmation({
-    activeRepoTarget,
+    activeRepoTarget: foundation.activeRepoTarget,
     activeWorktreeId,
     worktreePath,
     grouped,
@@ -283,18 +382,33 @@ export function useSourceControlPanelModel() {
   return {
     ...foundation,
     ...commitFlows,
-    ...reviewFlows,
-    ...createPrIntentFlows,
-    ...actionModel,
+    hasPartiallyStagedChanges,
+    primaryAction,
+    dropdownItems,
     baseRebaseState: rebaseModel.baseRebaseState,
     divergedTwinsNextStep,
-    ...actionDispatch,
+    handleActionInvoke,
+    handlePrimaryClick,
+    handleSourceControlKeyDown,
     ...gitHistoryCommitActions,
     ...noteOpening,
     ...entryMutations,
     ...discardConfirmation,
-    retryCommitScopeFiles,
-    handleRelinkSuppressedGitHubPR
+    retryCommitScopeFiles
+  }
+}
+
+function rebaseMenuInputs(
+  rebaseModel: SourceControlRebaseModel
+): Pick<
+  SourceControlRebaseModel,
+  'rebaseBaseRef' | 'rebaseBehindCount' | 'rebaseBlockedByDirtyTree' | 'rebaseContinueState'
+> {
+  return {
+    rebaseBaseRef: rebaseModel.rebaseBaseRef,
+    rebaseBehindCount: rebaseModel.rebaseBehindCount,
+    rebaseBlockedByDirtyTree: rebaseModel.rebaseBlockedByDirtyTree,
+    rebaseContinueState: rebaseModel.rebaseContinueState
   }
 }
 

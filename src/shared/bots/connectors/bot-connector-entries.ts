@@ -1,25 +1,21 @@
-import { slackRows } from './bot-slack-setup-teams'
 import type { IMessageCard } from '../../connector-imessage-contract'
-// A bot's connectors as one list: each Slack workspace, Linear workspace and GitHub org it is in,
-// Google, Webhooks, the apps it signed in to through Composio, and the apps it has as tools. The
-// desktop and the phone both list these rows, each from what its own reads say of every service.
+// A bot's connectors as one list: its Discord servers and iMessage card, Google, Webhooks, the apps
+// it signed in to through Composio, and the apps it has as tools. The desktop and the phone both
+// list these rows, each from what its own reads say of every service.
 import {
   botDiscordServers,
   botLarkApps,
   botLarkServiceName,
-  botLinearWorkspaces,
   botTelegramBots,
   botTelegramHandle,
   type Bot,
   type BotDiscordServer,
   type BotLarkApp,
-  type BotLinear,
   type BotTelegramLink
 } from '../../bot-types'
 import type { BotOwnTool, BotToolProblem } from '../../bot-tools'
 import { COMPOSIO_SESSION_MCP_URL, type ComposioConnection } from '../../composio/composio-apps'
 import { composioAppName } from '../../composio/composio-curated-apps'
-import type { ConnectorGitHubInstallation } from '../../connector-bot-github-contract'
 import { BOT_MCP_APPS, type BotMcpApp } from './bot-mcp-apps'
 import { botToolSubtitle, botToolTitle, isBotUrlTool } from '../tools/bot-tool-labels'
 import {
@@ -52,20 +48,10 @@ export type BotToolApp<Tool extends AppTool = BotOwnTool> = {
 export type ComposioProblem = 'key' | 'unread' | null
 
 type UntitledEntry<Connection, Tool extends AppTool> = { key: string; needsOwner: boolean } & (
-  | {
-      kind: 'slack'
-      /** None: its app was removed, but its Slack people remain. */ teamId?: string
-      /** Its app is installed but needs Slack's update, not a sign-in. */ updateNeeded?: true
-    }
-  | { kind: 'linear'; linear: BotLinear }
   | { kind: 'discord'; discord: BotDiscordServer }
   | { kind: 'imessage'; imessage: IMessageCard }
   | { kind: 'telegram'; telegram: BotTelegramLink }
   | { kind: 'lark'; lark: BotLarkApp }
-  | {
-      kind: 'github'
-      /** None: GitHub as a whole, until it is linked and installed. */ installation?: ConnectorGitHubInstallation
-    }
   | { kind: 'google' }
   | { kind: 'webhooks' }
   | { kind: 'composio'; connection: Connection; problem: ComposioProblem }
@@ -83,22 +69,11 @@ export type BotConnectorEntry<
 
 /** What each side's reads say of the bot's services, as the list needs it. */
 export type BotConnectorFacts<Connection extends ComposioSignIn, Tool extends AppTool> = {
-  slack: (teamId: string) => {
-    /** Null until its installed workspace is read. */ workspace: string | null
-    needsOwner: boolean
-    updateNeeded: boolean
-  }
-  linearNeedsOwner: (workspace: BotLinear) => boolean
   discordNeedsOwner?: (server: BotDiscordServer) => boolean
   telegramNeedsOwner?: (tg: BotTelegramLink) => boolean
   larkNeedsOwner?: (app: BotLarkApp) => boolean
   /** iMessage's card when it answers for this bot; the bot's own record doesn't say. */
   imessage?: IMessageCard | null
-  github: {
-    /** The orgs Orca is installed in where the host is linked; none until read. */
-    installations: readonly ConnectorGitHubInstallation[]
-    /** GitHub as a whole needs the owner (shown while no org is). */ needsOwner: boolean
-  }
   /** Null until read. */
   google: { emails: readonly string[] } | null
   composio: {
@@ -116,20 +91,7 @@ export type BotConnectorFacts<Connection extends ComposioSignIn, Tool extends Ap
   words: { webhooks: string; viaComposio: string; composioApps: string; titleSeparator: string }
 }
 
-type ConnectorBot = Pick<
-  Bot,
-  | 'slack'
-  | 'slackApps'
-  | 'slackPending'
-  | 'linear'
-  | 'linearWorkspaces'
-  | 'discordServers'
-  | 'telegramBots'
-  | 'larkApps'
-  | 'members'
-  | 'github'
-  | 'google'
->
+type ConnectorBot = Pick<Bot, 'discordServers' | 'telegramBots' | 'larkApps' | 'google'>
 
 /** URL servers other than Composio's own, which is drawn as its apps. */
 export function isBotAppTool(tool: AppTool): boolean {
@@ -187,35 +149,6 @@ export function botConnectorEntries<Connection extends ComposioSignIn, Tool exte
     entries.push(entry)
     parts.push({ key: entry.key, ...title })
   }
-  const slack = slackRows(bot)
-  for (const teamId of slack.teamIds) {
-    const face = facts.slack(teamId)
-    add(
-      {
-        kind: 'slack',
-        key: `slack:${teamId}`,
-        teamId,
-        needsOwner: face.needsOwner,
-        ...(face.updateNeeded ? { updateNeeded: true as const } : {})
-      },
-      { service: 'Slack', place: face.workspace }
-    )
-  }
-  // People added in Slack stay listed even after the app is removed, so they can be removed too.
-  if (slack.peopleOnly) {
-    add({ kind: 'slack', key: 'slack', needsOwner: false }, { service: 'Slack' })
-  }
-  for (const workspace of botLinearWorkspaces(bot)) {
-    add(
-      {
-        kind: 'linear',
-        key: `linear:${workspace.workspaceId}`,
-        linear: workspace,
-        needsOwner: facts.linearNeedsOwner(workspace)
-      },
-      { service: 'Linear', place: workspace.workspaceName }
-    )
-  }
   for (const server of botDiscordServers(bot)) {
     add(
       {
@@ -252,29 +185,6 @@ export function botConnectorEntries<Connection extends ComposioSignIn, Tool exte
         hints: [app.botName, app.appId]
       }
     )
-  }
-  if (bot.github) {
-    const removed = bot.github.removedInstallationIds ?? []
-    const orgs = facts.github.installations.filter(
-      (entry) => !removed.includes(entry.installationId)
-    )
-    for (const installation of orgs) {
-      add(
-        {
-          kind: 'github',
-          key: `github:${installation.installationId}`,
-          installation,
-          needsOwner: false
-        },
-        { service: 'GitHub', place: installation.accountLogin }
-      )
-    }
-    if (orgs.length === 0) {
-      add(
-        { kind: 'github', key: 'github', needsOwner: facts.github.needsOwner },
-        { service: 'GitHub' }
-      )
-    }
   }
   if (bot.google === true && facts.google) {
     const { emails } = facts.google

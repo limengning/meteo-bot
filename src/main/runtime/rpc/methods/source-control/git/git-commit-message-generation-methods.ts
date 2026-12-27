@@ -4,7 +4,6 @@ import type { ResolvedSourceControlAiGenerationParams } from '../../../../../../
 import {
   GitDiscoverCommitMessageModels,
   GitGenerateCommitMessage,
-  GitGeneratePullRequestFields,
   WorktreeSelector
 } from '../../../../../../shared/rpc-contract/source-control/git-params'
 
@@ -102,36 +101,5 @@ export const GIT_COMMIT_MESSAGE_GENERATION_METHODS = [
     params: WorktreeSelector,
     handler: async (params, { runtime }) =>
       runtime.cancelRuntimeGenerateCommitMessage(params.worktree)
-  }),
-  defineMethod({
-    name: 'git.generatePullRequestFields',
-    permission: 'workspace',
-    share: 'not-shared',
-    callers: { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
-    params: GitGeneratePullRequestFields,
-    handler: async (params, { runtime }) => {
-      const input = {
-        base: params.base,
-        title: params.title,
-        body: params.body,
-        draft: params.draft,
-        provider: params.provider,
-        useTemplate: params.useTemplate
-      }
-      const override = buildCommitMessageGenerationOverride(params)
-      if (override === undefined) {
-        return runtime.generateRuntimePullRequestFields(params.worktree, input)
-      }
-      return runtime.generateRuntimePullRequestFields(params.worktree, input, override)
-    }
-  }),
-  defineMethod({
-    name: 'git.cancelGeneratePullRequestFields',
-    permission: 'workspace',
-    share: 'not-shared',
-    callers: { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
-    params: WorktreeSelector,
-    handler: async (params, { runtime }) =>
-      runtime.cancelRuntimeGeneratePullRequestFields(params.worktree)
   })
 ]

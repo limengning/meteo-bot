@@ -2,7 +2,7 @@ import React, { useCallback, useRef, useState } from 'react'
 import { getWorktreeMetaDialogOwner } from './worktree-meta-dialog-owner'
 import { Plus } from 'lucide-react'
 import { useAppStore } from '@/store/index'
-import { useAppStoreKey, useAppStoreKeyWhen } from '@/store/use-app-store-keys'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {
   Dialog,
   DialogContent,
@@ -23,17 +23,8 @@ import {
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
-import {
-  getWorktreeExecutionHostId,
-  parseExecutionHostId,
-  toRuntimeExecutionHostId
-} from '../../../../../../shared/execution-host/execution-host'
-import { findIndexedRepoOwnerForHost } from '@/lib/workspace/ownership/repo-owner-index'
-import { getWorkspaceAttachments } from '../../../../../../shared/workspace-attachments/workspace-attachments'
-import type { WorkspaceAttachment } from '../../../../../../shared/worktree/types'
+import { parseExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import { WorktreeDisplayNameField } from './WorktreeDisplayNameField'
-import { WorktreeLinkedItemsField } from './WorktreeLinkedItemsField'
-import { buildWorkspaceAttachmentEdits } from '@/lib/workspace/references/worktree-attachment-editing'
 import { resizeCommentTextarea } from './worktree-comment-textarea-sizing'
 import {
   isImeOwnedKeyboardEvent,
@@ -58,34 +49,11 @@ const WorktreeMetaDialogDraft = React.memo(function WorktreeMetaDialogDraft() {
       ? (parseExecutionHostId(modalData.executionHostId)?.id ?? undefined)
       : undefined
   const focusField = typeof modalData.focus === 'string' ? modalData.focus : 'comment'
-  const suppressHostedReviewRefresh = modalData.suppressHostedReviewRefresh === true
-  const suggestedReviewNumber =
-    typeof modalData.currentReview === 'number'
-      ? modalData.currentReview
-      : typeof modalData.currentPR === 'number'
-        ? modalData.currentPR
-        : null
-  const suggestedReviewProvider = modalData.reviewProvider === 'gitlab' ? 'gitlab' : 'github'
-  const { worktree, isFolderWorkspace } = useWorktreeMetaWorkspace({
+  const { worktree } = useWorktreeMetaWorkspace({
     worktreeId,
     ownerRepoId,
     executionHostId
   })
-  const repo = useAppStoreKeyWhen(
-    Boolean(worktree && !isFolderWorkspace),
-    'repos',
-    (repos) =>
-      worktree && !isFolderWorkspace
-        ? (findIndexedRepoOwnerForHost(
-            repos,
-            worktree.repoId,
-            worktree.runtimeOwnerEnvironmentId
-              ? toRuntimeExecutionHostId(worktree.runtimeOwnerEnvironmentId)
-              : (executionHostId ?? getWorktreeExecutionHostId(worktree, undefined))
-          ) ?? undefined)
-        : undefined,
-    undefined
-  )
   const [initial] = useState(() => ({
     displayName:
       typeof modalData.currentDisplayName === 'string'
@@ -94,15 +62,13 @@ const WorktreeMetaDialogDraft = React.memo(function WorktreeMetaDialogDraft() {
     comment:
       typeof modalData.currentComment === 'string'
         ? modalData.currentComment
-        : (worktree?.comment ?? ''),
-    items: getWorkspaceAttachments(worktree ?? {})
+        : (worktree?.comment ?? '')
   }))
   const [displayNameInput, setDisplayNameInput] = useState(initial.displayName)
   const [pendingShortcodes] = useState(() => new PendingWorkspaceEmojiShortcodes())
   // Why: retyping the automatic branch name is still an explicit name, so editing pins it.
   const [displayNameEdited, setDisplayNameEdited] = useState(false)
   const [commentInput, setCommentInput] = useState(initial.comment)
-  const [items, setItems] = useState<WorkspaceAttachment[]>(initial.items)
   const [notesOpen, setNotesOpen] = useState(
     Boolean(initial.comment.trim()) || focusField === 'comment'
   )
@@ -111,7 +77,6 @@ const WorktreeMetaDialogDraft = React.memo(function WorktreeMetaDialogDraft() {
   const [saveError, setSaveError] = useState<string | null>(null)
   const [dialogElement, setDialogElement] = useState<HTMLElement | null>(null)
   const displayNameInputRef = useRef<HTMLInputElement>(null)
-  const linkInputRef = useRef<HTMLInputElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const focusNotesOnMountRef = useRef(false)
   const mountedRef = useMountedRef()
@@ -134,19 +99,11 @@ const WorktreeMetaDialogDraft = React.memo(function WorktreeMetaDialogDraft() {
         const displayName = settledName.trim()
         const updates = {
           ...(displayNameEdited || displayName !== initial.displayName ? { displayName } : {}),
-          ...(commentInput.trim() !== initial.comment ? { comment: commentInput.trim() } : {}),
-          ...buildWorkspaceAttachmentEdits({
-            initial: initial.items,
-            draft: items
-          })
+          ...(commentInput.trim() !== initial.comment ? { comment: commentInput.trim() } : {})
         }
-        const result =
-          executionHostId || suppressHostedReviewRefresh
-            ? await updateWorktreeMeta(worktreeId, updates, {
-                ...(executionHostId ? { executionHostId } : {}),
-                ...(suppressHostedReviewRefresh ? { suppressHostedReviewRefresh: true } : {})
-              })
-            : await updateWorktreeMeta(worktreeId, updates)
+        const result = executionHostId
+          ? await updateWorktreeMeta(worktreeId, updates, { executionHostId })
+          : await updateWorktreeMeta(worktreeId, updates)
         if (
           !mountedRef.current ||
           getWorktreeMetaDialogOwner(useAppStore.getState()) !== dialogOwner
@@ -203,12 +160,9 @@ const WorktreeMetaDialogDraft = React.memo(function WorktreeMetaDialogDraft() {
         ref={setDialogElement}
         className="max-h-[calc(100vh-3rem)] grid-rows-[auto_minmax(0,1fr)_auto] sm:max-w-[640px]"
         onEscapeKeyDown={(event) => {
-          const search = linkInputRef.current
           if (
             isImeOwnedKeyboardEvent(event) ||
-            textareaRef.current?.dataset.imeComposing === 'true' ||
-            search?.dataset.imeComposing === 'true' ||
-            (event.target === search && Boolean(search?.value))
+            textareaRef.current?.dataset.imeComposing === 'true'
           ) {
             event.preventDefault()
           }
@@ -217,8 +171,6 @@ const WorktreeMetaDialogDraft = React.memo(function WorktreeMetaDialogDraft() {
           event.preventDefault()
           if (focusField === 'displayName') {
             displayNameInputRef.current?.focus()
-          } else if (focusField === 'issue' || focusField === 'pr' || focusField === 'links') {
-            linkInputRef.current?.focus()
           } else {
             textareaRef.current?.focus()
           }
@@ -248,35 +200,6 @@ const WorktreeMetaDialogDraft = React.memo(function WorktreeMetaDialogDraft() {
             // Not disabled: that drops focus, so a failed save could not be retried from the keyboard.
             readOnly={awaitingEmoji}
             value={displayNameInput}
-          />
-          <WorktreeLinkedItemsField
-            key={`${worktreeId}:${isOpen}`}
-            items={items}
-            onItemsChange={setItems}
-            onSave={handleSave}
-            repo={repo}
-            workspace={worktree}
-            isFolderWorkspace={isFolderWorkspace}
-            inputRef={linkInputRef}
-            initialInput={
-              suggestedReviewNumber !== null &&
-              !items.some(
-                (item) =>
-                  item.provider === suggestedReviewProvider &&
-                  item.type !== 'issue' &&
-                  item.number === suggestedReviewNumber
-              )
-                ? String(suggestedReviewNumber)
-                : ''
-            }
-            initialKind={
-              focusField === 'pr'
-                ? modalData.reviewProvider === 'gitlab'
-                  ? 'gitlab-mr'
-                  : 'github-pr'
-                : 'github-issue'
-            }
-            disabled={saving}
           />
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">

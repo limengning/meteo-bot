@@ -1,7 +1,4 @@
 import { useCommentField } from '@/components/diff-comments/use-comment-field'
-import { useGitHubTextareaImages } from '@/components/github/use-github-textarea-images'
-import { useGitHubImagePending } from '@/components/github/use-github-image-uploads'
-import type { GitHubImageIntake } from '@/components/github/use-github-image-uploads'
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { CornerDownLeft } from 'lucide-react'
@@ -16,7 +13,6 @@ import { installOpenDraftAddReviewNoteGuard } from '../editor/commands/editor-sh
 export type DiffCommentDraftCardProps = {
   lineNumber: number
   startLine?: number
-  imageUploadAddress?: GitHubImageIntake['address']
   placeholder?: string
   submitLabel?: string
   submittingLabel?: string
@@ -37,7 +33,6 @@ function resizeDraftTextarea(textarea: HTMLTextAreaElement): boolean {
 export function DiffCommentDraftCard({
   lineNumber,
   startLine,
-  imageUploadAddress,
   placeholder,
   submitLabel,
   submittingLabel,
@@ -51,22 +46,8 @@ export function DiffCommentDraftCard({
   const [body, setBody] = useState(initialBody)
   const bodyRef = useRef(body)
   const [submitting, setSubmitting] = useState(false)
-  const imagePending = useGitHubImagePending()
   const mountedRef = useMountedRef()
   const textareaRef = useRef<HTMLTextAreaElement | null>(null)
-  const images = useGitHubTextareaImages(
-    textareaRef,
-    body,
-    (next) => {
-      setBody(next)
-      onBodyChange?.(next)
-    },
-    {
-      address: imageUploadAddress,
-      onPending: imagePending.onPending,
-      enabled: !!imageUploadAddress && !submitting
-    }
-  )
   const cardRef = useRef<HTMLDivElement | null>(null)
   const onContentResizeRef = useRef(onContentResize)
 
@@ -90,18 +71,9 @@ export function DiffCommentDraftCard({
           value0: lineNumber
         })
 
-  const { attachDrop } = images
-  const hasImageUpload = !!imageUploadAddress
-  const setTextareaRef = useCallback(
-    (textarea: HTMLTextAreaElement | null): void => {
-      if (hasImageUpload) {
-        attachDrop(textarea)
-      } else {
-        textareaRef.current = textarea
-      }
-    },
-    [attachDrop, hasImageUpload]
-  )
+  const setTextareaRef = useCallback((textarea: HTMLTextAreaElement | null): void => {
+    textareaRef.current = textarea
+  }, [])
 
   useLayoutEffect(() => {
     const card = cardRef.current
@@ -148,18 +120,17 @@ export function DiffCommentDraftCard({
       if (target instanceof Element && target.closest(`.${FAILED_DRAFT_TOAST_ACTION_CLASS}`)) {
         return
       }
-      // Pending image markers aren't part of the draft body yet.
-      if (imagePending.pendingRef.current || /\S/u.test(bodyRef.current)) {
+      if (/\S/u.test(bodyRef.current)) {
         return
       }
       onCancel()
     }
     document.addEventListener('mousedown', onDocumentMouseDown)
     return () => document.removeEventListener('mousedown', onDocumentMouseDown)
-  }, [imagePending.pendingRef, onCancel])
+  }, [onCancel])
 
   const handleSubmit = async (): Promise<void> => {
-    if (submitting || imagePending.pendingRef.current) {
+    if (submitting) {
       return
     }
     const bodyState = getCommentBodySubmitState(body)
@@ -209,7 +180,7 @@ export function DiffCommentDraftCard({
   }
 
   const field = useCommentField(body)
-  const canSubmit = !imagePending.pending && !submitting && field.canSubmit
+  const canSubmit = !submitting && field.canSubmit
 
   return (
     <div
@@ -235,12 +206,11 @@ export function DiffCommentDraftCard({
             placeholder ??
             t('auto.components.diff.comments.DiffCommentPopover.f6c449191e', 'Add note for the AI')
           }
-          value={images.value}
-          onPaste={images.onPaste}
-          onBeforeInput={images.onBeforeInput}
+          value={body}
           rows={3}
           onChange={(e) => {
-            images.change(e.target.value)
+            setBody(e.target.value)
+            onBodyChange?.(e.target.value)
             if (resizeDraftTextarea(e.currentTarget)) {
               onContentResizeRef.current?.()
             }

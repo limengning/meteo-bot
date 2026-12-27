@@ -21,9 +21,6 @@ export type AutomationRunRowState = 'ran' | 'queued' | 'not-started'
 export type AutomationRunResend = 'offer' | 'sent' | 'none'
 
 const SOURCE_LABELS = {
-  github: 'github',
-  slack: 'slack',
-  linear: 'linear',
   webhook: 'webhook',
   gmail: 'gmail',
   calendar: 'calendar'
@@ -60,17 +57,6 @@ function whatKey(event: { source: string; event: string }): string {
   return `what.${event.source}.${event.event}`
 }
 
-// Things done to a thread or pull request read "Comment on #41812"; states read "CI passed · #41979".
-const DONE_ON = new Set([
-  'what.github.comment',
-  'what.github.review_comment',
-  'what.github.review',
-  'what.github.mentioned',
-  'what.github.pr_pushed',
-  'what.github.review_requested',
-  'what.linear.mentioned'
-])
-
 function isCopyKey(key: string): key is AutomationRunCopyKey {
   return Object.hasOwn(AUTOMATION_RUN_COPY, key)
 }
@@ -101,10 +87,7 @@ function eventPhrase(
   if (event.source === 'webhook' || !where) {
     return what
   }
-  if (event.source === 'slack') {
-    return say('whatIn', { what, where })
-  }
-  return say(joined === 'facts' || DONE_ON.has(whatKey(event)) ? 'whatOn' : 'whatAt', {
+  return say(joined === 'facts' ? 'whatOn' : 'whatAt', {
     what,
     where
   })
@@ -175,15 +158,7 @@ export function automationRunEventLink(
   if (url.protocol !== 'https:' || url.username || url.password) {
     return null
   }
-  const label =
-    event.source === 'github'
-      ? say('openOnGitHub')
-      : event.source === 'slack'
-        ? say('openInSlack')
-        : event.source === 'linear'
-          ? say('openInLinear')
-          : say('openLink')
-  return { url: url.toString(), label }
+  return { url: url.toString(), label: say('openLink') }
 }
 
 /** Who wrote the quoted text: the person, the caller of a webhook, or someone Orca can't name. */

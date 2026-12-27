@@ -34,7 +34,6 @@ import {
 } from './teardown/worktree-delete-state'
 import { createLazyActionGroup } from './lazy-core-slice-actions'
 import { createUpdateWorktreeMeta } from './metadata/update-worktree-meta'
-import { createEnsureHostedReviewPushTarget } from './metadata/hosted-review-push-target-ensure'
 import { createUpdateWorktreesMeta } from './metadata/update-worktrees-meta'
 import {
   guardUpdateWorktreeMetaHostStatus,
@@ -87,7 +86,6 @@ export const createWorktreeSlice: StateCreator<AppState, [], [], WorktreeSlice> 
   markWorktreesQueuedForDeletion: createMarkWorktreesQueuedForDeletion(set, get),
   clearWorktreeDeleteState: createClearWorktreeDeleteState(set, get),
   updateWorktreeMeta: guardUpdateWorktreeMetaHostStatus(createUpdateWorktreeMeta(set, get), get),
-  ensureHostedReviewPushTarget: createEnsureHostedReviewPushTarget(set, get),
   updateWorktreesMeta: guardUpdateWorktreesMetaHostStatus(createUpdateWorktreesMeta(set, get), get),
   setWorktreesPinnedAndReveal: createSetWorktreesPinnedAndReveal(set, get),
   observeTerminalGitHubPullRequestLink: createObserveTerminalGitHubPullRequestLink(get),

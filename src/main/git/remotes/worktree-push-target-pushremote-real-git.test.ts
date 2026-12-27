@@ -86,8 +86,7 @@ it('narrows a reused fork remote only when Orca created it', async () => {
       offline,
       repoPath,
       { remoteName: 'pr-alice', branchName, remoteUrl },
-      () => createdByOrca,
-      async () => false
+      () => createdByOrca
     )
 
   await reuse('a', false)

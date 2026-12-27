@@ -7,7 +7,6 @@ import { useAppStore } from '@/store'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { selectSidebarChildrenByParentIdentity } from '@/store/slices/worktrees/metadata/cross-store-lineage-parents'
-import { useShallow } from '@/store/shallow'
 import {
   useAllWorktrees,
   useWorktreeMap
@@ -28,7 +27,6 @@ import {
   isProjectSectionGroupKey
 } from '../../../../../../shared/sidebar-list/sections/group-keys'
 import { useMarkedSidebarRows } from './use-marked-sidebar-rows'
-import { selectWorktreeListReviewCacheInputs } from './review-cache-inputs'
 import type { WorktreeListProps } from './WorktreeListGate'
 import { SidebarWorktreeListDialogs } from '../rows/ProjectGroupDialogs'
 import { SidebarWorktreeListEmptyState } from './EmptyState'
@@ -142,10 +140,6 @@ const WorktreeList = React.memo(function WorktreeList({
   const collapsedGroups = useAppStoreKey('collapsedGroups')
   const folderWorkspaces = useAppStore((s) => selectFolderWorkspaces(s))
   const settings = useAppStoreKey('settings')
-  const cardProps = useAppStoreKey('worktreeCardProperties')
-  const { prCache, hostedReviewCache } = useAppStore(
-    useShallow((s) => selectWorktreeListReviewCacheInputs(s, groupBy, cardProps))
-  )
   const pinnedDisplayPolicy = getPinnedWorktreeDisplayPolicy(settings)
   const defaultHostId = getSettingsFocusedExecutionHostId(settings)
   const projectHostSetupProjection = useProjectHostSetupProjection()
@@ -182,7 +176,7 @@ const WorktreeList = React.memo(function WorktreeList({
     folderWorkspaces,
     projectGrouping,
     detectedWorktreesByRepo,
-    prCache,
+    prCache: null,
     agentSendTargetWorktreeId,
     projectWindowScope
   })
@@ -367,8 +361,6 @@ const WorktreeList = React.memo(function WorktreeList({
         allRepoIds={rowModel.allRepoIds}
         onReorderHostSections={rowModel.handleReorderHostSections}
         onHostDragActiveChange={rowModel.setHostDragActive}
-        prCache={prCache}
-        hostedReviewCache={hostedReviewCache}
         workspaceStatuses={boardStatuses}
         projectGrouping={projectGrouping}
         projectGroups={projectGroups}

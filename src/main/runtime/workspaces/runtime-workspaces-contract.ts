@@ -95,8 +95,6 @@ export const RUNTIME_WORKSPACES_API = [
   'removeManagedWorktree',
   'removeRecipeWorkspace',
   'removeRecipeWorkspaceVm',
-  'resolveManagedMrBase',
-  'resolveManagedPrBase',
   'resolveWorktreeRemovalTarget',
   'restoreArchivedWorktree',
   'savedTabsForWorktree',

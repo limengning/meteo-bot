@@ -1,32 +1,12 @@
-// An item's links, one row layout for all: workers as the Chats tab draws them, then PRs and issues with
-// live state, other links, files. Every link opens on click or Enter: web links and files both use the
-// link setting's popover or direct open, with files confined to the bot's folder.
-import {
-  Check,
-  CircleCheck,
-  CircleDot,
-  FileText,
-  GitPullRequest,
-  Hourglass,
-  Link2,
-  X
-} from 'lucide-react'
-import { useContext, useMemo, useState, type ReactNode, type Ref } from 'react'
-import { useTranslate, type Translate } from '@/i18n/use-translate'
+// An item's links, one row layout for all: workers as the Chats tab draws them, then links and files.
+// Every link opens on click or Enter: web links and files both use the link setting's popover or
+// direct open, with files confined to the bot's folder.
+import { FileText, GitPullRequest, Hourglass, Link2 } from 'lucide-react'
+import { useMemo, useState, type ReactNode } from 'react'
+import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { HoverScrollText } from '@/components/hover-scroll-text'
-import { getReviewStateIcon } from '@/components/github/review-state-presentation'
-import { NativeChatLinkPeek } from '@/components/native-chat/links/previews/NativeChatLinkPeek'
-import { hasGitHubLinkPeek } from '@/components/native-chat/links/previews/NativeChatGitHubLinkPeek'
-import { NativeChatLinkPeekContext } from '@/components/native-chat/links/previews/native-chat-link-peek-context'
-import { useSectionOnScreen } from '@/components/right-sidebar/source-control/panel/section-viewport-presence'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
-import type { AppState } from '@/store/types'
-import {
-  getTaskPageGitHubPRIconTone,
-  getTaskPageGitHubWorkItemStateLabel
-} from '@/components/task-page/github/listing/task-page-github-work-item-status'
 import type { Bot } from '../../../../../../shared/bot-types'
 import type { BotItemLinkView } from '../../../../../../shared/bots/items/bot-items'
 import { ActivityRowButton } from '../../work/ActivityRowButton'
@@ -43,28 +23,18 @@ import {
 import type { BotItemFileContext } from '../opening/bot-item-file-open'
 import { useBotItemFileContext } from './bot-item-link-context'
 import { useBotItemLinkOpened, useOpenBotItemFile, useOpenWeb } from './bot-item-link-opened'
-import { useBotItemLivePr } from './use-bot-item-live-pr'
 import { itemAutomationLabel, useItemAutomation } from './ItemAutomationChip'
-import {
-  checksLabel,
-  GITHUB_RETRY_KEY,
-  useGitHubLinkPeekFallback
-} from './bot-item-github-peek-content'
+import { checksLabel } from './bot-item-github-peek-content'
 
 /** One line per link; what a second line would say (domain, folder, repo, state) is on hover. */
 function LinkRow({
   tip,
-  viewportRef,
   ...row
 }: React.ComponentProps<typeof ActivityRowButton> & {
   tip?: string
-  viewportRef?: Ref<HTMLDivElement>
 }): React.JSX.Element {
   const line = (
-    <div
-      ref={viewportRef}
-      className={cn('flex w-full min-w-0 rounded-sm', !row.disabled && 'hover:bg-accent')}
-    >
+    <div className={cn('flex w-full min-w-0 rounded-sm', !row.disabled && 'hover:bg-accent')}>
       <ActivityRowButton nested={{ settled: false }} {...row} />
     </div>
   )
@@ -112,96 +82,13 @@ function MiddleTruncated({ text }: { text: string }): React.JSX.Element {
   )
 }
 
-// Each cache the store holds, its titles by upper-cased identifier: built once per cache, shared by
-// every Linear row, so a store write elsewhere costs a row one lookup, not a scan of the cache.
-const linearTitlesByCache = new WeakMap<AppState['linearIssueCache'], ReadonlyMap<string, string>>()
-
-function linearTitles(cache: AppState['linearIssueCache']): ReadonlyMap<string, string> {
-  let titles = linearTitlesByCache.get(cache)
-  if (!titles) {
-    const byIdentifier = new Map<string, string>()
-    for (const entry of Object.values(cache)) {
-      const identifier = entry?.data?.identifier.toUpperCase()
-      if (identifier && entry?.data && !byIdentifier.has(identifier)) {
-        byIdentifier.set(identifier, entry.data.title)
-      }
-    }
-    titles = byIdentifier
-    linearTitlesByCache.set(cache, titles)
-  }
-  return titles
-}
-
-/** A Linear issue's title, when Orca's Linear cache has read it; never a fetch of its own. */
-export function useLinearTitle(identifier: string | null): string | null {
-  return useAppStoreKey('linearIssueCache', (linearIssueCache) =>
-    identifier ? (linearTitles(linearIssueCache).get(identifier) ?? null) : null
-  )
-}
-
 export { useOpenBotItemFile, useOpenWeb }
 
-/** Shape and color both say the state, as the task page draws PRs; an issue reads green open, purple done. */
-export function gitHubIcon(row: BotItemGitHubRow): React.JSX.Element {
-  if (!row.state) {
-    const Icon = row.type === 'pr' ? GitPullRequest : CircleDot
-    return <Icon className="size-3.5 text-muted-foreground" />
-  }
-  if (row.type === 'issue') {
-    const done = row.state === 'closed'
-    const Icon = done ? CircleCheck : CircleDot
-    return (
-      <Icon
-        className={cn(
-          'size-3.5',
-          getTaskPageGitHubPRIconTone({
-            type: 'pr',
-            state: done ? 'merged' : 'open'
-          })
-        )}
-      />
-    )
-  }
-  const Icon = getReviewStateIcon(row.state) ?? GitPullRequest
-  return (
-    <Icon
-      className={cn('size-3.5', getTaskPageGitHubPRIconTone({ type: 'pr', state: row.state }))}
-    />
-  )
-}
-
-/** CI only where it can still change: open and draft PRs, and only once it has an outcome. */
-function ciGlyph(t: Translate, row: BotItemGitHubRow): React.JSX.Element | null {
-  if (
-    row.type !== 'pr' ||
-    (row.state !== 'open' && row.state !== 'draft') ||
-    (row.checks !== 'success' && row.checks !== 'failure')
-  ) {
-    return null
-  }
-  const ok = row.checks === 'success'
-  const Icon = ok ? Check : X
-  return (
-    <Icon
-      role="img"
-      aria-label={checksLabel(t, row.checks) ?? undefined}
-      strokeWidth={2.5}
-      className={cn('size-3', ok ? 'text-status-success' : 'text-destructive')}
-    />
-  )
-}
-
-function GitHubRow({ row: hostRow }: { row: BotItemGitHubRow }): React.JSX.Element {
-  const [viewportRef, visible] = useSectionOnScreen(hostRow.type === 'pr' ? 'viewport' : null)
-  const row = useBotItemLivePr(hostRow, visible)
+function GitHubRow({ row }: { row: BotItemGitHubRow }): React.JSX.Element {
   const t = useTranslate()
   const openWeb = useOpenWeb()
-  // Under the item page's chips, "+N" rows show the chips' GitHub card instead of the tooltip.
-  const card = hasGitHubLinkPeek(useContext(NativeChatLinkPeekContext), row.url)
   const tip = [
-    row.state
-      ? getTaskPageGitHubWorkItemStateLabel({ type: row.type, state: row.state }, t)
-      : t('bots.items.link.notRead', 'Not read yet'),
+    row.state ? null : t('bots.items.link.notRead', 'Not read yet'),
     checksLabel(t, row.checks),
     row.repo
   ]
@@ -216,11 +103,9 @@ function GitHubRow({ row: hostRow }: { row: BotItemGitHubRow }): React.JSX.Eleme
       : t('bots.items.link.issue', 'Issue #{{number}}', {
           number: row.number
         }))
-  const fallback = useGitHubLinkPeekFallback(name, tip)
-  const line = (
+  return (
     <LinkRow
-      viewportRef={viewportRef}
-      icon={gitHubIcon(row)}
+      icon={<GitPullRequest className="size-3.5 text-muted-foreground" />}
       title={
         <TitleWithLabel
           title={name}
@@ -228,30 +113,13 @@ function GitHubRow({ row: hostRow }: { row: BotItemGitHubRow }): React.JSX.Eleme
           muted={!row.title}
         />
       }
-      meta={ciGlyph(t, row)}
-      metaClassName="self-center"
-      tip={card ? undefined : tip}
+      tip={tip}
       onClick={(event) => openWeb(row.url, event)}
     />
-  )
-  return card ? (
-    // Beside the "+N" list, as a worker row's card opens, so it covers no other row.
-    <NativeChatLinkPeek
-      href={row.url}
-      side="left"
-      githubFallback={fallback.pending}
-      githubFailedFallback={fallback.failed}
-      retryKey={GITHUB_RETRY_KEY}
-    >
-      {line}
-    </NativeChatLinkPeek>
-  ) : (
-    line
   )
 }
 
 function WebRow({ row }: { row: Extract<BotItemLinkRow, { kind: 'web' }> }): React.JSX.Element {
-  const linearTitle = useLinearTitle(row.linear)
   const openWeb = useOpenWeb()
   return (
     <LinkRow
@@ -262,15 +130,7 @@ function WebRow({ row }: { row: Extract<BotItemLinkRow, { kind: 'web' }> }): Rea
           <Link2 className="size-3.5 text-muted-foreground" />
         )
       }
-      title={
-        linearTitle ? (
-          <TitleWithLabel title={linearTitle} label={row.title} />
-        ) : row.linear ? (
-          <HoverScrollText>{row.title}</HoverScrollText>
-        ) : (
-          <MiddleTruncated text={row.title} />
-        )
-      }
+      title={<MiddleTruncated text={row.title} />}
       tip={row.tip}
       onClick={(event) => openWeb(row.url, event)}
     />

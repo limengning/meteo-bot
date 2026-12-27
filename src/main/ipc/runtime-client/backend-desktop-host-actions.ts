@@ -18,16 +18,11 @@ import type { GlobalSettings } from '../../../shared/settings/global-settings-ty
 import { errorMessage } from '../../../shared/errors/error-message'
 import { isENOENT } from '../../filesystem/local-file-io/filesystem-path-containment'
 import { applySavedProxySettings } from '../../host/desktop-http-relay'
-import { electronPRRefreshRenderer } from '../../host/electron-pr-refresh-renderer'
 import { hasShownVisibleWindow } from '../../host/full-window-broadcast-port'
 import { subscribeSystemPowerLifecycle } from '../../power/system-power-lifecycle'
 import { reportProfileStateSaveDelay } from '../../startup/profile-startup/profile-state-save-delay'
 import { sendToAllFullWindows, sendToSenderWindow } from '../../window/app-window-routing'
 import { onWslDistroLaunchSignal } from '../../wsl/discovery/wsl-distro-launch-signal'
-import {
-  broadcastGitHubWorkItemMutation,
-  parseGitHubWorkItemMutation
-} from '../source-control/github-work-item-mutation-events'
 import { routeAgentStatusHostSend } from './backend-agent-status-routing'
 import type { BackendRuntimeControlClient } from './backend-runtime-forwarding'
 
@@ -189,23 +184,8 @@ export function routeBackendHostSend(
   options: {
     broadcastToWindows: (channel: string, args: unknown[]) => void
     noteAiVaultScanProgress: (scanKey: string, active: boolean) => void
-    translatePRRefreshEvent: (rawEvent: unknown) => unknown
   }
 ): void {
-  if (parsed.channel === 'gh:prRefreshEvent') {
-    electronPRRefreshRenderer.sendToTrustedUI(
-      parsed.channel,
-      options.translatePRRefreshEvent(parsed.args[0])
-    )
-    return
-  }
-  if (parsed.channel === 'gh:workItemMutated') {
-    const mutation = parseGitHubWorkItemMutation(parsed.args[0])
-    if (mutation) {
-      broadcastGitHubWorkItemMutation(mutation, parsed.senderId ?? undefined)
-    }
-    return
-  }
   if (parsed.channel === 'settings:changed') {
     for (const window of BrowserWindow.getAllWindows()) {
       const isOrigin = parsed.senderId !== null && window.webContents.id === parsed.senderId

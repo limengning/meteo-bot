@@ -1,9 +1,5 @@
 // The connector and what moves with it, on any host: the desktop app, Electron `orca serve` and orcad.
-import { BotAvatarSync } from './bot-avatar-sync'
-import { refreshLinearLoginsIfPresent } from './connector-linear-refresh'
-import { withBotsCloudClient } from './bots-cloud-client'
 import { createConnectorCloud } from './connector-cloud-install'
-import { ConnectorGitHubInstallations } from './connector-github-installations'
 import { ConnectorBotGoogle } from './connector-bot-google'
 import { getGoogleConnect, onGoogleAccountWritten } from '../google/google-connect-slot'
 import type { ConnectorRuntimeKind } from './connector-machine'
@@ -22,7 +18,6 @@ import { installComposioUpkeep } from '../runtime/rpc/methods/bots/composio/comp
 import { getOrcaCloudAuthConfig } from '../orca-profiles/cloud-auth/profile-cloud-auth-config'
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
 import type { Store } from '../persistence/loading-store/store'
-import { withGitHubMembersTagged } from '../../shared/bot-types'
 import { runtimeConversationHost } from '../external-conversations/external-conversation-runtime-host'
 import { imessageConnectorOn } from '../imessage/imessage-switch'
 import { installLocalThreadMute } from '../local-connectors/admission'
@@ -34,8 +29,6 @@ import { createPhoneAccountAccess } from '../phone-account-access/phone-account-
 import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../shared/orca-profiles/orca-cloud-team-policy'
 import { onTeamFeatureBlockChanged } from '../orca-profiles/cloud-auth/active-team-capabilities'
 import { onOrcaCloudSessionInvalidated } from '../orca-profiles/cloud-session/profile-cloud-session-invalidation'
-
-const LINEAR_LOGIN_REFRESH_DELAY_MS = 30_000
 
 export type ConnectorHostOptions = {
   runtime: OrcaRuntimeService
@@ -49,9 +42,6 @@ export type ConnectorHostOptions = {
 }
 
 export type ConnectorHost = {
-  gitHubInstallations: ConnectorGitHubInstallations
-  /** Refreshes Connect Linear's logins that are near their end, e.g. once the computer wakes. */
-  refreshLinearLogins: () => void
   /** Phones signed in to this account may open this computer, once the network is ready. */
   startPhoneAccess: () => void
   /** Stops the host work's timers, for a host that stops without exiting. */
@@ -75,11 +65,6 @@ export function installConnectorHost({
   runtime.botCloudAuth = authConfig.configured
     ? connectorAccountCloudCall(authConfig.config, userDataPath)
     : null
-  const gitHubInstallations = new ConnectorGitHubInstallations({
-    account,
-    fetchState: () =>
-      withBotsCloudClient(runtime.getConnectorCloud(), (client) => client.githubState())
-  })
   const google = new ConnectorBotGoogle({
     bots: () => store.getBots(),
     accounts: () => getGoogleConnect()?.accounts() ?? null
@@ -121,10 +106,6 @@ export function installConnectorHost({
     runForEvent: (automationId, event, gate) =>
       runtime.runAutomationForEvent(automationId, event, gate)
   })
-  const avatars = new BotAvatarSync({
-    bots: runtime.bots,
-    cloud: () => runtime.getConnectorCloud()
-  })
   runtime.setConnectorCloud(
     createConnectorCloud({
       runtime,
@@ -132,10 +113,8 @@ export function installConnectorHost({
       userDataPath,
       kind,
       isFenced,
-      gitHubInstallations,
       webhooks,
-      google,
-      onHelloAnswered: () => avatars.changed()
+      google
     })
   )
   const stops: (() => void)[] = []
@@ -174,37 +153,15 @@ export function installConnectorHost({
     runtime.onBotsWritten(() => webhooks.botsWritten())
     void webhooks.start()
   }
-  // Once the account's orgs are known, people saved before orgs had rows go in each of them.
-  gitHubInstallations.onChange(() => {
-    const ids = gitHubInstallations.ids()
-    for (const bot of store.getBots()) {
-      if (withGitHubMembersTagged(bot, ids) !== bot) {
-        runtime.bots
-          .update(bot.id, (saved) => ({ members: withGitHubMembersTagged(saved, ids).members }))
-          .catch((error: unknown) => console.warn('[bots] could not tag GitHub people', error))
-      }
-    }
-  })
-  runtime.onBotsWritten(() => avatars.changed())
-  stops.push(runtime.bots.slackIcons.onStored((botId) => avatars.iconStored(botId)))
-  // Turning bots on or off runs a pass of the pictures.
+  // Turning bots on or off: clients hear it, so a window that this host told its bots were off
+  // asks for their drawings again.
   stops.push(
     store.onSettingsChanged((updates) => {
-      // On, what was owed goes; off, the bytes kept for retries are let go. Clients hear it too, so a
-      // window that this host told its bots were off asks for their drawings again.
       if (updates.botsEnabled !== undefined) {
-        avatars.changed()
         runtime.notifyBotsChanged({ kinds: ['settings'] })
       }
     })
   )
-  // A team turning bots on or off, Orca Cloud answering again, or a sign-in: each is a real step for the
-  // pictures, so one that failed to send goes then.
-  stops.push(onTeamFeatureBlockChanged(ORCA_CLOUD_TEAM_POLICY_FLAGS.bots, () => avatars.changed()))
-  if (connector) {
-    stops.push(connector.onBack((why) => avatars.retryOwed(why)))
-  }
-  avatars.changed()
   // The host's store of Request access asks for its bots: their list, and the phones' push of new ones.
   const accessWatch = createBotAccessRequestWatch({
     ...botAccessHost(runtime),
@@ -215,7 +172,6 @@ export function installConnectorHost({
     now: () => Date.now()
   })
   runtime.botAccessWatch = accessWatch
-  runtime.connectorGitHubInstallations = gitHubInstallations
   stops.push(accessWatch.start())
   if (imessageConnectorOn()) {
     let stopped = false
@@ -295,24 +251,9 @@ export function installConnectorHost({
     runtime.larkHostLifecycle = null
     larkInstall.stop()
   })
-  // Connect Linear's login lasts a day: refresh it after startup's rush, and on wake where the host says.
-  // Skip importing the Linear OAuth stack when no Linear workspace/token file exists on disk.
-  let stopped = false
-  const isLinearRefreshActive = () => !stopped && !isFenced()
-  const refreshLinearLogins = () => {
-    void refreshLinearLoginsIfPresent(isLinearRefreshActive).catch((error: unknown) =>
-      console.warn('[linear] login refresh failed', error)
-    )
-  }
-  const linearRefreshTimer = setTimeout(refreshLinearLogins, LINEAR_LOGIN_REFRESH_DELAY_MS)
-  linearRefreshTimer.unref?.()
-  stops.push(() => clearTimeout(linearRefreshTimer))
   return {
-    gitHubInstallations,
-    refreshLinearLogins,
     startPhoneAccess: () => phoneAccess?.start(),
     stop: () => {
-      stopped = true
       stops.splice(0).forEach((stop) => stop())
     }
   }

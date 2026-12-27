@@ -2,7 +2,6 @@ import { botTargetError } from './automation-validation'
 import { useFieldError } from '@/components/ui/field-error'
 import { useId } from 'react'
 import { MessageSquare } from 'lucide-react'
-import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import {
   Select,
@@ -16,19 +15,13 @@ import type { AutomationBotTarget } from '../../../../../shared/automations/auto
 import type { Bot } from '../../../../../shared/bot-types'
 import { AUTOMATION_EDITOR_SECTION_LABEL_CLASS, Field } from '../automation-page-parts'
 import { botResultsPlace } from '../../../../../shared/automation-bot-target'
-import {
-  botResultsToChoice,
-  botResultsToOf,
-  withBotResultsPlace,
-  type BotResultsToChoice
-} from '../../../../../shared/automations/bot-automation-target-edit'
 import { botTargetChatTitle } from './automation-bot-runs-in-chat'
 
 type AutomationBotTargetFieldsProps = {
   attempted?: boolean
   target: AutomationBotTarget
-  bot: Pick<Bot, 'name' | 'slack' | 'linear'> | null
-  /** Only Slack, GitHub or Linear events start it, so each run has a thread to answer in. */
+  bot: Pick<Bot, 'name'> | null
+  /** Only events with a thread can post to the event's thread. */
   hasEventThread: boolean
   /** This computer's Orca Cloud binds an event's run to its thread. */
   threadReplies: boolean
@@ -53,8 +46,7 @@ export function AutomationBotTargetFields({
   const threadReady = threadReplies && hasEventThread && target.runsIn === 'new'
   const botName = bot?.name ?? ''
   const chatLabel = t('automations.botTarget.chat', "{{name}}'s Chat", { name: botName })
-  const choice = botResultsToChoice(target.resultsTo)
-  const posted = typeof target.resultsTo === 'object' ? target.resultsTo : null
+  const choice = target.resultsTo
   const placeField = useFieldError(attempted ? botTargetError(target) : null)
   const reactId = useId()
   const runsInLabel = t('automations.botTarget.runsIn', 'Runs in')
@@ -96,9 +88,7 @@ export function AutomationBotTargetFields({
       <Field labelClassName={AUTOMATION_EDITOR_SECTION_LABEL_CLASS} label={resultsToLabel}>
         <Select
           value={choice}
-          onValueChange={(next: BotResultsToChoice) =>
-            onChange({ ...target, resultsTo: botResultsToOf(next) })
-          }
+          onValueChange={(next: typeof choice) => onChange({ ...target, resultsTo: next })}
         >
           <SelectTrigger aria-label={resultsToLabel} className="w-full">
             <SelectValue />
@@ -122,24 +112,6 @@ export function AutomationBotTargetFields({
                       "The event's thread (Orca Cloud doesn't support this yet)"
                     )}
             </SelectItem>
-            {/* A channel post goes through the bot's Slack app, so it needs one. */}
-            <SelectItem value="channel" disabled={!bot?.slack && choice !== 'channel'}>
-              {bot?.slack
-                ? t('automations.botTarget.resultsToChannel', 'A channel')
-                : t(
-                    'automations.botTarget.resultsToChannelNeedsSlack',
-                    'A channel (connect Slack first)'
-                  )}
-            </SelectItem>
-            {/* A comment goes through Orca's Linear app, so the bot must be on Linear. */}
-            <SelectItem value="linear" disabled={!bot?.linear && choice !== 'linear'}>
-              {bot?.linear
-                ? t('automations.botTarget.resultsToLinear', 'A Linear issue')
-                : t(
-                    'automations.botTarget.resultsToLinearNeedsLinear',
-                    'A Linear issue (connect Linear first)'
-                  )}
-            </SelectItem>
             {/* CLI-saved --results-to owner; offered only once saved, with no new desktop picker. */}
             {target.resultsTo === 'owner' ? (
               <SelectItem value="owner">{botResultsPlace('owner')}</SelectItem>
@@ -149,28 +121,6 @@ export function AutomationBotTargetFields({
             </SelectItem>
           </SelectContent>
         </Select>
-        {posted ? (
-          <Input
-            {...placeField.props}
-            value={botResultsPlace(posted)}
-            placeholder={
-              choice === 'channel'
-                ? t('automations.botTarget.channelPlaceholder', '#channel or a Slack link')
-                : t(
-                    'automations.botTarget.linearIssuePlaceholder',
-                    'Issue key (e.g. ENG-123) or a Linear link'
-                  )
-            }
-            aria-label={
-              choice === 'channel'
-                ? t('automations.botTarget.channelLabel', 'Channel')
-                : t('automations.botTarget.linearIssueLabel', 'Linear issue')
-            }
-            onChange={(event) =>
-              onChange({ ...target, resultsTo: withBotResultsPlace(posted, event.target.value) })
-            }
-          />
-        ) : null}
         {placeField.hint}
         {/* A run in the Chat itself already left its result there for the bot. */}
         {choice === 'chat' && target.runsIn === 'new' ? (

@@ -14,7 +14,6 @@ import { chatImageAccess } from '@/lib/files/access/local-file-access'
 import { basename } from '@/lib/path'
 import { useTranslate } from '@/i18n/use-translate'
 import type { LinkAction } from '@/components/link-actions/link-action-request'
-import { jiraImageReference } from '../../../../../../shared/jira/jira-attachment-image'
 import { filesystemPathToFileUri } from '../../../../../../shared/file-links/file-uri-path'
 import {
   createNativeChatFileHref,
@@ -139,7 +138,7 @@ function NativeChatMarkdownImagePreview({
   const originalImageHref =
     route.kind === 'file' ? createNativeChatFileHref(route.pathText, 'literal') : src
   const external = Boolean(src && /^(?:https?|data|blob):/i.test(src))
-  const attachment = src ? jiraImageReference(src) !== null : false
+  const attachment = false
   const visible = owner?.isVisible ?? true
   if (!visible && near) {
     setNear(false)

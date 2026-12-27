@@ -417,9 +417,6 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
   'automation.runs': { phone: 'execution-host', teammate: 'refused' },
   'automation.show': { phone: 'execution-host', teammate: 'refused' },
   'automation.update': { phone: 'execution-host', teammate: 'refused' },
-  'bitbucket.connect': { phone: 'refused', teammate: 'refused' },
-  'bitbucket.disconnect': { phone: 'refused', teammate: 'refused' },
-  'bitbucket.status': { phone: 'refused', teammate: 'refused' },
   'botShare.provisionPhone': { phone: 'refused', teammate: { class: 'own', hostWindow: 'none' } },
   'botShare.revokePhone': { phone: 'refused', teammate: { class: 'own', hostWindow: 'none' } },
   'bots.access.decide': { phone: 'execution-host', teammate: 'refused' },
@@ -435,8 +432,6 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
     phone: 'execution-host',
     teammate: { class: 'scoped', hostWindow: 'none' }
   },
-  'bots.avatar.slackIcon.upload': { phone: 'refused', teammate: 'refused' },
-  'bots.avatar.slackIcon.wanted': { phone: 'refused', teammate: 'refused' },
   'bots.avatar.upload': { phone: 'execution-host', teammate: 'refused' },
   'bots.chat.open': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
   'bots.chat.reset': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
@@ -543,16 +538,6 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
     teammate: { class: 'filtered', hostWindow: 'none' }
   },
   'bots.discord.unlink': { phone: 'refused', teammate: 'accountWide' },
-  'bots.github.setDefaultBot': { phone: 'execution-host', teammate: 'accountWide' },
-  'bots.github.state': {
-    phone: 'execution-host',
-    teammate: { class: 'filtered', hostWindow: 'none' }
-  },
-  'bots.github.unlink': { phone: 'execution-host', teammate: 'accountWide' },
-  'bots.github.users': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
   'bots.googleSetup.answer': {
     phone: 'execution-host',
     teammate: { class: 'scoped', hostWindow: 'none' }
@@ -639,16 +624,6 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
   'bots.lark.pollQr': { phone: 'refused', teammate: 'accountWide' },
   'bots.lark.startQr': { phone: 'refused', teammate: 'accountWide' },
   'bots.lark.state': { phone: 'refused', teammate: 'accountWide' },
-  'bots.linear.members': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'bots.linear.setDefaultBot': { phone: 'execution-host', teammate: 'accountWide' },
-  'bots.linear.state': {
-    phone: 'execution-host',
-    teammate: { class: 'filtered', hostWindow: 'none' }
-  },
-  'bots.linear.unlink': { phone: 'execution-host', teammate: 'accountWide' },
   'bots.links.list': { phone: 'refused', teammate: 'refused' },
   'bots.links.unlink': { phone: 'refused', teammate: 'refused' },
   'bots.list': { phone: 'execution-host', teammate: { class: 'filtered', hostWindow: 'none' } },
@@ -682,40 +657,6 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
   'bots.share.stop': { phone: 'execution-host', teammate: 'refused' },
   'bots.share.view': { phone: 'execution-host', teammate: 'refused' },
   'bots.skillProjects.scan': { phone: 'execution-host', teammate: 'refused' },
-  'bots.slack.adoptApp': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'bots.slack.forgetGrant': { phone: 'execution-host', teammate: 'accountWide' },
-  'bots.slack.handOff': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'bots.slack.members': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'bots.slack.remove': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'bots.slack.saveGrant': { phone: 'execution-host', teammate: 'accountWide' },
-  'bots.slack.setPostAs': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'bots.slack.setUpApp': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'bots.slack.setUpAppForAccount': {
-    phone: 'refused',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'bots.slack.state': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
   'bots.suggest': { phone: 'refused', teammate: 'refused' },
   'bots.suggestions.dismiss': { phone: 'execution-host', teammate: 'refused' },
   'bots.suggestions.start': { phone: 'execution-host', teammate: 'refused' },
@@ -1306,9 +1247,6 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
   'connector.postOwner': { phone: 'refused', teammate: 'refused' },
   'connector.react': { phone: 'refused', teammate: 'refused' },
   'connector.reply': { phone: 'refused', teammate: 'refused' },
-  'connector.slackMirror.post': { phone: 'execution-host', teammate: 'refused' },
-  'connector.slackMirror.set': { phone: 'execution-host', teammate: 'refused' },
-  'connector.slackMirror.status': { phone: 'execution-host', teammate: 'refused' },
   'connector.wakeReplyPlace': { phone: 'refused', teammate: 'refused' },
   'desktop.openMobilePairing': { phone: 'refused', teammate: 'refused' },
   'desktop.openWindowInBackground': { phone: 'refused', teammate: 'refused' },
@@ -1320,45 +1258,6 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
   'desktopBrowserBridge.resultChunk': { phone: 'refused', teammate: 'refused' },
   'desktopBrowserBridge.setUnroutedStatus': { phone: 'refused', teammate: 'refused' },
   'diagnostics.memory': { phone: 'paired-desktop', teammate: 'refused' },
-  'emulator.addFile': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.attach': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.availability': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.ax': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.button': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.checkInput': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.closeTab': { phone: 'refused', teammate: 'refused' },
-  'emulator.exec': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.gesture': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.install': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.key': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.keyboard': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.kill': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.launch': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.list': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.listDevices': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.listSimulators': {
-    phone: 'refused',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'emulator.listTabs': { phone: 'refused', teammate: 'refused' },
-  'emulator.logcat': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.openUrl': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.permissions': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.readCapture': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.repairInput': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.rotate': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.screenshot': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.shutdown': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.syncKeyboardLayout': {
-    phone: 'refused',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'emulator.tap': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.type': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'emulator.unregisterActive': {
-    phone: 'refused',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
   'environment.doctor': { phone: 'refused', teammate: 'refused' },
   'files.browseServerDir': { phone: 'execution-host', teammate: 'refused' },
   'files.commitUpload': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
@@ -1559,10 +1458,6 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
     phone: 'execution-host',
     teammate: { class: 'scoped', hostWindow: 'none' }
   },
-  'git.cancelGeneratePullRequestFields': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
   'git.checkIgnored': {
     phone: 'execution-host',
     teammate: { class: 'scoped', hostWindow: 'none' }
@@ -1592,10 +1487,6 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
   'git.fetch': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
   'git.forkSync': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
   'git.generateCommitMessage': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'git.generatePullRequestFields': {
     phone: 'execution-host',
     teammate: { class: 'scoped', hostWindow: 'none' }
   },
@@ -1663,241 +1554,6 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
   },
   'git.unstage': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
   'git.upstreamStatus': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.addIssueComment': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.addPRReviewComment': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.addPRReviewCommentReply': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.countWorkItems': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.createIssue': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.issue': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'github.listAssignableUsers': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.listBindableAccounts': {
-    phone: 'refused',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.listIssues': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'github.listLabels': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.listWorkItems': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.listWorkItemsBatch': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.markPRDraft': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.markPRReadyForReview': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.mergePR': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'github.prCheckDetails': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.prChecks': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'github.prComments': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.prFileContents': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.prForBranch': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.project.addIssueCommentBySlug': {
-    phone: 'paired-desktop',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.project.clearItemField': { phone: 'paired-desktop', teammate: 'refused' },
-  'github.project.deleteIssueCommentBySlug': {
-    phone: 'paired-desktop',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.project.listAccessible': { phone: 'paired-desktop', teammate: 'refused' },
-  'github.project.listAssignableUsersBySlug': {
-    phone: 'paired-desktop',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.project.listIssueTypesBySlug': {
-    phone: 'paired-desktop',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.project.listLabelsBySlug': {
-    phone: 'paired-desktop',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.project.listViews': { phone: 'paired-desktop', teammate: 'refused' },
-  'github.project.resolveRef': { phone: 'paired-desktop', teammate: 'refused' },
-  'github.project.updateIssueBySlug': {
-    phone: 'paired-desktop',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.project.updateIssueCommentBySlug': {
-    phone: 'paired-desktop',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.project.updateIssueTypeBySlug': {
-    phone: 'paired-desktop',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.project.updateItemField': { phone: 'paired-desktop', teammate: 'refused' },
-  'github.project.updatePullRequestBySlug': {
-    phone: 'paired-desktop',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.project.viewTable': { phone: 'paired-desktop', teammate: 'refused' },
-  'github.project.workItemDetailsBySlug': {
-    phone: 'paired-desktop',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.rateLimit': { phone: 'refused', teammate: 'refused' },
-  'github.removePRReviewers': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.repoIssueSource': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.repoSlug': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'github.repoUpstream': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'github.requestPRReviewers': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.rerunPRChecks': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.resolveReviewThread': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.setPRAutoMerge': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.setPRCommentReaction': {
-    phone: 'refused',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.setPRFileViewed': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.submitPRReview': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'github.updateIssue': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.updatePR': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'github.updatePRState': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.updatePRTitle': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.uploadAttachment': { phone: 'execution-host', teammate: 'refused' },
-  'github.validateAccountBinding': {
-    phone: 'refused',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.workItem': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'github.workItemByOwnerRepo': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'github.workItemDetails': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'gitlab.addIssueComment': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'gitlab.addMRComment': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'gitlab.addMRInlineComment': {
-    phone: 'refused',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'gitlab.createIssue': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'gitlab.diagnoseAuth': { phone: 'refused', teammate: 'refused' },
-  'gitlab.jobTrace': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'gitlab.listAssignableUsers': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'gitlab.listIssues': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'gitlab.listLabels': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'gitlab.listMRs': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'gitlab.listWorkItems': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'gitlab.mergeMR': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'gitlab.rateLimit': { phone: 'refused', teammate: 'refused' },
-  'gitlab.resolveMRDiscussion': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'gitlab.retryJob': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'gitlab.todos': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'gitlab.updateIssue': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'gitlab.updateMR': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'gitlab.updateMRReviewers': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'gitlab.updateMRState': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'gitlab.workItemByPath': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'gitlab.workItemDetails': {
     phone: 'execution-host',
     teammate: { class: 'scoped', hostWindow: 'none' }
   },
@@ -1970,54 +1626,6 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
   'host.pwsh.isAvailable': { phone: 'execution-host', teammate: 'refused', viewWindow: 'own-fact' },
   'host.wsl.isAvailable': { phone: 'execution-host', teammate: 'refused', viewWindow: 'own-fact' },
   'host.wsl.listDistros': { phone: 'execution-host', teammate: 'refused', viewWindow: 'own-fact' },
-  'hostedReview.create': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'hostedReview.createStacked': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'hostedReview.detectProvider': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'hostedReview.forBranch': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'hostedReview.getCreationEligibility': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'jira.addIssueComment': { phone: 'refused', teammate: 'refused' },
-  'jira.attachmentImage': { phone: 'default-scope-host', teammate: 'refused' },
-  'jira.cancelGenerateIssueSummary': { phone: 'refused', teammate: 'refused' },
-  'jira.connect': { phone: 'default-scope-host', teammate: 'refused' },
-  'jira.createIssue': { phone: 'refused', teammate: 'refused' },
-  'jira.disconnect': { phone: 'refused', teammate: 'refused' },
-  'jira.generateIssueSummary': { phone: 'refused', teammate: 'refused' },
-  'jira.getIssue': { phone: 'default-scope-host', teammate: 'refused' },
-  'jira.getIssueStream': { phone: 'refused', teammate: 'refused' },
-  'jira.getProjectStatusOrder': { phone: 'refused', teammate: 'refused' },
-  'jira.issueComments': { phone: 'default-scope-host', teammate: 'refused' },
-  'jira.issueCommentsStream': { phone: 'refused', teammate: 'refused' },
-  'jira.listAssignableUsers': { phone: 'refused', teammate: 'refused' },
-  'jira.listCreateFields': { phone: 'refused', teammate: 'refused' },
-  'jira.listFavouriteFilters': { phone: 'refused', teammate: 'refused' },
-  'jira.listIssueTypes': { phone: 'refused', teammate: 'refused' },
-  'jira.listIssues': { phone: 'default-scope-host', teammate: 'refused' },
-  'jira.listPriorities': { phone: 'refused', teammate: 'refused' },
-  'jira.listProjects': { phone: 'refused', teammate: 'refused' },
-  'jira.listTransitions': { phone: 'refused', teammate: 'refused' },
-  'jira.lookupIssueSummary': { phone: 'refused', teammate: 'refused' },
-  'jira.readStatus': { phone: 'refused', teammate: 'refused' },
-  'jira.searchIssues': { phone: 'default-scope-host', teammate: 'refused' },
-  'jira.searchUsers': { phone: 'refused', teammate: 'refused' },
-  'jira.selectSite': { phone: 'refused', teammate: 'refused' },
-  'jira.status': { phone: 'default-scope-host', teammate: 'refused' },
-  'jira.testConnection': { phone: 'refused', teammate: 'refused' },
-  'jira.updateIssue': { phone: 'refused', teammate: 'refused' },
   'layout.apply': { phone: 'refused', teammate: 'refused' },
   'layout.getRemoteSnapshots': { phone: 'refused', teammate: 'refused' },
   'layout.reopenHeldPanes': { phone: 'refused', teammate: 'refused' },
@@ -2025,49 +1633,6 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
   'layout.startWslHeldPanes': { phone: 'refused', teammate: 'refused' },
   'layout.subscribe': { phone: 'refused', teammate: { class: 'filtered', hostWindow: 'none' } },
   'layout.unsubscribe': { phone: 'refused', teammate: { class: 'own', hostWindow: 'none' } },
-  'linear.addIssueComment': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.agentIssueList': { phone: 'refused', teammate: 'refused' },
-  'linear.agentProjectList': { phone: 'refused', teammate: 'refused' },
-  'linear.agentSearchIssues': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.agentTeamLabels': { phone: 'refused', teammate: 'refused' },
-  'linear.agentTeamList': { phone: 'refused', teammate: 'refused' },
-  'linear.agentTeamMembers': { phone: 'refused', teammate: 'refused' },
-  'linear.agentTeamStates': { phone: 'refused', teammate: 'refused' },
-  'linear.commentDelete': { phone: 'refused', teammate: 'refused' },
-  'linear.commentEdit': { phone: 'refused', teammate: 'refused' },
-  'linear.connect': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.createIssue': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.createProject': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.disconnect': { phone: 'refused', teammate: 'refused' },
-  'linear.getCustomView': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.getIssue': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.getProject': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.issueAddComment': { phone: 'refused', teammate: 'refused' },
-  'linear.issueAttachLink': { phone: 'refused', teammate: 'refused' },
-  'linear.issueComments': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.issueContext': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.issueCreate': { phone: 'refused', teammate: 'refused' },
-  'linear.issueRelationWrite': { phone: 'refused', teammate: 'refused' },
-  'linear.issueSetState': { phone: 'refused', teammate: 'refused' },
-  'linear.issueUpdateTask': { phone: 'refused', teammate: 'refused' },
-  'linear.listCustomViewIssues': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.listCustomViewProjects': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.listCustomViews': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.listIssues': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.listProjectIssues': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.listProjects': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.listTeams': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.mcpListIssues': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.resolveCurrentIssue': { phone: 'execution-host', teammate: 'refused' },
-  'linear.saveIssue': { phone: 'refused', teammate: 'refused' },
-  'linear.searchIssues': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.selectWorkspace': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.status': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.teamLabels': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.teamMembers': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.teamStates': { phone: 'default-scope-host', teammate: 'refused' },
-  'linear.testConnection': { phone: 'refused', teammate: 'refused' },
-  'linear.updateIssue': { phone: 'default-scope-host', teammate: 'refused' },
   'linkPreview.get': { phone: 'refused', teammate: 'refused' },
   'linkPreview.image': { phone: 'paired-desktop', teammate: 'refused' },
   'managedRuntime.cancel': { phone: 'refused', teammate: 'refused' },
@@ -2388,8 +1953,6 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
   'projectHostSetup.list': { phone: 'execution-host', teammate: 'refused' },
   'projectHostSetup.setupExistingFolder': { phone: 'refused', teammate: 'refused' },
   'projectHostSetup.update': { phone: 'refused', teammate: 'refused' },
-  'reference.find': { phone: 'refused', teammate: 'refused' },
-  'reference.list': { phone: 'refused', teammate: 'refused' },
   'repo.add': { phone: 'execution-host', teammate: 'refused' },
   'repo.addRemote': { phone: 'refused', teammate: 'refused' },
   'repo.baseRefDefault': {
@@ -2409,8 +1972,6 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
   },
   'repo.hooks': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
   'repo.hooksCheck': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'repo.issueCommandRead': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-  'repo.issueCommandWrite': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
   'repo.list': { phone: 'execution-host', teammate: { class: 'filtered', hostWindow: 'none' } },
   'repo.removeSparsePreset': {
     phone: 'refused',
@@ -2712,14 +2273,10 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
   'terminalDaemon.setLimit': { phone: 'refused', teammate: 'refused' },
   'terminalDaemon.severedStatus': { phone: 'refused', teammate: 'refused' },
   'ui.get': { phone: 'paired-desktop', teammate: 'refused', viewWindow: 'own-fact' },
-  'ui.getJiraQuickFilters': { phone: 'execution-host', teammate: 'refused' },
-  'ui.getJiraSavedFilters': { phone: 'execution-host', teammate: 'refused' },
-  'ui.mutateJiraSavedFilters': { phone: 'execution-host', teammate: 'refused' },
   'ui.mutateOrcaHookTrust': { phone: 'paired-desktop', teammate: 'refused' },
   'ui.recordFeatureInteraction': { phone: 'paired-desktop', teammate: 'refused' },
   'ui.set': { phone: 'paired-desktop', teammate: 'refused' },
   'ui.setCollapsed': { phone: 'paired-desktop', teammate: 'refused' },
-  'ui.setJiraQuickFilters': { phone: 'execution-host', teammate: 'refused' },
   'ui.setWorkspaceNotificationMuted': { phone: 'paired-desktop', teammate: 'refused' },
   'updater.check': { phone: 'execution-host', teammate: 'refused' },
   'updater.download': { phone: 'execution-host', teammate: 'refused' },
@@ -2828,14 +2385,6 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
   'worktree.ps': { phone: 'execution-host', teammate: { class: 'filtered', hostWindow: 'none' } },
   'worktree.releaseBotHome': { phone: 'refused', teammate: 'refused' },
   'worktree.resolveCallerParent': { phone: 'refused', teammate: 'refused' },
-  'worktree.resolveMrBase': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
-  'worktree.resolvePrBase': {
-    phone: 'execution-host',
-    teammate: { class: 'scoped', hostWindow: 'none' }
-  },
   'worktree.restore': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
   'worktree.rm': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
   'worktree.runApprovedSetup': {

@@ -1,5 +1,4 @@
 import type { GitPushTarget } from '../../../shared/worktree/types'
-import type { ForgeProviderId } from '../../source-control/forge-provider'
 
 export type SelectedReviewBranchInput = {
   branchNameOverride?: string
@@ -12,28 +11,14 @@ export type SelectedReviewBranchInput = {
 }
 
 type SelectedReviewBranch = {
-  provider: ForgeProviderId
+  provider: 'github' | 'gitlab' | 'bitbucket' | 'azure-devops' | 'gitea'
   number: number
 }
 
+/** Provider reviews left with the integrations: a create never adopts one, whatever a request says. */
 export function getSelectedReviewBranch(
-  args: SelectedReviewBranchInput
+  _args: SelectedReviewBranchInput
 ): SelectedReviewBranch | null {
-  if (typeof args.linkedPR === 'number') {
-    return { provider: 'github', number: args.linkedPR }
-  }
-  if (typeof args.linkedGitLabMR === 'number') {
-    return { provider: 'gitlab', number: args.linkedGitLabMR }
-  }
-  if (typeof args.linkedBitbucketPR === 'number') {
-    return { provider: 'bitbucket', number: args.linkedBitbucketPR }
-  }
-  if (typeof args.linkedAzureDevOpsPR === 'number') {
-    return { provider: 'azure-devops', number: args.linkedAzureDevOpsPR }
-  }
-  if (typeof args.linkedGiteaPR === 'number') {
-    return { provider: 'gitea', number: args.linkedGiteaPR }
-  }
   return null
 }
 

@@ -2,7 +2,6 @@ import { installBrowserInitializationPresentationLifetime } from '@/runtime/web-
 import { installAppBrowserClientHostReclaim } from '@/runtime/browser/client-hosting/app-browser-client-host-reclaim'
 import { followSharedHostsInRepoCatalog } from '@/store/repos/shared-host-repo-catalog'
 import { applySleepingMailWorktrees } from '@/attention/sleeping-mail-worktrees'
-import { observeJiraImageHostStatus } from '@/runtime/jira/runtime-jira-image-cache'
 import { observeRuntimeHostStatusForPendingRemovals } from '@/store/repos/pending-runtime-repo-removal-replay'
 import type { RuntimeHostStatusSnapshot } from '../../../../shared/remote-runtime/host-status/runtime-host-status'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
@@ -41,7 +40,6 @@ import {
   signalBrowserTabRequestsReadyAfterRestore
 } from '@/app-shell/ipc-events/browser/browser-request-ipc-bridge'
 import { registerBrowserStateIpcBridge } from '@/app-shell/ipc-events/browser/browser-state-ipc-bridge'
-import { registerContentCreationIpcBridge } from '@/lib/simulator/launch/content-creation-ipc-bridge'
 import { registerDirectSshStateIpcBridge } from '@/app-shell/ipc-events/direct-ssh/direct-ssh-state-ipc-bridge'
 import { registerRuntimePortForwardsIpcBridge } from '@/app-shell/ipc-events/runtime-events/runtime-port-forwards-ipc-bridge'
 import { registerEphemeralVmLifecycleIpcBridge } from '@/runtime/ephemeral-vm/ephemeral-vm-lifecycle-ipc-bridge'
@@ -164,7 +162,6 @@ export function installAppLifetimeIpcEvents(): () => void {
       useAppStore.getState().applyRuntimeHostStatusSnapshot(snapshot)
       observeRuntimeHostStatusForPendingRemovals(snapshot)
       remoteRuntimeTerminalColorPush.observeStatusSnapshot(snapshot)
-      observeJiraImageHostStatus(snapshot)
     }
     let stopped = false
     unsubs.push(statusApi.onStatusChanged(apply), () => {
@@ -233,7 +230,6 @@ export function installAppLifetimeIpcEvents(): () => void {
   registerMobileAndTerminalCloseIpcBridge(unsubs, backgroundWakeDispatcher.request)
   registerUpdaterStatusIpcBridge(unsubs)
   registerBrowserStateIpcBridge(unsubs, isRuntimeEnvironmentActive)
-  registerContentCreationIpcBridge(unsubs, isRuntimeEnvironmentActive)
   registerBrowserRequestIpcBridge(unsubs)
   signalBrowserTabRequestsReadyAfterRestore(unsubs)
   registerTabLifecycleIpcBridge(unsubs)

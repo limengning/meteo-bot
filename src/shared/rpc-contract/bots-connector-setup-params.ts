@@ -1,12 +1,7 @@
-// `bots.slack.*`, `bots.linear.*`, `bots.github.*`, `bots.links.*` and `bots.connect.*`: a host's Slack, Linear and
-// GitHub setup, run as that host's own Orca account for whichever client asks.
+// `bots.links.*` and `bots.connect.*`: a host's linked accounts and connect trips, run as that
+// host's own Orca account for whichever client asks.
 import * as z from 'zod'
 import { lazyZodSchema } from '../schema/lazy-zod-schema'
-import {
-  SLACK_CONFIG_REFRESH_TOKEN_MAX_LENGTH,
-  SLACK_CONFIG_REFRESH_TOKEN_PREFIX
-} from '../connector-bot-slack-contract'
-import { GITHUB_ID_PATTERN, GITHUB_LOGIN_PATTERN } from '../connector-bot-github-contract'
 import { DISCORD_SNOWFLAKE_PATTERN } from '../connector-bot-discord-contract'
 import { TELEGRAM_NUMERIC_ID_PATTERN } from '../connector-bot-telegram-contract'
 import { LarkRegionSchema } from '../connector-bot-lark-contract'
@@ -16,63 +11,6 @@ import { CONNECTOR_LINK_SOURCES } from '../connectors/connector-links-contract'
 
 const Id = lazyZodSchema(() => z.string().min(1).max(256))
 const Query = lazyZodSchema(() => z.string().max(200))
-
-export const BotSlackGrant = lazyZodSchema(() =>
-  z.object({
-    refreshToken: z
-      .string()
-      .trim()
-      .startsWith(SLACK_CONFIG_REFRESH_TOKEN_PREFIX)
-      .max(SLACK_CONFIG_REFRESH_TOKEN_MAX_LENGTH)
-  })
-)
-export const BotSlackTeam = lazyZodSchema(() => z.object({ teamId: Id }))
-/** Without a team, the bot's first workspace (remove: every workspace). */
-export const BotSlackBot = lazyZodSchema(() => z.object({ botId: Id, teamId: Id.optional() }))
-/** `viaOrca`: the caller takes the answers of one approval for the whole workspace; `adminRequest`: and
- *  those about an admin's approval of this bot. An older host drops them. */
-export const BotSlackSetUp = lazyZodSchema(() =>
-  z.object({
-    botId: Id,
-    teamId: Id,
-    viaOrca: z.literal(true).optional(),
-    adminRequest: z.enum(['offer', 'send']).optional()
-  })
-)
-export type BotSlackSetUp = z.infer<typeof BotSlackSetUp>
-export const BOT_SLACK_SET_UP_APP_FOR_ACCOUNT_METHOD = 'bots.slack.setUpAppForAccount'
-export const BotSlackSetUpForAccount = lazyZodSchema(() =>
-  BotSlackSetUp.extend({ expectedAccountId: Id })
-)
-export const BotSlackMembers = lazyZodSchema(() =>
-  z.object({ botId: Id, query: Query, teamId: Id.optional() })
-)
-/** What messages typed at the bot's computer post as; `setupState` is the after-install pick's. */
-export const BotSlackPostAs = lazyZodSchema(() =>
-  z.union([
-    z.object({
-      botId: Id,
-      teamId: Id,
-      postAs: z.enum(['person', 'computer']),
-      setupState: Id.optional()
-    }),
-    z.object({ botId: Id, teamId: Id, cancel: z.literal(true) })
-  ])
-)
-
-export const BotLinearWorkspace = lazyZodSchema(() => z.object({ workspaceId: Id }))
-export const BotLinearMembers = lazyZodSchema(() => z.object({ workspaceId: Id, query: Query }))
-export const BotLinearDefaultBot = lazyZodSchema(() =>
-  z.object({ workspaceId: Id, botId: Id.nullable() })
-)
-
-export const BotGitHubUsers = lazyZodSchema(() => z.object({ query: Query }))
-/** `userId`: one of the account's linked GitHub users; none is the first (an older cloud has one). */
-const GitHubUserId = lazyZodSchema(() => z.string().regex(GITHUB_ID_PATTERN).optional())
-export const BotGitHubDefaultBot = lazyZodSchema(() =>
-  z.object({ botId: Id.nullable(), userId: GitHubUserId })
-)
-export const BotGitHubUnlink = lazyZodSchema(() => z.object({ userId: GitHubUserId }))
 
 const DiscordSnowflake = lazyZodSchema(() => z.string().regex(DISCORD_SNOWFLAKE_PATTERN))
 export const BotDiscordGuild = lazyZodSchema(() => z.object({ guildId: DiscordSnowflake }))
@@ -112,15 +50,11 @@ const ClientLoopback = lazyZodSchema(() =>
   })
 )
 
-/** `switchAccount` is "Not you?", which lets the person pick another account. `addAccess` (GitHub):
- *  the trip adds access, for `workspace` if named; a host that has it answers `addAccess: true`. */
+/** `switchAccount` is "Not you?", which lets the person pick another account. */
 export const ConnectorConnectStart = lazyZodSchema(() =>
   z.object({
     source: Source,
     switchAccount: z.boolean(),
-    addAccess: z
-      .object({ workspace: z.string().regex(GITHUB_LOGIN_PATTERN).optional() })
-      .optional(),
     /** The asking device opens the page in its own browser and brings the result back here. */
     returnTo: z.literal('client').optional(),
     /** Paired desktop's own loopback listener for `returnTo: 'client'`; older hosts ignore it. */
@@ -137,7 +71,7 @@ export const ConnectorConnectRedeemParams = lazyZodSchema(() =>
   })
 )
 
-/** One of the host account's linked Slack, GitHub or Linear people. */
+/** One of the host account's linked people. */
 export const BotLinkedAccount = lazyZodSchema(() =>
   z.object({
     source: z.enum(CONNECTOR_LINK_SOURCES),

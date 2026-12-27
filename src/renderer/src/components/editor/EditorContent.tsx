@@ -1,10 +1,8 @@
 import { GitGraphTab } from './git-graph/git-graph-tab'
-import { PullRequestTab } from '../right-sidebar/checks-panel/ChecksPanel'
 import type { ActivePluginCustomEditor } from '@/store/plugins/file-editors/plugin-custom-editors'
 import type { MarkdownViewMode, OpenFile } from '@/store/slices/editor/types/open-file'
 import type { PendingEditorReveal } from '@/store/slices/editor/types/pending-editor-reveal'
 import type { GitStatusEntry } from '../../../../shared/git/status/git-status-types'
-import { CheckRunDetailsPanel } from './check-details/panel/CheckRunDetailsPanel'
 import { CombinedDiffViewer, MarkdownPreview } from './editor-lazy-views'
 import { EditorConflictReviewSurface } from './conflict-review/EditorConflictReviewSurface'
 import { getDiffViewerModelKey } from './diff/monaco-view/diff-monaco-model-disposal'
@@ -25,7 +23,6 @@ import { useTranslate } from '@/i18n/use-translate'
 import { useEditorConflictNavigation } from './conflict-review/useEditorConflictNavigation'
 import { useMarkdownDocuments } from './markdown/documents/useMarkdownDocuments'
 import type { MarkdownRenderState } from './markdown/render-mode/markdown-render-mode'
-import { appStoreActions } from '@/store/actions'
 
 // Retry is a user act: it may start a stopped WSL distro.
 
@@ -130,7 +127,6 @@ export function EditorContent({
   // Scope durable PDF zoom by owner: identical paths can belong to different worktrees or remote hosts.
   const pdfPreferenceKey = buildPdfScalePreferenceKey(activeFile)
   const monacoLanguage = resolvedLanguage === 'notebook' ? 'json' : resolvedLanguage
-  const reloadOpenCheckRunDetailsTab = appStoreActions.reloadOpenCheckRunDetailsTab
   const markdownDocuments = useMarkdownDocuments(activeFile, isMarkdown, mdViewMode, handleSave)
   const getConflictNavigation = useEditorConflictNavigation()
   const activeConflictEntry =
@@ -152,42 +148,12 @@ export function EditorContent({
     )
   }
 
-  if (activeFile.mode === 'pull-request') {
+  if (activeFile.mode === 'pull-request' || activeFile.mode === 'check-details') {
+    // Pull-request and check-run tabs are retired with those integrations; restored tabs render empty.
     return (
-      <PullRequestTab
-        key={activeFile.worktreeId}
-        worktreeId={activeFile.worktreeId}
-        isVisible={isVisible}
-      />
-    )
-  }
-
-  if (activeFile.mode === 'check-details') {
-    const checkRunDetails = activeFile.checkRunDetails
-    if (!checkRunDetails) {
-      return (
-        <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
-          {t('auto.components.editor.EditorContent.6c4f1a8d2e', 'Check details are unavailable.')}
-        </div>
-      )
-    }
-    const details = checkRunDetails.details
-    return (
-      <CheckRunDetailsPanel
-        key={JSON.stringify([activeFile.id, viewStateScopeId, checkRunDetails.contextKey])}
-        tabId={activeFile.id}
-        viewStateScopeId={viewStateScopeId}
-        contextKey={checkRunDetails.contextKey}
-        check={checkRunDetails.check}
-        details={details}
-        loading={checkRunDetails.loading}
-        error={checkRunDetails.error}
-        openUrl={details?.detailsUrl ?? details?.url ?? checkRunDetails.check.url}
-        worktreeId={activeFile.worktreeId}
-        onRefresh={() => {
-          void reloadOpenCheckRunDetailsTab(activeFile.id, { wakeWslDistro: true })
-        }}
-      />
+      <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
+        {t('auto.components.editor.EditorContent.6c4f1a8d2e', 'Check details are unavailable.')}
+      </div>
     )
   }
 

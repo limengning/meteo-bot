@@ -31,9 +31,6 @@ export function useWorkspaceSpaceManagerBindings() {
   const openFiles = useAppStoreKey('openFiles')
   const editorDrafts = useAppStoreKey('editorDrafts')
   const browserTabsByWorktree = useAppStoreKey('browserTabsByWorktree')
-  const hostedReviewCache = useAppStoreKey('hostedReviewCache')
-  const issueCache = useAppStoreKey('issueCache')
-  const linearIssueCache = useAppStoreKey('linearIssueCache')
   const settings = useAppStoreKey('settings')
   const activeWorktreeId = useAppStoreKey('activeWorktreeId')
   const activeWorkspaceExecutionHostId = useAppStoreKey('activeWorkspaceExecutionHostId')
@@ -83,9 +80,6 @@ export function useWorkspaceSpaceManagerBindings() {
     openFiles,
     editorDrafts,
     browserTabsByWorktree,
-    hostedReviewCache,
-    issueCache,
-    linearIssueCache,
     settings,
     activeWorktreeId,
     activeWorkspaceExecutionHostId,

@@ -31,10 +31,8 @@ export function createRuntimeGitCommands(
   })
 }
 
-/** Reads past the resolver's one-second linked-issue cache, so template generation sees link/unlink immediately. */
-function linkedIssueReads({
-  host
-}: GitCommandDeps): Pick<GitHost, 'getWorktreeLinkedIssue' | 'getWorktreeLinkedIssueMeta'> {
+/** Reads past the resolver's one-second linked-issue cache, so commit-message generation sees link/unlink immediately. */
+function linkedIssueReads({ host }: GitCommandDeps): Pick<GitHost, 'getWorktreeLinkedIssue'> {
   return {
     getWorktreeLinkedIssue: (worktreeId) => {
       const store = host.store
@@ -43,21 +41,6 @@ function linkedIssueReads({
         return undefined
       }
       return store.getWorktreeMeta(worktreeId)?.linkedIssue ?? null
-    },
-    getWorktreeLinkedIssueMeta: (worktreeId) => {
-      const store = host.store
-      if (!store?.getWorktreeMeta) {
-        return undefined
-      }
-      const meta = store.getWorktreeMeta(worktreeId)
-      return meta
-        ? {
-            linkedIssue: meta.linkedIssue,
-            linkedGitLabIssue: meta.linkedGitLabIssue,
-            linkedWorkItem: meta.linkedWorkItem,
-            linkedItems: meta.linkedItems
-          }
-        : null
     }
   }
 }

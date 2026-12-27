@@ -16,7 +16,6 @@ import {
   useDiscordAwait,
   type DiscordWait
 } from '@/lib/bot-discord-state'
-import { useBotGitHub } from '@/lib/bot-github-state'
 import { cancelConnectorConnect } from '@/lib/connector-connect-state'
 import { useResumeAfterConnect } from '@/lib/use-resume-after-connect'
 import { botDiscordServers, type Bot, type BotDiscordServer } from '../../../../../shared/bot-types'
@@ -85,7 +84,6 @@ export function BotDiscordSetupFlow({
   const intlLocale = useIntlLocale()
   const hostName = useBotHostLabel(bot.hostId)
   const { view, freshReady } = useBotDiscordFresh(bot.hostId, bot.id)
-  const gh = useBotGitHub(bot.hostId)
   const discordAwait = useDiscordAwait(bot.hostId)
   const confirmSignOut = useConfirmConnectorSignOut()
   const [ui, setUi] = useState<DiscordInstallUiState>(INITIAL_DISCORD_INSTALL_UI)
@@ -116,12 +114,7 @@ export function BotDiscordSetupFlow({
       void refreshBotDiscord(bot.hostId)
     }
   })
-  const activeGh =
-    bot.github && gh.status === 'ready'
-      ? gh.github.installations.filter(
-          (e) => !(bot.github?.removedInstallationIds ?? []).includes(e.installationId)
-        ).length
-      : 0
+  const activeGh = 0
   const cap = discordWorkspaceCapInfo(bot, activeGh)
   const step = botDiscordSetupStep(view, signIn.connect, {
     doneServer,
@@ -185,7 +178,7 @@ export function BotDiscordSetupFlow({
             res.ok &&
             patch({
               joinable: res.value.guilds.filter(
-                (e) => !existing.has(e.guildId) || e.guildId === guildId
+                (guild) => !existing.has(guild.guildId) || guild.guildId === guildId
               )
             })
         )

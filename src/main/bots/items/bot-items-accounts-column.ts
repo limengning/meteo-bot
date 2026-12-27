@@ -1,6 +1,5 @@
 import type SyncDatabase from '../../sqlite/sync-database'
 import type { SqliteMigration } from '../../sqlite/sqlite-schema-write-floor'
-import { BOT_PR_WATCH_MIGRATION_SQL } from '../automations/bot-pr-watch-tables'
 
 // Whose item it is: the teammates' Orca accounts (a JSON array) when a chat for them made it; NULL is
 // the owner's, which every older row and every older build's insert reads as. Added at open, not as a
@@ -35,21 +34,20 @@ export const BOT_ITEMS_REASSIGN_STEP: SqliteMigration = {
   apply: ensureBotItemsReassignColumns
 }
 
-/** Step 6 (main #56615): persistent PR-watch table; idempotent via IF NOT EXISTS. */
+/** Step 6 (main #56615): kept for its version slot; its table left with the PR-watch feature. */
 export const BOT_ITEMS_PR_WATCH_STEP: SqliteMigration = {
   raisesWriteFloor: false,
-  sql: BOT_PR_WATCH_MIGRATION_SQL
+  sql: 'SELECT 1'
 }
 
 /** Step 7 (sharing catch-up, after main's steps 5-6): repairs files stamped v5 by an earlier sharing
- *  preview (missing reassign columns) or v6 by the prior sharing merge (missing bot_pr_watches),
- *  while keeping write_floor at 5 so main #56247/#56615 builds can still write. */
+ *  preview (missing reassign columns), while keeping write_floor at 5 so main #56247 builds can
+ *  still write. */
 export const SHARING_PREVIEW_CATCHUP_STEP: SqliteMigration = {
   raisesWriteFloor: false,
   sql: 'SELECT 1',
   apply: (db) => {
     ensureBotItemsReassignColumns(db)
-    db.exec(BOT_PR_WATCH_MIGRATION_SQL)
   }
 }
 

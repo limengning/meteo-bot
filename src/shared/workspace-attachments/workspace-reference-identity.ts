@@ -1,5 +1,3 @@
-import { parseJiraIssueUrl, JIRA_ISSUE_KEY_PATTERN } from '../jira/jira-issue-url'
-import { parseLinearIssueInput, parseLinearIssueUrlIntent } from '../linear/links'
 import { getTaskSourceCacheScope } from '../work-items/task-source-context'
 import type { WorkspaceAttachment } from '../worktree/types'
 import { getPublicForgeProviderForHost } from '../git/remotes/public-forge-host'
@@ -90,35 +88,7 @@ function parseReferenceRoute(
   providerHint: WorkspaceAttachment['provider'] | undefined,
   input: string
 ): WorkspaceAttachment {
-  const linear = parseLinearIssueUrlIntent(url.href)
-  if (linear) {
-    url.pathname = `/${linear.organizationUrlKey.toLowerCase()}/issue/${linear.identifier}`
-    return {
-      provider: 'linear',
-      type: 'issue',
-      number: 0,
-      identifier: linear.identifier,
-      linearIdentifier: linear.identifier,
-      linearOrganizationUrlKey: linear.organizationUrlKey.toLowerCase(),
-      url: url.href
-    }
-  }
-  // Git hosts (and Bitbucket Server /repos/ file views) also serve /browse/KEY-1 paths.
-  const jira =
-    (!providerHint || providerHint === 'jira') && !url.pathname.includes('/repos/')
-      ? parseJiraIssueUrl(input)
-      : null
-  if (jira) {
-    url.pathname = `${jira.sitePath}/browse/${jira.issueKey}`
-    return {
-      provider: 'jira',
-      type: 'issue',
-      number: 0,
-      identifier: jira.issueKey,
-      jiraIdentifier: jira.issueKey,
-      url: url.href
-    }
-  }
+  void input
   // /-/work_items/N is GitLab's newer route for issues.
   const gitlab = /^(\/.+)\/-\/(merge_requests|issues|work_items)\/(\d+)(?:\/.*)?$/.exec(
     toGitLabIssueRoutePath(url.pathname)
@@ -260,8 +230,7 @@ export function getWorkspaceReferenceIdentity(item: WorkspaceAttachment): string
 
 export function parseWorkspaceReferenceQuery(input: string): WorkspaceReferenceQuery {
   const value = input.trim()
-  const linear = parseLinearIssueInput(value)
-  if (JIRA_ISSUE_KEY_PATTERN.test(value) || (linear && !value.includes('://'))) {
+  if (/^[A-Z][A-Z0-9]+-\d+$/.test(value)) {
     return { kind: 'issue-key', identifier: value.toUpperCase() }
   }
   try {

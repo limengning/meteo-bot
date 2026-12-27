@@ -1,4 +1,3 @@
-import { findWorktreeById } from '@/store/github/refresh/worktree-refresh'
 import { getIndexedRepoMap } from '@/store/repos/repository-catalog-index'
 import type { AppState } from '@/store/types'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'
@@ -15,7 +14,7 @@ export function repoFileHasGitBaseline(
   state: AppState,
   file: Pick<OpenFile, 'worktreeId' | 'filePath'>
 ): boolean {
-  const worktree = findWorktreeById(state, file.worktreeId)
+  const worktree = state.getKnownWorktreeById(file.worktreeId) ?? null
   const repo = worktree ? getIndexedRepoMap(state.repos).get(worktree.repoId) : undefined
   if (!worktree || !repo || !isFolderRepo(repo)) {
     return true

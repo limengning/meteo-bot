@@ -6,13 +6,7 @@ import { WEBHOOK_WHERE_OPS } from '../connector-webhook-contract'
 import { requiredString } from './rpc-param-primitives'
 import { BotAgentSetupSchema } from '../bots/settings/bot-agent-setup'
 
-const createResultPlaceRef = () => ({
-  ref: z.string().min(1).optional(),
-  label: z.string().optional()
-})
-
 export const AutomationBotTarget = lazyZodSchema(() => {
-  const ResultPlaceRef = createResultPlaceRef()
   return z.object({
     botId: requiredString('Missing bot id'),
     runsIn: z.enum(['new', 'chat']),
@@ -26,15 +20,13 @@ export const AutomationBotTarget = lazyZodSchema(() => {
       z.literal('chat'),
       z.literal('none'),
       z.literal('thread'),
-      z.literal('owner'),
-      // An id or key, or a link or #name the host looks up; ref and label as the host saved them.
-      z.object({ channel: requiredString('Missing channel'), ...ResultPlaceRef }),
-      z.object({ linearIssue: requiredString('Missing Linear issue'), ...ResultPlaceRef })
+      z.literal('owner')
     ])
   })
 })
 
 const FilterText = lazyZodSchema(() => z.string().min(1))
+
 const createEventTriggerFields = () => ({
   id: FilterText,
   in: z.array(FilterText).optional(),
@@ -57,34 +49,12 @@ const createEventTriggerFields = () => ({
 })
 
 // Strict, so a filter this host can't read fails instead of widening the rule; the store checks limits.
+const _eventTriggerFields = createEventTriggerFields()
+void _eventTriggerFields
 export const AutomationEventTriggers = lazyZodSchema(() => {
-  const EventTriggerFields = createEventTriggerFields()
   return z
     .array(
       z.discriminatedUnion('source', [
-        z
-          .object({
-            ...EventTriggerFields,
-            source: z.literal('slack'),
-            event: z.enum(AUTOMATION_EVENT_KINDS.slack)
-          })
-          .strict(),
-        z
-          .object({
-            ...EventTriggerFields,
-            source: z.literal('github'),
-            event: z.enum(AUTOMATION_EVENT_KINDS.github)
-          })
-          .strict(),
-        z
-          .object({
-            ...EventTriggerFields,
-            source: z.literal('linear'),
-            event: z.enum(AUTOMATION_EVENT_KINDS.linear),
-            // Linear projects by name, id or ref; absent listens in every project.
-            project: z.array(FilterText).optional()
-          })
-          .strict(),
         // Checked on this host only; the store checks sizes and minutes.
         z
           .object({

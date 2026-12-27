@@ -23,14 +23,58 @@ import {
 import { completeAutomationSave } from './automation-save-completion'
 import type { AutomationSaveContext } from './automation-save-context'
 import {
-  botSchedulePatch,
-  isSameBotTarget,
-  trimmedBotTarget
-} from '../../../../../shared/automations/bot-automation-target-edit'
-import { botAutomationSetup } from '../../../../../shared/bots/settings/bot-agent-setup'
+  botAutomationSetup,
+  sameBotAgentSetup
+} from '../../../../../shared/bots/settings/bot-agent-setup'
 import { isBotAgent } from '../../../../../shared/bot-types'
+import {
+  EVENT_ONLY_SCHEDULE,
+  hasAutomationSchedule
+} from '../../../../../shared/automation-event-triggers'
 import type { AutomationHostCatalogEntry } from '../hosts/automation-host-catalog-types'
 import { automationHostRecoveryActions } from '../hosts/automation-host-status-descriptors'
+
+/** The target as saved: results to channel/linear are gone, so nothing to trim. */
+function trimmedBotTarget(target: AutomationBotTarget): AutomationBotTarget {
+  return target
+}
+
+/** Unchanged targets are left out of an edit. */
+function isSameBotTarget(
+  left: AutomationBotTarget | undefined,
+  right: AutomationBotTarget
+): boolean {
+  return (
+    left !== undefined &&
+    left.botId === right.botId &&
+    left.runsIn === right.runsIn &&
+    left.chat?.sessionId === right.chat?.sessionId &&
+    left.resultsTo === right.resultsTo &&
+    Boolean(left.letBotReact) === Boolean(right.letBotReact) &&
+    sameBotAgentSetup(left.agentSetup, right.agentSetup)
+  )
+}
+
+/**
+ * The schedule fields an edit sends: none while unchanged, the never-reached one for "Only on events".
+ * Saved hours stay in the saved zone; only a first schedule takes `schedule.timezone`, when given.
+ */
+function botSchedulePatch(
+  eventsOnly: boolean,
+  current: Pick<Automation, 'dtstart' | 'rrule'> | null,
+  schedule: { rrule: string; dtstart: number; timezone?: string }
+): Partial<Pick<AutomationUpdateInput, 'rrule' | 'dtstart' | 'timezone'>> {
+  const scheduled = current === null || hasAutomationSchedule(current)
+  if (eventsOnly) {
+    return scheduled ? { ...EVENT_ONLY_SCHEDULE } : {}
+  }
+  if (!scheduled) {
+    return schedule
+  }
+  return current?.rrule === schedule.rrule
+    ? {}
+    : { rrule: schedule.rrule, dtstart: schedule.dtstart }
+}
 
 /** Why the bot's host can't hold a new automation, with the repair that can help: an old server needs updating, not Retry. */
 export function botHostUnavailableNotice(

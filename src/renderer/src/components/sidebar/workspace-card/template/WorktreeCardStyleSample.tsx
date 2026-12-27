@@ -2,7 +2,7 @@ import type React from 'react'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import { agentStateLabel } from '@/lib/agent-status/presentation/agent-state-label'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
-import { ReviewIcon } from '@/components/github/review-status-icon'
+import { GitPullRequest } from 'lucide-react'
 import { RepoMarkView } from '@/components/repo/RepoMark'
 import { Badge } from '@/components/ui/badge'
 import { TruncatedSidebarLabel } from '@/components/ui/truncated-sidebar-label'
@@ -38,7 +38,6 @@ import {
 import { DEFAULT_WORKSPACE_CARD_TEMPLATE } from './default-workspace-card'
 
 const FOUR_MINUTES_MS = 4 * 60_000
-const REVIEW = { provider: 'github', state: 'open', status: 'success' } as const
 const PROJECT = 'storefront'
 const BRANCH = 'fix-checkout-total'
 const AGENT = 'claude'
@@ -64,7 +63,7 @@ const SAMPLE_PARTS: Readonly<Record<string, CardInlineElement<SampleCard>['rende
   StatusLane: (_props, _children, { newStyle }) =>
     newStyle ? (
       <span className="mr-1 flex size-5 shrink-0 items-center justify-center">
-        <ReviewIcon review={REVIEW} variant="generic" className="size-[13px] translate-x-px" />
+        <GitPullRequest className="size-[13px] translate-x-px text-muted-foreground opacity-70" />
       </span>
     ) : (
       <span className="shrink-0 pt-[2px]">
@@ -81,7 +80,7 @@ const SAMPLE_PARTS: Readonly<Record<string, CardInlineElement<SampleCard>['rende
   ProjectNameBadge: () => <Badge variant="projectName">{PROJECT}</Badge>,
   Branch: () => branch,
   IdentityLabel: () => branch,
-  Indicators: () => <ReviewIcon review={REVIEW} className="size-3.5" />,
+  Indicators: () => <GitPullRequest className="size-3.5 text-muted-foreground opacity-70" />,
   TitlePrSlot: ({ flushEnd }) => (
     <span
       className={cn(
@@ -89,7 +88,7 @@ const SAMPLE_PARTS: Readonly<Record<string, CardInlineElement<SampleCard>['rende
         flushEnd === true && '-mr-1.5'
       )}
     >
-      <ReviewIcon review={REVIEW} className="size-3.5" />
+      <GitPullRequest className="size-3.5 text-muted-foreground opacity-70" />
     </span>
   ),
   AgentMarkStack: () => (
@@ -161,7 +160,7 @@ function sampleFacts(
     repo: { id: 'sample', name: PROJECT, ssh: false },
     host: { kind: 'local', contextLabel: null, runtimeDisconnected: false },
     git: { conflictOperation: null, remoteBranchConflict: null, cacheTimerActive: false },
-    review: { ...REVIEW, number: 1, title, url: null },
+    review: { provider: 'github', number: 1, title, state: 'open', status: 'success', url: null },
     checks: { total: 1, passing: 1, failing: 0, pending: 0 },
     links: { count: 0, issue: false, linearIssue: false, jiraIssue: false },
     provenance: { automation: false, cli: false, bot: false },

@@ -24,9 +24,6 @@ function applyMainWindowViewRequest(
       }
       store.openSettingsPage()
       return
-    case 'tasks':
-      store.openTaskPage()
-      return
     case 'automations':
       if (request.automationRunNavigation) {
         openBotAutomation(

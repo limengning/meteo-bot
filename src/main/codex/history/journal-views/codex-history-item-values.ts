@@ -1,5 +1,4 @@
-import { CODEX_RESTORE_MAX_BYTES } from '../../structured/journal/codex-structured-journal-translation-restore'
-import { collectHistoryActions } from './codex-history-action-script'
+import { CODEX_RESTORE_MAX_BYTES as _CODEX_RESTORE_MAX_BYTES } from '../../structured/journal/codex-structured-journal-translation-restore'
 import * as bounds from '../../../native-chat/agent-session-journal/item-lifecycle/journal-payload-bounds'
 import { createHash } from 'node:crypto'
 import { setImmediate } from 'node:timers/promises'
@@ -205,9 +204,9 @@ export function capHistoryToolOutput(
   item: CodexThreadItem,
   saved: AgentJournalRenderItem | null,
   check: () => void,
-  { turnId, final }: { turnId: string; final: boolean },
+  { turnId: _turnId, final }: { turnId: string; final: boolean },
   prior?: CodexThreadItem,
-  latest?: unknown
+  _latest?: unknown
 ): Promise<CodexThreadItem> | null {
   const text = historyToolOutputText(item)
   if (text === null || isUtf8ByteLengthWithinLimit(text, JOURNAL_TOOL_OUTPUT_CAP_BYTES)) {
@@ -232,22 +231,17 @@ export function capHistoryToolOutput(
   ) {
     return null
   }
-  const defer = !!previous && isCapCut(previous) && !body?.codexHelperSnapshot
-  const sameTurn = body?.codexHelperTurnId === turnId
-  const minimum = !saved?.agentId ? Infinity : sameTurn ? (previous?.byteLength ?? 0) : 0
-  const actions = collectHistoryActions(defer, minimum, item, prior, body?.input, latest)
-  return cutHistoryToolOutput(item, text, check, previous, actions)
+  return cutHistoryToolOutput(item, text, check, previous)
 }
 
 async function cutHistoryToolOutput(
   item: CodexThreadItem,
   text: string,
   check: () => void,
-  previous: AgentJournalBoundedPayload | undefined,
-  actions: ReturnType<typeof collectHistoryActions>
+  previous: AgentJournalBoundedPayload | undefined
 ): Promise<CodexThreadItem> {
   const hash = createHash('sha256')
-  const chunkSize = actions.current ? 64 * 1024 : 256 * 1024
+  const chunkSize = 256 * 1024
   let prefix: string | undefined
   let byteLength = 0
   for (let offset = 0; offset < text.length;) {
@@ -264,26 +258,9 @@ async function cutHistoryToolOutput(
     hash.update(part, 'utf8')
     byteLength += size
     offset += part.length
-    actions.current?.write(part)
   }
   const digest = hash.digest('hex')
   const unchanged = previous?.byteLength === byteLength && previous.digest === digest
-  const eligible = prefix === previous?.digest || byteLength >= actions.minimum
-  const evidence =
-    (await actions.finish(text, !unchanged && eligible, check)) ??
-    (!previous && item.type !== 'commandExecution' && item.arguments === undefined
-      ? { urls: null, updates: null }
-      : undefined)
-  // Keep the existing worker path when the complete push fits but its ref updates overflow.
-  if (
-    actions.current &&
-    !unchanged &&
-    item.type !== 'dynamicToolCall' &&
-    evidence?.updates === null &&
-    byteLength <= CODEX_RESTORE_MAX_BYTES
-  ) {
-    return prefix ? { ...item, [CODEX_OUTPUT_PREFIX]: prefix } : item
-  }
   const payload = (head: string) =>
     item.type === 'commandExecution'
       ? { aggregatedOutput: head }
@@ -302,8 +279,6 @@ async function cutHistoryToolOutput(
   return {
     ...item,
     ...(prefix ? { [CODEX_OUTPUT_PREFIX]: prefix } : {}),
-    // Replace earlier evidence even when an unchanged result skipped the scan.
-    prActionOutput: evidence,
     ...attachCodexCappedOutputMeta(payload(head), { head, byteLength, digest })
   }
 }

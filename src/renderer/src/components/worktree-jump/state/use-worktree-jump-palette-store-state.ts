@@ -22,7 +22,6 @@ import {
   selectPaletteIndexStatusSnapshot,
   selectPaletteStatusInputs
 } from './worktree-jump-palette-status-inputs'
-import { selectWorktreePaletteCacheInputs } from '@/components/cmd-j/worktree-palette-cache-inputs'
 import { resolveQualifiedIndexedFolderWorkspace } from '@/store/folder-workspaces/folder-workspace-record-index'
 import {
   selectDetectedWorktreesByRepo,
@@ -136,9 +135,6 @@ export function useWorktreeJumpPaletteStoreState({
   const { ptyIdsByTabId, terminalLayoutsByTabId, tabsByWorktree } = useAppStore(
     useShallow((state) => selectPaletteStatusInputs(state, paletteStatusInputsActive))
   )
-  const { prCache, issueCache, hostedReviewCache } = useAppStore(
-    useShallow((state) => selectWorktreePaletteCacheInputs(state, paletteStatusInputsActive))
-  )
   const migrationUnsupportedByPtyId = useAppStoreKey('migrationUnsupportedByPtyId')
   const activeView = useAppStoreKey('activeView')
   const activeWorktreeId = useAppStoreKey('activeWorktreeId')
@@ -231,9 +227,6 @@ export function useWorktreeJumpPaletteStoreState({
     ptyIdsByTabId,
     terminalLayoutsByTabId,
     tabsByWorktree,
-    prCache,
-    issueCache,
-    hostedReviewCache,
     migrationUnsupportedByPtyId,
     activeView,
     activeWorktreeId,

@@ -172,13 +172,12 @@ export async function tearDownRemovedWorktreeRendererState(args: {
   get().removeWorkspaceSpaceWorktrees?.(
     hostId ? [{ id: worktreeId, executionHostId: hostId }] : [worktreeId]
   )
-  // Why: PR/commit-message generation records are keyed by worktree; prune to the surviving set so they don't leak.
+  // Why: commit-message generation records are keyed by worktree; prune to the surviving set so they don't leak.
   const liveWorktreeKeys = new Set(
     get()
       .allWorktrees()
       .map((w) => w.id)
   )
-  // Optional-chained: minimal store assemblies (some unit tests) omit the generation slices.
-  get().prunePullRequestGenerationRecords?.(liveWorktreeKeys)
+  // Optional-chained: minimal store assemblies (some unit tests) omit the generation slice.
   get().pruneCommitMessageGenerationRecords?.(liveWorktreeKeys)
 }

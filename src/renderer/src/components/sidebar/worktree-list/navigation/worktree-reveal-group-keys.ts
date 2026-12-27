@@ -1,4 +1,3 @@
-import type { AppState } from '@/store/types'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import type { ProjectGroup } from '../../../../../../shared/project/groups/project-group-types'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
@@ -15,7 +14,6 @@ import type {
 import type { SidebarOccurrencePlan } from '../../../../../../shared/sidebar-list/hosts/sidebar-row-host'
 import { planSidebarRows } from '../../../../../../shared/sidebar-list/sidebar-row-plan'
 import type { SidebarLineageParentIdentities } from '../../../../../../shared/sidebar-list/lineage/worktree-lineage-projection'
-import { createSidebarPRGroupReader } from '../grouping/pr-group-key'
 
 export function getWorktreeRevealCollapsedGroupKeys(args: {
   occurrencePlan?: SidebarOccurrencePlan
@@ -32,7 +30,6 @@ export function getWorktreeRevealCollapsedGroupKeys(args: {
   collapsedGroups: ReadonlySet<string>
   groupBy: WorktreeGroupBy
   pinnedDisplayPolicy: PinnedWorktreeDisplayPolicy
-  prCache: AppState['prCache'] | null
   workspaceStatuses: readonly WorkspaceStatusDefinition[]
   projectGroups: readonly ProjectGroup[]
   projectGrouping?: ProjectGroupingModel
@@ -46,7 +43,7 @@ export function getWorktreeRevealCollapsedGroupKeys(args: {
       repoMap: args.repoMap,
       // Only the occurrence plan is read, so no row needs every host's registration.
       repos: [...args.repoMap.values()],
-      prGroupOf: createSidebarPRGroupReader(args.repoMap, args.prCache),
+      prGroupOf: () => 'in-progress',
       workspaceStatuses: args.workspaceStatuses,
       projectOrderBy: 'manual',
       lineageById: { ...args.worktreeLineageById },

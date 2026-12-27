@@ -5,7 +5,7 @@ import {
   BOT_DISCORD_OFF,
   type ConnectorDiscordState
 } from '../../../shared/connector-bot-discord-contract'
-import { BOT_SLACK_DESKTOP_ERRORS } from '../../../shared/connector-bot-slack-contract'
+import { CONNECTOR_DESKTOP_ERRORS } from './connector-call-result'
 import type { ExecutionHostId } from '../../../shared/execution-host/execution-host'
 import { botDiscordServers } from '../../../shared/bot-types'
 import { botsExpect } from './bot-catalog-snapshot'
@@ -50,7 +50,7 @@ async function askDiscord(hostId: ExecutionHostId): Promise<BotDiscordView> {
         ? { status: 'off' }
         : { status: 'failed', error: result.error }
   } catch {
-    return { status: 'failed', error: BOT_SLACK_DESKTOP_ERRORS.failed }
+    return { status: 'failed', error: CONNECTOR_DESKTOP_ERRORS.failed }
   }
 }
 

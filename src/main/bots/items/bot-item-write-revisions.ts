@@ -51,13 +51,7 @@ const OP_MARK_REACH: Record<BotItemsOp, BotItemMarkReach> = {
   owedMail: 'none',
   owedCommentAttachmentUploads: 'none',
   commentAttachmentUploads: 'none',
-  prWatchByPr: 'none',
-  // Writes outside the items table: PR watches, and the mail flag on events.
-  prWatchArm: 'none',
-  prWatchUpdate: 'none',
-  prWatchMarkTerminal: 'none',
-  prWatchSync: 'none',
-  prWatchForgetBot: 'none',
+  // Writes outside the items table: the mail flag on events.
   markMailSent: 'none',
   // Writes to one named item. A reassign changes the item's owner, so a read for either bot names it.
   set: 'uid',

@@ -202,8 +202,6 @@ export class RuntimeHostPart implements RuntimeHost {
   /** Startup settled; opening still waits for a launch-capable client. */
   noteAgentLaunchStartupSettled(): void {
     this.agentLaunchRecordWarmup.startupSettled()
-    // Retry only: watches are admitted by the host's serving milestone, which this timer can precede.
-    this.deps.commands().startPullRequestWatches()
   }
 
   /** Warm up before the first client launch so that launch does not open the record. */

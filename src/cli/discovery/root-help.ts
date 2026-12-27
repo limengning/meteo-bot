@@ -86,8 +86,6 @@ export const ROOT_HELP_GROUP_ROWS: LabeledRow[] = [
     summary: 'Inspect and toggle Orca agent lifecycle hooks'
   },
   { label: 'terminal focus', section: 'Terminals', order: 1, summary: 'Alias for terminal switch' },
-  { label: 'linear', section: 'Linear', summary: 'Read and write Linear issues for agents' },
-  { label: 'jira', section: 'Jira', summary: 'Read and write Jira issues for agents' },
   {
     label: 'browser',
     section: 'Browser Automation',

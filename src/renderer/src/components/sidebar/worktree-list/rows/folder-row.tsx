@@ -11,10 +11,7 @@ import {
   type FolderWorkspacePathStatus,
   isConfirmedStaleFolderPathStatus
 } from '../../../../../../shared/folder-workspaces/folder-workspace-path-status'
-import {
-  getFolderWorkspaceWorktree,
-  getFolderWorkspaceHostIdentity
-} from '../../../../../../shared/folder-workspaces/folder-workspace-worktree'
+import { getFolderWorkspaceWorktree } from '../../../../../../shared/folder-workspaces/folder-workspace-worktree'
 import WorktreeCard from '../../workspace-card/surface/WorktreeCard'
 import type { WorktreeGroupBy } from '../../../../../../shared/sidebar-list/row-types'
 import { getVirtualRowTransform } from '../viewport/virtual-rows'
@@ -24,7 +21,6 @@ import {
   LINEAGE_CHILDREN_INLINE_OFFSET
 } from './indentation'
 import type { LineageToggleHandler } from '../../workspace-card/identity/worktree-lineage-toggle-handler-cache'
-import { getFolderWorkspaceCardPrDisplay } from '../../workspace-card/review/folder-workspace-card-pr-display'
 import { FolderPathStatusIndicator } from './FolderPathStatusIndicator'
 import type { WorktreeItemRowContext } from './item-row'
 import {
@@ -51,8 +47,6 @@ export type FolderWorkspaceRowContext = {
   worktreeMap: Map<string, Worktree>
   /** selectSidebarChildrenByParentIdentity */
   childrenByParentIdentity: ReadonlyMap<string, readonly Worktree[]>
-  prCache: AppState['prCache'] | null
-  hostedReviewCache: AppState['hostedReviewCache'] | null
   getCachedFolderWorkspacePathStatus: (request: {
     scope: 'folder-workspace'
     folderWorkspaceId: string
@@ -117,14 +111,6 @@ export function renderFolderWorkspaceOption(args: {
   const activationDisabled =
     pathStatus?.exists === false &&
     (isConfirmedStaleFolderPathStatus(pathStatus) || pathStatus.reason === 'ambiguous-connection')
-  const folderPrDisplay = getFolderWorkspaceCardPrDisplay({
-    folderIdentity: getFolderWorkspaceHostIdentity(row.folderWorkspace),
-    childrenByParentIdentity: ctx.childrenByParentIdentity,
-    repoMap: ctx.repoMap,
-    hostedReviewCache: ctx.hostedReviewCache,
-    prCache: ctx.prCache,
-    settings: ctx.settings
-  })
   const geometry = getFolderWorkspaceRowGeometry({
     experimentalNewWorktreeCardStyle: ctx.newCardStyle,
     isFolderBackedWorkspaceChild:
@@ -190,7 +176,6 @@ export function renderFolderWorkspaceOption(args: {
           activeSurfaceVariant={isActiveWorktree ? ctx.getActiveSurfaceVariant(row) : 'primary'}
           onSelectionGesture={ctx.onSelectionGesture}
           onContextMenuSelect={ctx.onContextMenuSelect}
-          statusPrDisplay={folderPrDisplay}
           hostContextLabel={row.hostContextLabel}
           lineageChildCount={row.lineageChildCount}
           lineageChildRefs={row.lineageChildRefs}

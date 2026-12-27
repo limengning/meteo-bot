@@ -1,9 +1,8 @@
 import { readFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { BoundedMap } from '../../../shared/collections/bounded-map'
-import type { GitHubRepoContext } from '../../github/repositories/github-repository-identity'
-import { readLocalGitConfigSignature } from '../../github/repositories/local-git-config-signature'
-import { parseIncludedConfigPaths } from '../../github/repositories/local-git-config-include-parser'
+import { readLocalGitConfigSignature, type GitRepoContext } from './local-git-config-signature'
+import { parseIncludedConfigPaths } from './local-git-config-include-parser'
 import {
   gitConfigEnvSignatureKey,
   normalizeConfigPathKey,
@@ -37,7 +36,7 @@ export async function readGlobalAndSystemGitConfigSignature(
  * Delegates repo-local signing to `readLocalGitConfigSignature` so existing repo-local-only callers keep their TTL contract.
  */
 export async function readEffectiveLocalGitConfigSignature(
-  context: GitHubRepoContext
+  context: GitRepoContext
 ): Promise<string | undefined> {
   const localSig = await readLocalGitConfigSignature(context)
   if (localSig === undefined) {

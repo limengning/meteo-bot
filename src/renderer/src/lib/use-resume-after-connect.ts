@@ -9,7 +9,7 @@ import {
   type ConnectorConnectView
 } from './connector-connect-state'
 import { takeConnectorResume } from './connector-connect-store'
-import type { BotSlackResult } from '../../../shared/connector-bot-slack-contract'
+import type { ConnectorCallResult } from './connector-call-result'
 import type { ConnectorConnectSource } from '../../../shared/connectors/connector-cloud-contract'
 import type { ExecutionHostId } from '../../../shared/execution-host/execution-host'
 import type { ConnectorConnectRedeem } from '../../../../cloud/packages/connector-contract/src/connect-messages'
@@ -41,7 +41,10 @@ export function useResumeAfterConnect(
     bot?: BotRef
     destination?: ConnectorBrowser
   }) => Promise<void>
-  anotherAccount: (unlink: () => Promise<BotSlackResult<undefined>>, bot?: BotRef) => Promise<void>
+  anotherAccount: (
+    unlink: () => Promise<ConnectorCallResult<undefined>>,
+    bot?: BotRef
+  ) => Promise<void>
 } {
   const connect = useConnectorConnect(hostId, source)
   useEffect(() => {

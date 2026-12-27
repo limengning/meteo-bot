@@ -1,4 +1,3 @@
-import type { PRWatchRead, PRWatchReadValues } from '../../../github/pr-watch/pr-watch-storage'
 import type {
   RewindCheckpointRead,
   RewindCheckpointReadResult
@@ -34,7 +33,6 @@ export type JournalRetiredHead = { sessionId: string; epoch: string | null; gene
 
 export type JournalSqlDatabaseRead =
   | { kind: 'turn-overlaps'; chats: { sessionId: string; openedAt: number | null }[] }
-  | { kind: 'pr-watch'; operation: PRWatchRead }
   | { kind: 'rewind-checkpoints'; operation: RewindCheckpointRead }
   | { kind: 'records'; unreconciled?: true }
   | { kind: 'receipt'; scope: CommandReceiptScope; operationId: string }
@@ -87,7 +85,6 @@ export type JournalSqlDatabaseRead =
 
 export type JournalSqlDatabaseReadResult =
   | { kind: 'turn-overlaps'; ran: (boolean | null)[] }
-  | { kind: 'pr-watch'; value: PRWatchReadValues[PRWatchRead['kind']] }
   | RewindCheckpointReadResult
   | { kind: 'records'; records: JournalSqlStoredRecords }
   | { kind: 'receipt'; receipt: ReturnType<typeof readCommandReceipt> }

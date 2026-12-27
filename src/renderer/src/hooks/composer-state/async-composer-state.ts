@@ -8,15 +8,6 @@ import type { WorkspaceCreateErrorDisplay } from '@/lib/workspace/creation/works
 import { CONTEXTUAL_TOUR_ENABLE_AUTO_WORKSPACE_NAME_EVENT } from '@/lib/contextual-tours/contextual-tour-composer-events'
 import type { GitHubRepositoryIdentity } from '../../../../shared/github/repositories/repository-identity'
 import { getRepoSetupAgentStartupPolicy } from '../../../../shared/workspace-setup/repo-hook-settings-defaults'
-import { getJiraIssueKeyCasingSeedOptions } from '@/lib/work-items/jira/jira-issue-key-casing'
-import type {
-  SmartGitHubPrStartPointSelection,
-  SmartSourceSelection
-} from './linked-work-items/source-selection-decisions'
-import {
-  getInitialAutoManagedWorkspaceName,
-  getInitialGitHubPrStartPointSelection
-} from './composer-decisions'
 
 export function useComposerAsyncState(
   groups: Pick<
@@ -24,11 +15,9 @@ export function useComposerAsyncState(
     'composerTargetStore' | 'runtimeTargetSelection' | 'sourceContextState'
   >
 ) {
-  const { initialGitHubWorkItem, initialName, initialRepoId, newWorkspaceDraft, persistDraft } =
-    groups.composerTargetStore
+  const { newWorkspaceDraft, persistDraft } = groups.composerTargetStore
   const { selectedRepo, selectedRepoConnectionId } = groups.runtimeTargetSelection
-  const { draftLinkedWorkItemSeed, initialLinkedWorkItemSeed, name, note, setName } =
-    groups.sourceContextState
+  const { name, note, setName } = groups.sourceContextState
 
   const [yamlHooks, setYamlHooks] = useState<OrcaHooks | null>(null)
 
@@ -83,13 +72,7 @@ export function useComposerAsyncState(
   const [sparseSelectedPresetId, setSparseSelectedPresetId] = useState<string | null>(null)
 
   const lastAutoNameRef = useRef<string>(undefined!)
-  lastAutoNameRef.current ??= getInitialAutoManagedWorkspaceName({
-    draftName: persistDraft ? newWorkspaceDraft?.name : null,
-    draftLinkedWorkItem: persistDraft ? draftLinkedWorkItemSeed : null,
-    initialName,
-    initialLinkedWorkItem: initialLinkedWorkItemSeed,
-    ...getJiraIssueKeyCasingSeedOptions()
-  })
+  lastAutoNameRef.current ??= ''
 
   const nameRef = useRef<string>(name)
 
@@ -106,18 +89,7 @@ export function useComposerAsyncState(
     noteRef.current = note
   }, [name, note])
 
-  // Retain PR checkout intent while async refs resolve; lazy state accepts null without repeatedly seeding during render.
-  const [initialSmartGitHubPrStartPointSelection] =
-    useState<SmartGitHubPrStartPointSelection | null>(() =>
-      getInitialGitHubPrStartPointSelection({
-        item: initialGitHubWorkItem,
-        linkedWorkItem: initialLinkedWorkItemSeed,
-        repoId: selectedRepo?.id ?? initialRepoId
-      })
-    )
-  const smartSourceSelectionRef = useRef<SmartSourceSelection | null>(
-    initialSmartGitHubPrStartPointSelection
-  )
+  const smartSourceSelectionRef = useRef<string | null>(null)
 
   useEffect(() => {
     const clearAutoManagedName = (): void => {

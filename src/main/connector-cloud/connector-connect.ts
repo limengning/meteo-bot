@@ -3,7 +3,7 @@
 import { randomBytes } from 'node:crypto'
 import { serveLoopbackCallback } from '../orca-profiles/cloud-auth/loopback-callback'
 import { orcaCallbackSuccessPage } from '../orca-profiles/cloud-auth/profile-cloud-callback-page'
-import type { BotSlackResult } from '../../shared/connector-bot-slack-contract'
+import type { CloudAnswerResult } from '../../shared/connector-cloud-answer-result'
 import {
   CONNECT_ACCOUNT_CHANGED,
   type ConnectorConnectSource
@@ -29,9 +29,6 @@ type ConnectClient = Pick<ReturnType<typeof botsCloudClient>, 'startConnect' | '
 const CONNECT_TIMEOUT_MS = 10 * 60_000
 
 const SOURCE_LABELS: Record<ConnectorConnectSource, string> = {
-  linear: 'Linear',
-  github: 'GitHub',
-  slack: 'Slack',
   discord: 'Discord'
 }
 
@@ -78,10 +75,10 @@ export function cancelConnectorConnectsForAccountChange(): void {
 // Opens and keeps the login the redeem carries, which only this computer's key opens; the
 // renderer gets the link without it.
 async function keptLogin(
-  redeemed: BotSlackResult<ConnectorConnectRedeem>,
+  redeemed: CloudAnswerResult<ConnectorConnectRedeem>,
   loginKey: LoginKey | null,
   keepLogin: KeepConnectLogin | undefined
-): Promise<BotSlackResult<ConnectorConnectRedeem>> {
+): Promise<CloudAnswerResult<ConnectorConnectRedeem>> {
   if (!redeemed.ok) {
     return redeemed
   }
@@ -104,7 +101,7 @@ export async function redeemConnectorFallback(
   client: Pick<ConnectClient, 'redeemConnect'>,
   result: string,
   keepLogin?: KeepConnectLogin
-): Promise<BotSlackResult<ConnectorConnectRedeem>> {
+): Promise<CloudAnswerResult<ConnectorConnectRedeem>> {
   const fallback = fallbacks.get(source)
   if (!fallback || fallback.until <= Date.now()) {
     fallbacks.delete(source)
@@ -143,7 +140,7 @@ export async function connectConnector(
     returnTo?: ConnectReturnTo
     clientLoopback?: ClientLoopback
   }
-): Promise<BotSlackResult<ConnectorConnectRedeem | null>> {
+): Promise<CloudAnswerResult<ConnectorConnectRedeem | null>> {
   running.get(source)?.abort()
   fallbacks.delete(source)
   const controller = new AbortController()

@@ -1,7 +1,5 @@
 import {
   EVENT_ONLY_SCHEDULE,
-  isConnectorTrigger,
-  THREAD_REPLIES_UNSUPPORTED,
   type AutomationEventTrigger
 } from '../../shared/automation-event-triggers'
 import type {
@@ -31,7 +29,6 @@ import { applyBotAgentSetupEdit, type BotAgentSetupEdit } from '../bots/bot-agen
 import { getEnabledFlag } from './automation-handler-flags'
 import { getPrecheckFlag } from './automation-precheck-flag'
 import { getTimezoneFlags } from './automation-timezone-flag'
-import { legacyPlaceOf } from '../../shared/connector-place-names'
 import { callerChat } from './automation-caller-chat'
 import { automationItemFlag, linkAutomationToItem } from './automation-item-link'
 import { BOT_CHAT_ID_PREFIX } from '../../shared/bots/chats/bot-chat-row'
@@ -138,18 +135,9 @@ function parseResultsTo(raw: string | undefined): AutomationBotResultsTo | undef
   ) {
     return raw
   }
-  const [kind, ...rest] = raw.split(':')
-  const place = rest.join(':').trim()
-  // An id or key in its one spelling; the host looks a #name, link or ref up.
-  if (place && kind === 'channel') {
-    return { channel: legacyPlaceOf('slack', place) ?? place }
-  }
-  if (place && kind === 'linear') {
-    return { linearIssue: place }
-  }
   throw new RuntimeClientError(
     'invalid_argument',
-    '--results-to must be chat, thread, owner, none, channel:<channel> or linear:<issue>'
+    '--results-to must be chat, thread, owner or none'
   )
 }
 
@@ -162,9 +150,7 @@ function defaultResultsTo(
   threadReplies: boolean
 ): AutomationBotResultsTo {
   const eventsOnly = schedule.dtstart === EVENT_ONLY_SCHEDULE.dtstart && Boolean(on?.length)
-  return threadReplies && eventsOnly && runsIn === 'new' && (on ?? []).every(isConnectorTrigger)
-    ? 'thread'
-    : 'chat'
+  return threadReplies && eventsOnly && runsIn === 'new' ? 'thread' : 'chat'
 }
 
 /** The bot target named by --bot, or null when the automation targets a project. A wait answers
@@ -219,7 +205,10 @@ export async function getBotTargetFlags(
   // Listing first also refuses a host without bots, which would drop the bot and target cwd.
   const bot = await findBot(client, selector)
   if (asked === 'thread' && !bot.threadReplies) {
-    throw new RuntimeClientError('invalid_argument', THREAD_REPLIES_UNSUPPORTED)
+    throw new RuntimeClientError(
+      'invalid_argument',
+      "--results-to thread needs a bot whose service takes thread replies; only the bot's own chat has them now."
+    )
   }
   const resultsTo =
     asked ?? (once ? 'chat' : defaultResultsTo(runsIn, on, schedule, bot.threadReplies))

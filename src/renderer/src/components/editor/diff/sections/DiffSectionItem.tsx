@@ -57,7 +57,6 @@ export const DiffSectionItem = memo(function DiffSectionItem({
   onOpenPreview,
   previewTarget,
   renderHeaderTrailingContent,
-  imageUploadAddress,
   onAddLineComment,
   addLineCommentLabel,
   addLineCommentPlaceholder,
@@ -151,7 +150,6 @@ export const DiffSectionItem = memo(function DiffSectionItem({
 
   useDiffCommentDecorator({
     draftKey: `${draftScope}\0${section.key}`,
-    imageUploadAddress,
     captureCreateComment: !onAddLineComment,
     commentOwner,
     editor: hasLineCommentAction ? modifiedEditor : null,

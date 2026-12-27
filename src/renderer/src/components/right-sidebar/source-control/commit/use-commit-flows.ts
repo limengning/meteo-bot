@@ -4,7 +4,6 @@ import { shouldForcePushWithLeaseForUpstream } from '../../../../../../shared/gi
 import { useCallback, useEffect, useRef } from 'react'
 import { useTaskFolderMemberReview } from '../panel/task-folder-member-review'
 import type { SourceControlPanelFoundation } from '../panel/use-panel-foundation'
-import { useSourceControlCreatePrIntentCommitMessage } from '../review/use-create-pr-intent-commit-message'
 import { useSourceControlConflictAbort } from '../sync/use-conflict-abort'
 import { useSourceControlRemoteActionRunner } from '../sync/use-remote-action-runner'
 import { useSourceControlRebaseContinue } from '../sync/use-rebase-continue'
@@ -26,7 +25,6 @@ export function useSourceControlCommitFlows(foundation: SourceControlPanelFounda
     effectiveBaseRef,
     fastForwardBranch,
     fetchBranch,
-    getCreatePrIntentOperationTarget,
     grouped,
     openCommitGenerationDialog,
     operationStore,
@@ -37,8 +35,6 @@ export function useSourceControlCommitFlows(foundation: SourceControlPanelFounda
     refreshBranchCompareRef,
     refreshGitHistoryRef,
     remoteStatus,
-    remoteStatusForActions,
-    reviewPushTarget,
     setCommitMessageGenerationRecord,
     syncBranch,
     unresolvedConflicts,
@@ -125,7 +121,7 @@ export function useSourceControlCommitFlows(foundation: SourceControlPanelFounda
     head,
     branchName,
     entries: foundation.entries,
-    displayedUpstream: remoteStatusForActions ?? remoteStatus,
+    displayedUpstream: remoteStatus,
     unresolvedConflictCount: unresolvedConflicts.length,
     updateCommitDraft,
     worktreePath
@@ -154,13 +150,8 @@ export function useSourceControlCommitFlows(foundation: SourceControlPanelFounda
     },
     [commitStagedChanges, handleCancelGenerate]
   )
-  const createPrIntentCommitMessage = useSourceControlCreatePrIntentCommitMessage({
-    activeRepo,
-    getCreatePrIntentOperationTarget,
-    operationStore
-  })
   const { runRemoteAction } = useSourceControlRemoteActionRunner({
-    displayedUpstream: remoteStatusForActions ?? remoteStatus,
+    displayedUpstream: remoteStatus,
     head,
     activeRepoTarget,
     activeWorktreeId,
@@ -176,7 +167,7 @@ export function useSourceControlCommitFlows(foundation: SourceControlPanelFounda
     refreshActiveGitStatusAfterMutation,
     refreshBranchCompareRef,
     refreshGitHistoryRef,
-    reviewPushTarget,
+    reviewPushTarget: activeWorktree?.pushTarget ?? null,
     syncBranch,
     worktreePath
   })
@@ -189,9 +180,7 @@ export function useSourceControlCommitFlows(foundation: SourceControlPanelFounda
       if (!ok) {
         return
       }
-      const force =
-        remoteKind === 'push' &&
-        shouldForcePushWithLeaseForUpstream(remoteStatusForActions ?? remoteStatus)
+      const force = remoteKind === 'push' && shouldForcePushWithLeaseForUpstream(remoteStatus)
       const result = await runRemoteAction(force ? 'force_push' : remoteKind, { memberProof })
       if (memberProof && result.status === 'skipped') {
         toast.info(
@@ -202,7 +191,7 @@ export function useSourceControlCommitFlows(foundation: SourceControlPanelFounda
         )
       }
     },
-    [handleCommit, remoteStatus, remoteStatusForActions, runRemoteAction, review, worktreePath]
+    [handleCommit, remoteStatus, runRemoteAction, review, worktreePath]
   )
 
   const conflictAbort = useSourceControlConflictAbort({
@@ -240,7 +229,6 @@ export function useSourceControlCommitFlows(foundation: SourceControlPanelFounda
     handleCommit,
     handleCompleteMerge,
     ...commitMessageGeneration,
-    ...createPrIntentCommitMessage,
     runRemoteAction,
     runCompoundCommitAction,
     ...conflictAbort,

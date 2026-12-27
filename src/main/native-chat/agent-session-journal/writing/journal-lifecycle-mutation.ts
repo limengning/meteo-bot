@@ -1,4 +1,3 @@
-import type { PRActionOutput } from '../../../github/pr-watch/pr-action-output'
 import { journalItemEchoFields, type JournalItemEcho } from '../projection/journal-item-echo'
 import type {
   AgentJournalItemBody,
@@ -25,8 +24,6 @@ export type JournalLifecycleMutationInput = JournalItemAddress &
         kind: 'item'
         echoOf?: unknown
         body: AgentJournalItemBody
-        /** Complete candidate lines for PR Watch when history already cut the output. */
-        prActionOutput?: PRActionOutput
         observedAt?: number
         /** Absent means root on creation, existing producer on revision. */
         linkage?: AgentJournalProducerLinkage

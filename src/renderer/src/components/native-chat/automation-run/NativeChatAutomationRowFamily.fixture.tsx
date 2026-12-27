@@ -25,22 +25,21 @@ function automation(name: string, facts: Partial<BotAutomationFacts>): BotAutoma
   }
 }
 
-const PR = automation('PR #858', {
+const ALERT = automation('Prod alert digest', {
   once: {},
   on: [
     {
       id: 'r1',
-      source: 'github',
-      event: 'ci_failed',
-      subject: 'acme/widgets#858'
+      source: 'gmail',
+      event: 'new_email'
     }
   ]
 })
 // Ahead of the real clock, so these still read Waiting.
 const NORA_BY = { by: Date.now() + 4 * 3_600_000 }
-const NORA = automation("Nora's reply in #orca", {
+const NORA = automation("Nora's reply in the morning thread", {
   once: NORA_BY,
-  on: [{ id: 'r2', source: 'slack', event: 'message', in: ['C1'] }]
+  on: [{ id: 'r2', source: 'gmail', event: 'new_email' }]
 })
 const NORA_PAST_BY = { by: AT - 60_000 }
 const NORA_PAST = { ...NORA, once: NORA_PAST_BY }
@@ -50,11 +49,8 @@ const TRIAGE = automation('Morning triage', {
   dtstart: AT,
   rrule: 'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=9;BYMINUTE=0'
 })
-const BUGS = automation('Bug reports in #bugs', {
-  on: [{ id: 'r3', source: 'slack', event: 'message', in: ['C2'] }]
-})
-const ISSUES = automation('New issues in orca', {
-  on: [{ id: 'r4', source: 'linear', event: 'issue_created' }]
+const CALENDAR = automation('Review prep before standup', {
+  on: [{ id: 'r3', source: 'calendar', event: 'starting_soon' }]
 })
 
 function run(
@@ -65,31 +61,33 @@ function run(
   return { runId, automation: facts, trigger: 'event', instructionsLength: 0, ...rest }
 }
 
-const prRun = run('run-pr', PR, {
+const alertRun = run('run-alert', ALERT, {
   wait: { kind: 'event', at: min(11) },
   event: {
-    source: 'github',
-    event: 'ci_failed',
-    place: 'acme/widgets#858',
+    source: 'gmail',
+    event: 'new_email',
+    place: 'alerts@acme.dev',
     occurredAt: min(11)
   }
 })
-const slackRun = run('run-slack', BUGS, {
-  event: { source: 'slack', event: 'message', place: '#bugs', actor: 'Ana', occurredAt: min(30) }
+const calendarRun = run('run-cal', CALENDAR, {
+  event: {
+    source: 'calendar',
+    event: 'starting_soon',
+    place: 'Standup',
+    actor: 'Ana',
+    occurredAt: min(30)
+  }
 })
 const scheduledRun = run('run-sched', TRIAGE, { trigger: 'scheduled', scheduledFor: min(0) })
-const linearRun = run('run-linear', ISSUES, {
-  event: { source: 'linear', event: 'issue_created', place: 'ORC-42', occurredAt: min(40) }
-})
-
 const noop = (): void => {}
 
 const family = (
   <div className="flex flex-col gap-3 bg-chat-canvas p-4">
-    <NativeChatWaitRow messageId="w1" automation={PR} once={{}} timestamp={AT} />
+    <NativeChatWaitRow messageId="w1" automation={ALERT} once={{}} timestamp={AT} />
     <NativeChatAutomationRunRow
       messageId="r1"
-      run={prRun}
+      run={alertRun}
       state="ran"
       text=""
       timestamp={min(11)}
@@ -141,18 +139,10 @@ const family = (
     />
     <NativeChatAutomationRunRow
       messageId="r3"
-      run={slackRun}
+      run={calendarRun}
       state="ran"
       text=""
       timestamp={min(30)}
-      onRefolded={noop}
-    />
-    <NativeChatAutomationRunRow
-      messageId="r4"
-      run={linearRun}
-      state="not-started"
-      text=""
-      timestamp={min(40)}
       onRefolded={noop}
     />
     <NativeChatAutomationResultRow

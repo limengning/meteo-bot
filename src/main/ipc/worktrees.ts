@@ -1,7 +1,6 @@
 import {
   WORKTREE_CREATE_CHANNELS,
   WORKTREE_PREFETCH_CHANNELS,
-  WORKTREE_REVIEW_BASE_CHANNELS,
   WORKTREE_REMOVAL_CHANNELS,
   WORKTREE_SLEEP_CHANNELS,
   WORKTREE_FORGET_CHANNELS,
@@ -46,11 +45,6 @@ export function registerWorktreeIpc(
     const { registerWorktreeCreateHandlers } =
       await import('./worktrees/create/register-worktree-create-handlers')
     registerWorktreeCreateHandlers(context, ipc, await createHost())
-  })
-  registerLazyIpcHandleGroup(WORKTREE_REVIEW_BASE_CHANNELS, async (ipc) => {
-    const { registerReviewBaseHandlers } =
-      await import('./worktrees/create/register-review-base-handlers')
-    registerReviewBaseHandlers(context, ipc)
   })
   registerLazyIpcHandleGroup(WORKTREE_REMOVAL_CHANNELS, async (ipc) => {
     const { registerWorktreeRemovalHandlers } =

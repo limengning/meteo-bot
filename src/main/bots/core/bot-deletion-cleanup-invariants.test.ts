@@ -58,15 +58,14 @@ afterEach(() => {
 })
 
 describe('bot deletion & group cleanup invariants', () => {
-  it('clears bot-items holds, owed attachments, open items, and PR watches atomically', () => {
+  it('clears bot-items holds, owed attachments, and open items atomically', () => {
     const store = BotItemsStore.open(':memory:')
     disposables.push(store)
     const upRoot = `/tmp/orca-uploads/${AGENT_SESSION_ATTACHMENTS_DIR_NAME}`
-    const seed = (botId: string, pr: string, upId: string, s: string) => {
+    const seed = (botId: string, upId: string, s: string) => {
       const actor: BotItemBotActor = { kind: 'bot', botId, chatId: `c-${botId}` }
       const links = [
         { kind: 'dispatch' as const, ref: `d-${s}` },
-        { kind: 'pr' as const, ref: pr },
         { kind: 'automation' as const, ref: `a-${s}` },
         { kind: 'file' as const, ref: `/w/${s}/a.ts` }
       ]
@@ -84,41 +83,27 @@ describe('bot deletion & group cleanup invariants', () => {
       store.ownerComment(uid, 'Att', { kind: 'owner' }, [
         { path: `${upRoot}/${upId}/a.png`, name: 'a.png', bytes: 10 }
       ])
-      store.prWatchArm({
-        botId,
-        prSubject: pr,
-        itemUid: uid,
-        chatId: actor.chatId,
-        lastEventId: 1,
-        now: 100
-      })
       return uid
     }
     const liveUp = '22222222-2222-4222-8222-222222222222'
-    const deadUid = seed('bot-dead', 'acme/app#42', '11111111-1111-4111-8111-111111111111', 'dead')
-    const liveUid = seed('bot-live', 'acme/app#99', liveUp, 'live')
+    const deadUid = seed('bot-dead', '11111111-1111-4111-8111-111111111111', 'dead')
+    const liveUid = seed('bot-live', liveUp, 'live')
     const q = {
       dispatches: ['d-dead', 'd-live'],
-      prs: ['acme/app#42', 'acme/app#99'],
+      prs: [],
       automations: ['a-dead', 'a-live'],
       worktreePaths: ['/w/dead', '/w/live']
     }
     expect(store.forgetBot('bot-dead', 500)).toEqual({
       closedItems: 1,
-      clearedOwedMail: 1,
-      deletedPrWatches: true
+      clearedOwedMail: 1
     })
     expect(store.activeCleanupHolds(q)).toMatchObject({
       dispatches: ['d-live'],
-      prs: ['acme/app#99'],
       automations: ['a-live'],
       heldWorktreePaths: ['/w/live']
     })
     expect(store.owedCommentAttachmentUploads(upRoot)).toEqual([liveUp])
-    expect([
-      store.prWatchByPr('acme/app#42').length,
-      store.prWatchByPr('acme/app#99').length
-    ]).toEqual([0, 1])
     expect([store.get(deadUid)?.status, store.get(liveUid)?.status]).toEqual([
       'canceled',
       'working'

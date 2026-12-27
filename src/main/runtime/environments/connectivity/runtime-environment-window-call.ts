@@ -18,12 +18,6 @@ import {
   wslOrcadHostSupports
 } from '../../../wsl/orcad/wsl-orcad-host-environments'
 import type { RemoteServerPolicySettingsReader } from '../../../updater/releases/remote-server-release-policy'
-import {
-  BOT_SLACK_SET_UP_APP_FOR_ACCOUNT_METHOD,
-  BotSlackSetUpForAccount
-} from '../../../../shared/rpc-contract/bots-connector-setup-params'
-import { getCompiledSchema } from '../../../schema-validation/zod-schema-compilation'
-import { guardPairedSlackSetupDispatch } from '../../../connector-cloud/connector-transport'
 
 export type RecordRuntimeEnvironmentAnswer = (
   environment: Awaited<ReturnType<typeof resolveEnvironment>>,
@@ -52,24 +46,14 @@ export async function callFromWindow(
   recordAnswer: RecordRuntimeEnvironmentAnswer | undefined,
   args: WindowCallArgs,
   settingsReader?: RemoteServerPolicySettingsReader,
-  readDesktopConnectorAccount: () => string | null = () => null
+  // Slack's paired-setup guard is gone with the integration; callers still thread the account getter.
+  _readDesktopConnectorAccount?: () => string | null
 ): Promise<RuntimeRpcResponse<unknown>> {
-  const slackSetup =
-    args.method === BOT_SLACK_SET_UP_APP_FOR_ACCOUNT_METHOD
-      ? getCompiledSchema(BotSlackSetUpForAccount).safeParse(args.params)
-      : null
-  if (slackSetup && !slackSetup.success) {
-    return {
-      id: args.method,
-      ok: false,
-      error: { code: 'invalid_argument', message: 'Invalid Slack setup request.' }
-    }
-  }
   const environment = await resolveEnvironment(getUserDataPath(), args.selector)
   if (isRuntimeEnvironmentManuallyDisconnected(environment.id)) {
     return manuallyDisconnectedResponse(environment)
   }
-  let callParams = slackSetup?.data ?? args.params
+  let callParams = args.params
   let expectedPairingRevision = args.expectedEnvironmentPairingRevision
   let expectedRuntimeId = args.expectedEnvironmentRuntimeId
   if (
@@ -137,12 +121,6 @@ export async function callFromWindow(
       expectedPairingRevision,
       rendererOrchestrationEnvelope(args.method, accounts.params, args.orchestrationRequestId),
       {
-        prepareGuard: slackSetup
-          ? guardPairedSlackSetupDispatch(
-              slackSetup.data.expectedAccountId,
-              readDesktopConnectorAccount
-            )
-          : undefined,
         expectedEnvironmentRuntimeId: expectedRuntimeId,
         responseTimeoutMs: args.responseTimeoutMs,
         background: args.background === true,

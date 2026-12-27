@@ -2,7 +2,7 @@ import type { BaseRefSearchResult } from '../../../../shared/repository/repo-typ
 import { branchRefLabel } from '../../../../shared/git/refs/branch-ref-label'
 import { getRefSearchTokens } from '../../../../shared/git/refs/ref-search-tokens'
 import { isSafeGitRefName } from '../../../../shared/git/status/git-status-upstream-ref'
-import { isRemoteHeadRef } from '../../../../shared/source-control/hosted-review/hosted-review-refs'
+import { isRemoteHeadRef } from '../../../../shared/git/remotes/remote-head-ref'
 
 export type BranchRef = {
   refName: string

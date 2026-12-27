@@ -1,6 +1,6 @@
 import type { CommandSpec } from '../discovery/command-spec'
 import { CLI_GLOBAL_FLAGS as GLOBAL_FLAGS } from '#shared/cli/cli-argument-boundary'
-import { TEXT_FILE } from './slack'
+import { CHAT_TEXT_FILE_NOTE } from '../chat-apps/chat-app-spec'
 
 export const BOT_POST_COMMAND_SPECS: CommandSpec[] = [
   {
@@ -9,6 +9,6 @@ export const BOT_POST_COMMAND_SPECS: CommandSpec[] = [
     usage:
       'orca bot post --to owner (--text <text> | --text-file <path|->) [--bot <name>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'to', 'text', 'text-file', 'bot'],
-    notes: ["Run from a bot's chat, or name the bot with --bot.", TEXT_FILE]
+    notes: ["Run from a bot's chat, or name the bot with --bot.", CHAT_TEXT_FILE_NOTE]
   }
 ]

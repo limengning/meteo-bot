@@ -13,7 +13,6 @@ export type StartupActions = Pick<
   | 'fetchSettings'
   | 'awaitOwnerWorktreeVisibilityDefaultsHydration'
   | 'fetchKeybindings'
-  | 'initGitHubCache'
   | 'hydrateWorkspaceSession'
   | 'hydrateTabsSession'
   | 'hydrateEditorSession'

@@ -1,12 +1,8 @@
-import { folderWorkspaceKey, parseWorkspaceKey } from '#shared/workspace/identity/workspace-scope'
 import { getBrowserHostLeaseRegistry } from '../browser-host/leases/browser-host-lease-registry-instance'
 import { getBrowserHostRequestRegistry } from '../browser-host/leases/browser-host-request-registry'
 import { RuntimeEdgeCommandController } from '../construction/runtime-edge-command-controller'
 import { peekDesktopBrowserBridgeRegistry } from '../desktop-browser-bridge/desktop-browser-bridge-registry'
 import { resolveRemoteCliBrowserScopeSelector } from '../desktop-browser-bridge/remote-cli-browser-scope'
-import { ownedSavedTabs } from '../emulator/emulator-tabs'
-import type { RuntimeEmulatorBinding } from '../emulator/runtime-emulator-binding'
-import { createRuntimeEmulatorCommandHost } from '../emulator/runtime-emulator-command-host'
 import type { CreatedBrowserTabSelection } from '../session-tabs/layout/created-browser-tab-selection'
 import { BrowserRpcRouting } from './client-pages/browser-rpc-routing'
 import { getRuntimeBrowserPageRegistry } from './client-pages/runtime-browser-page-registry'
@@ -34,9 +30,7 @@ type BrowserCommandOwner = Pick<
       | 'ownerWindowKeyForBrowserTarget'
       | 'retireRuntimeOwnedBrowserSessionTab'
     >
-  > & {
-    readonly emulatorBinding: RuntimeEmulatorBinding
-  }
+  >
 
 export type BrowserCommandControls = {
   edgeCommands: RuntimeEdgeCommandController
@@ -44,17 +38,13 @@ export type BrowserCommandControls = {
   browserRpcRouting: BrowserRpcRouting
 }
 
-/** Wires the browser, emulator and Jira commands, who drives a page, and which host a page call goes to. */
+/** Wires the browser commands, who drives a page, and which host a page call goes to. */
 export function createBrowserCommandControls(
   deps: RuntimeBrowserDeps,
   owner: BrowserCommandOwner
 ): BrowserCommandControls {
-  const { host, window, events } = deps
+  const { window, events } = deps
   const edgeCommands: RuntimeEdgeCommandController = new RuntimeEdgeCommandController({
-    jiraHost: {
-      getSettings: () => host.requireStore().getSettings(),
-      getAgentEnvironment: () => host.accounts.getCommitMessageAgentEnvironment()
-    },
     browserHost: createBrowserCommandHost(deps, owner),
     screencast: {
       registerSubscriptionCleanup: (subscriptionId, cleanup, connectionId) =>
@@ -64,8 +54,7 @@ export function createBrowserCommandControls(
       setDriver: (browserPageId, next) => browserDrivers.set(browserPageId, next),
       notifyRemoteViewersChanged: (browserPageId, hasRemoteViewers) =>
         window.notifier?.browserRemoteViewersChanged?.(browserPageId, hasRemoteViewers)
-    },
-    emulatorHost: createEmulatorHost(deps, owner)
+    }
   })
   const browserDrivers = new RuntimeBrowserDriverController({
     notifyChanged: (browserPageId, next) =>
@@ -155,34 +144,4 @@ function createRpcRouting(
     showsPagesHere: () =>
       window.hasAuthoritativeWindow() || Boolean(browserHostBindings.offscreenBackend)
   })
-}
-
-function createEmulatorHost(
-  { window, host, catalog, events, layout, queries }: RuntimeBrowserDeps,
-  { emulatorBinding, ownerWindowKeyForWorkspaceKey }: BrowserCommandOwner
-): ReturnType<typeof createRuntimeEmulatorCommandHost> {
-  const { workspaceSelection } = catalog
-  return createRuntimeEmulatorCommandHost({
-    getEmulatorBridge: () => emulatorBinding.get(),
-    ensureEmulatorBridge: () => emulatorBinding.ensure(),
-    resolveEmulatorWorkspaceId: (selector) => workspaceSelection.resolveEmulatorId(selector),
-    resolveEmulatorCleanupWorkspaceId: async (selector) =>
-      folderKeyOf(selector) ?? workspaceSelection.resolveEmulatorId(selector),
-    getAuthoritativeWindowId: () => window.graphAuthority.requireLiveWindowId(),
-    ownerWindowKeyForWorkspace: (worktreeId) => ownerWindowKeyForWorkspaceKey(worktreeId),
-    getNotifier: () => window.notifier,
-    getEmulatorTabs: () => ({
-      savedTabs: () => ownedSavedTabs(host.requireStore()),
-      applyLayoutCommand: (command) => layout().applyLayoutCommand(command),
-      terminalTab: (handle) => queries().showTerminal(handle)
-    }),
-    onConnectionClosed: (key, cleanup, id) => events.subscriptions.register(key, cleanup, id),
-    getStore: () => host.requireStore()
-  })
-}
-
-/** A folder that is already gone resolves to nothing, but its emulator still has to be found. */
-function folderKeyOf(selector: string): string | null {
-  const parsed = parseWorkspaceKey(selector.startsWith('id:') ? selector.slice(3) : selector)
-  return parsed?.type === 'folder' ? folderWorkspaceKey(parsed.folderWorkspaceId) : null
 }

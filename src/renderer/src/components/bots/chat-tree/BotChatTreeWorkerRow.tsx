@@ -3,7 +3,7 @@ import { CircleX } from 'lucide-react'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import StatusIndicator from '@/components/sidebar/workspace-card/surface/StatusIndicator'
 import { useAppStore } from '@/store'
-import { findWorktreeById } from '@/store/github/refresh/worktree-refresh'
+import { worktreeBranchById } from '@/lib/bot-worktree-branch'
 import { useNow } from '@/lib/window-activity/use-now'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { botTarget } from '@/lib/bot-hosts'
@@ -176,7 +176,7 @@ export function BotChatTreeWorkerRow({
   const hostId = parsedHost?.kind === 'runtime' ? parsedHost.id : undefined
   const host = useBotHostLabel(hostId ?? LOCAL_EXECUTION_HOST_ID)
   const worktreeBranch = useAppStore((state) =>
-    worker.worktreeId ? (findWorktreeById(state, worker.worktreeId)?.branch ?? null) : null
+    worker.worktreeId ? worktreeBranchById(state, worker.worktreeId) : null
   )
   // The chat, a note or host comes first, so it survives truncation.
   const line2 = [

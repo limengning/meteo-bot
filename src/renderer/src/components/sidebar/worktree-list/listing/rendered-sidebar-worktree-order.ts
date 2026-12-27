@@ -112,11 +112,7 @@ export function computeRenderedSidebarRows(
     scopedRepos: effectiveRepos
   })
   const projectGroups = projectWindowScope ? scopedProjectGroups : allProjectGroups
-  const { prCache } = selectWorktreeListReviewCacheInputs(
-    state,
-    state.groupBy,
-    state.worktreeCardProperties
-  )
+  const { prCache } = selectWorktreeListReviewCacheInputs()
 
   const repoMap = getIndexedRepoMap(state.repos)
   const worktreesByRepo = selectWorktreesByRepo(state)

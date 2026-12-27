@@ -33,7 +33,7 @@ export const days = defineFixture({
       target={{ kind: 'local' }}
       hookId="hook-1"
       botName="Scout"
-      resultsTo={{ channel: '#alerts' }}
+      resultsTo="chat"
     />
   )
 })

@@ -253,7 +253,6 @@ export function usePendingSidebarReveal(
     args.worktrees,
     args.folderWorkspaces,
     args.repoMap,
-    args.prCache,
     args.worktreeLineageById,
     args.occurrencePlan,
     args.worktreeMap,

@@ -15,15 +15,10 @@ import type { StandardEmojiShortcodeEntry } from '../../../../../shared/text/emo
 import type { SmartWorkspaceNameFieldProps } from '@/lib/workspace/creation/smart-workspace-name-field-model'
 import { useWorkItemSourceSearch } from '../source-search/use-work-item-source-search'
 import { useSmartWorkspaceFieldFocusControls } from './use-smart-workspace-field-focus-controls'
-import { useCompletedNameValue, useJiraUrlAutoSelect } from './use-jira-url-auto-select'
 import { useSmartWorkspaceNameFieldActions } from './use-smart-workspace-name-field-actions'
 import { getSmartWorkspaceNameFieldCopy } from './smart-workspace-name-field-copy'
 import { useLatestHandler } from '@/lib/use-latest-handler'
 import { useTranslate } from '@/i18n/use-translate'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { runtimeEnvironmentById } from '@/runtime/hosts/runtime-environment-catalog-index'
-import { relayedWslHostOf } from '../../../../../shared/remote-runtime/relay/relayed-wsl-hosts'
-import { taskSourceRelayedWslHost } from '../../../../../shared/work-items/task-source-relayed-wsl-host'
 
 export function useSmartWorkspaceNameFieldController(props: SmartWorkspaceNameFieldProps) {
   const t = useTranslate()
@@ -31,32 +26,25 @@ export function useSmartWorkspaceNameFieldController(props: SmartWorkspaceNameFi
   const showResultsLoadingRef = useRef<() => void>(null)
   const resultsRetryRef = useRef<HTMLButtonElement>(null)
   const search = useWorkItemSourceSearch({
-    ...props,
-    defaultLinearWorkspaceId: 'all',
-    typedTextEnabled: true,
-    sourceSelected: props.selectedSource !== null,
-    gitlabEnabled: Boolean(props.onGitLabItemSelect)
+    selectedRepo: props.selectedRepo,
+    repos: props.repos,
+    repoId: props.repoId,
+    value: props.value,
+    disabled: props.disabled,
+    textOnly: props.textOnly,
+    branchesEnabled: props.branchesEnabled,
+    repoBackedSourcesDisabled: props.repoBackedSourcesDisabled,
+    typedTextEnabled: true
   })
   const focus = useSmartWorkspaceFieldFocusControls({
-    props: {
-      selectedSource: props.selectedSource,
-      inputRef: props.inputRef,
-      disabled: search.disabled
-    },
-    state: search
+    disabled: search.disabled,
+    inputRef: props.inputRef
   })
-  const {
-    value,
-    selectedSource,
-    disabled = false,
-    onActiveSourceModeChange,
-    pendingEmojiShortcodes,
-    onClearSelectedSource
-  } = props
+  const { value, disabled = false } = props
   const { mode: sourceMode } = search
   // Why: the composer's value handler changes identity per keystroke; a stable wrapper lets the memoized emoji button skip re-renders.
   const handleEmojiPickerValueChange = useLatestHandler((nextValue: string) => {
-    pendingEmojiShortcodes.edit(nextValue)
+    props.pendingEmojiShortcodes.edit(nextValue)
     props.onValueChange(nextValue)
   })
   const { emojiCursor, emojiCommandValue, localInputRef } = focus
@@ -72,11 +60,7 @@ export function useSmartWorkspaceNameFieldController(props: SmartWorkspaceNameFi
         : [],
     [activeEmojiShortcode, emojiDatasetReady]
   )
-  const emojiMenuOpen =
-    !disabled &&
-    selectedSource === null &&
-    activeEmojiShortcode !== null &&
-    emojiSuggestions.length > 0
+  const emojiMenuOpen = !disabled && activeEmojiShortcode !== null && emojiSuggestions.length > 0
   const resolvedEmojiCommandValue = emojiSuggestions.some(
     (suggestion) => `emoji:${suggestion.shortcode}` === emojiCommandValue
   )
@@ -89,12 +73,9 @@ export function useSmartWorkspaceNameFieldController(props: SmartWorkspaceNameFi
       (suggestion) => `emoji:${suggestion.shortcode}` === resolvedEmojiCommandValue
     ) ?? null
   useEffect(() => {
-    onActiveSourceModeChange?.(sourceMode)
-  }, [sourceMode, onActiveSourceModeChange])
+    props.onActiveSourceModeChange?.(sourceMode)
+  }, [sourceMode, props.onActiveSourceModeChange])
   const handleModeChange = (mode: typeof search.mode): void => {
-    if (selectedSource !== null) {
-      onClearSelectedSource()
-    }
     search.setMode(mode)
     if (!search.disabled && mode !== 'text') {
       focus.openSourcePopover(mode)
@@ -107,10 +88,13 @@ export function useSmartWorkspaceNameFieldController(props: SmartWorkspaceNameFi
       focus.localInputRef.current?.focus({ preventScroll: true })
     })
   }
-  const { completedValue, handleInputValueChange, completeCurrentValue } = useCompletedNameValue(
-    value,
-    props.onValueChange
+  const handleInputValueChange = useCallback(
+    (next: string): void => {
+      props.onValueChange(next)
+    },
+    [props]
   )
+  const completeCurrentValue = useCallback((): void => {}, [])
   const foundation = {
     ...props,
     ...search,
@@ -124,7 +108,7 @@ export function useSmartWorkspaceNameFieldController(props: SmartWorkspaceNameFi
     applyReplacement: applyEmojiReplacement,
     datasetReady: emojiDatasetReady,
     inputRef: localInputRef,
-    pendingShortcodes: pendingEmojiShortcodes,
+    pendingShortcodes: props.pendingEmojiShortcodes,
     value
   })
   const completeEmojiShortcode = useCallback(
@@ -132,32 +116,25 @@ export function useSmartWorkspaceNameFieldController(props: SmartWorkspaceNameFi
       if (!isWorkspaceEmojiShortcodeDatasetLoaded()) {
         void loadWorkspaceEmojiShortcodeDataset()
       }
-      pendingEmojiShortcodes.edit(nextValue, nextCursor, localInputRef.current?.selectionEnd)
+      props.pendingEmojiShortcodes.edit(nextValue, nextCursor, localInputRef.current?.selectionEnd)
       return replaceCompletedWorkspaceEmojiShortcode(nextValue, nextCursor)
     },
-    [localInputRef, pendingEmojiShortcodes]
+    [localInputRef, props]
   )
-  useJiraUrlAutoSelect({
-    value,
-    completedValue,
-    search,
-    focus,
-    handleSelect: actions.handleSelect
-  })
   const copy = getSmartWorkspaceNameFieldCopy(
     {
-      ...search,
-      disabledPlaceholder: props.disabledPlaceholder
+      disabled,
+      disabledPlaceholder: props.disabledPlaceholder,
+      mode: sourceMode
     },
     t
   )
-  const jiraRelayedWslMachine = useJiraRelayedWslMachine(props.jiraSourceContext)
   return {
     ...foundation,
     resultsListRef,
     showResultsLoadingRef,
     resultsRetryRef,
-    jiraRelayedWslMachine,
+    textOnly: props.textOnly ?? false,
     ...actions,
     ...copy,
     handleModeChange,
@@ -169,23 +146,8 @@ export function useSmartWorkspaceNameFieldController(props: SmartWorkspaceNameFi
     emojiMenuOpen,
     resolvedEmojiCommandValue,
     selectedEmojiSuggestion,
-    open: focus.open && !search.crossRepoPrompt && !search.disabled && search.mode !== 'text'
+    open: focus.open && !search.disabled && search.mode !== 'text'
   }
-}
-/** The machine whose Orca connects Jira for a source on a relayed WSL host; null for any other. */
-function useJiraRelayedWslMachine(
-  context: SmartWorkspaceNameFieldProps['jiraSourceContext']
-): string | null {
-  const relayed = taskSourceRelayedWslHost(context)
-  const savedName = useAppStoreKey('runtimeEnvironments', (runtimeEnvironments) =>
-    relayed
-      ? runtimeEnvironmentById(runtimeEnvironments, relayed.pairedEnvironmentId)?.name.trim()
-      : undefined
-  )
-  if (!relayed) {
-    return null
-  }
-  return savedName || relayedWslHostOf(context?.hostId)?.pairedName || relayed.pairedEnvironmentId
 }
 
 export type SmartWorkspaceNameFieldController = ReturnType<

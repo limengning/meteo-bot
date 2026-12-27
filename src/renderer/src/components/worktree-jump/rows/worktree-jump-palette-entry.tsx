@@ -1,4 +1,3 @@
-import { WorktreeJumpPaletteTaskRow } from '../tasks/worktree-jump-palette-task-row'
 import { memo } from 'react'
 import type React from 'react'
 import { LayoutTemplate, Search } from 'lucide-react'
@@ -14,10 +13,7 @@ import {
   WorktreeJumpPaletteProjectRow
 } from './worktree-jump-palette-project-action-rows'
 import { WorktreeJumpPaletteWorkspaceTabRow } from './worktree-jump-palette-workspace-tab-row'
-import {
-  WorktreeJumpPaletteBrowserRow,
-  WorktreeJumpPaletteSimulatorRow
-} from './worktree-jump-palette-browser-simulator-rows'
+import { WorktreeJumpPaletteBrowserRow } from './worktree-jump-palette-browser-row'
 import { useTranslate } from '@/i18n/use-translate'
 import { WorktreeJumpPaletteExtraRow } from './worktree-jump-palette-extra-row'
 
@@ -111,16 +107,10 @@ export function WorktreeJumpPaletteEntry({
     )
   }
   if (entry.type === 'create-worktree') {
-    const linearPreview = controller.currentLinearIssuePreview
     return (
       <PaletteCreateWorktreeRow
         className="group mx-0.5 mt-1 flex cursor-pointer items-center gap-3 rounded-lg border border-transparent px-3 py-1.5 text-left outline-none transition-[background-color,border-color,box-shadow] data-[selected=true]:border-border data-[selected=true]:bg-accent data-[selected=true]:text-foreground"
         createWorktreeName={controller.createWorktreeName}
-        linearIdentifier={controller.linearIssueUrlIntent?.identifier ?? null}
-        linearIssue={linearPreview?.issue ?? null}
-        linearPending={controller.linearIssueUrlIntent !== null && linearPreview?.loading !== false}
-        showLinearLoadingFeedback={controller.showLinearLoadingFeedback}
-        taskUrlPreview={controller.taskUrlCreatePreview}
         onSelect={controller.handleCreateWorktree}
       />
     )
@@ -128,11 +118,6 @@ export function WorktreeJumpPaletteEntry({
   if (entry.type === 'worktree') {
     return (
       <WorktreeJumpPaletteWorktreeRow entry={entry} renderKey={renderKey} controller={controller} />
-    )
-  }
-  if (entry.type === 'task') {
-    return (
-      <WorktreeJumpPaletteTaskRow entry={entry} renderKey={renderKey} controller={controller} />
     )
   }
   if (entry.type === 'project-target') {
@@ -157,15 +142,6 @@ export function WorktreeJumpPaletteEntry({
   if (entry.type === 'extra') {
     return (
       <WorktreeJumpPaletteExtraRow entry={entry} renderKey={renderKey} controller={controller} />
-    )
-  }
-  if (entry.type === 'simulator-tab') {
-    return (
-      <WorktreeJumpPaletteSimulatorRow
-        entry={entry}
-        renderKey={renderKey}
-        controller={controller}
-      />
     )
   }
   return (

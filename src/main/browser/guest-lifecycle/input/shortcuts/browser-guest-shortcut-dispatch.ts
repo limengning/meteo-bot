@@ -23,7 +23,6 @@ import {
 } from '../../../../../shared/keybindings/text-input-shortcut-policy'
 
 export type ShouldForwardDictationShortcut = () => boolean
-export type IsMobileEmulatorEnabled = () => boolean
 export type GuestShortcutInput = WindowShortcutInput & {
   isAutoRepeat?: boolean
   isComposing?: boolean
@@ -36,7 +35,6 @@ export type GuestShortcutForwardContext = {
   resolveRenderer: ResolveRenderer
   isLocalRenderer?: (renderer: Electron.WebContents) => boolean
   shouldForwardDictationShortcut?: ShouldForwardDictationShortcut
-  isMobileEmulatorEnabled?: IsMobileEmulatorEnabled
   getKeybindings?: () => KeybindingOverrides | undefined
   /** Read per key; absent = the floating chords stay with the page. */
   getFloatingWorkspaceShortcutsActive?: () => boolean
@@ -228,12 +226,7 @@ export function forwardGuestShortcutInput(
     (!page &&
       !mayBeAltGraph(input) &&
       matchesGuestRightSidebarPanelShortcut(input, process.platform, keybindings)) ||
-    matchesGuestTabShortcut(
-      input,
-      process.platform,
-      keybindings,
-      ctx.isMobileEmulatorEnabled?.() ?? true
-    ) ||
+    matchesGuestTabShortcut(input, process.platform, keybindings) ||
     matchesGuestReboundWorktreeChord(input, process.platform, keybindings)
 
   // Why: a key Orca takes from the page as its own action runs a plugin bound to it instead, as in Orca's own UI.

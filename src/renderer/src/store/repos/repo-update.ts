@@ -3,7 +3,6 @@ import type { Repo } from '../../../../shared/repository/repo-types'
 import { sanitizeRepoIcon } from '../../../../shared/repository/appearance/repo-icon'
 import { normalizeRepoBadgeColor } from '../../../../shared/repository/appearance/repo-badge-color'
 import { normalizeGhAccountBinding } from '../../../../shared/github/accounts/account-binding'
-import { normalizeJiraProjectReference } from '../../../../shared/jira/jira-project-reference'
 import { sanitizeAgentWorkspaceTrustDecision } from '../../../../shared/agent-launch/permissions/agent-workspace-trust-decision'
 import { findRepoForHost, isSameRepoTarget, repoMatchesHostIdentity } from './repo-host-identity'
 import { getRepoHostIdentityForParts } from '../../../../shared/repository/repo-host-identity'
@@ -21,14 +20,6 @@ import { repoUpdateForRuntimeRpc } from '../../../../shared/rpc-contract/project
 
 export function sanitizeRepoUpdate(updates: RepoUpdate): RepoUpdate {
   const sanitized = { ...updates }
-  if ('defaultJiraProject' in sanitized) {
-    const reference = normalizeJiraProjectReference(sanitized.defaultJiraProject)
-    if (reference === undefined) {
-      delete sanitized.defaultJiraProject
-    } else {
-      sanitized.defaultJiraProject = reference
-    }
-  }
   if ('badgeColor' in sanitized) {
     const badgeColor = normalizeRepoBadgeColor(sanitized.badgeColor)
     if (!badgeColor) {
@@ -138,10 +129,6 @@ export function createRepoUpdateActions(
             return false
           }
         }
-        // Why at dispatch: an earlier queued update (an account change) may legitimately replace the owner.
-        const sourceOwner = get().githubSourceCollections?.capture(
-          get().repos.find((r) => repoMatchesHostIdentity(r, projectId, ownerHostId)) ?? ownerRepo
-        )
         try {
           const sanitizedUpdates = sanitizeRepoUpdate(updates)
           const target = ownerTarget
@@ -197,15 +184,8 @@ export function createRepoUpdateActions(
               if (!matchesOwner) {
                 return r
               }
-              if (sourceOwner && !s.githubSourceCollections?.owns(sourceOwner)) {
-                return r
-              }
               if (updatedRepo) {
-                return (
-                  s.githubSourceCollections?.adopt(
-                    adoptFromEndpoint(target, { kind: 'repo', row: updatedRepo })
-                  ) ?? adoptFromEndpoint(target, { kind: 'repo', row: updatedRepo })
-                )
+                return adoptFromEndpoint(target, { kind: 'repo', row: updatedRepo })
               }
               let mergedRepo: Repo = r
               const {
@@ -276,7 +256,7 @@ export function createRepoUpdateActions(
               } else if (browserProfileId !== undefined) {
                 mergedRepo = { ...mergedRepo, browserProfileId }
               }
-              return s.githubSourceCollections?.adopt(mergedRepo) ?? mergedRepo
+              return mergedRepo
             })
             return {
               repos: nextRepos,

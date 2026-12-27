@@ -1,5 +1,4 @@
 import { clipboard } from 'electron'
-import { isSimulatorClipboardSyncOn } from '../../emulator/simulator-host-clipboard'
 import { publishClipboardText } from './clipboard-text-publisher'
 
 // A copied secret (a webhook key) leaves the clipboard after a minute, unless something else replaced it.
@@ -41,9 +40,7 @@ export function createSecretClipboardClearer<Timer>(
 export const clearSecretFromClipboard = createSecretClipboardClearer({
   readText: () => clipboard.readText(),
   // The same publisher wrote the secret: on Wayland only its helper owns the clipboard.
-  // Background simulator copies make the queued recheck worth a second read; without them it is skipped.
-  clear: (stillSecret) =>
-    publishClipboardText('', 'ordinary', isSimulatorClipboardSyncOn() ? stillSecret : undefined),
+  clear: () => publishClipboardText('', 'ordinary'),
   setTimer: (run, ms) => setTimeout(run, ms),
   clearTimer: (timer) => clearTimeout(timer)
 })

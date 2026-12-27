@@ -1,24 +1,8 @@
-// `bots.links.*`: the host account's linked Slack, GitHub and Linear people, as its own Orca account.
+// `bots.links.*`: the host account's linked people, as its own Orca account.
 import { BotLinkedAccount } from '../../../../../../shared/rpc-contract/bots-connector-setup-params'
-import type { BotsCloudClient } from '../../../../../connector-cloud/bots-cloud-client'
-import { clearWorkspaceLogin } from '../../../../../linear/accounts/linear-login-store'
 import { defineMethod } from '../../../core'
 import { requireTeamSharing } from '../access/caller-gates'
-import { withHostCloudClient } from './bots-slack'
-
-/** A Linear workspace's login came with its link (bots.linear.unlink); it goes with the last one. */
-async function forgetLinearLoginOnceUnlinked(
-  client: BotsCloudClient,
-  workspaceId: string
-): Promise<void> {
-  const left = await client.links.list()
-  const stillLinked =
-    !left.ok ||
-    left.value.links.some((other) => other.source === 'linear' && other.workspaceId === workspaceId)
-  if (!stillLinked) {
-    await clearWorkspaceLogin(workspaceId)
-  }
-}
+import { withHostCloudClient } from './host-cloud-client'
 
 export const BOT_LINKS_LIST = defineMethod({
   name: 'bots.links.list',
@@ -40,13 +24,7 @@ export const BOT_LINKS_UNLINK = defineMethod({
   params: BotLinkedAccount,
   handler: async (link, context) => {
     requireTeamSharing()
-    return withHostCloudClient(context, async (client) => {
-      const unlinked = await client.links.unlink(link)
-      if (unlinked.ok && link.source === 'linear') {
-        await forgetLinearLoginOnceUnlinked(client, link.workspaceId)
-      }
-      return unlinked
-    })
+    return withHostCloudClient(context, (client) => client.links.unlink(link))
   }
 })
 

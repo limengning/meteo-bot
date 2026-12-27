@@ -4,29 +4,17 @@ import type { BotAgentSetup } from './bots/settings/bot-agent-setup'
  *  chat the target names. */
 export type AutomationBotRunsIn = 'new' | 'chat'
 /**
- * A channel goes through the bot's Slack app; a Linear issue through Orca's Linear app. channel and
- * linearIssue keep the id or key (C0123ABCD, ENG-123) older clients read and save back; where the
- * host's Orca Cloud takes refs, ref (slack:T1:C1, linear:<org>:<issueId>) is where it posts, and label
- * what people see. 'thread' answers in the Slack thread, pull request or issue the event happened on.
- * 'owner' posts to the bot's paired owner DM on Feishu/Lark, Telegram or iMessage.
+ * 'thread' answers in the thread the event happened on. 'owner' posts to the bot's paired owner DM
+ * on Feishu/Lark, Telegram or iMessage.
  */
-type ResultPlace = { ref?: string; label?: string }
-export type AutomationBotResultsTo =
-  | 'chat'
-  | ({ channel: string } & ResultPlace)
-  | ({ linearIssue: string } & ResultPlace)
-  | 'owner'
-  | 'none'
-  | 'thread'
+export type AutomationBotResultsTo = 'chat' | 'owner' | 'none' | 'thread'
 
-/** The channel, Linear issue, or owner DM a result posts to, by its label where saved as a ref. */
-export function botResultsPlace(
-  resultsTo: Extract<AutomationBotResultsTo, object> | 'owner'
-): string {
+/** Where a result posts, by its label. */
+export function botResultsPlace(resultsTo: AutomationBotResultsTo): string {
   if (resultsTo === 'owner') {
     return 'your DM'
   }
-  return resultsTo.label ?? ('channel' in resultsTo ? resultsTo.channel : resultsTo.linearIssue)
+  return resultsTo
 }
 
 /** The bot an automation runs as: its folder, agent and preamble replace the project target. */

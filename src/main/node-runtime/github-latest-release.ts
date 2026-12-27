@@ -2,7 +2,7 @@
 
 import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
-import { fetchGitHubPublicApiJson } from '../github/api/github-release-fetch'
+import { fetchGitHubPublicApiJson } from '../network/github-public-api'
 import { getMainHttpClient } from '../network/http-client'
 
 const SHA256 = /^[a-f0-9]{64}$/

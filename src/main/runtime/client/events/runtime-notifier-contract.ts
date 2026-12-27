@@ -1,7 +1,5 @@
-import type { EmulatorTabSplit } from '../../../../shared/emulator/emulator-tab-contracts'
 import type { AgentHookNotice } from '../../../../shared/agent-hook-listener/configuration/agent-hook-notice'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
-import type { EmulatorSessionInfo } from '../../../emulator/emulator-types'
 import type { StartupDraftNotPastedEvent } from '../../../../shared/agent-launch/contracts/startup-draft-not-pasted'
 import type { SleepingMailChange } from '../../../../shared/workspace/lifecycle/sleeping-mail-change'
 import type { BotChangeScope } from '../../../../shared/bots/core/bot-change-scope'
@@ -243,18 +241,6 @@ export type RuntimeNotifier = {
   browserDriverChanged?(browserPageId: string, driver: RuntimeTerminalDriverState): void
   browserRemoteViewersChanged?(browserPageId: string, hasRemoteViewers: boolean): void
   clientHostedBrowserRowsChanged?(event: ClientHostedBrowserRowsEvent): void
-  emulatorAutoAttach?(
-    worktreeId: string,
-    info: EmulatorSessionInfo,
-    openTab?: boolean,
-    split?: EmulatorTabSplit
-  ): boolean | void
-  emulatorPaneFocus?(worktreeId: string): boolean | void
-  emulatorSessionEnded?(
-    worktreeId: string,
-    deviceUdid: string,
-    deviceStopped: boolean
-  ): boolean | void
   /** An account switch left this terminal's agent where it was, to keep the text in its prompt. */
   agentHeldForUnsentText?(ptyId: string, event: AgentHeldForUnsentTextEvent): void
   /** The CLI, a phone or another client switched an agent's account on this host. */

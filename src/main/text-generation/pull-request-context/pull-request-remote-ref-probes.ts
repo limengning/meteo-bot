@@ -1,5 +1,5 @@
 import { isSafeGitRefName } from '../../../shared/git/status/git-status-upstream-ref'
-import { isRemoteHeadRef } from '../../../shared/source-control/hosted-review/hosted-review-refs'
+import { isRemoteHeadRef } from '../../../shared/git/remotes/remote-head-ref'
 import { isSafeReviewHeadFetchRemote } from '../../../shared/worktree/hosted-review/review-head-tracking-ref'
 import { resolveLocalBranchName } from '../../git/refs/snapshot/branch-ref-snapshot-data'
 import {

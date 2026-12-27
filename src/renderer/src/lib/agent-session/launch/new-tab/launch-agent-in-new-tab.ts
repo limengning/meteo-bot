@@ -6,7 +6,27 @@ import {
 import type { LaunchAgentInNewTabArgs } from '@/lib/agent-session/launch/new-tab/launch-agent-in-new-tab-args'
 import { useAppStore } from '@/store/index'
 import { toast } from 'sonner'
-import { invalidTerminalArgsMessage } from '../../../workspace/creation/work-item/launch-work-item-direct-messages'
+import {
+  planAgentCliArgsSuffix,
+  type AgentStartupShell
+} from '../../../../../../shared/agent-launch/startup/tui-agent-startup-shell'
+import { translate } from '@/i18n/i18n'
+import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
+import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
+
+function invalidTerminalArgsMessage(
+  agent: TuiAgent,
+  args: string | null | undefined,
+  shell: AgentStartupShell
+): string | null {
+  return planAgentCliArgsSuffix(args, shell).ok
+    ? null
+    : translate(
+        'agentLaunch.invalidArgs',
+        'The CLI arguments for {{value0}} have an unclosed quote. Fix them, then try again.',
+        { value0: getAgentLabel(agent) ?? agent }
+      )
+}
 import {
   agentLaunchCheckSettingsMessage,
   notifyAgentLaunchFailure

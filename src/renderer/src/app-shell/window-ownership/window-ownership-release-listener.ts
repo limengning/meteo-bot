@@ -7,7 +7,6 @@ import {
   flushNativeChatComposerDrafts,
   nativeChatComposerDraftWritesSettled
 } from '@/store/native-chat/drafts/native-chat-composer-draft-persistence'
-import { cancelPendingSimulatorPaneShutdown } from '@/lib/simulator/tabs/simulator-pane-shutdown-timers'
 import { flushPureClientDesktopOverlays } from '@/runtime/workspace-layout/server/pure-client-overlay-flush'
 import { useAppStore } from '@/store/index'
 import { getWorktreeIdFromHostIdentity } from '../../../../shared/worktree/host-qualified-identity'
@@ -269,9 +268,6 @@ export function installWindowOwnershipReleaseListener(deps: {
     const workspaceKeys = new Set(
       notice.workspaces.map((ws) => (ws.includes('|') ? getWorktreeIdFromHostIdentity(ws) : ws))
     )
-    for (const wsKey of workspaceKeys) {
-      cancelPendingSimulatorPaneShutdown(wsKey)
-    }
     clearOwnershipReleaseHoldsForWorkspaces(workspaceKeys, { drainRemaining: true })
     for (const ptyId of collectPtyWorkspaceMap(workspaceKeys).keys()) {
       clearOwnershipReleaseHoldForPty(ptyId, { drainRemaining: true })

@@ -12,12 +12,11 @@ import {
   projectRepoSearchRefsForClient,
   repoSearchRefSelectorForm
 } from './repo-search-ref-projection'
+import { hostQualifiedRepoSelector } from '../../../workspaces/catalog/runtime-repo-selector'
 import {
-  RepoIssueCommandRead,
   RepoSelector,
   RepoWithHost
-} from '../../../../../shared/rpc-contract/github/github-repo-target-params'
-import { hostQualifiedRepoSelector } from '../../../workspaces/catalog/runtime-repo-selector'
+} from '../../../../../shared/rpc-contract/projects/repo-selector-params'
 import { repoHooksCheckIsBackground } from '../../../../../shared/workspace-setup/hooks/repo-hooks-check-wake'
 import { projectRepoVisibilityForClient } from '../../workspace-client-views/repo-visibility-projection'
 import {
@@ -25,7 +24,6 @@ import {
   RepoCloneTarget,
   RepoHooksCheck,
   RepoHooksRead,
-  RepoIssueCommandWrite,
   RepoList,
   RepoPath,
   RepoReorder,
@@ -279,23 +277,5 @@ export const REPO_METHODS = [
     callers: { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
     params: RepoSelector,
     handler: async (params, { runtime }) => runtime.inspectRepoSetupScriptImports(params.repo)
-  }),
-  defineMethod({
-    name: 'repo.issueCommandRead',
-    ...notShared('workspace'),
-    callers: { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-    params: RepoIssueCommandRead,
-    handler: async (params, { runtime }) =>
-      runtime.readRepoIssueCommand(params.repo, { wakeWslDistro: params.wakeWslDistro })
-  }),
-  defineMethod({
-    name: 'repo.issueCommandWrite',
-    ...notShared('workspace'),
-    callers: { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
-    params: RepoIssueCommandWrite,
-    handler: async (params, { runtime }) =>
-      runtime.writeRepoIssueCommand(params.repo, params.content, {
-        wakeWslDistro: params.wakeWslDistro
-      })
   })
 ]

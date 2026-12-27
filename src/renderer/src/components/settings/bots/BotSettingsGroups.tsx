@@ -13,11 +13,8 @@ import { selectExecutionHostDisplayLabel } from '@/runtime/hosts/display/executi
 import { DiscordAccountSettings } from '@/components/bots/discord/DiscordAccountSettings'
 import { useOrcaCloudSignedOut } from '@/components/bots/connectors/orca-cloud-signed-out'
 import { useBotDiscordRead } from '@/lib/bot-discord-state'
-import { GitHubAccountSettings } from '@/components/bots/github/GitHubAccountSettings'
 import { GoogleAccountSettings } from '@/components/bots/google/GoogleAccountSettings'
 import { useGoogleHost } from '@/components/bots/google/google-connect-client'
-import { LinearAccountSettings } from '@/components/bots/linear/LinearAccountSettings'
-import { SlackWorkspacesSettings } from '@/components/bots/slack/SlackWorkspacesSettings'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { useTranslate } from '@/i18n/use-translate'
@@ -100,7 +97,7 @@ function BotHostGroup({
   )
 }
 
-/** An Orca account's Slack workspaces, Linear and GitHub, answered by one computer on it. */
+/** An Orca account's Discord, answered by one computer on it. */
 export function BotAccountGroup({ account }: { account: BotSettingsAccount }): React.JSX.Element {
   const t = useTranslate()
   const computers = account.computers.join(', ')
@@ -116,14 +113,11 @@ export function BotAccountGroup({ account }: { account: BotSettingsAccount }): R
             : computers
       }
     >
-      <SlackWorkspacesSettings hostIds={account.hostIds} account={account.email} />
-      <LinearAccountSettings hostId={account.hostId} hostName={account.hostName} />
       <DiscordAccountSettings
         hostId={account.hostId}
         botHostIds={account.hostIds}
         hostName={account.hostName}
       />
-      <GitHubAccountSettings hostId={account.hostId} hostName={account.hostName} />
     </BotHostGroup>
   )
 }

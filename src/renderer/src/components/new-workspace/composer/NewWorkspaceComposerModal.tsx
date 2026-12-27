@@ -20,11 +20,7 @@ import {
 } from '@/components/new-workspace/type-ahead/manage-settings-navigation'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import {
-  AgentSettingsDialog,
-  DirectWorkItemSetupDialog,
-  HostedAddRepoDialog
-} from './composer-lazy-dialogs'
+import { AgentSettingsDialog, HostedAddRepoDialog } from './composer-lazy-dialogs'
 import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { NewWorkspaceComposerDialog } from './NewWorkspaceComposerDialog'
 import NewWorkspaceComposerCard from '@/components/new-workspace/composer/NewWorkspaceComposerCard'
@@ -62,13 +58,6 @@ export default function NewWorkspaceComposerModal({
 
   if (!visible) {
     return null
-  }
-  if (modalData?.directSetup) {
-    return (
-      <Suspense fallback={null}>
-        <DirectWorkItemSetupDialog key={modalData.directSetup.id} request={modalData.directSetup} />
-      </Suspense>
-    )
   }
 
   return (
@@ -136,9 +125,6 @@ function QuickTabBody({
     // Quick create ignores legacy prompt-prefill payloads.
     initialPrompt: '',
     initialNote: modalData.recovery?.note,
-    initialLinkedWorkItem: modalData.linkedWorkItem ?? null,
-    initialGitHubWorkItem: modalData.initialGitHubWorkItem ?? null,
-    initialTaskSourceContext: modalData.taskSourceContext ?? null,
     initialWorkspaceTarget: modalData.initialWorkspaceTarget ?? null,
     initialRepoId: modalData.initialRepoId,
     initialEphemeralVmRecipeId: modalData.initialEphemeralVmRecipeId,
@@ -150,8 +136,7 @@ function QuickTabBody({
     persistDraft: false,
     onCreated: onClose,
     isSubmissionCancelled,
-    ...(modalData.telemetrySource ? { telemetrySource: modalData.telemetrySource } : {}),
-    enableIssueAutomation: modalData.enableIssueAutomation === true
+    ...(modalData.telemetrySource ? { telemetrySource: modalData.telemetrySource } : {})
   })
   // Layer agent settings over the composer so edits retain the typed workspace/repo selection.
   const [agentSettingsOpen, setAgentSettingsOpen] = useState(false)
@@ -251,7 +236,6 @@ function QuickTabBody({
                   projectHostSetupId: cardProps.selectedProjectHostSetupId ?? null
                 }
               : modalData.initialWorkspaceTarget,
-          linkedWorkItem: cardProps.linkedWorkItem,
           recovery: { ...quickAgentPick, agent: quickAgent, note: cardProps.note }
         }
         toast.error(getWorkspaceCreateErrorToastMessage(formatWorkspaceCreateError(error)), {

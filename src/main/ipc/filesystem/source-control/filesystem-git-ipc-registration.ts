@@ -7,7 +7,6 @@ import {
   FILESYSTEM_GIT_HISTORY_CHANNELS,
   FILESYSTEM_GIT_INDEX_CHANNELS,
   FILESYSTEM_GIT_MODEL_DISCOVERY_CHANNELS,
-  FILESYSTEM_GIT_PR_GENERATION_CHANNELS,
   FILESYSTEM_GIT_REBASE_CHANNELS,
   FILESYSTEM_GIT_REMOTE_CHANNELS,
   FILESYSTEM_GIT_STATUS_CHANNELS,
@@ -87,11 +86,6 @@ export function registerFilesystemGitHandlersOn(
     const { registerFilesystemGitModelDiscoveryHandlers } =
       await import('./filesystem-git-model-discovery-handlers')
     registerFilesystemGitModelDiscoveryHandlers(context, ipc)
-  })
-  registerGroup(FILESYSTEM_GIT_PR_GENERATION_CHANNELS, async (ipc) => {
-    const { registerFilesystemGitPullRequestGenerationHandlers } =
-      await import('./filesystem-git-pull-request-generation-handlers')
-    registerFilesystemGitPullRequestGenerationHandlers(context, ipc)
   })
   registerGroup(FILESYSTEM_GIT_URL_CHANNELS, async (ipc) => {
     const { registerFilesystemGitUrlHandlers } = await import('./filesystem-git-url-handlers')

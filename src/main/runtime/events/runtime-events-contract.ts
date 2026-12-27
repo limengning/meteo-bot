@@ -65,7 +65,6 @@ export const RUNTIME_EVENTS_API = [
   'notifyBranchRenamed',
   'notifyFolderWorkspaceChanged',
   'notifyMcpServersChanged',
-  'notifyPullRequestChangedForRemoteClients',
   'notifyRelayHostRowsChanged',
   'notifyRelayHostsChanged',
   'notifyReposChangedForRemoteClients',

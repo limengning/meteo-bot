@@ -18,7 +18,6 @@ import {
   withInvokedCliCommandInErrorData,
   withInvokedCliCommandInNextStep
 } from '../orchestration/recovery/runtime-compatibility'
-import { linearNotConnectedRecovery } from '../linear/linear-not-connected-recovery'
 import { computerSidecarExitRecovery } from '../computer/computer-sidecar-exit-recovery'
 import { isPathOutsideAllowedDirectoriesError } from '../../shared/file-access/local-file-access'
 import { errorMessage } from '../../shared/errors/error-message'
@@ -40,9 +39,6 @@ function contextRecovery(error: unknown, context: CliErrorContext): ContextRecov
       worktree: context.worktreeSelector,
       remoteServerSelected: context.remoteServerSelected
     })
-  }
-  if (code === 'linear_not_connected') {
-    return linearNotConnectedRecovery(context.remoteServer)
   }
   const bareOpen = context.commandPath?.join(' ') === 'file open' && errorData(error) === undefined
   if (bareOpen && isPathOutsideAllowedDirectoriesError(error)) {

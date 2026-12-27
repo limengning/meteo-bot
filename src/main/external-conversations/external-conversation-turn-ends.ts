@@ -5,7 +5,6 @@ import type { NativeChatAgent } from '../../shared/agent-launch/permissions/agen
 import type { ChatNews } from './external-conversation-chat'
 import type { ConversationEvent } from './external-conversation-events'
 import { connectorFailure } from './external-conversation-failure'
-import type { SlackMirrorTurn } from './slack-mirror'
 import type { EndedChatTurn } from './external-conversation-ended-turn'
 import type {
   ConversationReplyFill,
@@ -19,8 +18,10 @@ import { BOT_QUIET_MARKER } from '../../shared/bot-quiet-result'
 import { connectorReplyWords } from '../../shared/agent-session/journal/journal-connector-reply-turn'
 import { isSlackDirectMessage } from '../../shared/connectors/slack-direct-message'
 import type { TurnLeave } from './external-conversation-thread-leaves'
-export type { SlackMirrorTurn } from './slack-mirror'
-
+/** A mirrored turn's end hook: releases the held event once its post settles elsewhere. */
+export type SlackMirrorTurn = {
+  release: (event: Extract<ConversationEvent, { kind: 'turn-ended' }>) => void
+}
 export type ChatTurnEnd = {
   ended: Omit<Extract<ConversationEvent, { kind: 'turn-ended' }>, 'origin'>
   news: Extract<ChatNews, { kind: 'turn-ended' }>

@@ -69,10 +69,7 @@ export type RuntimeHostDeps = {
   browser: Late<RuntimeBrowser, 'browserHostBindings'>
   layout: Late<WorkspaceLayouts, 'remoteServerLayouts'>
   chats: Late<ChatTabs, 'teammateHomeBots'>
-  commands: Late<
-    RuntimeCommands,
-    'advertisedCapabilities' | 'clientSettings' | 'startPullRequestWatches'
-  >
+  commands: Late<RuntimeCommands, 'advertisedCapabilities' | 'clientSettings'>
   usageLimits: Late<AgentUsageLimits, 'onClaudeAccountSelected'>
   projects: Late<RuntimeProjects, 'worktreeLineage'>
 }

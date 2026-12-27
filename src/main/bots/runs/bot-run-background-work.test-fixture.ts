@@ -110,7 +110,7 @@ export function makeDeliveryDeps() {
         folderWorkspaceId: 'folder-1',
         notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true }
       } as BotRunResult['bot'],
-      target: { runsIn: 'new', resultsTo: { channel: 'C0EXAMPLE' }, letBotReact: false },
+      target: { runsIn: 'new', resultsTo: 'chat', letBotReact: false },
       sessionId: 'chat-example-1',
       ended
     })

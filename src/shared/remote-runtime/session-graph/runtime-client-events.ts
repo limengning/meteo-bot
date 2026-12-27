@@ -53,7 +53,6 @@ export type RuntimeClientEvent =
   /** A relayed server's agent rows changed (coalesced); phones re-read mobileRelay.hosts.worktrees. */
   | { type: 'relayHostRowsChanged'; hostId: `runtime:${string}` }
   /** A desktop PR refresh found this checkout's PR (or its absence) changed; phones re-read it. */
-  | { type: 'pullRequestChanged'; worktreeId: string; repoId: string; branch: string }
   | ({ type: 'nativeChatLaunchDraftResolved' } & RuntimeNativeChatLaunchDraftResolution)
   | { type: 'terminalSideEffects'; batch: TerminalSideEffectBatch }
   /** A terminal agent in this workspace finished or needs input. A desktop whose hidden window parked

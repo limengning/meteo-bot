@@ -35,7 +35,6 @@ import {
   type BotItemsCleanupHolds
 } from './scan/workspace-cleanup-bot-holds'
 import { readLocalWorktreeMeta } from './scan/workspace-cleanup-bot-ownership'
-import { readWorkspaceCleanupPRVerifiedAt } from './scan/workspace-cleanup-pr-backfill'
 import {
   buildHeldFileWorktreeIds,
   collectWorktreePrItemRefs,
@@ -79,14 +78,13 @@ export function applyBotWorkspaceEvidence(args: {
   summary: RuntimeWorktreePsSummary
   repo: Repo
   store: RuntimeStore
-  runtime: OrcaRuntimeService
   now: number
   hostInput: WorkspaceCleanupEvaluationInput
   botCtx: BotCleanupPostGitContext
   isSharedFolderMember: boolean
   hasSavedAgent: boolean
 }): WorkspaceCleanupEvaluationInput {
-  const { summary, repo, store, runtime, now, hostInput, botCtx, isSharedFolderMember } = args
+  const { summary, repo, store, now, hostInput, botCtx, isSharedFolderMember } = args
   const botEvidence = evaluateBotWorkspaceEvidence({
     summary,
     repo,
@@ -101,9 +99,7 @@ export function applyBotWorkspaceEvidence(args: {
     isSharedFolderMember,
     hasSavedAgent: args.hasSavedAgent,
     ownInstallationId: botCtx.ownInstallationId,
-    now,
-    readPrVerifiedAt: (targetRepo, branch, prNumber) =>
-      readWorkspaceCleanupPRVerifiedAt({ store, runtime, repo: targetRepo, branch, prNumber })
+    now
   })
   const meta = readLocalWorktreeMeta(store, summary.worktreeId)
   const orch =

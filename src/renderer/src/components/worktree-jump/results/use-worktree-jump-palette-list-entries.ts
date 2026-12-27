@@ -21,11 +21,9 @@ import type { WorktreeJumpPaletteSections } from './use-worktree-jump-palette-se
 import type { WorktreeJumpPaletteWorktrees } from '../workspaces/use-worktree-jump-palette-worktrees'
 import type { WorktreeJumpPaletteLocalState } from '../state/use-worktree-jump-palette-local-state'
 
-import type { WorktreeJumpPaletteTaskSearch } from '../tasks/use-worktree-jump-palette-task-search'
 import type { WorktreeJumpPaletteBotScopeEntries } from '../worktree-jump-palette-bot-scope-entries'
 
 type WorktreeJumpPaletteListEntriesInput = WorktreeJumpPaletteSections &
-  Pick<WorktreeJumpPaletteTaskSearch, 'taskItems'> &
   Pick<WorktreeJumpPaletteWorktrees, 'hasQuery'> &
   Pick<WorktreeJumpPaletteLocalState, 'autoSelectedItemIdRef' | 'taskSourceUrl'> &
   Pick<WorktreeJumpPaletteSections, 'middleLeadsSections' | 'handleExpandSection'> &
@@ -40,7 +38,6 @@ export function useWorktreeJumpPaletteListEntries({
   taskSourceUrl,
   handleExpandSection,
   middleLeadsSections,
-  taskItems,
   botScopeEntries
 }: WorktreeJumpPaletteListEntriesInput) {
   const t = useTranslate()
@@ -78,22 +75,7 @@ export function useWorktreeJumpPaletteListEntries({
       }
     }
     const pushTasksAndCreate = (): void => {
-      // Keep the lone Create row in place when asynchronous task results arrive.
-      const createFirst = entries.length === 0
-      if (createFirst) {
-        pushCreate()
-      }
-      if (taskItems.length) {
-        entries.push({
-          id: '__header_tasks__',
-          type: 'section-header',
-          label: t('worktreeJumpPalette.tasksHeader', 'Tasks')
-        })
-        appendPaletteListEntries(entries, taskItems)
-      }
-      if (!createFirst) {
-        pushCreate()
-      }
+      pushCreate()
     }
     const pushOverflowHint = (id: string, overflowCount: number, onSeeMore?: () => void): void => {
       if (overflowCount > 0) {
@@ -262,7 +244,6 @@ export function useWorktreeJumpPaletteListEntries({
     paletteSections,
     showCreateAction,
     taskSourceUrl,
-    taskItems,
     languageRevision,
     t
   ])

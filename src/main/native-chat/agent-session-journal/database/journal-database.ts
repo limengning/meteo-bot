@@ -9,7 +9,6 @@ import {
   JOURNAL_DB_OLDEST_RELEASED_VERSION,
   JOURNAL_DB_SCHEMA_VERSION
 } from './journal-database-schema'
-import { ensurePRWatchTables } from '../../../github/pr-watch/pr-watch-tables'
 import { JournalUnreleasedSchemaError } from '../replay/journal-open-failure'
 import { JOURNAL_BUSY_TIMEOUT_MS } from './journal-database-saved-chats'
 import { ensureQueuedMessagesTable } from '../queued-messages/queued-message-schema'
@@ -78,7 +77,6 @@ export function ensureJournalAdditiveTables(db: Database.Database): void {
     ON agent_session_records (CASE WHEN json_valid(record_json)
       THEN json_extract(record_json, '$.conversationCommand.replacementSessionId') END)`)
   ensureAgentSessionAttachmentClaimTables(db)
-  ensurePRWatchTables(db)
 }
 
 function configureJournalPragmas(db: Database.Database, stored: number): void {

@@ -1,24 +1,19 @@
 import type { RuntimeStore } from '../runtime/construction/runtime-store-contract'
-import {
-  installLeaveLines,
-  leaveLines,
-  type LeaveLinesCloud
-} from './external-conversation-leave-lines'
+import { installLeaveLines, leaveLines } from './external-conversation-leave-lines'
 import { leaveLineReplyId } from './external-conversation-leave-line-rows'
 import { localLeaveLineJournalDeps } from './local-connector-replies'
 import { setConnectorClaimSource } from '../native-chat/agent-session-wire/recovery/structured-agent-session-connector-claims'
 import type { AgentTransitionDetector } from '../agent-hooks/observations/agent-transition-detector'
 import type { RuntimeWorktreeLifecycleEvent } from '../runtime/workspaces/lifecycle/worktree-lifecycle-event'
 import { createRuntimePlaceNamer, type LarkPlaceNameResolver } from './external-conversation-place'
-import type { ConnectorRefResolver } from '../connector-cloud/connector-ref-resolution'
+import type { ConversationMirrorHooks } from './external-conversation-mirror-hooks'
+import type { ConnectorCloud } from '../connector-cloud/connector-cloud'
 import type { Bot } from '../../shared/bot-types'
 import {
   getStructuredAgentSessionHost,
   onStructuredAgentSessionHostChanged
 } from '../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import { SlackMirror } from './slack-mirror'
 import { connectorTurnImages } from './connector-turn-images'
-import type { SlackMirrorCloud } from './slack-mirror-cloud'
 import { DeliveryReceipts, type DeliveryReceiptDb } from './external-conversation-delivery-receipts'
 import { orchestrationDbClassLoading } from '../runtime/orchestration/db/orchestration-db-class'
 import {
@@ -75,22 +70,14 @@ export function installExternalConversations(
     structuredAgentSessionLaunchContinuation?: {
       continued: Promise<{ cutByLastRun: ReadonlySet<string> }>
     }
-    getConnectorCloud?: () =>
-      | (SlackMirrorCloud & {
-          refResolver(): ConnectorRefResolver | null
-          orcaAccountName(): string
-          repliesFilled(): void
-          reply: LeaveLinesCloud['reply']
-        })
-      | null
+    getConnectorCloud?: () => ConnectorCloud | null
     telegramHost?: { repliesFilled(): void } | null
     larkHost?: { repliesFilled(): void; placeNames?: { resolve: LarkPlaceNameResolver } } | null
-    botItems?: { slackDrain?: { onConversationSettled(externalId?: string): void } | null }
   }
 ): {
   current(): ExternalConversationSeam | null
-  /** Posts the owner's Orca-typed messages to their bot chats' Slack threads; lives with the seam. */
-  slackMirror(): SlackMirror | null
+  /** Channel mirror hooks, for a channel that posts Orca-typed messages into bot threads. */
+  slackMirror(): ConversationMirrorHooks | null
   /** A bot thread in this chat is no longer new, on every client; a teammate's read leaves it (teammate-rules.ts, rule 6). */
   threadSeen(sessionId: string, reader: RpcCallerScope | undefined): void
 } {
@@ -98,31 +85,22 @@ export function installExternalConversations(
     return { current: () => null, slackMirror: () => null, threadSeen: () => {} }
   }
   let seam: ExternalConversationSeam | null = null
-  let mirror: SlackMirror | null = null
-  const linked = () => runtime.onConversationLinked?.()
   const current = (): ExternalConversationSeam => {
     if (seam) {
       return seam
     }
-    const made = (signal: AbortSignal) =>
-      new SlackMirror({
-        store,
-        cloud: () => runtime.getConnectorCloud?.() ?? null,
-        orcaName: () => runtime.getConnectorCloud?.()?.orcaAccountName() ?? '',
-        botSetting: (botId) => store.getBots?.().find((bot) => bot.id === botId)?.slackMirror,
-        readMessage: async (sessionId, itemId) => {
-          const reads = await getStructuredAgentSessionHost()?.journalReads(sessionId)
-          const item = await reads?.item(itemId)
-          return item?.body.kind === 'message' ? item.body : null
-        },
-        emitTurnEnd: (event) => seam?.tellTurnEnd(event) ?? false,
-        onLinked: linked,
-        signal
-      })
     let replyOutbox: ReturnType<typeof connectorReplyOutbox> | null = null
     const lines = leaveLines({
       store,
-      cloud: () => runtime.getConnectorCloud?.() ?? null,
+      cloud: () => {
+        const cloud = runtime.getConnectorCloud?.()
+        return cloud
+          ? {
+              cloudFeatures: cloud.cloudFeatures,
+              reply: (body, proceed) => cloud.reply(body, proceed)
+            }
+          : null
+      },
       ...localLeaveLineJournalDeps(
         () => Promise.resolve(runtime.ensureStructuredAgentSessionHost?.()),
         () => getStructuredAgentSessionHost()?.deps.store.connectorReplies() ?? null,
@@ -135,9 +113,8 @@ export function installExternalConversations(
     installLeaveLines(lines)
     const restartCuts = heldTurnEnds(() => seam)
     seam = new ExternalConversationSeam({
-      slackMirror: () => mirror,
+      slackMirror: () => null,
       watched: () => {
-        mirror?.flushHeld()
         restartCuts.flush()
         replyOutbox?.flushLocalTurnReplies()
         // Lines a quit or a reset cut short; a turn still running posts its own as it ends.
@@ -167,7 +144,7 @@ export function installExternalConversations(
       onAgentPaneChange: (listener) => runtime.agentTransitions.subscribe(listener),
       onLinked: () => runtime.onConversationLinked?.(),
       onUnlinked: (dropped) => runtime.onConversationUnlinked?.(dropped),
-      onTurnEndSettled: (id) => runtime.botItems?.slackDrain?.onConversationSettled(id),
+      onTurnEndSettled: () => {},
       chatHost: getStructuredAgentSessionHost,
       askerImages: connectorTurnImages({
         cloud: () => runtime.getConnectorCloud?.() ?? null
@@ -192,7 +169,6 @@ export function installExternalConversations(
           ?.cloudFeatures()
           ?.has(CONNECTOR_CLOUD_PROMPTS_AUDIENCE_FEATURE) === true
     })
-    mirror = made(seam.signal)
     replyOutbox = connectorReplyOutbox(store, runtime, seam.signal)
     endRestartCutTurns(
       store,
@@ -204,7 +180,7 @@ export function installExternalConversations(
   }
   return {
     current,
-    slackMirror: () => (current(), mirror),
+    slackMirror: () => null,
     threadSeen: (sessionId, reader) => {
       if (ownsHostReadMarks(reader) && markThreadSeen(store, sessionId)) {
         runtime.onConversationLinked?.()

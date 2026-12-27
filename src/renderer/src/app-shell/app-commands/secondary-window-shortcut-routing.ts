@@ -37,7 +37,6 @@ import {
   jumpToTabIndexFromShortcut,
   jumpToWorktreeIndexFromShortcut,
   navigateWorktreeHistoryFromShortcut,
-  openTasksFromShortcut,
   openWorkspaceBoardFromShortcut,
   toggleAgentDashboardFromWindowShortcut,
   toggleQuickCommandsMenuFromShortcut
@@ -87,8 +86,6 @@ function runWindowShortcutAction(
       return openNewWorkspaceFromShortcut(useAppStore.getState())
     case 'openWorkspaceBoard':
       return openWorkspaceBoardFromShortcut()
-    case 'openTasks':
-      return openTasksFromShortcut()
     case 'toggleAgentDashboard':
       return toggleAgentDashboardFromWindowShortcut()
     case 'switchRecentTab':

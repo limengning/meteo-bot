@@ -30,7 +30,6 @@ import {
   selectRightSidebarOwnerWorktreeId,
   selectWorktreeCreationSurfaceShown
 } from '@/lib/workspace/creation/worktree-creation-surface'
-import { getActiveChecksStatus } from '../checks-panel/status/active-checks-status'
 import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import type { ActivityBarItem } from './activity-bar-buttons'
@@ -90,7 +89,6 @@ export function useRightSidebarActivityItems({
   const languageRevision = useUiLanguageRevision()
   const explorerShortcut = useShortcutLabel('sidebar.explorer.toggle')
   const sourceControlShortcut = useShortcutLabel('sidebar.sourceControl.toggle')
-  const checksShortcut = useShortcutLabel('sidebar.checks.toggle')
   const portsShortcut = useShortcutLabel('sidebar.ports.toggle')
   const creatingWorktree = useAppStore(selectWorktreeCreationSurfaceShown)
   const activeWorktreeId = useAppStore((s) =>
@@ -147,10 +145,6 @@ export function useRightSidebarActivityItems({
     () => collectInstalledPluginTabKeys(installedPlugins),
     [installedPlugins]
   )
-  // Why here: the checks tab announces this status, so a plugin tab's name is judged against it.
-  const checksStatus = useAppStore((s) =>
-    s.rightSidebarOpen && !creatingWorktree ? getActiveChecksStatus(s) : null
-  )
 
   // A bot's page labels every tab (labeledTab): Home, Connectors, Chats, Files.
   const activityItems = useMemo<ActivityBarItem[]>(() => {
@@ -158,7 +152,6 @@ export function useRightSidebarActivityItems({
       t,
       explorerShortcut,
       sourceControlShortcut,
-      checksShortcut,
       portsShortcut,
       isBot,
       showsHomeTab,
@@ -181,7 +174,6 @@ export function useRightSidebarActivityItems({
     ]
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- translate() reads the UI language implicitly.
   }, [
-    checksShortcut,
     explorerShortcut,
     pluginPanelErrors,
     visiblePluginPanels,
@@ -209,7 +201,7 @@ export function useRightSidebarActivityItems({
           isGroupHome,
           hasChatWorkers
         }),
-        (item) => activityItemStatus(item, checksStatus)
+        (item) => activityItemStatus(item)
       ),
     [
       activityItems,
@@ -219,8 +211,7 @@ export function useRightSidebarActivityItems({
       hasRemoteHost,
       isBot,
       isGroupHome,
-      hasChatWorkers,
-      checksStatus
+      hasChatWorkers
     ]
   )
 

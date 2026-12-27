@@ -21,7 +21,7 @@ export type ComposerCardSourceProps = Pick<ComposerGroups['composerTargetStore']
     | 'selectedRepoRequiresConnection'
     | 'selectedRepoConnectInProgress'
   > &
-  Pick<ComposerGroups['sourceContextState'], 'name' | 'linkedWorkItem' | 'note'> &
+  Pick<ComposerGroups['sourceContextState'], 'name' | 'note'> &
   Pick<
     ComposerGroups['workspaceIdentityState'],
     | 'branchNameOverride'
@@ -52,8 +52,7 @@ export type ComposerCardSourceProps = Pick<ComposerGroups['composerTargetStore']
     | 'resolvedSetupDecision'
     | 'sparsePresets'
   > &
-  Pick<ComposerGroups['hostRuntimeEffects'], 'onConnectSelectedRepo'> &
-  Pick<ComposerGroups['issueSourceActions'], 'smartNameSelection'>
+  Pick<ComposerGroups['hostRuntimeEffects'], 'onConnectSelectedRepo'>
 
 export type ComposerCardActionProps = {
   agentRows?: ComposerAgentRows | null
@@ -65,20 +64,11 @@ export type ComposerCardActionProps = {
   repoBackedSearchRepos?: ComposerGroups['composerTargetStore']['eligibleRepos']
   repoBackedSourcesDisabled?: boolean
   allowSmartNameAddProject?: boolean
-  smartNameRepoSwitchTarget?: 'project' | 'task-source'
-  onNameValueChange: ComposerGroups['sourceIdentityActions']['handleNameValueChange']
-  onBranchNameOverrideChange: ComposerGroups['sourceIdentityActions']['handleBranchNameOverrideChange']
+  onNameValueChange: (value: string) => void
+  onBranchNameOverrideChange: ComposerGroups['workspaceIdentityState']['setBranchNameOverride']
   onParentWorktreeIdChange: ComposerGroups['workspaceIdentityState']['setParentWorktreeId']
-  onSmartGitHubItemSelect: ComposerGroups['githubProviderSelection']['handleSmartGitHubItemSelect']
-  onSmartGitLabItemSelect: ComposerGroups['gitlabProviderSelection']['handleSmartGitLabItemSelect']
   onSmartBranchSelect: ComposerGroups['workItemSourceActions']['handleSmartBranchSelect']
   onSmartNameModeChange?: ComposerGroups['workspaceIdentityState']['setSmartNameMode']
-  onSmartLinearIssueSelect: ComposerGroups['issueSourceActions']['handleSmartLinearIssueSelect']
-  onSmartJiraIssueSelect: ComposerGroups['issueSourceActions']['handleSmartJiraIssueSelect']
-  onOpenJiraSettings: ComposerGroups['composerNavigationActions']['handleOpenJiraSettings']
-  smartNameGitHubSourceContext?: ComposerGroups['sourceContextState']['selectedRepoGitHubSourceContext']
-  smartNameJiraSourceContext?: ComposerGroups['sourceContextState']['smartNameJiraSourceContext']
-  onClearSmartNameSelection: ComposerGroups['issueSourceActions']['handleClearSmartNameSelection']
   reuseEligibleBranch?: ComposerGroups['workspaceIdentityState']['reuseEligibleBranch']
   canReuseSelectedBranch: boolean
   onOpenSelectedBranchWorkspace?: () => void

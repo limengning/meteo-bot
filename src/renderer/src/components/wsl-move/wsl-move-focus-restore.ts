@@ -13,7 +13,6 @@ import {
 import type { WslMoveProgressEvent } from '../../../../shared/wsl-move/wsl-move-driver-types'
 import { runAsAutomaticWorkspaceOpen } from '@/lib/workspace/activation/automatic-workspace-open'
 import { activateAndRevealWorkspace } from '@/lib/workspace/activation/worktree-activation'
-import { findWorktreeById } from '@/store/github/refresh/worktree-refresh'
 import { findFolderWorkspaceOwner } from '@/lib/workspace/ownership/folder-workspace-runtime-owner'
 import { wasLastSleptByUser } from '@/lib/workspace/sleep/workspace-sleep-cause'
 
@@ -42,7 +41,7 @@ export function restoreWslMoveFocus(progress: WslMoveProgressEvent): void {
   const row =
     scope?.type === 'folder'
       ? findFolderWorkspaceOwner(state, scope.folderWorkspaceId, LOCAL_EXECUTION_HOST_ID)
-      : findWorktreeById(state, workspaceId, LOCAL_EXECUTION_HOST_ID)
+      : state.getKnownWorktreeById(workspaceId, LOCAL_EXECUTION_HOST_ID)
   if (!row) {
     return
   }

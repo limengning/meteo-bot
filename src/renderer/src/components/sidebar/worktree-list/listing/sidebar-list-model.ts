@@ -19,6 +19,7 @@ import type { SidebarWorktreeFilters } from './use-filters'
 import type { useSidebarExternalWorktreeCards } from './use-external-worktree-cards'
 import type { useSidebarHostVisibleScope } from './use-host-visible-scope'
 import type { useSidebarSectionRows } from './use-section-rows'
+import type { PRCacheView } from '../../../../../../shared/sidebar-list/feed-facts/workspace-review-facts'
 
 export type SidebarListModelArgs = {
   filterState: SidebarWorktreeFilters['filterState']
@@ -39,7 +40,7 @@ export type SidebarListModelArgs = {
   folderWorkspaces: readonly FolderWorkspace[]
   projectGrouping: ProjectGroupingModel
   detectedWorktreesByRepo: AppState['detectedWorktreesByRepo']
-  prCache: AppState['prCache'] | null
+  prCache: PRCacheView | null
   agentSendTargetWorktreeId: string | null
   projectWindowScope?: ProjectWindowScope
 }
@@ -64,7 +65,7 @@ export type SectionRowsArgs = {
   repoMap: Map<string, Repo>
   worktreeMap: Map<string, Worktree>
   worktreeLineageById: Record<string, WorktreeLineage>
-  prCache: AppState['prCache'] | null
+  prCache: PRCacheView | null
   settings: AppState['settings']
   workspaceStatuses: readonly WorkspaceStatusDefinition[]
   effectiveCollapsedGroups: Set<string>

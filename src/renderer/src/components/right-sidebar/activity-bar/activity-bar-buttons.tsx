@@ -81,7 +81,6 @@ export function TopActivityOverflowMenu({
   items,
   activeTab,
   onSelect,
-  checksStatus,
   arrangementItems,
   activityBarPosition,
   onChangeActivityBarPosition,
@@ -96,7 +95,6 @@ export function TopActivityOverflowMenu({
   items: ActivityBarItem[]
   activeTab: ActiveRightSidebarTab
   onSelect: (tab: ActiveRightSidebarTab, fromKeyboard: boolean) => void
-  checksStatus?: CheckStatus | null
 }): React.JSX.Element {
   const t = useTranslate()
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -104,17 +102,9 @@ export function TopActivityOverflowMenu({
   const [menuOpen, setMenuOpen] = useState(false)
   const hasOpenedMenu = useLatchedOpen(menuOpen)
   const holdsActiveTab = items.some((item) => item.id === activeTab)
-  // A steady green "all checks passed" is not a flag; failing or running checks are.
-  const hiddenChecksStatus =
-    checksStatus &&
-    checksStatus !== 'neutral' &&
-    checksStatus !== 'success' &&
-    items.some((item) => item.id === 'checks')
-      ? checksStatus
-      : null
   const hiddenItemStatus = items.some((item) => item.statusIndicator === 'failure')
     ? 'failure'
-    : hiddenChecksStatus
+    : null
   const moreTabsLabel = t(
     'auto.components.right.sidebar.activity.bar.buttons.1fd284e931',
     'More sidebar tabs'
@@ -167,7 +157,6 @@ export function TopActivityOverflowMenu({
             items={items}
             activeTab={activeTab}
             onSelect={onSelect}
-            checksStatus={checksStatus}
             arrangementItems={arrangementItems}
             activityBarPosition={activityBarPosition}
             onChangeActivityBarPosition={onChangeActivityBarPosition}

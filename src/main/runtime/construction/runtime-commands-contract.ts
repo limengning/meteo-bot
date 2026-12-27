@@ -26,7 +26,7 @@ import type { RuntimeWorkspaceFileTargets } from '../workspaces/workspace-file-s
 import type { LazyRuntimeAiVaultCommands } from './lazy-runtime-host-controllers'
 import type { RuntimeHost } from './runtime-host-contract'
 
-/** The file, git, review, account and skill commands. */
+/** The file, git, account and skill commands. */
 export type RuntimeCommands = {
   readonly clientSettings: RuntimeClientSettingsController
   readonly automation: RuntimeAutomationController
@@ -57,8 +57,6 @@ export type RuntimeCommands = {
   ): ReturnType<RuntimeWorkspaceFileTargets['resolveFileTarget']>
   getUIState(): PersistedUIState
   getCommittedTrustedOrcaHooks(): PersistedTrustedOrcaHooks
-  /** CI-line watches run on every host once it serves (`admit`), whether or not a chat was ever opened. */
-  startPullRequestWatches(options?: { admit?: boolean }): void
 }
 
 export type RuntimeCommandsDeps = {
@@ -90,13 +88,9 @@ export const RUNTIME_COMMANDS_API = [
   'closeFileWatchersForRemoval',
   'getCommittedTrustedOrcaHooks',
   'getUIState',
-  'hostPRCache',
-  'listHostPRCacheWorktrees',
-  'loadLinearCommands',
   'mobileMarkdownTabs',
   'recordFeatureInteraction',
   'resolveRuntimeFileTarget',
-  'startPullRequestWatches',
   'tabListFiles',
   'updateUIState',
   'workspacePorts'

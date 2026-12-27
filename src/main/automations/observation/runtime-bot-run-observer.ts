@@ -6,7 +6,6 @@ import type {
 import type { AutomationRun } from '../../../shared/automations/history/automation-run'
 import type { Bot } from '../../../shared/bot-types'
 import { botAutomationSetup, botOnSetup } from '../../../shared/bots/settings/bot-agent-setup'
-import { LINEAR_ISSUE_KEY_PATTERN } from '../../../shared/connector-bot-linear-contract'
 import { runtimeBotAutomationSessions } from '../../bots/runs/bot-automation-sessions'
 import { runtimeBotRunResults } from '../../bots/runs/bot-run-results'
 import type { BotRunSend } from '../../bots/runs/bot-run-turn-watch'
@@ -66,13 +65,6 @@ export function resolveReattachedBotRunDeliveryTarget(
       resultsTo: 'thread',
       threadPost: event.threadOwner.conversation,
       ownsConversation: false
-    }
-  }
-  if (event?.source === 'linear' && event.subject && LINEAR_ISSUE_KEY_PATTERN.test(event.subject)) {
-    return {
-      runsIn,
-      resultsTo: { linearIssue: event.subject },
-      ownsConversation: runsIn === 'new'
     }
   }
   const linked =

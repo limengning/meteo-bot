@@ -38,8 +38,6 @@ export async function startStructuredChatHost(
     },
     request
   )
-  // Starts watches not yet running once the host has served: a failed first start or a teardown retries here.
-  deps.commands().startPullRequestWatches()
 }
 
 function storageDeps({ host, orchestration, chats, commands, agents }: StructuredChatHostDeps) {

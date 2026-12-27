@@ -10,7 +10,6 @@ import {
   sharedCodexServersEnabled,
   withEffectiveSharedCodexServersSetting
 } from '../../codex/app-server/shared-servers/codex-shared-server-rollout'
-import { keepMainRecordedPREntries } from '../../github/pull-requests/refresh/main-recorded-pr-entries'
 import type { Store } from '../../persistence/loading-store/store'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import { readSettingsWithRuntimeEnvironmentPreference } from '../../runtime/environments/catalog/runtime-environment-preference'
@@ -116,9 +115,10 @@ export function registerSharedSettingsHandlers(
   )
 
   registrar.handle('cache:getGitHub', () => store.getGitHubCache())
-  registrar.handle('cache:setGitHub', (_event, args: { cache: PersistedState['githubCache'] }) => {
-    store.setGitHubCache(keepMainRecordedPREntries(store, args.cache, store.getGitHubCache()))
-  })
+  registrar.handle(
+    'cache:setGitHub',
+    (_event, _args: { cache: PersistedState['githubCache'] }) => {}
+  )
 
   return { pendingRailSaves, readSettledSettings }
 }

@@ -63,9 +63,6 @@ const WaitEndingSchema = lazyZodSchema(() =>
 
 // Every source, so a new one fails to compile until it's read here too.
 const EVENT_SOURCES: Record<AutomationRunEvent['source'], true> = {
-  slack: true,
-  github: true,
-  linear: true,
   webhook: true,
   gmail: true,
   calendar: true

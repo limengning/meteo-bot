@@ -95,7 +95,7 @@ export const lookupLoading = defineFixture({
 export const lookupFails = defineFixture({
   width: 720,
   store,
-  setup: signedIn('fail'),
+  setup: signedIn(),
   render: () => header([pr(FAILING, 'open', 'pending', 'Share dialog keyboard shortcuts')]),
   interact: (frame) => hover(frame, `#${FAILING}`)
 })
@@ -224,7 +224,7 @@ export const idle = defineFixture({
 export const retryRecovers = defineFixture({
   width: 720,
   store,
-  setup: signedIn('failOnce'),
+  setup: signedIn(),
   render: () => (
     <PaneProbe
       links={[...LINKS, pr(FAILING, 'open', 'pending', 'Share dialog keyboard shortcuts')]}

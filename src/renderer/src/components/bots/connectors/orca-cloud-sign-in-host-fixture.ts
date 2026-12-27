@@ -2,9 +2,7 @@
 import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
 import { publishBots } from '@/lib/bot-catalog-snapshot'
-import { cancelConnectorConnect } from '@/lib/connector-connect-state'
 import type { Bot } from '../../../../../shared/bot-types'
-import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 import { ORCA_CONNECTED, ORCA_SIGNED_OUT, orcaSignIn } from './orca-sign-in.test-fixture'
 import { webhookSummaryFixture } from '../webhooks/webhook-summary.test-fixture'
 
@@ -26,7 +24,7 @@ export const cos: Bot = {
   createdAt: 1,
   updatedAt: 1
 }
-// In Slack, with a webhook: what a signed-out owner finds paused.
+// With a webhook: what a signed-out owner finds paused.
 export const inSlack: Bot = { ...cos, slack: { appId: 'A1', teamId: 'T1' } }
 
 export const connected = ORCA_CONNECTED
@@ -69,24 +67,6 @@ export const signIn = async (): Promise<void> => {
   await settle(1500)
 }
 
-const notAnswered = async (): Promise<{ ok: false; error: string }> => ({
-  ok: false,
-  error: 'fixture'
-})
-const neverReturns = (): Promise<never> => new Promise(() => {})
-// The cloud's answer while signed out, else `value`.
-const cloud = (value: unknown) => async (): Promise<unknown> =>
-  isSignedOut() ? { ok: false, error: 'signed_out' } : { ok: true, value }
-
-export const stablyInstalled = {
-  state: 'installed',
-  teamId: 'T1',
-  teamName: 'Globex',
-  appId: 'A1',
-  botUserId: 'UB',
-  installerUserId: 'U-alice',
-  installerName: 'Alice'
-}
 const deployFinished = webhookSummaryFixture({
   botId: 'bot-cos',
   automationName: 'Deploy finished'
@@ -95,32 +75,9 @@ const deployFinished = webhookSummaryFixture({
 // The bots the host lists; a card's answer is kept on its bot.
 let listed: Bot[] = []
 
-export function stubCloud(slack: unknown = { state: 'not_created' }): void {
+export function stubCloud(): void {
   listed = [inSlack]
   publishBots(listed)
-  Reflect.set(window.api, 'botSlack', {
-    state: cloud(slack),
-    members: notAnswered,
-    setUpApp: neverReturns,
-    saveGrant: neverReturns
-  })
-  Reflect.set(window.api, 'botGitHub', {
-    state: cloud({
-      installUrl: 'https://github.com/apps/orca-ide/installations/new',
-      account: { userId: '42', login: 'alice' },
-      installations: [],
-      defaultBotId: null
-    }),
-    users: notAnswered,
-    connect: neverReturns,
-    cancelConnect: async () => undefined
-  })
-  Reflect.set(window.api, 'botLinear', {
-    state: cloud({ installUrl: 'https://connector.example/linear/install', workspaces: [] }),
-    members: notAnswered,
-    connect: neverReturns,
-    cancelConnect: async () => undefined
-  })
   Reflect.set(window.api, 'shell', { ...window.api.shell, openUrl: async () => undefined })
   const runtime: unknown = window.api.runtime
   Reflect.set(window.api, 'runtime', {
@@ -165,8 +122,6 @@ export function stubCloud(slack: unknown = { state: 'not_created' }): void {
       return { ok: false, error: { code: 'runtime_error', message: method } }
     }
   })
-  cancelConnectorConnect(LOCAL_EXECUTION_HOST_ID, 'linear')
-  cancelConnectorConnect(LOCAL_EXECUTION_HOST_ID, 'github')
 }
 
 const shareCandidate = {

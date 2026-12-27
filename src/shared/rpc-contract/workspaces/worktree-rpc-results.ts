@@ -15,13 +15,7 @@ import type {
   WorkspaceLineage,
   WorktreeLineage
 } from '../../worktree/lineage-types'
-import type {
-  DetectedWorktreeListResult,
-  GitHubPrStartPoint,
-  GitLabMrStartPoint,
-  GitWorktreeInfo,
-  Worktree
-} from '../../worktree/types'
+import type { DetectedWorktreeListResult, GitWorktreeInfo, Worktree } from '../../worktree/types'
 
 export type WorktreeWithLineage = Worktree & {
   parentWorktreeId?: string | null
@@ -52,8 +46,6 @@ export type WorktreeRpcResults = {
   'worktree.list': RuntimeWorktreeListResult
   'worktree.previewNestedRemoval': GitWorktreeInfo[]
   'worktree.resolveCallerParent': CallerParent | { reason: string }
-  'worktree.resolveMrBase': GitLabMrStartPoint | { error: string }
-  'worktree.resolvePrBase': GitHubPrStartPoint | { error: string }
   'worktree.rm': RuntimeWorktreeRemoveResult
   'worktree.runApprovedSetup': RunApprovedWorktreeSetupResult
   'worktree.set': { worktree: WorktreeWithLineage; warnings?: WorkspaceStatusWarning[] }

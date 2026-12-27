@@ -6,12 +6,6 @@ import type { Bot } from '../../../shared/bot-types'
 import type { BotOwnTool, BotToolProblem, BotTools } from '../../../shared/bot-tools'
 import type { BotToolSignInStatus } from '../../../shared/bot-tool-sign-in'
 import type { ComposioConnections, ComposioStatus } from '../../../shared/composio/composio-apps'
-import type {
-  ConnectorBotSlackState,
-  ConnectorBotSlackStateResponse
-} from '../../../shared/connector-bot-slack-contract'
-import type { ConnectorLinearState } from '../../../shared/connector-bot-linear-contract'
-import type { ConnectorGitHubState } from '../../../shared/connector-bot-github-contract'
 import type { ConnectorDiscordState } from '../../../shared/connector-bot-discord-contract'
 import type {
   GoogleAccountView,
@@ -21,92 +15,6 @@ import type {
 /** Another agent's id reads as none, so a teammate never learns of the owner's other agents. */
 const onlyShared = (botId: string | null, sharedBotId: string): string | null =>
   botId === sharedBotId ? botId : null
-
-function slackState(state: ConnectorBotSlackState): ConnectorBotSlackState {
-  switch (state.state) {
-    case 'not_created':
-      return { state: 'not_created' }
-    case 'uncertain':
-    case 'grant_expired':
-      return { state: state.state, teamId: state.teamId }
-    case 'created':
-      return {
-        state: 'created',
-        teamId: state.teamId,
-        appId: state.appId,
-        oauthFailure: state.oauthFailure
-      }
-    case 'installed':
-      return {
-        state: 'installed',
-        teamId: state.teamId,
-        appId: state.appId,
-        botUserId: state.botUserId,
-        installerUserId: state.installerUserId,
-        teamName: state.teamName,
-        installerName: state.installerName,
-        updateNeeded: state.updateNeeded,
-        updateAvailable: state.updateAvailable,
-        postAs: state.postAs,
-        postAsPending: state.postAsPending,
-        poster: state.poster
-          ? { name: state.poster.name, avatarUrl: state.poster.avatarUrl }
-          : undefined,
-        computerName: state.computerName
-      }
-  }
-}
-
-export function botShareSlackState(
-  state: ConnectorBotSlackStateResponse
-): ConnectorBotSlackStateResponse {
-  return { ...slackState(state), ...(state.teams ? { teams: state.teams.map(slackState) } : {}) }
-}
-
-export function botShareLinearState(
-  state: ConnectorLinearState,
-  sharedBotId: string
-): ConnectorLinearState {
-  return {
-    installUrl: '',
-    workspaces: state.workspaces.map((workspace) => ({
-      workspaceId: workspace.workspaceId,
-      name: workspace.name,
-      urlKey: workspace.urlKey,
-      installed: workspace.installed,
-      userId: workspace.userId,
-      userName: workspace.userName,
-      defaultBotId: onlyShared(workspace.defaultBotId, sharedBotId)
-    }))
-  }
-}
-
-export function botShareGitHubState(
-  state: ConnectorGitHubState,
-  sharedBotId: string
-): ConnectorGitHubState {
-  return {
-    installUrl: '',
-    account: state.account ? { userId: state.account.userId, login: state.account.login } : null,
-    ...(state.accounts
-      ? {
-          accounts: state.accounts.map((account) => ({
-            userId: account.userId,
-            login: account.login,
-            installations: [...account.installations],
-            defaultBotId: onlyShared(account.defaultBotId, sharedBotId)
-          }))
-        }
-      : {}),
-    installations: state.installations.map((installation) => ({
-      installationId: installation.installationId,
-      accountLogin: installation.accountLogin,
-      repositories:
-        installation.repositories?.map((repository) => ({ fullName: repository.fullName })) ?? null
-    })),
-    defaultBotId: onlyShared(state.defaultBotId, sharedBotId)
-  }
-}
 
 export function botShareDiscordState(
   state: ConnectorDiscordState,

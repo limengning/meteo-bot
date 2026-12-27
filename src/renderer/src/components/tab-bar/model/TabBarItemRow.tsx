@@ -37,7 +37,6 @@ import { useBotPinRule } from '@/lib/bot-host-status'
 import { sideChatPinRefusedByRule } from '@/store/slices/tabs/bot-side-chat-pin-rule'
 import { BotAvatar } from '../../bots/avatars/BotAvatar'
 import { BotGroupTabIcon, useBotGroupTabInfo } from '../../bots/groups/BotGroupTabIcon'
-import { formatSimulatorTabLabel } from '@/lib/simulator/tabs/simulator-tab-label'
 import { botGroupRoomSessions } from '@/lib/bot-group-room-sessions'
 import { renameBotGroupRoom } from '@/lib/bot-group-room-rename'
 import { botGroupRenameErrorMessage } from '../../bots/core/bot-presentation'
@@ -369,12 +368,11 @@ function TabBarItemRow({
     onCloseAll: actions.closeAllFiles
   }
   if (effectiveItem.type === 'simulator') {
-    const simulatorLabel = formatSimulatorTabLabel(effectiveItem.data.label, t)
     const simulatorFile: OpenFile & { tabId: string } = {
       id: item.id,
       tabId: item.id,
-      filePath: simulatorLabel,
-      relativePath: simulatorLabel,
+      filePath: effectiveItem.data.label,
+      relativePath: effectiveItem.data.label,
       worktreeId,
       language: 'simulator',
       isPreview: false,

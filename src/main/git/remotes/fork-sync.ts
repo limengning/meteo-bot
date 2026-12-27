@@ -11,11 +11,8 @@ import {
 } from '../command-runner/git-runtime-options'
 import { gitExecFileAsync } from '../command-runner/git-exec-file'
 import { abortSignalWithTimeout } from '../../lib/abort-signal-with-timeout'
-import {
-  gitHubSshConfigHostAlias,
-  userlessScpHost
-} from '../../github/repositories/github-remote-identity-parsing'
-import { resolveSshConfigHostname } from '../../github/repositories/github-ssh-host-alias-resolution'
+import { gitHubSshConfigHostAlias, userlessScpHost } from './github-remote-identity-parsing'
+import { resolveSshConfigHostname } from './github-ssh-host-alias-resolution'
 
 export type GitSyncForkOptions = GitRuntimeOptions & {
   resolveForkParent?: (

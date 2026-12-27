@@ -1,4 +1,3 @@
-import { join } from 'node:path'
 import { deleteAutomationsOfBot } from '../../../bots/automations/bot-automations-removal'
 import { syncBotAutomationAgents } from '../../../bots/automations/bot-automation-agent-sync'
 import { BotController, type BotControllerDependencies } from '../../../bots/core/bot-controller'
@@ -40,7 +39,6 @@ export function createBotRecords(
       }),
     leaveBotGroups: parts.leaveGroups,
     botsRoot: () => botsRootFolder(),
-    slackIconsRoot: () => join(getProfileUserDataPath(), 'bot-slack-icons'),
     filesystem: localBotHomeFilesystem,
     accountUserId: () => {
       const profileId = parts.servedProfileId()

@@ -23,8 +23,6 @@ import {
   WorktreeForceDeleteBranch,
   WorktreeRemoveRequest,
   WorktreePreviewNestedRemoval,
-  WorktreeResolveMrBase,
-  WorktreeResolvePrBase,
   WorktreeRunApprovedSetup,
   WorktreeSortOrder,
   WorktreeTeardownMissingTerminalsParams,
@@ -202,36 +200,6 @@ export const WORKTREE_METHODS = [
     params: WorktreeSortOrder,
     handler: async (params, { runtime }) =>
       runtime.persistManagedWorktreeSortOrder(params.orderedIds, params.hostIds)
-  }),
-  defineMethod({
-    name: 'worktree.resolvePrBase',
-    ...notShared('workspace'),
-    callers: { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
-    params: WorktreeResolvePrBase,
-    handler: async (params, { runtime }) =>
-      runtime.resolveManagedPrBase({
-        repoSelector: params.repo,
-        prNumber: params.prNumber,
-        headRefName: params.headRefName,
-        baseRefName: params.baseRefName,
-        isCrossRepository: params.isCrossRepository,
-        wakeWslDistro: params.wakeWslDistro
-      })
-  }),
-  defineMethod({
-    name: 'worktree.resolveMrBase',
-    ...notShared('workspace'),
-    callers: { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
-    params: WorktreeResolveMrBase,
-    handler: async (params, { runtime }) =>
-      runtime.resolveManagedMrBase({
-        repoSelector: params.repo,
-        mrIid: params.mrIid,
-        sourceBranch: params.sourceBranch,
-        targetBranch: params.targetBranch,
-        isCrossRepository: params.isCrossRepository,
-        wakeWslDistro: params.wakeWslDistro
-      })
   }),
   defineMethod({
     name: 'worktree.rm',

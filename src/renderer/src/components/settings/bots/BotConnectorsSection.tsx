@@ -20,12 +20,9 @@ import { useWebhooksConnector } from '@/components/bots/webhooks/use-webhooks-co
 import { Button } from '@/components/ui/button'
 import { DelayedLoadingStatus } from '@/components/ui/DelayedLoadingStatus'
 import { BotDiscordCard } from '@/components/bots/discord/BotDiscordCard'
-import { BotGitHubCard } from '@/components/bots/github/BotGitHubCard'
 import { BotTelegramCard } from '@/components/bots/telegram/BotTelegramCard'
 import { BotGoogleCard } from '@/components/bots/google/BotGoogleCard'
 import { BotLarkCard } from '@/components/bots/lark/BotLarkCard'
-import { BotLinearCard } from '@/components/bots/linear/BotLinearCard'
-import { BotSlackCard } from '@/components/bots/slack/BotSlackCard'
 import { BotWebhooksCard } from '@/components/bots/webhooks/BotWebhooksCard'
 import { BotCloudSignInNotice } from '@/components/bots/connectors/BotCloudSignInNotice'
 import { BotConnectorsHostNotice } from '@/components/bots/connectors/BotConnectorsHostNotice'
@@ -64,10 +61,6 @@ function BotConnectorEntryCard({
 }): React.JSX.Element | null {
   const { title } = entry
   switch (entry.kind) {
-    case 'slack':
-      return <BotSlackCard bot={bot} teamId={entry.teamId} title={title} />
-    case 'linear':
-      return <BotLinearCard bot={bot} linear={entry.linear} title={title} />
     case 'discord':
       return <BotDiscordCard bot={bot} server={entry.discord} title={title} />
     case 'imessage':
@@ -76,8 +69,6 @@ function BotConnectorEntryCard({
       return <BotTelegramCard bot={bot} link={entry.telegram} title={title} />
     case 'lark':
       return <BotLarkCard bot={bot} app={entry.lark} title={title} />
-    case 'github':
-      return <BotGitHubCard bot={bot} installation={entry.installation} title={title} />
     case 'google':
       return <BotGoogleCard bot={bot} title={title} />
     case 'webhooks':
@@ -119,7 +110,7 @@ function NoConnectors({ bot, onAdd }: { bot: Bot; onAdd: (() => void) | null }):
       <p className="max-w-64 text-xs leading-5 text-pretty text-muted-foreground [overflow-wrap:anywhere]">
         {t(
           'bots.connectors.emptyNote',
-          'Reach {{name}} in Slack, GitHub and Linear. Connect Google and other apps it can use.',
+          'Connect Google, Discord and other apps {{name}} can use.',
           { name: bot.name }
         )}
       </p>

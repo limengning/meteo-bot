@@ -42,7 +42,7 @@ export async function getRemoteFileTarget(
     const clone: CloneRemotes = {
       checkpoint: git.checkpoint,
       urls,
-      hostedRemotes: await readHostedRemotes(git, repoPath, options, urls),
+      hostedRemotes: await readHostedRemotes(urls),
       fetchSpecs: await readFetchSpecs(git),
       refs: new Map()
     }

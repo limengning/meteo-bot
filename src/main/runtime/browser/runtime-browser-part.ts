@@ -7,13 +7,11 @@ import type { AgentBrowserBridge } from '../../browser/agent-browser/agent-brows
 import type { BrowserBackend } from '../../browser/browser-backend'
 import type { BrowserTabLiveRowFields } from '../../browser/guest-lifecycle/manager/browser-tab-live-row-fields'
 import type { ServerPagePopupPresentation } from '../../browser/guest-lifecycle/popups/browser-popup-ownership'
-import type { EmulatorBridge } from '../../emulator/emulator-bridge'
 import type { WindowRelayLists } from '../client/events/window-relay-guard'
 import type {
   RuntimeEdgeCommandController,
   RuntimeEdgeCommandSurface
 } from '../construction/runtime-edge-command-controller'
-import { RuntimeEmulatorBinding } from '../emulator/runtime-emulator-binding'
 import type { MobileBrowserTabClose } from '../session-lifecycle/close/mobile-browser-tab-close'
 import type { SavedBrowserTabClose } from '../session-lifecycle/close/saved-browser-tab-close'
 import type { HeadlessBrowserTabRows } from '../session-lifecycle/projection/headless-browser-tab-rows'
@@ -63,7 +61,6 @@ export class RuntimeBrowserPart implements RuntimeBrowser {
   readonly mobileBrowserTabClose: MobileBrowserTabClose
   readBrowserTabLiveRow: RuntimeBrowser['readBrowserTabLiveRow'] = () => NO_LIVE_PAGE
 
-  private readonly emulatorBinding = new RuntimeEmulatorBinding()
   private readonly browserRowRetirement: BrowserRowRetirement
 
   private readonly pendingMetadata = new PendingBrowserMetadata((list) =>
@@ -74,7 +71,6 @@ export class RuntimeBrowserPart implements RuntimeBrowser {
     this.serveBrowserTabs = createServeBrowserTabs(deps, this.browserHostBindings)
     const commands = createBrowserCommandControls(deps, {
       browserHostBindings: this.browserHostBindings,
-      emulatorBinding: this.emulatorBinding,
       serveBrowserTabs: this.serveBrowserTabs,
       notifyBrowserPageList: (page) => this.notifyBrowserPageList(page),
       ownerWindowKeyForBrowserTarget: (target) => this.ownerWindowKeyForBrowserTarget(target),
@@ -133,26 +129,6 @@ export class RuntimeBrowserPart implements RuntimeBrowser {
 
   setOffscreenBrowserBackend(backend: BrowserBackend | null): void {
     this.browserHostBindings.offscreenBackend = backend
-  }
-
-  getEmulatorBridge(): EmulatorBridge | null {
-    return this.emulatorBinding.get()
-  }
-
-  setEmulatorBridge(bridge: EmulatorBridge | null): void {
-    this.emulatorBinding.set(bridge)
-  }
-
-  setEmulatorBridgeLoader(loader: () => Promise<EmulatorBridge>): void {
-    this.emulatorBinding.setLoader(loader)
-  }
-
-  ensureEmulatorBridge(): Promise<EmulatorBridge | null> {
-    return this.emulatorBinding.ensure()
-  }
-
-  emulatorPortsWatchedBy(device: string): ReadonlySet<number> {
-    return this.edgeCommands.emulatorPortsWatchedBy(device)
   }
 
   getBrowserRemoteViewerPages(): string[] {

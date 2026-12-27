@@ -38,10 +38,10 @@ const PartId = lazyZodSchema(() => z.string().regex(/^[a-z0-9-]{1,32}$/))
 const Prompt = lazyZodSchema(() => z.string().min(1).max(20_000))
 
 /** Where a copy's results go, by kind only: the channel or issue is the recipient's to pick. */
-export const BOT_PACKAGE_RESULTS = ['chat', 'slack-channel', 'linear-issue', 'none'] as const
+export const BOT_PACKAGE_RESULTS = ['chat', 'none'] as const
 export const BOT_PACKAGE_EVENT_RESULTS = [...BOT_PACKAGE_RESULTS, 'thread'] as const
-export const BOT_PACKAGE_CONNECTORS = ['github', 'slack', 'linear', 'google', 'composio'] as const
-const EVENT_SOURCES = ['slack', 'github', 'linear', ...GOOGLE_EVENT_SOURCES] as const
+export const BOT_PACKAGE_CONNECTORS = ['google', 'composio'] as const
+const EVENT_SOURCES = [...GOOGLE_EVENT_SOURCES] as const
 
 const EventSuggestionSchema = lazyZodSchema(() =>
   z
@@ -201,10 +201,7 @@ export function botPackageResults(
   if (resultsTo === 'owner') {
     return 'chat'
   }
-  if (typeof resultsTo === 'string') {
-    return resultsTo
-  }
-  return 'channel' in resultsTo ? 'slack-channel' : 'linear-issue'
+  return resultsTo
 }
 
 /** A bot's own skills, in its home, for every agent: Orca links each into the agents' skills folders. */

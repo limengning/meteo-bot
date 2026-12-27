@@ -19,7 +19,6 @@ import {
   getWorkspaceCreateErrorToastMessage
 } from '@/lib/workspace/creation/workspace-create-error-format'
 import { toast } from 'sonner'
-import { canResolveFolderSmartGitHubSubmit } from '../composer-decisions'
 
 // Setup trust and the folder create pipeline load on submit; a failed load reports like any create error.
 const loadWorkspaceSetupTrust = () =>
@@ -43,7 +42,6 @@ export function useFolderSubmitOrchestration(
     | 'workspaceIdentityState'
     | 'asyncComposerState'
     | 'derivedComposerState'
-    | 'githubSubmitResolution'
     | 'composerNavigationActions'
   >
 ) {
@@ -57,14 +55,12 @@ export function useFolderSubmitOrchestration(
     telemetrySource
   } = groups.composerTargetStore
   const { selectedProjectGroup } = groups.initialTargetState
-  const { folderSourceRepos, folderTargetIsRemote, folderTargetRuntimeEnvironmentId } =
-    groups.runtimeTargetSelection
-  const { linkedWorkItem, name, note, taskSourceContext } = groups.sourceContextState
+  const { folderTargetIsRemote, folderTargetRuntimeEnvironmentId } = groups.runtimeTargetSelection
+  const { name, note } = groups.sourceContextState
   const { disabledTuiAgents } = groups.workspaceIdentityState
   const { revealSetupChoice, lastAutoNameRef, setCreateError, setCreating } =
     groups.asyncComposerState
   const { groupSetup } = groups.derivedComposerState
-  const { resolvePendingSmartGitHubSubmit } = groups.githubSubmitResolution
   const { folderCreateDisabled } = groups.composerNavigationActions
 
   const submitFolderTarget = useCallback(
@@ -75,22 +71,6 @@ export function useFolderSubmitOrchestration(
       setCreateError(null)
       setCreating(true)
       try {
-        const shouldResolveSmartGitHubSubmit = canResolveFolderSmartGitHubSubmit({
-          hasFolderSourceRepos: folderSourceRepos.length > 0
-        })
-        const smartGitHubSettlement = await settleComposerSubmit(
-          shouldResolveSmartGitHubSubmit
-            ? resolvePendingSmartGitHubSubmit()
-            : Promise.resolve({ kind: 'none' } as const),
-          isSubmissionCancelled
-        )
-        if (smartGitHubSettlement.status === 'cancelled') {
-          return
-        }
-        const smartGitHubResolution = smartGitHubSettlement.value
-        const smartGitHubMetadata =
-          smartGitHubResolution.kind === 'none' ? null : smartGitHubResolution
-        const submitLinkedWorkItem = smartGitHubMetadata?.linkedWorkItem ?? linkedWorkItem
         const agent =
           requestedAgent && isTuiAgentEnabled(requestedAgent, disabledTuiAgents)
             ? requestedAgent
@@ -156,10 +136,9 @@ export function useFolderSubmitOrchestration(
           setupSupported,
           setupApproval,
           isCancelled: isSubmissionCancelled,
-          name: smartGitHubMetadata?.workspaceName ?? name,
+          linkedWorkItem: null,
+          name,
           lastAutoName: lastAutoNameRef.current,
-          linkedWorkItem: submitLinkedWorkItem,
-          linkedTaskSourceContext: taskSourceContext,
           note,
           quickAgent: agent,
           launchChoice: options?.launchChoice,
@@ -217,17 +196,13 @@ export function useFolderSubmitOrchestration(
       folderCreateDisabled,
       folderTargetIsRemote,
       folderTargetRuntimeEnvironmentId,
-      folderSourceRepos.length,
       isSubmissionCancelled,
-      linkedWorkItem,
       name,
       note,
       onCreated,
       persistDraft,
-      resolvePendingSmartGitHubSubmit,
       selectedProjectGroup,
       settings,
-      taskSourceContext,
       telemetrySource,
       lastAutoNameRef,
       setCreateError,

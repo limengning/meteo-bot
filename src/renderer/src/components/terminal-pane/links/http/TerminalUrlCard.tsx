@@ -44,13 +44,13 @@ export default function TerminalUrlCard({
 
 function Prefetch({ href }: { href: string }): null {
   const peek = useContext(NativeChatLinkPeekContext)
-  useEffect(() => prefetchLinkPeek(peek, href, { routing: 'known' }), [peek, href])
+  useEffect(() => prefetchLinkPeek(peek, href), [peek, href])
   return null
 }
 
 function Card({ preview }: { preview: TerminalUrlPreview }): React.ReactNode {
   const { left, top, height, href, contentRef } = preview
-  const body = useUrlPeekBody(href, { githubRouting: 'known' })
+  const body = useUrlPeekBody(href)
   if (!body) {
     return null
   }

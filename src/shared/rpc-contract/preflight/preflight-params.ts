@@ -1,9 +1,15 @@
+import { OptionalExecutionHostId } from '../workspaces/worktree-params'
 import { z } from 'zod'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../workspace/identity/floating-workspace-id'
 import { parseRoutableExecutionHostId } from '../../execution-host/execution-host'
-import { OptionalExecutionHostId } from '../workspaces/worktree-params'
-import { RepoSelector } from '../github/github-repo-target-params'
+
+/** A repo by its selector string, as worktree and repo params name one. */
+const RepoSelector = lazyZodSchema(() =>
+  z.object({
+    repo: z.string().min(1)
+  })
+)
 import { NATIVE_CHAT_AGENTS } from '../../agent-launch/permissions/agent-chat-permission-support'
 import type { TuiAgent } from '../../agent-launch/catalog/tui-agent'
 import type { WorkspaceLaunchKind } from '../../agent-launch/contracts/workspace-launch-kind'

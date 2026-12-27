@@ -1,9 +1,6 @@
 // The bot's automations as its Automations tab lists them, paused ones included.
 import { indexLatestAutomationRuns } from '../../automation-last-run'
-import type {
-  AutomationConnectorEventTrigger,
-  AutomationEventTrigger
-} from '../../automation-event-triggers'
+import type { AutomationEventTrigger } from '../../automation-event-triggers'
 import type { Automation } from '../../automations/automation-definition'
 import {
   getAutomationRunLastRunAt,
@@ -36,44 +33,9 @@ export type BotAutomationFacts = Pick<
   once?: AutomationOnce
 }
 
-function placeFacts(
-  trigger: AutomationConnectorEventTrigger
-): Pick<AutomationConnectorEventTrigger, 'in' | 'subject' | 'names'> {
-  const places = [...(trigger.in ?? []), ...(trigger.subject ? [trigger.subject] : [])]
-  const names = Object.fromEntries(
-    places.flatMap((place) => (trigger.names?.[place] ? [[place, trigger.names[place]]] : []))
-  )
-  return {
-    ...(trigger.in ? { in: trigger.in } : {}),
-    ...(trigger.subject ? { subject: trigger.subject } : {}),
-    ...(Object.keys(names).length > 0 ? { names } : {})
-  }
-}
-
 // One case per arm keeps each source paired with its own events.
 function triggerFacts(trigger: AutomationEventTrigger): BotAutomationTrigger {
   switch (trigger.source) {
-    case 'slack':
-      return {
-        id: trigger.id,
-        source: trigger.source,
-        event: trigger.event,
-        ...placeFacts(trigger)
-      }
-    case 'github':
-      return {
-        id: trigger.id,
-        source: trigger.source,
-        event: trigger.event,
-        ...placeFacts(trigger)
-      }
-    case 'linear':
-      return {
-        id: trigger.id,
-        source: trigger.source,
-        event: trigger.event,
-        ...placeFacts(trigger)
-      }
     case 'webhook':
       return { id: trigger.id, source: trigger.source, event: trigger.event }
     case 'gmail':

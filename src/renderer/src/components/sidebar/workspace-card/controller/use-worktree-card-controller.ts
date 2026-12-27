@@ -1,13 +1,9 @@
-import { useCallback, useState } from 'react'
-import { useWorkspaceReferenceDetails } from '../review/use-workspace-reference-details'
-import { getReadonlyWorkspaceAttachments } from '../../../../../../shared/workspace-attachments/workspace-attachments'
-import { summarizeWorkspaceReviewChecks } from '../../../../../../shared/workspace-attachments/workspace-review-checks'
+import { useCallback } from 'react'
 import { canShowWorkspaceDeleteQuickAction } from '../../workspace-actions/deletion/workspace-delete-quick-action'
 import { useWorktreeCardDetailsHoverControl } from '../details/worktree-card-details-hover-state'
 import type { ResolvedWorktreeCardProps } from './worktree-card-model'
 import { useWorktreeCardActivationActions } from './use-worktree-card-activation-actions'
 import { useWorktreeCardFoundation } from './use-worktree-card-foundation'
-import { useWorktreeCardLifecycleEffects } from './use-worktree-card-lifecycle-effects'
 import { useWorktreeCardLinkedDetails } from '../details/use-worktree-card-linked-details'
 import { useWorktreeCardReviewDetails } from '../details/use-worktree-card-review-details'
 import { useWorktreeCardSecondaryDetails } from '../details/use-worktree-card-secondary-details'
@@ -32,87 +28,34 @@ export function useWorktreeCardController(props: ResolvedWorktreeCardProps) {
     lineTask: props.lineTask,
     newCardStyle: foundation.newCardStyle,
     deleteState: foundation.deleteState,
-    branch: review.branch,
-    issueEntry: review.issueEntry,
-    linearIssueEntry: review.linearIssueEntry,
-    linearIssueFallbackEntry: review.linearIssueFallbackEntry,
-    prDisplay: review.prDisplay
+    branch: review.branch
   })
 
   // A bot's worker line on a disconnected server can't know its live state, so it shows none.
   const showStatus =
     foundation.cardProps.includes('status') && !(compactLine && foundation.isRuntimeDisconnected)
   const {
-    issue: showIssue,
-    linearIssue: showLinearIssue,
-    jiraIssue: showJiraIssue,
-    pr: showPR,
     automation: showAutomation,
     cli: showCli,
     comment: showComment,
     ports: showPorts
   } = foundation.cardDetails
-  // Why: PR focused (v1) draws the PR in its status lane, so the Status toggle owns its refresh.
-  const shouldRefreshHostedReview =
-    foundation.newCardStyle && !foundation.newCardStyleV2 ? showStatus : showPR
   const detailsHoverControl = useWorktreeCardDetailsHoverControl()
-  // Counted: a card's PR and Linear icon hovers each read reference details while open.
-  const [openReferenceHovers, setOpenReferenceHovers] = useState(0)
-  const reportReferenceHoverOpen = useCallback(
-    (open: boolean) => setOpenReferenceHovers((count) => Math.max(0, count + (open ? 1 : -1))),
-    []
-  )
-  const hoverDetailsOpen = detailsHoverControl.detailsWanted || openReferenceHovers > 0
-  const { closeHover } = detailsHoverControl
   const { setTitleRenaming: setFoundationTitleRenaming } = foundation
   // The details hover stays mounted (held shut) while renaming; close it so it can't reopen when the rename ends.
   const setTitleRenaming = useCallback(
     (renaming: boolean) => {
       if (renaming) {
-        closeHover()
+        detailsHoverControl.closeHover()
       }
       setFoundationTitleRenaming(renaming)
     },
-    [closeHover, setFoundationTitleRenaming]
+    [detailsHoverControl, setFoundationTitleRenaming]
   )
   const autoNameFailure = useAutoNameFailure({
     worktreeId: worktree.id,
     executionHostId: worktree.hostId,
     error: worktree.firstAgentMessageRenameError || undefined
-  })
-  const referenceDetails = useWorkspaceReferenceDetails(
-    worktree,
-    repo,
-    review.prDisplay,
-    hoverDetailsOpen
-  )
-  const reviewChecks = summarizeWorkspaceReviewChecks(
-    getReadonlyWorkspaceAttachments(worktree),
-    referenceDetails
-  )
-
-  useWorktreeCardLifecycleEffects({
-    worktree,
-    repo,
-    isFolder: review.isFolder,
-    hostedReviewCacheKey: review.hostedReviewCacheKey,
-    cachedBranchFallbackGitHubPRNumber: review.cachedBranchFallbackGitHubPRNumber,
-    linkedGitLabMR: review.linkedGitLabMR,
-    linkedBitbucketPR: review.linkedBitbucketPR,
-    linkedAzureDevOpsPR: review.linkedAzureDevOpsPR,
-    linkedGiteaPR: review.linkedGiteaPR,
-    branch: review.branch,
-    fetchHostedReviewForBranch: foundation.fetchHostedReviewForBranch,
-    shouldRefreshHostedReview,
-    newCardStyle: foundation.newCardStyle,
-    hoverDetailsOpen,
-    showIssue,
-    issueCacheKey: review.issueCacheKey,
-    fetchIssue: foundation.fetchIssue,
-    showLinearIssue,
-    linearSourceContext: review.linearSourceContext,
-    linearWorkspaceId: review.linearWorkspaceId,
-    fetchLinearIssue: foundation.fetchLinearIssue
   })
 
   const activation = useWorktreeCardActivationActions({
@@ -161,36 +104,19 @@ export function useWorktreeCardController(props: ResolvedWorktreeCardProps) {
 
   const secondary = useWorktreeCardSecondaryDetails({
     worktree,
-    repo,
-    statusPrDisplay: props.statusPrDisplay,
     showStatus,
-    showIssue,
-    showLinearIssue,
-    showJiraIssue,
-    showPR,
     showAutomation,
     // A line under its bot: the bot's avatar and its worker's CLI mark only repeat the section.
     showCli: showCli && !compactLine,
     showBot: !compactLine,
     showComment,
     showPorts,
-    issueDisplay: linked.issueDisplay,
-    linearIssue: linked.linearIssue,
-    linearIssueDisplay: linked.linearIssueDisplay,
-    jiraIssueDisplay: linked.jiraIssueDisplay,
-    prDisplay: review.prDisplay,
-    linkedGitLabMR: review.linkedGitLabMR,
-    linkedBitbucketPR: review.linkedBitbucketPR,
-    linkedAzureDevOpsPR: review.linkedAzureDevOpsPR,
-    linkedGiteaPR: review.linkedGiteaPR,
     newCardStyle: foundation.newCardStyle,
     newCardStyleV2: foundation.newCardStyleV2,
     compactCards: foundation.compactCards,
     cardDetails: foundation.cardDetails,
     agentActivityDisplayMode: foundation.agentActivityDisplayMode,
     workspacePorts: foundation.workspacePorts,
-    openTaskPage: foundation.openTaskPage,
-    updateWorktreeMeta: foundation.updateWorktreeMeta,
     settings: foundation.settings
   })
 
@@ -203,20 +129,12 @@ export function useWorktreeCardController(props: ResolvedWorktreeCardProps) {
     ...linked,
     setTitleRenaming,
     detailsHoverControl,
-    reportReferenceHoverOpen,
     autoNameFailure,
-    referenceDetails,
-    reviewChecks,
     showStatus,
-    showIssue,
-    showLinearIssue,
-    showJiraIssue,
-    showPR,
     showAutomation,
     showCli,
     showComment,
     showPorts,
-    shouldRefreshHostedReview,
     ...activation,
     showDeleteQuickAction,
     ...workspaceActions,

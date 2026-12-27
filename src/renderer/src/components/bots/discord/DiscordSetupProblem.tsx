@@ -5,7 +5,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { refreshBotDiscord } from '@/lib/bot-discord-state'
 import type { Bot } from '../../../../../shared/bot-types'
 import { BOT_DISCORD_OFF } from '../../../../../shared/connector-bot-discord-contract'
-import { BOT_SLACK_DESKTOP_ERRORS } from '../../../../../shared/connector-bot-slack-contract'
+import { CONNECTOR_DESKTOP_ERRORS } from '@/lib/connector-call-result'
 import { BotHostSignInButton } from '../hosts/BotHostSignInButton'
 import { botDiscordErrorMessage } from './bot-discord-copy'
 import type { BotDiscordSetupStep } from './discord-setup-step'
@@ -40,7 +40,7 @@ export function DiscordSetupProblem({
         <Button variant="ghost" onClick={onClose}>
           {t('bots.discord.setup.close', 'Close')}
         </Button>
-        {step.kind === 'failed' && step.code === BOT_SLACK_DESKTOP_ERRORS.signedOut ? (
+        {step.kind === 'failed' && step.code === CONNECTOR_DESKTOP_ERRORS.signedOut ? (
           <BotHostSignInButton bot={bot} onClose={onClose} />
         ) : (
           retryable && (

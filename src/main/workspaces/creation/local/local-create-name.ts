@@ -2,17 +2,7 @@ import { WorktreeCreateCollisionError } from '../../../../shared/new-workspace/w
 import { isGeneratedWorktreeCreateName } from '../../../../shared/new-workspace/worktree-create-retry-policy'
 import { createRetiredNameLookup } from '../../../../shared/worktree/naming/retired-name-registry'
 import type { BranchConflictKind } from '../../../git/refs/resolution/repo-branch-conflict'
-import { getLocalGitHubPrForBranch } from '../../../github/client/lookup/local-worktree-branch-pr'
-import {
-  getSelectedReviewBranch,
-  isAllowedPushTargetRemoteConflict,
-  isMatchingSelectedGitHubPr
-} from '../selected-review-branch'
-import {
-  getSelectedHostedReviewForBranch,
-  resolveCandidateBranchConflict,
-  resolveCreateBranchName
-} from '../worktree-create-branch'
+import { resolveCandidateBranchConflict, resolveCreateBranchName } from '../worktree-create-branch'
 import {
   getBranchNameOverrideCandidate,
   getGeneratedWorktreeCreateCandidate,
@@ -90,9 +80,8 @@ export async function resolveLocalCreateName(
   const exactName = args.branchIntent === 'create-exact'
   let branchName = ''
   let adoptedBranch: string | null = null
-  const taken: { conflict: BranchConflictKind | null; reviewNumber: number | null } = {
-    conflict: null,
-    reviewNumber: null
+  const taken: { conflict: BranchConflictKind | null } = {
+    conflict: null
   }
 
   const resolved = await create.timing.time('resolve_name', async () => {
@@ -142,7 +131,6 @@ export async function resolveLocalCreateName(
         }
         continue
       }
-      taken.reviewNumber = null
 
       const spellBranchName = (prefixSettings: LocalWorktreeCreate['settings']) =>
         resolveCreateBranchName(
@@ -175,29 +163,8 @@ export async function resolveLocalCreateName(
         // Path retries must retain the adopted branch.
         adoptedBranch ??= branchName
       }
-      // A selected review may adopt its remote branch, but exact mode only creates a new one.
-      if (!exactName && isAllowedPushTargetRemoteConflict(taken.conflict, branchName, args)) {
-        const review = await findSelectedReview(create, branchName)
-        if (review?.matchesSelected) {
-          taken.conflict = null
-        } else {
-          taken.reviewNumber = review?.number ?? null
-        }
-      }
       if (taken.conflict) {
         continue
-      }
-
-      // Probe PR conflicts only after collision (or for an exact name); avoid the common-path gh network round trip.
-      if ((suffix > 1 || exactName) && !checkoutExistingBranch) {
-        // GitHub API may be unreachable, rate-limited, or token missing
-        const existingPR = await getLocalGitHubPrForBranch(repo.path, branchName, gitOptions).catch(
-          () => null
-        )
-        if (existingPR && !isMatchingSelectedGitHubPr(existingPR, args, branchName)) {
-          taken.reviewNumber = existingPR.number
-          continue
-        }
       }
 
       const worktreePath = claimPath(candidate)
@@ -212,11 +179,6 @@ export async function resolveLocalCreateName(
   }
 
   const branchConflictSubject = args.branchNameOverride ? 'branch name' : 'worktree name'
-  if (taken.reviewNumber !== null) {
-    throw new WorktreeCreateCollisionError(
-      `Branch "${branchName}" already has PR #${String(taken.reviewNumber)}. Pick a different ${branchConflictSubject}.`
-    )
-  }
   if (taken.conflict) {
     throw new WorktreeCreateCollisionError(
       `Branch "${branchName}" already exists ${taken.conflict === 'local' ? 'locally' : 'on a remote'}. Pick a different ${branchConflictSubject}.`
@@ -225,30 +187,4 @@ export async function resolveLocalCreateName(
   throw new Error(
     `Could not find an available worktree name for "${sanitizedName}". Pick a different worktree name.`
   )
-}
-
-/** The review on this branch, and whether it is the one the create selected; null when unknown. */
-async function findSelectedReview(
-  { args, repo, gitOptions }: LocalWorktreeCreate,
-  branchName: string
-): Promise<{ matchesSelected: boolean; number: number } | null> {
-  const selectedReview = getSelectedReviewBranch(args)
-  try {
-    if (selectedReview?.provider !== 'github') {
-      return await getSelectedHostedReviewForBranch(repo, branchName, args, {})
-    }
-    const existingPR = await getLocalGitHubPrForBranch(repo.path, branchName, gitOptions, {
-      number: selectedReview.number,
-      request: args,
-      preference: repo.issueSourcePreference
-    })
-    return existingPR
-      ? {
-          matchesSelected: isMatchingSelectedGitHubPr(existingPR, args, branchName),
-          number: existingPR.number
-        }
-      : null
-  } catch {
-    return null
-  }
 }

@@ -16,7 +16,6 @@ import { useGroupToggleWithScrollAnchor } from './use-group-toggle'
 import { usePrimaryActiveWorktreeRow } from '../navigation/use-active-row'
 import type { SidebarRevealHighlight } from '../navigation/use-reveal-highlight'
 import { useVirtualRowMeasurementSync } from './use-row-measurement'
-import { useVisiblePrRefreshReporting } from './use-visible-review-refresh'
 import { useWorkspaceStatusRowDrag } from '../drag/use-status-row-drag'
 import { useWorktreeDragRuntime } from '../drag/use-runtime'
 import { WORKTREE_ROW_DRAG_INITIAL_STATE } from '../drag/row-state'
@@ -252,17 +251,6 @@ export const VirtualizedWorktreeViewport = React.memo(function VirtualizedWorktr
     groupBy,
     onMoveWorktreeToStatus: props.onMoveWorktreeToStatus,
     onPinWorktree: props.onPinWorktree
-  })
-
-  useVisiblePrRefreshReporting({
-    currentWorktreeId: props.currentWorktreeId,
-    worktreeMap,
-    groupBy,
-    newCardStyle,
-    newCardStyleV2,
-    renderRows,
-    virtualItems,
-    scrollRef
   })
 
   useImperativeHandle(nativeDragRef, () => nativeDrag, [nativeDrag])

@@ -13,10 +13,7 @@ import type {
   ConnectorAccessRequest
 } from '../connector-bot-access-contract'
 import type { ConnectorDiscordState } from '../connector-bot-discord-contract'
-import type {
-  BotSlackResult,
-  ConnectorBotSlackViaOrcaResponse
-} from '../connector-bot-slack-contract'
+import type { CloudAnswerResult } from '../connector-cloud-answer-result'
 import type { SkillCloudOperation } from '../skills/sharing/skill-cloud-contract'
 
 // Read loosely: a paired host of another version may send anything.
@@ -43,14 +40,14 @@ export type BotsListAnswer = {
 }
 
 export type BotRpcResults = {
-  'bots.access.decide': BotSlackResult<undefined>
-  'bots.access.list': BotSlackResult<ConnectorAccessRequest[]>
+  'bots.access.decide': CloudAnswerResult<undefined>
+  'bots.access.list': CloudAnswerResult<ConnectorAccessRequest[]>
   'bots.access.redeem': BotAccessRedeemOutcome
   'bots.agentChoices': BotAgentChoicesAnswer
   'bots.chat.open': { sessionId: string }
   'bots.composio.key': ComposioKey
   'bots.create': { bot: Bot }
-  'bots.discord.state': BotSlackResult<ConnectorDiscordState>
+  'bots.discord.state': CloudAnswerResult<ConnectorDiscordState>
   'bots.groups.list': { groups: BotGroup[] }
   'bots.import.sources': { sources: BotImportSource[] }
   'bots.list': BotsListAnswer
@@ -60,5 +57,4 @@ export type BotRpcResults = {
   'bots.share.review': { review: BotShareReview | null }
   'bots.share.status': SkillCloudOperation<BotOwnedShare[]>
   'bots.share.stop': SkillCloudOperation<boolean>
-  'bots.slack.setUpAppForAccount': BotSlackResult<ConnectorBotSlackViaOrcaResponse>
 }

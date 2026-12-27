@@ -8,7 +8,7 @@ import {
   BotDiscordUnlink
 } from '../../../../../../shared/rpc-contract/bots-connector-setup-params'
 import { defineMethod } from '../../../core'
-import { withHostCloudClient } from './bots-slack'
+import { withHostCloudClient } from './host-cloud-client'
 
 export const BOT_DISCORD_METHODS = [
   defineMethod({

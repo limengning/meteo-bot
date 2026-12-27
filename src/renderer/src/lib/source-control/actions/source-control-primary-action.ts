@@ -5,10 +5,6 @@ import type {
 } from '../../../../../shared/source-control/decisions/source-control-primary-action-decision-types'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
-import {
-  localizedHostedReviewCopy,
-  resolveSupportedHostedReviewCopyProvider
-} from '@/i18n/hosted-review-localized-copy'
 import type { PrimaryAction, PrimaryActionInputs } from './source-control-primary-action-types'
 import {
   localizedForcePushWithLease,
@@ -19,6 +15,9 @@ import {
 } from './source-control-count-localized-copy'
 
 // Shared code owns the state machine; this adapter preserves localized copy and renderer exports.
+
+// Hosted review providers are gone; review actions only ever name a pull request now.
+const REVIEW_LABEL = 'pull request'
 
 export function resolveCommitAreaPrimaryAction(
   inputs: PrimaryActionInputs,
@@ -88,14 +87,10 @@ function resolvePrimaryActionLabel(
     return t('auto.components.right.sidebar.source.control.primary.action.390abeab93', 'Force Push')
   }
   if (decision.labelIntent === 'create_pr') {
-    const copy = localizedHostedReviewCopy(
-      resolveSupportedHostedReviewCopyProvider(inputs.hostedReviewCreation?.provider),
-      t
-    )
     return t(
       'auto.components.right.sidebar.source.control.primary.action.e7ffa46946',
       'Create {{value0}}',
-      { value0: copy.shortLabel }
+      { value0: REVIEW_LABEL }
     )
   }
   switch (decision.labelIntent) {
@@ -127,10 +122,6 @@ function resolvePrimaryActionTitle(
   inputs: PrimaryActionInputs,
   t: Translate = translate
 ): string {
-  const copy = localizedHostedReviewCopy(
-    resolveSupportedHostedReviewCopyProvider(inputs.hostedReviewCreation?.provider),
-    t
-  )
   switch (decision.titleIntent) {
     case 'commit_in_progress':
       return t(
@@ -173,7 +164,7 @@ function resolvePrimaryActionTitle(
       return t(
         'auto.components.right.sidebar.source.control.primary.action.c72e5e65d1',
         'Prepare this branch and create a {{value0}}',
-        { value0: copy.reviewLabel }
+        { value0: REVIEW_LABEL }
       )
     case 'commit_staged_changes':
       return t(
@@ -243,7 +234,7 @@ function resolvePrimaryActionTitle(
       return t(
         'auto.components.right.sidebar.source.control.primary.action.946a8a05ea',
         'Create a {{value0}} for this branch',
-        { value0: copy.reviewLabel }
+        { value0: REVIEW_LABEL }
       )
     case 'nothing_to_commit_up_to_date':
       return t(
@@ -259,7 +250,7 @@ function resolvePrimaryActionTitle(
       return t(
         'auto.components.right.sidebar.source.control.primary.action.h3i4j5k607',
         'Checking whether this branch can create a {{value0}}…',
-        { value0: copy.reviewLabel }
+        { value0: REVIEW_LABEL }
       )
   }
 }

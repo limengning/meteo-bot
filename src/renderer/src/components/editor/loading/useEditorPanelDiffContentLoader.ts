@@ -2,7 +2,6 @@ import { useCallback, type Dispatch, type MutableRefObject, type SetStateAction 
 import { getEditorFileReadContext } from '@/lib/editor/file-operations/editor-file-operation-owner'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'
 import { useAppStore } from '@/store/index'
-import { findWorktreeById } from '@/store/github/refresh/worktree-refresh'
 import {
   getRuntimeGitBranchDiff,
   getRuntimeGitCommitDiff,
@@ -116,7 +115,7 @@ export function useEditorPanelDiffContentLoader({
             const taskFolderMember =
               fileTarget.kind === 'local'
                 ? findTaskFolderGitMemberForPath(
-                    findWorktreeById(state, file.worktreeId, LOCAL_EXECUTION_HOST_ID)
+                    (state.getKnownWorktreeById(file.worktreeId, LOCAL_EXECUTION_HOST_ID) ?? null)
                       ?.taskFolderMembers,
                     file.filePath
                   )

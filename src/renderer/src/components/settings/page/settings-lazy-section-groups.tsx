@@ -76,7 +76,6 @@ const LazyCapabilityGroup = lazyWithPreload(() =>
           {m.renderMcpServersSettingsSection(context, t)}
           {m.renderAccountsSettingsSection(context, t)}
           {m.renderOrchestrationSettingsSection(context, t)}
-          {m.renderLinearSettingsSection(context, t)}
           {m.renderDesktopCapabilitySettingsSections(context, t)}
         </>
       )
@@ -93,7 +92,6 @@ const LazySetupWorkflowGroup = lazyWithPreload(() =>
           {m.renderSetupGuideSettingsSection(context, t)}
           {m.renderGeneralSettingsSection(context, t)}
           {m.renderWorkspaceCleanupSettingsSection(context, t)}
-          {m.renderIntegrationsSettingsSection(context, t)}
           {m.renderMobileSettingsSection(context, t)}
           {m.renderAutomationsSettingsSection(context, t)}
           {m.renderArtifactsSettingsSection(context, t)}
@@ -109,12 +107,7 @@ const LazySetupWorkflowGroup = lazyWithPreload(() =>
 const LazyGitTaskGroup = lazyWithPreload(() =>
   import('./settings-git-task-section-renderers').then((m) => ({
     default: function GitTaskSettingsGroup({ context, t }: SectionGroupProps) {
-      return (
-        <>
-          {m.renderGitSettingsSection(context, t)}
-          {m.renderTasksSettingsSection(context, t)}
-        </>
-      )
+      return <>{m.renderGitSettingsSection(context, t)}</>
     }
   }))
 )
@@ -127,7 +120,6 @@ const LazyInterfacePrimaryGroup = lazyWithPreload(() =>
           {m.renderTerminalSettingsSection(context, t)}
           {m.renderQuickCommandsSettingsSection(context, t)}
           {m.renderBrowserSettingsSection(context, t)}
-          {m.renderMobileEmulatorSettingsSection(context, t)}
           {m.renderFloatingWorkspaceSettingsSection(context, t)}
         </>
       )

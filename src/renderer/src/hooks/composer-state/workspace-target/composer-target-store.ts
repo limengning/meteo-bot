@@ -15,11 +15,8 @@ import {
 import { normalizeDefaultWorktreeHostId } from '../../../../../shared/execution-host/default-worktree-host'
 import { indexExecutionHostsById } from '../../../../../shared/execution-host/managed-orcad-execution-host'
 import { executionHostRouteId } from '../../../../../shared/remote-runtime/relay/relayed-wsl-direct-copies'
-import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
-import type { TaskSourceContext } from '../../../../../shared/work-items/task-source-context'
 import type { WorkspaceStatus } from '../../../../../shared/worktree/types'
 import type { WorkspaceSource as WorkspaceCreateTelemetrySource } from '../../../../../shared/workspace/creation/workspace-source'
-import type { LinkedWorkItemSummary } from '@/lib/workspace/creation/new-workspace'
 import type { WorkspaceCreationTargetHint } from '@/lib/workspace/creation/project-host-workspace-target'
 import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
 import { selectAllKnownWorkspaceStatuses } from '@/store/workspaces/status/host-workspace-status-columns'
@@ -35,9 +32,6 @@ export type ComposerStateInput = {
   initialName?: string
   initialNote?: string
   initialPrompt?: string
-  initialLinkedWorkItem?: LinkedWorkItemSummary | null
-  initialGitHubWorkItem?: GitHubWorkItem | null
-  initialTaskSourceContext?: TaskSourceContext | null
   initialWorkspaceTarget?: WorkspaceCreationTargetHint | null
   initialWorkspaceStatus?: WorkspaceStatus
   initialBaseBranch?: string
@@ -49,7 +43,6 @@ export type ComposerStateInput = {
   repoIdOverride?: string
   onRepoIdOverrideChange?: (value: string) => void
   telemetrySource?: WorkspaceCreateTelemetrySource
-  enableIssueAutomation?: boolean
 }
 
 const NEVER_CANCEL_COMPOSER_SUBMIT = (): boolean => false
@@ -64,7 +57,6 @@ const COMPOSER_TARGET_ACTIONS = {
   openSettingsTarget: appStoreActions.openSettingsTarget,
   setActiveRuntimeEnvironmentPreference: appStoreActions.setActiveRuntimeEnvironmentPreference,
   prefetchWorktreeCreateBase: appStoreActions.prefetchWorktreeCreateBase,
-  prefetchWorkItems: appStoreActions.prefetchWorkItems,
   fetchSparsePresets: appStoreActions.fetchSparsePresets
 }
 
@@ -75,9 +67,6 @@ export function useComposerTargetStore(options: ComposerStateInput) {
     initialName = '',
     initialPrompt = '',
     initialNote = '',
-    initialLinkedWorkItem = null,
-    initialGitHubWorkItem = null,
-    initialTaskSourceContext = null,
     initialWorkspaceTarget = null,
     initialWorkspaceStatus,
     initialBaseBranch,
@@ -89,7 +78,6 @@ export function useComposerTargetStore(options: ComposerStateInput) {
     repoIdOverride,
     onRepoIdOverrideChange,
     telemetrySource,
-    enableIssueAutomation = true,
     initialProjectGroupId
   } = options
 
@@ -194,9 +182,6 @@ export function useComposerTargetStore(options: ComposerStateInput) {
     initialName,
     initialPrompt,
     initialNote,
-    initialLinkedWorkItem,
-    initialGitHubWorkItem,
-    initialTaskSourceContext,
     initialWorkspaceTarget: resolvedInitialWorkspaceTarget,
     initialWorkspaceStatus,
     initialBaseBranch,
@@ -208,7 +193,6 @@ export function useComposerTargetStore(options: ComposerStateInput) {
     repoIdOverride,
     onRepoIdOverrideChange,
     telemetrySource,
-    enableIssueAutomation,
     initialProjectGroupId,
     ...COMPOSER_TARGET_ACTIONS,
     repos,

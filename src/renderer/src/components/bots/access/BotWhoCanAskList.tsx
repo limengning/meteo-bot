@@ -7,7 +7,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { refreshAccessRequests, type HostAccessRequest } from '@/lib/bot-access-requests'
 import type { Bot, BotMember } from '../../../../../shared/bot-types'
-import type { BotSlackResult } from '../../../../../shared/connector-bot-slack-contract'
+import type { ConnectorCallResult } from '@/lib/connector-call-result'
 import type { BotPeopleFound } from '../../../../../shared/bots/access/bot-people-found'
 import { BOT_ACCESS_COPY } from '../../../../../shared/bots/access/bot-access-copy'
 import { botSharedApproves } from '../../../../../shared/bots/access/bot-access-grant'
@@ -31,7 +31,7 @@ export type BotWhoCanAskService = {
   stamp: Pick<BotMember, 'source' | 'workspaceId'>
   /** How many people this connector takes, within the bot's BOT_MAX_MEMBERS overall. */
   max: number
-  search: (query: string) => Promise<BotSlackResult<BotPeopleFound>>
+  search: (query: string) => Promise<ConnectorCallResult<BotPeopleFound>>
   errorMessage: (code: string) => string
   searchPlaceholder: string
   /** The picker's heading over found people, e.g. "People in Globex". */

@@ -24,18 +24,18 @@ const sweep = automation('a-sweep', 'GitHub P0 issue sweep', 'FREQ=HOURLY;BYMINU
 const digest = automation('a-digest', 'Morning standup digest', 'FREQ=DAILY;BYHOUR=9;BYMINUTE=0', {
   nextRunAt: atHour(1, 9)
 })
-const linear: BotAutomationRow = {
-  ...automation('a-linear', 'Label new Linear bugs', 'FREQ=HOURLY;BYMINUTE=0', {
+const failing: BotAutomationRow = {
+  ...automation('a-failing', 'Resolve failing checks', 'FREQ=HOURLY;BYMINUTE=0', {
     nextRunAt: now + 2 * 3_600_000
   }),
   failing: true,
-  latestRunId: 'r-linear'
+  latestRunId: 'r-failing'
 }
-const mentions = automation('a-mentions', 'Route new GitHub issues', '', {
+const mentions = automation('a-mentions', 'Route new emails', '', {
   dtstart: EVENT_ONLY_SCHEDULE.dtstart,
   rrule: EVENT_ONLY_SCHEDULE.rrule,
   nextRunAt: 0,
-  on: [{ id: 'e1', source: 'github', event: 'issue_opened' }]
+  on: [{ id: 'e1', source: 'gmail', event: 'new_email' }]
 })
 const metrics = automation(
   'a-metrics',
@@ -85,12 +85,12 @@ const activity = (
   }
 })
 
-const MIXED = activity([sweep, digest, linear, mentions, metrics])
+const MIXED = activity([sweep, digest, failing, mentions, metrics])
 const LATER = activity([release, monthly, mentions], [merge])
 const LONG = activity([
-  longName(sweep, 'Sweep GitHub for new P0 issues and post a summary to #incidents'),
-  longName(linear, 'Label every new Linear bug and route it to the owning team'),
-  longName(mentions, 'Route each new GitHub issue to the team that owns its area'),
+  longName(sweep, 'Sweep the issue tracker for new P0 items and post a summary to #incidents'),
+  longName(failing, 'Label every new bug report and route it to the owning team'),
+  longName(mentions, 'Route each new email to the team that owns its area'),
   longName(metrics, 'Post the weekly growth metrics digest to #growth on Monday')
 ])
 
@@ -124,7 +124,7 @@ export const laterLong240 = panel(
   240,
   activity(
     [
-      longName(release, 'Write the Friday release notes from merged pull requests'),
+      longName(release, 'Write the Friday release notes from the week’s merged work'),
       longName(monthly, 'Send the monthly spend report to finance'),
       mentions
     ],

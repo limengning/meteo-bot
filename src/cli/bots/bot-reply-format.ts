@@ -1,10 +1,10 @@
 // What `orca bot reply` prints for each thing it did.
-import type { ActionResult } from '../slack/slack-action-format'
+import type { ActionResult } from '../chat-apps/chat-app-cli'
 
 // Each says what was true and what to do instead; a Home chat or automation run is the common case.
 export const REPLY_REFUSALS: Readonly<Record<string, string>> = {
   not_a_cloud_conversation:
-    "Nothing was posted: this chat isn't attached to a Slack, GitHub, Linear, Discord, Telegram, Feishu / Lark or iMessage conversation on this host. A reply works only in a conversation someone started by messaging the bot there, or an event's run that answers in its thread. Your Home chat has none, and an automation run has one only when its results go to the event's thread (--results-to thread); put it in your final message, which goes wherever this chat's results go.",
+    "Nothing was posted: this chat isn't attached to a Discord, Telegram, Feishu / Lark or iMessage conversation on this host. A reply works only in a conversation someone started by messaging the bot there, or an event's run that answers in its thread. Your Home chat has none, and an automation run has one only when its results go to the event's thread (--results-to thread); put it in your final message, which goes wherever this chat's results go.",
   bot_chat_reply:
     'Nothing was posted: this is your Chat, which has no one conversation to post into. Your final message is posted when you finish.',
   not_this_bots_conversation:
@@ -21,28 +21,11 @@ export type ConnectorReply = {
   notices?: string[]
 }
 
-export type BotReplyCardResult = {
-  status: 'posted' | 'queued'
-  place: string
-  url?: string
-  unconfirmed?: true
-  notices?: string[]
-}
-
 export type BotReplyResult = {
   reacted?: string
   reply?: ConnectorReply
   attached?: ActionResult & { files: number; posts: number; place?: string; unconfirmed?: true }
   offered?: ActionResult & { choices: number; place?: string; unconfirmed?: true }
-  card?: BotReplyCardResult
-}
-
-export function formatCard(card: BotReplyCardResult): string {
-  const status =
-    card.status === 'posted'
-      ? `Posted the card to ${card.place}.`
-      : `Sent the card; Orca Cloud will post it to ${card.place}.${card.unconfirmed ? " Orca couldn't confirm it posted; read the thread before sending it again." : ''}`
-  return [status, ...(card.url ? [card.url] : []), ...(card.notices ?? [])].join('\n')
 }
 
 export function formatOffered(offered: NonNullable<BotReplyResult['offered']>): string {

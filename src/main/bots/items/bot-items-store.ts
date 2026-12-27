@@ -1,12 +1,6 @@
 // Bot items on this host (bot-items.sqlite, next to bot-work.sqlite): one row of current state per
 // item and an append-only event log, each write one transaction with any mail it owes. The status machine and who may write which field are enforced inside those transactions.
 import type SyncDatabase from '../../sqlite/sync-database'
-import {
-  BotPrWatchTables,
-  type BotPrWatchArmInput,
-  type BotPrWatchSyncScope
-} from '../automations/bot-pr-watch-tables'
-import type { BotPrWatchPatch } from '../automations/bot-pr-watch-triggers'
 import { hasKeptWaitingAsks } from './bot-item-waiting-ask-keep'
 import { BotItemsReads, type BotItemListQuery } from './bot-items-reads'
 import { BotItemMailOutbox } from './bot-item-mail-outbox'
@@ -38,7 +32,6 @@ export class BotItemsStore {
   private readonly ownerWrites: BotItemsOwner
   private readonly mail: BotItemMailOutbox
   private readonly needsYouCounts: BotItemNeedsYouCounts
-  private readonly prWatches: BotPrWatchTables
   private readonly slackIntents: BotItemSlackIntentQueue
 
   constructor(
@@ -62,7 +55,6 @@ export class BotItemsStore {
     this.ownerWrites = new BotItemsOwner(db, tables, transactions, steps)
     this.mail = new BotItemMailOutbox(db, canMutateSchema, tables, transactions)
     this.needsYouCounts = new BotItemNeedsYouCounts(db)
-    this.prWatches = new BotPrWatchTables(db, readOnly, (write) => transactions.run(write))
     this.slackIntents = new BotItemSlackIntentQueue(db, readOnly, slackIntentsEnabled, transactions)
   }
 
@@ -192,20 +184,6 @@ export class BotItemsStore {
   commentAttachmentUploads: BotItemMailOutbox['commentAttachmentUploads'] = (...args) =>
     this.mail.commentAttachmentUploads(...args)
 
-  // Pull requests bots watch
-  prWatchByPr = (prSubject: string) => this.prWatches.byPr(prSubject)
-  prWatchArm = (input: BotPrWatchArmInput) => this.prWatches.arm(input)
-  prWatchUpdate = (botId: string, prSubject: string, patch: BotPrWatchPatch) =>
-    this.prWatches.update(botId, prSubject, patch)
-  prWatchMarkTerminal = (
-    prSubject: string,
-    reason: 'merged' | 'closed',
-    eventKey: string | null,
-    now = Date.now()
-  ) => this.prWatches.markTerminal(prSubject, reason, eventKey, now)
-  prWatchSync = (scope: BotPrWatchSyncScope, now = Date.now()) => this.prWatches.sync(scope, now)
-  prWatchForgetBot = (botId: string) => this.prWatches.forgetBot(botId)
-
   // Slack posts for questions
   setSlackIntentsEnabled(enabled: boolean): void {
     this.slackIntents.setEnabled(enabled)
@@ -224,13 +202,10 @@ export class BotItemsStore {
   reconcileSlackIntents: BotItemSlackIntentQueue['reconcile'] = (...args) =>
     this.slackIntents.reconcile(...args)
 
-  /** Atomically releases a deleted bot's holds, owed mail, open items, and PR watches. */
-  forgetBot(
-    botId: string,
-    now = Date.now()
-  ): { closedItems: number; clearedOwedMail: number; deletedPrWatches: boolean } {
+  /** Atomically releases a deleted bot's holds, owed mail, and open items. */
+  forgetBot(botId: string, now = Date.now()): { closedItems: number; clearedOwedMail: number } {
     if (this.readOnly) {
-      return { closedItems: 0, clearedOwedMail: 0, deletedPrWatches: false }
+      return { closedItems: 0, clearedOwedMail: 0 }
     }
     const byOwner = 'item_uid IN (SELECT uid FROM items WHERE owner_bot_id = ?)'
     return this.transactions.run(() => {
@@ -253,7 +228,7 @@ export class BotItemsStore {
         this.db.prepare(`DELETE FROM item_waiting_asks WHERE ${byOwner}`).run(botId)
       }
       this.slackIntents.retireBot(botId, now)
-      return { closedItems, clearedOwedMail, deletedPrWatches: this.prWatches.deleteBotRows(botId) }
+      return { closedItems, clearedOwedMail }
     })
   }
 }

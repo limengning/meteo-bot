@@ -42,14 +42,7 @@ export function buildComposerCardProps(groups: ComposerGroups) {
     selectedRepoSshStatus,
     setSelectedEphemeralVmRecipeId
   } = groups.runtimeTargetSelection
-  const {
-    linkedWorkItem,
-    name,
-    note,
-    selectedRepoGitHubSourceContext,
-    setNote,
-    smartNameJiraSourceContext
-  } = groups.sourceContextState
+  const { name, note, setNote } = groups.sourceContextState
   const {
     baseBranch,
     branchNameOverride,
@@ -77,21 +70,13 @@ export function buildComposerCardProps(groups: ComposerGroups) {
   } = groups.asyncComposerState
   const { sparseError, workspaceSeedName, sparsePresets, groupSetup } = groups.derivedComposerState
   const { onConnectSelectedProjectGroup, onConnectSelectedRepo } = groups.hostRuntimeEffects
-  const { handleBranchNameOverrideChange, handleNameValueChange } = groups.sourceIdentityActions
+  const { handleBranchNameOverrideChange, handleNameValueChange } = groups.workspaceIdentityState
   const { handleFolderSourceRepoChange, handleProjectHostSetupChange, handleRepoChange } =
     groups.targetChangeActions
   const { handleProjectChange } = groups.projectTargetActions
   const { handleBaseBranchChange, handleSparseSelectPreset } = groups.branchStartPointActions
-  const { handleSmartGitHubItemSelect } = groups.githubProviderSelection
-  const { handleSmartGitLabItemSelect } = groups.gitlabProviderSelection
   const { handleReuseSelectedBranchChange, handleSmartBranchSelect } = groups.workItemSourceActions
-  const {
-    handleClearSmartNameSelection,
-    handleSmartJiraIssueSelect,
-    handleSmartLinearIssueSelect,
-    smartNameSelection
-  } = groups.issueSourceActions
-  const { folderCreateDisabled, handleOpenJiraSettings } = groups.composerNavigationActions
+  const { folderCreateDisabled } = groups.composerNavigationActions
 
   const targetHostId = selectedProjectGroup
     ? getRepoExecutionHostId(selectedProjectGroup)
@@ -140,7 +125,6 @@ export function buildComposerCardProps(groups: ComposerGroups) {
     repoBackedSearchRepos: isProjectGroupTarget ? folderSourceRepos : undefined,
     repoBackedSourcesDisabled: isProjectGroupTarget ? folderSourceRepos.length === 0 : false,
     allowSmartNameAddProject: !isProjectGroupTarget,
-    smartNameRepoSwitchTarget: isProjectGroupTarget ? 'task-source' : 'project',
     name,
     onNameValueChange: handleNameValueChange,
     branchNameOverride: isProjectGroupTarget ? undefined : branchNameOverride,
@@ -149,23 +133,11 @@ export function buildComposerCardProps(groups: ComposerGroups) {
     onParentWorktreeIdChange: isProjectGroupTarget ? () => {} : setParentWorktreeId,
     selectedRepoExecutionHostId: targetHostId,
     selectedRepoProjectId: isProjectGroupTarget ? null : selectedRepoProjectId,
-    onSmartGitHubItemSelect: handleSmartGitHubItemSelect,
-    onSmartGitLabItemSelect: handleSmartGitLabItemSelect,
     onSmartBranchSelect: isProjectGroupTarget ? () => {} : handleSmartBranchSelect,
     onSmartNameModeChange: setSmartNameMode,
-    onSmartLinearIssueSelect: handleSmartLinearIssueSelect,
-    onSmartJiraIssueSelect: handleSmartJiraIssueSelect,
-    onOpenJiraSettings: handleOpenJiraSettings,
-    smartNameGitHubSourceContext: selectedRepoGitHubSourceContext,
-    smartNameJiraSourceContext,
     smartNameMode,
-    smartNameSelection,
-    onClearSmartNameSelection: handleClearSmartNameSelection,
     reuseEligibleBranch: isProjectGroupTarget ? null : reuseEligibleBranch,
-    canReuseSelectedBranch:
-      !isProjectGroupTarget &&
-      reuseEligibleBranch !== null &&
-      smartNameSelection?.kind === 'branch',
+    canReuseSelectedBranch: !isProjectGroupTarget && reuseEligibleBranch !== null,
     reuseSelectedBranch,
     onReuseSelectedBranchChange: handleReuseSelectedBranchChange,
     onOpenSelectedBranchWorkspace:
@@ -186,7 +158,6 @@ export function buildComposerCardProps(groups: ComposerGroups) {
     showCreateMultiple: !isProjectGroupTarget,
     createMultiple,
     onCreateMultipleChange: setCreateMultiple,
-    linkedWorkItem,
     detectedAgentIds: isProjectGroupTarget ? folderDetectedAgentIds : detectedAgentIds,
     agentRows: resolveComposerAgentRows(groups),
     advancedOpen,

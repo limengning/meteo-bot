@@ -59,12 +59,9 @@ export function CommitArea({
   pushRecovery,
   remoteActionError,
   divergedTwinsNotice,
-  createPrIntentNotice,
   isCommitting,
   isFixingCommitFailureWithAI,
   isFixingPushFailureWithAI,
-  isCreatingPr = false,
-  isCreatePrIntentInFlight = false,
   showComposer = true,
   sourceControlAiActionsVisible,
   aiAgentConfigured,
@@ -97,16 +94,14 @@ export function CommitArea({
     primaryAction.kind === inFlightRemoteOpKind ||
     (primaryAction.kind === 'push' && inFlightRemoteOpKind === 'force_push')
   const showSpinner =
-    primaryAction.kind === 'create_pr' || primaryAction.kind === 'create_pr_intent'
-      ? isCreatingPr
-      : primaryAction.kind === 'commit'
-        ? isCommitting
-        : isRemoteOperationActive &&
-          primaryHostsRemoteOperation &&
-          !primaryAction.isWaitingForRemoteOperation
+    primaryAction.kind === 'commit'
+      ? isCommitting
+      : isRemoteOperationActive &&
+        primaryHostsRemoteOperation &&
+        !primaryAction.isWaitingForRemoteOperation
   // Spin the chevron for operations absent from the primary; otherwise no-op Fetch has no immediate feedback.
   const showChevronSpinner =
-    (isCommitting || isCreatingPr || isRemoteOperationActive) &&
+    (isCommitting || isRemoteOperationActive) &&
     !showSpinner &&
     !primaryAction.isWaitingForRemoteOperation
   const commitFailureSummary = useMemo(
@@ -136,21 +131,20 @@ export function CommitArea({
     hasUnresolvedConflicts,
     isCommitting,
     isRemoteOperationActive,
-    isPullRequestOperationActive: isCreatingPr
+    isPullRequestOperationActive: false
   })
   const describedBy = [
     commitError ? 'commit-area-error' : null,
     pushRecovery ? 'commit-area-push-error' : null,
     remoteActionError ? 'commit-area-remote-error' : null,
     divergedTwinsNotice ? 'commit-area-diverged-twins' : null,
-    createPrIntentNotice ? 'commit-area-create-pr-intent' : null,
     generateError ? 'commit-area-generate-error' : null
   ]
     .filter(Boolean)
     .join(' ')
 
-  // The feature toggle owns visibility; dialogs report config errors, and Create PR intent owns its generation spinner.
-  const showGenerate = showComposer && sourceControlAiActionsVisible && !isCreatePrIntentInFlight
+  // The feature toggle owns visibility; dialogs report config errors.
+  const showGenerate = showComposer && sourceControlAiActionsVisible
   let generateTooltip: string | undefined
   if (isGenerating) {
     generateTooltip = t(
@@ -278,7 +272,6 @@ export function CommitArea({
         commitFailureRecoveryPrompt={commitFailureRecoveryPrompt}
         pushRecovery={pushRecovery}
         remoteActionError={remoteActionError}
-        createPrIntentNotice={createPrIntentNotice}
         generateError={generateError}
         sourceControlAiActionsVisible={sourceControlAiActionsVisible}
         isFixingCommitFailureWithAI={isFixingCommitFailureWithAI}

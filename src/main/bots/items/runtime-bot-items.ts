@@ -112,8 +112,7 @@ export function runtimeBotItems(runtime: {
     )
     return opened ? await host.store(false).newestNumber() : 0
   })
-  const refreshPrState = (ref: string, signal?: AbortSignal) =>
-    fetchLiveBotItemPrState(ref, runtime.store(), Date.now, signal)
+  const refreshPrState = (ref: string, signal?: AbortSignal) => fetchLiveBotItemPrState(ref, signal)
   const forgetBot = host.forgetBot.bind(host)
   host.forgetBot = async (botId) => {
     await forgetBot(botId)

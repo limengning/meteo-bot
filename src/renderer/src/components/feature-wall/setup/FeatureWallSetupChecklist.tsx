@@ -15,7 +15,6 @@ import {
   SetupScriptAction,
   WorkspacesAction
 } from './FeatureWallSetupWorkflowActions'
-import { ConnectIntegrationsList } from './integrations/ConnectIntegrationsList'
 import { BrowserAction } from './browser/FeatureWallBrowserAction'
 import {
   SetupBrowserVisual,
@@ -32,8 +31,6 @@ import { applyAllAgentsPermission } from '../../../../../shared/agent-launch/per
 import { NotificationStep } from '../../onboarding/NotificationStep'
 import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
-import { useEnvironmentRuntimeContextKey } from '@/runtime/hosts/observations/provider-runtime-context'
-import { defaultScopeHost } from '@/runtime/hosts/selection/default-creation-host'
 import { useTranslate } from '@/i18n/use-translate'
 
 import { getLocalizedFeatureWallSetupChecklistCopy } from './feature-wall-setup-checklist-localized-copy'
@@ -271,31 +268,9 @@ function NotificationAction(): React.JSX.Element {
 }
 
 function TaskSourcesAction({ hostScope }: { hostScope?: SettingsHostScope }): React.JSX.Element {
-  const refreshPreflightStatus = appStoreActions.refreshPreflightStatus
-  const checkJiraConnection = appStoreActions.checkJiraConnection
-  const checkLinearConnection = appStoreActions.checkLinearConnection
-  const settings = useAppStoreKey('settings')
-  const defaultHost = defaultScopeHost(settings)
-  const providerRuntimeContextKey = useEnvironmentRuntimeContextKey(
-    defaultHost.kind === 'environment' ? defaultHost.environmentId : null
-  )
-
-  useEffect(() => {
-    void refreshPreflightStatus()
-    void checkJiraConnection()
-    void checkLinearConnection()
-  }, [
-    refreshPreflightStatus,
-    checkJiraConnection,
-    checkLinearConnection,
-    providerRuntimeContextKey
-  ])
-
-  return (
-    <div className="space-y-5">
-      <ConnectIntegrationsList hostScope={hostScope} defaultHost={defaultHost} />
-    </div>
-  )
+  void hostScope
+  // Integration connect cards are gone with the removed integrations.
+  return <div className="space-y-5" />
 }
 
 export function FeatureWallSetupChecklist(

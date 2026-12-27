@@ -99,7 +99,6 @@ export function installMainProcessConnectorCloud(serve: boolean): void {
   })
   setMainProcessSharedBotHosts(sharedBotHosts)
   onSystemResume(() => {
-    host?.refreshLinearLogins()
     refreshSharedBotHosts()
   })
   // A share made while this window was in the background shows on return, not at the next idle read.

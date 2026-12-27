@@ -3,7 +3,6 @@ import type { AutomationsChangedPayload } from '#shared/remote-runtime/session-g
 import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '#shared/sidebar-list/feed/sidebar-inputs-switch'
 import type { WorkspaceCleanupRunFinishedEvent } from '#shared/workspace-cleanup/workspace-cleanup-run'
 import type { WorkspaceMetadataSet } from '#shared/worktree/metadata/workspace-metadata-set'
-import type { PullRequestChange } from '../../github/pull-requests/refresh/pull-request-changed-events'
 import { noteMcpHostListChanged } from '../../mcp-servers/mcp-host-list-changes'
 import { activityMarkRegistryForStore } from '../client/activity-marks/activity-mark-registry'
 import { publishEveryonesActivityMarkChanges } from '../client/activity-marks/teammate-activity-marks'
@@ -128,11 +127,6 @@ export class RuntimeEventsPart implements RuntimeEvents {
   // Host repo IPC bypasses runtime methods; invalidate paired clients without duplicating local repos:changed (#11994).
   notifyReposChangedForRemoteClients(): void {
     this.emitClientEvent({ type: 'reposChanged' })
-  }
-
-  // The PR coordinator is fed by desktop IPC, so its refreshes reach paired clients only through here.
-  notifyPullRequestChangedForRemoteClients(change: PullRequestChange): void {
-    this.emitClientEvent({ type: 'pullRequestChanged', ...change })
   }
 
   notifyMcpServersChanged(meta?: { displayOnly?: boolean }): void {

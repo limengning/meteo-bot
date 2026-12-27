@@ -33,7 +33,7 @@ function getBroadScanModeKey(senderId: number, args: WorkspaceCleanupScanArgs): 
 export function registerWorkspaceCleanupHandlers(
   store: Store,
   getOrchestrationDb: (() => OrchestrationDb | null) | undefined,
-  prBackfillRuntime: WorkspaceCleanupBotHoldsRuntime | undefined,
+  botHoldsRuntime: WorkspaceCleanupBotHoldsRuntime | undefined,
   ipc: WorkspaceCleanupIpcRegistrar
 ): () => void {
   const snapshotDirectory = store.getProfileStorageDirectory()
@@ -64,24 +64,12 @@ export function registerWorkspaceCleanupHandlers(
       const lifetime = abortWhenRendererGone(sender)
       lifetime.signal.addEventListener('abort', () => controller.abort(), { once: true })
       try {
-        if (prBackfillRuntime) {
-          // Hidden rows aren't polled by the sidebar; refresh stale linked PRs first, bounded.
-          const { backfillWorkspaceCleanupPRCache } =
-            await import('../../workspaces/cleanup/scan/workspace-cleanup-pr-backfill')
-          await backfillWorkspaceCleanupPRCache({
-            store,
-            runtime: prBackfillRuntime,
-            worktreeId: scanArgs.worktreeId,
-            worktreeIds: scanArgs.worktreeIds,
-            signal: controller.signal
-          })
-        }
         const { scanWorkspaceCleanup } =
           await import('../../workspaces/cleanup/scan/workspace-cleanup-scan')
         const result = await scanWorkspaceCleanup(store, scanArgs, {
           signal: controller.signal,
           getOrchestrationDb,
-          botHoldsRuntime: prBackfillRuntime,
+          botHoldsRuntime,
           onProgress: scanArgs.scanId
             ? (progress) => {
                 if (!controller.signal.aborted && !sender.isDestroyed()) {

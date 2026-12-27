@@ -1,10 +1,7 @@
 import { isAgentStatusHooksEnabledForAgent } from '../../shared/agent-hook-listener/configuration/agent-status-hooks-setting'
 import { haveSameDisabledTuiAgents } from '../../shared/agent-launch/catalog/tui-agent-selection'
 import { getAppEnvironment } from '../../shared/app-lifecycle/app-environment'
-import {
-  BACKEND_DESKTOP_STATE_IPC_INVOKE_CHANNELS,
-  BACKEND_UI_JIRA_FILTER_IPC_CHANNELS
-} from '../../shared/backend/backend-desktop-state-ipc-channels'
+import { BACKEND_DESKTOP_STATE_IPC_INVOKE_CHANNELS } from '../../shared/backend/backend-desktop-state-ipc-channels'
 import type { BackendCoreIpcHostSendChannel } from '../../shared/backend/backend-runtime-contract'
 import { persistedUIValuesEqual } from '../../shared/collections/persisted-ui-equality'
 import type { PersistedUIState } from '../../shared/orca-profiles/persisted-ui-state-types'
@@ -33,7 +30,7 @@ import {
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
 import { registerBackendSettingsFileIpc } from './backend-settings-file-ipc'
 import { ensureChatUiLaunchTipCohort } from '../telemetry/chat-ui-launch-tip-cohort'
-import { registerLazyBackendIpcGroup, resolveBackendSenderWindow } from './backend-core-ipc-host'
+import { resolveBackendSenderWindow } from './backend-core-ipc-host'
 
 export type RegisterBackendDesktopStateIpcOptions = {
   registrar: AgentHookIpcRegistrar
@@ -169,10 +166,6 @@ export async function registerBackendDesktopStateIpcHandlers(
   }
   const unsubscribeUI = store.onUIChanged?.(broadcastUI)
   const unsubscribeTrustedHooks = onCommittedStoreTrustedOrcaHooks(store, broadcastUI)
-  registerLazyBackendIpcGroup(registrar, BACKEND_UI_JIRA_FILTER_IPC_CHANNELS, async (ipc) => {
-    const { registerUiJiraFilterHandlers } = await import('../ipc/ui-jira-filters-ipc')
-    registerUiJiraFilterHandlers(store, ipc)
-  })
   registrar.handle('ui:get', () => withCommittedStoreTrustedOrcaHooks(store, store.getUI()))
   registrar.handle('ui:set', (_event, args: Partial<PersistedUIState>) =>
     applyMainWindowUIUpdate(store, args)

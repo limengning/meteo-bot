@@ -50,9 +50,6 @@ export function useSourceControlWorktreeOperationState({
   const activeRemoteActionSequence = useStore(operationView, (s) =>
     s.remoteActionSequence > 0 ? s.remoteActionSequence : null
   )
-  const isCreatingPr = useStore(operationView, (s) => s.isCreatingPr)
-  const isCreatePrIntentInFlight = useStore(operationView, (s) => s.createPrIntentRun !== null)
-  const createPrIntentNotice = useStore(operationView, (s) => s.createPrIntentNotice)
 
   const updateCommitDraft = useCallback(
     (update: string | ((draft: string) => string)): void =>
@@ -92,12 +89,9 @@ export function useSourceControlWorktreeOperationState({
     commitError,
     commitErrorDraft,
     hasCommitMessage,
-    createPrIntentNotice,
     isAbortingOperation,
     isContinuingRebase,
     isCommitting,
-    isCreatePrIntentInFlight,
-    isCreatingPr,
     operationStore,
     operationView,
     recordBranchSwitchOutcome,

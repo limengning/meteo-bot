@@ -2,7 +2,6 @@
 import { CHAT_APPS, type ChatAppSource } from '../../../shared/connectors/chat-app-registry'
 
 const LEAVE_APPS: Partial<Record<ChatAppSource, string>> = {
-  slack: 'Slack',
   lark: 'Lark',
   telegram: 'Telegram',
   discord: 'Discord'
@@ -22,8 +21,8 @@ const TAG_LINES: Partial<Record<ChatAppSource, string>> = {
   lark: '- On Feishu / Lark, writing `<@ou_…>` notifies that person or bot in the chat: use it only when they need to see it.'
 }
 
-/** Short lines for connected non-Slack chat apps with an available entry point, built per bot outside the shared cache. */
-export function buildNonSlackChatAppLines(
+/** Short lines for connected chat apps with an available entry point, built per bot outside the shared cache. */
+export function buildChatAppLines(
   cli: string,
   chatApps: readonly ChatAppSource[] | undefined
 ): string[] {
@@ -32,9 +31,9 @@ export function buildNonSlackChatAppLines(
   }
   const seen = new Set<ChatAppSource>()
   const lines: string[] = []
-  let availableCount = chatApps.includes('slack') ? 1 : 0
+  let availableCount = 0
   for (const source of chatApps) {
-    if (source === 'slack' || seen.has(source)) {
+    if (seen.has(source)) {
       continue
     }
     seen.add(source)
@@ -80,53 +79,40 @@ export function renderBotBlockWithChatApps(
     hasWakeConnection: boolean
     wokenLine: string
     workLine: string
-    slackLine: string
-    afterSlackLines: readonly string[]
-    slackLeaveThreadRule: string
-    slackGuideLine: string
+    afterLines: readonly string[]
+    leaveThreadRule: string
   }>
 ): string {
   if (!chatApps) {
     return sections.block
   }
-  const hasSlack = chatApps.includes('slack')
   const leaveApps = leaveThreadAppsPhrase(chatApps)
-  const extraLines = buildNonSlackChatAppLines('orca', chatApps)
-  if (hasSlack && extraLines.length === 0 && leaveApps === 'Slack') {
+  const extraLines = buildChatAppLines('orca', chatApps)
+  if (extraLines.length === 0) {
     return sections.block
   }
   const identityLines = [
     ...(options.hasWakeConnection ? [options.wokenLine] : []),
     options.workLine,
-    ...(hasSlack ? [options.slackLine] : []),
     ...extraLines,
-    ...options.afterSlackLines
+    ...options.afterLines
   ]
   const identity = `## Who you act as\n\n${identityLines.join('\n')}`
-  const rules =
-    leaveApps === 'Slack'
-      ? sections.rules
-      : sections.rules
-          .split('\n')
-          .flatMap((line) =>
-            line !== options.slackLeaveThreadRule
-              ? [line]
-              : leaveApps
-                ? [line.replace('- Leave a Slack thread ', `- Leave a ${leaveApps} thread `)]
-                : []
-          )
-          .join('\n')
-  const guides = hasSlack
-    ? sections.guides
-    : sections.guides
-        .split('\n')
-        .filter((line) => line !== options.slackGuideLine)
-        .join('\n')
+  const rules = sections.rules
+    .split('\n')
+    .flatMap((line) =>
+      line !== options.leaveThreadRule
+        ? [line]
+        : leaveApps
+          ? [line.replace('- Leave a thread ', `- Leave a ${leaveApps} thread `)]
+          : []
+    )
+    .join('\n')
   return [
     ...(options.cliAlias ? [options.cliAlias] : []),
     sections.delegation,
     identity,
     rules,
-    guides
+    sections.guides
   ].join('\n\n')
 }

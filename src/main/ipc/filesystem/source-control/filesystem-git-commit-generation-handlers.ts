@@ -16,8 +16,6 @@ import { getStagedCommitContext } from '../../../git/source-control/mutations/st
 import { sshHostNotServedMessage } from '../../../providers/ssh-host-not-served-error'
 import { resolveRegisteredWorktreePath } from '../../../workspaces/authorized-roots/registered-worktree-roots-cache'
 import { getLocalGitOptionsForRegisteredWorktree } from '../../../workspaces/execution-host/local-worktree-runtime-options'
-import { withLinkedIssueDraftContext } from '../../../../shared/source-control/ai/recipes/source-control-ai-action-variables'
-import { resolveSourceControlAiLinkedIssue } from '../../source-control/source-control-ai-linked-issue'
 import { prepareLocalCommitMessageAgentEnv } from '../../../text-generation/execution/commit-message-agent-environment'
 import {
   CANCELED_GENERATION_RESULT,
@@ -103,10 +101,6 @@ export function registerFilesystemGitCommitGenerationHandlers(
           if (!context) {
             return { success: false, ...textGenerationFailure('noStagedChanges') }
           }
-          context = withLinkedIssueDraftContext(
-            context,
-            resolveSourceControlAiLinkedIssue(store, args, worktreePath)
-          )
           const localEnv = await prepareLocalCommitMessageAgentEnv(
             resolvedSettings.params.agentId,
             commitMessageAgentEnv,

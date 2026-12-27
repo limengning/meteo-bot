@@ -1,6 +1,5 @@
 import { COMPUTER_WAIT_DEFAULT_TIMEOUT_MS } from '../../shared/computer/computer-wait-timeout'
 import { BROWSER_COMMAND_SCOPED_FLAG_HELP } from './browser-command-flag-help'
-import { LINEAR_COMMAND_SCOPED_FLAG_HELP } from './linear-command-flag-help'
 import { ORCHESTRATION_COMMAND_SCOPED_FLAG_HELP } from './orchestration-command-flag-help'
 
 // File focus differs from terminal create's shared --focus help.
@@ -54,30 +53,10 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
     'request-id': '--request-id <id>      The request ID `orca agent send` printed',
     timeout: '--timeout <seconds>    How long to wait (default 60, at most 600)'
   },
-  'emulator tap': {
-    label:
-      '--label <text>         Element label: exact text, or one full line of a multi-line label'
-  },
-  'emulator wait': {
-    label:
-      '--label <text>         Element label: exact text, or one full line of a multi-line label',
-    gone: '--gone                 Wait until no element with the label is on screen'
-  },
-  'emulator gesture': {
-    points: '--points <json>        Touch points JSON (see Notes); also accepted positionally'
-  },
   'browser extension reload': {
     'extension-id':
       '--extension-id <id>   Installed unpacked extension ID; also accepted positionally',
     path: '--path <folder>        Source folder of exactly one installed unpacked extension'
-  },
-  'reference add': {
-    url: '--url <url-or-jira-key> Full review/issue URL or Jira key; use positionals or repeated --url',
-    'reference-site': '--reference-site <id> Jira site for bare keys; see orca jira connection'
-  },
-  'reference remove': {
-    url: '--url <url>            Full review or issue URL; pass all URLs positionally or all as repeated --url',
-    key: '--key <key>            Opaque key from reference list; repeat for several'
   },
   'computer get-app-state': {
     'element-index':
@@ -96,22 +75,10 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
       "--window-title <text>  Wait until one of the app's windows has this in its title",
     timeout: `--timeout <ms>         How long to wait before failing with wait_timeout (default ${COMPUTER_WAIT_DEFAULT_TIMEOUT_MS})`
   },
-  'reference find': {
-    query: '--query <url-or-key>   Full URL or native issue key such as STA-1234',
-    repo: '--repo <selector>      Filter by workspace repository membership',
-    'include-archived': '--include-archived     Include archived workspaces',
-    limit: '--limit <n>            Maximum matching workspaces (default 50)'
-  },
   'worktree create': {
     'parent-worktree':
       '--parent-worktree <selector> Parent selector such as identity:<identity>, active/current, id:<repo-id>::<path>, branch:<branch>, issue:<number>, path:<path>, folder:<id>, or worktree:<worktreeId>',
     branch: '--branch <name>        Git branch name to use instead of the prefixed default',
-    reference:
-      '--reference <url-or-jira-key> Attach an issue/review URL or Jira key; repeat for several',
-    'reference-site': '--reference-site <id> Jira site for bare keys; see orca jira connection',
-    pr: '--pr <number>          Linked GitHub pull request number',
-    'gitlab-issue': '--gitlab-issue <number|url> Linked GitLab issue in the source project',
-    'gitlab-mr': '--gitlab-mr <number|url> Linked GitLab merge request in the source project',
     project:
       '--project <id-or-name> Create on a ready host setup of this project instead of naming --repo',
     host: '--host <host>          Host for --project or --project-host-setup when it is set up on more than one host',
@@ -158,18 +125,6 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
     force:
       '--force                Remove the setup even if the project has open terminals or saved workspace details'
   },
-  'emulator attach': {
-    split: '--split                Open the emulator tab in its own split'
-  },
-  'emulator kill': {
-    'close-tab': '--close-tab            Also close the emulator tab'
-  },
-  'emulator shutdown': {
-    'close-tab': '--close-tab            Also close the emulator tab'
-  },
-  'emulator close-tab': {
-    tab: '--tab <id>             Emulator tab id, from `orca emulator tabs`'
-  },
   'file open': {
     line: '--line <n>             Cursor line (1-based)',
     column: '--column <n>           Cursor column (1-based; requires --line)',
@@ -196,9 +151,6 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
   },
   'terminal wait': {
     for: '--for exit|tui-idle    Wait condition to satisfy'
-  },
-  'automations watch-pr': {
-    for: '--for <length>         Deadline this long from now, like 45m, 2h or 1h30m, up to a year (default 2h; not with --by)'
   },
   'worktree rm': {
     force:
@@ -257,7 +209,6 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
     key: '--key <key>            Single key: Return, Escape, Tab, Space, Backspace, Delete, Insert, Home, End, PageUp, PageDown, Left, Right, Up, Down, or one letter, digit or unshifted punctuation character'
   },
   ...ORCHESTRATION_COMMAND_SCOPED_FLAG_HELP,
-  ...LINEAR_COMMAND_SCOPED_FLAG_HELP,
   ...BROWSER_COMMAND_SCOPED_FLAG_HELP
 }
 

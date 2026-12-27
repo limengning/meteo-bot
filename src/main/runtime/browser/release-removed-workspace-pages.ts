@@ -8,20 +8,12 @@ import type { RuntimeBrowser } from './runtime-browser-contract'
 /** Every removal has stopped the PTYs and chats by now; a headless page would outlive the workspace. */
 export function releaseRemovedWorkspacePages(
   service: OrcaRuntimeService,
-  {
-    edgeCommands,
-    browserHostBindings
-  }: Pick<RuntimeBrowser, 'browserHostBindings' | 'edgeCommands'>,
+  { browserHostBindings }: Pick<RuntimeBrowser, 'browserHostBindings'>,
   worktreeId: string,
   entryPoint: 'worktree-removal' | 'folder-removal' | 'project-removal'
 ): void {
   if (teardownStops(entryPoint, 'launch')) {
     forgetFailedAgentLaunches(worktreeId, null)
-  }
-  if (teardownStops(entryPoint, 'emulator')) {
-    void edgeCommands.releaseRemovedWorkspaceEmulator(worktreeId).catch((error) => {
-      console.warn('[emulator] Could not release the removed workspace session:', error)
-    })
   }
   if (!teardownStops(entryPoint, 'host-browser')) {
     return

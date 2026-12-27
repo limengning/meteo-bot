@@ -1,6 +1,5 @@
 import { fetchDespiteSubmoduleFailure } from '#shared/git/fetch/git-fetch-submodule-failure'
 import type { GitPushTarget } from '#shared/worktree/types'
-import { isGitHubHostAuthenticated } from '../../github/repositories/github-enterprise-repository'
 import { validateGitPushTarget } from './push-target-validation'
 import { gitExecFileAsync } from '../command-runner/git-exec-file'
 import { getRepoIdFromWorktreeId } from '#shared/worktree/id'
@@ -62,8 +61,7 @@ export async function prepareWorktreePushTarget(
             repoId,
             hostId
           )
-        : false,
-    (host) => isGitHubHostAuthenticated(host, repoPath, null, gitOptions)
+        : false
   )
   // Narrow legacy fork remotes opportunistically without adding migration latency to creation.
   if (store && repoId) {

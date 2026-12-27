@@ -1,7 +1,4 @@
-import { useBotSlackIcons } from './use-bot-slack-icons'
-
-/** Mounted only while bots are on, so mascot drawing stays out of the boot graph until then. */
+/** Slack icon publishing is gone; kept so the app-shell mount compiles until it is removed. */
 export function BotSlackIconsPublisher(): null {
-  useBotSlackIcons()
   return null
 }

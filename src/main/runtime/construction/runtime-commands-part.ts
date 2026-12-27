@@ -1,8 +1,7 @@
 import type { FeatureInteractionId } from '#shared/feature-education/interactions/feature-interaction-catalog'
 import type { PersistedUIState } from '#shared/orca-profiles/persisted-ui-state-types'
-import { HEADLESS_RUNTIME_WINDOW_ID } from '#shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { PersistedTrustedOrcaHooks } from '#shared/workspace-setup/orca-yaml-hook-types'
-import type { HostPRCache } from '../../github/pull-requests/refresh/host-pr-cache-backfill'
+import { HEADLESS_RUNTIME_WINDOW_ID } from '#shared/remote-runtime/session-graph/runtime-session-contracts'
 // Keeps the host list's epoch following sign-ins while chat MCP launch code stays lazy.
 import '../../mcp-servers/mcp-host-list-epoch-sync'
 import { onMcpHostListSignInChanged } from '../../mcp-servers/mcp-host-list-sign-in'
@@ -18,19 +17,12 @@ import type { RuntimeAutomationCommandSurface } from '../integrations/automation
 import type { RuntimeAutomationController } from '../integrations/automations/runtime-automation-controller'
 import { createRuntimeGitCommands } from '../integrations/git/create-runtime-git-commands'
 import type { RuntimeGitCommands } from '../integrations/git/orca-runtime-git'
-import type { RuntimeLinearCommands } from '../integrations/linear/runtime-linear-commands'
-import { RuntimeLinearCommandsLoader } from '../integrations/linear/runtime-linear-commands-loader'
 import { createRuntimeSkillCommands } from '../integrations/skill/create-runtime-skill-commands'
 import type { RuntimeSkillCommandOwner } from '../integrations/skill/runtime-skill-command-contract'
 import { createRepositoryControls } from '../repositories/create-repository-controls'
-import type {
-  LazyRuntimeRepositoryHooksCommands,
-  LazyRuntimeRepositoryIssueCommand
-} from '../repositories/lazy-runtime-repository-review-commands'
-import type { RuntimeReviewCommands } from '../repositories/runtime-review-commands'
+import type { LazyRuntimeRepositoryHooksCommands } from '../repositories/lazy-runtime-repository-hooks-commands'
 import type { TabListFileOpen } from '../session-tabs/person/tab-list-file-open'
 import { createLazyMobileSpeechOwners } from '../speech/lazy-mobile-speech-owners'
-import { listHostPRCacheWorktrees } from '../workspaces/catalog/host-pr-cache-worktrees'
 import {
   createKnownWorkspaceFileLookup,
   createWorkspaceFileTargets
@@ -53,11 +45,7 @@ export class RuntimeCommandsPart implements RuntimeCommands {
   readonly acquireFileWatcherRemoval: RuntimeCommands['acquireFileWatcherRemoval']
 
   readonly gitCommands: RuntimeGitCommands
-  readonly reviews: RuntimeReviewCommands
   readonly repositoryHooks: LazyRuntimeRepositoryHooksCommands
-  readonly repositoryIssueCommand: LazyRuntimeRepositoryIssueCommand
-  /** Set only on a renderer-less host (orcad), whose served PR reads must fill its own cache. */
-  hostPRCache: HostPRCache | null = null
 
   readonly clientSettings: RuntimeClientSettingsController
   readonly skillCommands: RuntimeSkillCommandOwner
@@ -85,14 +73,6 @@ export class RuntimeCommandsPart implements RuntimeCommands {
     this.deps.events.notifyMcpServersChanged(meta)
   )
 
-  private readonly linearCommandsLoader = new RuntimeLinearCommandsLoader({
-    getStore: () => this.deps.host.store,
-    showTerminal: (handle) => this.deps.queries.showTerminal(handle),
-    resolveWorkspaceSelector: (selector) => this.deps.catalog.resolveWorkspaceSelector(selector),
-    listResolvedWorktrees: () => this.deps.catalog.listResolvedWorktrees(),
-    emitClientEvent: (event) => this.deps.events.emitClientEvent(event)
-  })
-
   constructor(private readonly deps: RuntimeCommandsDeps) {
     this.runtimeFileTargets = createWorkspaceFileTargets(deps)
     this.workspaceFileTargets = createKnownWorkspaceFileLookup(deps)
@@ -105,10 +85,7 @@ export class RuntimeCommandsPart implements RuntimeCommands {
     this.acquireFileWatcherRemoval = watcherRemoval.acquire
 
     this.gitCommands = createRuntimeGitCommands(deps, this.runtimeFileTargets)
-    const repositories = createRepositoryControls(deps, () => this.hostPRCache)
-    this.reviews = repositories.reviews
-    this.repositoryHooks = repositories.repositoryHooks
-    this.repositoryIssueCommand = repositories.repositoryIssueCommand
+    this.repositoryHooks = createRepositoryControls(deps).repositoryHooks
 
     this.skillCommands = createRuntimeSkillCommands(deps)
     this.clientSettings = new RuntimeClientSettingsController(
@@ -137,18 +114,6 @@ export class RuntimeCommandsPart implements RuntimeCommands {
     return this.runtimeFileTargets.resolveFileTarget(worktreeSelector)
   }
 
-  listHostPRCacheWorktrees(
-    worktreeIds?: readonly string[],
-    options?: { includeClosedUnlinked?: boolean }
-  ): ReturnType<typeof listHostPRCacheWorktrees> {
-    const { host, catalog } = this.deps
-    return listHostPRCacheWorktrees(host.store, catalog.worktreeCatalog, worktreeIds, options)
-  }
-
-  loadLinearCommands(): Promise<RuntimeLinearCommands> {
-    return this.linearCommandsLoader.load()
-  }
-
   getUIState(): PersistedUIState {
     return this.clientUi.read()
   }
@@ -163,22 +128,5 @@ export class RuntimeCommandsPart implements RuntimeCommands {
 
   getCommittedTrustedOrcaHooks(): PersistedTrustedOrcaHooks {
     return this.clientUi.readCommittedHookTrust()
-  }
-
-  /** CI-line watches run on every host once it serves (`admit`), whether or not a chat was ever opened. */
-  startPullRequestWatches(options: { admit?: boolean } = {}): void {
-    const { host } = this.deps
-    void import('../agent-session/lifecycle/pr-watch-workspace-sources').then(
-      ({ startRuntimePullRequestWatches }) =>
-        startRuntimePullRequestWatches(
-          {
-            legacySessionTabIds: host.inputs.legacyStructuredSessionTabIds,
-            teammateHomeBots: () => host.store?.getBots?.() ?? [],
-            resolveRuntimeFileTarget: (selector) => this.resolveRuntimeFileTarget(selector),
-            store: () => host.requireStore()
-          },
-          options
-        )
-    )
   }
 }

@@ -5,7 +5,6 @@ import type { GitUpstreamStatus } from '../../../../shared/git/status/git-status
 import type { GitUpstreamDivergedProbeMode } from '../../../../shared/git/remotes/git-upstream-status'
 import { gitFetch } from '../../../git/remotes/remote'
 import { gitSyncForkDefaultBranch } from '../../../git/remotes/fork-sync'
-import { fetchGitHubForkParent } from '../../../github/client/fetch/repo-slug-upstream'
 import { getUpstreamStatus } from '../../../git/source-control/upstream/upstream'
 import { validateGitPushTarget } from '../../../git/remotes/push-target-validation'
 import { resolveRegisteredWorktreePath } from '../../../workspaces/authorized-roots/registered-worktree-roots-cache'
@@ -137,14 +136,7 @@ export function registerGitRemoteSyncHandlers(
         ...gitOptions,
         admissionTier: 'interactive' as const
       }
-      return gitSyncForkDefaultBranch(worktreePath, expectedUpstream, {
-        ...syncGitOptions,
-        resolveForkParent: (_originPath, signal) =>
-          fetchGitHubForkParent(worktreePath, null, {
-            localGitExecOptions: syncGitOptions,
-            signal
-          })
-      })
+      return gitSyncForkDefaultBranch(worktreePath, expectedUpstream, syncGitOptions)
     }
   )
 }

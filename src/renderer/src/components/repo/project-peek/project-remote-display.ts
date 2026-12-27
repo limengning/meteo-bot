@@ -2,7 +2,6 @@ import type { Repo } from '../../../../../shared/repository/repo-types'
 import { buildGitHubRepoUrl } from '../../../../../shared/github/repositories/links'
 import { normalizeGitRemoteUrl } from '../../../../../shared/git/remotes/git-remote-identity'
 import { getGitRemoteProviderIdentity } from '../../../../../shared/project/host-setup/project-host-setup-projection'
-import { parseRemoteRepo } from '../../right-sidebar/source-control/review/remote-repo'
 
 export type ProjectRemoteDisplay = {
   provider: 'github' | 'gitlab' | 'other'
@@ -51,7 +50,7 @@ export function getProjectRemoteDisplay(repo: RemoteRepo): ProjectRemoteDisplay 
   const slash = normalized.indexOf('/')
   const host = slash > 0 ? normalized.slice(0, slash) : normalized
   const slug = slash > 0 ? normalized.slice(slash + 1) : normalized
-  const webBaseUrl = parseRemoteRepo(remoteUrl)?.webBaseUrl ?? `https://${normalized}`
+  const webBaseUrl = `https://${normalized}`
   const webOrigin = repo.gitRemoteIdentity?.webOrigin
   const isGitLab = host === 'gitlab.com' || host.startsWith('gitlab.')
   return {

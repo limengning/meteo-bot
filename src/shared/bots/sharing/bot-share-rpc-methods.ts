@@ -67,8 +67,6 @@ export const BOT_SHARE_SCOPED_METHODS = [
   'agentSession.subscribeStatus',
   'agentSession.subscribeTurnCompletions',
   'status.get',
-  'bots.linear.state',
-  'bots.github.state',
   'bots.discord.state',
   'google.status'
 ] as const

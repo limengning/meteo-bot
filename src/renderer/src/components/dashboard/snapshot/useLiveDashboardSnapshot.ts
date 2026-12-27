@@ -45,8 +45,6 @@ export function useLiveDashboardSnapshot(): DashboardSnapshot {
     [baselineRuntimePaneTitlesByTabId, liveTitlesVersion]
   )
   const acknowledgedAgentsByPaneKey = useAppStoreKey('acknowledgedAgentsByPaneKey')
-  const hostedReviewCache = useAppStoreKey('hostedReviewCache')
-  const prCache = useAppStoreKey('prCache')
   // Why: controls idle visibility and gates generated conversation names.
   const settings = useAppStoreKey('settings')
   const workspaceStatuses = useAppStoreKey('workspaceStatuses')
@@ -92,8 +90,6 @@ export function useLiveDashboardSnapshot(): DashboardSnapshot {
           ptyIdsByTabId,
           runtimePaneTitlesByTabId,
           acknowledgedAgentsByPaneKey,
-          hostedReviewCache,
-          prCache,
           settings,
           workspaceStatuses,
           detectedWorktreesByRepo,
@@ -130,8 +126,6 @@ export function useLiveDashboardSnapshot(): DashboardSnapshot {
       ptyIdsByTabId,
       runtimePaneTitlesByTabId,
       acknowledgedAgentsByPaneKey,
-      hostedReviewCache,
-      prCache,
       settings,
       workspaceStatuses,
       detectedWorktreesByRepo,

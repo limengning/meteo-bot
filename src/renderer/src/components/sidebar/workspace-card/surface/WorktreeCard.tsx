@@ -47,7 +47,6 @@ const WorktreeCard = React.memo(function WorktreeCard({
   onLineageToggle,
   isLineageDropTarget = false,
   affiliateListMode = false,
-  statusPrDisplay = null,
   windowMarkerLabel = null,
   windowMarkerOwnerKey = null
 }: WorktreeCardProps): React.JSX.Element {
@@ -94,7 +93,6 @@ const WorktreeCard = React.memo(function WorktreeCard({
     onLineageToggle,
     isLineageDropTarget,
     affiliateListMode,
-    statusPrDisplay,
     windowMarkerLabel,
     windowMarkerOwnerKey
   })

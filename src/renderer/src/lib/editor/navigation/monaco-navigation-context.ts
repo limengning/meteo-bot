@@ -1,6 +1,5 @@
 import type * as Monaco from 'monaco-editor'
 import { useAppStore } from '@/store/index'
-import { findWorktreeById } from '@/store/github/refresh/worktree-refresh'
 import { findIndexedFolderWorkspaceOwner } from '@/lib/workspace/ownership/worktree-runtime-owner-index'
 import { selectFolderWorkspaces } from '@/store/workspaces/catalog/workspace-record-fields'
 import { runtimeEnvironmentIdOrLocalUnlessTwin } from '@/lib/workspace/ownership/worktree-runtime-owner'
@@ -121,7 +120,7 @@ function resolveWorktreeRoot(
   relativePath: string
 ): string | null {
   const state = useAppStore.getState()
-  const worktree = findWorktreeById(state, worktreeId)
+  const worktree = state.getKnownWorktreeById(worktreeId) ?? null
   if (worktree?.path) {
     return worktree.path
   }

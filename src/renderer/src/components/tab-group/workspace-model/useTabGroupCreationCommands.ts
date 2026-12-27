@@ -4,11 +4,6 @@ import { openNewTerminalTabInWorkspace } from '../../../store/terminals/tabs/cre
 import { createWebRuntimeSessionBrowserTab } from '../../../runtime/browser/creation/web-runtime-browser-creation'
 import { openTabBarEntry } from '../../tab-bar/create-entry/tab-create-entry-action'
 import type { TabCreateEntryArgs } from '../../tab-bar/create-entry/tab-create-entry-action'
-import { openMobileEmulatorTab } from '@/lib/simulator/launch/open-mobile-emulator-tab'
-import {
-  ensureSimulatorTab,
-  getSimulatorTabForWorktree
-} from '@/lib/simulator/tabs/ensure-simulator-tab'
 import {
   buildDuplicatedBrowserTabOptions,
   resolveDuplicatedRemoteBrowserProfileId
@@ -17,18 +12,15 @@ import { runtimeEnvironmentIdOrLocalUnlessTwin } from '@/lib/workspace/ownership
 import { browserWorkspaceHasRemoteOwner } from '@/runtime/browser/ownership/remote-browser-tab-ownership'
 import { getClientCreationActionPolicy } from '@/lib/workspace/creation/surface-policy/client-creation-action-policy'
 import { useTranslate } from '@/i18n/use-translate'
-import type { TabGroupWorktreeSnapshot } from './useTabGroupItemProjections'
 import { appStoreActions } from '@/store/actions'
 import { errorMessage } from '../../../../../shared/errors/error-message'
 
 export function useTabGroupCreationCommands({
   groupId,
-  worktreeId,
-  worktreeState
+  worktreeId
 }: {
   groupId: string
   worktreeId: string
-  worktreeState: Pick<TabGroupWorktreeSnapshot, 'mobileEmulatorEnabled'>
 }) {
   const t = useTranslate()
   const createBrowserTab = appStoreActions.createBrowserTab
@@ -41,21 +33,6 @@ export function useTabGroupCreationCommands({
         toast.error(errorMessage(error))
       })
     },
-    newSimulatorTab: worktreeState.mobileEmulatorEnabled
-      ? (options?: { chooseDevice?: boolean }) => {
-          if (getSimulatorTabForWorktree(worktreeId)) {
-            void ensureSimulatorTab(worktreeId, { surfacePane: true })
-            return
-          }
-          void openMobileEmulatorTab(worktreeId, {
-            ...options,
-            placement: 'rightSplit',
-            targetGroupId: groupId
-          }).catch((error) => {
-            toast.error(errorMessage(error))
-          })
-        }
-      : undefined,
     openEntry: async (args: TabCreateEntryArgs) => {
       await openTabBarEntry(args)
     },

@@ -3,14 +3,8 @@ import { resolveComposerAgentRows } from '../card-projection/composer-agent-rows
 
 import { useState, useMemo, useCallback, type SetStateAction } from 'react'
 import type { CreateWorktreeArgs } from '../../../../../shared/worktree/create-types'
-import {
-  getWorkspaceSourceProvider,
-  isGitLabIssueUrl
-} from '../../../../../shared/new-workspace/workspace-source'
-import {
-  type SmartNameMode,
-  isBlockingJiraUrlIntent
-} from '../../../../../shared/new-workspace/smart-workspace-source-results'
+import { resolveComposerManualBranchNameChange } from '../../../../../shared/new-workspace/composer-branch-selection'
+import type { SmartNameMode } from '../../../../../shared/new-workspace/smart-workspace-source-results'
 import type { GitPushTarget } from '../../../../../shared/worktree/types'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import {
@@ -41,60 +35,13 @@ export function useWorkspaceIdentityState(
   const {
     initialBaseBranchStartPoint,
     initialParentWorktreeId,
-    initialLinkedWorkItem,
     newWorkspaceDraft,
     persistDraft,
     settings
   } = groups.composerTargetStore
   const { selectedRepoConnectionId, selectedRepoRuntimeEnvironmentId } =
     groups.runtimeTargetSelection
-  const { initialLinearBranchName, linkedWorkItem, linkedWorkItemSeedIdentity, name } =
-    groups.sourceContextState
-
-  const [linkedIssue, setLinkedIssue] = useState<string>(() => {
-    if (linkedWorkItemSeedIdentity?.type === 'issue') {
-      return String(linkedWorkItemSeedIdentity.number)
-    }
-    if (persistDraft && newWorkspaceDraft?.linkedIssue) {
-      return newWorkspaceDraft.linkedIssue
-    }
-    if (
-      initialLinkedWorkItem?.type === 'issue' &&
-      getWorkspaceSourceProvider(initialLinkedWorkItem) === 'github'
-    ) {
-      return String(initialLinkedWorkItem.number)
-    }
-    return ''
-  })
-
-  const [linkedPR, setLinkedPR] = useState<number | null>(() => {
-    if (linkedWorkItemSeedIdentity?.type === 'pr') {
-      return linkedWorkItemSeedIdentity.number
-    }
-    if (linkedWorkItemSeedIdentity?.type === 'issue') {
-      return null
-    }
-    if (persistDraft && newWorkspaceDraft?.linkedPR !== undefined) {
-      return newWorkspaceDraft.linkedPR
-    }
-    return initialLinkedWorkItem?.type === 'pr' ? initialLinkedWorkItem.number : null
-  })
-
-  const [linkedGitLabIssue, setLinkedGitLabIssue] = useState<number | null>(() => {
-    if (persistDraft && newWorkspaceDraft?.linkedGitLabIssue !== undefined) {
-      return newWorkspaceDraft.linkedGitLabIssue
-    }
-    return initialLinkedWorkItem?.type === 'issue' && isGitLabIssueUrl(initialLinkedWorkItem.url)
-      ? initialLinkedWorkItem.number
-      : null
-  })
-
-  const [linkedGitLabMR, setLinkedGitLabMR] = useState<number | null>(() => {
-    if (persistDraft && newWorkspaceDraft?.linkedGitLabMR !== undefined) {
-      return newWorkspaceDraft.linkedGitLabMR
-    }
-    return initialLinkedWorkItem?.type === 'mr' ? initialLinkedWorkItem.number : null
-  })
+  const { setName } = groups.sourceContextState
 
   const { baseBranch, setBaseBranch, parentBranchPrefill } = useComposerBaseBranch(groups)
   // Branch-as-name selections get source pills; checkout-base picks must not hide the typed name.
@@ -111,9 +58,7 @@ export function useWorkspaceIdentityState(
     persistDraft ? newWorkspaceDraft?.compareBaseRef : undefined
   )
 
-  const [branchNameOverride, updateBranchNameOverride] = useState<string | undefined>(
-    initialLinearBranchName
-  )
+  const [branchNameOverride, updateBranchNameOverride] = useState<string | undefined>(undefined)
   const [branchIntent, setBranchIntent] = useState<CreateWorktreeArgs['branchIntent']>()
   const setBranchNameOverride = useCallback((value: SetStateAction<string | undefined>) => {
     setBranchIntent(undefined)
@@ -124,14 +69,12 @@ export function useWorkspaceIdentityState(
     initialParentWorktreeId ?? null
   )
 
-  const [branchNameOverridePreservesNameEdits, setBranchNameOverridePreservesNameEdits] = useState(
-    Boolean(initialLinearBranchName)
-  )
+  const [branchNameOverridePreservesNameEdits, setBranchNameOverridePreservesNameEdits] =
+    useState(false)
 
   const [smartNameMode, setSmartNameMode] = useState<SmartNameMode>('smart')
 
-  // Why: a pasted Jira URL is not a workspace name yet — block create until it resolves to an issue.
-  const sourceIntentBlocksCreate = !linkedWorkItem && isBlockingJiraUrlIntent(smartNameMode, name)
+  const sourceIntentBlocksCreate = false
 
   const [reuseEligibleBranch, setReuseEligibleBranch] = useState<string | null>(null)
 
@@ -144,6 +87,47 @@ export function useWorkspaceIdentityState(
 
   // Warn when fork PRs disable maintainer edits, before a rejected push surprises the user.
   const [forkPushWarning, setForkPushWarning] = useState<string | null>(null)
+
+  const handleNameValueChange = useCallback(
+    (nextName: string): void => {
+      // Manual branch overrides stop following the name once the user edits it.
+      if (branchNameOverride && !branchNameOverridePreservesNameEdits) {
+        updateBranchNameOverride(undefined)
+      }
+      setName(nextName)
+    },
+    [branchNameOverride, branchNameOverridePreservesNameEdits, setName]
+  )
+
+  const handleBranchNameOverrideChange = useCallback(
+    (value: SetStateAction<string | undefined>): void => {
+      const requested = typeof value === 'function' ? value(branchNameOverride) : value
+      const next = resolveComposerManualBranchNameChange({
+        value: requested,
+        pushTarget,
+        forkPushWarning
+      })
+      updateBranchNameOverride(next.branchNameOverride)
+      if (branchIntent === 'create-new') {
+        setBranchIntent('create-new')
+      }
+      setBranchNameOverridePreservesNameEdits(Boolean(next.branchNameOverride))
+      setPushTarget(next.pushTarget)
+      setForkPushWarning(next.forkPushWarning)
+      setReuseSelectedBranch(false)
+    },
+    [
+      branchNameOverride,
+      forkPushWarning,
+      pushTarget,
+      branchIntent,
+      setBranchIntent,
+      setBranchNameOverridePreservesNameEdits,
+      setForkPushWarning,
+      setPushTarget,
+      setReuseSelectedBranch
+    ]
+  )
 
   // The agent runs on the picker rows' host, so submit accepts exactly what those rows offer.
   const hostFacts = useAgentMenuLaunchFacts(
@@ -215,14 +199,6 @@ export function useWorkspaceIdentityState(
   )
 
   return {
-    linkedIssue,
-    setLinkedIssue,
-    linkedPR,
-    setLinkedPR,
-    linkedGitLabIssue,
-    setLinkedGitLabIssue,
-    linkedGitLabMR,
-    setLinkedGitLabMR,
     baseBranch,
     setBaseBranch,
     parentBranchPrefill,
@@ -251,6 +227,8 @@ export function useWorkspaceIdentityState(
     setStartFromResetHint,
     forkPushWarning,
     setForkPushWarning,
+    handleNameValueChange,
+    handleBranchNameOverrideChange,
     disabledTuiAgents,
     fallbackDefaultAgent,
     tuiAgent,

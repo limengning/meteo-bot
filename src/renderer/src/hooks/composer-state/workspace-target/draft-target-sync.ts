@@ -35,18 +35,9 @@ export function useDraftTargetSync(
     selectedRepoIsGit,
     selectedWorkspaceTarget
   } = groups.runtimeTargetSelection
-  const { agentPrompt, attachmentPaths, linkedWorkItem, name, note, setRepoId, taskSourceContext } =
-    groups.sourceContextState
-  const {
-    baseBranch,
-    baseBranchNamesWorkspace,
-    compareBaseRef,
-    linkedGitLabIssue,
-    linkedGitLabMR,
-    linkedIssue,
-    linkedPR,
-    tuiAgent
-  } = groups.workspaceIdentityState
+  const { agentPrompt, attachmentPaths, name, note, setRepoId } = groups.sourceContextState
+  const { baseBranch, baseBranchNamesWorkspace, compareBaseRef, tuiAgent } =
+    groups.workspaceIdentityState
 
   useEffect(() => {
     if (!persistDraft) {
@@ -77,13 +68,7 @@ export function useDraftTargetSync(
       prompt: agentPrompt,
       note,
       attachments: attachmentPaths,
-      linkedWorkItem,
-      linkedTaskSourceContext: taskSourceContext,
       agent: tuiAgent,
-      linkedIssue,
-      linkedPR,
-      linkedGitLabIssue,
-      linkedGitLabMR,
       ...(baseBranch !== undefined ? { baseBranch, baseBranchNamesWorkspace } : {}),
       ...(compareBaseRef !== undefined ? { compareBaseRef } : {})
     })
@@ -94,18 +79,12 @@ export function useDraftTargetSync(
     baseBranch,
     baseBranchNamesWorkspace,
     compareBaseRef,
-    linkedIssue,
-    linkedPR,
-    linkedGitLabIssue,
-    linkedGitLabMR,
-    linkedWorkItem,
     note,
     name,
     repoId,
     selectedProjectGroup,
     selectedWorkspaceTarget,
     setNewWorkspaceDraft,
-    taskSourceContext,
     tuiAgent
   ])
 

@@ -223,8 +223,6 @@ export function dashboardSnapshotReuseInputs(state: DashboardSnapshotInput): unk
     state.runtimePaneTitlesByTabId,
     state.acknowledgedAgentsByPaneKey,
     state.settings,
-    state.hostedReviewCache,
-    state.prCache,
     state.workspaceStatuses,
     selectDetectedWorktreesByRepo(state),
     selectFolderWorkspaces(state),

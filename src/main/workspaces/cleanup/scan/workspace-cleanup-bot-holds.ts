@@ -28,7 +28,6 @@ import {
 } from './workspace-cleanup-bot-orchestration'
 import {
   collectWorktreePrItemRefs,
-  hasOpenOrUnverifiedReviewHold,
   toWorktreeReviewView
 } from './workspace-cleanup-bot-review-holds'
 import { hasOpenAgent } from './workspace-cleanup-bot-open-agents'
@@ -42,7 +41,6 @@ export {
 export {
   buildHeldFileWorktreeIds,
   collectWorktreePrItemRefs,
-  hasOpenOrUnverifiedReviewHold,
   normalizePathForContainment
 } from './workspace-cleanup-bot-review-holds'
 export { isWorktreeUnderBotHome } from './workspace-cleanup-bot-ownership'
@@ -153,7 +151,7 @@ function isLosslessBotGitState(
  * Evaluates bot holds and `botWorkspaces` qualification for one workspace.
  * Computes ALL fail-closed holds UNCONDITIONALLY before considering shared-folder membership
  * or qualification, so shared folders, corrupt storage, unfinished bot automations, retained
- * workers, open bot items, and cross-repo PRs ALWAYS block general cleanup too.
+ * workers, and open bot items ALWAYS block general cleanup too.
  */
 export function evaluateBotWorkspaceEvidence(args: {
   summary: RuntimeWorktreePsSummary
@@ -171,11 +169,6 @@ export function evaluateBotWorkspaceEvidence(args: {
   hasSavedAgent?: boolean
   ownInstallationId?: string
   now?: number
-  readPrVerifiedAt?: (
-    repo: Pick<Repo, 'id' | 'path' | 'connectionId' | 'executionHostId'>,
-    branch: string,
-    prNumber: number
-  ) => number | undefined
 }): BotWorkspaceEvaluationResult {
   const { summary, repo, store, input, prCache, automationIndex, botItemsHolds } = args
   const blockers: WorkspaceCleanupBlocker[] = []
@@ -251,25 +244,6 @@ export function evaluateBotWorkspaceEvidence(args: {
     if (args.heldFileWorktreeIds.has(summary.worktreeId)) {
       blockers.push('bot-workspace-shared')
     }
-  }
-
-  const hasBotAssociation =
-    underBotHome ||
-    meta?.botOwner !== undefined ||
-    orch !== undefined ||
-    finishedDedicatedBotAutomation ||
-    Boolean(provenance && automationIndex.automationsById.get(provenance.automationId)?.bot)
-  if (
-    hasBotAssociation &&
-    hasOpenOrUnverifiedReviewHold({
-      worktree: worktreeView,
-      repo,
-      prCache,
-      now: args.now,
-      readPrVerifiedAt: args.readPrVerifiedAt
-    })
-  ) {
-    blockers.push('open-pr')
   }
 
   const createdByBotOwner =
