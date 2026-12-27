@@ -7,33 +7,8 @@ import {
   BOT_TEMPLATES,
   type BotTemplate,
   type BotTemplateCategory,
-  type BotTemplateSchedule,
-  type BotTemplateSkill
+  type BotTemplateSchedule
 } from './bot-templates'
-
-/** What each of our skills teaches, as the template pages list it. */
-export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
-  'pr-review-checklist':
-    'Read a diff for behaviour changes, missing tests and risky edits; cite each finding.',
-  'bug-reproduction': 'Write down the exact steps that show the bug before looking for its cause.',
-  'ci-failure-triage':
-    'Tell a flaky check from a real failure or broken infrastructure, and find the commit that started it.',
-  'release-readiness': 'What blocks a release and how to list it: checks, reviews, open blockers.',
-  'release-notes-style':
-    'Notes for users: new, fixed, changed; leave out refactors and code names.',
-  'dependency-upgrade':
-    'Upgrade one group at a time, read the changelog, run the tests, one pull request each.',
-  'security-checklist':
-    'Secrets, injection, auth checks and unsafe defaults to look for in a change.',
-  'issue-triage': 'Label, find duplicates, ask for missing repro details in one comment.',
-  'feedback-themes':
-    'Group feedback into themes with counts and short quotes; link existing issues.',
-  'status-brief': 'Changed, blocked, needs a decision: a brief in under ten lines.',
-  'spec-format': 'A one-page spec: problem, decision, scope, open questions.',
-  'incident-timeline': 'Keep a timestamped timeline, then draft a blameless write-up.',
-  'workspace-hygiene':
-    'When a workspace is done or abandoned, and what to check before removing it.'
-}
 
 /** A template event's name split into its trigger and what it does ("…: review it and post here"). */
 export function botTemplateEventParts(name: string): { trigger: string; action: string | null } {

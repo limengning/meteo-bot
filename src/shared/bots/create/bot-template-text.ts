@@ -1,7 +1,7 @@
 // Built-in template words as the template pages show them, in the UI language, under named keys
 // (`bots.templates.<id>.<field>`). Bots made from a template keep the English: display words only.
-import { BOT_TEMPLATES, type BotTemplate, type BotTemplateSkill } from './bot-templates'
-import { BOT_TEMPLATE_SKILL_LINES, botTemplateEventParts, freeBotName } from './bot-template-view'
+import { BOT_TEMPLATES, type BotTemplate } from './bot-templates'
+import { botTemplateEventParts, freeBotName } from './bot-template-view'
 
 type Translate = (key: string, fallback: string, values?: Record<string, unknown>) => string
 
@@ -110,51 +110,6 @@ export function botTemplateText(english: string, t: Translate): string {
   return key ? t(`bots.templates.${key}`, english) : english
 }
 
-/** What a template skill teaches, as the template pages list it. */
-export function botTemplateSkillLine(skill: BotTemplateSkill, t: Translate): string {
-  return t(`bots.templateSkills.lines.${skill}`, BOT_TEMPLATE_SKILL_LINES[skill])
-}
-
-/** A template skill as the pages list it: a translated name keeps its folder name beside it; English
- *  shows the folder name the bot gets. */
-export function botTemplateSkillName(skill: BotTemplateSkill, t: Translate): string {
-  const name = translatedSkillName(skill, t)
-  return name === skill
-    ? skill
-    : t('bots.templateSkills.nameWithFolder', '{{name}} ({{folder}})', { name, folder: skill })
-}
-
-function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
-  switch (skill) {
-    case 'pr-review-checklist':
-      return t('bots.templateSkills.prReviewChecklist', 'pr-review-checklist')
-    case 'bug-reproduction':
-      return t('bots.templateSkills.bugReproduction', 'bug-reproduction')
-    case 'ci-failure-triage':
-      return t('bots.templateSkills.ciFailureTriage', 'ci-failure-triage')
-    case 'release-readiness':
-      return t('bots.templateSkills.releaseReadiness', 'release-readiness')
-    case 'release-notes-style':
-      return t('bots.templateSkills.releaseNotesStyle', 'release-notes-style')
-    case 'dependency-upgrade':
-      return t('bots.templateSkills.dependencyUpgrade', 'dependency-upgrade')
-    case 'security-checklist':
-      return t('bots.templateSkills.securityChecklist', 'security-checklist')
-    case 'issue-triage':
-      return t('bots.templateSkills.issueTriage', 'issue-triage')
-    case 'feedback-themes':
-      return t('bots.templateSkills.feedbackThemes', 'feedback-themes')
-    case 'status-brief':
-      return t('bots.templateSkills.statusBrief', 'status-brief')
-    case 'spec-format':
-      return t('bots.templateSkills.specFormat', 'spec-format')
-    case 'incident-timeline':
-      return t('bots.templateSkills.incidentTimeline', 'incident-timeline')
-    case 'workspace-hygiene':
-      return t('bots.templateSkills.workspaceHygiene', 'workspace-hygiene')
-  }
-}
-
 /** A new bot's name from a template: the name the UI shows, free among `taken`. Kept as proposed,
  *  its folder is still named from the template's English name (templateBotFolderName). */
 export function botTemplateBotName(
@@ -165,14 +120,9 @@ export function botTemplateBotName(
   return freeBotName(botTemplateWord(template, 'name', t), taken)
 }
 
-/** A template's skills, automations and schedules as the pages list them, in the UI language. */
+/** A template's automations and schedules as the pages list them, in the UI language. */
 export function botTemplatePartWords(template: BotTemplate, t: Translate) {
   return {
-    skills: template.skills.map((skill) => ({
-      skill,
-      name: botTemplateSkillName(skill, t),
-      line: botTemplateSkillLine(skill, t)
-    })),
     events: template.events.map((event) => ({
       id: event.id,
       ...botTemplateEventWords(template, event, t)

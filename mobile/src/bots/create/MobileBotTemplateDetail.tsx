@@ -17,8 +17,6 @@ import {
 import {
   botTemplateEventWords,
   botTemplateScheduleWords,
-  botTemplateSkillLine,
-  botTemplateSkillName,
   botTemplateWord
 } from '../../../../src/shared/bots/create/bot-template-text'
 import { BOT_HERO_FACE, MobileBotAvatar } from '../avatars/MobileBotAvatar'
@@ -77,15 +75,6 @@ export function MobileBotTemplateDetail(props: {
         ) : null}
         <SectionHeader title={t('bots.templates.comesWith', 'Comes with')} />
         <ListGroup>
-          {template.skills.map((skill) => (
-            <ListRow
-              key={`skill:${skill}`}
-              title={botTemplateSkillName(skill, t)}
-              wrapTitle
-              subtitle={botTemplateSkillLine(skill, t)}
-              subtitleLines={0}
-            />
-          ))}
           {template.schedules.map((schedule) => {
             const words = botTemplateScheduleWords(template, schedule, t)
             return (

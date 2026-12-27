@@ -6,44 +6,17 @@ import type { BotMascotId } from '../../bot-avatar'
 import { BOT_CREATED_KICKOFF } from '../../bot-created-kickoff'
 import type { BotPackageConnector } from '../sharing/bot-package'
 import { BOT_SHARED_SETUP_FILE } from '../sharing/bot-shared-from'
-import { BOT_TEMPLATES_OPS, BOT_TEMPLATES_PERSONAL } from '../bot-template-catalog/ops-personal'
-import { BOT_TEMPLATES_PLANNING } from '../bot-template-catalog/planning'
-import { BOT_TEMPLATES_RELEASES } from '../bot-template-catalog/releases'
 import { BOT_TEMPLATES_SERVICE_CENTER } from '../bot-template-catalog/service-center'
-import { BOT_TEMPLATES_SUPPORT } from '../bot-template-catalog/support'
 import { BOT_TEMPLATES_WEATHER } from '../bot-template-catalog/weather'
 
 /** Ids from before templates carried packages; an older host knows only these. */
 const LEGACY_BOT_TEMPLATE_IDS = ['support', 'release', 'followup', 'feedback', 'briefing'] as const
 
-export const BOT_TEMPLATE_CATEGORIES = [
-  'coding',
-  'releases',
-  'support',
-  'planning',
-  'ops',
-  'personal',
-  'weather',
-  'service-center'
-] as const
+export const BOT_TEMPLATE_CATEGORIES = ['weather', 'service-center'] as const
 export type BotTemplateCategory = (typeof BOT_TEMPLATE_CATEGORIES)[number]
 
 /** Our own small skills, shared across templates; the host writes each into the new bot's home. */
-export const BOT_TEMPLATE_SKILLS = [
-  'pr-review-checklist',
-  'bug-reproduction',
-  'ci-failure-triage',
-  'release-readiness',
-  'release-notes-style',
-  'dependency-upgrade',
-  'security-checklist',
-  'issue-triage',
-  'feedback-themes',
-  'status-brief',
-  'spec-format',
-  'incident-timeline',
-  'workspace-hygiene'
-] as const
+export const BOT_TEMPLATE_SKILLS = [] as const
 export type BotTemplateSkill = (typeof BOT_TEMPLATE_SKILLS)[number]
 
 /** A schedule made with the bot, turned off. `rrule` is any schedule the scheduler parses (cron here). */
@@ -97,11 +70,6 @@ export const BOT_CONNECTOR_NAMES: Record<BotPackageConnector, string> = {
 }
 
 export const BOT_TEMPLATES: readonly BotTemplate[] = [
-  ...BOT_TEMPLATES_RELEASES,
-  ...BOT_TEMPLATES_SUPPORT,
-  ...BOT_TEMPLATES_PLANNING,
-  ...BOT_TEMPLATES_OPS,
-  ...BOT_TEMPLATES_PERSONAL,
   ...BOT_TEMPLATES_WEATHER,
   ...BOT_TEMPLATES_SERVICE_CENTER
 ]

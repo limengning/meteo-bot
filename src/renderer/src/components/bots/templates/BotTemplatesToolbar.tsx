@@ -1,18 +1,6 @@
 import type { RefObject } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import {
-  CloudSun,
-  CodeXml,
-  FileText,
-  Headset,
-  LayoutGrid,
-  MessagesSquare,
-  Rocket,
-  Search,
-  UserRoundCheck,
-  Wrench,
-  X
-} from 'lucide-react'
+import { CloudSun, Headset, LayoutGrid, Search, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -31,12 +19,6 @@ import {
 import { botTemplateCategoryLabel } from './bot-template-labels'
 
 export const CATEGORY_ICONS: Record<BotTemplateCategory, LucideIcon> = {
-  coding: CodeXml,
-  releases: Rocket,
-  support: MessagesSquare,
-  planning: FileText,
-  ops: Wrench,
-  personal: UserRoundCheck,
   weather: CloudSun,
   'service-center': Headset
 }
