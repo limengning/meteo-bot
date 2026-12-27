@@ -131,7 +131,9 @@ export async function updateBotGroup(
             members: roster(thread.members, joining[index + 1] ?? [])
           }))
         }),
-        replyMode
+        replyMode,
+        workflow:
+          input.workflow === undefined ? previous.workflow : input.workflow.trim() || undefined
       }
       return await retireMembers(groups, next, permissions)
     } catch (error) {

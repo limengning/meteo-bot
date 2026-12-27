@@ -38,6 +38,8 @@ import {
 } from '../../native-chat/pane/dock/NativeChatDock'
 import { useNativeChatSurface } from '../../native-chat/use-native-chat-surface'
 import { BotGroupChatHeader } from './BotGroupChatHeader'
+import { BotGroupWorkflowCard } from './BotGroupWorkflowCard'
+import { BotGroupWorkflowDialog } from './BotGroupWorkflowDialog'
 import { NativeChatSurface, NativeChatSurfaceFindBar } from '../../native-chat/NativeChatSurface'
 import { useBotGroupLinkContextFor, type BotGroupRoomLinks } from './use-bot-group-room-links'
 import { MessageRow } from '../../native-chat/messages/rows/NativeChatMessageRow'
@@ -259,6 +261,7 @@ export function BotGroupChat({
       onSubmitted: jumpToLatest
     })
   const pendingRow = pendingPost && !ownerRows.has(pendingPost.id) ? pendingPost : null
+  const [editingWorkflow, setEditingWorkflow] = useState(false)
   return (
     <NativeChatPaneFileDropSurface className="relative flex h-full min-h-0 min-w-0 w-full">
       <NativeChatSurface surface={surface} working={working} data-bot-group={group?.id}>
@@ -276,6 +279,16 @@ export function BotGroupChat({
           : null}
         {group && roomName && !surface.find.isOpen && (messages.length > 0 || pendingRow) ? (
           <BotGroupChatHeader group={group} title={roomName} />
+        ) : null}
+        {group?.workflow ? (
+          <BotGroupWorkflowCard group={group} onEdit={() => setEditingWorkflow(true)} />
+        ) : null}
+        {editingWorkflow && group ? (
+          <BotGroupWorkflowDialog
+            group={group}
+            onSaved={(saved) => apply({ kind: 'group', group: botGroupRoom(saved, threadId) })}
+            onClose={() => setEditingWorkflow(false)}
+          />
         ) : null}
         <NativeChatDockTranscript>
           <NativeChatMentionNamesContext.Provider value={mentionNames}>

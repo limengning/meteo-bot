@@ -33840,6 +33840,15 @@
       "stopValue": "{{value0}} stoppen",
       "replyToValue": "{{value0}} antworten",
       "manageMembersMenu": "Mitglieder verwalten…",
+      "workflow": {
+        "title": "Workflow",
+        "editLabel": "Workflow bearbeiten",
+        "menu": "Workflow…",
+        "dialogTitle": "Raum-Workflow",
+        "dialogDescription": "Wird jedem Mitglied mit seiner ersten Runde in diesem Raum geschickt; spätere Änderungen erreichen nur Mitglieder, die danach beitreten. Leer lassen für keinen.",
+        "placeholder": "Wie die Mitglieder die Arbeit aufteilen, übergeben und antworten…",
+        "clear": "Leeren"
+      },
       "removingDefault": "Wenn du {{name}} entfernst, wechselt die Einstellung „Antworten“ zu „Nur bei Erwähnung“.",
       "unavailableBot": "Nicht verfügbarer Bot",
       "allBotsCount": "Alle Bots · {{count}}",

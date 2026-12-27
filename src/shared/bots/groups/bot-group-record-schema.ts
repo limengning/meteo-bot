@@ -64,6 +64,9 @@ const FormerSessionIds = lazyZodSchema(() => z.array(z.string().min(1)).optional
 
 const BOT_GROUP_THREAD_TITLE_MAX_LENGTH = 80
 
+/** Keeps a record and a turn body bounded; the composer caps its input at the same length. */
+export const BOT_GROUP_WORKFLOW_MAX_LENGTH = 20_000
+
 /** A thread title cut to its cap, never through an emoji. */
 export function cutBotGroupThreadTitle(title: string): string {
   return sliceAtCodeUnitLimit(title, BOT_GROUP_THREAD_TITLE_MAX_LENGTH)
@@ -123,6 +126,11 @@ export const BotGroupSchema = lazyZodSchema(() =>
     formerSessionIds: FormerSessionIds,
     threads: z.array(BotGroupThreadSchema).optional(),
     replyMode: BotGroupReplyMode,
+    /** The owner's standing workflow for this room, sent with a member's first turn here. */
+    workflow: z.string().max(BOT_GROUP_WORKFLOW_MAX_LENGTH).optional().catch(undefined),
+    /** Sessions and remote members whose first turn already carried the workflow, so it is sent
+     *  once; later edits reach only members that join afterwards. */
+    workflowDelivered: z.array(z.string().min(1)).optional().catch(undefined),
     /** Listed beside the record, never in it: its place in the sidebar, set by a drag. */
     sidebarOrder: z.number().int().nonnegative().optional(),
     /** Listed beside the record, never in it. Older hosts list neither. */

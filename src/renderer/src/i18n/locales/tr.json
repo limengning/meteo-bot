@@ -32698,6 +32698,15 @@
       "stopValue": "{{value0}} öğesini durdur",
       "replyToValue": "{{value0}} kullanıcısına yanıtla",
       "manageMembersMenu": "Üyeleri yönet…",
+      "workflow": {
+        "title": "İş akışı",
+        "editLabel": "İş akışını düzenle",
+        "menu": "İş akışı…",
+        "dialogTitle": "Oda iş akışı",
+        "dialogDescription": "Bu odada ilk turunu yapan her üyeye gönderilir; sonraki düzenlemeler yalnızca sonra katılan üyelere ulaşır. Kullanmamak için boş bırakın.",
+        "placeholder": "Üyeler işi nasıl böler, devreder ve yanıt verir…",
+        "clear": "Temizle"
+      },
       "removingDefault": "{{name}} kaldırılırsa “Yanıtlar” ayarı “Yalnızca bottan bahsedildiğinde” olarak değişir.",
       "unavailableBot": "Bot kullanılamıyor",
       "allBotsCount": "Tüm botlar · {{count}}",

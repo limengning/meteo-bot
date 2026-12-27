@@ -33,6 +33,7 @@ import { sendGroupTurnInMode } from './bot-group-follow-up-delivery'
 import { deliverRemoteAsks } from './bot-group-remote'
 import { collectRemoteAnswers, presentPageAnswers } from './bot-group-remote-answers'
 import { remoteAsksFor } from './bot-group-remote-question'
+import { botGroupWorkflowFor, markBotGroupWorkflowDelivered } from './bot-group-workflow'
 import { presentBotGroupPageMessage } from './bot-group-turn-rows'
 
 export type SendBotGroupMessageOptions = {
@@ -121,6 +122,10 @@ export async function sendBotGroupMessage(
     if (input.threadId && !command) {
       titleThread(groups, input.threadId, stored)
     }
+    // Marks the members whose first ask carries the workflow, before the post can be seen.
+    for (const key of remote?.workflowDelivered ?? []) {
+      markBotGroupWorkflowDelivered(groups, group.id, key)
+    }
     remoteBodies = remote?.bodies ?? null
     return stored
   })
@@ -173,14 +178,16 @@ export async function deliverTurn(
     const original =
       (message.mentioned && message.rootRequestId && groups.store.message(message.rootRequestId)) ||
       message
+    const room = groups.store.get(message.groupId)
     const body = message.command
       ? structuredAgentSessionCompactBody(message.command.instructions)
       : botGroupTurnBody({
           message,
           original,
           botName: turn.botName,
-          roomName: botGroupRoomTitle(groups.store.get(message.groupId), message.threadId),
+          roomName: botGroupRoomTitle(room, message.threadId),
           context,
+          workflow: botGroupWorkflowFor(room, turn.sessionId),
           run,
           cliCommand: botSessionCliCommand(turn.sessionId)
         })
@@ -245,6 +252,12 @@ export async function deliverTurn(
             recordTurnError(groups, message.id, turn.operationId, result.error)
           }
           groups.store.delivered([turn.operationId])
+          // A compaction command's body is not a room turn, so it never carried the workflow.
+          if (!message.command) {
+            void runKeyedSerializedOperation(groups.queues, message.groupId, async () => {
+              markBotGroupWorkflowDelivered(groups, message.groupId, turn.sessionId)
+            })
+          }
           groups.changed(message.groupId)
         })
       }

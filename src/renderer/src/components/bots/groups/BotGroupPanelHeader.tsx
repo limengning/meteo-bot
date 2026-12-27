@@ -2,7 +2,15 @@
 // faces) opening its member list, its name, a counts-only line, then the filter, gear and more.
 import { Suspense, useState } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
-import { ChevronDown, MessageSquare, MoreHorizontal, Settings, Trash2, Users } from 'lucide-react'
+import {
+  ChevronDown,
+  MessageSquare,
+  MoreHorizontal,
+  Settings,
+  Trash2,
+  Users,
+  Workflow
+} from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -54,6 +62,7 @@ import { BotPanelHostLine } from '../panel/BotPanelHostLine'
 import { BotRowLineText, useBotRowLine } from '../sidebar/rows/BotRowActivityLine'
 import { BotItemsFilterChip } from '../items/list/BotItemsFilter'
 import { useBotGroupDelete } from './use-bot-group-delete'
+import { BotGroupWorkflowDialog } from './BotGroupWorkflowDialog'
 
 /** The header's picture slot, a bot header's `size-9`. */
 const PICTURE = 36
@@ -180,6 +189,7 @@ export function BotGroupPanelHeader({
   const needsYou = membersNeedYou + uncounted.needsYou
   const working = membersWorking + uncounted.working
   const [managing, setManaging] = useState(false)
+  const [editingWorkflow, setEditingWorkflow] = useState(false)
   const deleteGroup = useBotGroupDelete()
   const names = members.slice(0, NAMED).map((bot) => bot.name)
   const membersLabel =
@@ -345,6 +355,10 @@ export function BotGroupPanelHeader({
             </TooltipContent>
           </Tooltip>
           <DropdownMenuContent align="end">
+            <DropdownMenuItem onSelect={() => setEditingWorkflow(true)}>
+              <Workflow />
+              {t('bots.groups.workflow.menu', 'Workflow…')}
+            </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => setManaging(true)}>
               <Users />
               {t('bots.groups.manageMembersMenu', 'Manage members…')}
@@ -368,6 +382,9 @@ export function BotGroupPanelHeader({
         <Suspense fallback={null}>
           <LazyBotGroupMembersDialog group={group} onClose={() => setManaging(false)} />
         </Suspense>
+      ) : null}
+      {editingWorkflow ? (
+        <BotGroupWorkflowDialog group={group} onClose={() => setEditingWorkflow(false)} />
       ) : null}
     </div>
   )

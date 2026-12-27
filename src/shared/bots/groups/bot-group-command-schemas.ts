@@ -6,6 +6,7 @@ import {
   BotGroupThreadName as ThreadName,
   BotGroupReplyMode
 } from './bot-group-schema'
+import { BOT_GROUP_WORKFLOW_MAX_LENGTH } from './bot-group-record-schema'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 
 const GroupId = lazyZodSchema(() => z.object({ groupId: z.string().min(1) }))
@@ -54,7 +55,9 @@ export const BotGroupUpdate = lazyZodSchema(() =>
     botIds: z.array(z.string().min(1)).min(1).max(32).optional(),
     /** The whole remote roster when present; absent keeps it. */
     remoteBots: RemoteBots.optional(),
-    replyMode: BotGroupReplyMode.optional()
+    replyMode: BotGroupReplyMode.optional(),
+    /** The room's workflow text, replacing what is saved; empty clears it. Absent keeps it. */
+    workflow: z.string().max(BOT_GROUP_WORKFLOW_MAX_LENGTH).optional()
   })
 )
 

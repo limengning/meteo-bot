@@ -33893,6 +33893,15 @@
       "stopValue": "Parar {{value0}}",
       "replyToValue": "Responder a {{value0}}",
       "manageMembersMenu": "Gerenciar membros…",
+      "workflow": {
+        "title": "Fluxo de trabalho",
+        "editLabel": "Editar fluxo de trabalho",
+        "menu": "Fluxo de trabalho…",
+        "dialogTitle": "Fluxo de trabalho da sala",
+        "dialogDescription": "Enviado a cada membro no primeiro turno dele nesta sala; edições posteriores chegam só aos membros que entrarem depois. Deixe vazio para não usar.",
+        "placeholder": "Como os membros dividem o trabalho, passam adiante e respondem…",
+        "clear": "Limpar"
+      },
       "removingDefault": "Remover {{name}} muda Respostas para Somente quando mencionado.",
       "unavailableBot": "Bot indisponível",
       "allBotsCount": "Todos os bots · {{count}}",

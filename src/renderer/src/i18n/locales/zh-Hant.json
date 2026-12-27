@@ -33899,6 +33899,15 @@
       "stopValue": "停止 {{value0}}",
       "replyToValue": "回覆 {{value0}}",
       "manageMembersMenu": "管理成員…",
+      "workflow": {
+        "title": "工作流程",
+        "editLabel": "編輯工作流程",
+        "menu": "工作流程說明…",
+        "dialogTitle": "群組工作流程說明",
+        "dialogDescription": "會在成員在本房間的首個回合發給它；之後再修改，只對之後加入的成員生效。留空表示不使用。",
+        "placeholder": "描述成員如何分工、交接和回覆…",
+        "clear": "清除"
+      },
       "removingDefault": "移除 {{name}} 會將「回覆」改為「僅在被提及時」。",
       "unavailableBot": "無法使用的 bot",
       "allBotsCount": "所有 bots · {{count}}",

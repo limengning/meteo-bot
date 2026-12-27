@@ -34125,6 +34125,15 @@
       "stopValue": "{{value0}} を停止",
       "replyToValue": "{{value0}} に返信",
       "manageMembersMenu": "メンバーを管理…",
+      "workflow": {
+        "title": "ワークフロー",
+        "editLabel": "ワークフローを編集",
+        "menu": "ワークフロー…",
+        "dialogTitle": "ルームのワークフロー",
+        "dialogDescription": "メンバーがこのルームで最初のターンを迎えるときに送られます。後から編集しても、既に開始しているセッションには反映されません。空のままなら無効です。",
+        "placeholder": "メンバーの分担・引き継ぎ・返答の仕方を書いてください…",
+        "clear": "クリア"
+      },
       "removingDefault": "{{name}} を削除すると、「返信」は「メンションされたときのみ」に変わります。",
       "unavailableBot": "利用できないボット",
       "allBotsCount": "すべてのボット · {{count}}",

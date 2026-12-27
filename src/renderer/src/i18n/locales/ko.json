@@ -34090,6 +34090,15 @@
       "stopValue": "{{value0}} 중지",
       "replyToValue": "{{value0}}에 답장",
       "manageMembersMenu": "멤버 관리…",
+      "workflow": {
+        "title": "워크플로",
+        "editLabel": "워크플로 편집",
+        "menu": "워크플로…",
+        "dialogTitle": "방 워크플로",
+        "dialogDescription": "멤버가 이 방에서 첫 번째 턴을 시작할 때 함께 전송됩니다. 이후 수정은 나중에 참여하는 멤버에게만 적용됩니다. 비워 두면 사용하지 않습니다.",
+        "placeholder": "멤버가 작업을 나누고 인계하고 답변하는 방식을 적어주세요…",
+        "clear": "지우기"
+      },
       "removingDefault": "{{name}}을(를) 제거하면 답장 설정이 “멘션될 때만”으로 바뀝니다.",
       "unavailableBot": "사용할 수 없는 봇",
       "allBotsCount": "모든 봇 · {{count}}",

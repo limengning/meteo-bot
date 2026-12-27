@@ -128,3 +128,29 @@ describe("a room turn on an event's or an item's words never reads as the owner'
     })
   })
 })
+
+describe('the room workflow', () => {
+  const withWorkflow = (workflow?: string) =>
+    botGroupTurnBody({
+      message: line({}),
+      original: line({}),
+      botName: 'Forge',
+      roomName: 'Release',
+      context: 'Scout: @Forge take this one',
+      workflow
+    })
+  const sent = (body: ReturnType<typeof botGroupTurnBody>) =>
+    body.blocks.flatMap((block) => (block.type === 'text' ? [block.text] : [])).join('')
+
+  it("reaches a first turn as the owner's instructions, before the quoted history", () => {
+    const text = sent(withWorkflow('Scout watches releases; Forge writes them up.'))
+    expect(text).toContain(
+      '<room_workflow>\nScout watches releases; Forge writes them up.\n</room_workflow>\n\n<quoted_room_history>'
+    )
+    expect(text.indexOf('<room_workflow>')).toBeLessThan(text.indexOf('<quoted_room_history>'))
+  })
+
+  it('is sent on no turn when the room has none', () => {
+    expect(sent(withWorkflow())).not.toContain('<room_workflow>')
+  })
+})

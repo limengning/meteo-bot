@@ -34231,6 +34231,15 @@
       "stopValue": "Arrêter {{value0}}",
       "replyToValue": "Répondre à {{value0}}",
       "manageMembersMenu": "Gérer les membres…",
+      "workflow": {
+        "title": "Workflow",
+        "editLabel": "Modifier le workflow",
+        "menu": "Workflow…",
+        "dialogTitle": "Workflow de la salle",
+        "dialogDescription": "Envoyé à chaque membre lors de son premier tour dans cette salle ; les modifications ultérieures n'atteignent que les membres qui rejoignent ensuite. Laisser vide pour aucun.",
+        "placeholder": "Comment les membres se répartissent le travail, se passent le relais et répondent…",
+        "clear": "Effacer"
+      },
       "removingDefault": "Si vous retirez {{name}}, le réglage « Réponses » passera à « Sur mention uniquement ».",
       "unavailableBot": "Bot indisponible",
       "allBotsCount": "Tous les bots · {{count}}",
