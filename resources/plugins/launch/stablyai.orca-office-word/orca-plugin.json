@@ -9,14 +9,17 @@
   "description": "Draft-based editing of local .docx files for Orca agents: read blocks, apply atomic text ops, check, save with conflict detection. Powered by a bundled python-docx engine.",
   "license": "MIT",
   "engines": {
-    "orca": ">=1.4.276"
+    "orca": ">=1.4.214"
   },
   "contributes": {
     "mcpServers": [
       {
         "name": "office-word",
         "command": "node",
-        "args": ["./server/server.mjs"]
+        "args": ["./server/server.mjs"],
+        "env": {
+          "ORCA_WORD_ENGINE_DIR": "${resources}/office-engine"
+        }
       }
     ]
   }

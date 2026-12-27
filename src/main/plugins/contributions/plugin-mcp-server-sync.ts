@@ -24,12 +24,17 @@ const RETRY_MAX_MS = 15 * 60_000
 /** Args starting `./` or `../` are plugin-folder paths; everything else launches as written. */
 const RELATIVE_ARG = /^\.\.?(?:[\\/]|$)/
 
-/** The server as Orca launches it: relative args become paths inside the plugin's own bytes.
- *  Null when a relative argument would leave the plugin folder, so a manifest cannot reach
- *  content its approval never bound. */
+/** Env values starting `${resources}` name paths inside Orca's own resources, resolved at sync. */
+const RESOURCES_ENV = /^\$\{resources\}([\\/].*)?$/
+
+/** The server as Orca launches it: relative args become paths inside the plugin's own bytes and
+ *  `${resources}` env values become paths inside Orca's install, so a bundled plugin reaches its
+ *  own engine without machine-specific manifest data. Null when either would leave those roots,
+ *  so a manifest cannot reach content its approval never bound. */
 export function launchedPluginMcpServer(
   contribution: PluginMcpServerContribution,
-  rootDir: string
+  rootDir: string,
+  resourcesRoot?: string | null
 ): BotToolServer | null {
   const server = pluginMcpServerTool(contribution)
   if ('url' in server) {
@@ -45,7 +50,34 @@ export function launchedPluginMcpServer(
       return null
     }
   }
-  return { ...server, args }
+  let env = server.env
+  if (env) {
+    for (const [key, value] of Object.entries(env)) {
+      const rest = RESOURCES_ENV.exec(value)?.[1]
+      if (rest === undefined) {
+        continue
+      }
+      if (!resourcesRoot) {
+        console.warn(
+          `[mcp-servers] server "${contribution.name}": env ${key} uses \${resources} but the resources root is unknown; server skipped`
+        )
+        return null
+      }
+      const resolved = resolve(resourcesRoot, rest.replace(/^[\\/]/, '') || '.')
+      const within = relative(resourcesRoot, resolved)
+      if (
+        within !== '' &&
+        (within === '..' || within.startsWith(`..${sep}`) || isAbsolute(within))
+      ) {
+        console.warn(
+          `[mcp-servers] server "${contribution.name}": env ${key} escapes the resources root; server skipped`
+        )
+        return null
+      }
+      env = { ...env, [key]: resolved }
+    }
+  }
+  return { ...server, args, ...(env ? { env } : {}) }
 }
 
 type PluginSource = {
@@ -54,7 +86,7 @@ type PluginSource = {
   getDiscovered(): readonly DiscoveredPlugin[]
   isApprovedPlugin(plugin: ValidDiscoveredPlugin): boolean
   activationState(plugin: ValidDiscoveredPlugin): PluginActivationState
-  options: { getPluginConsents(): Record<string, string> }
+  options: { getPluginConsents(): Record<string, string>; bundledPluginRoot?: string }
 }
 
 /**
@@ -65,6 +97,8 @@ type PluginSource = {
 export function pluginMcpServers(service: PluginSource): PluginMcpServers {
   const held = new Set<string>()
   const consents = service.options.getPluginConsents()
+  const bundledRoot = service.options.bundledPluginRoot
+  const resourcesRoot = bundledRoot ? dirname(dirname(bundledRoot)) : null
   const declared = service.getDiscovered().flatMap((plugin) => {
     if (isInvalidDiscoveredPlugin(plugin)) {
       return []
@@ -76,7 +110,7 @@ export function pluginMcpServers(service: PluginSource): PluginMcpServers {
       return []
     }
     return plugin.manifest.contributes.mcpServers.flatMap((contribution) => {
-      const server = launchedPluginMcpServer(contribution, plugin.rootDir)
+      const server = launchedPluginMcpServer(contribution, plugin.rootDir, resourcesRoot)
       if (server === null) {
         console.warn(
           `[mcp-servers] ${plugin.pluginKey}: server "${contribution.name}" has an argument outside the plugin folder and is skipped`

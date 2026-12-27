@@ -58,7 +58,12 @@ export const pluginMcpServerContributionSchema = z
     env: z
       .record(z.string().regex(BOT_TOOL_ENV_NAME_PATTERN), text(4096))
       .optional()
-      .meta(pluginFieldDoc('Environment variables for `command`; nothing secret.', SINCE))
+      .meta(
+        pluginFieldDoc(
+          "Environment variables for `command`; nothing secret. A value starting `${resources}` names a path inside Orca's own resources, resolved when Orca launches the server.",
+          SINCE
+        )
+      )
   })
   .strict()
   .superRefine((server, ctx) => {

@@ -243,7 +243,7 @@ An MCP server Orca offers to the agents it launches, beside the user’s own.
 | `url` | string | no | 1.4.276 | Streamable HTTP address of a remote server. Give either `url` or `command`. Example: `"https://mcp.datadoghq.com/mcp"` |
 | `command` | string | no | 1.4.276 | Executable that starts a local (stdio) server. Example: `"npx"` |
 | `args` | string[] | no | 1.4.276 | Arguments for `command`. An argument starting `./` or `../` names a path inside this plugin folder; Orca resolves it when it launches the server. Example: `["-y","@acme/mcp-server"]` |
-| `env` | object | no | 1.4.276 | Environment variables for `command`; nothing secret. |
+| `env` | object | no | 1.4.276 | Environment variables for `command`; nothing secret. A value starting `${resources}` names a path inside Orca's own resources, resolved when Orca launches the server. |
 
 ## Capability
 

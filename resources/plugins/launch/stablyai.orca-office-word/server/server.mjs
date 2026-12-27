@@ -24,6 +24,14 @@ function resolveEngineCommand() {
   if (process.env.ORCA_WORD_ENGINE) {
     return { command: process.env.ORCA_WORD_ENGINE, args: [], engine: 'override' }
   }
+  const envDir = process.env.ORCA_WORD_ENGINE_DIR
+  if (envDir) {
+    return {
+      command: resolve(envDir, ENGINE_PLATFORM, 'word-engine', ENGINE_EXE),
+      args: [],
+      engine: 'app-env'
+    }
+  }
   if (existsSync(BUNDLED_ENGINE)) {
     return { command: BUNDLED_ENGINE, args: [], engine: 'bundled' }
   }

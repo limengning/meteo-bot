@@ -1676,7 +1676,7 @@
           }
         },
         "env": {
-          "description": "Environment variables for `command`; nothing secret.",
+          "description": "Environment variables for `command`; nothing secret. A value starting `${resources}` names a path inside Orca's own resources, resolved when Orca launches the server.",
           "x-orca-since": "1.4.276",
           "type": "object",
           "propertyNames": {
