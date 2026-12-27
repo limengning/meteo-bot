@@ -174,3 +174,6 @@ ci-shards/
 /.build/windows-native-benchmark/
 
 .local/static-analysis-research/
+
+# Bundled word-editing plugin engine artifacts (built by resources/plugins/launch/stablyai.orca-office-word/server/engine-build/build.sh)
+resources/office-engine/

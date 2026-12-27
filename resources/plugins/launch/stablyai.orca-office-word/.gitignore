@@ -1,0 +1,3 @@
+# Engine artifacts are built by server/engine-build/build.sh into the repo's
+# resources/office-engine/ (bundled layout) or here (standalone dev); never committed.
+server/engine/

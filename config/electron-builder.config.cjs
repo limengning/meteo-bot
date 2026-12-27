@@ -228,6 +228,12 @@ const bundledPluginResources = {
   from: 'resources/plugins/launch',
   to: 'plugins/launch'
 }
+// PyInstaller engine for the bundled word-editing plugin, kept outside its hash-bound tree.
+// Built per platform by resources/plugins/launch/stablyai.orca-office-word/server/engine-build/build.sh.
+const officeEngineResources = (platform) =>
+  existsSync(join(__dirname, '..', 'resources', 'office-engine', platform))
+    ? [{ from: 'resources/office-engine', to: 'office-engine', filter: [`${platform}/**`] }]
+    : []
 // electron-builder always drops `*.d.ts` from app files, so `orca plugin types` reads these copies.
 const pluginAuthorTypingsResources = {
   from: 'resources/plugins',
@@ -964,6 +970,7 @@ module.exports = {
     ...(isWinDevChannel ? { verifyUpdateCodeSignature: false } : {}),
     extraResources: [
       ...commonExtraResources,
+      ...officeEngineResources('win'),
       { from: 'out/relay', to: 'relay' },
       ...createPlatformRustHelperResources('win32'),
       ...windowsRuntimeResources,
@@ -1055,6 +1062,7 @@ module.exports = {
     notarize: isMacRelease,
     extraResources: [
       ...commonExtraResources,
+      ...officeEngineResources('mac'),
       { from: 'resources/build/Assets.car', to: 'Assets.car' },
       browserRelayResource,
       worktreeCowCloneExtraResource,
@@ -1152,6 +1160,7 @@ module.exports = {
     },
     extraResources: [
       ...commonExtraResources,
+      ...officeEngineResources('linux'),
       browserRelayResource,
       worktreeCowCloneExtraResource,
       ...createPlatformRustHelperResources('linux'),
