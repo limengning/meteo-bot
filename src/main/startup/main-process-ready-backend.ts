@@ -194,6 +194,10 @@ export async function initializeBackendOwnedMainProcessReady(
   handleRuntimeControl = forwarder.handleRuntimeControl
   forwarder.register()
   coreIpcForwarder.register()
+  // Backend-owned main never registers the WSL move engine, so answer its channels here instead
+  // of leaving renderer startup queries unhandled.
+  const { registerNonWindowsWslIpcStubs } = await import('../ipc/wsl/non-windows-wsl-ipc-stubs')
+  registerNonWindowsWslIpcStubs()
   const disposeUiChromeBridge = registerBackendUiChromeBridge({
     coreIpcForwarder,
     nativeSettings,
