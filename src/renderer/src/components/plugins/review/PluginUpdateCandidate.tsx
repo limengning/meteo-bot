@@ -72,7 +72,7 @@ const contributionGrowthLabel = (point: PluginContributionPoint, t: Translate): 
     return t('auto.components.settings.PluginUpdateAllDialog.newRecipes', 'Machine recipes')
   }
   if (point === 'mcpServers') {
-    return t('auto.components.settings.PluginUpdateAllDialog.newMcpServers', 'MCP servers')
+    return t('auto.components.settings.PluginUpdateAllDialog.newMcpServers', 'Connectors')
   }
   if (point === 'customEditors') {
     return t(

@@ -282,8 +282,8 @@ function AddToolRow({ onOpen }: { onOpen: () => void }): React.JSX.Element {
 /** The Tools line with the host's servers first: "Your MCP servers, Sentry · 3 more from Claude Code". */
 function hostMcpLine(t: Translate, line: string | null, tools: BotTools): string {
   return line && (tools.own.length > 0 || tools.inherited.length > 0)
-    ? t('settings.bots.tools.hostMcpAndMore', 'Your MCP servers, {{rest}}', { rest: line })
-    : t('settings.bots.tools.hostMcp', 'Your MCP servers')
+    ? t('settings.bots.tools.hostMcpAndMore', 'Your connectors, {{rest}}', { rest: line })
+    : t('settings.bots.tools.hostMcp', 'Your connectors')
 }
 
 /** Settings › Bots › this bot › Tools: its own tools, then the ones it gets from its owner's agent. */

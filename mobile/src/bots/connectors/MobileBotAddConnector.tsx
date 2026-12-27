@@ -244,9 +244,9 @@ export function MobileBotAddConnector(props: {
   return (
     <>
       <SheetHeader
-        title={t('settings.bots.addConnector', 'Add a connector')}
+        title={t('settings.bots.addConnector', 'Add a channel')}
         subtitle={props.botName}
-        onBack={{ label: t('bots.connectors.back', 'Back to Connectors'), onPress: props.onBack }}
+        onBack={{ label: t('bots.connectors.back', 'Back to Channels'), onPress: props.onBack }}
       />
       {props.banner}
       {nothing ? (
@@ -257,7 +257,7 @@ export function MobileBotAddConnector(props: {
         <>
           {shown.length > 0 ? (
             <SettingsSection
-              title={t('bots.apps.connectors', 'Connectors')}
+              title={t('bots.apps.connectors', 'Channels')}
               first
               separatorInset={LIST_LEADING_INSET}
             >

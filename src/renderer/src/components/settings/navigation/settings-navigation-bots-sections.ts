@@ -36,7 +36,7 @@ export function buildBotsPageSettingsSections({
       searchEntries: [
         {
           title: translate('settings.bots.title', 'Bots'),
-          keywords: [translate('settings.bots.connectors', 'Connectors')]
+          keywords: [translate('settings.bots.connectors', 'Channels')]
         },
         {
           title: translate('settings.bots.queueFollowUps', 'Queue follow-ups while a bot works'),
@@ -75,7 +75,7 @@ export function buildBotSettingsSections({
           translate('settings.bots.memory', 'Memory'),
           translate('settings.bots.permissions', 'Permissions'),
           translate('settings.bots.notifications', 'Notifications'),
-          translate('settings.bots.connectors', 'Connectors'),
+          translate('settings.bots.connectors', 'Channels'),
           // Not Webhooks or gated connectors: only the host/cloud knows whether they're offered.
           ...ACCOUNT_CONNECTORS.filter(
             (connector) =>

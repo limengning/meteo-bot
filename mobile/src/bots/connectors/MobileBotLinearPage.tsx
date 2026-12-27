@@ -201,7 +201,7 @@ export function MobileBotLinearPage(props: {
       <SheetHeader
         title={BOT_CONNECTOR_NAMES.linear}
         subtitle={place}
-        onBack={{ label: t('bots.connectors.back', 'Back to Connectors'), onPress: props.onBack }}
+        onBack={{ label: t('bots.connectors.back', 'Back to Channels'), onPress: props.onBack }}
         trailingButtons={
           <NavBarButton
             ref={menuAnchor}

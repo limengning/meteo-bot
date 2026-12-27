@@ -81,15 +81,22 @@ const CATEGORY_LABELS = new Map<string, (t: Translate) => string>([
         'System tools (deferred)'
       )
   ],
-  ['mcp_tools', (t) => t('components.native-chat.contextUsage.categories.mcpTools', 'MCP tools')],
+  [
+    'mcp_tools',
+    (t) => t('components.native-chat.contextUsage.categories.mcpTools', 'Connector tools')
+  ],
   [
     'mcp_tools_deferred',
     (t) =>
-      t('components.native-chat.contextUsage.categories.deferredMcpTools', 'MCP tools (deferred)')
+      t(
+        'components.native-chat.contextUsage.categories.deferredMcpTools',
+        'Connector tools (deferred)'
+      )
   ],
   [
     'mcp_instructions',
-    (t) => t('components.native-chat.contextUsage.categories.mcpInstructions', 'MCP instructions')
+    (t) =>
+      t('components.native-chat.contextUsage.categories.mcpInstructions', 'Connector instructions')
   ],
   [
     'custom_agents',

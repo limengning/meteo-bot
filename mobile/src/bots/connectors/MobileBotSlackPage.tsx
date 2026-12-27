@@ -206,7 +206,7 @@ export function MobileBotSlackPage(props: {
       <SheetHeader
         title={BOT_CONNECTOR_NAMES.slack}
         subtitle={face.workspace ?? undefined}
-        onBack={{ label: t('bots.connectors.back', 'Back to Connectors'), onPress: props.onBack }}
+        onBack={{ label: t('bots.connectors.back', 'Back to Channels'), onPress: props.onBack }}
         trailingButtons={
           menu.length > 0 ? (
             <NavBarButton

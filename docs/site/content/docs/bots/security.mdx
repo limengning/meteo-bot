@@ -29,7 +29,7 @@ It covers where a bot runs, what it can reach, who can ask it, what Orca enforce
 | Linear       | Reply where it was asked as the Orca app; comment on, update and create issues as you                                                                     |
 | Google       | The services you turned on for it, such as reading and sending your email, using your calendar, and reading and editing your Drive files, Docs and Sheets |
 
-A connector only adds reach once you add it. See [Connectors](/docs/bots/connectors).
+A channel only adds reach once you add it. See [Channels](/docs/bots/channels).
 
 ## Permissions
 
@@ -54,7 +54,7 @@ Some limits are built into Orca. Others are rules every bot is given, which a mo
 - **Memory tidy-up has no tools.** The nightly memory tidy-up only replies; it can't run commands.
 - **Import skips key files.** Orca's import reader refuses key, login, session and database files, and leaves out lines that look like secrets. The importing bot is instructed to read only through that reader; the check is best effort, and a reply you paste from the old bot is saved as is.
 - **New bots need you.** A bot can propose another bot, but nothing is created until you press **Create bot**.
-- **Who asked is recorded.** When Orca can tell that someone other than you asked, it adds a line such as `asked by <name> via <bot>` to the text of new Linear comments, Gmail drafts, new calendar events that have a description, and Docs comments the bot writes through Orca. A draft keeps that line when it's sent, unless someone edits it first. See [Who the bot acts as](/docs/bots/connectors#who-the-bot-acts-as) for the rest.
+- **Who asked is recorded.** When Orca can tell that someone other than you asked, it adds a line such as `asked by <name> via <bot>` to the text of new Linear comments, Gmail drafts, new calendar events that have a description, and Docs comments the bot writes through Orca. A draft keeps that line when it's sent, unless someone edits it first. See [Who the bot acts as](/docs/bots/channels#who-the-bot-acts-as) for the rest.
 
 **Rules the bot is given:**
 
@@ -64,7 +64,7 @@ Some limits are built into Orca. Others are rules every bot is given, which a mo
 - Never ask for a token or work around a missing sign-in.
 - Bring imported automations over paused.
 
-Orca passes the bot's permission mode to its agent, and the agent decides what to ask about. None of these settings is a guarantee. To lower the risk, use **Ask for approval** on an agent that supports it, keep Google off, and give the bot only the connectors it needs.
+Orca passes the bot's permission mode to its agent, and the agent decides what to ask about. None of these settings is a guarantee. To lower the risk, use **Ask for approval** on an agent that supports it, keep Google off, and give the bot only the channels it needs.
 
 ## Who can ask
 
@@ -95,8 +95,8 @@ When a bot hands off code work, the worker runs in a new git worktree under the 
 ## Secrets
 
 - Google and Composio sign-ins are stored on the bot's computer, encrypted with your operating system's keychain. Where no keychain is available, they are kept unencrypted in a file only your user can read (`0600`).
-- For an MCP server the bot reaches over the web, Orca stores its saved headers and sign-ins encrypted and adds them to each call itself, so the bot doesn't hold them. Without a keychain, Orca won't save them.
-- For an MCP server that runs as a command, its settings, including any keys you put in its environment, are saved unencrypted in the bot's tool settings, readable only by your user. The server gets them when it starts.
+- For a connector the bot reaches over the web, Orca stores its saved headers and sign-ins encrypted and adds them to each call itself, so the bot doesn't hold them. Without a keychain, Orca won't save them.
+- For a connector that runs as a command, its settings, including any keys you put in its environment, are saved unencrypted in the bot's tool settings, readable only by your user. The connector gets them when it starts.
 - The bot is told never to save a secret in its memory.
 - Import skips key and login files and asks you to reconnect each service. Remove secrets from anything you paste or export for an import.
 
@@ -114,12 +114,12 @@ From the bot's settings you can, at any time:
 - **Keep only me:** remove the people you added under **Who can ask**. This doesn't stop event automations or webhooks; pause those separately.
 - **Turn off Google** for the bot, for everyone, from its next Google request.
 - **Start new conversations in Ask for approval.**
-- Remove a connector from the bot's **Connectors** tab, or forget a Slack workspace's token.
+- Remove a channel from the bot's **Channels** tab, or forget a Slack workspace's token.
 - Pause an automation, or turn bots off in **Settings → Bots**.
 - Rotate a webhook's key or delete the webhook if its URL leaked.
 
 ## Next steps
 
-- [Connectors](/docs/bots/connectors): what each connector adds, and who the bot acts as there.
+- [Channels](/docs/bots/channels): what each channel adds, and who the bot acts as there.
 - [Use cases](/docs/bots/use-cases): jobs where the bot reports first and asks before it acts.
 - [Privacy & Telemetry](/docs/telemetry): what Orca itself collects.

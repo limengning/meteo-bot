@@ -78,7 +78,7 @@ const SHARED_SLASH_COMMAND_DESCRIPTIONS: SlashCommandDescriptionCopy = {
   },
   mcp: {
     'Manage MCP servers': (t) =>
-      t('components.native-chat.slashCommandDescriptions.mcpManage', 'Manage MCP servers')
+      t('components.native-chat.slashCommandDescriptions.mcpManage', 'Manage connectors')
   },
   config: {
     'Open settings in Terminal': (t) =>

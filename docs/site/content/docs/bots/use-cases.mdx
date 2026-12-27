@@ -19,7 +19,7 @@ keywords:
 
 import { Callout, ImagePlaceholder } from '@/components/docs/prose'
 
-Each walk-through below is a job a bot can do today, most of them built on a template or a connector Orca ships. Every one follows the same shape: you ask (in Slack, Linear, GitHub, its chat or on a schedule), the bot works on your computer, it reports where you asked, and it waits for you where a person should decide.
+Each walk-through below is a job a bot can do today, most of them built on a template or a channel Orca ships. Every one follows the same shape: you ask (in Slack, Linear, GitHub, its chat or on a schedule), the bot works on your computer, it reports where you asked, and it waits for you where a person should decide.
 
 The examples use a demo bot called Scout, a demo repo `acme/web` and a Slack channel `#eng`. Swap in your own.
 
@@ -47,7 +47,7 @@ Jump to a job:
 ## Before you start
 
 - A bot set up as in the [Bots quickstart](/docs/bots). Start one from a template with **+** → **New bot** → **Browse templates**, or start from scratch and describe the job in its first chat.
-- The connectors each job names, added from the bot's **Connectors** tab. See [Connectors](/docs/bots/connectors).
+- The channels each job names, added from the bot's **Channels** tab. See [Channels](/docs/bots/channels).
 - A template's schedules start turned off. Turn them on from the bot's panel once you've told it which repo or channel to use.
 
 ## Fix a bug someone reports in Slack
@@ -132,7 +132,7 @@ A schedule runs only while the bot's computer is awake. See [Put it on a schedul
 - **The ask.** In the bot's chat: "Set up a webhook for our deploys." Copy the address with **Copy URL** on the automation's card and paste it into your deploy tool. Add a signing secret if the tool supports one.
 - **What the bot does.** Each time the tool calls, it summarizes the deploy from the pull requests it shipped and flags a deploy that failed. Orca hands it what the call carries as information, not as instructions.
 - **What comes back.** A summary in the bot's chat after each deploy.
-- **Where you step in.** Ask about anything that looks wrong. If the URL leaks, use **Rotate key…** on the webhook. See [Webhooks](/docs/bots/connectors#webhooks).
+- **Where you step in.** Ask about anything that looks wrong. If the URL leaks, use **Rotate key…** on the webhook. See [Webhooks](/docs/bots/channels#webhooks).
 
 ## Coordinate a feature across one or more repos
 
@@ -189,6 +189,6 @@ For example: "When a pull request is opened in acme/web, check it has a test for
 ## Next steps
 
 - [Bots quickstart](/docs/bots): create a bot and give it its first job.
-- [Connectors](/docs/bots/connectors): connect Slack, GitHub, Linear, Google and webhooks.
+- [Channels](/docs/bots/channels): connect Slack, GitHub, Linear, Google and webhooks.
 - [Security](/docs/bots/security): what a bot can reach, and who can ask it.
 - [Orchestration](/docs/cli/orchestration): how runs, tasks, and supervised workers coordinate.

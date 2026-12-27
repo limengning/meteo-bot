@@ -124,7 +124,7 @@ export function McpServerWorkspacesGroup({
               {t(
                 'settings.mcpServers.workspaces.botsHint',
                 'Bots also need “{{setting}}” on in each bot’s Tools settings.',
-                { setting: t('settings.bots.tools.hostMcp', 'Your MCP servers') }
+                { setting: t('settings.bots.tools.hostMcp', 'Your connectors') }
               )}
             </span>
           </>

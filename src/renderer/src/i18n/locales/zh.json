@@ -55,7 +55,7 @@
       "orchestration": "编排",
       "automations": "自动化",
       "browserComputerUse": "浏览器与电脑操控",
-      "skillsMcp": "技能与 MCP",
+      "skillsMcp": "技能与 连接器",
       "remoteHosts": "远程主机",
       "mobile": "移动端",
       "integrations": "集成",
@@ -743,7 +743,7 @@
     "followSymlinkedDirectories": "跟随符号链接目录",
     "followSymlinkedDirectoriesDescription": "在快速打开中包含链接文件夹，并在文件资源管理器中展开本地链接。",
     "accounts": {
-      "codexRemoveHome": "Orca 会删除此账户在 {{host}} 上的 Codex 文件夹，包括其中的登录信息和 MCP 登录。此操作无法撤销。如果此账户被选中，你下次启动的 Codex 将使用系统默认",
+      "codexRemoveHome": "Orca 会删除此账户在 {{host}} 上的 Codex 文件夹，包括其中的登录信息和 连接器登录。此操作无法撤销。如果此账户被选中，你下次启动的 Codex 将使用系统默认",
       "claudeRemoveProfile": "Orca 会删除此账户在 {{host}} 上自己的 Claude 文件夹及其中保存的登录信息，你的系统默认登录以及与其共享的聊天记录会保留。如果此账户被选中，你下次启动的 Claude 将使用系统默认",
       "search": {
         "region": "地区",
@@ -812,21 +812,21 @@
       "serverCount_one": "{{count}} 个服务器",
       "serverCount_other": "{{count}} 个服务器",
       "claudeWorkspace": "Claude 工作区",
-      "inspectConfigsFailed": "无法检查 MCP 配置",
-      "createConfigFailed": "无法创建 MCP 配置",
-      "connectSshToInspect": "请先连接此 SSH 仓库，再检查或添加 MCP 配置",
+      "inspectConfigsFailed": "无法检查 连接器配置",
+      "createConfigFailed": "无法创建 连接器配置",
+      "connectSshToInspect": "请先连接此 SSH 仓库，再检查或添加 连接器配置",
       "workspacePathUnavailable": "无法从此主机访问该工作区路径",
       "workspacePathMissing": "磁盘上找不到该工作区路径",
       "errors": {
-        "collectionTooLarge": "MCP 服务器集合超出检查限制。",
-        "commandTooLong": "命令超出 MCP 检查字段长度限制。",
-        "configTooLarge": "MCP 配置超出检查大小限制。",
+        "collectionTooLarge": "连接器集合超出检查限制。",
+        "commandTooLong": "命令超出 连接器 检查字段长度限制。",
+        "configTooLarge": "连接器配置超出检查大小限制。",
         "entryNotObject": "服务器条目必须是一个对象。",
-        "envTooLarge": "环境变量超出 MCP 检查字段限制。",
+        "envTooLarge": "环境变量超出 连接器 检查字段限制。",
         "missingCommand": "缺少命令。",
         "missingCommandOrUrl": "缺少命令或 URL。",
         "missingUrl": "缺少 URL。",
-        "urlTooLong": "URL 超出 MCP 检查字段长度限制。"
+        "urlTooLong": "URL 超出 连接器 检查字段长度限制。"
       }
     },
     "shortcuts": {
@@ -1435,7 +1435,7 @@
       "memory": "记忆",
       "useTheirs": "使用磁盘版本",
       "keepMine": "保留我的版本",
-      "connectors": "连接器",
+      "connectors": "通道",
       "connectorsDescription": "人们可以通过这些渠道联系你的 bots",
       "noSlackWorkspaces": "还没有 Slack 工作区",
       "comingSoon": "即将推出",
@@ -1469,7 +1469,7 @@
       },
       "noGitHubBots": "GitHub 上还没有 bots",
       "whoCanAsk": "谁可以向 {{bot}} 提问",
-      "addConnector": "添加连接器",
+      "addConnector": "添加通道",
       "connectorRequests": "{{count}} 个请求",
       "connectorRequests_one": "{{count}} 个请求",
       "connectorRequests_other": "{{count}} 个请求",
@@ -1559,10 +1559,10 @@
           "showValue": "显示值"
         },
         "hostMcpNone": "此主机上暂无",
-        "hostMcp": "你的 MCP 服务器",
-        "hostMcpAndMore": "你的 MCP 服务器，{{rest}}",
+        "hostMcp": "你的 连接器",
+        "hostMcpAndMore": "你的 连接器，{{rest}}",
         "hostMcpOffForAgent": "所有主机服务器均已对 {{agent}} 关闭",
-        "hostMcpHostDefault": "使用此主机的 MCP 服务器工作区设置",
+        "hostMcpHostDefault": "使用此主机的 连接器工作区设置",
         "hostMcpWorkspaceOnly": "主机服务器仅限特定工作区使用",
         "hostMcpManage": "管理"
       },
@@ -1732,7 +1732,7 @@
       },
       "empty": {
         "copied": "已从 {{host}} 复制 {{count}} 个服务器",
-        "title": "{{host}} 上没有 MCP 服务器",
+        "title": "{{host}} 上没有 连接器",
         "copyFrom": "从 {{host}} 复制",
         "copying": "正在复制…",
         "copyNote": "从 {{host}} 复制地址与命令。已保存的密钥和登录信息不会被复制",
@@ -1756,10 +1756,10 @@
         "added": "已添加 {{name}}",
         "newSessions": "对新会话生效",
         "restart_other": "重启 {{count}} 个会话",
-        "staleTerminals_other": "{{count}} 个智能体终端使用的是旧的 MCP 设置",
-        "staleTerminalsOnHost_other": "{{host}} 上有 {{count}} 个智能体终端使用的是旧的 MCP 设置",
-        "staleTerminalsRestart_other": "重启它们以重新连接 Orca 的 MCP 服务器",
-        "staleTerminalsRestartManual_other": "请手动重启它们以重新连接 Orca 的 MCP 服务器",
+        "staleTerminals_other": "{{count}} 个智能体终端使用的是旧的 连接器 设置",
+        "staleTerminalsOnHost_other": "{{host}} 上有 {{count}} 个智能体终端使用的是旧的 连接器 设置",
+        "staleTerminalsRestart_other": "重启它们以重新连接 Orca 的 连接器",
+        "staleTerminalsRestartManual_other": "请手动重启它们以重新连接 Orca 的 连接器",
         "staleTerminalsRestartSome_other": "其中 {{restartable}} 个可在此恢复，其余 {{count}} 个请手动重启",
         "addedMany": "已添加 {{count}} 个服务器",
         "repoOn": "已在 {{repo}} 中开启 {{name}}",
@@ -1769,7 +1769,7 @@
         "addedMany_other": "已添加 {{count}} 个服务器",
         "newSessionsAllBusy_other": "对新会话生效。{{count}} 个运行中的会话仍在工作",
         "newSessionsSomeBusy_other": "对新会话生效，另有 {{count}} 个会话仍在工作",
-        "staleTerminalsAllBusy_other": "{{count}} 个运行中的会话仍在工作。空闲后重启它们即可重新连接 Orca 的 MCP 服务器",
+        "staleTerminalsAllBusy_other": "{{count}} 个运行中的会话仍在工作。空闲后重启它们即可重新连接 Orca 的 连接器",
         "staleTerminalsRestartSomeAndBusy_other": "{{restartable}} 个空闲会话可在此恢复，{{busy}} 个仍在工作，另有 {{count}} 个需要你手动重启",
         "staleTerminalsRestartIdleBusy_other": "{{restartable}} 个空闲会话可在此恢复，另有 {{count}} 个仍在工作",
         "restarted_other": "已重启 {{count}} 个会话",
@@ -1777,17 +1777,17 @@
         "restartNone": "未重启任何会话",
         "restartIdle_other": "重启 {{count}} 个空闲会话",
         "restart_one": "重启 {{count}} 个会话",
-        "staleTerminals_one": "{{count}} 个智能体终端使用的是旧的 MCP 设置",
-        "staleTerminalsOnHost_one": "{{host}} 上有 {{count}} 个智能体终端使用的是旧的 MCP 设置",
-        "staleTerminalsRestart_one": "重启它以重新连接 Orca 的 MCP 服务器。",
-        "staleTerminalsRestartManual_one": "请手动重启它以重新连接 Orca 的 MCP 服务器。",
+        "staleTerminals_one": "{{count}} 个智能体终端使用的是旧的 连接器 设置",
+        "staleTerminalsOnHost_one": "{{host}} 上有 {{count}} 个智能体终端使用的是旧的 连接器 设置",
+        "staleTerminalsRestart_one": "重启它以重新连接 Orca 的 连接器。",
+        "staleTerminalsRestartManual_one": "请手动重启它以重新连接 Orca 的 连接器。",
         "staleTerminalsRestartSome_one": "其中 {{restartable}} 个可在此恢复，其余 1 个请手动重启。",
         "someOn_one": "已为 {{count}} 个智能体开启 {{name}}",
         "someOff_one": "已为 {{count}} 个智能体关闭 {{name}}",
         "addedMany_one": "已添加 {{count}} 个服务器",
         "newSessionsAllBusy_one": "将应用于新会话。{{count}} 个运行中的会话仍在工作。",
         "newSessionsSomeBusy_one": "对新会话生效，另有 {{count}} 个会话仍在工作。",
-        "staleTerminalsAllBusy_one": "{{count}} 个运行中的会话仍在工作。请在空闲时重启它以重新连接 Orca 的 MCP 服务器。",
+        "staleTerminalsAllBusy_one": "{{count}} 个运行中的会话仍在工作。请在空闲时重启它以重新连接 Orca 的 连接器。",
         "staleTerminalsRestartSomeAndBusy_one": "{{restartable}} 个空闲会话可在此恢复，{{busy}} 个仍在工作，另有 1 个需要你手动重启。",
         "staleTerminalsRestartIdleBusy_one": "{{restartable}} 个空闲会话可在此恢复，另有 {{count}} 个仍在工作。",
         "restarted_one": "已重启 {{count}} 个会话",
@@ -1795,8 +1795,8 @@
         "restartIdle_one": "重启 {{count}} 个空闲会话"
       },
       "fileAgent": {
-        "terminalsWait": "尚无法在 {{agent}} 终端中使用，需允许 Orca 编辑其 MCP 文件",
-        "title": "允许 Orca 编辑 {{agent}} 的 MCP 文件？",
+        "terminalsWait": "尚无法在 {{agent}} 终端中使用，需允许 Orca 编辑其 连接器配置文件",
+        "title": "允许 Orca 编辑 {{agent}} 的 连接器配置文件？",
         "line": "Orca 在 {{agent}} 的设置（{{file}}）中管理自己的服务器，并保留你原有的条目。",
         "allow": "允许"
       },
@@ -1845,7 +1845,7 @@
       "signInActions": "登录操作",
       "signInAgain": "重新登录",
       "signOut": "退出登录",
-      "loading": "正在读取 MCP 服务器…",
+      "loading": "正在读取 连接器…",
       "remove": {
         "title": "移除 {{name}}？",
         "line": "{{host}} 上的新会话将不再使用它。其已保存的值和登录信息会被删除",
@@ -1887,7 +1887,7 @@
         "caption": "服务器"
       },
       "add": {
-        "title": "添加 MCP 服务器"
+        "title": "添加 连接器"
       },
       "catalogLine": {
         "github": "议题、拉取请求和代码搜索",
@@ -1904,8 +1904,8 @@
       },
       "yours": "你的服务器",
       "fromPlugins": "来自插件",
-      "unsupported": "{{host}} 上无法使用 MCP 服务器",
-      "title": "MCP 服务器",
+      "unsupported": "{{host}} 上无法使用 连接器",
+      "title": "连接器",
       "description": "你的智能体可以使用的服务器。更改将应用于新会话",
       "retry": "重试",
       "repo": {
@@ -1923,8 +1923,8 @@
       "unreadableOnHost": "无法在 {{host}} 上读取已保存的登录信息或密钥",
       "checkingConnection": "正在检查连接…",
       "checkConnection": "检查连接",
-      "serverFallbackTitle": "MCP 服务器",
-      "backToList": "返回 MCP 服务器列表",
+      "serverFallbackTitle": "连接器",
+      "backToList": "返回 连接器列表",
       "openServer": "打开 {{name}}",
       "signInStarting": "正在发起登录…",
       "signInChecking": "正在检查 {{app}}…",
@@ -1935,7 +1935,7 @@
         "files": "来自此文件夹的文件"
       },
       "search": {
-        "mcp": "MCP",
+        "mcp": "连接器",
         "protocol": "模型上下文协议",
         "tools": "工具",
         "servers": "服务器"
@@ -2302,7 +2302,7 @@
         "worktrees": "工作树与文件",
         "hosts": "主机与运行时",
         "agents": "智能体信任与浏览器",
-        "mcp": "MCP 服务器",
+        "mcp": "连接器",
         "sourceControl": "源代码管理与 GitHub",
         "memberCount_one": "{{count}} 项",
         "memberCount_other": "{{count}} 项",
@@ -2312,10 +2312,10 @@
         "none": "无",
         "generalDesc": "显示名称、图标、Jira 项目与侧边栏可见性",
         "contextGroup": "项目上下文",
-        "contextGroupDesc": "提供给工作区、bots 与沙箱的代码、密钥、MCP 服务器和初始化钩子。",
+        "contextGroupDesc": "提供给工作区、bots 与沙箱的代码、密钥、连接器和初始化钩子。",
         "membersDesc": "本项目包含的 Git 仓库与非 Git 文件夹",
         "secretsDesc": "声明的密钥名称与主机本地凭据库绑定",
-        "mcpDesc": "继承全局 MCP 服务器；可为此项目单独开关",
+        "mcpDesc": "继承全局 连接器；可为此项目单独开关",
         "hooksDesc": "初始化与归档脚本、orca.yaml 以及工作区清理",
         "workspaceHostsGroup": "工作区与主机",
         "workspaceHostsGroupDesc": "各主机的检出位置、工作树默认值与本地偏好。",
@@ -2332,7 +2332,7 @@
         "defaultsDesc": "新工作树的默认分支、目录和可见性。"
       },
       "search": {
-        "connector": "连接器",
+        "connector": "通道",
         "secretsManager": "密钥管理器",
         "variables": "变量",
         "multiRepo": "多仓库",
@@ -6752,7 +6752,7 @@
               "plan": "套餐"
             },
             "zcode": {
-              "mcp": "MCP"
+              "mcp": "连接器"
             },
             "claude": {
               "waiting": {
@@ -7397,6 +7397,16 @@
         }
       },
       "skills": {
+        "market": {
+          "title": "技能市场",
+          "search": "搜索技能",
+          "install": "安装",
+          "installing": "正在安装…",
+          "empty": "没有找到技能",
+          "loadFailed": "加载市场失败。",
+          "installFailed": "安装失败",
+          "installSuccess": "已安装"
+        },
         "SkillsPage": {
           "cb142070b4": "刷新",
           "a68dee6a32": "搜索技能",
@@ -10322,17 +10332,17 @@
         },
         "McpConfigSection": {
           "4d16a0d9ac": "已检查",
-          "b900cd6282": "未找到 MCP 配置，当你希望此仓库定义其自己的 MCP 服务器时，添加一个空的工作区配置",
-          "f34c152dc0": "刷新 MCP 配置",
+          "b900cd6282": "未找到 连接器配置，当你希望此仓库定义其自己的 连接器时，添加一个空的工作区配置",
+          "f34c152dc0": "刷新 连接器配置",
           "6bac9ddfc6": "SSH 仓库通过远程文件系统读取，初始配置只能在工作区根配置中创建",
-          "96f5609b04": "检查智能体在此项目中工作时可以使用的 MCP 服务器定义",
+          "96f5609b04": "检查智能体在此项目中工作时可以使用的 连接器定义",
           "9ee215caf6": ".mcp.json",
-          "1f3665e35a": "MCP 配置已创建",
-          "82436439eb": "添加 MCP 配置",
+          "1f3665e35a": "连接器配置已创建",
+          "82436439eb": "添加 连接器配置",
           "0a5c1ead54": "创建空配置",
           "detectedServers_one": "已检测到 {{detected}} 个 · {{count}} 个服务器",
           "detectedServers_other": "已检测到 {{detected}} 个 · {{count}} 个服务器",
-          "283bebb198": "MCP 配置"
+          "283bebb198": "连接器配置"
         },
         "MobileEmulatorAgentControlRow": {
           "8af7a8bc38": "命令针对当前工作树的活动模拟器，坐标从 0..1 标准化",
@@ -12859,7 +12869,7 @@
             "e760e3fae7": ".mcp.json",
             "16dc7a4637": "模型上下文协议",
             "343f0a508c": "MCP",
-            "3c31801626": "检查项目级 MCP 服务器配置文件",
+            "3c31801626": "检查项目级 连接器配置文件",
             "84da7fa2d7": "节点模块",
             "0a3a582794": "环境",
             "3c180a251c": "关联",
@@ -12946,7 +12956,7 @@
             "ea22e2187e": "工作树共享路径",
             "aced2fc1be": "自定义 GitHub 议题命令",
             "7a89e2dc09": "项目运行时",
-            "b1b5a4139d": "MCP 配置",
+            "b1b5a4139d": "连接器配置",
             "7f380f89ea": "显示名称",
             "88d466b2e3": "默认工作树基础",
             "1617bc353d": "归档脚本",
@@ -14123,7 +14133,7 @@
           "decisionFailed": "无法保存权限决定，请重试",
           "fullAccessWarning": "完全访问：作为普通程序运行，可以读取你的文件、使用你已保存的登录信息和 SSH 密钥、使用网络、运行其他程序，并控制 Orca（包括你的终端和智能体）",
           "uiWarning": "在 Orca 中运行发布者的代码来绘制其视图。Orca 会显示它能访问什么，并在启用前征求你的同意",
-          "mcpServersWarning": "把插件的 MCP 服务器交给你的智能体，这些服务器可以启动程序、替智能体执行操作"
+          "mcpServersWarning": "把插件的 连接器交给你的智能体，这些服务器可以启动程序、替智能体执行操作"
         },
         "PluginConsentProvenance": {
           "official": "官方",
@@ -14779,7 +14789,7 @@
           "window": {
             "session": "5 小时",
             "weekly": "每周",
-            "mcp": "MCP 月度"
+            "mcp": "连接器月度"
           },
           "resetIn": " — {{value0}}后重置",
           "keySaved": "GLM Coding Plan API 密钥已保存",
@@ -15455,7 +15465,7 @@
           "retry": "重试",
           "noAccessReach": "仅限其自身文件",
           "customEditor": "编辑器",
-          "mcpServer": "MCP 服务器"
+          "mcpServer": "连接器"
         },
         "PluginManagerRows": {
           "requiredByTeam": "团队要求",
@@ -15536,7 +15546,7 @@
           "needApproval": "需要你的批准",
           "readyToUpdate": "可以更新",
           "movedRepository": "来自另一个仓库",
-          "newMcpServers": "MCP 服务器",
+          "newMcpServers": "连接器",
           "readsRawBytes": "现在可以读取和修改它打开的非文本文件（例如图片）",
           "changesContentKind": "现在以不同方式处理它打开的文件"
         },
@@ -15655,7 +15665,7 @@
           "addsVmRecipes": "添加虚拟机配置",
           "opensAndEditsFiles": "打开并编辑文件",
           "runsPluginCode": "运行插件代码",
-          "addsMcpServers": "添加 MCP 服务器"
+          "addsMcpServers": "添加 连接器"
         },
         "pluginTryAction": {
           "incompleteLanguage": "此语言包过于不完整，无法切换"
@@ -22161,13 +22171,13 @@
         "claudeEffortInvalid": "Claude 推理强度无效，请选择 low、medium、high、xhigh 或 max，然后重新发送",
         "unconfirmed": "无法确认是否已发送，也没有重新发送",
         "claudeBackgroundSessionOwned": "Claude 已在后台会话中运行此对话；要在这里继续，请使用 `claude agents` 找到并停止该会话，这会中断它的工作。",
-        "mcpServerFailed": "无法连接到 {{server}} MCP 服务器。请重新连接或将其移除。",
+        "mcpServerFailed": "无法连接到 {{server}} 连接器。请重新连接或将其移除。",
         "codexSystemHomeMissing": "启动此聊天时，找不到 Codex 的系统默认文件夹。请在运行此聊天的电脑上打开终端，确保 HOME 与此聊天一致，并使用同一个受支持的 Codex 安装运行 `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server`。等 Codex 创建 ~/.codex 后，停止该命令并重试聊天。",
         "autoPermissionUnavailable": "{{agent}} 在这台电脑或此账户上不提供“替我批准”。请选择其他权限，然后重新发送消息。",
         "conversationOpenElsewhere": "另一个 Codex 窗口、终端或聊天正在打开此对话。请先在那里关闭后再重试。",
         "conversationHeldByOrcaServer": "Orca 内置的 Codex 服务器仍占用着此对话。请关闭其他 Codex 聊天，等待约两分钟后重试",
         "sessionBackendChanged": "Antigravity 的登录方式已改变，因此此聊天将在一个包含之前消息的新对话中继续。",
-        "sessionReplacedForMcpServers": "此聊天保存的对话可能使用了过时的 MCP 服务器配置，因此聊天会在新对话中继续，并保留之前的消息。",
+        "sessionReplacedForMcpServers": "此聊天保存的对话可能使用了过时的 连接器配置，因此聊天会在新对话中继续，并保留之前的消息。",
         "sessionRestoredWithHistory": "{{agent}} 无法重新打开之前的会话，因此此聊天将在一个包含之前消息的新对话中继续。",
         "agentSwitchUnavailable": "运行此聊天的电脑无法使用 {{targetAgent}}，因此聊天将继续使用 {{agent}}。请在该电脑上安装 {{targetAgent}} 或选择其他智能体。",
         "agentSwitchNoAccount": "此处尚未登录 {{targetAgent}}，无法切换。请登录 {{targetAgent}} 后重新发送这条消息。此聊天仍使用 {{agent}}。",
@@ -22575,7 +22585,7 @@
         "toggleDetails": "切换回合详情",
         "waitingFor": "正在等待 {{agent}}…",
         "sendingTo": "正在发送给 {{agent}}…",
-        "startingWithMcpServers": "正在启动 {{agent}} 并加载 MCP 服务器：{{servers}}…",
+        "startingWithMcpServers": "正在启动 {{agent}} 并加载 连接器：{{servers}}…",
         "compacting": "正在压缩上下文…",
         "rateLimitedRetryingInAttempts": "已达到速率限制 · {{duration}}后重试 ({{attempt}}/{{maxAttempts}})",
         "rateLimitedRetryingIn": "已达到速率限制 · {{duration}}后重试",
@@ -23107,9 +23117,9 @@
           "systemPrompt": "系统提示词",
           "systemTools": "系统工具",
           "deferredSystemTools": "系统工具（按需加载）",
-          "mcpTools": "MCP 工具",
-          "deferredMcpTools": "MCP 工具（按需加载）",
-          "mcpInstructions": "MCP 指令",
+          "mcpTools": "连接器工具",
+          "deferredMcpTools": "连接器工具（按需加载）",
+          "mcpInstructions": "连接器指令",
           "customAgents": "自定义智能体",
           "memoryFiles": "记忆文件",
           "skills": "技能",
@@ -23355,7 +23365,7 @@
         "statusline": "配置状态行",
         "theme": "选择语法高亮主题",
         "pets": "选择或隐藏终端宠物",
-        "mcp": "列出已配置的 MCP 工具",
+        "mcp": "列出已配置的 连接器工具",
         "plugins": "浏览插件",
         "logout": "退出 Codex 登录",
         "exit": "退出 Codex",
@@ -23375,11 +23385,11 @@
         "settings": "在终端中打开设置",
         "extensions": "在终端中打开扩展面板",
         "hotkeys": "在终端中显示键盘快捷键",
-        "mcpManage": "管理 MCP 服务器",
+        "mcpManage": "管理 连接器",
         "agentsTerminal": "在终端中选择智能体",
         "sessionsTerminal": "在终端中切换会话",
         "skillsTerminal": "在终端中浏览技能",
-        "mcpsTerminal": "在终端中管理 MCP 服务器",
+        "mcpsTerminal": "在终端中管理 连接器",
         "connectTerminal": "在终端中连接提供商",
         "statusTerminal": "在终端中查看状态",
         "themesTerminal": "在终端中选择主题",
@@ -23876,7 +23886,7 @@
         "unavailable": "{{server}} 应用不可用"
       },
       "mcp": {
-        "title": "MCP 服务器",
+        "title": "连接器",
         "close": "关闭",
         "loading": "正在加载…",
         "notRunning": "发送下一条消息时连接",
@@ -23929,7 +23939,7 @@
           "unfinished": "尚未完成登录，请在打开的页面上完成，然后点击“完成”",
           "pastePlaceholder": "http://localhost:…"
         },
-        "manage": "管理 MCP 服务器",
+        "manage": "管理 连接器",
         "stillFailing": "重新连接后仍然失败。",
         "checking": "正在检查…",
         "notAvailable": "在此聊天中不可用"
@@ -28707,7 +28717,7 @@
     },
     "codexSharedSettingsNotice": {
       "title": "Orca 中的 Codex 现在使用 ~/.codex",
-      "description": "Codex 可能会再次要求信任文件夹或批准命令，重新添加你仅在 Orca 中添加的所有 MCP 服务器",
+      "description": "Codex 可能会再次要求信任文件夹或批准命令，重新添加你仅在 Orca 中添加的所有 连接器",
       "dismiss": "关闭"
     },
     "codexSharedServerBanner": {
@@ -30971,7 +30981,7 @@
     "eventsWontFire": "仅按计划运行：需要 {{connectors}} 连接器",
     "webhooksOff": "无法运行：Orca Cloud 尚不支持 Webhook",
     "webhooksOffScheduled": "仅按计划运行：Orca Cloud 尚不支持 Webhook",
-    "openConnectors": "打开连接器",
+    "openConnectors": "打开通道",
     "hostUnreachable": "无法连接到 {{host}}，待其恢复后请重试",
     "once": "一次",
     "externalManagers": {
@@ -31557,7 +31567,7 @@
       "chat": "聊天"
     },
     "connectors": {
-      "tab": "连接器",
+      "tab": "通道",
       "addNamed": "添加 {{name}}",
       "signInChanged": "此电脑的 Orca 登录已更改。请重新登录以重新连接",
       "addAnotherWorkspace": "添加其他工作区",
@@ -31585,7 +31595,7 @@
       "addAnotherServer": "添加另一个服务器",
       "telegram": "在 Telegram 群组、论坛话题和私信中与 bot 聊天。",
       "lark": "在飞书或 Lark 群组和私信中与 bot 聊天。",
-      "title": "连接器"
+      "title": "通道"
     },
     "files": {
       "tab": "文件"
@@ -32549,12 +32559,12 @@
       },
       "custom": {
         "title": "通过 URL 添加应用",
-        "line": "{{bot}} 要使用的任意 MCP 服务器",
+        "line": "{{bot}} 要使用的任意 连接器",
         "failedLine": "{{app}} 已添加到 {{bot}}，但尚未登录。请重试，或在“设置 › 工具”中将其移除",
         "done": "{{app}} 已添加到 {{bot}}",
         "doneLine": "{{bot}} 从下一轮起即可使用它的工具",
         "name": "自定义",
-        "rowLine": "任意 MCP 服务器"
+        "rowLine": "任意 连接器"
       },
       "couldNotSignIn": "无法登录 {{app}}",
       "done": "完成",
@@ -32740,7 +32750,7 @@
       "contextSkills": "项目技能",
       "contextSkillsLinked": "已关联",
       "contextInstructions": "指令",
-      "contextMcp": "项目 MCP 服务器",
+      "contextMcp": "项目 连接器",
       "contextEnabled": "已启用",
       "manageInBotSettings": "在机器人设置中管理",
       "openProjectSettings": "打开项目设置",
@@ -33222,11 +33232,11 @@
       "workspacesNone": "没有已打开智能体的工作区",
       "workspacesOne": "工作区：1 个已打开智能体",
       "workspacesMany": "工作区：{{count}} 个已打开智能体",
-      "toolsReading": "你的工具：MCP 服务器…",
-      "toolsDone": "已查看你的 MCP 服务器",
-      "toolsNone": "还没有 MCP 服务器",
-      "toolsOne": "1 个 MCP 服务器：{{names}}",
-      "toolsMany": "{{count}} 个 MCP 服务器：{{names}}",
+      "toolsReading": "你的工具：连接器…",
+      "toolsDone": "已查看你的 连接器",
+      "toolsNone": "还没有 连接器",
+      "toolsOne": "1 个 连接器：{{names}}",
+      "toolsMany": "{{count}} 个 连接器：{{names}}",
       "retryFailed": "无法重试。请稍后再试",
       "failed": "无法完成设置",
       "tryAgain": "重试",

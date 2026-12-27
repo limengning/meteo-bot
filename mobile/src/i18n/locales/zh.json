@@ -1220,11 +1220,11 @@
         "orcaRemoved": "已移除：下一条消息时重新启动",
         "orcaChanged": "已更改：下一条消息时重新启动"
       },
-      "title": "MCP 服务器",
-      "notRunning": "MCP 服务器会在你发送下一条消息时连接",
-      "readFailed": "无法加载 MCP 服务器",
+      "title": "连接器",
+      "notRunning": "连接器会在你发送下一条消息时连接",
+      "readFailed": "无法加载 连接器",
       "retry": "重试",
-      "empty": "此聊天没有设置任何 MCP 服务器",
+      "empty": "此聊天没有设置任何 连接器",
       "unreported": "{{agent}} 不报告连接状态",
       "signIn": "登录",
       "reconnect": "重新连接",
@@ -1247,9 +1247,9 @@
         "failed": "{{count}} 个失败"
       },
       "pasteHint": "当浏览器跳转到一个无法加载的页面时，复制它的地址并粘贴到这里",
-      "manage": "管理 MCP 服务器",
+      "manage": "管理 连接器",
       "stillFailing": "重新连接后仍然失败。",
-      "needsNewerOrca": "请更新 {{host}} 上的 Orca，以便在这里管理 MCP 服务器",
+      "needsNewerOrca": "请更新 {{host}} 上的 Orca，以便在这里管理 连接器",
       "pasteHintCopyLink": "浏览器无法自动打开。请轻按“复制链接”，在浏览器中打开它，然后将最终地址粘贴回这里。"
     },
     "fork": {
@@ -2431,7 +2431,7 @@
       "slashCommandDescriptions": {
         "newChat": "开始新聊天",
         "compactContext": "压缩对话上下文",
-        "mcpManage": "管理 MCP 服务器",
+        "mcpManage": "管理 连接器",
         "model": "选择模型",
         "effort": "选择推理强度",
         "planSwitch": "切换到计划模式",
@@ -3501,7 +3501,7 @@
       "moreActions": "更多操作",
       "automations": "自动化",
       "sharedLinks": "分享链接",
-      "mcpServers": "MCP 服务器"
+      "mcpServers": "连接器"
     },
     "deleteConfirm": {
       "changes_one": "{{count}} 项未提交的更改",
@@ -3668,7 +3668,7 @@
       "terminal": "终端",
       "workspace": "工作区",
       "automations": "自动化",
-      "mcpServers": "MCP 服务器",
+      "mcpServers": "连接器",
       "editComputer": "编辑主机"
     }
   },
@@ -4358,7 +4358,7 @@
       "notDeliveredSendAgain": "此消息未送达。请重新发送以继续",
       "notSignedIn": "{{agent}} 尚未登录",
       "previousExitUnverifiable": "无法停止之前的 {{agent}}",
-      "sessionReplacedForMcpServers": "此聊天保存的对话可能使用了过时的 MCP 服务器配置，因此聊天会在新对话中继续，并保留之前的消息。",
+      "sessionReplacedForMcpServers": "此聊天保存的对话可能使用了过时的 连接器配置，因此聊天会在新对话中继续，并保留之前的消息。",
       "sessionRestoredWithHistory": "{{agent}} 无法重新打开先前的会话，因此此聊天将在包含先前消息的新对话中继续。",
       "providerExitedAnswer": "{{agent}} 已停止，因此你的回答未发送。发送消息以继续",
       "providerExitedRejection": "{{agent}} 在发送此消息前已停止",
@@ -4416,7 +4416,7 @@
       "agentSwitchNoAccount": "此处尚未登录 {{targetAgent}}，无法切换。请登录 {{targetAgent}} 后重新发送这条消息。此聊天仍使用 {{agent}}。",
       "agentSwitchDropsApprovals": "{{targetAgent}} 无法在执行前请求批准，因此在 {{agent}} 请求批准期间，此聊天将继续使用当前智能体。",
       "agentSwitchFailed": "无法切换智能体，此聊天将继续使用 {{agent}}。",
-      "mcpServerFailed": "无法连接到 {{server}} MCP 服务器。请重新连接或将其移除。",
+      "mcpServerFailed": "无法连接到 {{server}} 连接器。请重新连接或将其移除。",
       "codexSystemHomeMissing": "启动此聊天时，找不到 Codex 的系统默认文件夹。请在运行此聊天的电脑上打开终端，确保 HOME 与此聊天一致，并使用同一个受支持的 Codex 安装运行 `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server`。等 Codex 创建 ~/.codex 后，停止该命令并重试聊天。",
       "conversationOpenElsewhere": "另一个 Codex 窗口、终端或聊天正在打开此对话。请先在那里关闭后再重试。",
       "conversationHeldByOrcaServer": "Orca 内置的 Codex 服务器仍占用着此对话。请关闭其他 Codex 聊天，等待约两分钟后重试",
@@ -5358,8 +5358,8 @@
         "updateNeeded": "需要更新",
         "waiting": "等待安装"
       },
-      "addConnector": "添加连接器",
-      "connectors": "连接器",
+      "addConnector": "添加通道",
+      "connectors": "通道",
       "retry": "重试",
       "memoryHistory": {
         "today": "今天",
@@ -9092,11 +9092,11 @@
       "workspacesNone": "没有已打开智能体的工作区",
       "workspacesOne": "工作区：1 个已打开智能体",
       "workspacesMany": "工作区：{{count}} 个已打开智能体",
-      "toolsReading": "你的工具：MCP 服务器…",
-      "toolsDone": "已查看你的 MCP 服务器",
-      "toolsNone": "还没有 MCP 服务器",
-      "toolsOne": "1 个 MCP 服务器：{{names}}",
-      "toolsMany": "{{count}} 个 MCP 服务器：{{names}}"
+      "toolsReading": "你的工具：连接器…",
+      "toolsDone": "已查看你的 连接器",
+      "toolsNone": "还没有 连接器",
+      "toolsOne": "1 个 连接器：{{names}}",
+      "toolsMany": "{{count}} 个 连接器：{{names}}"
     },
     "accessRequest": {
       "review": "审核"
@@ -9263,7 +9263,7 @@
       "emptyArgument": "空",
       "valueNew": "新值",
       "valueSaved": "已保存",
-      "hostMcpServers": "你的 MCP 服务器",
+      "hostMcpServers": "你的 连接器",
       "signInNeedsNewerOrca": "登录应用需要更新的版本。",
       "lostLogin": "已保存的登录信息或密钥缺失"
     },
@@ -9486,7 +9486,7 @@
       "search": "搜索应用",
       "onBot": "{{bot}} 的应用",
       "noMatch": "没有与“{{query}}”匹配的应用",
-      "connectors": "连接器",
+      "connectors": "通道",
       "composio": {
         "connectTitle": "连接 Composio",
         "once": "只需连接一次，即可用于你的所有 bots",
@@ -9532,7 +9532,7 @@
       "all": "所有应用"
     },
     "connectors": {
-      "back": "返回连接器",
+      "back": "返回通道",
       "addOrg": "添加组织",
       "addWorkspace": "添加工作区",
       "addAnotherWorkspace": "添加其他工作区",
@@ -10449,7 +10449,7 @@
     "filter": "筛选",
     "allApps": "所有应用",
     "added": "已添加",
-    "addTitle": "添加 MCP 服务器",
+    "addTitle": "添加 连接器",
     "customServer": "自定义服务器",
     "customServerLine": "URL、命令或粘贴的配置",
     "noMatch": "没有与“{{query}}”匹配的应用",
@@ -10500,9 +10500,9 @@
     "url": "URL",
     "command": "命令",
     "arguments": "参数",
-    "title": "MCP 服务器",
-    "reading": "正在读取 MCP 服务器…",
-    "unavailable": "{{host}} 上没有 MCP 服务器功能",
+    "title": "连接器",
+    "reading": "正在读取 连接器…",
+    "unavailable": "{{host}} 上没有 连接器功能",
     "signedInTo": "已登录 {{app}}",
     "allWorkspaces": "所有工作区",
     "includingLater": "包括之后添加的工作区",
@@ -10517,14 +10517,14 @@
     "restartAction": "重启",
     "restarted": "已重启 {{count}} 个会话",
     "agentFileTitle": "为 {{agent}} 开启 {{server}}？",
-    "agentFileMessage": "Orca 会将你的 MCP 服务器保存在 {{agent}} 的设置文件（{{file}}）中。你自己的条目保持不变",
-    "agentFilesMessage": "Orca 会将你的 MCP 服务器保存在它们的设置文件中。你自己的条目保持不变",
+    "agentFileMessage": "Orca 会将你的 连接器保存在 {{agent}} 的设置文件（{{file}}）中。你自己的条目保持不变",
+    "agentFilesMessage": "Orca 会将你的 连接器保存在它们的设置文件中。你自己的条目保持不变",
     "allow": "允许",
     "removeTitle": "移除 {{name}}？",
     "removeMessageSavedData": "使用它的会话可能立即失去访问权限。这可能会删除为它保存的请求头、环境变量或登录信息。如果是这样，你可能需要重新输入这些信息或重新登录才能恢复访问",
     "remove": "移除",
     "moveTitle": "将 {{name}} 移至 Orca？",
-    "moveMessage": "Orca 会使用此主机 MCP 服务器列表中的新条目或现有条目，并尝试从 {{agents}} 的设置中移除符合条件的副本。从设置文件中移除条目前，Orca 会先备份该文件。",
+    "moveMessage": "Orca 会使用此主机 连接器列表中的新条目或现有条目，并尝试从 {{agents}} 的设置中移除符合条件的副本。从设置文件中移除条目前，Orca 会先备份该文件。",
     "move": "移动",
     "workspacesCount": "{{count}} 个工作区",
     "workspacesAllButCount": "除 {{count}} 个外的全部",

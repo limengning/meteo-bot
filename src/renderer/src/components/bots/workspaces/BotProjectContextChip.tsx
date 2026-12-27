@@ -232,7 +232,7 @@ export function BotProjectContextChip({
               <div className="flex items-center justify-between gap-2 text-2xs">
                 <span className="inline-flex items-center gap-1.5 font-medium text-muted-foreground">
                   <Plug className="size-3 shrink-0" />
-                  <span>{t('bots.panel.contextMcp', 'Project MCP servers')}</span>
+                  <span>{t('bots.panel.contextMcp', 'Project connectors')}</span>
                 </span>
                 <span className="text-foreground">{t('bots.panel.contextEnabled', 'Enabled')}</span>
               </div>

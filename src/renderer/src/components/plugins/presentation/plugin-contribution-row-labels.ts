@@ -59,7 +59,7 @@ export function mcpServerContributionRows(
   servers: readonly { name: string; detail: string }[],
   t: Translate = translate
 ): PluginContribution[] {
-  const label = t('auto.components.settings.PluginDetailSections.mcpServer', 'MCP server')
+  const label = t('auto.components.settings.PluginDetailSections.mcpServer', 'Connector')
   return servers.map((server, index) => ({
     key: `mcpServers:${index}`,
     kind: 'mcpServers',

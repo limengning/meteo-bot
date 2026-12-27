@@ -184,7 +184,7 @@ export function HostScreenHeader({ controller }: { controller: HostScreenControl
       ? [
           {
             id: 'mcp-servers',
-            label: t('hostScreen.hostScreenHeader.mcpServers', 'MCP servers'),
+            label: t('hostScreen.hostScreenHeader.mcpServers', 'Connectors'),
             icon: Server,
             disabled: disconnected,
             closeBeforePress: true,

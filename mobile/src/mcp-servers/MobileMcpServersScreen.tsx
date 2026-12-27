@@ -162,7 +162,7 @@ export function MobileMcpServersScreen() {
 
   const list = (
     <McpPageFrame
-      title={t('mcpServers.title', 'MCP servers')}
+      title={t('mcpServers.title', 'Connectors')}
       subtitle={hostName}
       banner={banner}
       refreshing={refreshing}
@@ -186,7 +186,7 @@ export function MobileMcpServersScreen() {
       ) : provenUnavailable ? (
         <MobileStateView
           icon={Server}
-          title={t('mcpServers.unavailable', 'MCP servers aren’t on {{host}}', { host: hostName })}
+          title={t('mcpServers.unavailable', 'Connectors aren’t on {{host}}', { host: hostName })}
         />
       ) : !online ? (
         connecting ? (
@@ -200,7 +200,7 @@ export function MobileMcpServersScreen() {
       ) : data.listError ? (
         <MobileLoadErrorState error={data.listError} onRetry={() => void data.reread(true)} />
       ) : (
-        <MobileStateView loading title={t('mcpServers.reading', 'Reading MCP servers…')} />
+        <MobileStateView loading title={t('mcpServers.reading', 'Reading connectors…')} />
       )}
     </McpPageFrame>
   )

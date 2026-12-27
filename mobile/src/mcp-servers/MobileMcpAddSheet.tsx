@@ -201,7 +201,7 @@ export function MobileMcpAddSheet(props: {
   return (
     <>
       <SheetHeader
-        title={t('mcpServers.addTitle', 'Add an MCP server')}
+        title={t('mcpServers.addTitle', 'Add a connector')}
         subtitle={props.hostName}
         leadingButton={
           <NavBarButton

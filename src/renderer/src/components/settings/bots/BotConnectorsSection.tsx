@@ -126,7 +126,7 @@ function NoConnectors({ bot, onAdd }: { bot: Bot; onAdd: (() => void) | null }):
       {onAdd ? (
         <Button size="sm" onClick={onAdd}>
           <Plus />
-          {t('settings.bots.addConnector', 'Add a connector')}
+          {t('settings.bots.addConnector', 'Add a channel')}
         </Button>
       ) : null}
     </div>
@@ -230,7 +230,7 @@ export function BotConnectorsSection({
         ) : (
           <section className="flex flex-col gap-0.5" onKeyDown={onKeyDown}>
             <BotConnectorList
-              title={t('settings.bots.connectors', 'Connectors')}
+              title={t('settings.bots.connectors', 'Channels')}
               onAdd={readOnly ? null : open}
               page={page}
               notices={

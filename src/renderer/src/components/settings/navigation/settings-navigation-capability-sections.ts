@@ -66,7 +66,7 @@ export function buildCapabilitySettingsSections(
       ? [
           {
             id: 'mcp-servers',
-            title: t('settings.mcpServers.title', 'MCP servers'),
+            title: t('settings.mcpServers.title', 'Connectors'),
             description: t(
               'settings.mcpServers.description',
               'Servers your agents can use. Changes apply to new sessions.'

@@ -284,7 +284,7 @@ export function useRepoMcpConfigs(repo: Repo) {
       await loadConfigs()
       openConfigFile(target, '.mcp.json')
       toast.success(
-        t('auto.components.settings.McpConfigSection.1f3665e35a', 'MCP config created'),
+        t('auto.components.settings.McpConfigSection.1f3665e35a', 'Connector config created'),
         {
           description: t('auto.components.settings.McpConfigSection.9ee215caf6', '.mcp.json')
         }
@@ -293,7 +293,7 @@ export function useRepoMcpConfigs(repo: Repo) {
       toast.error(
         extractIpcErrorMessage(
           error,
-          t('settings.mcp.createConfigFailed', 'Failed to create MCP config.')
+          t('settings.mcp.createConfigFailed', 'Failed to create connector config.')
         )
       )
     }

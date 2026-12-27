@@ -86,7 +86,7 @@ export function BotConnectorPageRow({
             onClick={() => openBotConnectorPage(null)}
           >
             <ChevronLeft />
-            {t('settings.bots.connectors', 'Connectors')}
+            {t('settings.bots.connectors', 'Channels')}
           </Button>
           <div className="flex items-start gap-3 pt-3 pb-1">
             <span className="shrink-0 *:size-10!">

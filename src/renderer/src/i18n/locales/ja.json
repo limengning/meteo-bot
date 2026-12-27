@@ -76,7 +76,7 @@
       "orchestration": "オーケストレーション",
       "automations": "オートメーション",
       "browserComputerUse": "ブラウザとコンピュータ操作",
-      "skillsMcp": "スキルと MCP",
+      "skillsMcp": "スキルとコネクタ",
       "remoteHosts": "リモートホスト",
       "mobile": "モバイル",
       "integrations": "連携",
@@ -741,7 +741,7 @@
     "followSymlinkedDirectories": "シンボリックリンクされたディレクトリをたどる",
     "followSymlinkedDirectoriesDescription": "クイックオープンにリンク先フォルダーを含め、ファイルエクスプローラーでローカルリンクを展開します。",
     "accounts": {
-      "codexRemoveHome": "Orca は {{host}} 上にあるこのアカウントの Codex フォルダーを、サインイン情報と MCP のログインも含めて削除します。この操作は元に戻せません。このアカウントが選択されている場合、次に起動する Codex はシステムデフォルトを使用します。",
+      "codexRemoveHome": "Orca は {{host}} 上にあるこのアカウントの Codex フォルダーを、サインイン情報と コネクタのログインも含めて削除します。この操作は元に戻せません。このアカウントが選択されている場合、次に起動する Codex はシステムデフォルトを使用します。",
       "claudeRemoveProfile": "Orca は {{host}} 上にあるこのアカウント専用の Claude フォルダーと、そこに保存されたサインイン情報を削除します。システムデフォルトのログインと、それと共有しているチャット履歴は残ります。このアカウントが選択されている場合、次に起動する Claude はシステムデフォルトを使用します。",
       "search": {
         "region": "リージョン",
@@ -810,21 +810,21 @@
       "serverCount_one": "サーバー {{count}} 件",
       "serverCount_other": "サーバー {{count}} 件",
       "claudeWorkspace": "Claude ワークスペース",
-      "inspectConfigsFailed": "MCP の設定を確認できません。",
-      "createConfigFailed": "MCP の設定を作成できませんでした。",
-      "connectSshToInspect": "MCP 設定を確認または追加するには、この SSH リポジトリに接続してください。",
+      "inspectConfigsFailed": "コネクタの設定を確認できません。",
+      "createConfigFailed": "コネクタの設定を作成できませんでした。",
+      "connectSshToInspect": "コネクタ設定を確認または追加するには、この SSH リポジトリに接続してください。",
       "workspacePathUnavailable": "このワークスペースのパスはこのホストから利用できません。",
       "workspacePathMissing": "このワークスペースのパスはディスク上で利用できません。",
       "errors": {
-        "collectionTooLarge": "MCP サーバーのコレクションが検査上限を超えています。",
-        "commandTooLong": "コマンドが MCP 検査のフィールド上限を超えています。",
-        "configTooLarge": "MCP 設定が検査サイズの上限を超えています。",
+        "collectionTooLarge": "コネクタのコレクションが検査上限を超えています。",
+        "commandTooLong": "コマンドが コネクタ検査のフィールド上限を超えています。",
+        "configTooLarge": "コネクタ設定が検査サイズの上限を超えています。",
         "entryNotObject": "サーバーエントリはオブジェクトである必要があります。",
-        "envTooLarge": "環境変数が MCP 検査のフィールド上限を超えています。",
+        "envTooLarge": "環境変数が コネクタ検査のフィールド上限を超えています。",
         "missingCommand": "コマンドがありません。",
         "missingCommandOrUrl": "コマンドまたは URL がありません。",
         "missingUrl": "URL がありません。",
-        "urlTooLong": "URL が MCP 検査のフィールド上限を超えています。"
+        "urlTooLong": "URL が コネクタ検査のフィールド上限を超えています。"
       }
     },
     "general": {
@@ -1372,7 +1372,7 @@
       "memory": "メモリー",
       "useTheirs": "ディスクの内容を使う",
       "keepMine": "自分の内容を残す",
-      "connectors": "コネクター",
+      "connectors": "チャネル",
       "connectorsDescription": "ボットに連絡できる場所です。",
       "noSlackWorkspaces": "Slack ワークスペースはまだありません",
       "comingSoon": "近日公開",
@@ -1406,7 +1406,7 @@
       },
       "noGitHubBots": "GitHub 上のボットはまだありません",
       "whoCanAsk": "{{bot}} に質問できる人",
-      "addConnector": "コネクターを追加",
+      "addConnector": "チャネルを追加",
       "connectorRequests": "リクエスト {{count}} 件",
       "connectorRequests_other": "リクエスト {{count}} 件",
       "memorySource": "{{source}} から",
@@ -1578,10 +1578,10 @@
           "showValue": "値を表示"
         },
         "hostMcpNone": "このホストにはまだありません",
-        "hostMcp": "自分の MCP サーバー",
-        "hostMcpAndMore": "自分の MCP サーバー、{{rest}}",
+        "hostMcp": "自分の コネクタ",
+        "hostMcpAndMore": "自分の コネクタ、{{rest}}",
         "hostMcpOffForAgent": "{{agent}} ではすべてのホストサーバーがオフです",
-        "hostMcpHostDefault": "このホストの MCP サーバーのワークスペース設定を使用します",
+        "hostMcpHostDefault": "このホストの コネクタのワークスペース設定を使用します",
         "hostMcpWorkspaceOnly": "ホストサーバーは特定のワークスペースに限定されています",
         "hostMcpManage": "管理"
       },
@@ -1747,7 +1747,7 @@
       },
       "empty": {
         "copied": "{{host}} から {{count}} 個のサーバーをコピーしました",
-        "title": "{{host}} に MCP サーバーはありません",
+        "title": "{{host}} に コネクタはありません",
         "copyFrom": "{{host}} からコピー",
         "copying": "コピー中…",
         "copyNote": "{{host}} からアドレスとコマンドをコピーします。保存済みのキーとサインイン情報はコピーされません。",
@@ -1771,19 +1771,19 @@
         "added": "{{name}} を追加しました",
         "newSessions": "新規セッションに適用されます",
         "restart_other": "{{count}} 件のセッションを再起動",
-        "staleTerminals_other": "{{count}} 個の Agent ターミナルが古い MCP 設定を使用しています",
-        "staleTerminalsOnHost_other": "{{host}} 上の {{count}} 個の Agent ターミナルが古い MCP 設定を使用しています",
-        "staleTerminalsRestart_other": "Orca の MCP サーバーに再接続するには、再起動してください。",
-        "staleTerminalsRestartManual_other": "Orca の MCP サーバーに再接続するには、手動で再起動してください。",
+        "staleTerminals_other": "{{count}} 個の Agent ターミナルが古い コネクタ設定を使用しています",
+        "staleTerminalsOnHost_other": "{{host}} 上の {{count}} 個の Agent ターミナルが古い コネクタ設定を使用しています",
+        "staleTerminalsRestart_other": "Orca の コネクタに再接続するには、再起動してください。",
+        "staleTerminalsRestartManual_other": "Orca の コネクタに再接続するには、手動で再起動してください。",
         "staleTerminalsRestartSome_other": "{{restartable}} 個はここで再開できます。残りの {{count}} 個は手動で再起動してください。",
         "addedMany": "{{count}} 個のサーバーを追加しました",
         "repoOn": "{{repo}} で {{name}} をオンにしました",
         "repoOff": "{{repo}} で {{name}} をオフにしました",
         "restart_one": "{{count}} 件のセッションを再起動",
-        "staleTerminals_one": "{{count}} 個の Agent ターミナルが古い MCP 設定を使用しています",
-        "staleTerminalsOnHost_one": "{{host}} 上の {{count}} 個の Agent ターミナルが古い MCP 設定を使用しています",
-        "staleTerminalsRestart_one": "Orca の MCP サーバーに再接続するには再起動してください。",
-        "staleTerminalsRestartManual_one": "Orca の MCP サーバーに再接続するには手動で再起動してください。",
+        "staleTerminals_one": "{{count}} 個の Agent ターミナルが古い コネクタ設定を使用しています",
+        "staleTerminalsOnHost_one": "{{host}} 上の {{count}} 個の Agent ターミナルが古い コネクタ設定を使用しています",
+        "staleTerminalsRestart_one": "Orca の コネクタに再接続するには再起動してください。",
+        "staleTerminalsRestartManual_one": "Orca の コネクタに再接続するには手動で再起動してください。",
         "staleTerminalsRestartSome_one": "{{restartable}} 件はここで再開できます。もう 1 件は手動で再起動してください。",
         "someOn_one": "{{count}} 個の Agent で {{name}} をオンにしました",
         "someOn_other": "{{count}} 個の Agent で {{name}} をオンにしました",
@@ -1795,8 +1795,8 @@
         "newSessionsAllBusy_other": "新規セッションに適用されます。実行中の {{count}} 件のセッションはまだ処理中です。",
         "newSessionsSomeBusy_one": "新規セッションに適用されます。{{count}} 件はまだ処理中です。",
         "newSessionsSomeBusy_other": "新規セッションに適用されます。{{count}} 件はまだ処理中です。",
-        "staleTerminalsAllBusy_one": "実行中の {{count}} 件のセッションはまだ処理中です。Orca の MCP サーバーに再接続するには、待機状態になってから再起動してください。",
-        "staleTerminalsAllBusy_other": "実行中の {{count}} 件のセッションはまだ処理中です。Orca の MCP サーバーに再接続するには、待機状態になってから再起動してください。",
+        "staleTerminalsAllBusy_one": "実行中の {{count}} 件のセッションはまだ処理中です。Orca の コネクタに再接続するには、待機状態になってから再起動してください。",
+        "staleTerminalsAllBusy_other": "実行中の {{count}} 件のセッションはまだ処理中です。Orca の コネクタに再接続するには、待機状態になってから再起動してください。",
         "staleTerminalsRestartSomeAndBusy_one": "待機中の {{restartable}} 件はここで再開できます。{{busy}} 件はまだ処理中で、1 件は手動で再起動する必要があります。",
         "staleTerminalsRestartSomeAndBusy_other": "待機中の {{restartable}} 件はここで再開できます。{{busy}} 件はまだ処理中で、{{count}} 件は手動で再起動する必要があります。",
         "staleTerminalsRestartIdleBusy_one": "待機中の {{restartable}} 件はここで再開できます。{{count}} 件はまだ処理中です。",
@@ -1810,8 +1810,8 @@
         "restartIdle_other": "待機中の {{count}} 件のセッションを再起動"
       },
       "fileAgent": {
-        "terminalsWait": "{{agent}} のターミナルでは利用できません。Orca に MCP ファイルの編集許可が必要です",
-        "title": "{{agent}} の MCP ファイルの編集を Orca に許可しますか？",
+        "terminalsWait": "{{agent}} のターミナルでは利用できません。Orca に コネクタ設定ファイルの編集許可が必要です",
+        "title": "{{agent}} の コネクタ設定ファイルの編集を Orca に許可しますか？",
         "line": "Orca は {{agent}} の設定（{{file}}）でサーバーを管理します。自分で追加した項目は維持されます。",
         "allow": "許可"
       },
@@ -1860,7 +1860,7 @@
       "signInActions": "サインインの操作",
       "signInAgain": "もう一度サインイン",
       "signOut": "サインアウト",
-      "loading": "MCP サーバーを読み込み中…",
+      "loading": "コネクタを読み込み中…",
       "remove": {
         "title": "{{name}} を削除しますか？",
         "line": "{{host}} の新規セッションでは使用できなくなります。保存された値とサインイン情報は削除されます。",
@@ -1902,7 +1902,7 @@
         "caption": "サーバー"
       },
       "add": {
-        "title": "MCP サーバーを追加"
+        "title": "コネクタを追加"
       },
       "catalogLine": {
         "github": "Issue、PR、コード検索",
@@ -1919,8 +1919,8 @@
       },
       "yours": "自分のサーバー",
       "fromPlugins": "プラグインから",
-      "unsupported": "{{host}} では MCP サーバーを利用できません。",
-      "title": "MCP サーバー",
+      "unsupported": "{{host}} では コネクタを利用できません。",
+      "title": "コネクタ",
       "description": "Agent が使用できるサーバーです。変更は新規セッションに適用されます。",
       "retry": "再試行",
       "repo": {
@@ -1938,8 +1938,8 @@
       "unreadableOnHost": "保存されたサインイン情報またはキーを {{host}} で開けません",
       "checkingConnection": "接続を確認中…",
       "checkConnection": "接続を確認",
-      "serverFallbackTitle": "MCP サーバー",
-      "backToList": "MCP サーバーに戻る",
+      "serverFallbackTitle": "コネクタ",
+      "backToList": "コネクタに戻る",
       "openServer": "{{name}} を開く",
       "signInStarting": "サインインを開始しています…",
       "signInChecking": "{{app}} を確認中…",
@@ -1950,7 +1950,7 @@
         "files": "このフォルダーのファイルから"
       },
       "search": {
-        "mcp": "mcp",
+        "mcp": "コネクタ",
         "protocol": "モデルコンテキストプロトコル",
         "tools": "ツール",
         "servers": "サーバー"
@@ -2298,7 +2298,7 @@
         "worktrees": "ワークツリーとファイル",
         "hosts": "ホストとランタイム",
         "agents": "Agent の信頼とブラウザ",
-        "mcp": "MCP サーバー",
+        "mcp": "コネクタ",
         "sourceControl": "ソース管理と GitHub",
         "memberCount_one": "{{count}} 件のメンバー",
         "memberCount_other": "{{count}} 件のメンバー",
@@ -2308,10 +2308,10 @@
         "none": "なし",
         "generalDesc": "表示名、アイコン、Jira プロジェクト、サイドバーの表示設定",
         "contextGroup": "プロジェクトコンテキスト",
-        "contextGroupDesc": "ワークスペース、ボット、サンドボックスに提供するコード、シークレット、MCP サーバー、セットアップフック。",
+        "contextGroupDesc": "ワークスペース、ボット、サンドボックスに提供するコード、シークレット、コネクタ、セットアップフック。",
         "membersDesc": "このプロジェクトに含まれる Git リポジトリと非 Git フォルダー",
         "secretsDesc": "宣言されたシークレット名とホストローカルの保管庫バインディング",
-        "mcpDesc": "グローバル MCP サーバーを継承し、このプロジェクト用の上書きを切り替え",
+        "mcpDesc": "グローバル コネクタを継承し、このプロジェクト用の上書きを切り替え",
         "hooksDesc": "セットアップ・アーカイブスクリプト、orca.yaml、ワークスペースのクリーンアップ",
         "workspaceHostsGroup": "ワークスペースとホスト",
         "workspaceHostsGroupDesc": "ホスト固有のチェックアウト、ワークツリーのデフォルト、ローカル設定。",
@@ -2328,7 +2328,7 @@
         "defaultsDesc": "新しいワークツリーのデフォルトブランチ、ディレクトリ、表示設定。"
       },
       "search": {
-        "connector": "コネクター",
+        "connector": "チャネル",
         "secretsManager": "シークレットマネージャー",
         "variables": "変数",
         "multiRepo": "マルチリポジトリ",
@@ -6744,7 +6744,7 @@
               "plan": "プラン"
             },
             "zcode": {
-              "mcp": "MCP"
+              "mcp": "コネクタ"
             },
             "claude": {
               "waiting": {
@@ -7379,6 +7379,16 @@
         }
       },
       "skills": {
+        "market": {
+          "title": "Skill marketplace",
+          "search": "Search skills",
+          "install": "Install",
+          "installing": "Installing…",
+          "empty": "No skills found",
+          "loadFailed": "Failed to load the marketplace.",
+          "installFailed": "Install failed",
+          "installSuccess": "Installed"
+        },
         "SkillsPage": {
           "cb142070b4": "更新",
           "a68dee6a32": "スキルを検索",
@@ -10341,17 +10351,17 @@
         },
         "McpConfigSection": {
           "4d16a0d9ac": "確認済み",
-          "b900cd6282": "MCP 構成が見つかりません。このリポジトリで独自の MCP サーバーを定義する場合は、空のワークスペース構成を追加してください。",
-          "f34c152dc0": "MCP 構成を更新する",
+          "b900cd6282": "コネクタ構成が見つかりません。このリポジトリで独自の コネクタを定義する場合は、空のワークスペース構成を追加してください。",
+          "f34c152dc0": "コネクタ構成を更新する",
           "6bac9ddfc6": "SSH リポジトリは、リモートファイルシステムを通じて読み取られます。スターター構成の作成は、ワークスペースのルート構成に限定されます。",
-          "96f5609b04": "Agent がこのプロジェクトでの作業中に使用できる MCP サーバー定義を確認します。",
+          "96f5609b04": "Agent がこのプロジェクトでの作業中に使用できる コネクタ定義を確認します。",
           "9ee215caf6": ".mcp.json",
-          "1f3665e35a": "MCP 構成が作成されました",
-          "82436439eb": "MCP 構成の追加",
+          "1f3665e35a": "コネクタ構成が作成されました",
+          "82436439eb": "コネクタ構成の追加",
           "0a5c1ead54": "空の構成を作成する",
           "detectedServers_one": "{{detected}} 件検出 · サーバー {{count}} 件",
           "detectedServers_other": "{{detected}} 件検出 · サーバー {{count}} 件",
-          "283bebb198": "MCP 構成"
+          "283bebb198": "コネクタ構成"
         },
         "MobileEmulatorAgentControlRow": {
           "8af7a8bc38": "コマンドは、現在のワークツリーのアクティブなエミュレータをターゲットとします。座標は 0..1 で正規化されます。",
@@ -12876,7 +12886,7 @@
             "e760e3fae7": ".mcp.json",
             "16dc7a4637": "モデルコンテキストプロトコル",
             "343f0a508c": "mcp",
-            "3c31801626": "プロジェクトレベルの MCP サーバー構成ファイルを検査します。",
+            "3c31801626": "プロジェクトレベルの コネクタ構成ファイルを検査します。",
             "84da7fa2d7": "ノードモジュール",
             "0a3a582794": "環境",
             "3c180a251c": "リンク",
@@ -12963,7 +12973,7 @@
             "ea22e2187e": "ワークツリー共有パス",
             "aced2fc1be": "カスタム GitHub Issue コマンド",
             "7a89e2dc09": "プロジェクトのランタイム",
-            "b1b5a4139d": "MCP 構成",
+            "b1b5a4139d": "コネクタ構成",
             "7f380f89ea": "表示名",
             "88d466b2e3": "デフォルトのワークツリーベース",
             "1617bc353d": "アーカイブスクリプト",
@@ -14079,7 +14089,7 @@
         "PluginConsentDialog": {
           "reconsent": "承認後に変更されました",
           "instructionalWarning": "コマンドがあなたや Agent の代わりに動作できます",
-          "mcpServersWarning": "このプラグインの MCP サーバーを Agent に提供します。MCP サーバーはプログラムを起動し、Agent の代わりに操作を行えます",
+          "mcpServersWarning": "このプラグインの コネクタを Agent に提供します。コネクタはプログラムを起動し、Agent の代わりに操作を行えます",
           "declarativeWarning": "コンテンツのみ。コードは実行されません。",
           "enable": "プラグインを有効にする",
           "capability": {
@@ -14778,7 +14788,7 @@
           "window": {
             "session": "5時間",
             "weekly": "週間",
-            "mcp": "月間 MCP"
+            "mcp": "月間コネクタ"
           },
           "resetIn": " — {{value0}} 後にリセット",
           "keySaved": "GLM コーディングプラン API キーが保存されました。",
@@ -15428,7 +15438,7 @@
           "retry": "再試行",
           "noAccessReach": "自身のファイル以外にはアクセスしません",
           "customEditor": "エディター",
-          "mcpServer": "MCP サーバー"
+          "mcpServer": "コネクタ"
         },
         "PluginManagerRows": {
           "requiredByTeam": "チームが必須に指定",
@@ -15509,7 +15519,7 @@
           "needApproval": "承認が必要",
           "readyToUpdate": "更新の準備完了",
           "movedRepository": "別のリポジトリから提供されます",
-          "newMcpServers": "MCP サーバー",
+          "newMcpServers": "コネクタ",
           "readsRawBytes": "画像などの非テキストファイルの読み取り・変更が可能になります",
           "changesContentKind": "開くファイルの処理方法が変更されます"
         },
@@ -15660,7 +15670,7 @@
           "addsVmRecipes": "VM レシピを追加します",
           "opensAndEditsFiles": "ファイルを開いて編集します",
           "runsPluginCode": "プラグインのコードを実行します",
-          "addsMcpServers": "MCP サーバーを追加します"
+          "addsMcpServers": "コネクタを追加します"
         },
         "pluginTryAction": {
           "incompleteLanguage": "この言語パックは未完成の部分が多いため、切り替えられません。"
@@ -22242,13 +22252,13 @@
         "modelNotSelected": "{{agent}} のモデルが選択されていません。モデルの選択と {{agent}} へのサインインを確認してから再送信してください。",
         "pluginInputRequired": "{{agent}} は「{{plugin}}」プラグインがターミナルペインで入力を待っているため停止しました。チャットセッションでプラグインを無効にするか、{{agent}} のターミナルでタスクを実行してください。",
         "claudeBackgroundSessionOwned": "この会話はすでに Claude のバックグラウンドセッションで実行中です。ここで続けるには、`claude agents` でそのセッションを見つけて停止してください。停止すると作業は中断されます。",
-        "mcpServerFailed": "MCP サーバー「{{server}}」に接続できませんでした。再接続するか削除してください。",
+        "mcpServerFailed": "コネクタ「{{server}}」に接続できませんでした。再接続するか削除してください。",
         "codexSystemHomeMissing": "このチャットを開始しようとしたときに Codex の「システムのデフォルト」フォルダーが見つかりませんでした。このチャットを実行しているコンピューターで、同じ HOME を持つターミナルを開き、対応している同じ Codex インストールで `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server` を実行してください。Codex が ~/.codex を作成したら、そのコマンドを停止してチャットを再試行してください。",
         "autoPermissionUnavailable": "このコンピュータまたはアカウントでは、{{agent}} は「代わりに承認」を提供していません。別の権限を選択してから、メッセージをもう一度送信してください。",
         "conversationOpenElsewhere": "別の Codex ウィンドウ、ターミナル、またはチャットでこの会話が開かれています。そちらを閉じてから、もう一度お試しください。",
         "conversationHeldByOrcaServer": "Orca 自身の Codex サーバーでこの会話がまだ開かれています。他の Codex チャットを閉じて 2 分ほど待ってから、もう一度お試しください。",
         "sessionBackendChanged": "Antigravity のサインイン状態が変わったため、このチャットは以前のメッセージを含む新しい会話で続行します。",
-        "sessionReplacedForMcpServers": "保存された会話の MCP サーバー設定が古くなっている可能性があるため、このチャットは以前のメッセージを引き継いで新しい会話で続行します。",
+        "sessionReplacedForMcpServers": "保存された会話の コネクタ設定が古くなっている可能性があるため、このチャットは以前のメッセージを引き継いで新しい会話で続行します。",
         "sessionRestoredWithHistory": "{{agent}} は以前のセッションを再開できなかったため、このチャットは以前のメッセージを含む新しい会話で続行します。",
         "agentSwitchUnavailable": "このチャットを実行しているコンピュータでは {{targetAgent}} を利用できないため、引き続き {{agent}} を使用します。そのコンピュータに {{targetAgent}} をインストールするか、別の Agent を選んでください。",
         "agentSwitchNoAccount": "ここでは {{targetAgent}} にサインインしていないため、切り替えられませんでした。{{targetAgent}} にサインインしてから、このメッセージを再送信してください。このチャットでは引き続き {{agent}} を使用します。",
@@ -22648,7 +22658,7 @@
         "stopping": "停止中…",
         "waitingFor": "{{agent}} の応答を待っています…",
         "sendingTo": "{{agent}} に送信しています…",
-        "startingWithMcpServers": "{{agent}} を起動中（MCP サーバー: {{servers}}）…",
+        "startingWithMcpServers": "{{agent}} を起動中（コネクタ: {{servers}}）…",
         "queueAfterStop": "停止後に実行するメッセージをキューに追加",
         "sendAfterStop": "停止後に実行するメッセージを送信",
         "thinking": "思考中",
@@ -23179,9 +23189,9 @@
           "systemPrompt": "システムプロンプト",
           "systemTools": "システムツール",
           "deferredSystemTools": "システムツール（必要時）",
-          "mcpTools": "MCP ツール",
-          "deferredMcpTools": "MCP ツール（必要時）",
-          "mcpInstructions": "MCP の指示",
+          "mcpTools": "コネクタツール",
+          "deferredMcpTools": "コネクタツール（必要時）",
+          "mcpInstructions": "コネクタの指示",
           "customAgents": "カスタム Agent",
           "memoryFiles": "メモリーファイル",
           "skills": "スキル",
@@ -23444,7 +23454,7 @@
         "statusline": "ステータスラインを設定",
         "theme": "シンタックスハイライトのテーマを選択",
         "pets": "ターミナルのペットを選択または非表示",
-        "mcp": "設定済みの MCP ツールを一覧表示",
+        "mcp": "設定済みの コネクタツールを一覧表示",
         "plugins": "プラグインを参照",
         "logout": "Codex からログアウト",
         "exit": "Codex を終了",
@@ -23464,11 +23474,11 @@
         "settings": "ターミナルで設定を開く",
         "extensions": "ターミナルで拡張機能ダッシュボードを開く",
         "hotkeys": "ターミナルでキーボードショートカットを表示",
-        "mcpManage": "MCP サーバーを管理",
+        "mcpManage": "コネクタを管理",
         "agentsTerminal": "ターミナルで Agent を選択",
         "sessionsTerminal": "ターミナルでセッションを切り替え",
         "skillsTerminal": "ターミナルでスキルを参照",
-        "mcpsTerminal": "ターミナルで MCP サーバーを管理",
+        "mcpsTerminal": "ターミナルで コネクタを管理",
         "connectTerminal": "ターミナルでプロバイダーを接続",
         "statusTerminal": "ターミナルでステータスを表示",
         "themesTerminal": "ターミナルでテーマを選択",
@@ -24320,8 +24330,8 @@
           "unfinished": "サインインはまだ完了していません。開いたページで完了させてから「完了」を押してください。",
           "pastePlaceholder": "http://localhost:…"
         },
-        "manage": "MCP サーバーを管理",
-        "title": "MCP サーバー",
+        "manage": "コネクタを管理",
+        "title": "コネクタ",
         "close": "閉じる",
         "loading": "読み込み中…",
         "notRunning": "次のメッセージ送信時に接続",
@@ -28627,7 +28637,7 @@
     },
     "codexSharedSettingsNotice": {
       "title": "Orca の Codex は ~/.codex を使用するようになりました",
-      "description": "Codex から、フォルダーの信頼やコマンドの承認を再度求められる場合があります。Orca にのみ追加した MCP サーバーは、もう一度追加してください。",
+      "description": "Codex から、フォルダーの信頼やコマンドの承認を再度求められる場合があります。Orca にのみ追加した コネクタは、もう一度追加してください。",
       "dismiss": "閉じる"
     },
     "codexSharedServerBanner": {
@@ -30988,7 +30998,7 @@
     "eventsWontFire": "スケジュールでのみ実行されます: {{connectors}} コネクターが必要です",
     "webhooksOff": "実行されません: Orca Cloud はまだ Webhook に対応していません",
     "webhooksOffScheduled": "スケジュールでのみ実行されます: Orca Cloud はまだ Webhook に対応していません",
-    "openConnectors": "コネクターを開く",
+    "openConnectors": "チャネルを開く",
     "hostUnreachable": "{{host}} に接続できませんでした。復旧したらもう一度お試しください。",
     "once": "1 回のみ",
     "externalManagers": {
@@ -31658,7 +31668,7 @@
       "addOrg": "組織を追加",
       "addWorkspace": "ワークスペースを追加",
       "finishInBrowser": "ブラウザで完了してください",
-      "tab": "コネクター",
+      "tab": "チャネル",
       "emptyNote": "Slack、GitHub、Linear で {{name}} に連絡できます。Google など、ボットが使うアプリを接続してください。",
       "add": "追加",
       "needYou_other": "要対応 {{count}} 件",
@@ -31666,7 +31676,7 @@
       "addAnotherServer": "別のサーバーを追加",
       "telegram": "Telegram のグループ、フォーラムトピック、ダイレクトメッセージからボットとチャットできます。",
       "lark": "Feishu または Lark のグループやダイレクトメッセージからボットとチャットできます。",
-      "title": "コネクター"
+      "title": "チャネル"
     },
     "files": {
       "tab": "ファイル"
@@ -32907,12 +32917,12 @@
       },
       "custom": {
         "title": "URL でアプリを追加",
-        "line": "{{bot}} に使わせる任意の MCP サーバー",
+        "line": "{{bot}} に使わせる任意の コネクタ",
         "failedLine": "{{app}} は {{bot}} に追加されていますが、サインインされていません。もう一度お試しいただくか、設定 › ツールから削除してください。",
         "done": "{{app}} を {{bot}} に追加しました",
         "doneLine": "{{bot}} は次のターンからそのツールを使えます。",
         "name": "カスタム",
-        "rowLine": "任意の MCP サーバー"
+        "rowLine": "任意の コネクタ"
       },
       "couldNotSignIn": "{{app}} にサインインできませんでした",
       "done": "完了",
@@ -33398,7 +33408,7 @@
       "contextSkills": "プロジェクトスキル",
       "contextSkillsLinked": "リンク済み",
       "contextInstructions": "指示",
-      "contextMcp": "プロジェクト MCP サーバー",
+      "contextMcp": "プロジェクト コネクタ",
       "contextEnabled": "有効",
       "manageInBotSettings": "ボット設定で管理",
       "openProjectSettings": "プロジェクト設定を開く",
@@ -34076,11 +34086,11 @@
       "workspacesNone": "Agent が開いているワークスペースはありません",
       "workspacesOne": "ワークスペース: Agent が開いているもの 1 件",
       "workspacesMany": "ワークスペース: Agent が開いているもの {{count}} 件",
-      "toolsReading": "ツール: MCP サーバー…",
-      "toolsDone": "MCP サーバーを確認しました",
-      "toolsNone": "MCP サーバーはまだありません",
-      "toolsOne": "MCP サーバー 1 件: {{names}}",
-      "toolsMany": "MCP サーバー {{count}} 件: {{names}}",
+      "toolsReading": "ツール: コネクタ…",
+      "toolsDone": "コネクタを確認しました",
+      "toolsNone": "コネクタはまだありません",
+      "toolsOne": "コネクタ 1 件: {{names}}",
+      "toolsMany": "コネクタ {{count}} 件: {{names}}",
       "retryFailed": "再試行できませんでした。少し待ってからお試しください。",
       "failed": "設定を完了できませんでした",
       "tryAgain": "再試行",

@@ -259,7 +259,7 @@ export function MobileBotGitHubPage(props: {
       <SheetHeader
         title={BOT_CONNECTOR_NAMES.github}
         subtitle={installation?.accountLogin}
-        onBack={{ label: t('bots.connectors.back', 'Back to Connectors'), onPress: props.onBack }}
+        onBack={{ label: t('bots.connectors.back', 'Back to Channels'), onPress: props.onBack }}
         trailingButtons={
           menu.length + accountMenu.length > 0 ? (
             <NavBarButton

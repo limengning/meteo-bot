@@ -1705,11 +1705,11 @@
         "plugin": "Plugin",
         "session": "Sessão"
       },
-      "title": "Servidores MCP",
-      "notRunning": "Os servidores MCP se conectam quando você envia sua próxima mensagem.",
-      "readFailed": "Não foi possível carregar os servidores MCP.",
+      "title": "Conectores",
+      "notRunning": "Os conectores se conectam quando você envia sua próxima mensagem.",
+      "readFailed": "Não foi possível carregar os conectores.",
       "retry": "Tentar novamente",
-      "empty": "Não há servidores MCP configurados para este chat.",
+      "empty": "Não há conectores configurados para este chat.",
       "unreported": "{{agent}} não informa o status da conexão.",
       "signIn": "Entrar",
       "reconnect": "Reconectar",
@@ -1733,9 +1733,9 @@
         "needsAuth_many": "{{count}} precisam de login"
       },
       "pasteHint": "Quando o navegador chegar a uma página que não carrega, copie o endereço e cole aqui.",
-      "manage": "Gerenciar servidores MCP",
+      "manage": "Gerenciar conectores",
       "stillFailing": "Continua falhando após reconectar.",
-      "needsNewerOrca": "Atualize o Orca em {{host}} para gerenciar os servidores MCP aqui.",
+      "needsNewerOrca": "Atualize o Orca em {{host}} para gerenciar os conectores aqui.",
       "pasteHintCopyLink": "Não foi possível abrir o navegador automaticamente. Toque em “Copiar link”, abra-o no navegador e cole o endereço final aqui."
     },
     "lookAroundOff": {
@@ -2529,7 +2529,7 @@
       "slashCommandDescriptions": {
         "newChat": "Iniciar um novo chat",
         "compactContext": "Compactar o contexto da conversa",
-        "mcpManage": "Gerenciar servidores MCP",
+        "mcpManage": "Gerenciar conectores",
         "model": "Escolher o modelo",
         "effort": "Escolher o esforço de raciocínio",
         "planSwitch": "Mudar para o modo Plan",
@@ -3643,7 +3643,7 @@
       "tasks": "Tarefas",
       "automations": "Automações",
       "sharedLinks": "Links compartilhados",
-      "mcpServers": "Servidores MCP",
+      "mcpServers": "Conectores",
       "moreActions": "Mais ações"
     },
     "deleteConfirm": {
@@ -3813,7 +3813,7 @@
       "terminal": "Terminal",
       "workspace": "Espaço de Trabalho",
       "automations": "Automações",
-      "mcpServers": "Servidores MCP",
+      "mcpServers": "Conectores",
       "editComputer": "Editar host"
     }
   },
@@ -4533,7 +4533,7 @@
       "notSignedIn": "{{agent}} não está conectado à conta.",
       "previousExitUnverifiable": "Não foi possível parar a instância anterior de {{agent}}.",
       "sessionBackendChanged": "O login do Antigravity agora é diferente, então este chat continua em uma nova conversa que inclui as mensagens anteriores.",
-      "sessionReplacedForMcpServers": "A configuração dos servidores MCP da conversa salva pode estar desatualizada, por isso este chat continua em uma nova conversa com as mensagens anteriores.",
+      "sessionReplacedForMcpServers": "A configuração dos conectores da conversa salva pode estar desatualizada, por isso este chat continua em uma nova conversa com as mensagens anteriores.",
       "sessionRestoredWithHistory": "{{agent}} não conseguiu reabrir a sessão anterior, então este chat continua em uma nova conversa que inclui as mensagens anteriores.",
       "providerExitedAnswer": "{{agent}} parou, por isso sua resposta não foi enviada. Envie uma mensagem para continuar.",
       "providerExitedRejection": "{{agent}} parou antes de esta mensagem ser enviada.",
@@ -4591,7 +4591,7 @@
       "agentSwitchNoAccount": "Não foi possível trocar para {{targetAgent}}: ele não está conectado aqui. Entre em {{targetAgent}} e envie esta mensagem novamente. Este chat continua com {{agent}}.",
       "agentSwitchDropsApprovals": "{{targetAgent}} não pode pedir aprovação antes de agir, então este chat continua com {{agent}} enquanto ele solicita aprovação.",
       "agentSwitchFailed": "Não foi possível trocar de agente, então este chat continua com {{agent}}.",
-      "mcpServerFailed": "O servidor MCP {{server}} falhou ao conectar. Reconecte-o ou remova-o.",
+      "mcpServerFailed": "O conector {{server}} falhou ao conectar. Reconecte-o ou remova-o.",
       "codexSystemHomeMissing": "A pasta padrão do sistema do Codex estava ausente quando este chat tentou iniciar. No computador que executa este chat, use um terminal com o mesmo HOME deste chat e execute `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server` com a mesma instalação compatível do Codex. Quando o Codex tiver criado ~/.codex, pare esse comando e tente o chat novamente.",
       "conversationOpenElsewhere": "Outra janela, terminal ou chat do Codex está com esta conversa aberta. Feche-a lá e tente novamente.",
       "permissionCheckUnavailable": "{{agent}} não conseguiu verificar as permissões de ferramentas. Algumas ações não foram executadas. Você pode continuar neste chat.",
@@ -5546,8 +5546,8 @@
         "updateNeeded": "Atualização necessária",
         "waiting": "Aguardando instalação"
       },
-      "addConnector": "Adicionar um conector",
-      "connectors": "Conectores",
+      "addConnector": "Adicionar um canal",
+      "connectors": "Canais",
       "retry": "Tentar novamente",
       "memoryHistory": {
         "today": "Hoje",
@@ -9102,11 +9102,11 @@
       "workspacesNone": "Nenhum espaço de trabalho com um agente aberto",
       "workspacesOne": "Espaços de trabalho: 1 com um agente aberto",
       "workspacesMany": "Espaços de trabalho: {{count}} com um agente aberto",
-      "toolsReading": "Suas ferramentas: servidores MCP…",
-      "toolsDone": "Analisei seus servidores MCP",
-      "toolsNone": "Ainda não há servidores MCP",
-      "toolsOne": "1 servidor MCP: {{names}}",
-      "toolsMany": "{{count}} servidores MCP: {{names}}"
+      "toolsReading": "Suas ferramentas: conectores…",
+      "toolsDone": "Analisei seus conectores",
+      "toolsNone": "Ainda não há conectores",
+      "toolsOne": "1 conector: {{names}}",
+      "toolsMany": "{{count}} conectores: {{names}}"
     },
     "accessRequest": {
       "review": "Revisão"
@@ -9273,7 +9273,7 @@
       "emptyArgument": "Vazio",
       "valueNew": "Novo valor",
       "valueSaved": "Salvo",
-      "hostMcpServers": "Seus servidores MCP",
+      "hostMcpServers": "Seus conectores",
       "signInNeedsNewerOrca": "Entrar em apps requer uma versão mais recente.",
       "lostLogin": "O login ou a chave salvos estão ausentes"
     },
@@ -9645,7 +9645,7 @@
       "search": "Buscar apps",
       "onBot": "Em {{bot}}",
       "noMatch": "Nenhum app corresponde a “{{query}}”.",
-      "connectors": "Conectores",
+      "connectors": "Canais",
       "composio": {
         "connectTitle": "Conectar Composio",
         "once": "Uma vez, para todos os seus bots",
@@ -10068,7 +10068,7 @@
       "needsSignIn": "Login necessário"
     },
     "connectors": {
-      "back": "Voltar para Conectores",
+      "back": "Voltar para Canais",
       "addOrg": "Adicionar organização",
       "addWorkspace": "Adicionar workspace",
       "addAnotherWorkspace": "Adicionar outro workspace",
@@ -10519,7 +10519,7 @@
     "filter": "Filtro",
     "allApps": "Todos os apps",
     "added": "Adicionado",
-    "addTitle": "Adicionar um servidor MCP",
+    "addTitle": "Adicionar um conector",
     "customServer": "Servidor personalizado",
     "customServerLine": "URL, comando ou configuração colada",
     "noMatch": "Nenhum app corresponde a “{{query}}”.",
@@ -10593,9 +10593,9 @@
     "url": "URL",
     "command": "Comando",
     "arguments": "Argumentos",
-    "title": "Servidores MCP",
-    "reading": "Lendo servidores MCP…",
-    "unavailable": "Os servidores MCP não estão disponíveis em {{host}}",
+    "title": "Conectores",
+    "reading": "Lendo conectores…",
+    "unavailable": "Os conectores não estão disponíveis em {{host}}",
     "signedInTo": "Conectado ao {{app}}",
     "allWorkspaces": "Todos os espaços de trabalho",
     "includingLater": "Incluindo os adicionados depois",
@@ -10610,14 +10610,14 @@
     "restartAction": "Reiniciar",
     "restarted": "Sessões reiniciadas: {{count}}",
     "agentFileTitle": "Ativar {{server}} para {{agent}}?",
-    "agentFileMessage": "O Orca vai manter seus servidores MCP no arquivo de configurações do {{agent}} ({{file}}). Suas próprias entradas continuam como estão.",
-    "agentFilesMessage": "O Orca vai manter seus servidores MCP nos arquivos de configurações deles. Suas próprias entradas continuam como estão.",
+    "agentFileMessage": "O Orca vai manter seus conectores no arquivo de configurações do {{agent}} ({{file}}). Suas próprias entradas continuam como estão.",
+    "agentFilesMessage": "O Orca vai manter seus conectores nos arquivos de configurações deles. Suas próprias entradas continuam como estão.",
     "allow": "Permitir",
     "removeTitle": "Remover {{name}}?",
     "removeMessageSavedData": "As sessões que o usam podem perder o acesso agora. Isso pode excluir cabeçalhos, variáveis de ambiente ou login salvos dele. Nesse caso, talvez seja preciso inseri-los novamente ou entrar de novo para recuperar esse acesso.",
     "remove": "Remover",
     "moveTitle": "Mover {{name}} para o Orca?",
-    "moveMessage": "O Orca usa uma entrada nova ou existente na lista de servidores MCP deste host. Ele tenta remover as cópias elegíveis das configurações de {{agents}}. Antes de remover entradas de um arquivo de configurações, o Orca faz backup desse arquivo.",
+    "moveMessage": "O Orca usa uma entrada nova ou existente na lista de conectores deste host. Ele tenta remover as cópias elegíveis das configurações de {{agents}}. Antes de remover entradas de um arquivo de configurações, o Orca faz backup desse arquivo.",
     "move": "Mover",
     "workspacesCount": "{{count}} espaços de trabalho",
     "workspacesAllButCount": "Todos, exceto {{count}}",

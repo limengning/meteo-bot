@@ -74,7 +74,7 @@ function HostServerNames({
   } else if (names === null) {
     text = t(
       'settings.bots.tools.hostMcpHostDefault',
-      'Uses this host’s MCP server workspace settings'
+      'Uses this host’s connector workspace settings'
     )
   } else if (names.length > 0) {
     text = names.join(', ')
@@ -104,7 +104,7 @@ export function BotHostMcpServersRow({
   const t = useTranslate()
   const target = useStableMcpTarget(botTarget(bot))
   const [saving, setSaving] = useState(false)
-  const title = t('settings.bots.tools.hostMcp', 'Your MCP servers')
+  const title = t('settings.bots.tools.hostMcp', 'Your connectors')
   const set = (next: boolean): void => {
     setSaving(true)
     void callBotRpc(bot, 'bots.tools.setHostMcpServers', { botId: bot.id, enabled: next })

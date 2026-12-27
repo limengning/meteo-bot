@@ -231,7 +231,7 @@ export function useCustomApps(webhooks: 'off' | 'available' | 'added'): CustomAp
     {
       id: 'url',
       name: t('bots.apps.addByUrl', 'Add by URL'),
-      line: t('bots.apps.custom.rowLine', 'Any MCP server'),
+      line: t('bots.apps.custom.rowLine', 'Any connector'),
       added: false
     },
     ...(webhooks === 'off'

@@ -66,11 +66,11 @@ export function renderMcpServersSettingsSection(
   return (
     <SettingsSection
       id="mcp-servers"
-      title={unavailablePage?.title ?? t('settings.mcpServers.title', 'MCP servers')}
+      title={unavailablePage?.title ?? t('settings.mcpServers.title', 'Connectors')}
       back={
         unavailablePage
           ? {
-              label: t('settings.mcpServers.backToList', 'Back to MCP servers'),
+              label: t('settings.mcpServers.backToList', 'Back to connectors'),
               onBack: () => model.setMcpServerSubPage(null)
             }
           : undefined

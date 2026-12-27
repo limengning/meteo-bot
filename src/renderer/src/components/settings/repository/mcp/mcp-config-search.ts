@@ -10,10 +10,10 @@ export function getRepositoryMcpConfigSearchEntries(
 ): SettingsSearchEntry[] {
   return [
     {
-      title: t('auto.components.settings.repository.search.b1b5a4139d', 'MCP configs'),
+      title: t('auto.components.settings.repository.search.b1b5a4139d', 'Connector configs'),
       description: t(
         'auto.components.settings.repository.search.3c31801626',
-        'Inspect project-level MCP server config files.'
+        'Inspect project-level connector config files.'
       ),
       keywords: searchKeywords(
         [

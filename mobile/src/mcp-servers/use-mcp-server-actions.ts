@@ -151,12 +151,12 @@ export function useMcpServerActions(args: {
         message: one
           ? t(
               'mcpServers.agentFileMessage',
-              'Orca will keep your MCP servers in {{agent}}’s settings file ({{file}}). Your own entries stay as they are.',
+              'Orca will keep your connectors in {{agent}}’s settings file ({{file}}). Your own entries stay as they are.',
               { agent: names[0], file: MCP_AGENT_FILES[asking[0]] }
             )
           : t(
               'mcpServers.agentFilesMessage',
-              'Orca will keep your MCP servers in their settings files. Your own entries stay as they are.'
+              'Orca will keep your connectors in their settings files. Your own entries stay as they are.'
             ),
         confirmLabel: t('mcpServers.allow', 'Allow'),
         onConfirm: () => void runAgentUpdates(server, agents, enabled, asking)
@@ -276,7 +276,7 @@ export function useMcpServerActions(args: {
         title: t('mcpServers.moveTitle', 'Move {{name}} to Orca?', { name: entry.name }),
         message: t(
           'mcpServers.moveMessage',
-          'Orca uses a new or existing entry on this host’s MCP server list. It tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, Orca backs up that file.',
+          'Orca uses a new or existing entry on this host’s connector list. It tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, Orca backs up that file.',
           {
             agents: formatList(t, mcpMoveRemovesFrom(entry).map(mcpAgentName), getUiIntlLocale(), {
               type: 'conjunction'

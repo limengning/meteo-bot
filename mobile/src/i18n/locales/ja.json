@@ -1676,11 +1676,11 @@
         "plugin": "プラグイン",
         "session": "セッション"
       },
-      "title": "MCP サーバー",
-      "notRunning": "MCP サーバーは次のメッセージを送信すると接続されます。",
-      "readFailed": "MCP サーバーを読み込めませんでした。",
+      "title": "コネクタ",
+      "notRunning": "コネクタは次のメッセージを送信すると接続されます。",
+      "readFailed": "コネクタを読み込めませんでした。",
       "retry": "再試行",
-      "empty": "このチャットには MCP サーバーが設定されていません。",
+      "empty": "このチャットには コネクタが設定されていません。",
       "unreported": "{{agent}} は接続状態を報告しません。",
       "signIn": "サインイン",
       "reconnect": "再接続",
@@ -1703,9 +1703,9 @@
         "failed": "失敗: {{count}}"
       },
       "pasteHint": "ブラウザーが読み込めないページに移動したら、そのアドレスをコピーしてここに貼り付けてください。",
-      "manage": "MCP サーバーを管理",
+      "manage": "コネクタを管理",
       "stillFailing": "再接続後も失敗しています。",
-      "needsNewerOrca": "ここで MCP サーバーを管理するには、{{host}} の Orca を更新してください。",
+      "needsNewerOrca": "ここで コネクタを管理するには、{{host}} の Orca を更新してください。",
       "pasteHintCopyLink": "ブラウザを自動で開けませんでした。「リンクをコピー」をタップしてブラウザで開き、最終的なアドレスをここに貼り付けてください。"
     },
     "lookAroundOff": {
@@ -2481,7 +2481,7 @@
       "slashCommandDescriptions": {
         "newChat": "新しいチャットを開始",
         "compactContext": "会話のコンテキストを圧縮",
-        "mcpManage": "MCP サーバーを管理",
+        "mcpManage": "コネクタを管理",
         "model": "モデルを選択",
         "effort": "推論レベルを選択",
         "planSwitch": "プランモードに切り替え",
@@ -3551,7 +3551,7 @@
       "moreActions": "その他の操作",
       "automations": "自動化",
       "sharedLinks": "共有リンク",
-      "mcpServers": "MCP サーバー"
+      "mcpServers": "コネクタ"
     },
     "deleteConfirm": {
       "changes_one": "未コミットの変更 {{count}} 件",
@@ -3718,7 +3718,7 @@
       "terminal": "ターミナル",
       "workspace": "ワークスペース",
       "automations": "自動化",
-      "mcpServers": "MCP サーバー",
+      "mcpServers": "コネクタ",
       "editComputer": "コンピュータを編集"
     }
   },
@@ -4409,7 +4409,7 @@
       "notSignedIn": "{{agent}} にサインインしていません。",
       "previousExitUnverifiable": "以前の {{agent}} を停止できませんでした。",
       "sessionBackendChanged": "Antigravity のサインイン状態が変わったため、このチャットは以前のメッセージを含む新しい会話で続行されます。",
-      "sessionReplacedForMcpServers": "保存された会話の MCP サーバー設定が古くなっている可能性があるため、このチャットは以前のメッセージを引き継いで新しい会話で続行します。",
+      "sessionReplacedForMcpServers": "保存された会話の コネクタ設定が古くなっている可能性があるため、このチャットは以前のメッセージを引き継いで新しい会話で続行します。",
       "sessionRestoredWithHistory": "{{agent}} は以前のセッションを再開できなかったため、このチャットは以前のメッセージを含む新しい会話で続行されます。",
       "providerExitedAnswer": "{{agent}} が停止したため、回答は送信されませんでした。続けるにはメッセージを送信してください。",
       "providerExitedRejection": "このメッセージが送信される前に {{agent}} が停止しました。",
@@ -4466,7 +4466,7 @@
       "agentSwitchNoAccount": "ここでは {{targetAgent}} にサインインしていないため、切り替えられませんでした。{{targetAgent}} にサインインしてから、このメッセージを再送信してください。このチャットでは引き続き {{agent}} を使用します。",
       "agentSwitchDropsApprovals": "{{targetAgent}} は実行前に承認を求められないため、承認が必要な設定の間はこのチャットで引き続き {{agent}} を使用します。",
       "agentSwitchFailed": "Agent を切り替えられなかったため、このチャットでは引き続き {{agent}} を使用します。",
-      "mcpServerFailed": "MCP サーバー「{{server}}」に接続できませんでした。再接続するか削除してください。",
+      "mcpServerFailed": "コネクタ「{{server}}」に接続できませんでした。再接続するか削除してください。",
       "codexSystemHomeMissing": "このチャットを開始しようとしたときに Codex の「システムのデフォルト」フォルダーが見つかりませんでした。このチャットを実行しているコンピューターで、同じ HOME を持つターミナルを開き、対応している同じ Codex インストールで `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server` を実行してください。Codex が ~/.codex を作成したら、そのコマンドを停止してチャットを再試行してください。",
       "conversationOpenElsewhere": "別の Codex ウィンドウ、ターミナル、またはチャットでこの会話が開かれています。そちらを閉じてから、もう一度お試しください。",
       "conversationHeldByOrcaServer": "Orca 自身の Codex サーバーでこの会話がまだ開かれています。他の Codex チャットを閉じて 2 分ほど待ってから、もう一度お試しください。",
@@ -5410,8 +5410,8 @@
         "updateNeeded": "更新が必要",
         "waiting": "インストール待ち"
       },
-      "addConnector": "コネクターを追加",
-      "connectors": "コネクター",
+      "addConnector": "チャネルを追加",
+      "connectors": "チャネル",
       "retry": "再試行",
       "memoryHistory": {
         "today": "今日",
@@ -8897,11 +8897,11 @@
       "workspacesNone": "Agent が開いているワークスペースはありません",
       "workspacesOne": "ワークスペース: Agent が開いているもの 1 件",
       "workspacesMany": "ワークスペース: Agent が開いているもの {{count}} 件",
-      "toolsReading": "ツール: MCP サーバー…",
-      "toolsDone": "MCP サーバーを確認しました",
-      "toolsNone": "MCP サーバーはまだありません",
-      "toolsOne": "MCP サーバー 1 件: {{names}}",
-      "toolsMany": "MCP サーバー {{count}} 件: {{names}}"
+      "toolsReading": "ツール: コネクタ…",
+      "toolsDone": "コネクタを確認しました",
+      "toolsNone": "コネクタはまだありません",
+      "toolsOne": "コネクタ 1 件: {{names}}",
+      "toolsMany": "コネクタ {{count}} 件: {{names}}"
     },
     "accessRequest": {
       "review": "レビュー"
@@ -9068,7 +9068,7 @@
       "emptyArgument": "空",
       "valueNew": "新しい値",
       "valueSaved": "保存済み",
-      "hostMcpServers": "自分の MCP サーバー",
+      "hostMcpServers": "自分の コネクタ",
       "signInNeedsNewerOrca": "アプリにサインインするには新しいバージョンが必要です。",
       "lostLogin": "保存されたサインイン情報またはキーがありません"
     },
@@ -9435,7 +9435,7 @@
       "search": "アプリを検索",
       "onBot": "{{bot}} に追加済み",
       "noMatch": "「{{query}}」に一致するアプリがありません。",
-      "connectors": "コネクター",
+      "connectors": "チャネル",
       "composio": {
         "connectTitle": "Composio に接続",
         "once": "1 回だけ、すべてのボット共通",
@@ -9857,7 +9857,7 @@
       "needsSignIn": "サインインが必要"
     },
     "connectors": {
-      "back": "コネクターに戻る",
+      "back": "チャネルに戻る",
       "addOrg": "組織を追加",
       "addWorkspace": "ワークスペースを追加",
       "addAnotherWorkspace": "別のワークスペースを追加",
@@ -10304,7 +10304,7 @@
     "filter": "フィルター",
     "allApps": "すべてのアプリ",
     "added": "追加済み",
-    "addTitle": "MCP サーバーを追加",
+    "addTitle": "コネクタを追加",
     "customServer": "カスタムサーバー",
     "customServerLine": "URL、コマンド、または貼り付けた設定",
     "noMatch": "「{{query}}」に一致するアプリがありません。",
@@ -10368,9 +10368,9 @@
     "url": "URL",
     "command": "コマンド",
     "arguments": "引数",
-    "title": "MCP サーバー",
-    "reading": "MCP サーバーを読み込み中…",
-    "unavailable": "{{host}} では MCP サーバーを利用できません",
+    "title": "コネクタ",
+    "reading": "コネクタを読み込み中…",
+    "unavailable": "{{host}} では コネクタを利用できません",
     "signedInTo": "{{app}} にサインイン済み",
     "allWorkspaces": "すべてのワークスペース",
     "includingLater": "後から追加したものも含む",
@@ -10385,14 +10385,14 @@
     "restartAction": "再起動",
     "restarted": "{{count}} 件のセッションを再起動しました",
     "agentFileTitle": "{{agent}} で {{server}} をオンにしますか？",
-    "agentFileMessage": "Orca は MCP サーバーを {{agent}} の設定ファイル（{{file}}）で管理します。自分で追加した項目はそのまま残ります。",
-    "agentFilesMessage": "Orca は MCP サーバーを各 Agent の設定ファイルで管理します。自分で追加した項目はそのまま残ります。",
+    "agentFileMessage": "Orca は コネクタを {{agent}} の設定ファイル（{{file}}）で管理します。自分で追加した項目はそのまま残ります。",
+    "agentFilesMessage": "Orca は コネクタを各 Agent の設定ファイルで管理します。自分で追加した項目はそのまま残ります。",
     "allow": "許可",
     "removeTitle": "{{name}} を削除しますか？",
     "removeMessageSavedData": "これを使用しているセッションは、すぐにアクセスできなくなる場合があります。保存済みのヘッダー、環境変数、サインイン情報が削除されることがあります。その場合、アクセスを回復するには、それらを入力し直すか、もう一度サインインする必要があります。",
     "remove": "削除",
     "moveTitle": "{{name}} を Orca に移動しますか？",
-    "moveMessage": "Orca は、このホストの MCP サーバー一覧にある新規または既存のエントリを使用します。{{agents}} の設定から対象となるコピーの削除を試みます。設定ファイルからエントリを削除する前に、Orca はそのファイルをバックアップします。",
+    "moveMessage": "Orca は、このホストの コネクタ一覧にある新規または既存のエントリを使用します。{{agents}} の設定から対象となるコピーの削除を試みます。設定ファイルからエントリを削除する前に、Orca はそのファイルをバックアップします。",
     "move": "移動",
     "workspacesCount": "{{count}} 件のワークスペース",
     "workspacesAllButCount": "{{count}} 件以外すべて",

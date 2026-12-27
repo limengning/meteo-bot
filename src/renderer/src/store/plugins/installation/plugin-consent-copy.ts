@@ -10,7 +10,7 @@ export function pluginTrustLabel(trust: PluginTrust, t: Translate = translate): 
   }
   if (trust.declarative) {
     if (trust.serversOnly) {
-      return t('auto.components.settings.pluginConsentCopy.addsMcpServers', 'Adds MCP servers')
+      return t('auto.components.settings.pluginConsentCopy.addsMcpServers', 'Adds connectors')
     }
     return trust.recipesOnly
       ? t('auto.components.settings.pluginConsentCopy.addsVmRecipes', 'Adds VM recipes')
@@ -42,7 +42,7 @@ export function pluginTrustWarnings(trust: PluginTrust, t: Translate = translate
       trust.serversOnly
         ? t(
             'auto.components.settings.PluginConsentDialog.mcpServersWarning',
-            'Gives your agents its MCP servers, which can start programs and act for them'
+            'Gives your agents its connectors, which can start programs and act for them'
           )
         : t(
             'auto.components.settings.PluginConsentDialog.instructionalWarning',

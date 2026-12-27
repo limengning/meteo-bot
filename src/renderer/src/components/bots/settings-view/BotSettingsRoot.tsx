@@ -190,7 +190,7 @@ function AccessGroup({
     <SettingsInsetGroup title={t('bots.settingsView.access', 'Access')}>
       <SettingsInsetRow
         icon={<Plug />}
-        title={t('settings.bots.connectors', 'Connectors')}
+        title={t('settings.bots.connectors', 'Channels')}
         value={values.connectors}
         page="connectors"
         onOpen={() => open('connectors')}

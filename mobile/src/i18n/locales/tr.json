@@ -1150,11 +1150,11 @@
         "plugin": "Eklenti",
         "session": "Oturum"
       },
-      "title": "MCP sunucuları",
-      "notRunning": "MCP sunucuları sonraki mesajınızı gönderdiğinizde bağlanır.",
-      "readFailed": "MCP sunucuları yüklenemedi.",
+      "title": "Konnektörler",
+      "notRunning": "Konnektörler sonraki mesajınızı gönderdiğinizde bağlanır.",
+      "readFailed": "Konnektörler yüklenemedi.",
       "retry": "Yeniden dene",
-      "empty": "Bu sohbet için ayarlanmış MCP sunucusu yok.",
+      "empty": "Bu sohbet için ayarlanmış konnektör yok.",
       "unreported": "{{agent}} bağlantı durumunu bildirmiyor.",
       "signIn": "Oturum aç",
       "reconnect": "Yeniden bağlan",
@@ -1177,9 +1177,9 @@
         "failed": "Başarısız: {{count}}"
       },
       "pasteHint": "Tarayıcı yüklenmeyen bir sayfaya yönlendiğinde adresi kopyalayıp buraya yapıştırın.",
-      "manage": "MCP sunucularını yönet",
+      "manage": "Konnektörlernı yönet",
       "stillFailing": "Yeniden bağlandıktan sonra hâlâ başarısız.",
-      "needsNewerOrca": "MCP sunucularını burada yönetmek için {{host}} üzerindeki Orca'yı güncelleyin.",
+      "needsNewerOrca": "Konnektörlernı burada yönetmek için {{host}} üzerindeki Orca'yı güncelleyin.",
       "pasteHintCopyLink": "Tarayıcı otomatik olarak açılamadı. “Bağlantıyı kopyala” düğmesine dokunun, bağlantıyı tarayıcınızda açın, ardından son adresi buraya yapıştırın."
     },
     "restartNote": {
@@ -2285,7 +2285,7 @@
       "slashCommandDescriptions": {
         "newChat": "Yeni bir sohbet başlat",
         "compactContext": "Sohbet bağlamını sıkıştır",
-        "mcpManage": "MCP sunucularını yönet",
+        "mcpManage": "Konnektörlernı yönet",
         "model": "Modeli seç",
         "effort": "Akıl yürütme düzeyini seç",
         "planSwitch": "Plan moduna geç",
@@ -3373,7 +3373,7 @@
       "automations": "Otomasyonlar",
       "moreActions": "Diğer işlemler",
       "sharedLinks": "Paylaşılan bağlantılar",
-      "mcpServers": "MCP sunucuları"
+      "mcpServers": "Konnektörler"
     },
     "hostScreenOverlays": {
       "deleteConfirmMessage": "“{{name}}” ({{branch}}) silinsin mi?",
@@ -3536,7 +3536,7 @@
       "terminal": "Terminal",
       "workspace": "Çalışma Alanı",
       "automations": "Otomasyonlar",
-      "mcpServers": "MCP sunucuları",
+      "mcpServers": "Konnektörler",
       "editComputer": "Sunucuyu düzenle"
     }
   },
@@ -4212,7 +4212,7 @@
       "notSignedIn": "{{agent}} oturumu açık değil.",
       "previousExitUnverifiable": "Önceki {{agent}} durdurulamadı.",
       "sessionBackendChanged": "Antigravity'de artık farklı şekilde oturum açıldığı için bu sohbet, önceki mesajlarını içeren yeni bir konuşmada devam ediyor.",
-      "sessionReplacedForMcpServers": "Kaydedilen konuşmadaki MCP sunucusu ayarları güncelliğini yitirmiş olabileceği için bu sohbet önceki mesajlarla birlikte yeni bir konuşmada devam ediyor.",
+      "sessionReplacedForMcpServers": "Kaydedilen konuşmadaki konnektör ayarları güncelliğini yitirmiş olabileceği için bu sohbet önceki mesajlarla birlikte yeni bir konuşmada devam ediyor.",
       "sessionRestoredWithHistory": "{{agent}} önceki oturumunu yeniden açamadı, bu nedenle bu sohbet önceki mesajlarını içeren yeni bir konuşmada devam ediyor.",
       "providerExitedAnswer": "{{agent}} durduğu için yanıtınız gönderilmedi. Devam etmek için bir mesaj gönderin.",
       "providerExitedRejection": "Bu mesaj gönderilmeden önce {{agent}} durdu.",
@@ -4277,7 +4277,7 @@
       "agentSwitchNoAccount": "{{targetAgent}} ajanı burada oturum açmadığı için geçiş yapılamadı. {{targetAgent}} için oturum açın, ardından bu mesajı yeniden gönderin. Bu sohbet hâlâ {{agent}} ile devam ediyor.",
       "agentSwitchDropsApprovals": "{{targetAgent}} işlem yapmadan önce onay isteyemiyor; bu nedenle onay istenirken sohbet {{agent}} ile devam ediyor.",
       "agentSwitchFailed": "Ajan değiştirilemediği için bu sohbet {{agent}} ile devam ediyor.",
-      "mcpServerFailed": "{{server}} MCP sunucusuna bağlanılamadı. Yeniden bağlayın veya kaldırın.",
+      "mcpServerFailed": "{{server}} konnektörna bağlanılamadı. Yeniden bağlayın veya kaldırın.",
       "codexSystemHomeMissing": "Bu sohbet başlatılmaya çalışıldığında Codex'in System Default klasörü yoktu. Bu sohbeti çalıştıran bilgisayarda aynı HOME değerine sahip bir terminal açıp aynı desteklenen Codex kurulumuyla `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server` komutunu çalıştırın. Codex ~/.codex klasörünü oluşturduktan sonra bu komutu durdurup sohbeti yeniden deneyin.",
       "conversationOpenElsewhere": "Bu konuşma başka bir Codex penceresinde, terminalde veya sohbette açık. Orada kapatıp yeniden deneyin.",
       "permissionCheckUnavailable": "{{agent}} araç izinlerini kontrol edemedi. Bazı işlemler çalıştırılmadı. Bu sohbette devam edebilirsiniz.",
@@ -5224,8 +5224,8 @@
         "updateNeeded": "Güncelleme gerekiyor",
         "waiting": "Kurulum bekleniyor"
       },
-      "addConnector": "Bağlayıcı ekle",
-      "connectors": "Bağlayıcılar",
+      "addConnector": "Kanal ekle",
+      "connectors": "Kanallar",
       "retry": "Yeniden dene",
       "memoryHistory": {
         "today": "Bugün",
@@ -7595,7 +7595,7 @@
       "needsSignIn": "Oturum açmak gerekiyor"
     },
     "connectors": {
-      "back": "Bağlayıcılara dön",
+      "back": "Kanallara dön",
       "addOrg": "Kuruluş ekle",
       "addWorkspace": "Çalışma alanı ekle",
       "addAnotherWorkspace": "Başka bir çalışma alanı ekle",
@@ -9136,11 +9136,11 @@
       "workspacesNone": "Ajanı açık çalışma alanı yok",
       "workspacesOne": "Çalışma alanları: ajanı açık 1 tane",
       "workspacesMany": "Çalışma alanları: ajanı açık {{count}} tane",
-      "toolsReading": "Araçlarınız: MCP sunucuları…",
-      "toolsDone": "MCP sunucularınıza bakıldı",
-      "toolsNone": "Henüz MCP sunucusu yok",
-      "toolsOne": "1 MCP sunucusu: {{names}}",
-      "toolsMany": "{{count}} MCP sunucusu: {{names}}",
+      "toolsReading": "Araçlarınız: konnektörler…",
+      "toolsDone": "Konnektörlernıza bakıldı",
+      "toolsNone": "Henüz konnektör yok",
+      "toolsOne": "1 konnektör: {{names}}",
+      "toolsMany": "{{count}} konnektör: {{names}}",
       "startAgent": "{{agent}} ajanını başlat"
     },
     "accessRequest": {
@@ -9306,7 +9306,7 @@
       "emptyArgument": "Boş",
       "valueNew": "Yeni değer",
       "valueSaved": "Kaydedildi",
-      "hostMcpServers": "MCP sunucularınız",
+      "hostMcpServers": "Konnektörlernız",
       "signInNeedsNewerOrca": "Uygulamalarda oturum açmak daha yeni bir sürüm gerektirir.",
       "lostLogin": "Kayıtlı oturum açma bilgisi veya anahtar eksik"
     },
@@ -9628,7 +9628,7 @@
       "search": "Uygulamalarda ara",
       "onBot": "{{bot}} üzerinde",
       "noMatch": "“{{query}}” ile eşleşen uygulama yok.",
-      "connectors": "Bağlayıcılar",
+      "connectors": "Kanallar",
       "composio": {
         "connectTitle": "Composio’ya bağlan",
         "once": "Tüm botlarınız için yalnızca bir kez",
@@ -10094,7 +10094,7 @@
     "filter": "Filtre",
     "allApps": "Tüm uygulamalar",
     "added": "Eklendi",
-    "addTitle": "MCP sunucusu ekle",
+    "addTitle": "Konnektör ekle",
     "customServer": "Özel sunucu",
     "customServerLine": "URL, komut veya yapıştırılan yapılandırma",
     "noMatch": "“{{query}}” ile eşleşen uygulama yok.",
@@ -10163,9 +10163,9 @@
     "url": "URL",
     "command": "Komut",
     "arguments": "Bağımsız değişkenler",
-    "title": "MCP sunucuları",
-    "reading": "MCP sunucuları okunuyor…",
-    "unavailable": "MCP sunucuları {{host}} üzerinde kullanılamıyor",
+    "title": "Konnektörler",
+    "reading": "Konnektörler okunuyor…",
+    "unavailable": "Konnektörler {{host}} üzerinde kullanılamıyor",
     "signedInTo": "{{app}} için oturum açıldı",
     "allWorkspaces": "Tüm çalışma alanları",
     "includingLater": "Sonradan eklenenler dahil",
@@ -10180,14 +10180,14 @@
     "restartAction": "Yeniden başlat",
     "restarted": "{{count}} oturum yeniden başlatıldı",
     "agentFileTitle": "{{server}}, {{agent}} için açılsın mı?",
-    "agentFileMessage": "Orca, MCP sunucularınızı {{agent}} ajanının ayar dosyasında ({{file}}) tutacak. Kendi girdileriniz olduğu gibi kalır.",
-    "agentFilesMessage": "Orca, MCP sunucularınızı bu ajanların ayar dosyalarında tutacak. Kendi girdileriniz olduğu gibi kalır.",
+    "agentFileMessage": "Orca, konnektörlernızı {{agent}} ajanının ayar dosyasında ({{file}}) tutacak. Kendi girdileriniz olduğu gibi kalır.",
+    "agentFilesMessage": "Orca, konnektörlernızı bu ajanların ayar dosyalarında tutacak. Kendi girdileriniz olduğu gibi kalır.",
     "allow": "İzin ver",
     "removeTitle": "{{name}} kaldırılsın mı?",
     "removeMessageSavedData": "Bu sunucuyu kullanan oturumlar erişimi hemen kaybedebilir. Bu işlem, bu sunucu için kaydedilmiş üstbilgileri, ortam değişkenlerini veya oturum açma bilgilerini silebilir. Bu durumda erişimi geri almak için bunları yeniden girmeniz veya yeniden oturum açmanız gerekebilir.",
     "remove": "Kaldır",
     "moveTitle": "{{name}}, Orca'ya taşınsın mı?",
-    "moveMessage": "Orca, bu ana makinenin MCP sunucu listesinde yeni veya mevcut bir girdi kullanır. Uygun kopyaları {{agents}} ayarlarından kaldırmaya çalışır. Orca, bir ayar dosyasından girdi kaldırmadan önce o dosyayı yedekler.",
+    "moveMessage": "Orca, bu ana makinenin konnektör listesinde yeni veya mevcut bir girdi kullanır. Uygun kopyaları {{agents}} ayarlarından kaldırmaya çalışır. Orca, bir ayar dosyasından girdi kaldırmadan önce o dosyayı yedekler.",
     "move": "Taşı",
     "workspacesCount": "{{count}} çalışma alanı",
     "workspacesAllButCount": "{{count}} hariç tümü",

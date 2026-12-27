@@ -108,9 +108,13 @@ export function McpServerAgentsGroup({
     const ok = await askFileConsent(
       () =>
         confirm({
-          title: t('settings.mcpServers.fileAgent.title', 'Let Orca edit {{agent}}’s MCP file?', {
-            agent: label
-          }),
+          title: t(
+            'settings.mcpServers.fileAgent.title',
+            'Let Orca edit {{agent}}’s connector config file?',
+            {
+              agent: label
+            }
+          ),
           description: t(
             'settings.mcpServers.fileAgent.line',
             'Orca manages its servers in {{agent}}’s settings ({{file}}) and leaves your entries intact.',
@@ -186,7 +190,7 @@ export function McpServerAgentsGroup({
             !problemText && isOn(agent) && isMcpFileAgent(agent) && !agentFiles[agent]
               ? t(
                   'settings.mcpServers.fileAgent.terminalsWait',
-                  'Not in {{agent}} terminals until Orca can edit its MCP file',
+                  'Not in {{agent}} terminals until Orca can edit its connector config file',
                   { agent: label }
                 )
               : null

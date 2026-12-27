@@ -95,7 +95,7 @@ function Catalog({
   )
   return (
     <AppsCatalogFrame
-      title={t('settings.mcpServers.add.title', 'Add an MCP server')}
+      title={t('settings.mcpServers.add.title', 'Add a connector')}
       added={
         <AppsAddedButton
           faces={servers.map((server) => ({
@@ -207,7 +207,7 @@ export function McpServersAddDialog({
       addEntry(entry, entry.url)
     }
   }
-  const title = t('settings.mcpServers.add.title', 'Add an MCP server')
+  const title = t('settings.mcpServers.add.title', 'Add a connector')
   return (
     <Dialog open={open} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
       <DialogContent

@@ -217,7 +217,7 @@ export function McpServerPage({
   const removingRef = useRef(false)
   const server = list?.servers.find((entry) => entry.id === serverId)
   const title = server ? mcpServerTitle(server.name) : null
-  const fallbackTitle = t('settings.mcpServers.serverFallbackTitle', 'MCP server')
+  const fallbackTitle = t('settings.mcpServers.serverFallbackTitle', 'Connector')
   useEffect(() => {
     onTitle(title ?? fallbackTitle)
   }, [title, fallbackTitle, onTitle])
@@ -233,7 +233,7 @@ export function McpServerPage({
     }
   }, [gone, onBack])
 
-  const backLabel = t('settings.mcpServers.backToList', 'Back to MCP servers')
+  const backLabel = t('settings.mcpServers.backToList', 'Back to connectors')
   if (!server || !list) {
     return (
       <div className="space-y-3 px-1" role="status">
@@ -251,7 +251,7 @@ export function McpServerPage({
         ) : (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Loader2 className="size-4 animate-spin" />
-            <span>{t('settings.mcpServers.loading', 'Reading MCP servers…')}</span>
+            <span>{t('settings.mcpServers.loading', 'Reading connectors…')}</span>
           </div>
         )}
       </div>

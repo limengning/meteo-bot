@@ -6,7 +6,7 @@ import { searchKeywords } from '../search/settings-search-keywords'
 export function getMcpServersPaneSearchEntries(t: Translate = translate): SettingsSearchEntry[] {
   return [
     {
-      title: t('settings.mcpServers.title', 'MCP servers'),
+      title: t('settings.mcpServers.title', 'Connectors'),
       description: t(
         'settings.mcpServers.description',
         'Servers your agents can use. Changes apply to new sessions.'

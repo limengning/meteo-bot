@@ -22,7 +22,7 @@ function windowLabel(kind: ZcodeUsageWindowKind, t: Translate = translate): stri
   if (kind === 'weekly') {
     return t('auto.components.settings.ZcodePlanAccountsSection.window.weekly', 'Weekly')
   }
-  return t('auto.components.settings.ZcodePlanAccountsSection.window.mcp', 'MCP monthly')
+  return t('auto.components.settings.ZcodePlanAccountsSection.window.mcp', 'Connector monthly')
 }
 
 export function formatWindowReset(

@@ -190,7 +190,7 @@ export const BOT_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['bot', 'tools'],
     summary:
-      "List a bot's own tools (MCP servers) and the ones it gets from your Claude Code or Codex",
+      "List a bot's own tools (connectors) and the ones it gets from your Claude Code or Codex",
     usage: 'orca bot tools [--bot <name>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'bot'],
     notes: [
@@ -199,7 +199,7 @@ export const BOT_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['bot', 'tools', 'add'],
-    summary: 'Give a bot a tool of its own: an MCP server by its URL or the command that starts it',
+    summary: 'Give a bot a tool of its own: a connector by its URL or the command that starts it',
     usage: 'orca bot tools add <url|command> [--name <name>] [--bot <name>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'source', 'name', 'bot'],
     positionalArgs: ['source'],

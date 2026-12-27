@@ -203,7 +203,7 @@ function WebhooksPage(props: WebhooksPageProps) {
       <SheetHeader
         title={t('bots.webhooks.name', 'Webhooks')}
         onBack={{
-          label: t('bots.connectors.back', 'Back to Connectors'),
+          label: t('bots.connectors.back', 'Back to Channels'),
           onPress: props.onBack
         }}
       />

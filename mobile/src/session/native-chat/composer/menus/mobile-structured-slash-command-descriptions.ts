@@ -28,7 +28,7 @@ const STRUCTURED_SLASH_COMMAND_DESCRIPTIONS: DescriptionCopy = {
   },
   mcp: {
     'Manage MCP servers': (t) =>
-      t('components.native-chat.slashCommandDescriptions.mcpManage', 'Manage MCP servers')
+      t('components.native-chat.slashCommandDescriptions.mcpManage', 'Manage connectors')
   },
   model: {
     'Choose the model': (t) =>

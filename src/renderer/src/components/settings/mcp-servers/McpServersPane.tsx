@@ -94,7 +94,7 @@ export function McpServersPane({
         ) : (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Loader2 className="size-4 animate-spin" />
-            <span>{t('settings.mcpServers.loading', 'Reading MCP servers…')}</span>
+            <span>{t('settings.mcpServers.loading', 'Reading connectors…')}</span>
           </div>
         )}
       </div>

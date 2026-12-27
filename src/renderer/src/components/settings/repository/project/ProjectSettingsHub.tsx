@@ -69,7 +69,7 @@ export function getProjectSubPageTitle(subpage: ProjectSettingsSubpage, t: Trans
     case 'agents':
       return t('settings.project.hub.agents', 'Agent trust & browser')
     case 'mcp':
-      return t('settings.project.hub.mcp', 'MCP servers')
+      return t('settings.project.hub.mcp', 'Connectors')
     case 'source-control':
       return t('settings.project.hub.sourceControl', 'Source Control & GitHub')
   }
@@ -143,7 +143,7 @@ export function ProjectSettingsHub({
           title={t('settings.project.hub.contextGroup', 'Project context')}
           description={t(
             'settings.project.hub.contextGroupDesc',
-            'Code, secrets, MCP servers, and setup hooks provided to workspaces, bots, and sandboxes.'
+            'Code, secrets, connectors, and setup hooks provided to workspaces, bots, and sandboxes.'
           )}
         >
           {project ? (
@@ -172,10 +172,10 @@ export function ProjectSettingsHub({
           ) : null}
           <SettingsNavigationRow
             icon={<Plug className="size-4" />}
-            title={t('settings.project.hub.mcp', 'MCP servers')}
+            title={t('settings.project.hub.mcp', 'Connectors')}
             description={t(
               'settings.project.hub.mcpDesc',
-              'Inherits global MCP servers; toggle overrides for this project'
+              'Inherits global connectors; toggle overrides for this project'
             )}
             onClick={() => onOpenSubpage('mcp')}
           />

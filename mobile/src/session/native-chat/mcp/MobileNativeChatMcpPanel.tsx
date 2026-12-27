@@ -66,7 +66,7 @@ export function MobileNativeChatMcpPanel(props: MobileNativeChatMcpPanelProps): 
     >
       <View style={styles.header}>
         <Text style={styles.headerText} numberOfLines={1}>
-          <Text style={styles.title}>{t('chat.mcp.title', 'MCP servers')}</Text>
+          <Text style={styles.title}>{t('chat.mcp.title', 'Connectors')}</Text>
           {summary.map((part) => (
             <Text key={part.text}>
               <Text style={styles.summary}>{' · '}</Text>
@@ -94,7 +94,7 @@ export function MobileNativeChatMcpPanel(props: MobileNativeChatMcpPanelProps): 
           style={({ pressed }) => [styles.footer, pressed && styles.pressed]}
           onPress={props.onManage}
         >
-          <Text style={styles.footerText}>{t('chat.mcp.manage', 'Manage MCP servers')}</Text>
+          <Text style={styles.footerText}>{t('chat.mcp.manage', 'Manage connectors')}</Text>
           <ChevronRight size={15} color={colors.textMuted} strokeWidth={2.2} />
         </Pressable>
       ) : null}
@@ -121,12 +121,12 @@ function McpTrayBody(props: MobileNativeChatMcpPanelProps & { t: Translate }) {
     )
   }
   if (result.status === 'ok' && servers.length === 0) {
-    return <Notice text={t('chat.mcp.empty', 'No MCP servers are set up for this chat.')} />
+    return <Notice text={t('chat.mcp.empty', 'No connectors are set up for this chat.')} />
   }
   // An agent at rest lists what its next start gets; one that reports no status says so.
   const notice =
     result.status === 'not-running'
-      ? t('chat.mcp.notRunning', 'MCP servers connect when you send your next message.')
+      ? t('chat.mcp.notRunning', 'Connectors connect when you send your next message.')
       : servers.some((server) => server.status === 'unreported')
         ? t('chat.mcp.unreported', "{{agent}} doesn't report connection status.", {
             agent: props.agentLabel
@@ -175,7 +175,7 @@ function McpHostUpdateNotice({ t }: { t: Translate }) {
   const target = useHostUpdateNoticeTarget()
   return (
     <Notice
-      text={t('chat.mcp.needsNewerOrca', 'Update Orca on {{host}} to manage MCP servers here.', {
+      text={t('chat.mcp.needsNewerOrca', 'Update Orca on {{host}} to manage connectors here.', {
         host: target.name
       })}
       action={

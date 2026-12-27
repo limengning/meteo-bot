@@ -57,7 +57,7 @@ export function McpEmptyHost({
     <div className="space-y-2 rounded-xl border border-dashed border-border px-4 py-3">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <p className="min-w-0 flex-1 text-sm text-muted-foreground">
-          {t('settings.mcpServers.empty.title', 'No MCP servers on {{host}}', { host: hostName })}
+          {t('settings.mcpServers.empty.title', 'No connectors on {{host}}', { host: hostName })}
         </p>
         <div className="flex shrink-0 items-center gap-2">
           <Button

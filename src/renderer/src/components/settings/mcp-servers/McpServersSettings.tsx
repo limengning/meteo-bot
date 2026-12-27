@@ -41,7 +41,7 @@ export function McpServersSettings({
   const heading = subPage ? (
     <SettingsSubpageHeading
       title={subPage.title}
-      label={t('settings.mcpServers.backToList', 'Back to MCP servers')}
+      label={t('settings.mcpServers.backToList', 'Back to connectors')}
       onBack={back}
     />
   ) : null
@@ -51,7 +51,7 @@ export function McpServersSettings({
         {heading}
         <div className="flex items-center gap-2 px-1 text-sm text-muted-foreground" role="status">
           <Loader2 className="size-4 animate-spin" />
-          <span>{t('settings.mcpServers.loading', 'Reading MCP servers…')}</span>
+          <span>{t('settings.mcpServers.loading', 'Reading connectors…')}</span>
         </div>
       </>
     )
@@ -81,7 +81,7 @@ export function McpServersSettings({
       <div className="space-y-3 px-1" role="status">
         {heading}
         <p className="text-sm text-muted-foreground">
-          {t('settings.mcpServers.unsupported', 'MCP servers aren’t available on {{host}}.', {
+          {t('settings.mcpServers.unsupported', 'Connectors aren’t available on {{host}}.', {
             host: hostName
           })}
         </p>

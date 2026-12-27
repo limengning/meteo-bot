@@ -29,12 +29,12 @@ export function McpConfigSection({ repo }: McpConfigSectionProps): React.JSX.Ele
   } = useRepoMcpConfigs(repo)
   return (
     <SettingsGroup
-      title={t('auto.components.settings.McpConfigSection.283bebb198', 'MCP configs')}
+      title={t('auto.components.settings.McpConfigSection.283bebb198', 'Connector configs')}
       description={
         <>
           {t(
             'auto.components.settings.McpConfigSection.96f5609b04',
-            'Inspect MCP server definitions that agents can use while working in this project.'
+            'Inspect connector definitions that agents can use while working in this project.'
           )}
           {connectionId ? (
             <span className="block">
@@ -54,7 +54,7 @@ export function McpConfigSection({ repo }: McpConfigSectionProps): React.JSX.Ele
             onClick={() => void loadConfigs()}
             aria-label={t(
               'auto.components.settings.McpConfigSection.f34c152dc0',
-              'Refresh MCP configs'
+              'Refresh connector configs'
             )}
           >
             {loading ? (
@@ -73,7 +73,7 @@ export function McpConfigSection({ repo }: McpConfigSectionProps): React.JSX.Ele
               <Plus className="size-3.5" />
               {createConfirm
                 ? t('auto.components.settings.McpConfigSection.0a5c1ead54', 'Create empty config')
-                : t('auto.components.settings.McpConfigSection.82436439eb', 'Add MCP config')}
+                : t('auto.components.settings.McpConfigSection.82436439eb', 'Add connector config')}
             </Button>
           ) : null}
         </div>
@@ -102,7 +102,7 @@ export function McpConfigSection({ repo }: McpConfigSectionProps): React.JSX.Ele
             <span>
               {t(
                 'auto.components.settings.McpConfigSection.b900cd6282',
-                'No MCP config found. Add an empty workspace config when you want this repo to define its own MCP servers.'
+                'No connector config found. Add an empty workspace config when you want this repo to define its own connectors.'
               )}
             </span>
           )}

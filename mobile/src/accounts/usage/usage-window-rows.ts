@@ -64,7 +64,7 @@ function getWindowLabel(
     return t('accounts.screen.fableWindow', 'Fable')
   }
   if (section.kind === 'mcp') {
-    return t('accounts.screen.mcpWindow', 'MCP')
+    return t('accounts.screen.mcpWindow', 'Connector')
   }
   const minutes = section.window?.windowMinutes
   return formatWindowLength(

@@ -72,7 +72,7 @@ export function AutomationWontFireNote({ automation }: WontFireProps): React.JSX
       <span className="min-w-0 truncate">{wontFire.label}</span>
       {wontFire.needsConnector ? (
         <Button variant="link" size="xs" onClick={() => manageConnectors(wontFire.bot)}>
-          {t('automations.openConnectors', 'Open connectors')}
+          {t('automations.openConnectors', 'Open channels')}
         </Button>
       ) : null}
     </p>

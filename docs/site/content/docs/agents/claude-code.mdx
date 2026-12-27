@@ -21,7 +21,7 @@ Orca fetches your Claude usage from Anthropic with your existing Claude Code log
 
 ## Account hot-swap
 
-Orca supports multiple Claude accounts and can swap between them in one click, matching the Codex flow. Switching accounts works even with live Claude sessions running — Orca holds the in-progress switch behind a guard so you don't trigger overlapping auth refreshes. Each added account keeps its own MCP sign-ins, except for servers you add in [Orca's MCP servers](/docs/agents/mcp-servers), where one sign-in covers every account. See [Hot-swap Codex accounts](/docs/agents/codex-hot-swap) — the Claude flow is identical in shape.
+Orca supports multiple Claude accounts and can swap between them in one click, matching the Codex flow. Switching accounts works even with live Claude sessions running — Orca holds the in-progress switch behind a guard so you don't trigger overlapping auth refreshes. Each added account keeps its own connector sign-ins, except for connectors you add in [Orca's Connectors](/docs/agents/mcp-servers), where one sign-in covers every account. See [Hot-swap Codex accounts](/docs/agents/codex-hot-swap) — the Claude flow is identical in shape.
 
 ## Subagents and teams
 
@@ -35,4 +35,4 @@ Claude Code supports per-repo hooks and memory files. Orca surfaces these under 
 
 - [Chat UI](/docs/agents/native-chat) — use structured chat, `/plan`, inline visuals, and queued follow-ups with Claude Code.
 - [Usage & rate-limit tracking](/docs/agents/usage-tracking) — monitor 5-hour and weekly limits and control polling.
-- [MCP servers](/docs/agents/mcp-servers) — add an MCP server once and share its sign-in across Claude accounts.
+- [Connectors](/docs/agents/mcp-servers) — add a connector once and share its sign-in across Claude accounts.

@@ -1691,11 +1691,11 @@
         "plugin": "Plugin",
         "session": "Session"
       },
-      "title": "Serveurs MCP",
-      "notRunning": "Les serveurs MCP se connectent lorsque vous envoyez votre prochain message.",
-      "readFailed": "Impossible de charger les serveurs MCP.",
+      "title": "Connecteurs",
+      "notRunning": "Les connecteurs se connectent lorsque vous envoyez votre prochain message.",
+      "readFailed": "Impossible de charger les connecteurs.",
       "retry": "Réessayer",
-      "empty": "Aucun serveur MCP n’est configuré pour ce chat.",
+      "empty": "Aucun connecteur n’est configuré pour ce chat.",
       "unreported": "{{agent}} n’indique pas l’état de connexion.",
       "signIn": "Se connecter",
       "reconnect": "Reconnecter",
@@ -1719,9 +1719,9 @@
         "needsAuth_many": "{{count}} connexions requises"
       },
       "pasteHint": "Lorsque le navigateur arrive sur une page qui ne se charge pas, copiez son adresse et collez-la ici.",
-      "manage": "Gérer les serveurs MCP",
+      "manage": "Gérer les connecteurs",
       "stillFailing": "Échoue toujours après la reconnexion.",
-      "needsNewerOrca": "Mettez à jour Orca sur {{host}} pour gérer les serveurs MCP ici.",
+      "needsNewerOrca": "Mettez à jour Orca sur {{host}} pour gérer les connecteurs ici.",
       "pasteHintCopyLink": "Le navigateur n’a pas pu s’ouvrir automatiquement. Touchez « Copier le lien », ouvrez-le dans votre navigateur, puis collez l’adresse finale ici."
     },
     "agentMessage": {
@@ -2555,7 +2555,7 @@
       "slashCommandDescriptions": {
         "newChat": "Démarrer un nouveau chat",
         "compactContext": "Compacter le contexte de la conversation",
-        "mcpManage": "Gérer les serveurs MCP",
+        "mcpManage": "Gérer les connecteurs",
         "model": "Choisir le modèle",
         "effort": "Choisir l'effort de raisonnement",
         "planSwitch": "Passer en mode Plan",
@@ -3644,7 +3644,7 @@
       "moreActions": "Plus d'actions",
       "automations": "Automatisations",
       "sharedLinks": "Liens partagés",
-      "mcpServers": "Serveurs MCP"
+      "mcpServers": "Connecteurs"
     },
     "deleteConfirm": {
       "changes_many": "{{count}} modifications non validées",
@@ -3813,7 +3813,7 @@
       "terminal": "Terminal",
       "workspace": "Espace de travail",
       "automations": "Automatisations",
-      "mcpServers": "Serveurs MCP",
+      "mcpServers": "Connecteurs",
       "editComputer": "Modifier l'hôte"
     }
   },
@@ -4536,7 +4536,7 @@
       "notSignedIn": "{{agent}} n’est pas connecté.",
       "previousExitUnverifiable": "Impossible d'arrêter l'exécution précédente de {{agent}}.",
       "sessionBackendChanged": "Antigravity est désormais connecté différemment, donc ce chat continue dans une nouvelle conversation qui inclut ses messages précédents.",
-      "sessionReplacedForMcpServers": "Comme la configuration des serveurs MCP de la conversation enregistrée est peut-être obsolète, ce chat se poursuit dans une nouvelle conversation avec les messages précédents.",
+      "sessionReplacedForMcpServers": "Comme la configuration des connecteurs de la conversation enregistrée est peut-être obsolète, ce chat se poursuit dans une nouvelle conversation avec les messages précédents.",
       "sessionRestoredWithHistory": "{{agent}} n’a pas pu rouvrir sa session précédente, donc ce chat continue dans une nouvelle conversation qui inclut ses messages précédents.",
       "providerExitedAnswer": "{{agent}} s'est arrêté, donc votre réponse n'a pas été envoyée. Envoyez un message pour continuer.",
       "providerExitedRejection": "{{agent}} s'est arrêté avant l'envoi de ce message.",
@@ -4592,7 +4592,7 @@
       "agentSwitchNoAccount": "Impossible de passer à {{targetAgent}} : il n’est pas connecté ici. Connectez-vous à {{targetAgent}}, puis renvoyez ce message. Ce chat reste sur {{agent}}.",
       "agentSwitchDropsApprovals": "{{targetAgent}} ne peut pas demander d’autorisation avant d’agir ; ce chat reste donc sur {{agent}} tant qu’il demande votre approbation.",
       "agentSwitchFailed": "Impossible de changer d’agent ; ce chat reste donc sur {{agent}}.",
-      "mcpServerFailed": "Échec de connexion au serveur MCP {{server}}. Reconnectez-le ou supprimez-le.",
+      "mcpServerFailed": "Échec de connexion au connecteur {{server}}. Reconnectez-le ou supprimez-le.",
       "codexSystemHomeMissing": "Le dossier Valeur par défaut du système de Codex était introuvable au démarrage de ce chat. Sur l’ordinateur qui exécute ce chat, ouvrez un terminal avec le même HOME que ce chat et exécutez `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server` avec la même installation Codex prise en charge. Une fois que Codex a créé ~/.codex, arrêtez cette commande et relancez le chat.",
       "conversationOpenElsewhere": "Une autre fenêtre, un autre terminal ou un autre chat Codex maintient cette conversation ouverte. Fermez-la là-bas et réessayez.",
       "conversationHeldByOrcaServer": "Le serveur Codex propre à Orca maintient encore cette conversation ouverte. Fermez vos autres chats Codex, attendez environ deux minutes, puis réessayez.",
@@ -5546,8 +5546,8 @@
         "updateNeeded": "Mise à jour requise",
         "waiting": "En attente d’installation"
       },
-      "addConnector": "Ajouter un connecteur",
-      "connectors": "Connecteurs",
+      "addConnector": "Ajouter un canal",
+      "connectors": "Canaux",
       "retry": "Réessayer",
       "memoryHistory": {
         "today": "Aujourd’hui",
@@ -9101,11 +9101,11 @@
       "workspacesNone": "Aucun espace de travail avec un agent ouvert",
       "workspacesOne": "Espaces de travail : 1 avec un agent ouvert",
       "workspacesMany": "Espaces de travail : {{count}} avec un agent ouvert",
-      "toolsReading": "Vos outils : serveurs MCP…",
-      "toolsDone": "Vos serveurs MCP examinés",
-      "toolsNone": "Aucun serveur MCP pour l’instant",
-      "toolsOne": "1 serveur MCP : {{names}}",
-      "toolsMany": "{{count}} serveurs MCP : {{names}}",
+      "toolsReading": "Vos outils : connecteurs…",
+      "toolsDone": "Vos connecteurs examinés",
+      "toolsNone": "Aucun connecteur pour l’instant",
+      "toolsOne": "1 connecteur : {{names}}",
+      "toolsMany": "{{count}} connecteurs : {{names}}",
       "startAgent": "Démarrer {{agent}}"
     },
     "accessRequest": {
@@ -9273,7 +9273,7 @@
       "emptyArgument": "Vide",
       "valueNew": "Nouvelle valeur",
       "valueSaved": "Enregistré",
-      "hostMcpServers": "Vos serveurs MCP",
+      "hostMcpServers": "Vos connecteurs",
       "signInNeedsNewerOrca": "La connexion aux apps nécessite une version plus récente.",
       "lostLogin": "Connexion ou clé enregistrée manquante"
     },
@@ -9645,7 +9645,7 @@
       "search": "Rechercher des apps",
       "onBot": "Sur {{bot}}",
       "noMatch": "Aucune app ne correspond à « {{query}} ».",
-      "connectors": "Connecteurs",
+      "connectors": "Canaux",
       "composio": {
         "connectTitle": "Connecter Composio",
         "once": "Une fois, pour tous vos bots",
@@ -10068,7 +10068,7 @@
       "needsSignIn": "Connexion requise"
     },
     "connectors": {
-      "back": "Retour aux Connecteurs",
+      "back": "Retour aux Canaux",
       "addOrg": "Ajouter une organisation",
       "addWorkspace": "Ajouter un espace de travail",
       "addAnotherWorkspace": "Ajouter un autre espace de travail",
@@ -10519,7 +10519,7 @@
     "filter": "Filtre",
     "allApps": "Toutes les apps",
     "added": "Ajoutée",
-    "addTitle": "Ajouter un serveur MCP",
+    "addTitle": "Ajouter un connecteur",
     "customServer": "Serveur personnalisé",
     "customServerLine": "URL, commande ou configuration collée",
     "noMatch": "Aucune app ne correspond à « {{query}} ».",
@@ -10592,9 +10592,9 @@
     "url": "URL",
     "command": "Commande",
     "arguments": "Arguments",
-    "title": "Serveurs MCP",
-    "reading": "Lecture des serveurs MCP…",
-    "unavailable": "Les serveurs MCP ne sont pas disponibles sur {{host}}",
+    "title": "Connecteurs",
+    "reading": "Lecture des connecteurs…",
+    "unavailable": "Les connecteurs ne sont pas disponibles sur {{host}}",
     "signedInTo": "Connecté à {{app}}",
     "allWorkspaces": "Tous les espaces de travail",
     "includingLater": "Y compris ceux ajoutés plus tard",
@@ -10609,14 +10609,14 @@
     "restartAction": "Redémarrer",
     "restarted": "Sessions redémarrées : {{count}}",
     "agentFileTitle": "Activer {{server}} pour {{agent}} ?",
-    "agentFileMessage": "Orca gardera vos serveurs MCP dans le fichier de paramètres de {{agent}} ({{file}}). Vos propres entrées restent telles quelles.",
-    "agentFilesMessage": "Orca gardera vos serveurs MCP dans leurs fichiers de paramètres. Vos propres entrées restent telles quelles.",
+    "agentFileMessage": "Orca gardera vos connecteurs dans le fichier de paramètres de {{agent}} ({{file}}). Vos propres entrées restent telles quelles.",
+    "agentFilesMessage": "Orca gardera vos connecteurs dans leurs fichiers de paramètres. Vos propres entrées restent telles quelles.",
     "allow": "Autoriser",
     "removeTitle": "Supprimer {{name}} ?",
     "removeMessageSavedData": "Les sessions qui l'utilisent peuvent perdre l'accès dès maintenant. Cela peut supprimer les en-têtes, variables d'environnement ou la connexion enregistrés pour ce serveur. Dans ce cas, vous devrez peut-être les saisir à nouveau ou vous reconnecter pour retrouver cet accès.",
     "remove": "Supprimer",
     "moveTitle": "Déplacer {{name}} vers Orca ?",
-    "moveMessage": "Orca utilise une entrée nouvelle ou existante dans la liste des serveurs MCP de cet hôte. Il tente de supprimer les copies éligibles des paramètres de {{agents}}. Avant de supprimer des entrées d’un fichier de paramètres, Orca sauvegarde ce fichier.",
+    "moveMessage": "Orca utilise une entrée nouvelle ou existante dans la liste des connecteurs de cet hôte. Il tente de supprimer les copies éligibles des paramètres de {{agents}}. Avant de supprimer des entrées d’un fichier de paramètres, Orca sauvegarde ce fichier.",
     "move": "Déplacer",
     "workspacesCount": "{{count}} espaces de travail",
     "workspacesAllButCount": "Tous sauf {{count}}",

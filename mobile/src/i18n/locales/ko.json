@@ -1676,11 +1676,11 @@
         "plugin": "플러그인",
         "session": "세션"
       },
-      "title": "MCP 서버",
-      "notRunning": "다음 메시지를 보내면 MCP 서버가 연결됩니다.",
-      "readFailed": "MCP 서버를 불러오지 못했습니다.",
+      "title": "커넥터",
+      "notRunning": "다음 메시지를 보내면 커넥터가 연결됩니다.",
+      "readFailed": "커넥터를 불러오지 못했습니다.",
       "retry": "다시 시도",
-      "empty": "이 채팅에 설정된 MCP 서버가 없습니다.",
+      "empty": "이 채팅에 설정된 커넥터가 없습니다.",
       "unreported": "{{agent}}은(는) 연결 상태를 보고하지 않습니다.",
       "signIn": "로그인",
       "reconnect": "다시 연결",
@@ -1703,9 +1703,9 @@
         "needsAuth_one": "로그인 필요: {{count}}"
       },
       "pasteHint": "브라우저가 불러올 수 없는 페이지로 이동하면 주소를 복사해 여기에 붙여넣으세요.",
-      "manage": "MCP 서버 관리",
+      "manage": "커넥터 관리",
       "stillFailing": "다시 연결한 후에도 실패합니다.",
-      "needsNewerOrca": "여기에서 MCP 서버를 관리하려면 {{host}}의 Orca를 업데이트하세요.",
+      "needsNewerOrca": "여기에서 커넥터를 관리하려면 {{host}}의 Orca를 업데이트하세요.",
       "pasteHintCopyLink": "브라우저를 자동으로 열 수 없습니다. “링크 복사”를 탭하고 브라우저에서 연 다음, 최종 주소를 여기에 다시 붙여넣으세요."
     },
     "lookAroundOff": {
@@ -2476,7 +2476,7 @@
       "slashCommandDescriptions": {
         "newChat": "새 채팅 시작",
         "compactContext": "대화 컨텍스트 압축",
-        "mcpManage": "MCP 서버 관리",
+        "mcpManage": "커넥터 관리",
         "model": "모델 선택",
         "effort": "추론 수준 선택",
         "planSwitch": "계획 모드로 전환",
@@ -3557,7 +3557,7 @@
       "tasks": "작업",
       "moreActions": "추가 작업",
       "automations": "자동화",
-      "mcpServers": "MCP 서버"
+      "mcpServers": "커넥터"
     },
     "deleteConfirm": {
       "changes_one": "커밋되지 않은 변경 사항 {{count}}개",
@@ -3724,7 +3724,7 @@
       "terminal": "터미널",
       "workspace": "워크스페이스",
       "automations": "자동화",
-      "mcpServers": "MCP 서버",
+      "mcpServers": "커넥터",
       "editComputer": "컴퓨터 편집"
     }
   },
@@ -4407,7 +4407,7 @@
       "notSignedIn": "{{agent}}에 로그인되어 있지 않습니다.",
       "previousExitUnverifiable": "이전에 실행된 {{agent}}을(를) 중지하지 못했습니다.",
       "sessionBackendChanged": "Antigravity에 이전과 다르게 로그인되어 있어 이 채팅은 이전 메시지가 포함된 새 대화에서 이어집니다.",
-      "sessionReplacedForMcpServers": "저장된 대화의 MCP 서버 설정이 오래되었을 수 있어 이 채팅은 이전 메시지를 포함한 새 대화에서 계속됩니다.",
+      "sessionReplacedForMcpServers": "저장된 대화의 커넥터 설정이 오래되었을 수 있어 이 채팅은 이전 메시지를 포함한 새 대화에서 계속됩니다.",
       "sessionRestoredWithHistory": "{{agent}}에서 이전 세션을 다시 열지 못해 이 채팅은 이전 메시지를 포함한 새 대화에서 계속됩니다.",
       "providerExitedAnswer": "{{agent}}이(가) 중지되어 답변이 전송되지 않았습니다. 계속하려면 메시지를 보내세요.",
       "providerExitedRejection": "이 메시지가 전송되기 전에 {{agent}}이(가) 중지되었습니다.",
@@ -4472,7 +4472,7 @@
       "agentSwitchNoAccount": "{{targetAgent}}(으)로 전환하지 못했습니다. 여기에서 로그인되어 있지 않습니다. {{targetAgent}}에 로그인한 다음 이 메시지를 다시 보내세요. 이 채팅은 계속 {{agent}}을(를) 사용합니다.",
       "agentSwitchDropsApprovals": "{{targetAgent}}은(는) 작업 전에 승인을 요청할 수 없으므로, 승인을 요청하는 동안 이 채팅은 계속 {{agent}}을(를) 사용합니다.",
       "agentSwitchFailed": "에이전트를 전환하지 못해 이 채팅은 계속 {{agent}}을(를) 사용합니다.",
-      "mcpServerFailed": "{{server}} MCP 서버에 연결하지 못했습니다. 다시 연결하거나 제거하세요.",
+      "mcpServerFailed": "{{server}} 커넥터에 연결하지 못했습니다. 다시 연결하거나 제거하세요.",
       "codexSystemHomeMissing": "이 채팅을 시작하려 할 때 Codex의 시스템 기본 폴더가 없었습니다. 이 채팅을 실행하는 컴퓨터에서 이 채팅과 같은 HOME을 사용하는 터미널을 열고 지원되는 동일한 Codex 설치로 `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server`를 실행하세요. Codex가 ~/.codex를 생성하면 해당 명령을 중지하고 채팅을 다시 시도하세요.",
       "conversationOpenElsewhere": "다른 Codex 창, 터미널 또는 채팅에서 이 대화가 열려 있습니다. 해당 위치에서 닫고 다시 시도하세요.",
       "conversationHeldByOrcaServer": "Orca의 자체 Codex 서버가 아직 이 대화를 점유하고 있습니다. 다른 Codex 채팅을 닫고 약 2분 정도 기다린 후 다시 시도하세요.",
@@ -5416,8 +5416,8 @@
         "updateNeeded": "업데이트 필요",
         "waiting": "설치 대기 중"
       },
-      "addConnector": "커넥터 추가",
-      "connectors": "커넥터",
+      "addConnector": "채널 추가",
+      "connectors": "채널",
       "retry": "다시 시도",
       "memoryHistory": {
         "today": "오늘",
@@ -7844,7 +7844,7 @@
       }
     },
     "connectors": {
-      "back": "커넥터로 돌아가기",
+      "back": "채널로 돌아가기",
       "addOrg": "조직 추가",
       "addWorkspace": "워크스페이스 추가",
       "addAnotherWorkspace": "다른 워크스페이스 추가",
@@ -9438,11 +9438,11 @@
       "workspacesNone": "에이전트가 열린 워크스페이스 없음",
       "workspacesOne": "워크스페이스: 에이전트가 열린 곳 1개",
       "workspacesMany": "워크스페이스: 에이전트가 열린 곳 {{count}}개",
-      "toolsReading": "내 도구: MCP 서버…",
-      "toolsDone": "MCP 서버 확인함",
-      "toolsNone": "아직 MCP 서버 없음",
-      "toolsOne": "MCP 서버 1개: {{names}}",
-      "toolsMany": "MCP 서버 {{count}}개: {{names}}",
+      "toolsReading": "내 도구: 커넥터…",
+      "toolsDone": "커넥터 확인함",
+      "toolsNone": "아직 커넥터 없음",
+      "toolsOne": "커넥터 1개: {{names}}",
+      "toolsMany": "커넥터 {{count}}개: {{names}}",
       "startAgent": "{{agent}} 시작"
     },
     "accessRequest": {
@@ -9610,7 +9610,7 @@
       "emptyArgument": "비어 있음",
       "valueNew": "새 값",
       "valueSaved": "저장됨",
-      "hostMcpServers": "내 MCP 서버",
+      "hostMcpServers": "내 커넥터",
       "signInNeedsNewerOrca": "앱에 로그인하려면 더 최신 버전이 필요합니다.",
       "lostLogin": "저장된 로그인 정보 또는 키가 없습니다"
     },
@@ -9977,7 +9977,7 @@
       "search": "앱 검색",
       "onBot": "{{bot}}의 앱",
       "noMatch": "“{{query}}”과(와) 일치하는 앱이 없습니다.",
-      "connectors": "커넥터",
+      "connectors": "채널",
       "composio": {
         "connectTitle": "Composio 연결",
         "once": "한 번만 연결하면 모든 봇에서 사용",
@@ -10304,7 +10304,7 @@
     "filter": "필터",
     "allApps": "모든 앱",
     "added": "추가됨",
-    "addTitle": "MCP 서버 추가",
+    "addTitle": "커넥터 추가",
     "customServer": "사용자 지정 서버",
     "customServerLine": "URL, 명령 또는 붙여넣은 설정",
     "noMatch": "“{{query}}”와(과) 일치하는 앱이 없습니다.",
@@ -10368,9 +10368,9 @@
     "url": "URL",
     "command": "명령",
     "arguments": "인수",
-    "title": "MCP 서버",
-    "reading": "MCP 서버 읽는 중…",
-    "unavailable": "{{host}}에서는 MCP 서버를 사용할 수 없습니다",
+    "title": "커넥터",
+    "reading": "커넥터 읽는 중…",
+    "unavailable": "{{host}}에서는 커넥터를 사용할 수 없습니다",
     "signedInTo": "{{app}}에 로그인됨",
     "allWorkspaces": "모든 워크스페이스",
     "includingLater": "나중에 추가되는 워크스페이스 포함",
@@ -10385,14 +10385,14 @@
     "restartAction": "다시 시작",
     "restarted": "세션 {{count}}개를 다시 시작했습니다",
     "agentFileTitle": "{{agent}}에서 {{server}}을(를) 켤까요?",
-    "agentFileMessage": "Orca가 {{agent}}의 설정 파일({{file}})에서 MCP 서버를 관리합니다. 직접 추가한 항목은 그대로 유지됩니다.",
-    "agentFilesMessage": "Orca가 각 에이전트의 설정 파일에서 MCP 서버를 관리합니다. 직접 추가한 항목은 그대로 유지됩니다.",
+    "agentFileMessage": "Orca가 {{agent}}의 설정 파일({{file}})에서 커넥터를 관리합니다. 직접 추가한 항목은 그대로 유지됩니다.",
+    "agentFilesMessage": "Orca가 각 에이전트의 설정 파일에서 커넥터를 관리합니다. 직접 추가한 항목은 그대로 유지됩니다.",
     "allow": "허용",
     "removeTitle": "{{name}}을(를) 제거할까요?",
     "removeMessageSavedData": "이 서버를 사용하는 세션은 즉시 접근 권한을 잃을 수 있습니다. 이 서버용으로 저장된 헤더, 환경 변수 또는 로그인 정보가 삭제될 수 있습니다. 그런 경우 접근 권한을 되찾으려면 정보를 다시 입력하거나 다시 로그인해야 할 수 있습니다.",
     "remove": "제거",
     "moveTitle": "{{name}}을(를) Orca로 이동할까요?",
-    "moveMessage": "Orca는 이 호스트의 MCP 서버 목록에서 새 항목 또는 기존 항목을 사용합니다. {{agents}}의 설정에서 조건에 맞는 사본을 제거하려고 합니다. 설정 파일에서 항목을 제거하기 전에 Orca가 해당 파일을 백업합니다.",
+    "moveMessage": "Orca는 이 호스트의 커넥터 목록에서 새 항목 또는 기존 항목을 사용합니다. {{agents}}의 설정에서 조건에 맞는 사본을 제거하려고 합니다. 설정 파일에서 항목을 제거하기 전에 Orca가 해당 파일을 백업합니다.",
     "move": "이동",
     "workspacesCount": "워크스페이스 {{count}}개",
     "workspacesAllButCount": "{{count}}개 제외 전체",

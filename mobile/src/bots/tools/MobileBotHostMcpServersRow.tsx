@@ -83,7 +83,7 @@ export function MobileBotHostMcpServersRow(props: {
   if (!relayed) {
     return null
   }
-  const label = t('bots.tools.hostMcpServers', 'Your MCP servers')
+  const label = t('bots.tools.hostMcpServers', 'Your connectors')
   const set = (enabled: boolean) => {
     if (!client) {
       return

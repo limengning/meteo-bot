@@ -113,7 +113,7 @@ export function MobileMcpWorkspacesPage(props: {
                 {t(
                   'mcpServers.workspacesBotsHint',
                   'Bots also need “{{setting}}” on in each bot’s Tools settings.',
-                  { setting: t('bots.tools.hostMcpServers', 'Your MCP servers') }
+                  { setting: t('bots.tools.hostMcpServers', 'Your connectors') }
                 )}
               </SettingsNote>
             </>

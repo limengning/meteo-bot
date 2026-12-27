@@ -13,14 +13,14 @@ export function formatMcpConfigError(
     case 'config-too-large':
       return t(
         'settings.mcp.errors.configTooLarge',
-        'MCP config exceeds the inspection size limit.'
+        'Connector config exceeds the inspection size limit.'
       )
     case 'invalid-json':
       return config.errorDetail || t('settings.mcp.invalidJson', 'Invalid JSON')
     case 'collection-too-large':
       return t(
         'settings.mcp.errors.collectionTooLarge',
-        'MCP server collection exceeds the inspection limits.'
+        'Connector collection exceeds the inspection limits.'
       )
     case undefined:
       break
@@ -38,14 +38,17 @@ export function formatMcpServerIssue(
     case 'command-too-long':
       return t(
         'settings.mcp.errors.commandTooLong',
-        'Command exceeds the MCP inspection field limit.'
+        'Command exceeds the connector inspection field limit.'
       )
     case 'url-too-long':
-      return t('settings.mcp.errors.urlTooLong', 'URL exceeds the MCP inspection field limit.')
+      return t(
+        'settings.mcp.errors.urlTooLong',
+        'URL exceeds the connector inspection field limit.'
+      )
     case 'env-too-large':
       return t(
         'settings.mcp.errors.envTooLarge',
-        'Environment exceeds the MCP inspection field limits.'
+        'Environment exceeds the connector inspection field limits.'
       )
     case 'missing-command-or-url':
       return t('settings.mcp.errors.missingCommandOrUrl', 'Missing command or URL.')

@@ -25,7 +25,7 @@ export function mcpServerSubPageFromNavigation(
   }
   return {
     id,
-    title: translate('settings.mcpServers.serverFallbackTitle', 'MCP server'),
+    title: translate('settings.mcpServers.serverFallbackTitle', 'Connector'),
     host: runtimeTargetEnvironmentId(target.hostScope ?? fallbackHost),
     ...(target.intent === 'enter-mcp-key' ? { enterKey: true } : {})
   }

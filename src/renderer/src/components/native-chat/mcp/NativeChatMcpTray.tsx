@@ -177,7 +177,7 @@ type McpTrayViewProps = {
 
 export function NativeChatMcpTrayView(props: McpTrayViewProps): React.JSX.Element {
   const t = useTranslate()
-  const title = t('components.native-chat.mcp.title', 'MCP servers')
+  const title = t('components.native-chat.mcp.title', 'Connectors')
   const closeLabel = t('components.native-chat.mcp.close', 'Close')
   const [openFailure, setOpenFailure] = useState<AgentSessionMcpPanelState['result']>(null)
   const failureOpen = openFailure !== null && openFailure === props.state.result
@@ -288,7 +288,7 @@ export function NativeChatMcpTrayView(props: McpTrayViewProps): React.JSX.Elemen
               className="inline-flex items-center gap-1 rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               onClick={props.manageServers}
             >
-              {t('components.native-chat.mcp.manage', 'Manage MCP servers')}
+              {t('components.native-chat.mcp.manage', 'Manage connectors')}
               <ArrowUpRight className="size-3" aria-hidden />
             </button>
           </div>

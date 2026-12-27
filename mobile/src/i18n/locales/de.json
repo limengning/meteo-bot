@@ -1682,11 +1682,11 @@
         "plugin": "Plugin",
         "session": "Sitzung"
       },
-      "title": "MCP-Server",
-      "notRunning": "Die MCP-Server verbinden sich beim Senden der nächsten Nachricht.",
-      "readFailed": "MCP-Server konnten nicht geladen werden.",
+      "title": "Konnektoren",
+      "notRunning": "Die Konnektoren verbinden sich beim Senden der nächsten Nachricht.",
+      "readFailed": "Konnektoren konnten nicht geladen werden.",
       "retry": "Erneut versuchen",
-      "empty": "Für diesen Chat sind keine MCP-Server eingerichtet.",
+      "empty": "Für diesen Chat sind keine Konnektoren eingerichtet.",
       "unreported": "{{agent}} meldet keinen Verbindungsstatus.",
       "signIn": "Anmelden",
       "reconnect": "Neu verbinden",
@@ -1709,9 +1709,9 @@
         "failed": "Fehler: {{count}}"
       },
       "pasteHint": "Wenn der Browser auf einer Seite landet, die nicht lädt, ihre Adresse kopieren und hier einfügen.",
-      "manage": "MCP-Server verwalten",
+      "manage": "Konnektoren verwalten",
       "stillFailing": "Nach dem erneuten Verbinden weiterhin fehlerhaft.",
-      "needsNewerOrca": "Orca auf {{host}} aktualisieren, um hier MCP-Server zu verwalten.",
+      "needsNewerOrca": "Orca auf {{host}} aktualisieren, um hier Konnektoren zu verwalten.",
       "pasteHintCopyLink": "Der Browser konnte nicht automatisch geöffnet werden. Tippe auf „Link kopieren“, öffne den Link in deinem Browser und füge dann die endgültige Adresse hier ein."
     },
     "lookAroundOff": {
@@ -2488,7 +2488,7 @@
       "slashCommandDescriptions": {
         "newChat": "Neuen Chat starten",
         "compactContext": "Gesprächskontext komprimieren",
-        "mcpManage": "MCP-Server verwalten",
+        "mcpManage": "Konnektoren verwalten",
         "model": "Modell auswählen",
         "effort": "Denkaufwand auswählen",
         "planSwitch": "In den Planmodus wechseln",
@@ -3558,7 +3558,7 @@
       "moreActions": "Weitere Aktionen",
       "automations": "Automatisierungen",
       "sharedLinks": "Geteilte Links",
-      "mcpServers": "MCP-Server"
+      "mcpServers": "Konnektoren"
     },
     "deleteConfirm": {
       "changes_one": "{{count}} nicht committete Änderung",
@@ -3725,7 +3725,7 @@
       "terminal": "Terminal",
       "workspace": "Arbeitsbereich",
       "automations": "Automatisierungen",
-      "mcpServers": "MCP-Server",
+      "mcpServers": "Konnektoren",
       "editComputer": "Computer bearbeiten"
     }
   },
@@ -4416,7 +4416,7 @@
       "notSignedIn": "{{agent}} ist nicht angemeldet.",
       "previousExitUnverifiable": "{{agent}}: Die vorherige Instanz konnte nicht gestoppt werden.",
       "sessionBackendChanged": "Die Anmeldung bei Antigravity hat sich geändert. Daher wird dieser Chat in einer neuen Unterhaltung fortgesetzt, die die früheren Nachrichten enthält.",
-      "sessionReplacedForMcpServers": "Die MCP-Serverkonfiguration der gespeicherten Unterhaltung ist möglicherweise veraltet, daher wird dieser Chat mit den bisherigen Nachrichten in einer neuen Unterhaltung fortgesetzt.",
+      "sessionReplacedForMcpServers": "Die Konnektor-Konfiguration der gespeicherten Unterhaltung ist möglicherweise veraltet, daher wird dieser Chat mit den bisherigen Nachrichten in einer neuen Unterhaltung fortgesetzt.",
       "sessionRestoredWithHistory": "{{agent}} konnte die frühere Sitzung nicht wieder öffnen, daher wird dieser Chat in einer neuen Unterhaltung fortgesetzt, die die früheren Nachrichten enthält.",
       "providerExitedAnswer": "{{agent}} wurde gestoppt, daher wurde die Antwort nicht gesendet. Zum Fortfahren eine Nachricht senden.",
       "providerExitedRejection": "{{agent}} wurde gestoppt, bevor diese Nachricht gesendet wurde.",
@@ -4473,7 +4473,7 @@
       "agentSwitchNoAccount": "Wechsel zu {{targetAgent}} nicht möglich: Hier fehlt die Anmeldung. Melde dich bei {{targetAgent}} an und sende diese Nachricht erneut. Dieser Chat bleibt bei {{agent}}.",
       "agentSwitchDropsApprovals": "{{targetAgent}} kann vor dem Ausführen von Aktionen nicht um Freigabe bitten. Deshalb bleibt der Chat bei {{agent}}, solange dieser um Freigabe bittet.",
       "agentSwitchFailed": "Der Agent konnte nicht gewechselt werden. Dieser Chat bleibt bei {{agent}}.",
-      "mcpServerFailed": "Der MCP-Server {{server}} konnte nicht verbunden werden. Verbinde ihn erneut oder entferne ihn.",
+      "mcpServerFailed": "Der Konnektor {{server}} konnte nicht verbunden werden. Verbinde ihn erneut oder entferne ihn.",
       "codexSystemHomeMissing": "Der System-Standardordner von Codex fehlte, als dieser Chat gestartet werden sollte. Öffne auf dem Computer, auf dem dieser Chat läuft, ein Terminal mit demselben HOME wie dieser Chat und führe `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server` mit derselben unterstützten Codex-Installation aus. Sobald Codex ~/.codex erstellt hat, beende diesen Befehl und versuche den Chat erneut.",
       "conversationOpenElsewhere": "Ein anderes Codex-Fenster, ein Terminal oder ein Chat hält diese Unterhaltung geöffnet. Schließe sie dort und versuche es erneut.",
       "conversationHeldByOrcaServer": "Orcas eigener Codex-Server hält diese Unterhaltung noch geöffnet. Schließe deine anderen Codex-Chats, warte etwa zwei Minuten und versuche es dann erneut.",
@@ -5417,8 +5417,8 @@
         "updateNeeded": "Update erforderlich",
         "waiting": "Wartet auf Installation"
       },
-      "addConnector": "Konnektor hinzufügen",
-      "connectors": "Konnektoren",
+      "addConnector": "Kanal hinzufügen",
+      "connectors": "Kanäle",
       "retry": "Erneut versuchen",
       "memoryHistory": {
         "today": "Heute",
@@ -8906,11 +8906,11 @@
       "workspacesNone": "Keine Arbeitsbereiche mit offenem Agenten",
       "workspacesOne": "Arbeitsbereiche: 1 mit offenem Agenten",
       "workspacesMany": "Arbeitsbereiche: {{count}} mit offenem Agenten",
-      "toolsReading": "Deine Werkzeuge: MCP-Server…",
-      "toolsDone": "Deine MCP-Server angesehen",
-      "toolsNone": "Noch keine MCP-Server",
-      "toolsOne": "1 MCP-Server: {{names}}",
-      "toolsMany": "{{count}} MCP-Server: {{names}}",
+      "toolsReading": "Deine Werkzeuge: Konnektoren…",
+      "toolsDone": "Deine Konnektoren angesehen",
+      "toolsNone": "Noch keine Konnektoren",
+      "toolsOne": "1 Konnektor: {{names}}",
+      "toolsMany": "{{count}} Konnektoren: {{names}}",
       "startAgent": "{{agent}} starten"
     },
     "accessRequest": {
@@ -9078,7 +9078,7 @@
       "emptyArgument": "Leer",
       "valueNew": "Neuer Wert",
       "valueSaved": "Gespeichert",
-      "hostMcpServers": "Deine MCP-Server",
+      "hostMcpServers": "Deine Konnektoren",
       "signInNeedsNewerOrca": "Die Anmeldung bei Apps erfordert eine neuere Version.",
       "lostLogin": "Gespeicherte Anmeldung oder Schlüssel fehlt"
     },
@@ -9445,7 +9445,7 @@
       "search": "Apps durchsuchen",
       "onBot": "Bei {{bot}}",
       "noMatch": "Keine App passt zu „{{query}}“.",
-      "connectors": "Konnektoren",
+      "connectors": "Kanäle",
       "composio": {
         "connectTitle": "Composio verbinden",
         "once": "Einmal, für alle deine Bots",
@@ -9867,7 +9867,7 @@
       "needsSignIn": "Anmeldung erforderlich"
     },
     "connectors": {
-      "back": "Zurück zu den Konnektoren",
+      "back": "Zurück zu den Kanäle",
       "addOrg": "Organisation hinzufügen",
       "addWorkspace": "Workspace hinzufügen",
       "addAnotherWorkspace": "Weiteren Workspace hinzufügen",
@@ -10314,7 +10314,7 @@
     "filter": "Filtern",
     "allApps": "Alle Apps",
     "added": "Hinzugefügt",
-    "addTitle": "MCP-Server hinzufügen",
+    "addTitle": "Konnektoren hinzufügen",
     "customServer": "Eigener Server",
     "customServerLine": "URL, Befehl oder eingefügte Konfiguration",
     "noMatch": "Keine App passt zu „{{query}}“.",
@@ -10383,9 +10383,9 @@
     "url": "URL",
     "command": "Befehl",
     "arguments": "Argumente",
-    "title": "MCP-Server",
-    "reading": "MCP-Server werden gelesen…",
-    "unavailable": "MCP-Server sind auf {{host}} nicht verfügbar",
+    "title": "Konnektoren",
+    "reading": "Konnektoren werden gelesen…",
+    "unavailable": "Konnektoren sind auf {{host}} nicht verfügbar",
     "signedInTo": "Bei {{app}} angemeldet",
     "allWorkspaces": "Alle Arbeitsbereiche",
     "includingLater": "Auch später hinzugefügte",
@@ -10400,14 +10400,14 @@
     "restartAction": "Neu starten",
     "restarted": "Neu gestartete Sitzungen: {{count}}",
     "agentFileTitle": "{{server}} für {{agent}} aktivieren?",
-    "agentFileMessage": "Orca legt deine MCP-Server in der Einstellungsdatei von {{agent}} ({{file}}) ab. Deine eigenen Einträge bleiben, wie sie sind.",
-    "agentFilesMessage": "Orca legt deine MCP-Server in den Einstellungsdateien der Agenten ab. Deine eigenen Einträge bleiben, wie sie sind.",
+    "agentFileMessage": "Orca legt deine Konnektoren in der Einstellungsdatei von {{agent}} ({{file}}) ab. Deine eigenen Einträge bleiben, wie sie sind.",
+    "agentFilesMessage": "Orca legt deine Konnektoren in den Einstellungsdateien der Agenten ab. Deine eigenen Einträge bleiben, wie sie sind.",
     "allow": "Zulassen",
     "removeTitle": "{{name}} entfernen?",
     "removeMessageSavedData": "Sitzungen, die ihn verwenden, verlieren möglicherweise sofort den Zugriff. Dabei können gespeicherte Header, Umgebungsvariablen oder die Anmeldung dafür gelöscht werden. In diesem Fall musst du sie eventuell erneut eingeben oder dich erneut anmelden, um den Zugriff wiederherzustellen.",
     "remove": "Entfernen",
     "moveTitle": "{{name}} nach Orca verschieben?",
-    "moveMessage": "Orca verwendet einen neuen oder bestehenden Eintrag in der MCP-Serverliste dieses Hosts. Es versucht, infrage kommende Kopien aus den Einstellungen für {{agents}} zu entfernen. Bevor Orca Einträge aus einer Einstellungsdatei entfernt, legt es eine Sicherungskopie dieser Datei an.",
+    "moveMessage": "Orca verwendet einen neuen oder bestehenden Eintrag in der Konnektorenliste dieses Hosts. Es versucht, infrage kommende Kopien aus den Einstellungen für {{agents}} zu entfernen. Bevor Orca Einträge aus einer Einstellungsdatei entfernt, legt es eine Sicherungskopie dieser Datei an.",
     "move": "Verschieben",
     "workspacesCount": "{{count}} Arbeitsbereiche",
     "workspacesAllButCount": "Alle außer {{count}}",

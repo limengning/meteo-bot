@@ -31,7 +31,7 @@ export function CodexSharedSettingsNoticeCardBody({
         <CardDescription>
           {t(
             'terminal.codexSharedSettingsNotice.description',
-            'Codex may ask again to trust folders or approve commands. Re-add any MCP servers you added only in Orca.'
+            'Codex may ask again to trust folders or approve commands. Re-add any connectors you added only in Orca.'
           )}
         </CardDescription>
       </CardContent>

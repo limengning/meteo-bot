@@ -55,7 +55,7 @@ The bot looks at what that task needs, does one small piece of it right away and
 
 For code changes, the bot hands the work to a worker: a Claude Code or Codex session in its own new workspace (a git worktree), so its changes stay out of your checkout. Workers show up under the bot in the sidebar, and their pull requests come back to the bot.
 
-A template comes with a purpose and, for some, abilities and schedules. Its schedules start turned off. Its automations and connectors are set up in the bot's first chat, once you pick the repo or channel.
+A template comes with a purpose and, for some, abilities and schedules. Its schedules start turned off. Its automations and channels are set up in the bot's first chat, once you pick the repo or channel.
 
 ## Talk to it
 
@@ -95,7 +95,7 @@ An automation created from a group room can run in that room. Its member can men
 
 Ask the bot in chat to do something on a schedule ("every weekday at 9") or when something happens ("when a pull request is opened in acme/web"). It sets up the automation and tells you where it runs and where the results go. The automation shows in the bot's panel, where you can pause or resume it.
 
-Schedules can be hourly, daily, weekdays, weekly, cron or RRULE. The events a bot can start on depend on the connectors you've added. See [Connectors](/docs/bots/connectors) and [Scheduled automations](/docs/cli/automations).
+Schedules can be hourly, daily, weekdays, weekly, cron or RRULE. The events a bot can start on depend on the channels you've added. See [Channels](/docs/bots/channels) and [Scheduled automations](/docs/cli/automations).
 
 <ImagePlaceholder
   src="/docs/bots/triggers.webp"
@@ -124,13 +124,13 @@ A bot's work stays in Orca, so you can pick it up at any point:
 
 ## Reach it from Slack, GitHub and Linear
 
-Add a connector from the bot's **Connectors** tab. Then people ask it where they already work:
+Add a channel from the bot's **Channels** tab. Then people ask it where they already work:
 
 - **Slack:** `@scout` in a channel, or a direct message. Each bot is its own Slack app.
 - **GitHub:** a mention on an issue or pull request, as the bot's **How to ask** line shows.
 - **Linear:** `@Orca scout` on an issue (Linear mentions go through the Orca app), or the label `bot:scout`.
 
-Slack needs a one-time App Configuration Token per workspace. Your workspace may also need an admin to approve the bot's app. [Connectors](/docs/bots/connectors#slack) walks through it.
+Slack needs a one-time App Configuration Token per workspace. Your workspace may also need an admin to approve the bot's app. [Channels](/docs/bots/channels#slack) walks through it.
 
 ## Decide who can ask
 
@@ -152,7 +152,7 @@ If you run a bot in another bot app, select **+** in the **Bots** section, then 
 ## Next steps
 
 - [Use cases](/docs/bots/use-cases): nine jobs to hand a bot, step by step.
-- [Connectors](/docs/bots/connectors): reach your bot from Slack, GitHub and Linear, and let it work in Google.
+- [Channels](/docs/bots/channels): reach your bot from Slack, GitHub and Linear, and let it work in Google.
 - [Import a bot](/docs/bots/import): bring over a bot you already have in another app.
 - [Security](/docs/bots/security): what a bot can reach, who can ask it, and where its data stays.
 - [Orchestration](/docs/cli/orchestration): coordinate supervised workers across repositories.

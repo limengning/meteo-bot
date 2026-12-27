@@ -132,6 +132,6 @@ function getWindowSectionLabel(
     case 'plan':
       return t('auto.components.status.bar.tooltip.cursor.plan', 'Plan')
     case 'mcp':
-      return t('auto.components.status.bar.tooltip.zcode.mcp', 'MCP')
+      return t('auto.components.status.bar.tooltip.zcode.mcp', 'Connector')
   }
 }

@@ -1,6 +1,6 @@
 ---
 title: Settings reference
-description: 'Complete reference to every Orca Settings pane: updates, appearance, chat, terminal, agents, MCP servers, browser, voice, SSH, plugins, and shortcuts.'
+description: 'Complete reference to every Orca Settings pane: updates, appearance, chat, terminal, agents, connectors, browser, voice, SSH, plugins, and shortcuts.'
 keywords: ['settings', 'preferences', 'keyboard shortcuts', 'keybindings', 'theme', 'appearance']
 ---
 
@@ -123,9 +123,9 @@ Choose whether agents open as chats under **Settings → Chat** or **Settings �
 - **Keep the screen on** — off by default, so the screen can turn off and lock while the computer stays awake. Turn it on if a locked screen gets in an agent's way, such as a password manager that locks its SSH agent, or if a MacBook on battery with the lid closed goes to sleep when its external display does. Windows PCs with Modern Standby and Linux systems with systemd older than 257 can sleep once the screen turns off, so Orca always keeps their screen on while it keeps them awake. Also in the coffee menu.
 - **Skill freshness** — the Agents pane and skill cards still show full status. Sidebar navigation only badges skills that need action (**Update available**, **Needs attention** / review); healthy, loading, and optional not-installed rows stay quiet. Use **Update** in the dialog to refresh global skills in the background (no terminal). Progress appears on the status bar; closing the dialog does not cancel the run. See [Orca skills](/docs/cli/skills#keep-skills-up-to-date).
 
-## MCP servers
+## Connectors
 
-- One list of MCP servers per host: add a server once, sign in once, and choose which agents and workspaces get it. Changes apply to new sessions. See [MCP servers](/docs/agents/mcp-servers).
+- One list of connectors per host: add a connector once, sign in once, and choose which agents and workspaces get it. Changes apply to new sessions. See [Connectors](/docs/agents/mcp-servers).
 
 ## AI Provider Accounts
 
@@ -233,7 +233,7 @@ Choose whether agents open as chats under **Settings → Chat** or **Settings �
 - Auto-run commands on worktree create.
 - Repo icons for the sidebar: choose an icon, full searchable emoji picker, uploaded image, website favicon, or GitHub avatar, then pick a preset or custom hex badge color.
 - Source Control AI overrides for commit messages, pull request details, and branch names. See [AI action recipes](/docs/review/commit-push#per-repo-ai-action-recipes).
-- **MCP servers** — turn each of the host's servers on or off for this repo, and see the servers the repo's own `.mcp.json` defines. See [MCP servers](/docs/agents/mcp-servers#in-a-repository-and-for-bots).
+- **Connectors** — turn each of the host's connectors on or off for this repo, and see the connectors the repo's own `.mcp.json` defines. See [Connectors](/docs/agents/mcp-servers#in-a-repository-and-for-bots).
 - **Worktree Shared Paths** — gitignored paths to materialize from the primary checkout into each new worktree (APFS clone-copy on macOS when possible, otherwise symlink). Complements repo-checked-in `worktree.sharedDirectories` in `orca.yaml` and `.worktreeinclude` (see [Worktrees](/docs/model/worktrees)).
 
 ## Floating Workspace

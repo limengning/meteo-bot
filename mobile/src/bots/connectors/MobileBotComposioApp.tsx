@@ -75,7 +75,7 @@ export function MobileBotComposioApp(
       <SheetHeader
         title={connection.name}
         subtitle={t('bots.composio.viaComposio', 'via Composio')}
-        onBack={{ label: t('bots.connectors.back', 'Back to Connectors'), onPress: props.onBack }}
+        onBack={{ label: t('bots.connectors.back', 'Back to Channels'), onPress: props.onBack }}
       />
       {props.banner}
       <SettingsSection first>

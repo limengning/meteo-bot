@@ -63,7 +63,7 @@ export function botSettingsPageTitle(page: BotSettingsPage): string {
     case 'memory':
       return translate('settings.bots.memory', 'Memory')
     case 'connectors':
-      return translate('settings.bots.connectors', 'Connectors')
+      return translate('settings.bots.connectors', 'Channels')
     case 'who-can-ask':
       return translate('bots.settingsView.whoCanAsk', 'Who can ask')
     case 'tools':

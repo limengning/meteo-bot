@@ -25,7 +25,7 @@ export function getRightSidebarTabLabel(
     case 'bot-activity':
       return t('bots.activity.title', 'Activity')
     case 'bot-connectors':
-      return t('bots.connectors.title', 'Connectors')
+      return t('bots.connectors.title', 'Channels')
     case 'bot-chats':
       return t('bots.chats.title', 'Chats')
     case 'bot-people':

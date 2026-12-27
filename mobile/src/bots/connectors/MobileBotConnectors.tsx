@@ -83,7 +83,7 @@ export function useMobileBotConnectorSettings(
   const names = connectorNames(settings.routeBot.bot, webhooks.row !== null, t)
   const row = (
     <ListRow
-      title={t('settings.bots.connectors', 'Connectors')}
+      title={t('settings.bots.connectors', 'Channels')}
       subtitle={names.length > 0 ? names.join(', ') : undefined}
       subtitleLines={1}
       navigates
@@ -231,7 +231,7 @@ function ConnectorsPage(
           hostName={props.hostName}
           only={page.key}
           routeBot={props.routeBot}
-          onBack={{ label: t('settings.bots.connectors', 'Connectors'), onPress: list }}
+          onBack={{ label: t('settings.bots.connectors', 'Channels'), onPress: list }}
           save={props.save}
           setSaving={props.setSaving}
           showToast={props.showToast}
@@ -303,7 +303,7 @@ function ConnectorsPage(
     return (
       <>
         <SheetHeader
-          title={t('settings.bots.connectors', 'Connectors')}
+          title={t('settings.bots.connectors', 'Channels')}
           onBack={{ label: t('bots.lookAround.back', 'Back to Settings'), onPress: props.onBack }}
         />
         {props.banner}
@@ -312,7 +312,7 @@ function ConnectorsPage(
           <ListRow
             key="add"
             leading={<Plus size={18} color={colors.textMuted} />}
-            title={t('settings.bots.addConnector', 'Add a connector')}
+            title={t('settings.bots.addConnector', 'Add a channel')}
             onPress={() => setPage({ kind: 'add' })}
           />
         </SettingsSection>

@@ -171,7 +171,7 @@ export function McpRepoServersSection({
   return (
     <SettingsGroup
       wrapAction
-      title={t('settings.mcpServers.title', 'MCP servers')}
+      title={t('settings.mcpServers.title', 'Connectors')}
       description={t(
         'settings.mcpServers.repo.inheritedDescription',
         'Inherit servers enabled for all workspaces on {{host}}. Override individual servers below.',
@@ -212,7 +212,7 @@ export function McpRepoServersSection({
             role="status"
           >
             <Loader2 className="size-3.5 animate-spin" />
-            <span>{t('settings.mcpServers.loading', 'Reading MCP servers…')}</span>
+            <span>{t('settings.mcpServers.loading', 'Reading connectors…')}</span>
           </div>
         ) : null}
         <SettingsGroupScrollRows preserveRowState rowCount={servers.length} label={onTitle}>

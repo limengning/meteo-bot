@@ -15,7 +15,7 @@ export function useNativeChatStartingActivity(
             kind: 'description',
             text: t(
               'components.native-chat.status.startingWithMcpServers',
-              'Starting {{agent}} with MCP servers: {{servers}}…',
+              'Starting {{agent}} with connectors: {{servers}}…',
               { agent, servers: mcpServers.join(', ') }
             )
           }

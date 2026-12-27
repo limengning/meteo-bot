@@ -140,7 +140,7 @@ function ComputerConnectors({ computer }: { computer: BotSettingsComputer }): Re
   return (
     <section className={SETTINGS_GROUP_BLOCK_CLASS}>
       <SettingsSubsectionHeader
-        title={t('settings.bots.connectors', 'Connectors')}
+        title={t('settings.bots.connectors', 'Channels')}
         description={
           computer.local
             ? t('settings.bots.connectorsDescription', 'Where people can reach your bots.')

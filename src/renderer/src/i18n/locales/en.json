@@ -1859,7 +1859,7 @@
     "followSymlinkedDirectories": "Follow symlinked directories",
     "followSymlinkedDirectoriesDescription": "Include linked folders in Quick Open and expand local links in File Explorer.",
     "accounts": {
-      "codexRemoveHome": "Orca deletes this account's Codex folder on {{host}}, including its sign-in and MCP logins. This cannot be undone. If it is selected, the next Codex you start uses System default.",
+      "codexRemoveHome": "Orca deletes this account's Codex folder on {{host}}, including its sign-in and connector logins. This cannot be undone. If it is selected, the next Codex you start uses System default.",
       "claudeRemoveProfile": "Orca deletes this account's own Claude folder and the sign-in saved in it on {{host}}. Your System default login and chat history shared with it stay. If it is selected, the next Claude you start uses System default.",
       "search": {
         "region": "region",
@@ -1954,8 +1954,8 @@
     },
     "mcp": {
       "inspectFailed": "Unable to inspect {{directory}}.",
-      "inspectConfigsFailed": "Unable to inspect MCP configs.",
-      "createConfigFailed": "Failed to create MCP config.",
+      "inspectConfigsFailed": "Unable to inspect connector configs.",
+      "createConfigFailed": "Failed to create connector config.",
       "unreadable": "Unreadable",
       "notFound": "Not found",
       "invalidJson": "Invalid JSON",
@@ -1967,16 +1967,16 @@
       "serverCount_other": "{{count}} servers",
       "workspace": "Workspace",
       "claudeWorkspace": "Claude workspace",
-      "connectSshToInspect": "Connect this SSH repo to inspect or add MCP configs.",
+      "connectSshToInspect": "Connect this SSH repo to inspect or add connector configs.",
       "workspacePathUnavailable": "This workspace path is not available from this host.",
       "workspacePathMissing": "This workspace path is not available on disk.",
       "errors": {
-        "configTooLarge": "MCP config exceeds the inspection size limit.",
-        "collectionTooLarge": "MCP server collection exceeds the inspection limits.",
+        "configTooLarge": "Connector config exceeds the inspection size limit.",
+        "collectionTooLarge": "Connector collection exceeds the inspection limits.",
         "entryNotObject": "Server entry must be an object.",
-        "commandTooLong": "Command exceeds the MCP inspection field limit.",
-        "urlTooLong": "URL exceeds the MCP inspection field limit.",
-        "envTooLarge": "Environment exceeds the MCP inspection field limits.",
+        "commandTooLong": "Command exceeds the connector inspection field limit.",
+        "urlTooLong": "URL exceeds the connector inspection field limit.",
+        "envTooLarge": "Environment exceeds the connector inspection field limits.",
         "missingCommandOrUrl": "Missing command or URL.",
         "missingUrl": "Missing URL.",
         "missingCommand": "Missing command."
@@ -2263,7 +2263,7 @@
       "memory": "Memory",
       "useTheirs": "Use theirs",
       "keepMine": "Keep mine",
-      "connectors": "Connectors",
+      "connectors": "Channels",
       "connectorsDescription": "Where people can reach your bots.",
       "noSlackWorkspaces": "No Slack workspaces yet",
       "comingSoon": "Coming soon",
@@ -2309,7 +2309,7 @@
       },
       "noGitHubBots": "No bots on GitHub yet",
       "whoCanAsk": "Who can ask {{bot}}",
-      "addConnector": "Add a connector",
+      "addConnector": "Add a channel",
       "connectorRequests": "{{count}} requests",
       "connectorRequests_one": "{{count}} request",
       "connectorRequests_other": "{{count}} requests",
@@ -2399,10 +2399,10 @@
           "showValue": "Show value"
         },
         "hostMcpNone": "None on this host yet",
-        "hostMcp": "Your MCP servers",
-        "hostMcpAndMore": "Your MCP servers, {{rest}}",
+        "hostMcp": "Your connectors",
+        "hostMcpAndMore": "Your connectors, {{rest}}",
         "hostMcpOffForAgent": "All host servers are off for {{agent}}",
-        "hostMcpHostDefault": "Uses this host’s MCP server workspace settings",
+        "hostMcpHostDefault": "Uses this host’s connector workspace settings",
         "hostMcpWorkspaceOnly": "Host servers are limited to specific workspaces",
         "hostMcpManage": "Manage"
       },
@@ -2872,7 +2872,7 @@
       },
       "empty": {
         "copied": "Copied {{count}} servers from {{host}}",
-        "title": "No MCP servers on {{host}}",
+        "title": "No connectors on {{host}}",
         "copyFrom": "Copy from {{host}}",
         "copying": "Copying…",
         "copyNote": "Copies addresses and commands from {{host}}. Saved keys and sign-ins aren’t copied.",
@@ -2897,14 +2897,14 @@
         "newSessions": "Applies to new sessions",
         "restart_one": "Restart {{count}} session",
         "restart_other": "Restart {{count}} sessions",
-        "staleTerminals_one": "{{count}} agent terminal uses an older MCP setup",
-        "staleTerminals_other": "{{count}} agent terminals use an older MCP setup",
-        "staleTerminalsOnHost_one": "{{count}} agent terminal on {{host}} uses an older MCP setup",
-        "staleTerminalsOnHost_other": "{{count}} agent terminals on {{host}} use an older MCP setup",
-        "staleTerminalsRestart_one": "Restart it to reconnect Orca’s MCP servers.",
-        "staleTerminalsRestart_other": "Restart them to reconnect Orca’s MCP servers.",
-        "staleTerminalsRestartManual_one": "Restart it yourself to reconnect Orca’s MCP servers.",
-        "staleTerminalsRestartManual_other": "Restart them yourself to reconnect Orca’s MCP servers.",
+        "staleTerminals_one": "{{count}} agent terminal uses an older connector setup",
+        "staleTerminals_other": "{{count}} agent terminals use an older connector setup",
+        "staleTerminalsOnHost_one": "{{count}} agent terminal on {{host}} uses an older connector setup",
+        "staleTerminalsOnHost_other": "{{count}} agent terminals on {{host}} use an older connector setup",
+        "staleTerminalsRestart_one": "Restart it to reconnect Orca’s connectors.",
+        "staleTerminalsRestart_other": "Restart them to reconnect Orca’s connectors.",
+        "staleTerminalsRestartManual_one": "Restart it yourself to reconnect Orca’s connectors.",
+        "staleTerminalsRestartManual_other": "Restart them yourself to reconnect Orca’s connectors.",
         "staleTerminalsRestartSome_one": "{{restartable}} can be resumed here. Restart the other one yourself.",
         "staleTerminalsRestartSome_other": "{{restartable}} can be resumed here. Restart the other {{count}} yourself.",
         "addedMany": "{{count}} servers added",
@@ -2920,8 +2920,8 @@
         "newSessionsAllBusy_other": "Applies to new sessions. {{count}} running sessions are still working.",
         "newSessionsSomeBusy_one": "Applies to new sessions. {{count}} is still working.",
         "newSessionsSomeBusy_other": "Applies to new sessions. {{count}} are still working.",
-        "staleTerminalsAllBusy_one": "{{count}} running session is still working. Restart it when idle to reconnect Orca’s MCP servers.",
-        "staleTerminalsAllBusy_other": "{{count}} running sessions are still working. Restart them when idle to reconnect Orca’s MCP servers.",
+        "staleTerminalsAllBusy_one": "{{count}} running session is still working. Restart it when idle to reconnect Orca’s connectors.",
+        "staleTerminalsAllBusy_other": "{{count}} running sessions are still working. Restart them when idle to reconnect Orca’s connectors.",
         "staleTerminalsRestartSomeAndBusy_one": "{{restartable}} idle can be resumed here, {{busy}} still working, and 1 to restart yourself.",
         "staleTerminalsRestartSomeAndBusy_other": "{{restartable}} idle can be resumed here, {{busy}} still working, and {{count}} to restart yourself.",
         "staleTerminalsRestartIdleBusy_one": "{{restartable}} idle can be resumed here. {{count}} is still working.",
@@ -2935,8 +2935,8 @@
         "restartIdle_other": "Restart {{count}} idle sessions"
       },
       "fileAgent": {
-        "terminalsWait": "Not in {{agent}} terminals until Orca can edit its MCP file",
-        "title": "Let Orca edit {{agent}}’s MCP file?",
+        "terminalsWait": "Not in {{agent}} terminals until Orca can edit its connector config file",
+        "title": "Let Orca edit {{agent}}’s connector config file?",
         "line": "Orca manages its servers in {{agent}}’s settings ({{file}}) and leaves your entries intact.",
         "allow": "Allow"
       },
@@ -2985,7 +2985,7 @@
       "signInActions": "Sign-in actions",
       "signInAgain": "Sign in again",
       "signOut": "Sign out",
-      "loading": "Reading MCP servers…",
+      "loading": "Reading connectors…",
       "remove": {
         "title": "Remove {{name}}?",
         "line": "New sessions on {{host}} won’t have it. Its saved values and sign-in are deleted.",
@@ -3027,7 +3027,7 @@
         "caption": "Servers"
       },
       "add": {
-        "title": "Add an MCP server"
+        "title": "Add a connector"
       },
       "catalogLine": {
         "github": "Issues, pull requests and code search",
@@ -3044,8 +3044,8 @@
       },
       "yours": "Yours",
       "fromPlugins": "From plugins",
-      "unsupported": "MCP servers aren’t available on {{host}}.",
-      "title": "MCP servers",
+      "unsupported": "Connectors aren’t available on {{host}}.",
+      "title": "Connectors",
       "description": "Servers your agents can use. Changes apply to new sessions.",
       "repo": {
         "on": "On in this repo",
@@ -3063,8 +3063,8 @@
       "unreadableOnHost": "Saved sign-in or key can’t be opened on {{host}}",
       "checkingConnection": "Checking connection…",
       "checkConnection": "Check connection",
-      "serverFallbackTitle": "MCP server",
-      "backToList": "Back to MCP servers",
+      "serverFallbackTitle": "Connector",
+      "backToList": "Back to connectors",
       "openServer": "Open {{name}}",
       "signInStarting": "Starting sign-in…",
       "signInChecking": "Checking {{app}}…",
@@ -3075,7 +3075,7 @@
         "files": "From this folder’s files"
       },
       "search": {
-        "mcp": "mcp",
+        "mcp": "connectors",
         "protocol": "model context protocol",
         "tools": "tools",
         "servers": "servers"
@@ -3418,7 +3418,7 @@
         "worktrees": "Worktrees & files",
         "hosts": "Hosts & runtime",
         "agents": "Agent trust & browser",
-        "mcp": "MCP servers",
+        "mcp": "Connectors",
         "sourceControl": "Source Control & GitHub",
         "memberCount_one": "{{count}} member",
         "memberCount_other": "{{count}} members",
@@ -3428,10 +3428,10 @@
         "none": "None",
         "generalDesc": "Display name, icon, Jira project, and sidebar visibility",
         "contextGroup": "Project context",
-        "contextGroupDesc": "Code, secrets, MCP servers, and setup hooks provided to workspaces, bots, and sandboxes.",
+        "contextGroupDesc": "Code, secrets, connectors, and setup hooks provided to workspaces, bots, and sandboxes.",
         "membersDesc": "Git repositories and non-git folders included in this project",
         "secretsDesc": "Declared secret names and host-local vault bindings",
-        "mcpDesc": "Inherits global MCP servers; toggle overrides for this project",
+        "mcpDesc": "Inherits global connectors; toggle overrides for this project",
         "hooksDesc": "Setup and archive scripts, orca.yaml, and workspace cleanup",
         "workspaceHostsGroup": "Workspace & hosts",
         "workspaceHostsGroupDesc": "Host-specific checkouts, worktree defaults, and local preferences.",
@@ -3448,7 +3448,7 @@
         "defaultsDesc": "Default branch, directory, and visibility for new worktrees."
       },
       "search": {
-        "connector": "connector",
+        "connector": "channel",
         "secretsManager": "secrets manager",
         "variables": "variables",
         "multiRepo": "multi-repo",
@@ -3583,7 +3583,7 @@
       "orchestration": "Orchestration",
       "automations": "Automations",
       "browserComputerUse": "Browser & computer use",
-      "skillsMcp": "Skills & MCP",
+      "skillsMcp": "Skills & Connectors",
       "remoteHosts": "Remote hosts",
       "mobile": "Mobile",
       "integrations": "Integrations",
@@ -7868,7 +7868,7 @@
           },
           "tooltip": {
             "zcode": {
-              "mcp": "MCP"
+              "mcp": "Connectors"
             },
             "6d6df77f41": "No data available",
             "7f7f208060": "Monthly",
@@ -8555,6 +8555,16 @@
         }
       },
       "skills": {
+        "market": {
+          "title": "Skill marketplace",
+          "search": "Search skills",
+          "install": "Install",
+          "installing": "Installing…",
+          "empty": "No skills found",
+          "loadFailed": "Failed to load the marketplace.",
+          "installFailed": "Install failed",
+          "installSuccess": "Installed"
+        },
         "SkillsPage": {
           "cb142070b4": "Refresh",
           "a68dee6a32": "Search skills",
@@ -11534,17 +11544,17 @@
         },
         "McpConfigSection": {
           "4d16a0d9ac": "Checked",
-          "b900cd6282": "No MCP config found. Add an empty workspace config when you want this repo to define its own MCP servers.",
-          "f34c152dc0": "Refresh MCP configs",
+          "b900cd6282": "No connector config found. Add an empty workspace config when you want this repo to define its own connectors.",
+          "f34c152dc0": "Refresh connector configs",
           "6bac9ddfc6": "SSH repos are read through the remote filesystem. Starter creation is limited to the workspace root config.",
-          "96f5609b04": "Inspect MCP server definitions that agents can use while working in this project.",
+          "96f5609b04": "Inspect connector definitions that agents can use while working in this project.",
           "9ee215caf6": ".mcp.json",
-          "1f3665e35a": "MCP config created",
-          "82436439eb": "Add MCP config",
+          "1f3665e35a": "Connector config created",
+          "82436439eb": "Add connector config",
           "0a5c1ead54": "Create empty config",
           "detectedServers_one": "{{detected}} detected · {{count}} server",
           "detectedServers_other": "{{detected}} detected · {{count}} servers",
-          "283bebb198": "MCP configs"
+          "283bebb198": "Connector configs"
         },
         "MobileEmulatorAgentControlRow": {
           "8af7a8bc38": "Commands target the active emulator for the current worktree. Coordinates are normalized from 0..1.",
@@ -14081,7 +14091,7 @@
             "e760e3fae7": ".mcp.json",
             "16dc7a4637": "model context protocol",
             "343f0a508c": "mcp",
-            "3c31801626": "Inspect project-level MCP server config files.",
+            "3c31801626": "Inspect project-level connector config files.",
             "84da7fa2d7": "node_modules",
             "0a3a582794": "env",
             "3c180a251c": "link",
@@ -14168,7 +14178,7 @@
             "ea22e2187e": "Worktree shared paths",
             "aced2fc1be": "Custom GitHub issue command",
             "7a89e2dc09": "Project runtime",
-            "b1b5a4139d": "MCP configs",
+            "b1b5a4139d": "Connector configs",
             "7f380f89ea": "Display name",
             "88d466b2e3": "Default worktree base",
             "1617bc353d": "Archive script",
@@ -15259,7 +15269,7 @@
         "PluginConsentDialog": {
           "reconsent": "Changed since you approved it",
           "instructionalWarning": "Its commands can act for you or your agents",
-          "mcpServersWarning": "Gives your agents its MCP servers, which can start programs and act for them",
+          "mcpServersWarning": "Gives your agents its connectors, which can start programs and act for them",
           "declarativeWarning": "Content only. No code runs.",
           "enable": "Enable plugin",
           "capability": {
@@ -16068,7 +16078,7 @@
           "window": {
             "session": "5 hours",
             "weekly": "Weekly",
-            "mcp": "MCP monthly"
+            "mcp": "Connectors monthly"
           },
           "resetIn": " — resets in {{value0}}",
           "keySaved": "GLM Coding Plan API key saved.",
@@ -16546,7 +16556,7 @@
           "command": "Command",
           "panel": "Sidebar panel",
           "recipe": "Machine recipe",
-          "mcpServer": "MCP server",
+          "mcpServer": "Connector",
           "access": "Can access",
           "accessLoading": "Reading the plugin…",
           "logs": "Logs",
@@ -16622,7 +16632,7 @@
           "newPanels": "Adds panels",
           "newEvents": "Reacts to more Orca events",
           "newRecipes": "Machine recipes",
-          "newMcpServers": "MCP servers",
+          "newMcpServers": "Connectors",
           "newContributions": "Features that act for you",
           "allAccess": "See all access",
           "update": "Update",
@@ -16744,7 +16754,7 @@
           "contentOnly": "Content only",
           "fullAccess": "Full access",
           "addsVmRecipes": "Adds VM recipes",
-          "addsMcpServers": "Adds MCP servers",
+          "addsMcpServers": "Adds connectors",
           "opensAndEditsFiles": "Opens and edits files",
           "runsPluginCode": "Runs plugin code"
         },
@@ -23308,7 +23318,7 @@
         "sendAgainToTryOnceMore": "Send your message again to try once more.",
         "couldNotStart": "{{agent}} couldn't start.",
         "couldNotRestart": "{{agent}} couldn't restart.",
-        "mcpServerFailed": "The {{server}} MCP server failed to connect. Reconnect it or remove it.",
+        "mcpServerFailed": "The {{server}} connector failed to connect. Reconnect it or remove it.",
         "cliTooOld": "Your {{agent}} CLI on {{host}} is {{installedVersion}}. Chats need {{minimumVersion}} or newer.",
         "startTimedOut": "{{agent}} took too long to start (no response to {{method}} after {{seconds}}s).",
         "startTimedOutKeepsHappening": "If this keeps happening, the computer running this chat may be overloaded.",
@@ -23423,7 +23433,7 @@
         "usageLimitSendAfterReset": "Send a message once it resets to continue.",
         "previousExitUnverifiable": "Couldn't stop {{agent}} from before.",
         "sessionBackendChanged": "Antigravity is signed in differently now, so this chat continues in a new conversation that includes its earlier messages.",
-        "sessionReplacedForMcpServers": "This chat's saved conversation may have an outdated MCP server setup, so it continues in a new conversation with its earlier messages.",
+        "sessionReplacedForMcpServers": "This chat's saved conversation may have an outdated connector setup, so it continues in a new conversation with its earlier messages.",
         "sessionRestoredWithHistory": "{{agent}} couldn't reopen its earlier session, so this chat continues in a new conversation that includes its earlier messages.",
         "sessionNotRestored": "{{agent}} couldn't reopen its earlier session, so this chat continues in a new one. {{agent}} doesn't remember the earlier messages.",
         "agentSwitchUnavailable": "{{targetAgent}} isn't available on the computer running this chat, so this chat stays on {{agent}}. Install {{targetAgent}} there or pick another agent.",
@@ -23948,7 +23958,7 @@
         "stopping": "Stopping…",
         "waitingFor": "Waiting for {{agent}}…",
         "sendingTo": "Sending to {{agent}}…",
-        "startingWithMcpServers": "Starting {{agent}} with MCP servers: {{servers}}…",
+        "startingWithMcpServers": "Starting {{agent}} with connectors: {{servers}}…",
         "queueAfterStop": "Queue a message to run after the stop",
         "sendAfterStop": "Send a message to run after the stop",
         "thinking": "Thinking",
@@ -24408,9 +24418,9 @@
           "systemPrompt": "System prompt",
           "systemTools": "System tools",
           "deferredSystemTools": "System tools (deferred)",
-          "mcpTools": "MCP tools",
-          "deferredMcpTools": "MCP tools (deferred)",
-          "mcpInstructions": "MCP instructions",
+          "mcpTools": "Connector tools",
+          "deferredMcpTools": "Connector tools (deferred)",
+          "mcpInstructions": "Connector instructions",
           "customAgents": "Custom agents",
           "memoryFiles": "Memory files",
           "skills": "Skills",
@@ -24644,7 +24654,7 @@
         "statusline": "Configure the status line",
         "theme": "Choose a syntax highlighting theme",
         "pets": "Choose or hide the terminal pet",
-        "mcp": "List configured MCP tools",
+        "mcp": "List configured connector tools",
         "plugins": "Browse plugins",
         "logout": "Log out of Codex",
         "exit": "Exit Codex",
@@ -24664,11 +24674,11 @@
         "settings": "Open settings in Terminal",
         "extensions": "Open the extension dashboard in Terminal",
         "hotkeys": "Show keyboard shortcuts in Terminal",
-        "mcpManage": "Manage MCP servers",
+        "mcpManage": "Manage connectors",
         "agentsTerminal": "Choose the agent in Terminal",
         "sessionsTerminal": "Switch sessions in Terminal",
         "skillsTerminal": "Browse skills in Terminal",
-        "mcpsTerminal": "Manage MCP servers in Terminal",
+        "mcpsTerminal": "Manage connectors in Terminal",
         "connectTerminal": "Connect a provider in Terminal",
         "statusTerminal": "View status in Terminal",
         "themesTerminal": "Choose a theme in Terminal",
@@ -25069,7 +25079,7 @@
         "unavailable": "The {{server}} app is unavailable"
       },
       "mcp": {
-        "title": "MCP servers",
+        "title": "Connectors",
         "close": "Close",
         "loading": "Loading…",
         "notRunning": "Connect when you send your next message",
@@ -25122,7 +25132,7 @@
           "unfinished": "Sign-in isn’t finished yet. Finish it on the page that opened, then press Done.",
           "pastePlaceholder": "http://localhost:…"
         },
-        "manage": "Manage MCP servers",
+        "manage": "Manage connectors",
         "stillFailing": "Still failing after reconnecting.",
         "checking": "Checking…",
         "notAvailable": "Not available for this chat"
@@ -26985,13 +26995,13 @@
       "saveFailed": "Couldn't save the browser profile. The Orca on this project's host may need an update."
     },
     "managed-runtime": {
+      "cancelled": "Installation cancelled.",
+      "cancelling": "Cancelling…",
       "bundledHeroBody": "Included with Orca. It's shared by {{agent}} chats on the computer running this chat.",
       "bundledHint": "Included with Orca.",
       "bundledSize": "{{size}} MB included with Orca.",
       "bundledStripSize": "Included with Orca on the computer running this chat",
       "checkingBundledTitle": "Checking the bundled copy",
-      "cancelled": "Installation cancelled.",
-      "cancelling": "Cancelling…",
       "damaged": "This copy of {{agent}} is damaged.",
       "downloadSize": "{{size}} MB download.",
       "downloading": "Downloading {{done}} MB.",
@@ -28292,7 +28302,7 @@
     },
     "codexSharedSettingsNotice": {
       "title": "Codex in Orca now uses ~/.codex",
-      "description": "Codex may ask again to trust folders or approve commands. Re-add any MCP servers you added only in Orca.",
+      "description": "Codex may ask again to trust folders or approve commands. Re-add any connectors you added only in Orca.",
       "dismiss": "Dismiss"
     },
     "codexSharedServerBanner": {
@@ -31108,7 +31118,7 @@
     "eventsWontFire": "Runs on its schedule only: needs the {{connectors}} connector",
     "webhooksOff": "Won’t run: Orca Cloud doesn’t support webhooks yet",
     "webhooksOffScheduled": "Runs on its schedule only: Orca Cloud doesn’t support webhooks yet",
-    "openConnectors": "Open connectors",
+    "openConnectors": "Open channels",
     "hostUnreachable": "Couldn't reach {{host}}. Try again once it's back.",
     "editor": {
       "replaceTitle": "Replace this draft?",
@@ -32074,7 +32084,7 @@
       "addOrg": "Add org",
       "addWorkspace": "Add workspace",
       "finishInBrowser": "Finish in your browser",
-      "tab": "Connectors",
+      "tab": "Channels",
       "emptyNote": "Reach {{name}} in Slack, GitHub and Linear. Connect Google and other apps it can use.",
       "add": "Add",
       "needYou_one": "{{count}} needs you",
@@ -32082,7 +32092,7 @@
       "addAnotherServer": "Add another server",
       "telegram": "Chat with the bot from Telegram groups, forum topics, and direct messages.",
       "lark": "Chat with the bot from Feishu or Lark groups and direct messages.",
-      "title": "Connectors"
+      "title": "Channels"
     },
     "files": {
       "tab": "Files"
@@ -32760,11 +32770,11 @@
       "workspacesNone": "No workspaces with an agent open",
       "workspacesOne": "Workspaces: 1 with an agent open",
       "workspacesMany": "Workspaces: {{count}} with an agent open",
-      "toolsReading": "Your tools: MCP servers…",
-      "toolsDone": "Looked at your MCP servers",
-      "toolsNone": "No MCP servers yet",
-      "toolsOne": "1 MCP server: {{names}}",
-      "toolsMany": "{{count}} MCP servers: {{names}}",
+      "toolsReading": "Your tools: connectors…",
+      "toolsDone": "Looked at your connectors",
+      "toolsNone": "No connectors yet",
+      "toolsOne": "1 connector: {{names}}",
+      "toolsMany": "{{count}} connectors: {{names}}",
       "retryFailed": "Could not try again. Try in a moment.",
       "failed": "Couldn’t finish setting up",
       "tryAgain": "Try again",
@@ -34248,12 +34258,12 @@
       },
       "custom": {
         "title": "Add an app by URL",
-        "line": "Any MCP server {{bot}} should use",
+        "line": "Any connector {{bot}} should use",
         "failedLine": "{{app}} is on {{bot}} but not signed in. Try again, or remove it in Settings › Tools.",
         "done": "{{app}} is on {{bot}}",
         "doneLine": "{{bot}} can use its tools from its next turn.",
         "name": "Custom",
-        "rowLine": "Any MCP server"
+        "rowLine": "Any connector"
       },
       "couldNotSignIn": "Couldn’t sign in to {{app}}",
       "done": "Done",
@@ -34400,7 +34410,7 @@
       "contextSkills": "Project skills",
       "contextSkillsLinked": "Linked",
       "contextInstructions": "Instructions",
-      "contextMcp": "Project MCP servers",
+      "contextMcp": "Project connectors",
       "contextEnabled": "Enabled",
       "manageInBotSettings": "Manage in Bot Settings",
       "openProjectSettings": "Open Project Settings",
@@ -36250,13 +36260,13 @@
     "copilotProduct": "GitHub Copilot CLI",
     "copilotShortProduct": "Copilot CLI",
     "kimiProduct": "Kimi Code",
+    "piProduct": "Pi",
     "cursorProduct": "Cursor CLI",
     "hermesProduct": "Hermes Agent",
     "gooseProduct": "Goose CLI",
     "auggieProduct": "Auggie",
     "kiloProduct": "Kilo CLI",
     "mimoCodeProduct": "MiMo Code",
-    "piProduct": "Pi",
     "qwenCodeProduct": "Qwen Code",
     "devinProduct": "Devin CLI",
     "codebuddyProduct": "CodeBuddy Code",

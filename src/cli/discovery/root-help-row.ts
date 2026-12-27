@@ -9,7 +9,7 @@ export const ROOT_HELP_SECTIONS = [
   'Artifacts',
   'Hosts',
   'Environments',
-  'MCP servers',
+  'Connectors',
   'Plugins',
   'Environment Recipes',
   'Automations',
@@ -24,9 +24,6 @@ export const ROOT_HELP_SECTIONS = [
   'Terminals',
   'Orchestration',
   'Computer Use',
-  'Linear',
-  'Jira',
-  'Mobile Emulator (iOS Simulator / Android)',
   'Browser Automation'
 ] as const
 
