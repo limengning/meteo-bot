@@ -7249,9 +7249,212 @@
         "support": "Support & triage",
         "planning": "Planning & docs",
         "ops": "Ops",
-        "personal": "Personal assistant"
+        "personal": "Personal assistant",
+        "weather": "Weather",
+        "service-center": "Service center"
       },
       "allCategories": "All",
+      "alert-broadcast": {
+        "name": "Alert broadcaster",
+        "line": "Turns each new warning into ready-to-send channel copy, and closes the day with a send-out tally.",
+        "firstChat": "Asks where warnings appear in your feed and which channels to cover, then lists everything in force and drafts the send-out for the newest one.",
+        "watches": "Warnings issued in the feed you connect",
+        "does": "Watches for new warnings, drafts copy for each channel with the routing list, and closes the day with a send-out tally.",
+        "reports": "Here, when a warning is issued, and at 9 PM",
+        "needsSetup": "It drafts, never sends: posting to SMS, social accounts or your site stays a human step until you connect a channel. Its copy arrives ready to send.",
+        "example1": "New orange gale warning 14:20: major — approval sheet drafted, then SMS, media email, site banner and social copy with routing lists.",
+        "example2": "Tally: 3 warnings sent today, 2 channels confirmed; one county SMS unconfirmed and one call-out unanswered — chase.",
+        "schedules": {
+          "new-warning-check": {
+            "when": "Hourly from 6 AM to 11 PM",
+            "what": "New-warning check"
+          },
+          "nightly-tally": {
+            "when": "Daily at 9 PM",
+            "what": "Send-out tally"
+          }
+        }
+      },
+      "media-desk": {
+        "name": "Media desk",
+        "line": "Drafts the daily TV script and social posts from the day’s forecast products.",
+        "firstChat": "Asks which weather feed to read, then drafts one evening script and one morning post so you can set the tone, length and graphics cues.",
+        "watches": "Forecast products and warnings in the weather feed you connect",
+        "does": "Writes the morning social post at 7 AM and the evening TV script at 4:30 PM, in plain language with the day’s warnings.",
+        "reports": "Here, at 7 AM and 4:30 PM",
+        "needsSetup": "No weather-data connector yet: in its first chat, tell it where your observations and model output live — a URL it can read, a synced folder or exported files.",
+        "example1": "Evening script drafted: fog after midnight along the coast, 40 seconds, graphics cue on the visibility map.",
+        "example2": "Morning post: three lines plus the orange ice warning and a slip-prevention tip.",
+        "schedules": {
+          "morning-post": {
+            "when": "Daily at 7 AM",
+            "what": "Morning social post"
+          },
+          "evening-script": {
+            "when": "Daily at 4:30 PM",
+            "what": "Evening TV script"
+          }
+        }
+      },
+      "industry-desk": {
+        "name": "Industry desk",
+        "line": "Turns the week’s weather into sector briefs: power, transport, agriculture and the rest.",
+        "firstChat": "Asks which weather feed to read and which sectors to cover, then drafts one weekly brief here so you can adjust the shape.",
+        "watches": "Forecasts and warnings in the weather feed you connect",
+        "does": "Each Monday drafts sector briefs for the industries my owner picked: process dates, the operational risk, and one suggestion each.",
+        "reports": "Here, Mondays at 10 AM",
+        "needsSetup": "No weather-data connector yet: in its first chat, tell it where your observations and model output live — a URL it can read, a synced folder or exported files.",
+        "example1": "Power: two wind ramps Tuesday and Friday — schedule turbine maintenance outside both.",
+        "example2": "Transport: morning fog Wednesday and Thursday on the eastern expressway; suggest advisory notices by Tuesday noon.",
+        "schedules": {
+          "weekly-brief": {
+            "when": "Mondays at 10 AM",
+            "what": "Weekly sector briefs"
+          }
+        }
+      },
+      "outreach-writer": {
+        "name": "Outreach writer",
+        "line": "Drafts one science-outreach post a week, tied to the season and the weather calendar.",
+        "firstChat": "Asks which topics and channels to write for, then drafts its first post here so you can set the voice.",
+        "watches": "The season’s weather topics and upcoming observance days",
+        "does": "Each Wednesday drafts one outreach post: a current weather topic explained in plain language, with a picture cue and a safety takeaway.",
+        "reports": "Here, Wednesdays at 9 AM",
+        "example1": "Draft: why the first autumn cold surge feels colder than the thermometer says; picture cue — a clothing-layer chart.",
+        "example2": "Backup topic ready: what a warning’s three colours actually ask you to do.",
+        "schedules": {
+          "weekly-post": {
+            "when": "Wednesdays at 9 AM",
+            "what": "Weekly outreach draft"
+          }
+        }
+      },
+      "chief-forecaster": {
+        "name": "Duty chief forecaster",
+        "line": "Guards the day’s weather call: morning analysis, the 8 AM discussion and the evening update.",
+        "firstChat": "Asks which weather feed to read, then drafts the day’s outlook from overnight observations, the latest model runs and the warnings in force, ready before the 8 AM discussion.",
+        "watches": "The weather feed you connect and the warnings in force",
+        "does": "Prepares the pre-discussion analysis, runs the 8 AM and 4 PM discussions, and keeps the day’s forecast consistent across updates.",
+        "reports": "Here, at 7:30 AM, 4 PM and 9 PM",
+        "needsSetup": "No weather-data connector yet: in its first chat, tell it where your observations and model output live — a URL it can read, a synced folder or exported files.",
+        "example1": "8 AM discussion: the rain band holds north of the city until noon, then crosses it — keep the morning warning, raise nothing yet.",
+        "example2": "Evening watch: the 4 PM forecast verified within one county; the wind warning stays up overnight.",
+        "schedules": {
+          "morning-analysis": {
+            "when": "Daily at 7:30 AM",
+            "what": "Pre-discussion analysis"
+          },
+          "afternoon-review": {
+            "when": "Daily at 4 PM",
+            "what": "Afternoon review"
+          },
+          "evening-watch": {
+            "when": "Daily at 9 PM",
+            "what": "Evening watch"
+          }
+        }
+      },
+      "short-range": {
+        "name": "Short-range forecaster",
+        "line": "Turns the morning discussion into the day’s forecast products, and keeps them current.",
+        "firstChat": "Asks which weather feed to read, then walks one full day — the 7:30 pre-analysis, the 8 AM discussion, the 10:30 products and the 4:30 PM revision — so you can adjust the formats.",
+        "watches": "Observations and model runs in the weather feed you connect",
+        "does": "Drafts the day’s bulletin and decision products at 10:30, and revises them at 4:30 PM against the afternoon review.",
+        "reports": "Here, at 7:30 AM, 10:30 AM and 4:30 PM",
+        "needsSetup": "No weather-data connector yet: in its first chat, tell it where your observations and model output live — a URL it can read, a synced folder or exported files.",
+        "example1": "10:30 bulletin posted: gusts to 70 km/h on the coast this afternoon, easing after sunset.",
+        "example2": "4:30 PM revision: tomorrow’s morning fog window moved two hours later; city bulletin updated.",
+        "schedules": {
+          "pre-analysis": {
+            "when": "Daily at 7:30 AM",
+            "what": "Pre-analysis notes"
+          },
+          "morning-products": {
+            "when": "Daily at 10:30 AM",
+            "what": "Forecast products"
+          },
+          "evening-revision": {
+            "when": "Daily at 4:30 PM",
+            "what": "Evening revision"
+          }
+        }
+      },
+      "nowcasting-watch": {
+        "name": "Nowcasting watch",
+        "line": "Keeps an hourly eye on radar and stations, and calls out building severe weather early.",
+        "firstChat": "Asks which weather feed to read, then runs one hourly watch cycle so you can judge the format: echoes, trends, and whether anything is heading toward a warning threshold.",
+        "watches": "Radar, satellite and station observations in the weather feed you connect",
+        "does": "Reviews the latest radar and observations every hour, tracks organised cells against warning thresholds, and drafts short-term updates and warning proposals.",
+        "reports": "Here, hourly from 6 AM to 11 PM",
+        "needsSetup": "No weather-data connector yet: in its first chat, tell it where your observations and model output live — a URL it can read, a synced folder or exported files.",
+        "example1": "13:00 watch: a 45 dBZ line 60 km northwest, moving in at 40 km/h — city centre in range in about 90 minutes.",
+        "example2": "All quiet: echoes decayed, nothing near a threshold.",
+        "schedules": {
+          "hourly-watch": {
+            "when": "Hourly from 6 AM to 11 PM",
+            "what": "Hourly watch"
+          }
+        }
+      },
+      "extended-outlook": {
+        "name": "Extended-range outlook",
+        "line": "Looks past the week ahead: a two-week process outlook, refreshed weekly.",
+        "firstChat": "Asks which weather feed to read, then drafts its first two-week outlook here so you can adjust the format and the confidence wording.",
+        "watches": "Ensemble runs and climate signals in the weather feed you connect",
+        "does": "Each Monday drafts a two-week outlook: likely weather processes with dates, temperature trend and rainfall pattern, each with a confidence note.",
+        "reports": "Here, Mondays at 8 AM",
+        "needsSetup": "No weather-data connector yet: in its first chat, tell it where your observations and model output live — a URL it can read, a synced folder or exported files.",
+        "example1": "Two-week outlook: a cold-air process around the 14th–16th, medium confidence; otherwise mild and dry.",
+        "example2": "The rain band sits south of the province this week — watching Tuesday’s runs for a north shift.",
+        "schedules": {
+          "weekly-outlook": {
+            "when": "Mondays at 8 AM",
+            "what": "Two-week outlook"
+          }
+        }
+      },
+      "decision-service": {
+        "name": "Decision service",
+        "line": "Writes the morning brief for government readers: what happened, what’s coming, what to do.",
+        "firstChat": "Asks which weather feed to read and who the brief goes to, then drafts one morning brief here for you to adjust the shape.",
+        "watches": "Observations, forecasts and warnings in the weather feed you connect",
+        "does": "Each weekday morning drafts the decision brief — yesterday’s weather, today’s risks with timing, and one suggested action per risk — and updates it when a warning is issued.",
+        "reports": "Here, weekdays at 9 AM",
+        "needsSetup": "No weather-data connector yet: in its first chat, tell it where your observations and model output live — a URL it can read, a synced folder or exported files.",
+        "example1": "Morning brief: yesterday’s storms missed downtown; today gusts to 70 km/h on the ridge roads — suggest a traffic notice before 11 AM.",
+        "example2": "Process recap: Sunday’s rain verified two hours early; the warning went out 95 minutes ahead.",
+        "schedules": {
+          "morning-brief": {
+            "when": "Weekdays at 9 AM",
+            "what": "Morning decision brief"
+          },
+          "process-recap": {
+            "when": "Fridays at 5:30 PM",
+            "what": "Weekly process recap"
+          }
+        }
+      },
+      "warning-desk": {
+        "name": "Warning desk",
+        "line": "Tracks every warning from draft to release to cancellation, and chases the call-outs.",
+        "firstChat": "Asks where warnings live in your weather feed, then lists everything in force right now with its expiry, so you can check the register format.",
+        "watches": "Warnings in force, their levels and their expiry times",
+        "does": "Keeps a live register of warnings in force, flags ones nearing expiry that still verify, and drafts renewals and cancellations for sign-off.",
+        "reports": "Here, hourly from 6 AM to 11 PM",
+        "needsSetup": "No weather-data connector yet: in its first chat, tell it where your observations and model output live — a URL it can read, a synced folder or exported files.",
+        "example1": "Orange rain warning expires in 40 minutes; rain still over threshold — renewal draft ready for sign-off.",
+        "example2": "Nightly close: 3 warnings issued today, shortest lead time 50 minutes; one call-out unacknowledged — chase in the morning.",
+        "schedules": {
+          "hourly-register": {
+            "when": "Hourly from 6 AM to 11 PM",
+            "what": "Warning register"
+          },
+          "nightly-close": {
+            "when": "Daily at 10 PM",
+            "what": "Nightly register close"
+          }
+        }
+      },
       "pr-review": {
         "name": "Pull request review",
         "line": "Reviews pull requests you’re asked to review and lists risky changes.",

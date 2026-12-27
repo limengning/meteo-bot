@@ -15,5 +15,9 @@ export function botTemplateCategoryLabel(category: BotTemplateCategory, t: Trans
       return t('bots.templates.category.ops', 'Ops')
     case 'personal':
       return t('bots.templates.category.personal', 'Personal assistant')
+    case 'weather':
+      return t('bots.templates.category.weather', 'Weather')
+    case 'service-center':
+      return t('bots.templates.category.service-center', 'Service center')
   }
 }
