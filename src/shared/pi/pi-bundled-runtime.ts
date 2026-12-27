@@ -66,19 +66,22 @@ const PI_BUNDLED_RUNTIME_ASSETS: Record<
   }
 }
 
+function isPiBundledRuntimeTarget(value: string): value is PiBundledRuntimeTarget {
+  return Object.hasOwn(PI_BUNDLED_RUNTIME_ASSETS, value)
+}
+
 export function piBundledRuntimeAsset(
   platform: string,
   arch: string
 ): PiBundledRuntimeAsset | null {
   const target = `${platform}-${arch}`
-  if (!Object.hasOwn(PI_BUNDLED_RUNTIME_ASSETS, target)) {
+  if (!isPiBundledRuntimeTarget(target)) {
     return null
   }
-  const key = target as PiBundledRuntimeTarget
-  const entry = PI_BUNDLED_RUNTIME_ASSETS[key]
+  const entry = PI_BUNDLED_RUNTIME_ASSETS[target]
   return {
     version: PI_BUNDLED_RUNTIME_VERSION,
-    target: key,
+    target,
     format: entry.format,
     asset: entry.asset,
     url: `${PI_RELEASE_BASE_URL}/${entry.asset}`,
