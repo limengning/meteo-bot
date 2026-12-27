@@ -26952,6 +26952,11 @@
       "saveFailed": "無法儲存瀏覽器設定檔。此專案主機上的 Orca 可能需要更新。"
     },
     "managed-runtime": {
+      "bundledHeroBody": "隨 Orca 附帶，供這部電腦上執行的所有 {{agent}} 聊天共用。",
+      "bundledHint": "隨 Orca 附帶。",
+      "bundledSize": "隨 Orca 附帶 {{size}} MB。",
+      "bundledStripSize": "隨 Orca 附帶，位於執行此聊天的電腦上",
+      "checkingBundledTitle": "正在檢查內建副本",
       "cancelled": "已取消安裝。",
       "cancelling": "正在取消…",
       "damaged": "此 {{agent}} 副本已損毀。",
@@ -35977,6 +35982,7 @@
     "auggieProduct": "Auggie",
     "kiloProduct": "Kilo CLI",
     "mimoCodeProduct": "MiMo Code",
+    "piProduct": "Pi",
     "qwenCodeProduct": "Qwen Code",
     "devinProduct": "Devin CLI",
     "codebuddyProduct": "CodeBuddy Code",

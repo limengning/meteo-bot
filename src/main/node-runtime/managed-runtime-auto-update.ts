@@ -3,7 +3,7 @@
 // not download a release again on every start after it failed or was cancelled.
 
 import { randomUUID } from 'node:crypto'
-import { readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { basename, dirname, join } from 'node:path'
 import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
@@ -26,7 +26,8 @@ const recordSchema = lazyZodSchema(() =>
     releaseId: z.string().min(1),
     attempts: z.number().int().nonnegative(),
     lastAt: z.number().finite().nonnegative(),
-    declined: z.boolean()
+    declined: z.boolean(),
+    defaultInstallDeclined: z.boolean().optional()
   })
 )
 type AutoUpdateRecord = z.infer<typeof recordSchema>
@@ -42,6 +43,8 @@ export type InstallOutcome = Pick<ManagedRuntimeOperation, 'kind' | 'phase'> & {
   stoppedBySwitch: boolean
   /** A failure that will recur (checksum, probe), so no automatic attempt follows. */
   finalFailure: boolean
+  /** This run installed the runtime's first Orca copy. */
+  firstInstall?: boolean
 }
 
 /** Beside the release root, never in it: launch reclaim deletes every name in the root it doesn't keep. */
@@ -105,13 +108,71 @@ export class PinnedRuntimeAutoUpdate {
     })
   }
 
+  /** Whether the user ruled out automatic first installs. */
+  async defaultInstallIsDeclined(): Promise<boolean> {
+    if (this.record === undefined) {
+      await this.load()
+    }
+    return this.record?.defaultInstallDeclined === true
+  }
+
+  /** Whether a default first install of `pin` should run now; a new release restarts attempts,
+   *  while an explicit cancel or removal keeps it declined for every later release. */
+  async takeFirstInstall(pin: ManagedRuntimePin): Promise<boolean> {
+    if (this.record === undefined) {
+      await this.load()
+    }
+    const stored = this.record
+    if (stored?.defaultInstallDeclined) {
+      return false
+    }
+    const last = stored?.releaseId === runtimeReleaseId(pin) ? stored : null
+    const now = Date.now()
+    if (last && (last.declined || last.attempts >= MAX_AUTOMATIC_ATTEMPTS)) {
+      return false
+    }
+    if (last && last.attempts > 0) {
+      if (last.lastAt > now) {
+        await this.save({ ...last, lastAt: now })
+        return false
+      }
+      if (now - last.lastAt < RETRY_MS * 2 ** (last.attempts - 1)) {
+        return false
+      }
+    }
+    return this.save({
+      releaseId: runtimeReleaseId(pin),
+      attempts: (last?.attempts ?? 0) + 1,
+      lastAt: now,
+      declined: false
+    })
+  }
+
+  /** The user cancelled the first install or removed Orca's copy; keep it out of automatic installs. */
+  async declineDefault(pin: ManagedRuntimePin | null): Promise<void> {
+    const apply = (): Promise<unknown> => {
+      const last = pin ? this.current(pin) : null
+      return this.save({
+        releaseId: pin ? runtimeReleaseId(pin) : 'removed',
+        attempts: last?.attempts ?? 0,
+        lastAt: Date.now(),
+        declined: true,
+        defaultInstallDeclined: true
+      })
+    }
+    return (this.record === undefined ? this.load().then(apply) : apply()).then(() => undefined)
+  }
+
   /** Whether the record still allows a first automatic attempt at `pin`. */
   async firstAttemptDue(pin: ManagedRuntimePin | null, installed: InstalledRelease) {
     if (!pin || pinnedReleaseAhead(pin, installed) === null) {
       return false
     }
     const last = await this.recordFor(pin)
-    return !last || (last.attempts === 0 && !last.declined)
+    return (
+      this.record?.defaultInstallDeclined !== true &&
+      (!last || (last.attempts === 0 && !last.declined))
+    )
   }
 
   /** Records how an install of the pin ended. In memory at once when the record is loaded, so a
@@ -129,7 +190,11 @@ export class PinnedRuntimeAutoUpdate {
         declined: false
       }
       if (outcome.phase === 'cancelled' && !outcome.stoppedBySwitch) {
-        return this.save({ ...base, declined: true })
+        return this.save({
+          ...base,
+          declined: true,
+          ...(outcome.firstInstall ? { defaultInstallDeclined: true } : {})
+        })
       }
       if (outcome.phase === 'failed' && (outcome.finalFailure || !outcome.automatic)) {
         const attempts = outcome.finalFailure ? MAX_AUTOMATIC_ATTEMPTS : base.attempts + 1
@@ -200,11 +265,15 @@ export class PinnedRuntimeAutoUpdate {
   /** Written whole and renamed (retrying the locks Windows scanners hold), so a crash never leaves
    *  half a record. Resolves whether it reached disk; memory keeps it either way. */
   private save(record: AutoUpdateRecord): Promise<boolean> {
-    this.record = record
+    const kept = this.record?.defaultInstallDeclined
+      ? { ...record, defaultInstallDeclined: true }
+      : record
+    this.record = kept
     const write = this.writes.then(async () => {
       const temporary = `${this.file}.${process.pid}-${randomUUID()}.tmp`
       try {
-        await writeFile(temporary, JSON.stringify(record), { mode: 0o600 })
+        await mkdir(dirname(this.file), { recursive: true })
+        await writeFile(temporary, JSON.stringify(kept), { mode: 0o600 })
         await renameFileWithWindowsRetryAsync(temporary, this.file)
         return true
       } catch (error) {

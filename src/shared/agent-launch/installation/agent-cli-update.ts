@@ -16,6 +16,7 @@ export const AGENT_CLI_UPDATE_AGENTS = [
   'omp',
   'copilot',
   'kimi',
+  'pi',
   'cursor',
   'hermes',
   'goose',

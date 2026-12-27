@@ -8,6 +8,7 @@ export const AGENT_CLI_PRODUCT_NAMES: Record<AgentCliUpdateAgent, string> = {
   opencode: 'OpenCode',
   opencode2: 'OpenCode 2',
   omp: 'OMP',
+  pi: 'Pi',
   copilot: 'GitHub Copilot CLI',
   kimi: 'Kimi Code',
   cursor: 'Cursor CLI',

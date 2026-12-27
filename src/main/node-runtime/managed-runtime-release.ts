@@ -15,6 +15,8 @@ export type ManagedRuntimePin = {
   version: string
   url: string
   archiveBytes: number
+  /** Archive shipped with Orca; installing copies it locally and never fetches `url`. */
+  localArchive?: string
 } & ArchiveDigest &
   (
     | {
@@ -41,6 +43,8 @@ export type ManagedRuntime = {
   invalidatePin?(): void
   /** An installed copy older than pin() is brought up to it without a click, as this build ships it. */
   updatesToPin?: true
+  /** Installed automatically when absent and Orca has no user copy, unless the user removed or cancelled it. */
+  installsByDefault?: true
   /** Validate startup without user credentials before publishing/reusing this pinned copy. */
   validate?(folder: string, pin: ManagedRuntimePin, signal: AbortSignal): Promise<void>
   /** Add files the unpacked release needs before it is checked and published, e.g. a second command name. */
@@ -50,7 +54,7 @@ export type ManagedRuntime = {
 /** A managed runtime that is an agent CLI, and where its command sits in a release. */
 export type ManagedAgentCli = {
   runtime: ManagedRuntime
-  /** Whether this host has a build to download. */
+  /** Whether this host has a build to install. */
   available: () => boolean
   executable: (folder: string) => string
 }

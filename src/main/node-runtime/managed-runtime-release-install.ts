@@ -2,7 +2,7 @@
 
 import { randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
-import { chmod, lstat, mkdir, rename, rm, statfs } from 'node:fs/promises'
+import { chmod, copyFile, lstat, mkdir, rename, rm, statfs } from 'node:fs/promises'
 import { basename, dirname, join } from 'node:path'
 import {
   excerptAgentFailureOutput,
@@ -86,7 +86,7 @@ export async function installRuntimeRelease(input: RuntimeReleaseInstall): Promi
       input.commit()
       return
     }
-    publish({ phase: 'downloading' })
+    publish({ phase: pin.localArchive ? 'extracting' : 'downloading' })
   }
   const space = await statfs(root).catch((error: unknown) => {
     console.warn(`[managed-runtime] ${agent} free space unknown; not checked:`, error)
@@ -105,43 +105,50 @@ export async function installRuntimeRelease(input: RuntimeReleaseInstall): Promi
   let published = false
   try {
     await mkdir(release, { recursive: true })
-    const archive = join(staging, basename(new URL(pin.url).pathname))
-    let shownAt = 0
-    await downloadVerifiedArchive(
-      {
-        label,
-        url: pin.url,
-        ...('archiveSha512' in pin
-          ? { archiveSha512: pin.archiveSha512 }
-          : { archiveSha256: pin.archiveSha256 }),
-        maxArchiveBytes: pin.archiveBytes
-      },
-      archive,
-      input.fetcher ?? getMainHttpClient().fetch,
-      signal,
-      RUNTIME_ARCHIVE_RETRY_DELAYS_MS,
-      (bytes) => {
-        if (Date.now() - shownAt >= PROGRESS_INTERVAL_MS) {
-          shownAt = Date.now()
-          publish({ downloadedBytes: bytes })
+    const archive = join(
+      staging,
+      pin.localArchive ? basename(pin.localArchive) : basename(new URL(pin.url).pathname)
+    )
+    if (pin.localArchive) {
+      await copyBundledArchive(pin.localArchive, pin, archive, label, agent, signal)
+    } else {
+      let shownAt = 0
+      await downloadVerifiedArchive(
+        {
+          label,
+          url: pin.url,
+          ...('archiveSha512' in pin
+            ? { archiveSha512: pin.archiveSha512 }
+            : { archiveSha256: pin.archiveSha256 }),
+          maxArchiveBytes: pin.archiveBytes
+        },
+        archive,
+        input.fetcher ?? getMainHttpClient().fetch,
+        signal,
+        RUNTIME_ARCHIVE_RETRY_DELAYS_MS,
+        (bytes) => {
+          if (Date.now() - shownAt >= PROGRESS_INTERVAL_MS) {
+            shownAt = Date.now()
+            publish({ downloadedBytes: bytes })
+          }
         }
-      }
-    ).catch(async (error: unknown) => {
-      if (signal.aborted) {
-        throw error
-      }
-      console.warn(`[managed-runtime] ${agent} download failed:`, error)
-      // Only a whole archive whose hash differs shows the release itself isn't the pinned one; a
-      // portal page, a proxy's error or a cut-off body is another size and may pass next time.
-      const whole =
-        isChecksumMismatch(error) &&
-        (await lstat(archive).then(
-          (file) => file.size === pin.archiveBytes,
-          () => false
-        ))
-      const Failure = whole ? ArchiveHashMismatchError : Error
-      throw new Failure(downloadFailureMessage(label, error), { cause: error })
-    })
+      ).catch(async (error: unknown) => {
+        if (signal.aborted) {
+          throw error
+        }
+        console.warn(`[managed-runtime] ${agent} download failed:`, error)
+        // Only a whole archive whose hash differs shows the release itself isn't the pinned one; a
+        // portal page, a proxy's error or a cut-off body is another size and may pass next time.
+        const whole =
+          isChecksumMismatch(error) &&
+          (await lstat(archive).then(
+            (file) => file.size === pin.archiveBytes,
+            () => false
+          ))
+        const Failure = whole ? ArchiveHashMismatchError : Error
+        throw new Failure(downloadFailureMessage(label, error), { cause: error })
+      })
+    }
     publish({ phase: 'extracting', downloadedBytes: pin.archiveBytes })
     await (pin.format === 'file'
       ? placeOnlyFile(archive, release, 'members' in pin ? pin.members : pin.executables)
@@ -162,6 +169,41 @@ export async function installRuntimeRelease(input: RuntimeReleaseInstall): Promi
     if (published || !existsSync(previous)) {
       await rm(staging, { recursive: true, force: true })
     }
+  }
+}
+
+async function copyBundledArchive(
+  source: string,
+  pin: ManagedRuntimePin,
+  destination: string,
+  label: string,
+  agent: string,
+  signal: AbortSignal
+): Promise<void> {
+  try {
+    signal.throwIfAborted()
+    const file = await lstat(source)
+    if (!file.isFile()) {
+      throw new Error(`${source} is not a file`)
+    }
+    if (file.size !== pin.archiveBytes) {
+      throw new Error(`expected ${pin.archiveBytes} bytes, found ${file.size}`)
+    }
+    if (!('archiveSha256' in pin)) {
+      throw new Error('bundled archives require a sha256 pin')
+    }
+    await copyFile(source, destination)
+    signal.throwIfAborted()
+    await verifyFileSha256(destination, pin.archiveSha256, `bundled ${label}`, signal)
+  } catch (error) {
+    if (signal.aborted) {
+      throw error
+    }
+    console.warn(`[managed-runtime] ${agent} bundled archive unusable:`, error)
+    throw new BundledArchiveError(
+      `The bundled ${label} archive is missing or damaged, so nothing was installed. Reinstall Orca.`,
+      { cause: error }
+    )
   }
 }
 
@@ -233,6 +275,9 @@ function assertFreeSpace(
 /** The whole archive downloaded and its hash isn't the pinned one: the release itself differs. */
 class ArchiveHashMismatchError extends Error {}
 
+/** A bundled archive Orca shipped is missing or doesn't match its pin; retrying can't fix it. */
+class BundledArchiveError extends Error {}
+
 /** The downloaded release ran in its check and refused to start, or answered as another version. */
 class RuntimeStartRefusedError extends Error {
   constructor(
@@ -249,6 +294,7 @@ class RuntimeStartRefusedError extends Error {
 export function isFinalInstallFailure(error: unknown): boolean {
   return (
     error instanceof ArchiveHashMismatchError ||
+    error instanceof BundledArchiveError ||
     (error instanceof RuntimeStartRefusedError && error.ranAndRefused)
   )
 }

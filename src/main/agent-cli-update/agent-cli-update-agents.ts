@@ -193,6 +193,7 @@ const AGENT_CLI_UPDATE_DEFINITIONS: Record<AgentCliUpdateAgent, AgentCliUpdateDe
     plan: selfUpdate('upgrade')
   },
   omp: { latest: () => npm('@oh-my-pi/pi-coding-agent'), plan: selfUpdate('update') },
+  pi: { latest: () => npm('@earendil-works/pi-coding-agent'), plan: selfUpdate('update') },
   // An npm install's loader runs the newest copy in Copilot's package cache.
   copilot: {
     updatesOutsideLauncher: true,

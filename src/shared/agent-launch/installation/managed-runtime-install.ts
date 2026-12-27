@@ -39,6 +39,8 @@ export type ManagedRuntimeInstallState = {
   version: string | null
   /** The pinned release's download size; absent without one. */
   downloadBytes?: number
+  /** The release ships inside Orca, so installing unpacks local bytes without network access. */
+  bundled?: true
   installedVersion: string | null
   /** False with an installed version: an update is available. */
   installedCurrent: boolean

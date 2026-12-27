@@ -25775,6 +25775,11 @@
       "saveFailed": "ブラウザプロファイルを保存できませんでした。このプロジェクトのホストの Orca を更新する必要があるかもしれません。"
     },
     "managed-runtime": {
+      "bundledHeroBody": "Orca に同梱。このチャットが実行されているコンピューター上の {{agent}} チャットで共有されます。",
+      "bundledHint": "Orca に同梱。",
+      "bundledSize": "Orca に {{size}} MB 同梱。",
+      "bundledStripSize": "このチャットが実行されているコンピューターに Orca 同梱",
+      "checkingBundledTitle": "同梱コピーを確認中",
       "cancelled": "インストールをキャンセルしました。",
       "cancelling": "キャンセルしています…",
       "damaged": "この {{agent}} のコピーは破損しています。",
@@ -35902,6 +35907,7 @@
     "auggieProduct": "Auggie",
     "kiloProduct": "Kilo CLI",
     "mimoCodeProduct": "MiMo Code",
+    "piProduct": "Pi",
     "qwenCodeProduct": "Qwen Code",
     "devinProduct": "Devin CLI",
     "codebuddyProduct": "CodeBuddy Code",

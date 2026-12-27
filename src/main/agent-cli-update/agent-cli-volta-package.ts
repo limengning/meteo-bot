@@ -34,6 +34,7 @@ const PUBLIC_VOLTA_NPM_PACKAGES: Readonly<Record<AgentCliUpdateAgent, readonly s
   opencode: ['opencode-ai', '@opencode/cli'],
   opencode2: ['@opencode/cli'],
   omp: ['@oh-my-pi/pi-coding-agent'],
+  pi: ['@earendil-works/pi-coding-agent'],
   copilot: ['@github/copilot'],
   kimi: ['@moonshot-ai/kimi-code'],
   cursor: [],

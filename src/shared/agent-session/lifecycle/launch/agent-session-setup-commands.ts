@@ -37,7 +37,13 @@ export const AGENT_SESSION_SETUP_COMMANDS = [
     installCommand: 'curl -fsSL https://opencode.ai/install | bash'
   },
   { agent: 'opencode2', loginCommand: ['opencode2', 'auth', 'login'] },
-  { agent: 'pi', loginCommand: ['pi'], slashCommand: '/login' },
+  {
+    agent: 'pi',
+    loginCommand: ['pi'],
+    slashCommand: '/login',
+    installCommand: 'curl -fsSL https://pi.dev/install.sh | sh',
+    windowsInstallScript: 'https://pi.dev/install.ps1'
+  },
   { agent: 'omp', loginCommand: ['omp'], slashCommand: '/login' },
   {
     agent: 'copilot',

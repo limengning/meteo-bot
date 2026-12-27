@@ -91,6 +91,11 @@ const {
   finalizePackagedRipgrep
 } = require('./bundled-ripgrep-resources.cjs')
 const {
+  bundledPiRuntimeExtraResources,
+  ensureBundledPiRuntime,
+  verifyPackagedPiRuntime
+} = require('./bundled-pi-runtime.cjs')
+const {
   BUNDLED_BUN_AOT_MAC_SIGN_IGNORE,
   bunAotSqliteLibraryPath,
   assertBundledBunAotRuntimeReady,
@@ -442,6 +447,7 @@ module.exports = {
     // Feature media is read from process.resourcesPath via extraResources; exclude duplicate sources.
     '!resources/onboarding/feature-wall/**',
     '!resources/skills/**',
+    '!resources/pi{,/**/*}',
     '!resources/native-chat-visuals/**',
     // extraResources already ships plugin bytes; exclude source duplicates.
     '!resources/plugins/launch/**',
@@ -561,6 +567,10 @@ module.exports = {
       ensureProviderExec(context.electronPlatformName, context.arch)
     }
     return Promise.all([
+      ensureBundledPiRuntime({
+        platform: context.electronPlatformName,
+        arch: normalizeElectronArchitecture(context.arch)
+      }),
       import('./scripts/native-build/build-journal-file-lock.mjs').then(
         ({ buildJournalFileLock }) => {
           const lockName =
@@ -742,6 +752,7 @@ module.exports = {
     }
     assertNoWindowsExecutablesInRuntimeNodeModules(resourcesDir, context.electronPlatformName)
     const packagedArch = normalizeElectronArchitecture(context.arch)
+    await verifyPackagedPiRuntime(resourcesDir, context.electronPlatformName, packagedArch)
     // Stage before Linux glibc floor so bundled orca-runtime is held to the same arch and Ubuntu 20.04 floor.
     const bundledBunAotPath = stageBundledBunAotRuntime({
       resourcesDir,
@@ -970,6 +981,7 @@ module.exports = {
     ...(isWinDevChannel ? { verifyUpdateCodeSignature: false } : {}),
     extraResources: [
       ...commonExtraResources,
+      ...bundledPiRuntimeExtraResources('win32'),
       ...officeEngineResources('win'),
       { from: 'out/relay', to: 'relay' },
       ...createPlatformRustHelperResources('win32'),
@@ -1062,6 +1074,7 @@ module.exports = {
     notarize: isMacRelease,
     extraResources: [
       ...commonExtraResources,
+      ...bundledPiRuntimeExtraResources('darwin'),
       ...officeEngineResources('mac'),
       { from: 'resources/build/Assets.car', to: 'Assets.car' },
       browserRelayResource,
@@ -1160,6 +1173,7 @@ module.exports = {
     },
     extraResources: [
       ...commonExtraResources,
+      ...bundledPiRuntimeExtraResources('linux'),
       ...officeEngineResources('linux'),
       browserRelayResource,
       worktreeCowCloneExtraResource,

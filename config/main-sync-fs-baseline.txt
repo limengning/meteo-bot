@@ -333,6 +333,7 @@
 2 src/main/persistence/restoring-sessions/floating-workspace-normalization.ts
 8 src/main/pi/managed-extensions/legacy-omp-overlay-migration.ts
 5 src/main/pi/managed-extensions/titlebar-extension-service.ts
+1 src/main/pi/pi-managed-runtime.ts
 3 src/main/plugins/appearance/plugin-appearance-service.ts
 2 src/main/plugins/development/plugin-dev-watcher.ts
 1 src/main/plugins/installation/plugin-install.ts

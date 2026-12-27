@@ -203,16 +203,20 @@ function settledView(
     return view(null, retry)
   }
   const size = state.downloadBytes
-  return {
-    ...view(
-      t('components.managed-runtime.notInstalled', 'Not installed.'),
-      install,
-      size === undefined
+  const note =
+    state.bundled === true
+      ? size === undefined
+        ? t('components.managed-runtime.bundledHint', 'Included with Orca.')
+        : t('components.managed-runtime.bundledSize', '{{size}} MB included with Orca.', {
+            size: Math.ceil(size / 1_000_000)
+          })
+      : size === undefined
         ? null
         : t('components.managed-runtime.downloadSize', '{{size}} MB download.', {
             size: Math.ceil(size / 1_000_000)
           })
-    ),
+  return {
+    ...view(t('components.managed-runtime.notInstalled', 'Not installed.'), install, note),
     prominent: true
   }
 }

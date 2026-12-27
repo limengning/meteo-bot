@@ -26220,6 +26220,11 @@
       "saveFailed": "No se pudo guardar el perfil del navegador. Puede que el Orca del host de este proyecto necesite una actualización."
     },
     "managed-runtime": {
+      "bundledHeroBody": "Incluido con Orca. Lo comparten los chats de {{agent}} en el equipo donde se ejecuta este chat.",
+      "bundledHint": "Incluido con Orca.",
+      "bundledSize": "{{size}} MB incluidos con Orca.",
+      "bundledStripSize": "Incluido con Orca en el equipo donde se ejecuta este chat",
+      "checkingBundledTitle": "Comprobando la copia incluida",
       "cancelled": "Instalación cancelada.",
       "cancelling": "Cancelando…",
       "damaged": "Esta copia de {{agent}} está dañada.",
@@ -36551,6 +36556,7 @@
     "auggieProduct": "Auggie",
     "kiloProduct": "Kilo CLI",
     "mimoCodeProduct": "MiMo Code",
+    "piProduct": "Pi",
     "qwenCodeProduct": "Qwen Code",
     "devinProduct": "Devin CLI",
     "codebuddyProduct": "CodeBuddy Code",

@@ -18,7 +18,11 @@ import {
 } from './managed-runtime-release'
 import { installFailureText, installRuntimeRelease } from './managed-runtime-release-install'
 import { reclaimRuntimeReleases } from './managed-runtime-release-reclaim'
-import { ManagedRuntimeAutoUpdater, type AutomaticRunFlags } from './managed-runtime-auto-updater'
+import {
+  ManagedRuntimeAutoUpdater,
+  type AutomaticInstallOptions,
+  type AutomaticRunFlags
+} from './managed-runtime-auto-updater'
 
 const DEADLINE_MS = 45 * 60_000
 
@@ -138,6 +142,7 @@ export class ManagedRuntimeInstallation {
         (this.runtime.refreshPin !== undefined && this.deps.hostHasBuild?.() !== false),
       version: pin?.version ?? null,
       ...(pin && { downloadBytes: pin.archiveBytes }),
+      ...(pin?.localArchive && { bundled: true as const }),
       ...installed,
       ...(damaged && { damaged: true }),
       canRemove: release !== null || broken.length > 0,
@@ -153,13 +158,18 @@ export class ManagedRuntimeInstallation {
     return this.autoUpdater.updateIfBehind(() => runtimeReleaseMayBePublished(this.root))
   }
 
+  /** Whether Orca installs this runtime automatically when absent. */
+  get installsByDefault(): boolean {
+    return this.runtime.installsByDefault === true
+  }
+
   /** Turned off mid-download: stop the automatic install before it publishes, without declining it. */
   stopAutoUpdate(): void {
     this.autoUpdater.stop(this.running)
   }
 
   /** Join installs; canceled work must finish cleanup before another begins. */
-  install(options?: { automatic: true }): ManagedRuntimeOperation {
+  install(options?: AutomaticInstallOptions): ManagedRuntimeOperation {
     const { label } = this.runtime
     const pin = this.runtime.pin()
     // A runtime that follows its latest release looks it up when the install runs.
@@ -180,7 +190,7 @@ export class ManagedRuntimeInstallation {
     const operation: ManagedRuntimeOperation = {
       id: run.id,
       kind: 'install',
-      phase: 'downloading',
+      phase: pin?.localArchive ? 'extracting' : 'downloading',
       downloadedBytes: 0,
       totalBytes: pin?.archiveBytes ?? null
     }
@@ -252,8 +262,15 @@ export class ManagedRuntimeInstallation {
   private async runInstall(run: Run): Promise<void> {
     const deadline = AbortSignal.timeout(DEADLINE_MS)
     const signal = AbortSignal.any([run.controller.signal, deadline])
-    // The release chats ran before this install; they may still be running it.
-    const before = (await this.facts?.read.catch(() => null)) ?? null
+    const before = await this.status().catch(() => null)
+    if (
+      this.runtime.installsByDefault &&
+      before?.available &&
+      before.source === null &&
+      before.installedVersion === null
+    ) {
+      run.firstInstall = true
+    }
     const previous = this.runtime.refreshPin ? (before?.installedVersion ?? null) : null
     // Recorded before it is published, and even when another install replaced this one's operation.
     const finish = (
@@ -268,7 +285,10 @@ export class ManagedRuntimeInstallation {
       if (!pin) {
         throw new Error(unavailableText(this.runtime.label))
       }
-      this.publish(run, { totalBytes: pin.archiveBytes })
+      this.publish(run, {
+        totalBytes: pin.archiveBytes,
+        ...(pin.localArchive && { phase: 'extracting' as const })
+      })
       await installRuntimeRelease({
         agent: this.agent,
         runtime: this.runtime,
@@ -306,7 +326,7 @@ export class ManagedRuntimeInstallation {
   private async runRemove(run: Run): Promise<void> {
     try {
       await this.deps.fence(() => rm(this.root, { recursive: true, force: true }))
-      await this.autoUpdater.forget().catch(() => undefined)
+      await this.autoUpdater.removed().catch(() => undefined)
       this.publish(run, { phase: 'succeeded' })
     } catch (error) {
       const message = errorMessage(error)

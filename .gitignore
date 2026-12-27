@@ -177,3 +177,6 @@ ci-shards/
 
 # Bundled word-editing plugin engine artifacts (built by resources/plugins/launch/stablyai.orca-office-word/server/engine-build/build.sh)
 resources/office-engine/
+
+# Bundled Pi archives staged for packaging by config/bundled-pi-runtime.cjs
+resources/pi/

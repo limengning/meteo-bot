@@ -26746,6 +26746,11 @@
       "keywordIssuePicker": "sorun seçicisi"
     },
     "managed-runtime": {
+      "bundledHeroBody": "Orca ile birlikte gelir. Bu sohbetin çalıştığı bilgisayardaki {{agent}} sohbetleri tarafından paylaşılır.",
+      "bundledHint": "Orca ile birlikte gelir.",
+      "bundledSize": "Orca ile {{size}} MB birlikte gelir.",
+      "bundledStripSize": "Bu sohbetin çalıştığı bilgisayarda Orca ile birlikte gelir",
+      "checkingBundledTitle": "Paket kopya kontrol ediliyor",
       "cancelled": "Kurulum iptal edildi.",
       "cancelling": "İptal ediliyor…",
       "damaged": "{{agent}} uygulamasının bu kopyası bozuk.",
@@ -35682,6 +35687,7 @@
     "auggieProduct": "Auggie",
     "kiloProduct": "Kilo CLI",
     "mimoCodeProduct": "MiMo Code",
+    "piProduct": "Pi",
     "qwenCodeProduct": "Qwen Code",
     "devinProduct": "Devin CLI",
     "codebuddyProduct": "CodeBuddy Code",

@@ -25834,6 +25834,11 @@
       "saveFailed": "无法保存浏览器配置文件，此项目所在主机上的 Orca 可能需要更新"
     },
     "managed-runtime": {
+      "bundledHeroBody": "随 Orca 附带，供这台计算机上运行的所有 {{agent}} 聊天共用。",
+      "bundledHint": "随 Orca 附带。",
+      "bundledSize": "随 Orca 附带 {{size}} MB。",
+      "bundledStripSize": "随 Orca 附带，位于运行此聊天的计算机上",
+      "checkingBundledTitle": "正在检查内置副本",
       "cancelled": "已取消安装",
       "cancelling": "正在取消…",
       "damaged": "此 {{agent}} 副本已损坏",
@@ -36201,6 +36206,7 @@
     "auggieProduct": "Auggie",
     "kiloProduct": "Kilo CLI",
     "mimoCodeProduct": "MiMo Code",
+    "piProduct": "Pi",
     "qwenCodeProduct": "Qwen Code",
     "devinProduct": "Devin CLI",
     "codebuddyProduct": "CodeBuddy Code",

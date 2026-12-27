@@ -27926,6 +27926,11 @@
       "keywordIssuePicker": "выбор задачи"
     },
     "managed-runtime": {
+      "bundledHeroBody": "Входит в состав Orca. Используется совместно чатами {{agent}} на компьютере, где запущен этот чат.",
+      "bundledHint": "Входит в состав Orca.",
+      "bundledSize": "{{size}} МБ в составе Orca.",
+      "bundledStripSize": "Входит в состав Orca на компьютере, где запущен этот чат",
+      "checkingBundledTitle": "Проверка встроенной копии",
       "cancelled": "Установка отменена.",
       "cancelling": "Отмена…",
       "damaged": "Эта копия {{agent}} повреждена.",
@@ -37223,6 +37228,7 @@
     "auggieProduct": "Auggie",
     "kiloProduct": "Kilo CLI",
     "mimoCodeProduct": "MiMo Code",
+    "piProduct": "Pi",
     "qwenCodeProduct": "Qwen Code",
     "devinProduct": "Devin CLI",
     "codebuddyProduct": "CodeBuddy Code",

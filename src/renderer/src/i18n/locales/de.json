@@ -26907,6 +26907,11 @@
       "saveFailed": "Das Browser-Profil konnte nicht gespeichert werden. Orca auf dem Host dieses Projekts muss möglicherweise aktualisiert werden."
     },
     "managed-runtime": {
+      "bundledHeroBody": "In Orca enthalten. Es wird von {{agent}}-Chats auf dem Computer gemeinsam genutzt, auf dem dieser Chat läuft.",
+      "bundledHint": "In Orca enthalten.",
+      "bundledSize": "{{size}} MB in Orca enthalten.",
+      "bundledStripSize": "In Orca auf dem Computer enthalten, auf dem dieser Chat läuft",
+      "checkingBundledTitle": "Mitgelieferte Kopie wird geprüft",
       "cancelled": "Installation abgebrochen.",
       "cancelling": "Wird abgebrochen…",
       "damaged": "Diese Installation von {{agent}} ist beschädigt.",
@@ -35921,6 +35926,7 @@
     "auggieProduct": "Auggie",
     "kiloProduct": "Kilo CLI",
     "mimoCodeProduct": "MiMo Code",
+    "piProduct": "Pi",
     "qwenCodeProduct": "Qwen Code",
     "devinProduct": "Devin CLI",
     "codebuddyProduct": "CodeBuddy Code",

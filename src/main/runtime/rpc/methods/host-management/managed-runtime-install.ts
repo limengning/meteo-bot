@@ -241,6 +241,7 @@ function removeRetiredAgyCopies(dataDirectory: string): void {
 }
 
 const AUTO_UPDATE_FIRST_CHECK_MS = 2 * 60_000
+const DEFAULT_INSTALL_FIRST_CHECK_MS = 5_000
 const AUTO_UPDATE_USE_THROTTLE_MS = 10 * 60_000
 let autoUpdatesStarted = false
 const lastUseCheck = new Map<string, number>()
@@ -268,6 +269,14 @@ export function startManagedRuntimeAutoUpdates(): void {
     return
   }
   autoUpdatesStarted = true
+  // Default runtimes install soon after launch so their first chat needs no setup.
+  setTimeout(() => {
+    for (const [key, installation] of installations) {
+      if (installation.installsByDefault) {
+        checkForUpdate(key)
+      }
+    }
+  }, DEFAULT_INSTALL_FIRST_CHECK_MS).unref()
   // Wait out startup so the first check never competes with launching the app.
   setTimeout(() => {
     for (const key of installations.keys()) {

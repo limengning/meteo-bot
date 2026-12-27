@@ -61,6 +61,7 @@
     "ompProduct": "OMP",
     "opencode2Product": "OpenCode 2",
     "opencodeProduct": "OpenCode",
+    "piProduct": "Pi",
     "qwenCodeProduct": "Qwen Code",
     "retryFailedCount_one": "Retry failed ({{count}})",
     "retryFailedCount_other": "Retry failed ({{count}})",

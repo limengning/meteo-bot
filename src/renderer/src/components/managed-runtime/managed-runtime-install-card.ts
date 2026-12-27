@@ -28,9 +28,9 @@ const STEP_PHASES: readonly ManagedRuntimeOperation['phase'][] = [
   'verifying'
 ]
 
-function stepLabels(t: Translate = translate): string[] {
+function stepLabels(bundled: boolean, t: Translate = translate): string[] {
   return [
-    t('components.managed-runtime.stepDownload', 'Download'),
+    ...(bundled ? [] : [t('components.managed-runtime.stepDownload', 'Download')]),
     t('components.managed-runtime.stepUnpack', 'Unpack'),
     t('components.managed-runtime.stepCheck', 'Check')
   ]
@@ -40,35 +40,41 @@ function runningCard(
   operation: ManagedRuntimeOperation,
   agent: string,
   cancelling: boolean,
-  t: Translate = translate
+  t: Translate = translate,
+  bundled = false
 ): ManagedRuntimeInstallCard | null {
-  const current = STEP_PHASES.indexOf(operation.phase)
+  const phases: readonly ManagedRuntimeOperation['phase'][] = bundled
+    ? ['extracting', 'verifying']
+    : STEP_PHASES
+  const current = phases.indexOf(operation.phase)
   if (current === -1) {
     return null
   }
   const { downloadedBytes: done, totalBytes: total } = operation
-  const percent = current === 0 && total ? Math.min(100, (done / total) * 100) : null
-  const detail =
-    current === 1
+  const downloading = operation.phase === 'downloading'
+  const percent = downloading && !bundled && total ? Math.min(100, (done / total) * 100) : null
+  const detail = downloading
+    ? total === null
+      ? t('components.managed-runtime.downloading', 'Downloading {{done}} MB.', {
+          done: megabytes(done)
+        })
+      : t('components.managed-runtime.progressOf', '{{done}} of {{total}} MB', {
+          done: megabytes(done),
+          total: megabytes(total)
+        })
+    : operation.phase === 'extracting'
       ? t('components.managed-runtime.unpackingDetail', 'Unpacking the runtime')
-      : current === 2
-        ? t('components.managed-runtime.checkingDetail', 'Verifying {{agent}}…', { agent })
-        : total === null
-          ? t('components.managed-runtime.downloading', 'Downloading {{done}} MB.', {
-              done: megabytes(done)
-            })
-          : t('components.managed-runtime.progressOf', '{{done}} of {{total}} MB', {
-              done: megabytes(done),
-              total: megabytes(total)
-            })
+      : t('components.managed-runtime.checkingDetail', 'Verifying {{agent}}…', { agent })
   const cancellingText = t('components.managed-runtime.cancelling', 'Cancelling…')
   const title = cancelling
     ? cancellingText
-    : current === 0
+    : downloading
       ? t('components.managed-runtime.downloadingTitle', 'Downloading {{agent}}', { agent })
-      : current === 1
+      : operation.phase === 'extracting'
         ? t('components.managed-runtime.unpackingTitle', 'Unpacking {{agent}}', { agent })
-        : t('components.managed-runtime.checkingTitle', 'Checking the download')
+        : bundled
+          ? t('components.managed-runtime.checkingBundledTitle', 'Checking the bundled copy')
+          : t('components.managed-runtime.checkingTitle', 'Checking the download')
   return {
     tone: 'running',
     title,
@@ -78,7 +84,7 @@ function runningCard(
       detail,
       percentText: percent === null ? null : `${Math.round(percent)}%`
     },
-    steps: stepLabels(t).map((label, index) => ({
+    steps: stepLabels(bundled, t).map((label, index) => ({
       label,
       state: index < current ? 'done' : index === current ? 'current' : 'todo'
     })),
@@ -102,6 +108,18 @@ function offerDetail(
     return t('components.managed-runtime.damaged', 'This copy of {{agent}} is damaged.', {
       agent
     })
+  }
+  if (state.bundled === true) {
+    return hero
+      ? t(
+          'components.managed-runtime.bundledHeroBody',
+          "Included with Orca. It's shared by {{agent}} chats on the computer running this chat.",
+          { agent }
+        )
+      : t(
+          'components.managed-runtime.bundledStripSize',
+          'Included with Orca on the computer running this chat'
+        )
   }
   if (!hero) {
     return size === null
@@ -163,16 +181,20 @@ export function managedRuntimeInstallCard(
   t: Translate = translate
 ): ManagedRuntimeInstallCard {
   const { operation } = state
-  const running = operation ? runningCard(operation, agent, cancelling, t) : null
+  const bundled = state.bundled === true
+  const running = operation ? runningCard(operation, agent, cancelling, t, bundled) : null
   if (running) {
     return running
   }
   const hero = layout === 'hero'
   const size = state.downloadBytes ? String(Math.ceil(state.downloadBytes / 1_000_000)) : null
-  const sizeHint =
-    hero && size !== null
-      ? t('components.managed-runtime.downloadSize', '{{size}} MB download.', { size })
-      : null
+  const sizeHint = hero
+    ? bundled
+      ? t('components.managed-runtime.bundledHint', 'Included with Orca.')
+      : size !== null
+        ? t('components.managed-runtime.downloadSize', '{{size}} MB download.', { size })
+        : null
+    : null
   const install = (label: string): ManagedRuntimeInstallAction => ({ kind: 'install', label })
   const retry = t('components.managed-runtime.retry', 'Retry installation')
   if (operation?.kind === 'install' && operation.phase === 'cancelled') {

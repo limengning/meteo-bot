@@ -31,6 +31,8 @@ export function agentCliProductName(
         : t('agentCliUpdate.copilotProduct', NAMES.copilot)
     case 'kimi':
       return t('agentCliUpdate.kimiProduct', NAMES.kimi)
+    case 'pi':
+      return t('agentCliUpdate.piProduct', NAMES.pi)
     case 'cursor':
       return t('agentCliUpdate.cursorProduct', NAMES.cursor)
     case 'hermes':
