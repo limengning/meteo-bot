@@ -1,5 +1,6 @@
 import { common } from '@kit.AbilityKit';
 import { url } from '@kit.ArkTS';
+import { mobileT, subscribeMobileUiLocale } from '../i18n/MobileI18n';
 import { BusinessError, pasteboard } from '@kit.BasicServicesKit';
 import { scanBarcode, scanCore } from '@kit.ScanKit';
 import {
@@ -75,12 +76,16 @@ import {
 @Component
 struct Index {
   @State view: string = 'hosts';
+  @State i18nRev: number = 0;
+  private unsubscribeI18n: (() => void) | null = null;
   @State dark: boolean = false;
   @State safeTop: number = 0;
   @State safeBottom: number = 0;
   @State keyboardHeight: number = 0;
   @State hosts: HostProfile[] = [];
   @State storageReady: boolean = true;
+  @State homeTab: string = 'feed';
+  @State homeMoreOpen: boolean = false;
   @State pairStep: string = 'input';
   @State pairInput: string = '';
   @State pairEndpointHost: string = '';
@@ -141,7 +146,14 @@ struct Index {
     return this.dark ? this.darkTheme : this.lightTheme;
   }
 
+  t(key: string, fallback: string): string {
+    return mobileT(key, fallback);
+  };
+
   aboutToAppear(): void {
+    this.unsubscribeI18n = subscribeMobileUiLocale((): void => {
+      this.i18nRev++;
+    });
     setEntryLinkListener((uri: string): void => {
       this.handleEntryLink(uri);
     });
@@ -182,6 +194,10 @@ struct Index {
   }
 
   aboutToDisappear(): void {
+    if (this.unsubscribeI18n !== null) {
+      this.unsubscribeI18n();
+      this.unsubscribeI18n = null;
+    }
     setEntryLinkListener(null);
     setEntryMetricsListener(null);
     setEntryDarkModeListener(null);
@@ -565,6 +581,75 @@ struct Index {
       }
     }
     return lines.join('\n');
+  }
+
+  private selectHomeTab(tab: string): void {
+    this.homeMoreOpen = false;
+    this.homeTab = tab;
+  }
+
+  private homeTabIcon(tab: string): Resource {
+    if (tab === 'bots') {
+      return $r('sys.symbol.robot');
+    }
+    if (tab === 'agents') {
+      return $r('sys.symbol.text_bubble_left_2');
+    }
+    if (tab === 'usage') {
+      return $r('sys.symbol.battery_75percent');
+    }
+    if (tab === 'automations') {
+      return $r('sys.symbol.bolt');
+    }
+    return $r('sys.symbol.bell');
+  }
+
+  private homeTabTitle(tab: string): string {
+    if (tab === 'bots') {
+      return this.t('home.bots.pairTitle', 'Bots on your phone');
+    }
+    if (tab === 'agents') {
+      return this.t('homeSessions.emptyTitle', 'No sessions yet');
+    }
+    if (tab === 'usage') {
+      return this.t('home.tabs.usage', 'Usage');
+    }
+    if (tab === 'automations') {
+      return this.t('home.tabs.automations', 'Automations');
+    }
+    return this.t('activity.empty.caughtUp', 'You’re all caught up');
+  }
+
+  private homeTabMessage(tab: string): string {
+    if (tab === 'bots') {
+      return this.t('home.bots.pairComputer', 'Pair a computer to see its bots here.');
+    }
+    if (tab === 'agents') {
+      return this.t('homeSessions.pairComputer', 'Pair a computer to see its sessions here.');
+    }
+    if (tab === 'activity') {
+      return this.t('activity.empty.pairComputer', 'Pair a computer to see its activity here.');
+    }
+    return this.t('home.emptyState.openSettingsMobile', 'Open Orca on your computer, then Settings → Mobile.');
+  }
+
+  private homeTabBarLabel(tab: string): string {
+    if (tab === 'feed') {
+      return this.t('home.tabs.feed', 'Feed');
+    }
+    if (tab === 'bots') {
+      return this.t('home.tabs.bots', 'Bots');
+    }
+    if (tab === 'agents') {
+      return this.t('home.tabs.sessions', 'Sessions');
+    }
+    if (tab === 'usage') {
+      return this.t('home.tabs.usage', 'Usage');
+    }
+    if (tab === 'automations') {
+      return this.t('home.tabs.automations', 'Automations');
+    }
+    return this.t('home.tabs.activity', 'Activity');
   }
 
   private showToast(message: string): void {
@@ -1368,7 +1453,7 @@ struct Index {
     .onClick(() => {
       onTap();
     })
-    .accessibilityText('Back')
+    .accessibilityText(this.t('common.back','Back'))
   }
 
   @Builder
@@ -1471,7 +1556,7 @@ struct Index {
       .width(24)
       .height(21)
       .margin({ right: 12 })
-      Text('Pair a computer')
+      Text(this.t('bots.link.pairTitle','Pair a computer'))
         .fontSize(16)
         .lineHeight(21)
         .fontWeight(500)
@@ -1487,9 +1572,9 @@ struct Index {
   }
 
   @Builder
-  HostsView() {
-    Stack({ alignContent: Alignment.TopEnd }) {
-      Column() {
+  HomeFeedPane() {
+    Column() {
+      this.HomeFeedHeader()
       if (!this.storageReady) {
         Column() {
           SymbolGlyph($r('sys.symbol.computer'))
@@ -1511,7 +1596,7 @@ struct Index {
             .margin({ top: 6 })
           Stack() {
             Row() {
-              Text('Retry')
+              Text(this.t('common.retry','Retry'))
                 .fontSize(13)
                 .fontWeight(600)
                 .fontColor(this.pal().foreground)
@@ -1540,14 +1625,14 @@ struct Index {
             SymbolGlyph($r('sys.symbol.computer'))
               .fontSize(28)
               .fontColor([this.pal().textMuted])
-            Text('Connect your computer')
+            Text(this.t('home.emptyState.connectComputer','Connect your computer'))
               .fontSize(18)
               .lineHeight(23)
               .fontWeight(600)
               .fontColor(this.pal().foreground)
               .textAlign(TextAlign.Center)
               .margin({ top: 4 })
-            Text('Open Orca on your computer, then Settings → Mobile.')
+            Text(this.t('home.emptyState.openSettingsMobile','Open Orca on your computer, then Settings → Mobile.'))
               .fontSize(16)
               .lineHeight(21)
               .fontColor(this.pal().textSecondary)
@@ -1561,11 +1646,11 @@ struct Index {
           .alignItems(HorizontalAlign.Center)
           .padding({ left: 24, right: 24, top: this.safeTop + 24, bottom: 24 })
           Column({ space: 8 }) {
-            this.PrimaryButton('Pair a computer', (): void => {
+            this.PrimaryButton(this.t('app.pairScan.scanCode','Scan code'), (): void => {
               this.openPairInput();
             })
             Row() {
-              Text('Paste code')
+              Text(this.t('app.pairScan.pasteCode','Paste code'))
                 .fontSize(16)
                 .lineHeight(21)
                 .fontWeight(600)
@@ -1589,13 +1674,13 @@ struct Index {
         Scroll() {
           Row() {
             Column() {
-              Text('Computers')
+              Text(this.t('home.listHeader.computersHeading','Computers'))
                 .fontSize(17)
                 .lineHeight(23)
                 .fontWeight(600)
                 .fontColor(this.pal().foreground)
                 .width('100%')
-                .padding({ left: 16, right: 16, top: this.safeTop + 16, bottom: 6 })
+                .padding({ left: 16, right: 16, top: 4, bottom: 6 })
               Column() {
                 ForEach(this.hosts, (host: HostProfile) => {
                   this.HostRow(host)
@@ -1624,9 +1709,22 @@ struct Index {
         .scrollBar(BarState.Off)
         .edgeEffect(EdgeEffect.Spring)
       }
-      }
-      .width('100%')
-      .height('100%')
+    }
+    .width('100%')
+    .layoutWeight(1)
+    .backgroundColor(this.pal().groupedPage)
+  }
+
+  @Builder
+  HomeFeedHeader() {
+    Row() {
+      Text(this.t('home.tabs.feed','Feed'))
+        .fontSize(32)
+        .lineHeight(38)
+        .fontWeight(800)
+        .fontColor(this.pal().foreground)
+        .layoutWeight(1)
+        .padding({ left: 16 })
       Stack({ alignContent: Alignment.Center }) {
         SymbolGlyph($r('sys.symbol.gearshape'))
           .fontSize(20)
@@ -1634,16 +1732,413 @@ struct Index {
       }
       .width(44)
       .height(44)
-      .margin({ top: this.safeTop + 6, right: 8 })
       .onClick(() => {
         this.openAppSettings();
       })
-      .accessibilityText('Settings')
+      .accessibilityText(this.t('common.settings','Settings'))
+    }
+    .width('100%')
+    .height(this.safeTop + 52)
+    .padding({ top: this.safeTop + 4, right: 8 })
+    .alignItems(VerticalAlign.Center)
+  }
+
+  @Builder
+  HomeView() {
+    Stack() {
+      Column() {
+        if (this.homeTab === 'feed') {
+          this.HomeFeedPane()
+        } else {
+          this.HomeTabPane()
+        }
+        this.HomeTabBar()
+      }
+      .width('100%')
+      .height('100%')
+      if (this.homeMoreOpen) {
+        this.HomeMoreSheet()
+      }
     }
     .width('100%')
     .height('100%')
-    .backgroundColor(this.pal().background)
+    .backgroundColor(this.pal().groupedPage)
   }
+
+  @Builder
+  HomeTabPane() {
+    Column() {
+      Blank()
+        .height(this.safeTop)
+      Row() {
+        Text(this.homeTabBarLabel(this.homeTab))
+          .fontSize(32)
+          .lineHeight(38)
+          .fontWeight(800)
+          .fontColor(this.pal().foreground)
+          .layoutWeight(1)
+          .padding({ left: 20 })
+      }
+      .width('100%')
+      .height(56)
+      .padding({ top: 8 })
+      .alignItems(VerticalAlign.Center)
+      if (this.homeTab === 'agents') {
+        Row() {
+          Row() {
+            Text(this.t('home.tabs.sessions','Sessions'))
+              .fontSize(15)
+              .fontWeight(600)
+              .fontColor(this.pal().foreground)
+          }
+          .layoutWeight(1)
+          .height(44)
+          .borderRadius(12)
+          .backgroundColor(this.pal().background)
+          .border({ width: 1, color: this.pal().borderSubtle })
+          .justifyContent(FlexAlign.Center)
+          Row() {
+            Text(this.t('homeSessions.segments.workspaces','Workspaces'))
+              .fontSize(15)
+              .fontWeight(600)
+              .fontColor(this.pal().textSecondary)
+          }
+          .layoutWeight(1)
+          .height(44)
+          .justifyContent(FlexAlign.Center)
+        }
+        .width('100%')
+        .height(60)
+        .padding({ left: 20, right: 20, top: 4 })
+        .alignItems(VerticalAlign.Center)
+      }
+      Column() {
+        SymbolGlyph(this.homeTabIcon(this.homeTab))
+          .fontSize(34)
+          .fontColor([this.pal().textSecondary])
+        Text(this.homeTabTitle(this.homeTab))
+          .fontSize(22)
+          .lineHeight(27)
+          .fontWeight(700)
+          .fontColor(this.pal().foreground)
+          .textAlign(TextAlign.Center)
+          .margin({ top: 14 })
+        Text(this.homeTabMessage(this.homeTab))
+          .fontSize(17)
+          .lineHeight(23)
+          .fontColor(this.pal().textSecondary)
+          .textAlign(TextAlign.Center)
+          .constraintSize({ maxWidth: 320 })
+          .margin({ top: 8 })
+        if (this.homeTab === 'bots') {
+          Row() {
+            Text(this.t('bots.link.pairTitle','Pair a computer'))
+              .fontSize(16)
+              .fontWeight(600)
+              .fontColor(this.pal().foreground)
+          }
+          .constraintSize({ minHeight: 44 })
+          .padding({ left: 22, right: 22 })
+          .backgroundColor(this.pal().background)
+          .borderRadius(22)
+          .border({ width: 1, color: this.pal().borderSubtle })
+          .margin({ top: 20 })
+          .onClick(() => {
+            this.openPairInput();
+          })
+        }
+      }
+      .width('100%')
+      .layoutWeight(1)
+      .justifyContent(FlexAlign.Center)
+      .alignItems(HorizontalAlign.Center)
+      .padding({ left: 24, right: 24 })
+      if (this.homeTab === 'agents') {
+        Row({ space: 12 }) {
+          Stack({ alignContent: Alignment.Center }) {
+            SymbolGlyph($r('sys.symbol.slider_horizontal_2'))
+              .fontSize(18)
+              .fontColor([this.pal().foreground])
+          }
+          .width(48)
+          .height(48)
+          .borderRadius(24)
+          .backgroundColor(this.pal().background)
+          .border({ width: 1, color: this.pal().borderSubtle })
+          Row({ space: 8 }) {
+            SymbolGlyph($r('sys.symbol.magnifyingglass'))
+              .fontSize(17)
+              .fontColor([this.pal().textMuted])
+            Text(this.t('homeSessions.search','Search sessions'))
+              .fontSize(16)
+              .fontColor(this.pal().textMuted)
+          }
+          .layoutWeight(1)
+          .height(48)
+          .padding({ left: 14 })
+          .borderRadius(24)
+          .backgroundColor(this.pal().background)
+          .border({ width: 1, color: this.pal().borderSubtle })
+          .alignItems(VerticalAlign.Center)
+        }
+        .width('100%')
+        .padding({ left: 20, right: 20, bottom: Math.max(this.safeBottom, 12) + 8 })
+        .alignItems(VerticalAlign.Center)
+      } else {
+        Blank()
+          .height(Math.max(this.safeBottom, 12))
+      }
+    }
+    .width('100%')
+    .layoutWeight(1)
+  }
+
+  @Builder
+  HomeTabBar() {
+    Row() {
+      this.HomeTabButton({
+        icon: $r('sys.symbol.inbox'),
+        label: this.t('home.tabs.feed','Feed'),
+        selected: this.homeTab === 'feed',
+        onTap: (): void => {
+          this.selectHomeTab('feed');
+        }
+      })
+      this.HomeTabButton({
+        icon: $r('sys.symbol.robot'),
+        label: this.t('home.tabs.bots','Bots'),
+        selected: this.homeTab === 'bots',
+        onTap: (): void => {
+          this.selectHomeTab('bots');
+        }
+      })
+      this.HomeTabButton({
+        icon: $r('sys.symbol.text_bubble_left_2'),
+        label: this.t('home.tabs.sessions','Sessions'),
+        selected: this.homeTab === 'agents',
+        onTap: (): void => {
+          this.selectHomeTab('agents');
+        }
+      })
+      this.HomeTabButton({
+        icon: $r('sys.symbol.bell'),
+        label: this.t('home.tabs.activity','Activity'),
+        selected: this.homeTab === 'activity',
+        onTap: (): void => {
+          this.selectHomeTab('activity');
+        }
+      })
+      this.HomeTabButton({
+        icon: $r('sys.symbol.ellipsis_circle'),
+        label: this.t('home.tabs.more','More'),
+        selected: this.homeMoreOpen,
+        onTap: (): void => {
+          this.homeMoreOpen = !this.homeMoreOpen;
+        }
+      })
+    }
+    .width('100%')
+    .padding({ left: 4, right: 4, top: 8, bottom: Math.max(this.safeBottom, 10) })
+    .backgroundColor(this.pal().background)
+    .alignItems(VerticalAlign.Center)
+  }
+
+  @Builder
+  HomeTabButton($$: HomeTabButtonParams) {
+    Column({ space: 2 }) {
+      Stack({ alignContent: Alignment.Center }) {
+        SymbolGlyph($$.icon)
+          .fontSize(24)
+          .fontColor([$$.selected ? this.pal().foreground : this.pal().textMuted])
+      }
+      .height(26)
+      Text($$.label)
+        .fontSize(13)
+        .lineHeight(16)
+        .fontWeight($$.selected ? 600 : 400)
+        .fontColor($$.selected ? this.pal().foreground : this.pal().textMuted)
+        .maxLines(1)
+    }
+    .layoutWeight(1)
+    .constraintSize({ minWidth: 48 })
+    .padding({ top: 8, bottom: 6 })
+    .alignItems(HorizontalAlign.Center)
+    .onClick($$.onTap)
+  }
+
+  @Builder
+  HomeMoreSheet() {
+    Stack({ alignContent: Alignment.Bottom }) {
+      Column()
+        .width('100%')
+        .height('100%')
+        .backgroundColor(this.pal().scrim)
+        .onClick(() => {
+          this.homeMoreOpen = false;
+        })
+      Column() {
+        Stack({ alignContent: Alignment.Center }) {
+          Row()
+            .width(48)
+            .height(5)
+            .borderRadius(3)
+            .backgroundColor(this.pal().borderSubtle)
+        }
+        .width('100%')
+        .height(22)
+        Row() {
+          Blank()
+          Text(this.t('common.done','Done'))
+            .fontSize(17)
+            .fontWeight(600)
+            .fontColor(this.pal().foreground)
+            .onClick(() => {
+              this.homeMoreOpen = false;
+            })
+        }
+        .width('100%')
+        .height(44)
+        .padding({ left: 20, right: 20 })
+        .alignItems(VerticalAlign.Center)
+        Text(this.t('home.tabs.more','More'))
+          .fontSize(22)
+          .lineHeight(26)
+          .fontWeight(800)
+          .fontColor(this.pal().foreground)
+          .width('100%')
+          .textAlign(TextAlign.Center)
+        Text(this.t('home.more.reorderExplainer','Drag to reorder. The top 3 show in your tab bar.'))
+          .fontSize(15)
+          .lineHeight(20)
+          .fontColor(this.pal().textSecondary)
+          .width('100%')
+          .textAlign(TextAlign.Center)
+          .margin({ top: 6, bottom: 14 })
+        Column() {
+          Row({ space: 12 }) {
+            SymbolGlyph($r('sys.symbol.inbox'))
+              .fontSize(20)
+              .fontColor([this.pal().foreground])
+            Text(this.t('home.tabs.feed','Feed'))
+              .fontSize(17)
+              .fontWeight(600)
+              .fontColor(this.pal().foreground)
+              .layoutWeight(1)
+            Text(this.t('home.more.alwaysFirst','Always first'))
+              .fontSize(16)
+              .fontColor(this.pal().textSecondary)
+            SymbolGlyph($r('sys.symbol.lock'))
+              .fontSize(15)
+              .fontColor([this.pal().textMuted])
+          }
+          .width('100%')
+          .constraintSize({ minHeight: 52 })
+          .padding({ left: 16, right: 16 })
+          .alignItems(VerticalAlign.Center)
+          this.RowDivider()
+          this.HomeMoreGripRow($r('sys.symbol.robot'), this.t('home.tabs.bots','Bots'), (): void => {
+            this.selectHomeTab('bots');
+          })
+          this.RowDivider()
+          this.HomeMoreGripRow($r('sys.symbol.text_bubble_left_2'), this.t('home.tabs.sessions','Sessions'), (): void => {
+            this.selectHomeTab('agents');
+          })
+          this.RowDivider()
+          this.HomeMoreGripRow($r('sys.symbol.bell'), this.t('home.tabs.activity','Activity'), (): void => {
+            this.selectHomeTab('activity');
+          })
+        }
+        .width('100%')
+        .backgroundColor(this.pal().group)
+        .borderRadius(16)
+        .clip(true)
+        .margin({ left: 20, right: 20 })
+        .constraintSize({ maxWidth: 720 })
+        Text(this.t('home.more.inMore','In More'))
+          .fontSize(15)
+          .fontWeight(600)
+          .fontColor(this.pal().textSecondary)
+          .width('100%')
+          .padding({ left: 20, top: 18, bottom: 8 })
+        Column() {
+          this.HomeMoreGripRow($r('sys.symbol.dial'), this.t('home.tabs.usage','Usage'), (): void => {
+            this.selectHomeTab('usage');
+          })
+          this.RowDivider()
+          this.HomeMoreGripRow($r('sys.symbol.bolt'), this.t('home.tabs.automations','Automations'), (): void => {
+            this.selectHomeTab('automations');
+          })
+          this.RowDivider()
+          this.HomeMoreGripRow($r('sys.symbol.list_checkmark'), this.t('home.sections.tasks','Tasks'), (): void => {
+            this.homeMoreOpen = false;
+            this.showToast(this.t('home.more.tasksNeedsComputer','Connect a computer to see its tasks'));
+          })
+        }
+        .width('100%')
+        .backgroundColor(this.pal().group)
+        .borderRadius(16)
+        .clip(true)
+        .margin({ left: 20, right: 20 })
+        .constraintSize({ maxWidth: 720 })
+        Column() {
+          Row({ space: 12 }) {
+            SymbolGlyph($r('sys.symbol.gearshape'))
+              .fontSize(20)
+              .fontColor([this.pal().foreground])
+            Text(this.t('home.more.settings','Settings'))
+              .fontSize(17)
+              .fontWeight(600)
+              .fontColor(this.pal().foreground)
+              .layoutWeight(1)
+          }
+          .width('100%')
+          .constraintSize({ minHeight: 52 })
+          .padding({ left: 16, right: 16 })
+          .alignItems(VerticalAlign.Center)
+          .onClick(() => {
+            this.homeMoreOpen = false;
+            this.openAppSettings();
+          })
+        }
+        .width('100%')
+        .backgroundColor(this.pal().group)
+        .borderRadius(16)
+        .clip(true)
+        .margin({ left: 20, right: 20, top: 10 })
+        .constraintSize({ maxWidth: 720 })
+        Blank()
+          .height(Math.max(this.safeBottom, 12) + 8)
+      }
+      .width('100%')
+      .backgroundColor(this.pal().groupedPage)
+      .borderRadius({ topLeft: 24, topRight: 24 })
+      .alignItems(HorizontalAlign.Center)
+    }
+    .width('100%')
+    .height('100%')
+  }
+
+  @Builder
+  HomeMoreGripRow(icon: Resource, label: string, onTap: () => void) {
+    Row({ space: 12 }) {
+      SymbolGlyph(icon)
+        .fontSize(20)
+        .fontColor([this.pal().foreground])
+      Text(label)
+        .fontSize(17)
+        .fontColor(this.pal().foreground)
+        .layoutWeight(1)
+      SymbolGlyph($r('sys.symbol.line_3_horizontal'))
+        .fontSize(15)
+        .fontColor([this.pal().textMuted])
+    }
+    .width('100%')
+    .constraintSize({ minHeight: 52 })
+    .padding({ left: 16, right: 16 })
+    .alignItems(VerticalAlign.Center)
+    .onClick(onTap)
+  }
+
 
   @Builder
   PairHeader() {
@@ -1655,7 +2150,7 @@ struct Index {
           this.leavePair();
         })
         if (this.pairStep === 'input') {
-          Text('Pair a computer')
+          Text(this.t('bots.link.pairTitle','Pair a computer'))
             .fontSize(17)
             .lineHeight(21)
             .fontWeight(600)
@@ -1684,19 +2179,19 @@ struct Index {
   PairInputStep() {
     Scroll() {
       Column() {
-        Text('Paste pairing code')
+        Text(this.t('app.pairScan.pasteCodeTitle','Paste pairing code'))
           .fontSize(19)
           .lineHeight(25)
           .fontWeight(600)
           .fontColor(this.pal().foreground)
-        Text('Copy the code shown under the QR on your computer.')
+        Text(this.t('app.pairScan.pasteCodeMessage','Copy the code shown under the QR on your computer.'))
           .fontSize(14)
           .lineHeight(19)
           .fontColor(this.pal().textSecondary)
           .margin({ top: 6 })
         TextArea({
           text: this.pairInput,
-          placeholder: 'orca://pair?code=... or paste the code'
+          placeholder: this.t('app.pairScan.pasteCodePlaceholder','orca://pair?code=... or paste the code')
         })
           .placeholderColor(this.pal().textMuted)
           .width('100%')
@@ -1825,7 +2320,7 @@ struct Index {
           Column() {
             if (this.pairEndpointHost.length > 0) {
               Row({ space: 12 }) {
-                Text('Address')
+                Text(this.t('bots.tools.address','Address'))
                   .fontSize(13)
                   .lineHeight(17)
                   .fontColor(this.pal().textSecondary)
@@ -1892,7 +2387,7 @@ struct Index {
           }
         })
         Row() {
-          Text('Cancel')
+          Text(this.t('common.cancel','Cancel'))
             .fontSize(16)
             .lineHeight(21)
             .fontWeight(600)
@@ -2135,7 +2630,7 @@ struct Index {
                   .width(24)
                   .height(21)
                   .margin({ right: 12 })
-                  Text('Edit computer')
+                  Text(this.t('hostScreen.hostListActionSheetActions.editComputer','Edit computer'))
                     .fontSize(16)
                     .lineHeight(21)
                     .fontColor(this.pal().foreground)
@@ -2187,7 +2682,7 @@ struct Index {
                     .width(24)
                     .height(21)
                     .margin({ right: 12 })
-                    Text('Disconnect')
+                    Text(this.t('bots.composio.disconnect','Disconnect'))
                       .fontSize(16)
                       .lineHeight(21)
                       .fontColor(this.pal().foreground)
@@ -2212,7 +2707,7 @@ struct Index {
                   .width(24)
                   .height(21)
                   .margin({ right: 12 })
-                  Text('Network diagnostics')
+                  Text(this.t('hostScreen.hostListActionSheetActions.networkDiagnostics','Network diagnostics'))
                     .fontSize(16)
                     .lineHeight(21)
                     .fontColor(this.pal().foreground)
@@ -2241,7 +2736,7 @@ struct Index {
                   .width(24)
                   .height(21)
                   .margin({ right: 12 })
-                  Text('Remove computer')
+                  Text(this.t('home.screen.removeComputerTitle','Remove computer'))
                     .fontSize(16)
                     .lineHeight(21)
                     .fontColor(this.pal().statusRed)
@@ -2316,19 +2811,19 @@ struct Index {
   ModalPanel() {
     Column() {
       if (this.modal === 'crash-test') {
-        Text('Crash test')
+        Text(this.t('crashReport.test.title','Crash test'))
           .fontSize(17)
           .lineHeight(21)
           .fontWeight(600)
           .fontColor(this.pal().foreground)
-        Text('For checking crash reports. Each one breaks the app on purpose.')
+        Text(this.t('crashReport.test.message','For checking crash reports. Each one breaks the app on purpose.'))
           .fontSize(14)
           .lineHeight(19)
           .fontColor(this.pal().textSecondary)
           .margin({ top: 4 })
         Column({ space: 8 }) {
           Row() {
-            Text('Break this screen')
+            Text(this.t('crashReport.test.screen','Break this screen'))
               .fontSize(16)
               .lineHeight(21)
               .fontWeight(600)
@@ -2344,7 +2839,7 @@ struct Index {
             this.breakScreenForCrashTest();
           })
           Row() {
-            Text('Crash the app')
+            Text(this.t('crashReport.test.app','Crash the app'))
               .fontSize(16)
               .lineHeight(21)
               .fontWeight(600)
@@ -2360,7 +2855,7 @@ struct Index {
             this.crashAppForCrashTest();
           })
           Row() {
-            Text('Cancel')
+            Text(this.t('common.cancel','Cancel'))
               .fontSize(16)
               .lineHeight(21)
               .fontWeight(600)
@@ -2412,7 +2907,7 @@ struct Index {
             this.crashNotes = value;
           })
         Row() {
-          Text('Details')
+          Text(this.t('common.details','Details'))
             .fontSize(15)
             .lineHeight(21)
             .fontWeight(600)
@@ -2447,7 +2942,7 @@ struct Index {
           .scrollBar(BarState.Off)
         }
         if (this.crashFailed) {
-          Text('Crash report wasn’t sent. Check your connection and try again.')
+          Text(this.t('crashReport.notSent','Crash report wasn’t sent. Check your connection and try again.'))
             .fontSize(13)
             .lineHeight(18)
             .fontColor(this.pal().statusRed)
@@ -2461,7 +2956,7 @@ struct Index {
                 .height(18)
                 .color(this.pal().primaryForeground)
             }
-            Text('Send report')
+            Text(this.t('crashReport.sendReport','Send report'))
               .fontSize(16)
               .lineHeight(21)
               .fontWeight(600)
@@ -2478,7 +2973,7 @@ struct Index {
             this.sendCrashPrompt();
           })
           Row() {
-            Text('Don’t send')
+            Text(this.t('crashReport.dontSend','Don’t send'))
               .fontSize(16)
               .lineHeight(21)
               .fontWeight(600)
@@ -2498,7 +2993,7 @@ struct Index {
         .width('100%')
         .margin({ top: 16 })
       } else if (this.modal === 'remove') {
-        Text('Remove computer')
+        Text(this.t('home.screen.removeComputerTitle','Remove computer'))
           .fontSize(17)
           .lineHeight(21)
           .fontWeight(600)
@@ -2510,7 +3005,7 @@ struct Index {
           .margin({ top: 4 })
         Row({ space: 8 }) {
           Row() {
-            Text('Cancel')
+            Text(this.t('common.cancel','Cancel'))
               .fontSize(16)
               .lineHeight(21)
               .fontWeight(600)
@@ -2526,7 +3021,7 @@ struct Index {
             this.closeModal();
           })
           Row() {
-            Text('Remove')
+            Text(this.t('bots.settings.remove','Remove'))
               .fontSize(16)
               .lineHeight(21)
               .fontWeight(600)
@@ -2545,7 +3040,7 @@ struct Index {
         .width('100%')
         .margin({ top: 16 })
       } else if (this.modal === 'rename') {
-        Text('Edit computer')
+        Text(this.t('hostScreen.hostListActionSheetActions.editComputer','Edit computer'))
           .fontSize(17)
           .lineHeight(21)
           .fontWeight(600)
@@ -2569,7 +3064,7 @@ struct Index {
           })
         Row({ space: 8 }) {
           Row() {
-            Text('Cancel')
+            Text(this.t('common.cancel','Cancel'))
               .fontSize(16)
               .lineHeight(21)
               .fontWeight(600)
@@ -2585,7 +3080,7 @@ struct Index {
             this.closeModal();
           })
           Row() {
-            Text('Save')
+            Text(this.t('common.save','Save'))
               .fontSize(16)
               .lineHeight(21)
               .fontWeight(600)
@@ -2604,7 +3099,7 @@ struct Index {
         .width('100%')
         .margin({ top: 12 })
       } else if (this.modal === 'diagnostics') {
-        Text('Network diagnostics')
+        Text(this.t('hostScreen.hostListActionSheetActions.networkDiagnostics','Network diagnostics'))
           .fontSize(17)
           .lineHeight(21)
           .fontWeight(600)
@@ -2725,7 +3220,7 @@ struct Index {
           }
         })
       } else {
-        this.HostsView()
+        this.HomeView()
       }
       if (this.modal !== '') {
         this.ModalView()
@@ -2754,3 +3249,11 @@ struct Index {
     .backgroundColor(this.pal().background)
   }
 }
+
+interface HomeTabButtonParams {
+  icon: Resource;
+  label: string;
+  selected: boolean;
+  onTap: () => void;
+}
+

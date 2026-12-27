@@ -19,6 +19,7 @@ import { initOrcaStorage } from '../storage/HostStore';
 import { initAppPreferences } from '../storage/AppPreferences';
 import { loadEntryAppearance, resolveEntryDark } from './EntryAppearance';
 import { initCrashReporting } from '../diagnostics/CrashReporting';
+import { initMobileI18n } from '../i18n/MobileI18n';
 
 const DOMAIN = 0x0000;
 const BAR_CONTENT_LIGHT = '#F0F0F0';
@@ -38,6 +39,7 @@ export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     hilog.info(DOMAIN, 'Orca', '%{public}s', 'Ability onCreate');
     initCrashReporting(this.context);
+    initMobileI18n(this.context);
     initOrcaStorage(this.context);
     initAppPreferences(this.context);
     loadEntryAppearance(this.context);

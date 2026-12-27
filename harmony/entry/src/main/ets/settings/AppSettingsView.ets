@@ -134,6 +134,11 @@ import {
 } from './AppInfo';
 import { setEntryAppearance } from '../entryability/EntryAppearance';
 import { resolveHostDisplay } from '../ui/HostDisplay';
+import {
+  activateMobileUiLocale,
+  mobileT,
+  subscribeMobileUiLocale
+} from '../i18n/MobileI18n';
 import { OrcaTheme, themeFor } from '../ui/OrcaTheme';
 import { RpcResponse } from '../transport/RpcClient';
 
@@ -267,6 +272,13 @@ export struct AppSettingsView {
   @Prop @Watch('onBackTickChanged') backTick: number = 0;
   @Prop connectionLogText: string = '';
 
+  @State i18nRev: number = 0;
+  private unsubscribeI18n: (() => void) | null = null;
+
+  t(key: string, fallback: string): string {
+    return mobileT(key, fallback);
+  };
+
   onBack: () => void = (): void => {
   };
   onNavigate: (page: string) => void = (page: string): void => {
@@ -388,10 +400,17 @@ export struct AppSettingsView {
   }
 
   aboutToAppear(): void {
+    this.unsubscribeI18n = subscribeMobileUiLocale((): void => {
+      this.i18nRev++;
+    });
     this.handlePageEntered();
   }
 
   aboutToDisappear(): void {
+    if (this.unsubscribeI18n !== null) {
+      this.unsubscribeI18n();
+      this.unsubscribeI18n = null;
+    }
     this.voiceEpoch++;
     this.stopVoicePolling();
     this.termHostSeq++;
@@ -1915,6 +1934,7 @@ export struct AppSettingsView {
     if (sheet === 'language') {
       saveUiLanguagePreference(value);
       this.languageValue = uiLanguagePreference();
+      activateMobileUiLocale(value);
       this.sheet = '';
       this.onLocaleChanged();
       this.onRefreshPages();
@@ -2632,7 +2652,7 @@ export struct AppSettingsView {
   @Builder
   DefaultViewCard() {
     Column() {
-      Text('Default agent view')
+      Text(this.t('settings.defaultAgentView.title','Default agent view'))
         .fontSize(16)
         .lineHeight(21)
         .fontWeight(600)
@@ -2643,7 +2663,7 @@ export struct AppSettingsView {
             .fontSize(14)
             .fontColor([this.menuDefaultView === 'chat' ? this.pal().foreground :
               this.pal().textSecondary])
-          Text('Chat UI')
+          Text(this.t('settings.defaultAgentView.chat','Chat UI'))
             .fontSize(13)
             .lineHeight(18)
             .fontWeight(this.menuDefaultView === 'chat' ? 600 : 500)
@@ -2665,7 +2685,7 @@ export struct AppSettingsView {
             .fontSize(14)
             .fontColor([this.menuDefaultView === 'terminal' ? this.pal().foreground :
               this.pal().textSecondary])
-          Text('TUI')
+          Text(this.t('settings.defaultAgentView.tui','TUI'))
             .fontSize(13)
             .lineHeight(18)
             .fontWeight(this.menuDefaultView === 'terminal' ? 600 : 500)
@@ -2808,7 +2828,7 @@ export struct AppSettingsView {
           .onClick(() => {
             this.handleBack();
           })
-          .accessibilityText('Back')
+          .accessibilityText(this.t('common.back','Back'))
         }
         .width(84)
         .justifyContent(FlexAlign.Start)
@@ -2864,7 +2884,7 @@ export struct AppSettingsView {
       Column() {
         this.SymbolNavRow({
           symbol: $r('sys.symbol.computer'),
-          title: 'Hosts',
+          title: this.t('diagnostics.useTroubleshootDiagnostics.hosts','Hosts'),
           value: '',
           onTap: (): void => {
             this.onNavigate('app-hosts');
@@ -2880,7 +2900,7 @@ export struct AppSettingsView {
       Column() {
         this.SymbolNavRow({
           symbol: $r('sys.symbol.sun_max'),
-          title: 'Appearance',
+          title: this.t('settings.appearance.title','Appearance'),
           value: appearanceLabel(this.menuAppearance),
           onTap: (): void => {
             this.onNavigate('appearance');
@@ -2889,7 +2909,7 @@ export struct AppSettingsView {
         this.Separator()
         this.SymbolNavRow({
           symbol: $r('sys.symbol.bell'),
-          title: 'Notifications',
+          title: this.t('bots.settings.notifications','Notifications'),
           value: '',
           onTap: (): void => {
             this.onNavigate('notifications');
@@ -2898,7 +2918,7 @@ export struct AppSettingsView {
         this.Separator()
         this.SymbolNavRow({
           symbol: $r('sys.symbol.mic'),
-          title: 'Voice',
+          title: this.t('settings.menuItems.voice','Voice'),
           value: '',
           onTap: (): void => {
             this.onNavigate('voice');
@@ -2920,7 +2940,7 @@ export struct AppSettingsView {
       Column() {
         this.SymbolNavRow({
           symbol: $r('sys.symbol.keyboard'),
-          title: 'Terminal',
+          title: this.t('navigation.hostStackScreens.terminal','Terminal'),
           value: '',
           onTap: (): void => {
             this.onNavigate('terminal');
@@ -2929,7 +2949,7 @@ export struct AppSettingsView {
         this.Separator()
         this.SymbolNavRow({
           symbol: $r('sys.symbol.message'),
-          title: 'Chat',
+          title: this.t('bots.apps.category.chat','Chat'),
           value: '',
           onTap: (): void => {
             this.onNavigate('chat');
@@ -2938,7 +2958,7 @@ export struct AppSettingsView {
         this.Separator()
         this.SymbolNavRow({
           symbol: $r('sys.symbol.link'),
-          title: 'Browser',
+          title: this.t('session.terminalTabAgent.browser','Browser'),
           value: '',
           onTap: (): void => {
             this.onNavigate('browser');
@@ -2954,7 +2974,7 @@ export struct AppSettingsView {
       Column() {
         this.SymbolNavRow({
           symbol: $r('sys.symbol.wrench_and_screwdriver'),
-          title: 'Troubleshooting',
+          title: this.t('diagnostics.troubleshootView.title','Troubleshooting'),
           value: '',
           onTap: (): void => {
             this.onNavigate('troubleshoot');
@@ -2963,7 +2983,7 @@ export struct AppSettingsView {
         this.Separator()
         this.SymbolNavRow({
           symbol: $r('sys.symbol.info_circle'),
-          title: 'About',
+          title: this.t('settings.aboutScreen.title','About'),
           value: this.updateAvailableVersion.length > 0 ? 'Update available' : appVersionLabel(),
           onTap: (): void => {
             this.onNavigate('about');
@@ -3053,7 +3073,7 @@ export struct AppSettingsView {
       this.SectionTitle('Theme', true)
       Column() {
         this.RadioRow({
-          title: 'System',
+          title: this.t('settings.appearance.theme.system','System'),
           subtitle: '',
           selected: this.appAppearanceValue === APPEARANCE_SYSTEM,
           onTap: (): void => {
@@ -3062,7 +3082,7 @@ export struct AppSettingsView {
         })
         this.Separator()
         this.RadioRow({
-          title: 'Light',
+          title: this.t('settings.appearance.theme.light','Light'),
           subtitle: '',
           selected: this.appAppearanceValue === APPEARANCE_LIGHT,
           onTap: (): void => {
@@ -3071,7 +3091,7 @@ export struct AppSettingsView {
         })
         this.Separator()
         this.RadioRow({
-          title: 'Dark',
+          title: this.t('settings.appearance.theme.dark','Dark'),
           subtitle: '',
           selected: this.appAppearanceValue === APPEARANCE_DARK,
           onTap: (): void => {
@@ -3088,7 +3108,7 @@ export struct AppSettingsView {
       this.SectionTitle('Usage percentages', false)
       Column() {
         this.RadioRow({
-          title: 'Used',
+          title: this.t('settings.appearance.usage.used','Used'),
           subtitle: '',
           selected: this.usageDisplayValue === USAGE_DISPLAY_USED,
           onTap: (): void => {
@@ -3097,7 +3117,7 @@ export struct AppSettingsView {
         })
         this.Separator()
         this.RadioRow({
-          title: 'Remaining',
+          title: this.t('settings.appearance.usage.remaining','Remaining'),
           subtitle: '',
           selected: this.usageDisplayValue === USAGE_DISPLAY_REMAINING,
           onTap: (): void => {
@@ -3114,7 +3134,7 @@ export struct AppSettingsView {
       this.SectionTitle('Files', false)
       Column() {
         this.SwitchRow({
-          title: 'Compact folders',
+          title: this.t('settings.appearance.files.compactFolders','Compact folders'),
           subtitle: '',
           isOn: this.compactFoldersValue,
           disabled: false,
@@ -3131,7 +3151,7 @@ export struct AppSettingsView {
 
       Column() {
         this.NavTextRow({
-          title: 'Language',
+          title: this.t('settings.appearance.language.heading','Language'),
           value: uiLanguageOptionLabel(this.languageValue),
           onTap: (): void => {
             this.sheet = 'language';
@@ -3156,7 +3176,7 @@ export struct AppSettingsView {
       }
       Column() {
         this.SwitchRow({
-          title: 'Enable notifications',
+          title: this.t('onboarding.onboardingPage.enableNotifications','Enable notifications'),
           subtitle: '',
           isOn: this.notifStored && this.notifGranted,
           disabled: this.notifBlocked || this.notifBusy,
@@ -3167,7 +3187,7 @@ export struct AppSettingsView {
         if (this.notifBlocked) {
           this.Separator()
           Row() {
-            Text('Open Settings')
+            Text(this.t('settings.notificationSettingsScreen.openSettings','Open Settings'))
               .fontSize(16)
               .lineHeight(21)
               .fontColor(this.pal().accentBlue)
@@ -3201,7 +3221,7 @@ export struct AppSettingsView {
             .width(24)
             .height(24)
             .color(this.pal().textSecondary)
-          Text('Loading voice settings…')
+          Text(this.t('settings.voiceSettingsScreen.loading','Loading voice settings…'))
             .fontSize(14)
             .lineHeight(19)
             .fontColor(this.pal().textSecondary)
@@ -3222,7 +3242,7 @@ export struct AppSettingsView {
                 .lineHeight(21)
                 .fontColor(this.pal().foreground)
                 .width('100%')
-              Text('Voice settings need a newer version.')
+              Text(this.t('settings.voiceSettingsScreen.hostUpdateFeature','Voice settings need a newer version.'))
                 .fontSize(14)
                 .lineHeight(19)
                 .fontColor(this.pal().textSecondary)
@@ -3247,7 +3267,7 @@ export struct AppSettingsView {
       } else if (this.voiceSetup !== null) {
         Column() {
           this.SwitchRow({
-            title: 'Dictation',
+            title: this.t('settings.voiceSettingsScreen.dictation','Dictation'),
             subtitle: 'Runs on ' + this.voiceHostName,
             isOn: this.voiceSetup.enabled,
             disabled: this.voiceConfiguring,
@@ -3270,7 +3290,7 @@ export struct AppSettingsView {
         if (this.voiceSetup.enabled) {
           Column() {
             Row() {
-              Text('Mode')
+              Text(this.t('settings.voiceSettingsScreen.mode','Mode'))
                 .fontSize(16)
                 .lineHeight(21)
                 .fontColor(this.pal().foreground)
@@ -3300,7 +3320,7 @@ export struct AppSettingsView {
             })
             this.Separator()
             Row() {
-              Text('Model')
+              Text(this.t('bots.settings.model','Model'))
                 .fontSize(16)
                 .lineHeight(21)
                 .fontColor(this.pal().foreground)
@@ -3372,7 +3392,7 @@ export struct AppSettingsView {
       this.SectionTitle('Typing', false)
       Column() {
         this.NavTextRow({
-          title: 'Predictive local echo',
+          title: this.t('app.terminalSettings.predictiveEcho','Predictive local echo'),
           value: this.terminalEchoModeName(),
           onTap: (): void => {
             this.sheet = 'echo-mode';
@@ -3380,7 +3400,7 @@ export struct AppSettingsView {
         })
         this.Separator()
         this.NavTextRow({
-          title: 'Predicted text style',
+          title: this.t('app.terminalSettings.predictiveEchoStyle','Predicted text style'),
           value: this.terminalEchoStyleName(),
           onTap: (): void => {
             this.sheet = 'echo-style';
@@ -3491,7 +3511,7 @@ export struct AppSettingsView {
       this.SectionTitle('Font', true)
       Column() {
         this.NavTextRow({
-          title: 'Font',
+          title: this.t('settings.nativeChatText.font','Font'),
           value: this.terminalFontName(),
           onTap: (): void => {
             this.sheet = 'terminal-font';
@@ -3499,7 +3519,7 @@ export struct AppSettingsView {
         })
         this.Separator()
         Row() {
-          Text('Size')
+          Text(this.t('app.terminalSettings.size','Size'))
             .fontSize(15)
             .lineHeight(20)
             .fontColor(this.pal().foreground)
@@ -3543,7 +3563,7 @@ export struct AppSettingsView {
         .alignItems(VerticalAlign.Center)
         this.Separator()
         this.StackedHeader({
-          title: 'Line spacing',
+          title: this.t('settings.nativeChatText.lineSpacing','Line spacing'),
           value: ''
         })
         Column() {
@@ -3563,7 +3583,7 @@ export struct AppSettingsView {
         .padding({ left: 16, right: 16, bottom: 12 })
         this.Separator()
         this.StackedHeader({
-          title: 'Weight',
+          title: this.t('app.terminalSettings.weight','Weight'),
           value: ''
         })
         Column() {
@@ -3638,7 +3658,7 @@ export struct AppSettingsView {
             .alignItems(HorizontalAlign.Start)
             if (!this.keysEditing) {
               this.TextActionButton({
-                label: 'Remove',
+                label: this.t('bots.settings.remove','Remove'),
                 color: this.pal().statusRed,
                 disabled: false,
                 onTap: (): void => {
@@ -3728,7 +3748,7 @@ export struct AppSettingsView {
                   .margin({ left: 8 })
               }
               this.TextActionButton({
-                label: 'Remove',
+                label: this.t('bots.settings.remove','Remove'),
                 color: this.pal().statusRed,
                 disabled: false,
                 onTap: (): void => {
@@ -3794,7 +3814,7 @@ export struct AppSettingsView {
               .alignItems(HorizontalAlign.Start)
               if (!this.keysEditing) {
                 this.TextActionButton({
-                  label: 'Remove',
+                  label: this.t('bots.settings.remove','Remove'),
                   color: this.pal().textSecondary,
                   disabled: false,
                   onTap: (): void => {
@@ -3802,7 +3822,7 @@ export struct AppSettingsView {
                   }
                 })
                 this.TextActionButton({
-                  label: 'Delete',
+                  label: this.t('common.delete','Delete'),
                   color: this.pal().statusRed,
                   disabled: false,
                   onTap: (): void => {
@@ -3829,8 +3849,8 @@ export struct AppSettingsView {
       if (!this.keysEditing) {
         Column() {
           this.SwitchRow({
-            title: 'Smart rail',
-            subtitle: 'Shows keys for what your agent is doing',
+            title: this.t('components.smartRailRow.title','Smart rail'),
+            subtitle: this.t('components.smartRailRow.subtitle','Shows keys for what your agent is doing'),
             isOn: this.keysLayout.smartRail,
             disabled: false,
             onChange: (value: boolean): void => {
@@ -3867,7 +3887,7 @@ export struct AppSettingsView {
       this.SectionTitle('Text', true)
       Column() {
         this.StackedHeader({
-          title: 'Text size',
+          title: this.t('settings.nativeChatText.size','Text size'),
           value: this.chatSize === 14 ? 'Default' : String(this.chatSize) + ' pt'
         })
         Row({ space: 8 }) {
@@ -3900,7 +3920,7 @@ export struct AppSettingsView {
         .alignItems(VerticalAlign.Center)
         this.Separator()
         this.NavTextRow({
-          title: 'Font',
+          title: this.t('settings.nativeChatText.font','Font'),
           value: this.chatFontName(),
           onTap: (): void => {
             this.sheet = 'chat-font';
@@ -3908,7 +3928,7 @@ export struct AppSettingsView {
         })
         this.Separator()
         this.StackedHeader({
-          title: 'Line spacing',
+          title: this.t('settings.nativeChatText.lineSpacing','Line spacing'),
           value: ''
         })
         Column() {
@@ -3955,8 +3975,8 @@ export struct AppSettingsView {
       this.SectionTitle('Open links', true)
       Column() {
         this.RadioRow({
-          title: 'Ask each time',
-          subtitle: 'Pick a browser or copy the link',
+          title: this.t('settings.browserSettingsScreen.askEachTime','Ask each time'),
+          subtitle: this.t('settings.browserSettingsScreen.askHint','Pick a browser or copy the link'),
           selected: this.linkOpenMode === LINK_OPEN_ASK,
           onTap: (): void => {
             this.selectLinkOpenMode(LINK_OPEN_ASK);
@@ -3964,8 +3984,8 @@ export struct AppSettingsView {
         })
         this.Separator()
         this.RadioRow({
-          title: 'Orca browser on desktop',
-          subtitle: 'Streamed from your computer',
+          title: this.t('settings.browserSettingsScreen.desktopBrowser','Orca browser on desktop'),
+          subtitle: this.t('settings.browserSettingsScreen.desktopHint','Streamed from your computer'),
           selected: this.linkOpenMode === LINK_OPEN_ORCA_BROWSER,
           onTap: (): void => {
             this.selectLinkOpenMode(LINK_OPEN_ORCA_BROWSER);
@@ -3973,8 +3993,8 @@ export struct AppSettingsView {
         })
         this.Separator()
         this.RadioRow({
-          title: 'Phone browser',
-          subtitle: 'Safari, Chrome or another app',
+          title: this.t('settings.browserSettingsScreen.phoneBrowser','Phone browser'),
+          subtitle: this.t('settings.browserSettingsScreen.phoneHint','Safari, Chrome or another app'),
           selected: this.linkOpenMode === LINK_OPEN_PHONE_BROWSER,
           onTap: (): void => {
             this.selectLinkOpenMode(LINK_OPEN_PHONE_BROWSER);
@@ -4059,7 +4079,7 @@ export struct AppSettingsView {
 
       Column() {
         this.NavTextRow({
-          title: 'Connection log',
+          title: this.t('diagnostics.connectionDiagnosticsView.connectionLog','Connection log'),
           value: '',
           onTap: (): void => {
             this.onNavigate('troubleshoot-log');
@@ -4174,12 +4194,12 @@ export struct AppSettingsView {
   AboutPage() {
     Column() {
       Column() {
-        Text('Orca')
+        Text(this.t('host.updates.orca','Orca'))
           .fontSize(25)
           .lineHeight(30)
           .fontWeight(600)
           .fontColor(this.pal().foreground)
-        Text('Open-source agent IDE for 100x builders')
+        Text(this.t('settings.aboutScreen.tagline','Open-source agent IDE for 100x builders'))
           .fontSize(13)
           .lineHeight(18)
           .fontColor(this.pal().textMuted)
@@ -4223,7 +4243,7 @@ export struct AppSettingsView {
           this.Separator()
         }
         Row() {
-          Text('Check for updates')
+          Text(this.t('settings.appUpdateSettingsRows.checkUpdates','Check for updates'))
             .fontSize(16)
             .lineHeight(21)
             .fontColor(this.pal().foreground)
@@ -4265,7 +4285,7 @@ export struct AppSettingsView {
         })
 
       if (this.aboutLinkError) {
-        Text('Could not open the link. Try again.')
+        Text(this.t('settings.aboutScreen.openLinkFailed','Could not open the link. Try again.'))
           .fontSize(13)
           .lineHeight(18)
           .fontColor(this.pal().statusRed)
@@ -4452,7 +4472,7 @@ export struct AppSettingsView {
       })
       if (this.voiceCanDelete(model)) {
         this.TextActionButton({
-          label: 'Delete',
+          label: this.t('common.delete','Delete'),
           color: this.pal().statusRed,
           disabled: this.voiceAnyBusy(),
           onTap: (): void => {
@@ -4545,7 +4565,7 @@ export struct AppSettingsView {
             .onClick(() => {
               this.customPickingKey = false;
             })
-            .accessibilityText('Back')
+            .accessibilityText(this.t('common.back','Back'))
           }
           .width(72)
           .justifyContent(FlexAlign.Start)
@@ -4553,7 +4573,7 @@ export struct AppSettingsView {
         } else {
           Row() {
             Row() {
-              Text('Cancel')
+              Text(this.t('common.cancel','Cancel'))
                 .fontSize(16)
                 .fontWeight(600)
                 .fontColor(this.pal().textSecondary)
@@ -4598,7 +4618,7 @@ export struct AppSettingsView {
         } else {
           Row() {
             Row() {
-              Text('Add')
+              Text(this.t('automations.mobile.add','Add'))
                 .fontSize(16)
                 .fontWeight(600)
                 .fontColor(this.customCanAdd() ? this.pal().accentBlue : this.pal().textMuted)
@@ -4734,7 +4754,7 @@ export struct AppSettingsView {
       if (this.customKind === 'combo') {
         Column() {
           this.SwitchRow({
-            title: 'Ctrl',
+            title: this.t('components.terminalToolbarSettings.ctrl','Ctrl'),
             subtitle: '',
             isOn: this.customCtrl,
             disabled: false,
@@ -4744,7 +4764,7 @@ export struct AppSettingsView {
           })
           this.Separator()
           this.SwitchRow({
-            title: 'Alt',
+            title: this.t('session.accessoryKeys.alt','Alt'),
             subtitle: '',
             isOn: this.customAlt,
             disabled: false,
@@ -4754,7 +4774,7 @@ export struct AppSettingsView {
           })
           this.Separator()
           this.SwitchRow({
-            title: 'Shift',
+            title: this.t('session.accessoryKeys.shift','Shift'),
             subtitle: '',
             isOn: this.customShift,
             disabled: false,
@@ -4764,7 +4784,7 @@ export struct AppSettingsView {
           })
           this.Separator()
           this.NavTextRow({
-            title: 'Key',
+            title: this.t('components.customKeyModal.key','Key'),
             value: this.shortcutKeyLabel(),
             onTap: (): void => {
               this.customPickingKey = true;
@@ -4779,7 +4799,7 @@ export struct AppSettingsView {
         this.SectionTitle('Text', true)
         TextInput({
           text: this.customText,
-          placeholder: 'e.g. pnpm build'
+          placeholder: this.t('components.customKeyModal.commandPlaceholder','e.g. pnpm build')
         })
           .placeholderColor(this.pal().textMuted)
           .width('100%')
@@ -4813,7 +4833,7 @@ export struct AppSettingsView {
           })
         Column() {
           this.SwitchRow({
-            title: 'Press Enter',
+            title: this.t('components.customKeyModal.pressEnter','Press Enter'),
             subtitle: '',
             isOn: this.customEnter,
             disabled: false,
