@@ -123,9 +123,13 @@ export async function runOrcaBotChatsOpenFocusInTerminal(args: {
     `  '--bot', ${JSON.stringify(args.botName)}, '--focus', '--json'`,
     `], { env: { ...process.env, ORCA_USER_DATA_PATH: ${JSON.stringify(args.userDataDir)} }, encoding: 'utf8' });`,
     `if (r.status !== 0) { console.error(r.stderr || r.stdout); process.exit(r.status || 1); }`,
-    `console.log(${JSON.stringify(args.doneMarker)});`
+    `console.log('CLI_RESPONSE ' + r.stdout); console.log(${JSON.stringify(args.doneMarker)});`
   ].join(' ')
-  const command = `${JSON.stringify(process.execPath)} -e ${JSON.stringify(script)}`
+  // PowerShell rejects a command that starts with a quoted path unless the call operator arms it.
+  const { detectTerminalShell } = await import('./multi-window-pane-move-probes')
+  const shell = await detectTerminalShell(args.mainPage, args.mainPtyId)
+  const callOperator = shell === 'powershell' ? '& ' : ''
+  const command = `${callOperator}${JSON.stringify(process.execPath)} -e ${JSON.stringify(script)}`
   await execInTerminal(args.mainPage, args.mainPtyId, command)
   await waitForTerminalOutput(args.mainPage, args.doneMarker, 30_000, 32_000)
 }

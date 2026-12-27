@@ -1,5 +1,6 @@
 import { createServer } from 'node:http'
 import { expect, type ElectronApplication, type Page } from '@stablyai/playwright-test'
+import { stripAnsiEscapeSequences } from '../../../../src/shared/terminal/protocol/escape/ansi-escape-sequences'
 import { getTerminalContent } from '../../terminal/layout/terminal-pane-identity'
 import { execInTerminal } from '../../terminal/layout/terminal-pane-operations'
 
@@ -36,25 +37,121 @@ export async function startMoveFixtureServer(): Promise<MoveFixtureServer> {
   }
 }
 
+/** Sentinel echoes whose expansions distinguish PowerShell, cmd and POSIX shells. */
+export type TerminalShellKind = 'powershell' | 'cmd' | 'posix'
+
+export async function detectTerminalShell(page: Page, ptyId: string): Promise<TerminalShellKind> {
+  const answerAfter = async (sentinel: string): Promise<string> => {
+    await execInTerminal(page, ptyId, `echo ${sentinel}`)
+    let answer = ''
+    try {
+      await expect
+        .poll(
+          async () => {
+            // PSReadLine colors the echoed input, so strip ANSI before matching the sentinel.
+            const lines = stripAnsiEscapeSequences(await getTerminalContent(page, 16_000))
+              .split(/\r?\n/)
+              .map((line) => line.trim())
+            // PowerShell renders the prompt and the typed input on one line: match by inclusion.
+            let idx = -1
+            for (let i = lines.length - 1; i >= 0; i -= 1) {
+              if (lines[i]!.includes(`echo ${sentinel}`)) {
+                idx = i
+                break
+              }
+            }
+            // Keep polling until the typed sentinel's echo exists AND the shell redraws its
+            // prompt (or prints the answer) — the echo renders before the expansion does.
+            if (idx === -1) {
+              return false
+            }
+            const after = lines.slice(idx + 1)
+            const firstMeaningful = after.find((line) => line.length > 0)
+            if (!firstMeaningful) {
+              return false
+            }
+            // An unset variable prints an empty line (POSIX); a prompt line ends with '>' or '$'.
+            answer = /[>$]$/.test(firstMeaningful) ? '' : firstMeaningful
+            return true
+          },
+          { timeout: 15_000, message: `Shell probe ${sentinel} never echoed back` }
+        )
+        .toBe(true)
+    } catch (error) {
+      const tail = stripAnsiEscapeSequences(await getTerminalContent(page, 2_000))
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .slice(-6)
+      console.warn(`[shell-probe] sentinel "${sentinel}" tail:`, JSON.stringify(tail))
+      throw error
+    }
+    return answer
+  }
+  // PowerShell expands $PSHOME to an install path; cmd echoes the literal; POSIX expands nothing.
+  if ((await answerAfter('$PSHOME')).includes(':\\')) {
+    return 'powershell'
+  }
+  // cmd expands %CMDCMDLINE% to its own executable path; the other shells echo the literal.
+  if ((await answerAfter('%CMDCMDLINE%')).includes(':\\')) {
+    return 'cmd'
+  }
+  return 'posix'
+}
+
 export async function readShellPidInTerminal(
   page: Page,
   ptyId: string,
   tag: string
 ): Promise<string> {
-  await execInTerminal(page, ptyId, `printf '%s%s\\n' '${tag}=' "$$"`)
+  // Identity probes are shell-specific: PowerShell has $PID, cmd only session env vars, POSIX has $$.
+  const shell = await detectTerminalShell(page, ptyId)
+  if (shell === 'cmd') {
+    // A session env var survives only in the same cmd instance, so it reads back identically
+    // across window moves and changes when the shell respawns.
+    const identityPattern = new RegExp(`${tag}=${tag}-(\\d+)`)
+    await execInTerminal(page, ptyId, `if not defined ${tag} set "${tag}=${tag}-%random%%random%"`)
+    await execInTerminal(page, ptyId, `set ${tag}`)
+    let identity: string | null = null
+    await expect
+      .poll(
+        async () => {
+          const content = await getTerminalContent(page, 16_000)
+          const match = identityPattern.exec(content)
+          identity = match?.[1] ?? null
+          return identity
+        },
+        { timeout: 20_000, message: `Shell PID marker ${tag} did not appear in terminal` }
+      )
+      .not.toBeNull()
+    return `${tag}-${identity!}`
+  }
+  const isPowerShell = shell === 'powershell'
+  const command = isPowerShell ? `Write-Output "${tag}=$PID"` : `printf '%s%s\\n' '${tag}=' "$$"`
   const pattern = new RegExp(`${tag}=(\\d+)`)
+  await execInTerminal(page, ptyId, command)
   let pid: string | null = null
-  await expect
-    .poll(
-      async () => {
-        const content = await getTerminalContent(page, 16_000)
-        const match = pattern.exec(content)
-        pid = match?.[1] ?? null
-        return pid
-      },
-      { timeout: 20_000, message: `Shell PID marker ${tag} did not appear in terminal` }
-    )
-    .not.toBeNull()
+  try {
+    await expect
+      .poll(
+        async () => {
+          const content = await getTerminalContent(page, 16_000)
+          const match = pattern.exec(content)
+          pid = match?.[1] ?? null
+          return pid
+        },
+        { timeout: 20_000, message: `Shell PID marker ${tag} did not appear in terminal` }
+      )
+      .not.toBeNull()
+  } catch (error) {
+    const tail = stripAnsiEscapeSequences(await getTerminalContent(page, 2_000))
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .slice(-6)
+    console.warn(`[pid-probe] tag=${tag} shell=${shell} tail:`, JSON.stringify(tail))
+    throw error
+  }
   return pid!
 }
 
@@ -87,40 +184,6 @@ export async function activateBrowserTabInWorkspace(
           { wt: worktreeId, tabId: browserTabId }
         ),
       { timeout: 20_000, message: `Browser tab "${browserTabId}" missing from "${worktreeId}"` }
-    )
-    .toBe(true)
-}
-
-export async function activateSimulatorTabInWorkspace(
-  page: Page,
-  worktreeId: string,
-  simulatorTabId: string
-): Promise<void> {
-  await expect
-    .poll(
-      () =>
-        page.evaluate(
-          ({ wt, tabId }) => {
-            const store = window.__store?.getState()
-            if (!store) {
-              return false
-            }
-            store.setActiveView('terminal')
-            store.setActiveWorktree(wt, undefined, { skipActivationSpawn: true })
-            const unified = (store.unifiedTabsByWorktree[wt] ?? []).find(
-              (tab) => tab.contentType === 'simulator' && tab.id === tabId
-            )
-            if (!unified) {
-              return false
-            }
-            store.activateTab(unified.id)
-            store.focusGroup(wt, unified.groupId)
-            store.setActiveTabType('simulator', wt)
-            return true
-          },
-          { wt: worktreeId, tabId: simulatorTabId }
-        ),
-      { timeout: 20_000, message: `Simulator tab "${simulatorTabId}" missing from "${worktreeId}"` }
     )
     .toBe(true)
 }

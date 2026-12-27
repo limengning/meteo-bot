@@ -102,17 +102,20 @@ async function assertBoundaryRetryGuard(page: Page): Promise<void> {
   await expect
     .poll(() => page.evaluate(() => Boolean(window.__store!.getState().preflightStatus)))
     .toBe(true)
+  await expect
+    .poll(() => page.evaluate(() => Boolean(window.__store!.getState().settings)))
+    .toBe(true)
   await page.evaluate(() => {
     const store = window.__store!
-    store.setState(({ preflightStatus }) => ({
-      preflightStatus: {
-        ...preflightStatus!,
-        get gh() {
-          // Other surfaces read the same status. Inject the failure only inside the lazy onboarding chunk.
+    // The flow no longer reads preflight.gh after the integrations step left; sabotage a setting the flow still renders.
+    store.setState(({ settings }) => ({
+      settings: {
+        ...settings!,
+        get defaultTuiAgent() {
           if (new Error('Locate the onboarding renderer').stack?.includes('OnboardingFlow')) {
             throw new Error('Isolated onboarding render failure')
           }
-          return preflightStatus!.gh
+          return settings!.defaultTuiAgent
         }
       }
     }))

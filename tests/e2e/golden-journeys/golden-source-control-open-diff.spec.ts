@@ -103,13 +103,16 @@ test('@golden keeps the sticky file filter in place while collapsing a section',
     )
   await scrollTo(pinnedScroll - 8)
   const headerTop = (await header.boundingBox())!.y
+  // Hidden windows settle on sub-pixel-rounded positions, so compare within half a pixel.
+  const expectY = (expected: number) =>
+    expect.poll(async () => (await header.boundingBox())!.y).toBeCloseTo(expected, 0)
   // Confirm we're pinned by scrolling farther and checking the header's actual position.
   await scrollTo(pinnedScroll)
-  await expect.poll(async () => (await header.boundingBox())!.y).toBe(headerTop)
+  await expectY(headerTop)
   await expanded.click()
   await expect(collapsed).toBeVisible()
   await expect(input).toHaveValue('settings-')
-  await expect.poll(async () => (await header.boundingBox())!.y).toBe(headerTop)
+  await expectY(headerTop)
 
   await collapsed.click()
   await scrollTo(Math.round(geometry.naturalOffset / 2))
@@ -117,7 +120,7 @@ test('@golden keeps the sticky file filter in place while collapsing a section',
   expect(unpinnedTop).toBeGreaterThan(headerTop)
   await expanded.click()
   await expect(collapsed).toBeVisible()
-  await expect.poll(async () => (await header.boundingBox())!.y).toBe(unpinnedTop)
+  await expectY(unpinnedTop)
 
   await orcaPage.getByRole('button', { name: 'Clear and close filter' }).click()
   await expect(search).toBeFocused()
@@ -125,5 +128,5 @@ test('@golden keeps the sticky file filter in place while collapsing a section',
   expect(closedTop).toBeGreaterThan(unpinnedTop)
   await search.press('Enter')
   await expect(input).toBeFocused()
-  await expect.poll(async () => (await header.boundingBox())!.y).toBe(closedTop)
+  await expectY(closedTop)
 })

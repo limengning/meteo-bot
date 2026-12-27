@@ -19,7 +19,31 @@ const RESTRICTED_ENV_KEYS = new Set([
   'ZDOTDIR',
   'ORCA_ORIG_ZDOTDIR',
   'BASH_ENV',
-  'ENV'
+  'ENV',
+  // Why: agent config-dir overrides would point skill discovery back at the developer's real home.
+  'GROK_HOME',
+  'CODEBUDDY_CONFIG_DIR',
+  'KIRO_HOME',
+  'OPENCLAUDE_CONFIG_DIR',
+  'COPILOT_HOME',
+  'FACTORY_HOME_OVERRIDE',
+  'DSH_HOME',
+  'HERMES_HOME',
+  'PI_CODING_AGENT_DIR',
+  'PI_CONFIG_DIR',
+  'PI_PROFILE',
+  'PRIME_AGENT_CODING_AGENT_DIR',
+  'OMP_PROFILE',
+  'QODER_CONFIG_DIR',
+  'QODER_CLI_HOME',
+  'QODERCN_CONFIG_DIR',
+  'QODERCN_CLI_HOME',
+  'QWEN_CONFIG_DIR',
+  'QWEN_CLI_HOME',
+  'OPENCODE_CONFIG_DIR',
+  'ORCA_OPENCODE_CONFIG_DIR',
+  'ORCA_OPENCODE_SOURCE_CONFIG_DIR',
+  'XDG_CONFIG_HOME'
 ])
 
 type ElectronHomeIsolationOptions = {

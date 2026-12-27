@@ -59,6 +59,10 @@ export class ElectronAppEnvironment implements AppEnvironment {
   }
 
   getPreferredSystemLanguages(): readonly string[] {
+    // E2E launches assert English UI copy; pin the native answer like CI's English runners.
+    if (process.env.ORCA_E2E_HEADLESS === '1' || process.env.ORCA_E2E_HEADFUL === '1') {
+      return ['en-US']
+    }
     return app.getPreferredSystemLanguages()
   }
 

@@ -1,4 +1,7 @@
 import { expect, type Page } from '@stablyai/playwright-test'
+import { mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
 import { waitForActivePanePtyId } from '../../terminal/input/terminal'
 import { splitMarkerEchoCommand } from '../../terminal/input/terminal-marker-echo-command'
 import {
@@ -98,8 +101,10 @@ export async function assertReadmeDraftInStoreAndEditor(
             if (!state) {
               return null
             }
+            // Store paths use forward slashes; a Windows path.join caller hands us backslashes.
+            const normalized = filePath.replaceAll('\\', '/')
             const file = state.openFiles.find(
-              (entry) => entry.worktreeId === id && entry.filePath === filePath
+              (entry) => entry.worktreeId === id && entry.filePath === normalized
             )
             if (!file) {
               return null
@@ -146,10 +151,17 @@ export async function startInFlightTerminalSequence(args: {
     `const t=setInterval(()=>{if(++i<=${count}){process.stdout.write(p+'-'+String(i).padStart(3,'0')+s+'\\n');}`,
     `else{clearInterval(t);process.stdout.write(p+'-END'+s+'\\n');}},${intervalMs});`
   ].join('')
+  // PowerShell strips nested double quotes from -e arguments, so run a temp script file instead,
+  // and arm a quoted path with the call operator when the shell is PowerShell.
+  const scriptPath = path.join(mkdtempSync(path.join(tmpdir(), 'orca-e2e-stream-')), 'stream.js')
+  writeFileSync(scriptPath, script)
+  const { detectTerminalShell } = await import('./multi-window-pane-move-probes')
+  const shell = await detectTerminalShell(args.page, args.ptyId)
+  const callOperator = shell === 'powershell' ? '& ' : ''
   await execInTerminal(
     args.page,
     args.ptyId,
-    `${JSON.stringify(process.execPath)} -e ${JSON.stringify(script)}`
+    `${callOperator}${JSON.stringify(process.execPath)} ${JSON.stringify(scriptPath)}`
   )
   await waitForTerminalOutput(args.page, `${args.prefix}-001-ok`, 15_000)
   const beforeMove = await getTerminalContent(args.page, 16_000)
