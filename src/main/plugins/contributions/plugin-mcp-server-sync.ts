@@ -1,9 +1,13 @@
 // Keeps the host's MCP server list in step with the servers approved plugins add.
 import { stat } from 'node:fs/promises'
-import { dirname } from 'node:path'
+import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
 import { botToolsPath } from '../../bots/tools/bot-tools-path'
 import { mcpHostListFolder } from '../../mcp-servers/mcp-host-list-folder'
-import { pluginMcpServerTool } from '../../../shared/plugins/contributions/plugin-mcp-server-contribution'
+import {
+  pluginMcpServerTool,
+  type PluginMcpServerContribution
+} from '../../../shared/plugins/contributions/plugin-mcp-server-contribution'
+import type { BotToolServer } from '../../../shared/bot-tools'
 import type { PluginChangeEvent } from '../../../shared/plugins/events/plugin-change-event'
 import type { PluginActivationState } from '../../../shared/plugins/approval/plugin-consent-state'
 import type { PluginMcpServers } from '../../mcp-servers/mcp-plugin-server-sync'
@@ -16,6 +20,33 @@ import { onPluginRemoved } from '../installation/plugin-removal-events'
 
 const RETRY_BASE_MS = 30_000
 const RETRY_MAX_MS = 15 * 60_000
+
+/** Args starting `./` or `../` are plugin-folder paths; everything else launches as written. */
+const RELATIVE_ARG = /^\.\.?(?:[\\/]|$)/
+
+/** The server as Orca launches it: relative args become paths inside the plugin's own bytes.
+ *  Null when a relative argument would leave the plugin folder, so a manifest cannot reach
+ *  content its approval never bound. */
+export function launchedPluginMcpServer(
+  contribution: PluginMcpServerContribution,
+  rootDir: string
+): BotToolServer | null {
+  const server = pluginMcpServerTool(contribution)
+  if ('url' in server) {
+    return server
+  }
+  const args = server.args.map((arg) => (RELATIVE_ARG.test(arg) ? resolve(rootDir, arg) : arg))
+  for (const [index, arg] of server.args.entries()) {
+    if (!RELATIVE_ARG.test(arg)) {
+      continue
+    }
+    const within = relative(rootDir, args[index])
+    if (within !== '' && (within === '..' || within.startsWith(`..${sep}`) || isAbsolute(within))) {
+      return null
+    }
+  }
+  return { ...server, args }
+}
 
 type PluginSource = {
   whenReady(): Promise<void>
@@ -44,11 +75,16 @@ export function pluginMcpServers(service: PluginSource): PluginMcpServers {
       }
       return []
     }
-    return plugin.manifest.contributes.mcpServers.map((contribution) => ({
-      pluginKey: plugin.pluginKey,
-      pluginName: plugin.manifest.name,
-      server: pluginMcpServerTool(contribution)
-    }))
+    return plugin.manifest.contributes.mcpServers.flatMap((contribution) => {
+      const server = launchedPluginMcpServer(contribution, plugin.rootDir)
+      if (server === null) {
+        console.warn(
+          `[mcp-servers] ${plugin.pluginKey}: server "${contribution.name}" has an argument outside the plugin folder and is skipped`
+        )
+        return []
+      }
+      return [{ pluginKey: plugin.pluginKey, pluginName: plugin.manifest.name, server }]
+    })
   })
   return { declared, held }
 }

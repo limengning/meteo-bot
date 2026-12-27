@@ -48,7 +48,13 @@ export const pluginMcpServerContributionSchema = z
       .array(text(4096))
       .max(64)
       .optional()
-      .meta(pluginFieldDoc('Arguments for `command`.', SINCE, [['-y', '@acme/mcp-server']])),
+      .meta(
+        pluginFieldDoc(
+          'Arguments for `command`. An argument starting `./` or `../` names a path inside this plugin folder; Orca resolves it when it launches the server.',
+          SINCE,
+          [['-y', '@acme/mcp-server'], ['./server.mjs']]
+        )
+      ),
     env: z
       .record(z.string().regex(BOT_TOOL_ENV_NAME_PATTERN), text(4096))
       .optional()

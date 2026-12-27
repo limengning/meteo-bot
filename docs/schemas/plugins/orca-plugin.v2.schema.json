@@ -1657,12 +1657,15 @@
           "maxLength": 1024
         },
         "args": {
-          "description": "Arguments for `command`.",
+          "description": "Arguments for `command`. An argument starting `./` or `../` names a path inside this plugin folder; Orca resolves it when it launches the server.",
           "x-orca-since": "1.4.276",
           "examples": [
             [
               "-y",
               "@acme/mcp-server"
+            ],
+            [
+              "./server.mjs"
             ]
           ],
           "maxItems": 64,
