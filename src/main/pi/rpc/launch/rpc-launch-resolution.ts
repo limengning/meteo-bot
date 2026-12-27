@@ -1,6 +1,7 @@
 import { piConversationFiles, readPiSessionHeader, samePiDirectory } from './pi-session-header'
 export { readPiSessionHeader, samePiDirectory } from './pi-session-header'
 import { isAbsolute } from 'node:path'
+import { readSavedDeepSeekApiKey } from '../../../deepseek/deepseek-api-key-store'
 import { agentSessionRefusalError } from '../../../../shared/agent-session/failures/agent-session-wire-refusals'
 import {
   agentSessionProviderHandleChainHead,
@@ -80,6 +81,8 @@ export type PiRpcLaunchPartDeps = {
 
 // RPC turns require agent_settled (Pi 0.84+); older versions remain terminal-only.
 export const PI_RPC_MINIMUM_VERSIONS = ['0.84.0'] as const
+// A fresh chat's startup default; the model picker and bot-saved choices still override it.
+const PI_DEEPSEEK_DEFAULT_MODEL_ARGS = ['--model', 'deepseek/deepseek-flash'] as const
 // Before 1.5.1 Pi shrinks prompt images but sends steered and follow-up ones as given.
 const PI_SHRINKS_EVERY_IMAGE_VERSION = '1.5.1'
 
@@ -125,7 +128,9 @@ export function resolvePiRpcInvocation(deps: {
   refreshEnvironmentAfterMiss?: (askedAt: number) => Promise<void>
   /** Base for relative PATH entries; defaults to Orca's working directory. */
   resolveWorkingDirectory?: () => Promise<string> | string
-}): Promise<StructuredAgentCommand & { env: Record<string, string> }> {
+}): Promise<
+  StructuredAgentCommand & { env: Record<string, string>; injectedDeepSeekApiKey?: true }
+> {
   return resolveAgainAfterRefreshOnMissingProgram(
     async () => {
       const sourceEnv = await deps.resolveEnvironment()
@@ -137,8 +142,21 @@ export function resolvePiRpcInvocation(deps: {
       inheritWindowsDiscoveryPath(sourceEnv, env)
       assertStructuredAgentResolutionCurrent(deps.operation)
       env.PI_CODING_AGENT_DIR = deps.accountDir
+      // Orca's saved DeepSeek key stands in for Pi's /login unless the environment brings its own.
+      let injectedDeepSeekApiKey: true | undefined
+      if (env.DEEPSEEK_API_KEY === undefined) {
+        const saved = await readSavedDeepSeekApiKey().catch(() => null)
+        if (saved !== null) {
+          env.DEEPSEEK_API_KEY = saved
+          injectedDeepSeekApiKey = true
+        }
+      }
       const command = await resolvePiRpcCommandAsync(env, deps.commandSettings, deps.resolveCommand)
-      return { env, ...command }
+      return {
+        env,
+        ...(injectedDeepSeekApiKey ? { injectedDeepSeekApiKey: true as const } : {}),
+        ...command
+      }
     },
     deps.refreshEnvironmentAfterMiss,
     { env: ({ env }) => env, cwd: deps.resolveWorkingDirectory },
@@ -156,7 +174,7 @@ export function piRpcLaunchPart(
     }
     const accountHome = requireLegacyAgentSessionAccountHome(record.accountHome)
     const cwd = await basis.launchDirectory()
-    const { env, command, prefixArgs } = await resolvePiRpcInvocation({
+    const { env, command, prefixArgs, injectedDeepSeekApiKey } = await resolvePiRpcInvocation({
       accountDir: accountHome.path,
       resolveEnvironment: basis.environment,
       commandSettings: basis.commandSettings(),
@@ -249,6 +267,10 @@ export function piRpcLaunchPart(
         command,
         prefixArgs,
         fullAccess: deps.resolveFullAccess?.() ?? true,
+        // Scoped models only seed a new conversation; resumes keep their own model.
+        ...(sessionFile === undefined && forkFile === undefined && injectedDeepSeekApiKey
+          ? { extraArgs: [...PI_DEEPSEEK_DEFAULT_MODEL_ARGS] }
+          : {}),
         previous,
         ...(sessionFile || forkFile
           ? { lineage: piConversationFiles(record.providerHandleChain) }

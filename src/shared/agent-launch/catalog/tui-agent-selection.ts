@@ -22,6 +22,8 @@ export function installedAgentRefusal(
 
 // Single source for launcher order everywhere; also the fallback priority without a selected default.
 export const TUI_AGENT_AUTO_PICK_ORDER = [
+  // Orca's bundled client, so hosts without a saved default launch Pi.
+  'pi',
   'claude',
   'claude-agent-teams',
   'openclaude',
@@ -41,7 +43,6 @@ export const TUI_AGENT_AUTO_PICK_ORDER = [
   'qoder',
   'qoder-cn',
   'zcode',
-  'pi',
   'omp',
   'prime-agent',
   'gemini',
