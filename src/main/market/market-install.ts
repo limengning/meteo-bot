@@ -1,7 +1,8 @@
-import { mkdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, rm, stat, writeFile } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
 import { join } from 'node:path'
 import { app } from 'electron'
+import { unzipSync } from 'fflate'
 import {
   SKILL_INSTALL_CAPABILITY,
   SKILL_INSTALL_UPDATE_REQUIRED_MESSAGE
@@ -22,10 +23,11 @@ export type MarketInstallInput = {
 }
 
 /**
- * Market skills install through a `local-file` ingress: the URL lives only in
- * the main process (self-hosted market origin), the renderer passes just the
- * skill name, and the archive is integrity-checked against the sha256 the
- * market service computes server-side.
+ * Market skills install by converting the market's raw skill zip into Orca's
+ * own package format with the app's packager, then staging through the
+ * trusted upload channel (the market origin lives only in the main process;
+ * the renderer passes just the skill name; the archive sha256 is verified by
+ * the install pipeline against the packager output).
  */
 export async function installMarketSkill(
   runtime: OrcaRuntimeService,
@@ -33,19 +35,96 @@ export async function installMarketSkill(
   signal?: AbortSignal
 ) {
   const detail = await fetchMarketSkill(input.skillName)
-  const version = detail.latestVersion ?? 'latest'
-  const staged = await stageDownload(input.skillName)
+  const download = await downloadMarketSkillZip(input.skillName)
+  const version = (detail.latestVersion ?? download.version ?? 'latest').replace(
+    /[^A-Za-z0-9_-]/g,
+    '-'
+  )
+
+  const workDir = join(app.getPath('userData'), 'market-downloads', randomUUID())
+  const sourceDir = join(workDir, 'skill')
+  const archivePath = join(workDir, 'package.tar.gz')
+  await mkdir(sourceDir, { recursive: true, mode: 0o700 })
+
   try {
+    // Nacos zips usually nest entries under one top folder; strip it so SKILL.md sits at the root.
+    const entries = unzipSync(download.bytes)
+    const paths = Object.keys(entries).filter((key) => !key.endsWith('/'))
+    const prefix = paths.length
+      ? paths.reduce(
+          (acc, p) => {
+            while (acc && !p.startsWith(`${acc}/`)) {
+              acc = acc.slice(0, acc.lastIndexOf('/'))
+            }
+            return acc
+          },
+          paths[0].split('/')[0] ?? ''
+        )
+      : ''
+    for (const [entryPath, bytes] of Object.entries(entries)) {
+      if (entryPath.endsWith('/')) {
+        continue
+      }
+      const relative =
+        prefix && entryPath.startsWith(`${prefix}/`)
+          ? entryPath.slice(prefix.length + 1)
+          : entryPath
+      if (!relative || relative.includes('..')) {
+        continue
+      }
+      const target = join(sourceDir, relative)
+      await mkdir(join(target, '..'), { recursive: true, mode: 0o700 })
+      await writeFile(target, bytes)
+    }
+
+    // 动态导入：打包器静态触达 plugins 分块，会触发主进程分块隔离守卫
+    const { createSkillPackageArchive } =
+      await import('../skills/package-archive/skill-package-creation')
+    const created = await createSkillPackageArchive({
+      sourceDirectory: sourceDir,
+      archivePath,
+      packageId: packageId(input.skillName),
+      versionId: version
+    })
+    const archiveBytes = await stat(archivePath)
+    if (archiveBytes.size > 40 * 1024 * 1024) {
+      throw new Error('market-package-too-large')
+    }
+
+    const packageIdentity = {
+      packageId: packageId(input.skillName),
+      versionId: version,
+      packageDigest: created.manifest.packageDigest,
+      archiveSha256: created.archiveSha256,
+      compressedBytes: created.compressedBytes
+    }
+    const begin = await runtime.beginSkillUpload({ package: packageIdentity })
+    const chunkBytes = begin.chunkBytes > 0 ? begin.chunkBytes : 256 * 1024
+    const archiveData = await import('node:fs/promises').then((m) => m.readFile(archivePath))
+    try {
+      let offset = 0
+      while (offset < archiveData.length) {
+        const chunk = archiveData.subarray(offset, offset + chunkBytes)
+        await runtime.appendSkillUploadChunk({
+          uploadId: begin.uploadId,
+          offset,
+          bytesBase64: Buffer.from(chunk).toString('base64')
+        })
+        offset += chunk.length
+        if (signal?.aborted) {
+          throw new Error('skill-install-cancelled')
+        }
+      }
+      await runtime.commitSkillUpload(begin.uploadId)
+    } catch (error) {
+      await runtime.cancelSkillUpload(begin.uploadId).catch(() => {})
+      throw error
+    }
+
     const request: SkillInstallRequest = {
       operationId: input.operationId,
-      package: {
-        packageId: `market.${input.skillName}`.slice(0, 128),
-        versionId: version,
-        packageDigest: staged.archiveSha256,
-        archiveSha256: staged.archiveSha256,
-        compressedBytes: staged.compressedBytes
-      },
-      ingress: { kind: 'local-file', path: staged.path },
+      package: packageIdentity,
+      ingress: { kind: 'staged-upload', uploadId: begin.uploadId },
       destination: input.destination,
       ...(input.providers ? { providers: input.providers } : {}),
       conflictResolution: input.conflictResolution
@@ -73,19 +152,11 @@ export async function installMarketSkill(
       })
     }
   } finally {
-    await rm(staged.path, { force: true }).catch(() => {})
+    await rm(workDir, { recursive: true, force: true }).catch(() => {})
   }
 }
 
-async function stageDownload(name: string): Promise<{
-  path: string
-  archiveSha256: string
-  compressedBytes: number
-}> {
-  const download = await downloadMarketSkillZip(name)
-  const directory = join(app.getPath('userData'), 'market-downloads')
-  await mkdir(directory, { recursive: true })
-  const path = join(directory, `${randomUUID()}.zip`)
-  await writeFile(path, download.bytes)
-  return { path, archiveSha256: download.archiveSha256, compressedBytes: download.compressedBytes }
+function packageId(name: string): string {
+  // manifest 的 ID_PATTERN 不允许点号
+  return `market_${name}`.slice(0, 128)
 }
