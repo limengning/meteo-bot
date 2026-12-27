@@ -43,7 +43,7 @@ def http(method: str, url: str, body=None, headers=None, form=None, raw=None, ti
 
     opener = urllib.request.build_opener(NoRedirect)
     try:
-        response = opener.open(request, timeout=15)
+        response = opener.open(request, timeout=timeout)
         raw = response.read()
         return response.status, {k.lower(): v for k, v in response.headers.items()}, raw
     except urllib.error.HTTPError as error:
@@ -100,7 +100,7 @@ check("session 200", status == 200, f"{status} {raw[:200]}")
 for key in ("accessToken", "refreshToken", "expiresAt", "cloud", "capabilities"):
     check(f"session has {key}", key in session)
 check("session cloud email", session.get("cloud", {}).get("email") == email)
-check("session capabilities flags", session.get("capabilities", {}).get("flags") == {})
+check("session capabilities flags is dict", isinstance(session.get("capabilities", {}).get("flags"), dict))
 check("session organizations", isinstance(session.get("organizations"), list) and len(session["organizations"]) >= 1)
 access = session["accessToken"]
 refresh = session["refreshToken"]
@@ -145,7 +145,70 @@ status, _, raw = http("POST", BASE + "/v1/desktop/auth/capabilities", body={}, h
 })
 caps = json.loads(raw)
 check("capabilities 200", status == 200, f"{status}")
-check("capabilities shape", caps.get("capabilities", {}).get("flags") == {})
+check("capabilities shape", isinstance(caps.get("capabilities", {}).get("flags"), dict))
+
+# 6b. mobile relay: JWKS + relay-token exchange (gated on server relay key being configured)
+status, _, raw = http("GET", BASE + "/v1/desktop/auth/jwks.json")
+jwks = json.loads(raw)
+relay_keys = jwks.get("keys", [])
+relay_ready = bool(relay_keys)
+check("relay jwks 200", status == 200, f"{status} {raw[:200]}")
+if relay_ready:
+    jwk = relay_keys[0]
+    check(
+        "relay jwk shape",
+        jwk.get("kty") == "EC"
+        and jwk.get("crv") == "P-256"
+        and jwk.get("use") == "sig"
+        and jwk.get("alg") == "ES256"
+        and bool(jwk.get("kid"))
+        and bool(jwk.get("x"))
+        and bool(jwk.get("y")),
+        str({k: jwk.get(k) for k in ("kty", "crv", "use", "alg")}),
+    )
+    check("relay.use flag on", caps["capabilities"]["flags"].get("relay.use") is True)
+    host_public = secrets.token_bytes(32)
+    relay_host_id = base64.urlsafe_b64encode(hashlib.sha256(host_public).digest()).rstrip(b"=").decode()[:16]
+    status, _, raw = http("POST", BASE + "/v1/desktop/auth/relay-token", body={
+        "relayHostId": relay_host_id,
+        "hostPublicKeyB64": base64.b64encode(host_public).decode(),
+    }, headers={"Authorization": f"Bearer {access}"})
+    relay = json.loads(raw)
+    check("relay-token 200", status == 200, f"{status} {raw[:200]}")
+    check("relay-token shape", set(relay) == {"relayToken", "expiresAt"} and isinstance(relay.get("expiresAt"), int))
+    header, payload_b64, _sig = relay.get("relayToken", "..").split(".")
+    relay_header = json.loads(base64.urlsafe_b64decode(header + "=="))
+    relay_payload = json.loads(base64.urlsafe_b64decode(payload_b64 + "=="))
+    check("relay jwt alg ES256", relay_header.get("alg") == "ES256" and relay_header.get("kid") == jwk["kid"], str(relay_header))
+    check(
+        "relay jwt claims",
+        relay_payload.get("purpose") == "host-control"
+        and relay_payload.get("aud") == "orca-relay"
+        and relay_payload.get("relayHostId") == relay_host_id
+        and relay_payload.get("sub") == session["cloud"]["userId"]
+        and relay_payload.get("prof") == session["cloud"]["cloudProfileId"]
+        and isinstance(relay_payload.get("exp"), int)
+        and abs(relay.get("expiresAt") - relay_payload["exp"] * 1000) < 2000,
+        json.dumps(relay_payload, ensure_ascii=False)[:200],
+    )
+    # mismatched host key is rejected
+    other = secrets.token_bytes(32)
+    status, _, _ = http("POST", BASE + "/v1/desktop/auth/relay-token", body={
+        "relayHostId": relay_host_id,
+        "hostPublicKeyB64": base64.b64encode(other).decode(),
+    }, headers={"Authorization": f"Bearer {access}"})
+    check("relay-token host mismatch 400", status == 400, f"got {status}")
+    status, _, _ = http("POST", BASE + "/v1/desktop/auth/relay-token", body={
+        "relayHostId": relay_host_id,
+        "hostPublicKeyB64": base64.b64encode(host_public).decode(),
+    })
+    check("relay-token unauthenticated 401", status == 401, f"got {status}")
+else:
+    check("relay.use flag off when unconfigured", caps["capabilities"]["flags"].get("relay.use") is None)
+    status, _, _ = http("POST", BASE + "/v1/desktop/auth/relay-token", body={
+        "relayHostId": "AAAAAAAAAAAAAAAA", "hostPublicKeyB64": base64.b64encode(secrets.token_bytes(32)).decode(),
+    }, headers={"Authorization": f"Bearer {access}"})
+    check("relay-token unconfigured 503", status == 503, f"got {status}")
 
 # 7. create artifact (markdown) with idempotency key
 md = "# 标题\n\n**加粗** 与正文。\n\n- 列表项\n"

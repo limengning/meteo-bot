@@ -30,6 +30,9 @@ class Config:
         self.nacos_password: str = data.get("nacosPassword", "")
         self.nacos_namespace: str = data.get("nacosNamespace", "public")
         self.market_max_package_bytes: int = int(data.get("marketMaxPackageBytes", 20 * 1024 * 1024))
+        self.relay_signing_key_path: str = str(data.get("relaySigningKeyPath", ""))
+        self.relay_issuer: str = str(data.get("relayIssuer", "")).rstrip("/") or self.base_url
+        self.relay_token_ttl_s: int = int(data.get("relayTokenTtlSeconds", 300))
         self.ephemeral_secret: bool = not data.get("secret")
 
 

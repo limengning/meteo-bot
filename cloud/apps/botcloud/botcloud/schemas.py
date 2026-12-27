@@ -28,7 +28,12 @@ def organizations() -> list[dict]:
 
 
 def capabilities() -> dict:
-    return {"flags": {}, "refreshedAt": now_ms()}
+    from .security import relay_signing_available
+
+    flags: dict = {}
+    if relay_signing_available():
+        flags["relay.use"] = True
+    return {"flags": flags, "refreshedAt": now_ms()}
 
 
 def session_payload(user: dict, refresh_token: str) -> dict:

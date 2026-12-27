@@ -12,6 +12,9 @@ import jwt
 from .config import config
 
 JWT_ALGORITHM = "HS256"
+RELAY_JWT_ALGORITHM = "ES256"
+RELAY_AUDIENCE = "orca-relay"
+RELAY_HOST_ID_LENGTH = 16
 
 SCRYPT_N = 2**14
 SCRYPT_R = 8
@@ -147,3 +150,89 @@ def get_db() -> sqlite3.Connection:
 
 def cloud_profile_id(user: dict) -> str:
     return "p_" + sha256(user["id"])[:24]
+
+
+# --- mobile relay tokens (ES256, verified by the relay against /v1/desktop/auth/jwks.json) ---
+
+_relay_key_cache: tuple[str, object] | None = None
+
+
+def _load_relay_key():
+    global _relay_key_cache
+    path = config.relay_signing_key_path
+    if not path:
+        return None
+    if _relay_key_cache and _relay_key_cache[0] == path:
+        return _relay_key_cache[1]
+    try:
+        from cryptography.hazmat.primitives.serialization import load_pem_private_key
+
+        key = load_pem_private_key(Path(path).read_bytes(), password=None)
+    except (OSError, ValueError, ImportError):
+        return None
+    _relay_key_cache = (path, key)
+    return key
+
+
+def relay_signing_available() -> bool:
+    return _load_relay_key() is not None
+
+
+def _b64u_uint(value: int) -> str:
+    return base64.urlsafe_b64encode(value.to_bytes(32, "big")).rstrip(b"=").decode("ascii")
+
+
+def relay_key_id(key) -> str:
+    """RFC 7638 thumbprint of the P-256 public key."""
+    public_numbers = key.public_key().public_numbers()
+    jwk = (
+        '{"crv":"P-256","kty":"EC","x":"%s","y":"%s"}'
+        % (_b64u_uint(public_numbers.x), _b64u_uint(public_numbers.y))
+    )
+    return base64.urlsafe_b64encode(hashlib.sha256(jwk.encode("ascii")).digest()).rstrip(b"=").decode("ascii")
+
+
+def issue_relay_token(user: dict, relay_host_id: str, org: str) -> tuple[str, int]:
+    key = _load_relay_key()
+    if key is None:
+        raise RuntimeError("relay signing key not configured")
+    now = int(time.time())
+    expires_at = now + config.relay_token_ttl_s
+    payload = {
+        "iss": config.relay_issuer,
+        "aud": RELAY_AUDIENCE,
+        "sub": user["id"],
+        "prof": cloud_profile_id(user),
+        "org": org,
+        "relayHostId": relay_host_id,
+        "purpose": "host-control",
+        "iat": now,
+        "exp": expires_at,
+    }
+    token = jwt.encode(payload, key, algorithm=RELAY_JWT_ALGORITHM, headers={"kid": relay_key_id(key)})
+    return token, expires_at * 1000
+
+
+def relay_jwks() -> dict:
+    key = _load_relay_key()
+    if key is None:
+        return {"keys": []}
+    public_numbers = key.public_key().public_numbers()
+    return {
+        "keys": [
+            {
+                "kty": "EC",
+                "crv": "P-256",
+                "kid": relay_key_id(key),
+                "use": "sig",
+                "alg": RELAY_JWT_ALGORITHM,
+                "x": _b64u_uint(public_numbers.x),
+                "y": _b64u_uint(public_numbers.y),
+            }
+        ]
+    }
+
+
+def derive_relay_host_id(public_key: bytes) -> str:
+    digest = base64.urlsafe_b64encode(hashlib.sha256(public_key).digest()).rstrip(b"=").decode("ascii")
+    return digest[:RELAY_HOST_ID_LENGTH]

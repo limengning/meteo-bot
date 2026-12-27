@@ -1,3 +1,5 @@
+import base64
+import re
 import time
 
 from fastapi import APIRouter, Depends, Header, Request
@@ -11,6 +13,9 @@ router = APIRouter()
 
 session_limiter = security.RateLimiter(limit=30, window_s=300)
 refresh_limiter = security.RateLimiter(limit=60, window_s=300)
+relay_limiter = security.RateLimiter(limit=60, window_s=300)
+
+RELAY_HOST_ID_RE = re.compile(r"[A-Za-z0-9_-]{16}")
 
 
 class AuthError(Exception):
@@ -119,6 +124,34 @@ async def select_org(request: Request, user: dict = Depends(bearer_user)):
         "organizations": organizations(),
         "capabilities": capabilities(),
     }
+
+
+@router.get("/v1/desktop/auth/jwks.json")
+def relay_jwks():
+    return security.relay_jwks()
+
+
+@router.post("/v1/desktop/auth/relay-token")
+async def exchange_relay_token(request: Request, user: dict = Depends(bearer_user)):
+    if not security.relay_signing_available():
+        return error_response(503, "relay_not_configured")
+    if not relay_limiter.allow(client_ip(request)):
+        return error_response(429, "rate_limited")
+    try:
+        body = await request.json()
+    except Exception:
+        return error_response(400, "invalid_body")
+    relay_host_id = str(body.get("relayHostId", ""))
+    if not RELAY_HOST_ID_RE.fullmatch(relay_host_id):
+        return error_response(400, "invalid_relay_host_id")
+    try:
+        public_key = base64.b64decode(str(body.get("hostPublicKeyB64", "")), validate=True)
+    except Exception:
+        return error_response(400, "invalid_host_key")
+    if len(public_key) != 32 or security.derive_relay_host_id(public_key) != relay_host_id:
+        return error_response(400, "invalid_host_key")
+    token, expires_at = security.issue_relay_token(user, relay_host_id, org_id())
+    return {"relayToken": token, "expiresAt": expires_at}
 
 
 @router.post("/v1/desktop/auth/logout")
