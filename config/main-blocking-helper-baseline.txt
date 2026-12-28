@@ -523,7 +523,7 @@
 2 src/main/host/deferred-secret-protection-report.ts
 1 src/main/host/electron-speech-services.ts
 1 src/main/host/secret-protection-report.ts
-10 src/main/index.ts # one-shot Linux AppImage exit hook registered before preflight can exit (moved from crashpad-capture.ts, net -1 across startup/crashpad; #18200)
+11 src/main/index.ts # one-shot Linux AppImage exit hook registered before preflight can exit (moved from crashpad-capture.ts, net -1 across startup/crashpad; #18200); +1 one-shot process entry applies packaged-env.json via applyPackagedEnv
 2 src/main/ipc/accounts/codex-accounts.ts
 1 src/main/ipc/accounts/codex-config-sync.ts
 1 src/main/ipc/accounts/grok-accounts.ts
@@ -897,6 +897,7 @@
 1 src/main/phone-account-access/account-phones-store.ts # per phone removed or announced writeSecureFileAsync keeps only its renameSync, as bot-share-phone-credentials does
 13 src/main/pi/managed-extensions/legacy-omp-overlay-migration.ts
 3 src/main/pi/managed-extensions/titlebar-extension-service.ts
+2 src/main/pi/pi-managed-runtime.ts # one-shot cached bundle pin probe at launch: existsSync on fixed candidate archive paths
 2 src/main/pi/rpc/launch/rpc-launch-resolution.ts
 1 src/main/plugins/appearance/plugin-appearance-service.ts
 5 src/main/plugins/development/plugin-dev-watcher.ts

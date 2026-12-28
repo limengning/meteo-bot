@@ -31,15 +31,6 @@ export type WorkspaceMetadataSet = {
   row: WorkspaceMetadataSetRow
 }
 
-export function workspaceMetadataSetRow(meta: WorktreeMeta): WorkspaceMetadataSetRow {
-  return {
-    linkedItems: meta.linkedItems,
-    linkedWorkItem: meta.linkedWorkItem,
-    linkedIssue: meta.linkedIssue,
-    linkedTaskSourceContext: meta.linkedTaskSourceContext
-  }
-}
-
 /** A well-formed record, or null when an older or malformed producer sent something else. */
 export function readWorkspaceMetadataSet(value: unknown): WorkspaceMetadataSet | null {
   if (!isPlainRecord(value) || !isPlainRecord(value.row)) {

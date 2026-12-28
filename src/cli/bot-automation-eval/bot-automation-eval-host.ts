@@ -24,7 +24,17 @@ export type EvalAgent = 'claude' | 'codex'
 export type EvalHostState = {
   bots: (Pick<
     Bot,
-    'id' | 'name' | 'agent' | 'slack' | 'slackApps' | 'github' | 'linear' | 'linearWorkspaces'
+    | 'id'
+    | 'name'
+    | 'agent'
+    | 'slack'
+    | 'slackApps'
+    | 'github'
+    | 'linear'
+    | 'linearWorkspaces'
+    | 'google'
+    | 'googleAccounts'
+    | 'discordServers'
   > &
     Partial<Pick<Bot, 'paused' | 'members'>>)[]
   automations: Automation[]

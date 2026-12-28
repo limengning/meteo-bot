@@ -1,5 +1,5 @@
 import { useAppStore } from '@/store'
-import { subscribeAppStoreKeys, useAppStoreKey } from '@/store/use-app-store-keys'
+import { subscribeAppStoreKeys } from '@/store/use-app-store-keys'
 import {
   LOCAL_EXECUTION_HOST_ID,
   type ExecutionHostId
@@ -16,12 +16,6 @@ export function signedInOrcaAccount(): string | null {
  */
 export function hostConnectorAccount(hostId: ExecutionHostId): string | null {
   return hostId === LOCAL_EXECUTION_HOST_ID ? signedInOrcaAccount() : hostId
-}
-
-/** `hostConnectorAccount`, re-rendering when it changes. */
-export function useHostConnectorAccount(hostId: ExecutionHostId | undefined): string | null {
-  const own = useAppStoreKey('orcaProfileAuthStatus', (status) => status?.cloud?.userId ?? null)
-  return hostId === undefined || hostId === LOCAL_EXECUTION_HOST_ID ? own : hostId
 }
 
 let counted: { account: string | null; changes: number } | null = null

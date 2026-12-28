@@ -7,13 +7,6 @@ export type CheckRunDetailsTabPatch = Pick<
   'requestId' | 'details' | 'loading' | 'error' | 'githubRepository' | 'gitlabProjectRef'
 >
 
-let nextCheckRunDetailsRequestId = 0
-
-export function createCheckRunDetailsRequestId(): number {
-  nextCheckRunDetailsRequestId += 1
-  return nextCheckRunDetailsRequestId
-}
-
 export function isSameGitHubRepository(
   a: GitHubRepositoryIdentity | null,
   b: GitHubRepositoryIdentity | null

@@ -215,10 +215,6 @@ export function recordGhPrimaryRateLimit(
   }
 }
 
-export function clearGhRateLimitBlock(bucket: GhRateLimitBucket, scope = DEFAULT_SCOPE): void {
-  blockedUntilMsByScopeAndBucket.delete(breakerKey(bucket, scope))
-}
-
 export function getGhRateLimitBlockedUntilMs(
   bucket: GhRateLimitBucket,
   nowMs: number = Date.now(),
@@ -244,13 +240,6 @@ export function getGhRateLimitBlockedUntilMs(
     }
   }
   return latest
-}
-
-/** Register the GitHub prober's callback to refine reset times after a breaker trip. */
-export function registerGhRateLimitResetProbe(
-  probe: ((bucket: GhRateLimitBucket, scope: string) => void) | null
-): void {
-  resetProbe = probe
 }
 
 export function notifyGhPrimaryRateLimit(

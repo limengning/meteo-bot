@@ -67,7 +67,7 @@
       "invalidSnapshot": "État des comptes invalide reçu de l'hôte",
       "loadingAccounts": "Chargement des comptes…",
       "manageAccountsHint": "Ajoutez ou réauthentifiez des comptes dans Paramètres → Comptes sur l'ordinateur.",
-      "mcpWindow": "MCP",
+      "mcpWindow": "connecteur",
       "otherAgents": "Autres agents",
       "refreshAccounts": "Actualiser les comptes",
       "sessionWindow": "5 h",

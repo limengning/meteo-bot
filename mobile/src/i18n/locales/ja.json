@@ -67,7 +67,7 @@
       "invalidSnapshot": "ホストからのアカウントスナップショットが無効です",
       "loadingAccounts": "アカウントを読み込み中…",
       "manageAccountsHint": "デスクトップの「設定」→「AI プロバイダーアカウント」から、アカウントの追加や再認証を行ってください。",
-      "mcpWindow": "MCP",
+      "mcpWindow": "コネクタ",
       "otherAgents": "その他の Agent",
       "refreshAccounts": "アカウントを更新",
       "sessionWindow": "5時間",

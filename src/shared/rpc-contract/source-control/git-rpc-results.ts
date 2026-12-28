@@ -36,19 +36,6 @@ export type RuntimeGenerateCommitMessageResult =
   | { success: true; message: string; agentLabel?: string }
   | ({ success: false; canceled?: boolean } & TextGenerationFailureFields)
 
-export type RuntimeGeneratePullRequestFieldsResult =
-  | {
-      success: true
-      fields: { base: string; title: string; body: string; draft: boolean }
-      agentLabel?: string
-      branchChangedByPreparation?: boolean
-    }
-  | ({
-      success: false
-      canceled?: boolean
-      branchChangedByPreparation?: boolean
-    } & TextGenerationFailureFields)
-
 type Ok = { ok: true }
 type TaskFolderPushResult = { branch: string; remote: string; compareUrl: string | null }
 

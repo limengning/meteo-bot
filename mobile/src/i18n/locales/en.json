@@ -562,7 +562,7 @@
       "pairingInvalidMessage": "Re-pair this phone with your desktop to see its accounts.",
       "otherAgents": "Other agents",
       "fableWindow": "Fable",
-      "mcpWindow": "MCP",
+      "mcpWindow": "Connector",
       "signedOut": "Signed out",
       "signIn": "Sign in",
       "addAccount": "Add account"

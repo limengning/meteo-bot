@@ -13,7 +13,7 @@ export function getMcpServersPaneSearchEntries(t: Translate = translate): Settin
       ),
       keywords: searchKeywords(
         [
-          ['settings.mcpServers.search.mcp', 'mcp'],
+          ['settings.mcpServers.search.mcp', 'connectors'],
           ['settings.mcpServers.search.protocol', 'model context protocol'],
           ['settings.mcpServers.search.tools', 'tools'],
           ['settings.mcpServers.search.servers', 'servers']

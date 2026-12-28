@@ -25,6 +25,7 @@ describe.skipIf(process.platform !== 'win32')('Windows Git status with an inheri
     vi.restoreAllMocks()
   })
 
+  // Real git, temp dirs and a 4.5s grandchild wait; slow Windows I/O can exceed the default timeout.
   it('refuses removal on incomplete stdout and refreshes the status view using fresh pipes', async () => {
     const cwd = await mkdtemp(join(tmpdir(), 'orca-git-incomplete-status-'))
     try {
@@ -56,5 +57,5 @@ describe.skipIf(process.platform !== 'win32')('Windows Git status with an inheri
     } finally {
       await rm(cwd, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })
     }
-  })
+  }, 120_000)
 })

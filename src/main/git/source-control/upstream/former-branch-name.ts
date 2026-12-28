@@ -11,13 +11,6 @@ const COMMIT_START = /^(FETCH_HEAD|[0-9a-f]{4,64})$/i
 
 type BranchUpstream = { remoteName: string | null; branchName: string }
 
-async function localBranchExists(runGit: GitCommandRunner, branchName: string): Promise<boolean> {
-  const ref = `refs/heads/${branchName}`
-  // for-each-ref keeps names apart that differ only in case, also on macOS and Windows.
-  const { stdout } = await runGit(['for-each-ref', '--count=1', '--format=%(refname)', '--', ref])
-  return stdout.trim() === ref
-}
-
 async function readPushRefspecs(runGit: GitCommandRunner): Promise<string[]> {
   try {
     const { stdout } = await runGit(['config', '--get-all', 'remote.origin.push'])
@@ -105,26 +98,6 @@ async function readOldestEntryIfRenamed(
   // `git branch -c` copies the reflog too, so renames older than a copy belong to the source branch.
   const newestMove = entries.find((entry) => entry.startsWith('Branch: '))
   return newestMove?.startsWith(rename) ? (entries.at(-1) ?? null) : null
-}
-
-/** Whether a branch tracks its own old name, which `git branch -m` leaves behind on the remote. */
-export async function tracksFormerBranchName(
-  runGit: GitCommandRunner,
-  branchName: string,
-  { remoteName, branchName: upstreamBranch }: BranchUpstream
-): Promise<boolean> {
-  if (!remoteName || upstreamBranch === branchName) {
-    return false
-  }
-  try {
-    return (
-      (await readOldestEntryIfRenamed(runGit, branchName, upstreamBranch)) !== null &&
-      !(await localBranchExists(runGit, upstreamBranch)) &&
-      !(await isRemoteDefaultBranch(runGit, remoteName, upstreamBranch))
-    )
-  } catch {
-    return false
-  }
 }
 
 /** The remote tip of a branch's old name if it may push there: it was created here and no other branch uses that name. */

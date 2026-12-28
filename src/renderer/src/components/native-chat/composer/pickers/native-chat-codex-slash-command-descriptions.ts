@@ -218,7 +218,10 @@ export const CODEX_SLASH_COMMAND_DESCRIPTIONS: SlashCommandDescriptionCopy = {
   },
   mcp: {
     'List configured MCP tools': () =>
-      translate('components.native-chat.slashCommandDescriptions.mcp', 'List configured MCP tools')
+      translate(
+        'components.native-chat.slashCommandDescriptions.mcp',
+        'List configured connector tools'
+      )
   },
   plugins: {
     'Browse plugins': () =>

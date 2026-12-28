@@ -47,13 +47,3 @@ export type LinearIssueChildSummary = {
   url: string
   state?: LinearIssue['state']
 }
-
-export type LinearComment = {
-  id: string
-  body: string
-  createdAt: string
-  user?: {
-    displayName: string
-    avatarUrl?: string
-  }
-}

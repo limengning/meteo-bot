@@ -17,16 +17,6 @@ export type HostedReviewProvider =
 
 export type HostedReviewState = 'open' | 'closed' | 'merged' | 'draft'
 
-// Bitbucket Cloud has no draft API; offering the toggle would publish live or fail.
-export function hostedReviewProviderSupportsDraft(provider: string): boolean {
-  return provider !== 'bitbucket'
-}
-
-/** A linked review is identified by a positive integer PR/MR number. */
-export function isPositiveHostedReviewNumber(value: unknown): value is number {
-  return typeof value === 'number' && Number.isInteger(value) && value > 0
-}
-
 export type HostedReviewInfo = {
   provider: HostedReviewProvider
   number: number

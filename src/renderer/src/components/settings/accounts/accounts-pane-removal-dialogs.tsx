@@ -57,7 +57,7 @@ export function renderAccountsRemovalDialogs(
               </span>
               {t(
                 'settings.accounts.codexRemoveHome',
-                "AICloud deletes this account's Codex folder on {{host}}, including its sign-in and MCP logins. This cannot be undone. If it is selected, the next Codex you start uses System default.",
+                "AICloud deletes this account's Codex folder on {{host}}, including its sign-in and connector logins. This cannot be undone. If it is selected, the next Codex you start uses System default.",
                 { host: accountRuntimeSentenceLabel }
               )}
             </DialogDescription>

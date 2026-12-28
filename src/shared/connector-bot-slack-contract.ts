@@ -2,11 +2,9 @@ import { lazyZodSchema } from './schema/lazy-zod-schema'
 // Mirror of cloud/packages/connector-contract/src/slack-{grant,bot}-messages.ts for the desktop's reads.
 import * as z from 'zod'
 import { optionalConnectorAvatarUrl } from './connector-message-asker'
-import type { BotMascotId } from './bot-avatar'
 
 /** Slack's configuration refresh tokens; the cloud spends one at once and keeps only its rotation. */
 export const SLACK_CONFIG_REFRESH_TOKEN_PREFIX = 'xoxe-'
-export const SLACK_CONFIG_REFRESH_TOKEN_MAX_LENGTH = 2048
 
 // Slack shows two tokens side by side; the access token is the one Orca can't keep using.
 const SLACK_CONFIG_ACCESS_TOKEN_PREFIX = 'xoxe.xoxp-'
@@ -23,11 +21,6 @@ export function slackConfigTokenKind(text: string): 'refresh' | 'access' | null 
   }
   return value.startsWith(SLACK_CONFIG_REFRESH_TOKEN_PREFIX) ? 'refresh' : null
 }
-
-// PUT `${bots}/<bot id>/avatar`: a mascot by id, or an upload's PNG (base64) and the version naming it.
-export type ConnectorBotAvatarRequest =
-  | { v: 1; kind: 'mascot'; id: BotMascotId }
-  | { v: 1; kind: 'upload'; version: string; png: string }
 
 export const ConnectorSlackGrantResponse = lazyZodSchema(() =>
   z.object({
@@ -68,8 +61,6 @@ export const ConnectorBotSlackViaOrcaResponse = lazyZodSchema(() =>
   ])
 )
 export type ConnectorBotSlackViaOrcaResponse = z.infer<typeof ConnectorBotSlackViaOrcaResponse>
-/** offer: say whether an admin has to approve the bot. send: ask them now, too. */
-export type SlackAdminRequest = 'offer' | 'send'
 
 // A paired computer's one-time code that lets another signed-in Orca account create its bot's app.
 export const ConnectorBotSlackHandOffResponse = lazyZodSchema(() =>
@@ -167,19 +158,10 @@ export function slackAppMessagesUrl(appId: string, teamId: string): string {
 
 export type SlackPostAs = 'person' | 'computer'
 
-// POST `${bots}/<id>/slack/post-as`: applied at once (the setup's own pick, naming its install link's
-// state), or an install link whoever set the bot up approves to apply it. `cancel` answers nothing.
-export type ConnectorBotSlackPostAsRequest =
-  | { v: 1; teamId: string; postAs: SlackPostAs; setupState?: string }
-  | { v: 1; teamId: string; cancel: true }
 export const ConnectorBotSlackPostAsResponse = lazyZodSchema(() =>
   z.union([z.object({ applied: z.literal(true) }), ConnectorBotSlackAppResponse])
 )
 export type ConnectorBotSlackPostAsResponse = z.infer<typeof ConnectorBotSlackPostAsResponse>
-
-// GET `…/slack/members` with this also lists the workspace's other Orca bots (never this one) as app
-// entries; the cloud ignores it before it knew the flag. Who can ask pickers leave it off.
-export const slackMembersIncludeBots = (on?: boolean): string => (on ? '&includeBots=1' : '')
 
 // complete is false when the workspace is too large to read whole, so someone may be missing.
 export const ConnectorBotSlackMembersResponse = lazyZodSchema(() =>
@@ -264,29 +246,8 @@ export function slackFailureCarriesDetail(code: string): boolean {
   return code.length > 0 && !FIXED_COPY_SLACK_ERRORS.has(code)
 }
 
-/** A failed cloud call: its code, else the desktop's; `message` is kept for slack_refused and
- *  unmapped cloud refusals such as other_host. */
-export function slackCloudFailure(failure: {
-  status: number | null
-  error: string | null
-  message?: string
-}): Extract<BotSlackResult<never>, { ok: false }> {
-  const error =
-    failure.error ??
-    (failure.status === null
-      ? BOT_SLACK_DESKTOP_ERRORS.unreachable
-      : BOT_SLACK_DESKTOP_ERRORS.failed)
-  const detail = slackFailureCarriesDetail(error)
-    ? sanitizeSlackRefusalDetail(failure.message)
-    : undefined
-  return detail ? { ok: false, error, detail } : { ok: false, error }
-}
-
 // Older services can take one request to check the workspace and one to remove it.
 export const BOT_SLACK_REMOVE_TIMEOUT_MS = 45_000
-
-/** A bare 404 on `${slack}/connect`: a cloud from before Sign in with Slack. */
-export const BOT_SLACK_SIGN_IN_OFF = 'slack_sign_in_off'
 
 /** The desktop's own codes, beside the cloud's (grant_expired, unknown_bot, wrong_workspace, …). */
 export const BOT_SLACK_DESKTOP_ERRORS = {

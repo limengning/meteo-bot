@@ -35,23 +35,6 @@ export function getSmartWorkspaceEmptyHint(mode: SmartNameMode): string {
   return EMPTY_HINT_BY_MODE[mode]
 }
 
-export function isBlockingTaskUrlResolution({
-  sourceIntent,
-  isQueryStale,
-  githubLoading,
-  gitlabLoading
-}: {
-  sourceIntent: 'github' | 'gitlab' | null
-  isQueryStale: boolean
-  githubLoading: boolean
-  gitlabLoading: boolean
-}): boolean {
-  if (sourceIntent === null) {
-    return false
-  }
-  return isQueryStale || (sourceIntent === 'github' ? githubLoading : gitlabLoading)
-}
-
 function toGitHubSourceRow(item: GitHubWorkItem): SmartWorkspaceSourceRow {
   return { kind: 'github', value: `github-${item.repoId}-${item.type}-${item.number}`, item }
 }
@@ -91,25 +74,6 @@ export function getBranchSearchRequest({
   }
   const fetchLimit = Math.min(limit + Math.max(0, excludedCount), REPO_SEARCH_REFS_MAX_LIMIT)
   return { repoId: selectedRepoId, query: trimmedQuery, limit: fetchLimit }
-}
-
-/** Hold provider results during 200ms debounce, but clear immediately on empty input so stale rows cannot remain selectable. */
-export function getVisibleHeldProviderResults<T>({
-  items,
-  value,
-  debouncedQuery
-}: {
-  items: readonly T[]
-  value: string
-  debouncedQuery: string
-}): T[] {
-  if (!isSmartWorkspaceSourceQueryWithinLimit(value)) {
-    return []
-  }
-  if (value.trim() === '' && debouncedQuery.trim() !== '') {
-    return []
-  }
-  return items.slice()
 }
 
 export function getVisibleBranchResults({

@@ -17,7 +17,8 @@ export function installCommandSurfaces(
   installRuntimeRepositoryCommandSurface(service, {
     repositories: projects.repositories,
     projectGroups: projects.projectGroups,
-    repositoryHooks: commands.repositoryHooks
+    repositoryHooks: commands.repositoryHooks,
+    repositoryIssueCommand: commands.repositoryIssueCommand
   })
   installRuntimeServiceCommandSurface(service, {
     aiVault: commands.aiVault,

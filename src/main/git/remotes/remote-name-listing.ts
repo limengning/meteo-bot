@@ -246,17 +246,6 @@ async function listUncachedRemoteNames(
   }
 }
 
-/** Probe a named remote only when listing says it exists, or listing failed. */
-export async function shouldProbeGitRemote(
-  repoPath: string,
-  remoteName: string,
-  connectionId?: string | null,
-  localGitOptions: RemoteNameListingGitOptions = {}
-): Promise<boolean> {
-  const remotes = await listCachedRemoteNames(repoPath, connectionId, localGitOptions)
-  return remotes === null || remotes.includes(remoteName)
-}
-
 /** True only when this repo's fresh, config-signed listing is known empty; reads no Git and spawns nothing. */
 export async function isRemoteListingKnownEmpty(
   repoPath: string,

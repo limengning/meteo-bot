@@ -22,9 +22,6 @@ export const sshHostNotServedMessage = (connectionId: string): string =>
 export const SSH_WORKTREE_REMOVAL_NOT_SERVED_MESSAGE =
   'AICloud can’t delete this workspace on its SSH host because its project isn’t served by AICloud’s server there. Remove it from AICloud instead; files on the host are left untouched.'
 
-export const SSH_GIT_RECONNECT_MESSAGE =
-  'SSH Git provider is not available. Reconnect to this target and try again.'
-
 // Preserve Error: message through Electron IPC; a custom name would change renderer-visible errors.
 export class SshHostNotServedError extends Error {
   readonly code = 'ssh_host_not_served'

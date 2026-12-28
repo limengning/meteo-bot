@@ -1,11 +1,9 @@
 import { blockedWslDistroForExec } from '../../../wsl/discovery/wsl-background-exec-gate'
 import {
-  runAsWslUserAct,
   WslDistroStoppedError,
   WslDistroUnverifiableError
 } from '../../../wsl/filesystem/wsl-unc-access-gate'
 import {
-  defaultWslCliDistro,
   defaultWslCliDistroAsync,
   resolveCommand,
   type ResolvedCommand
@@ -37,12 +35,4 @@ export async function resolveDefaultWslCliFallback(
 ): Promise<ResolvedCommand | null> {
   const distro = await admittedDefaultWslCliDistro()
   return distro ? resolveCommand(command, args, undefined, distro) : null
-}
-
-/**
- * Runs a user's click (star, auth diagnosis, a project-board action) as a user act on the distro a
- * cwd-less gh/glab call would fall back to, so it may start that distro when it is stopped.
- */
-export function runAsDefaultWslCliUserAct<T>(act: () => Promise<T>): Promise<T> {
-  return runAsWslUserAct(process.platform === 'win32' ? defaultWslCliDistro() : null, act)
 }

@@ -2,7 +2,6 @@
 // "Sign <server> in to Orca" per host: the host starts an approve-in-browser sign-in, this window
 // opens its page where that host's own pages open, and the host finishes on its own.
 import { useEffect, useSyncExternalStore } from 'react'
-import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import type {
   OrcaAccountApprovalPrompt,
@@ -15,7 +14,6 @@ import {
 } from '../../../shared/execution-host/execution-host'
 import { createListenerSet } from '../../../shared/collections/listener-set'
 import { errorMessage } from '../../../shared/errors/error-message'
-import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { botHostTarget, type BotRef } from './bot-hosts'
 import { recomputeOn } from './recompute-on'
@@ -179,36 +177,6 @@ export function useBotHostOnOwnAccount(hostId: ExecutionHostId): boolean {
 
 function isSameAccount(account: OrcaAccountServerStatus | null, ownEmail: string | null): boolean {
   return account?.state === 'signed-in' && !!account.email && account.email === ownEmail
-}
-
-/** The account both computers just reported. Older hosts do not report a user ID. */
-export async function readSharedBotHostAccount(
-  hostId: ExecutionHostId,
-  signal?: AbortSignal
-): Promise<string | null> {
-  if (signal?.aborted || hostId === LOCAL_EXECUTION_HOST_ID || isPairedWebClientWindow()) {
-    return null
-  }
-  const generation = botHostGeneration(hostId)
-  const before = useAppStore.getState().orcaProfileAuthStatus
-  const own = await window.api.orcaProfiles?.authStatus().catch(() => null)
-  if (own?.state !== 'connected' || !own.cloud?.userId) {
-    return null
-  }
-  const userId = own.cloud.userId
-  await refreshBotHostOrcaAccount(hostId, { fresh: true, signal })
-  const after = useAppStore.getState().orcaProfileAuthStatus
-  const host = hosts.get(hostId)?.status
-  return !signal?.aborted &&
-    generation === botHostGeneration(hostId) &&
-    host?.state === 'signed-in' &&
-    host.userId === userId &&
-    (before === after ||
-      (after?.state === 'connected' &&
-        own.activeProfileId === after.activeProfileId &&
-        after.cloud?.userId === userId))
-    ? userId
-    : null
 }
 
 /** The last read of several hosts' sign-ins, in order; each host's own `useBotHostOrcaAccount` reads it. */

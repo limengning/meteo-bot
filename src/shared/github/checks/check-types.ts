@@ -74,5 +74,3 @@ export type PRCheckRunDetails = {
   annotations: PRCheckAnnotation[]
   jobs: PRCheckJob[]
 }
-
-export type GitHubRerunPRChecksResult = { ok: true; count: number } | { ok: false; error: string }

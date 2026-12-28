@@ -49,7 +49,13 @@ async function executeOwnerWindowAgentLaunch(
       const payload = request.payload
       if (payload.action === 'fix-checks') {
         // The checks review surface is gone; the shared wire format still names it.
-        return { ok: false, message: 'Checks review is no longer available.' }
+        return {
+          ok: false,
+          message: translate(
+            'ownership.launchAgent.checksReviewUnavailable',
+            'Checks review is no longer available.'
+          )
+        }
       }
       if (payload.action === 'resume') {
         void resumeAiVaultSessionInNewChat(
@@ -72,7 +78,13 @@ async function executeOwnerWindowAgentLaunch(
     }
     case 'work-item-direct':
       // Work items are gone; the shared wire format still names the launch kind.
-      return { ok: false, message: 'Work-item launches are no longer available.' }
+      return {
+        ok: false,
+        message: translate(
+          'ownership.launchAgent.workItemUnavailable',
+          'Work-item launches are no longer available.'
+        )
+      }
     case 'session-fork': {
       const { accepted } = launchSessionForkInWindow({
         requestId: request.requestId,

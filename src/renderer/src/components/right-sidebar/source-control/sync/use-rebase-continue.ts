@@ -164,5 +164,3 @@ export function useSourceControlRebaseContinue({
     isRetryingRebaseInspect: isRetryingRebaseInspect && shouldInspect && !!activeRepoTarget
   }
 }
-
-export type SourceControlRebaseContinue = ReturnType<typeof useSourceControlRebaseContinue>

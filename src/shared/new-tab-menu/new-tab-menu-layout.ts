@@ -107,14 +107,3 @@ export function buildNewTabMenuLayout(
     hidden: normalizeIds([...hiddenIds, ...unavailableHidden])
   }
 }
-
-/** Shows or hides one item without disturbing the rest of the saved arrangement. */
-export function withNewTabMenuItemHidden(
-  layout: NewTabMenuLayout | undefined,
-  id: string,
-  hidden: boolean
-): NewTabMenuLayout {
-  const normalized = normalizeNewTabMenuLayout(layout)
-  const others = (normalized?.hidden ?? []).filter((other) => other !== id)
-  return { order: normalized?.order ?? [], hidden: hidden ? [id, ...others] : others }
-}

@@ -84,10 +84,6 @@ export function isCompletePRCheckOwner(owner: CheckOwner): boolean {
   return receipt(owner) !== undefined
 }
 
-export function samePRCheckObservation(a: CheckOwner, b: CheckOwner): boolean {
-  const first = receipt(a)
-  return Boolean(first && first.observation === receipt(b)?.observation)
-}
 export function projectPRCheckOwner<T extends CheckOwner>(owner: CheckOwner, projected: T): T {
   const proof = receipt(owner)
   if (

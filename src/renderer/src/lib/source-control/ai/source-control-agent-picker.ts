@@ -1,17 +1,3 @@
-import type { AppState } from '@/store/types'
-import type { AgentLaunchPreferences } from '@/runtime/agent-launch-settings/host-agent-launch-preferences-resource'
-import type { ProspectiveWorkspace } from '@/lib/agent-session/launch/routing/agent-launch-route-input'
-import { readAgentLaunchChoice } from '@/lib/agent-session/launch/inventory/host-chat-program'
-import { resolveSourceControlActionRecipe } from '../../../../../shared/source-control/ai/source-control-ai-operation-policy'
-import type {
-  SourceControlActionId,
-  SourceControlActionRecipe
-} from '../../../../../shared/source-control/ai/recipes/source-control-ai-actions'
-import {
-  pickSourceControlLaunchAgent,
-  readSourceControlLaunchRecipeAgentId
-} from '../../../../../shared/source-control/ai/source-control-launch-agent-selection'
-import { isTuiAgentEnabled } from '../../../../../shared/agent-launch/catalog/tui-agent-selection'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import {
   getRepoExecutionHostId,
@@ -27,7 +13,6 @@ import type {
 import type { resolveAgentMenuSelection } from '@/lib/agent-session/launch/routing/agent-menu-selection'
 import type { AgentPickerEntry } from '../../../../../shared/agent-launch/picker/agent-launch-picker'
 import type { AgentLaunchSurface } from '@/lib/agent-session/launch/routing/agent-session-launch-plan'
-import { resolveSourceControlActionPreferredSurface } from '../../../../../shared/source-control/ai/recipes/source-control-action-launch-preferences'
 
 /** The workspace a Source Control agent picker lists rows for, and the host whose agents it reads. */
 export type SourceControlAgentRows = {
@@ -95,41 +80,4 @@ export function sourceControlAgentPickerSelection(
         model.detection.detectionFailed ||
         model.detection.needsServerUpdate)
   }
-}
-
-/** Button gates and execution use the same recipe and preserve strict saved Checks choices. */
-export function resolveChecksActionAgent(
-  state: AppState,
-  actionId: SourceControlActionId,
-  repoId: string | undefined,
-  workspace: ProspectiveWorkspace,
-  detected: readonly TuiAgent[] | null,
-  preferences?: AgentLaunchPreferences,
-  capturedRecipe?: SourceControlActionRecipe
-): TuiAgent | null {
-  const policy = preferences ?? state.settings
-  const repo = state.repos.find((entry) => entry.id === repoId)
-  const recipe =
-    capturedRecipe ?? resolveSourceControlActionRecipe({ settings: state.settings, repo, actionId })
-  const savedAgent = readSourceControlLaunchRecipeAgentId(recipe)
-  const usable = (agent: TuiAgent): boolean =>
-    isTuiAgentEnabled(agent, policy?.disabledTuiAgents) &&
-    (detected?.includes(agent) === true ||
-      readAgentLaunchChoice(
-        state,
-        agent,
-        workspace,
-        detected,
-        resolveSourceControlActionPreferredSurface(recipe, agent)
-      ).chatEligibility !== 'no')
-  if (savedAgent && actionId === 'fixChecks') {
-    return usable(savedAgent) ? savedAgent : null
-  }
-  return pickSourceControlLaunchAgent({
-    savedAgent,
-    defaultAgent: policy?.defaultTuiAgent,
-    detectedAgents: [...(detected ?? [])],
-    disabledAgents: policy?.disabledTuiAgents,
-    chosenOpensAsChat: usable
-  })
 }

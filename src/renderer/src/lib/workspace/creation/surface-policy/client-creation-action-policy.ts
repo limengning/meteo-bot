@@ -196,17 +196,6 @@ export function runtimeHostsPagesOnThisDesktop(
   })
 }
 
-export function assertClientCreationActionAvailable(
-  state: AppState,
-  worktreeId: string | null,
-  action: ClientCreationAction
-): void {
-  const availability = getClientCreationActionPolicy(state, worktreeId)[action]
-  if (availability.state !== 'enabled') {
-    throw new Error(availability.reason)
-  }
-}
-
 export function assertRuntimeManagedBrowserCreationAvailable(
   state: RuntimeBrowserHostingState,
   runtimeEnvironmentId: string

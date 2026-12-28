@@ -104,11 +104,6 @@ export type IssueInfo = {
   description?: string
 }
 
-export type GitHubViewer = {
-  login: string
-  email: string | null
-}
-
 export type GitHubAssignableUser = {
   login: string
   name: string | null
@@ -150,13 +145,4 @@ export type GitHubPRFile = {
   reviewCommentLineNumbers?: number[]
   /** GitHub's per-viewer review state. DISMISSED means new changes arrived after the file was viewed. */
   viewerViewedState?: GitHubPRFileViewedState
-}
-
-export type GitHubPRFileContents = {
-  original: string
-  modified: string
-  originalIsBinary: boolean
-  modifiedIsBinary: boolean
-  originalTooLarge?: boolean
-  modifiedTooLarge?: boolean
 }

@@ -461,22 +461,48 @@ function isSuppressedDiagnostic(diagnostic, root) {
   return files?.has(normalizedDiagnosticPath(root, diagnostic.filename)) ?? false
 }
 
+function chunkFilesByArgumentLength(files, fixedLength) {
+  const chunks = []
+  let chunk = []
+  let length = fixedLength
+  for (const file of files) {
+    const added = file.length + 3
+    if (chunk.length > 0 && length + added > MAX_PATH_ARGUMENT_CHARS) {
+      chunks.push(chunk)
+      chunk = []
+      length = fixedLength
+    }
+    chunk.push(file)
+    length += added
+  }
+  if (chunk.length > 0) {
+    chunks.push(chunk)
+  }
+  return chunks
+}
+
 function runOxlintScan(root, scan, files, cwd = root) {
   const { command, prefixArgs } = resolveOxlintInvocation(root)
-  const result = spawnSync(command, [...prefixArgs, ...scan.args, '--format', 'json', ...files], {
-    cwd,
-    encoding: 'utf8',
-    maxBuffer: 128 * 1024 * 1024,
-    windowsHide: true
-  })
-  if (result.error) {
-    throw result.error
+  const fixedArgs = [...prefixArgs, ...scan.args, '--format', 'json']
+  const fixedLength = fixedArgs.reduce((total, arg) => total + arg.length + 3, 0)
+  const diagnostics = []
+  for (const chunk of chunkFilesByArgumentLength(files, fixedLength)) {
+    const result = spawnSync(command, [...fixedArgs, ...chunk], {
+      cwd,
+      encoding: 'utf8',
+      maxBuffer: 128 * 1024 * 1024,
+      windowsHide: true
+    })
+    if (result.error) {
+      throw result.error
+    }
+    if (!result.stdout.trim()) {
+      process.stderr.write(result.stderr)
+      throw new Error(`${scan.label} failed before producing diagnostics.`)
+    }
+    diagnostics.push(...(parseOxlintOutput(result.stdout, scan.label).diagnostics ?? []))
   }
-  if (!result.stdout.trim()) {
-    process.stderr.write(result.stderr)
-    throw new Error(`${scan.label} failed before producing diagnostics.`)
-  }
-  return parseOxlintOutput(result.stdout, scan.label).diagnostics ?? []
+  return diagnostics
 }
 
 /** ast-grep matches as Oxlint-shaped diagnostics. */

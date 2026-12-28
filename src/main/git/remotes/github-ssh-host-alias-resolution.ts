@@ -1,4 +1,3 @@
-import type { GitHubRepositoryIdentity as GitHubOwnerRepo } from '../../../shared/github/repositories/repository-identity'
 import { commandExecFileAsync } from '../../git/command-runner/process-capture/command-exec-file'
 import { parseWslPath } from '../../wsl/filesystem/unc-path-access'
 import {
@@ -6,17 +5,6 @@ import {
   resolveWithSshG,
   type SshResolvedConfig
 } from '../../ssh/config/ssh-g-config-resolution'
-import {
-  gitHubSshConfigHostAlias,
-  parseGitHubOwnerRepo,
-  parseGitHubOwnerRepoWithResolvedSshHostname
-} from './github-remote-identity-parsing'
-
-/** `indeterminate` means SSH alias expansion failed and must remain retryable. */
-type GitHubOwnerRepoResolution =
-  | { kind: 'github'; ownerRepo: GitHubOwnerRepo }
-  | { kind: 'not-github'; cacheWithGitConfigSignature: boolean }
-  | { kind: 'indeterminate' }
 
 const SSH_HOSTNAME_CACHE_TTL_MS = 60_000
 const SSH_HOSTNAME_FAILURE_CACHE_TTL_MS = 5_000
@@ -126,27 +114,4 @@ export async function resolveSshConfigHostname(
       sshHostnameInFlight.delete(cacheKey)
     }
   }
-}
-
-/** Resolve github.com identity without rewriting the Git transport URL. */
-export async function classifyGitHubOwnerRepoFromRemoteUrl(
-  remoteUrl: string,
-  context: SshConfigResolutionContext = { repoPath: '' }
-): Promise<GitHubOwnerRepoResolution> {
-  const direct = parseGitHubOwnerRepo(remoteUrl)
-  if (direct) {
-    return { kind: 'github', ownerRepo: direct }
-  }
-  const aliasHost = gitHubSshConfigHostAlias(remoteUrl)
-  if (!aliasHost) {
-    return { kind: 'not-github', cacheWithGitConfigSignature: true }
-  }
-  const { hostname, resolved } = await resolveSshConfigHostname(aliasHost, context)
-  if (!resolved || !hostname) {
-    return { kind: 'indeterminate' }
-  }
-  const ownerRepo = parseGitHubOwnerRepoWithResolvedSshHostname(remoteUrl, hostname)
-  return ownerRepo
-    ? { kind: 'github', ownerRepo }
-    : { kind: 'not-github', cacheWithGitConfigSignature: false }
 }

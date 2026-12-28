@@ -4,22 +4,11 @@ import {
   type CommitMessageDraftContext
 } from '../../../shared/source-control/ai/generation/commit-message-generation'
 import {
-  buildPullRequestFieldsPrompt,
-  parseGeneratedPullRequestFields,
-  type GeneratedPullRequestFields,
-  type PullRequestDraftContext
-} from '../../../shared/source-control/ai/generation/pull-request-generation'
-import {
   buildBranchNamePrompt,
   sanitizeBranchSlug,
   type BranchNameWorkContext
 } from '../../../shared/source-control/ai/naming/branch-name-from-work'
-import {
-  cleanGeneratedCommitMessage,
-  stripPrefilledReasoningPreamble
-} from '../../../shared/source-control/ai/generation/commit-message-agent-output'
 import { STAGED_DIFF_BYTE_BUDGET } from '../../../shared/source-control/ai/generation/commit-message-prompt'
-import { isCustomAgentId } from '../../../shared/source-control/ai/generation/commit-message-agent-spec'
 import { planCommitMessageGeneration } from '../../../shared/source-control/ai/generation/commit-message-plan'
 import type { ResolvedSourceControlAiGenerationParams } from '../../../shared/source-control/ai/source-control-ai-operation-resolution'
 import { formatLinkedIssueTemplateValue } from '../../../shared/source-control/ai/recipes/source-control-ai-action-variables'
@@ -35,7 +24,6 @@ import type {
   CommitMessageGenerationTarget,
   GenerateBranchNameResult,
   GenerateCommitMessageResult,
-  GeneratePullRequestFieldsResult,
   SpawnSourceControlAgent
 } from '../source-control-text-generation-types'
 
@@ -135,75 +123,6 @@ export async function generateCommitMessage(input: {
       success: false,
       ...textGenerationFailure('commitMessageUnparseable')
     }
-  }
-}
-
-export async function generatePullRequestFields(input: {
-  context: PullRequestDraftContext
-  params: GenerateParams
-  target: CommitMessageGenerationTarget
-  spawnAgent: SpawnSourceControlAgent
-}): Promise<GeneratePullRequestFieldsResult<GeneratedPullRequestFields>> {
-  const { context, params } = input
-  const prompt = fitPromptToLocalCommandLine(params, input.target, (diffBudget) =>
-    params.commandInputTemplate !== undefined
-      ? renderSourceControlActionCommandTemplate(params.commandInputTemplate, {
-          basePrompt: buildPullRequestFieldsPrompt(context, '', diffBudget),
-          branch: context.branch ?? '(detached)',
-          baseBranch: context.base,
-          currentTitle: context.currentTitle,
-          currentBody: context.currentBody,
-          commitSummary: context.commitSummary,
-          changedFiles: context.changeSummary,
-          patch: context.patch,
-          linkedIssue: formatLinkedIssueTemplateValue(context.linkedIssue)
-        })
-      : buildPullRequestFieldsPrompt(context, params.customPrompt ?? '', diffBudget)
-  )
-  const result = await runGenerationRequest({
-    ...input,
-    prompt,
-    operation: 'pull-request-fields'
-  })
-  if (!result.success) {
-    return {
-      success: false,
-      error: result.error,
-      canceled: result.canceled,
-      branchChangedByPreparation: context.branchChangedByPreparation,
-      ...textGenerationFailureCodeFields(result)
-    }
-  }
-  try {
-    return {
-      success: true,
-      fields: parsePullRequestFieldsOutput(result.rawOutput, context, params.agentId),
-      agentLabel: result.agentLabel,
-      branchChangedByPreparation: context.branchChangedByPreparation
-    }
-  } catch {
-    return {
-      success: false,
-      ...textGenerationFailure('pullRequestDetailsUnparseable'),
-      branchChangedByPreparation: context.branchChangedByPreparation
-    }
-  }
-}
-
-// Valid JSON may quote a lone closing think tag; strip reasoning only after the original fails parsing.
-function parsePullRequestFieldsOutput(
-  raw: string,
-  context: PullRequestDraftContext,
-  agentId: GenerateParams['agentId']
-): GeneratedPullRequestFields {
-  try {
-    return parseGeneratedPullRequestFields(raw, context)
-  } catch (error) {
-    const answer = isCustomAgentId(agentId) ? stripPrefilledReasoningPreamble(raw) : raw
-    if (answer === raw) {
-      throw error
-    }
-    return parseGeneratedPullRequestFields(cleanGeneratedCommitMessage(answer), context)
   }
 }
 

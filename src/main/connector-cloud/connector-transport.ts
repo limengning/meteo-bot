@@ -1,9 +1,5 @@
 import type { z } from 'zod'
-import { CONNECT_ACCOUNT_CHANGED } from '../../shared/connectors/connector-cloud-contract'
-import { RemoteRuntimeClientError } from '../../shared/remote-runtime/remote-runtime-client-error'
-import type { RuntimeRequestGuard } from '../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import { mainSessionFetch } from '../network/main-session-fetch'
-import { getActiveOrcaSessionAccount } from '../orca-profiles/cloud-auth/active-team-capabilities'
 import { isBackgroundRefreshSuspended } from '../power/system-power-lifecycle'
 import {
   requestConnector,
@@ -53,31 +49,6 @@ export type ConnectorCallOptions = Pick<ConnectorRequest, 'method' | 'timeoutMs'
   beforeSend?: () => ConnectorFailure | undefined
   /** Proactive background poll/hello calls defer token renewal while the system is suspended. */
   background?: boolean
-}
-
-/** The connector's linked account and the live session must both authorize setup. */
-export function connectorSessionMatches(
-  expectedAccountId: string,
-  connectorAccount: string | null | undefined
-): boolean {
-  return (
-    connectorAccount === expectedAccountId && getActiveOrcaSessionAccount() === expectedAccountId
-  )
-}
-
-/** Check the desktop account when the transport is about to send the request. */
-export function guardPairedSlackSetupDispatch(
-  expectedAccountId: string,
-  readDesktopConnectorAccount: () => string | null
-): RuntimeRequestGuard {
-  return async () => () => {
-    if (!connectorSessionMatches(expectedAccountId, readDesktopConnectorAccount())) {
-      throw new RemoteRuntimeClientError(
-        CONNECT_ACCOUNT_CHANGED,
-        'The desktop AICloud account changed before Slack setup was sent.'
-      )
-    }
-  }
 }
 
 /** Calls to the connector with a connector token, the way the relay is reached with relay tokens. */

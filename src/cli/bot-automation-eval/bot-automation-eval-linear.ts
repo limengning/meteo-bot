@@ -228,29 +228,3 @@ export function searchLinear(
     }
   }
 }
-
-/** `orca linear issue`'s answer: the owner's own view of the issue. */
-export function ownerLinearIssue(input: string, run?: LinearRun) {
-  const issue = linearIssue(input, run)
-  if (!issue) {
-    return undefined
-  }
-  const team = teamOf(issue)
-  const assignee = memberOf(issue.assignee)
-  return {
-    id: issue.id,
-    identifier: issue.identifier,
-    title: issue.title,
-    description: issue.description,
-    url: `https://linear.app/eval/issue/${issue.identifier}`,
-    state: { ...stateOf(issue), color: '#888888' },
-    team: { id: team.id, name: team.name, key: team.key },
-    labels: issue.labels,
-    labelIds: [],
-    priority: issue.priority,
-    ...(issue.estimate === undefined ? {} : { estimate: issue.estimate }),
-    ...(assignee
-      ? { assignee: { id: assignee.id, name: assignee.name, displayName: assignee.displayName } }
-      : {})
-  }
-}

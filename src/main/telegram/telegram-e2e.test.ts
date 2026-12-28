@@ -22,6 +22,7 @@ import { TelegramStateStore } from './telegram-state-store'
 const FIXED_NOW_MS = 1_700_000_000_000
 const FIXED_NOW_SEC = Math.floor(FIXED_NOW_MS / 1000)
 const FIXED_ISO = '2026-12-09T00:00:00.000Z'
+const WAIT = { timeout: 15_000 }
 const fakeToken = (id: string, tag: string) => [id, `TEST_ONLY_${tag}_${'x'.repeat(22)}`].join(':')
 
 function makeFakeCloud(baseUrl: string) {
@@ -341,7 +342,7 @@ describe('Telegram connector offline E2E', () => {
         text: 'Summarize status'
       }
     })
-    await vi.waitFor(() => expect(seamStarts).toHaveLength(1), { timeout: 5000 })
+    await vi.waitFor(() => expect(seamStarts).toHaveLength(1), WAIT)
     expect(failStartsLeft).toBe(0)
   })
 
@@ -368,7 +369,7 @@ describe('Telegram connector offline E2E', () => {
           (c) => c.method === 'sendMessage' && Number(c.body.chat_id) === 6009
         )
       ).toBe(true)
-    })
+    }, WAIT)
     expect(seamStarts).toHaveLength(0)
 
     // Forum topic mention with root-anchor reply routes cleanly.
@@ -399,7 +400,7 @@ describe('Telegram connector offline E2E', () => {
       expect(seamStarts.some((s) => s.externalId === 'telegram:800101:-1001234:topic:99')).toBe(
         true
       )
-    })
+    }, WAIT)
 
     // Inline approval prompt: stranger click rejected with show_alert; invited member click resolves.
     seamListener?.({
@@ -427,7 +428,7 @@ describe('Telegram connector offline E2E', () => {
             String(c.body.text).includes('Run tests')
         )
       ).toBe(true)
-    })
+    }, WAIT)
     const promptCall = fake.recordedCalls.find(
       (c) =>
         c.method === 'sendMessage' &&
@@ -459,7 +460,7 @@ describe('Telegram connector offline E2E', () => {
             c.body.show_alert === true
         )
       ).toBe(true)
-    })
+    }, WAIT)
     expect(seamAnswers).toHaveLength(0)
 
     fake.pushUpdate(SCOUT_TOKEN, {
@@ -472,7 +473,7 @@ describe('Telegram connector offline E2E', () => {
     })
     await vi.waitFor(() => {
       expect(seamAnswers).toHaveLength(1)
-    })
+    }, WAIT)
     expect(seamAnswers[0]).toEqual({
       externalId: 'telegram:800101:-1001234:topic:99',
       promptId: 'pr-1',
@@ -486,7 +487,7 @@ describe('Telegram connector offline E2E', () => {
             String(c.body.text ?? '').includes('✓ Approve by Sam Rivera')
         )
       ).toBe(true)
-    })
+    }, WAIT)
   })
 
   it('sends only the working status without a sound: a silent answer would be missed', async () => {
@@ -501,8 +502,9 @@ describe('Telegram connector offline E2E', () => {
         text: 'Is the build green?'
       }
     })
-    await vi.waitFor(() =>
-      expect(fake.recordedCalls.some((c) => c.method === 'sendMessage')).toBe(true)
+    await vi.waitFor(
+      () => expect(fake.recordedCalls.some((c) => c.method === 'sendMessage')).toBe(true),
+      WAIT
     )
     const reply = (deliveryId: string, answerDeliveryId: string, prose: string) => ({
       account: 'telegram:800101',

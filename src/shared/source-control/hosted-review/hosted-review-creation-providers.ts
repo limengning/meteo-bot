@@ -1,5 +1,3 @@
-import type { HostedReviewProvider } from './hosted-review-contracts'
-
 export type HostedReviewCreationProvider =
   | 'github'
   | 'gitlab'
@@ -18,10 +16,4 @@ export function supportsHostedReviewCreation(
     provider === 'azure-devops' ||
     provider === 'gitea'
   )
-}
-
-export function resolveHostedReviewCreationProvider(
-  provider: HostedReviewProvider | null | undefined
-): HostedReviewCreationProvider {
-  return supportsHostedReviewCreation(provider) ? provider : 'github'
 }

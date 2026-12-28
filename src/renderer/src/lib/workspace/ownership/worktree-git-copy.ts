@@ -82,11 +82,6 @@ export function resolveWorktreeGitCopyNow(
   return resolveWorktreeGitCopy(useAppStore.getState(), worktreeId, hostId)
 }
 
-/** The selected copy's host, for a callback that must keep answering for it after a switch. */
-export function useWorktreeGitCopyHostId(worktreeId: string | null): ExecutionHostId | null {
-  return useAppStore((state) => (worktreeId ? worktreeGitCopyHostId(state, worktreeId) : null))
-}
-
 /**
  * The publish target of one copy. Ids repeat across hosts, so an id-keyed lookup could hand a Create
  * PR or refresh the other copy's remote and branch; with no host, only a lone copy answers.

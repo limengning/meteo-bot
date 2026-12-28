@@ -22,7 +22,6 @@ export const DesktopHttpFetchParamsSchema = lazyZodSchema(() =>
     })
     .strip()
 )
-export type DesktopHttpFetchParams = z.infer<typeof DesktopHttpFetchParamsSchema>
 
 // JSON crosses as text (always UTF-8); every other body is base64 so no bytes are lost.
 export const DesktopHttpFetchResultSchema = lazyZodSchema(() =>

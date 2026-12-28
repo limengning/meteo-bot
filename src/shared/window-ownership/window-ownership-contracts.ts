@@ -19,7 +19,6 @@ export {
   type OwnershipAgentLaunchPayload,
   type OwnershipAgentLaunchRequest,
   type OwnershipAgentLaunchResult,
-  type OwnershipWorkItemDirectLaunchPayload,
   type OwnershipWorktreeCreationComposerDraft,
   type OwnershipWorktreeCreationLaunchPayload,
   type OwnershipWorktreeCreationPreparePayload,

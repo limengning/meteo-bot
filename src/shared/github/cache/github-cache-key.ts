@@ -2,10 +2,8 @@ import type { GlobalSettings } from '../../settings/global-settings-types'
 import {
   LOCAL_EXECUTION_HOST_ID,
   normalizeExecutionHostId,
-  toSshExecutionHostId,
-  type ExecutionHostId
+  toSshExecutionHostId
 } from '../../execution-host/execution-host'
-import { taskSourceCacheScopeHostId } from '../../work-items/task-source-context'
 
 export type RuntimeFocusSettings =
   | Pick<GlobalSettings, 'activeRuntimeEnvironmentId'>
@@ -36,28 +34,6 @@ export function composeRepoCacheKey(
   suffix: string
 ): string {
   return scope ? `${scope}::${owner}::${suffix}` : `${owner}::${suffix}`
-}
-
-/** Which host's bucket `key` is when one of `owners` (repo id or path) owns it; null when none does. */
-export function repoCacheKeyHostId(key: string, owners: readonly string[]): ExecutionHostId | null {
-  if (owners.some((owner) => key.startsWith(`${owner}::`))) {
-    return LOCAL_EXECUTION_HOST_ID
-  }
-  // Why not the first `::`: a task-source scope with empty parts contains `::` itself.
-  for (const owner of owners) {
-    const marker = `::${owner}::`
-    for (let at = key.indexOf(marker); at !== -1; at = key.indexOf(marker, at + 1)) {
-      const scope = key.slice(0, at)
-      // Why the `::` check: a composed host id is encoded, so a candidate spanning `::` is owner + suffix.
-      const hostId =
-        (scope.includes('::') ? null : normalizeExecutionHostId(scope)) ??
-        taskSourceCacheScopeHostId(scope)
-      if (hostId) {
-        return hostId
-      }
-    }
-  }
-  return null
 }
 
 function getGitHubCacheHostScope(

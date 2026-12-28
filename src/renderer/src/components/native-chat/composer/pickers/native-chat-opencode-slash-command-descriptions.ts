@@ -34,7 +34,7 @@ export const OPENCODE_SLASH_COMMAND_DESCRIPTIONS: SlashCommandDescriptionCopy = 
     'Manage MCP servers in Terminal': () =>
       translate(
         'components.native-chat.slashCommandDescriptions.mcpsTerminal',
-        'Manage MCP servers in Terminal'
+        'Manage connectors in Terminal'
       )
   },
   connect: {

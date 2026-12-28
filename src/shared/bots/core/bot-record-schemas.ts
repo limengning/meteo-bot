@@ -307,8 +307,6 @@ export const BotSchema = lazyZodSchema(() =>
 export type BotAgent = (typeof BOT_AGENTS)[number]
 export type BotMember = z.infer<typeof BotMemberSchema>
 export type BotNotifications = z.infer<typeof BotNotificationsSchema>
-export type BotSlackApp = z.infer<typeof BotSlackAppSchema>
-export type BotLinear = z.infer<typeof BotLinearSchema>
 export type BotDiscordServer = z.infer<typeof BotDiscordServerSchema>
 export type BotLarkApp = z.infer<typeof BotLarkAppSchema>
 export type Bot = z.infer<typeof BotSchema>

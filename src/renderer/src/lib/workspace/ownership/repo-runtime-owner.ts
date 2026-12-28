@@ -1,8 +1,6 @@
 import {
   getRepoExecutionHostId,
-  getSettingsFocusedExecutionHostId,
-  parseExecutionHostId,
-  type ExecutionHostId
+  parseExecutionHostId
 } from '../../../../../shared/execution-host/execution-host'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import type { Repo } from '../../../../../shared/repository/repo-types'
@@ -23,21 +21,6 @@ function findRepoOwner(
 ): Pick<Repo, 'id' | 'connectionId' | 'executionHostId'> | null {
   const matchingRepos = state.repos?.filter((entry) => entry.id === repoId) ?? []
   return matchingRepos.length === 1 ? matchingRepos[0] : null
-}
-
-/** Resolve twins through caller host, else Active Server focus; this nonrefusable route must not fall to local IPC and this machine’s credentials. */
-function findTwinRepoOwner<T extends RepoOwnerRow>(
-  state: RepoRuntimeOwnerState<T>,
-  repoId: string,
-  hostId: ExecutionHostId | null | undefined
-): T | null {
-  const matchingRepos = state.repos?.filter((entry) => entry.id === repoId) ?? []
-  if (matchingRepos.length < 2) {
-    return matchingRepos[0] ?? null
-  }
-  const pickHostId = hostId ?? getSettingsFocusedExecutionHostId(state.settings)
-  const hostMatches = matchingRepos.filter((entry) => getRepoExecutionHostId(entry) === pickHostId)
-  return hostMatches.length === 1 ? hostMatches[0] : null
 }
 
 /** Whether two rows (hosts) publish this repo id, so no host-less caller may pick one. */
@@ -74,38 +57,4 @@ export function getRuntimeEnvironmentIdForRepo(
   return isTwinRepo(state, repoId)
     ? null
     : state.settings?.activeRuntimeEnvironmentId?.trim() || null
-}
-
-// Unstamped repos are local; focus would send mutations to a nonowner (#6957). Only twins without caller-host evidence use focus.
-export function getExplicitRuntimeOwnerEnvironmentId(
-  state: RepoRuntimeOwnerState,
-  repoId: string | null | undefined,
-  hostId?: ExecutionHostId | null
-): string | null {
-  return resolveRepoRuntimeOwner(state, repoId, hostId).environmentId
-}
-
-export function resolveRepoRuntimeOwner<T extends RepoOwnerRow>(
-  state: RepoRuntimeOwnerState<T>,
-  repoId: string | null | undefined,
-  hostId?: ExecutionHostId | null
-) {
-  const repo = repoId ? findTwinRepoOwner(state, repoId, hostId) : null
-  const hasExplicitOwner = Boolean(repo?.executionHostId?.trim() || repo?.connectionId?.trim())
-  const parsed =
-    repo && hasExplicitOwner ? parseExecutionHostId(getRepoExecutionHostId(repo)) : null
-  return { repo, environmentId: parsed?.kind === 'runtime' ? parsed.environmentId : null }
-}
-
-// Inherit repo runtime only for a unique ID; cross-host duplicates fail closed to the source’s own host (#7623).
-export function getHostlessSourceRepoOwnerEnvironmentId(
-  repos: RepoRuntimeOwnerState['repos'],
-  repoId: string | null | undefined
-): string | null {
-  const matches = repoId ? (repos?.filter((entry) => entry.id === repoId) ?? []) : []
-  if (matches.length !== 1) {
-    return null
-  }
-  const parsed = parseExecutionHostId(getRepoExecutionHostId(matches[0]))
-  return parsed?.kind === 'runtime' ? parsed.environmentId : null
 }

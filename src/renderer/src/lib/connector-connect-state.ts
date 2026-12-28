@@ -45,11 +45,7 @@ import {
   tripOf
 } from './connector-connect-store'
 
-export {
-  hasConnectorResume,
-  useConnectorConnect,
-  type ConnectorConnectView
-} from './connector-connect-store'
+export { useConnectorConnect, type ConnectorConnectView } from './connector-connect-store'
 
 const FAILED = { ok: false, error: CONNECTOR_DESKTOP_ERRORS.failed } as const
 

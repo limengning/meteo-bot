@@ -8,7 +8,6 @@ import {
 import { getRemoteFileTarget } from './repo-remote-file-target'
 import {
   DEFAULT_BASE_REF_PROBE_TIMEOUT_MS,
-  getDefaultBaseRefAsync,
   gitExecOptions,
   type LocalGitExecOptions
 } from '../refs/resolution/repo-default-base-ref'
@@ -102,62 +101,6 @@ export async function getRemoteCount(
   } catch (err) {
     console.warn('[getRemoteCount] git remote failed', { path, err })
     return 0
-  }
-}
-
-export async function getDefaultRemote(
-  path: string,
-  options: LocalGitExecOptions = {},
-  knownRemoteNames?: readonly string[]
-): Promise<string> {
-  const defaultRef = await getDefaultBaseRefAsync(path, options)
-  const defaultBranch = defaultRef
-    ? defaultRef.includes('/')
-      ? defaultRef.split('/').slice(1).join('/')
-      : defaultRef
-    : null
-
-  if (defaultBranch) {
-    try {
-      const { stdout } = await withRepositoryGitCause(
-        path,
-        options,
-        { family: 'refs', reason: 'remote-probe', cache: 'uncached' },
-        () =>
-          gitExecFileAsync(
-            ['config', '--get', `branch.${defaultBranch}.remote`],
-            gitExecOptions(path, options)
-          )
-      )
-      const value = stdout.trim()
-      if (value) {
-        return value
-      }
-    } catch {}
-  }
-
-  try {
-    let remotes = knownRemoteNames
-    if (remotes === undefined) {
-      remotes = await snapshotRemoteNames(path, options)
-    }
-    if (remotes.includes('origin')) {
-      return 'origin'
-    }
-    if (remotes.length === 1) {
-      return remotes[0]
-    }
-    if (remotes.length === 0) {
-      throw new Error('Repo has no configured git remotes.')
-    }
-    throw new Error(
-      `Repo has multiple remotes (${remotes.join(', ')}) and no default is configured. Set branch.<default>.remote.`
-    )
-  } catch (error) {
-    if (error instanceof Error) {
-      throw error
-    }
-    throw new Error('Failed to resolve default remote for repo.')
   }
 }
 

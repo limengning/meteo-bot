@@ -6,12 +6,6 @@ export type CloudAnswerResult<T> =
   | { ok: true; value: T }
   | { ok: false; error: string; detail?: string }
 
-/** Either an error code, a failed cloud call result, or a failed setup step. */
-export type CloudErrorSource =
-  | string
-  | { readonly error: string; readonly detail?: string }
-  | { readonly code: string; readonly detail?: string }
-
 // Same cap and token redaction as the cloud; control and bidi chars become spaces.
 const MAX_REFUSAL_DETAIL = 500
 const TOKEN_PATTERN = /\b(?:xox[a-z]|xapp|xwfp)[a-z0-9.]*-[A-Za-z0-9_-]+/gi
@@ -29,18 +23,6 @@ export function sanitizeCloudRefusalDetail(detail: string | undefined): string |
     .slice(0, MAX_REFUSAL_DETAIL)
     .trim()
   return clean || undefined
-}
-
-/** Unpacks an error code and sanitized refusal reason from a code, failed result, or failed step. */
-export function cloudErrorParts(
-  source: CloudErrorSource,
-  detail?: string
-): { code: string; detail?: string } {
-  if (typeof source === 'string') {
-    return { code: source, detail: sanitizeCloudRefusalDetail(detail) }
-  }
-  const code = 'error' in source ? source.error : source.code
-  return { code, detail: sanitizeCloudRefusalDetail(source.detail ?? detail) }
 }
 
 // Codes whose own desktop/mobile copy already explains the failure, so any server message is ignored.

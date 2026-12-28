@@ -39,7 +39,6 @@ import type { TabPinOptions } from '@/store/slices/tabs/tabs-slice-contract'
 import { appStoreActions } from '@/store/actions'
 
 const isWindows = navigator.userAgent.includes('Windows')
-export const isMacOs = navigator.userAgent.includes('Mac')
 type AppStoreState = ReturnType<typeof useAppStore.getState>
 const EMPTY_UNIFIED_TABS: readonly Tab[] = []
 const EMPTY_PROJECTS: AppStoreState['projects'] = []

@@ -212,6 +212,13 @@ export const ProjectGroupImportNested = lazyZodSchema(() =>
   ])
 )
 
+/** `repo.issueCommandRead`: `wakeWslDistro` marks a launch, which may start a stopped WSL distro; older hosts drop it. */
+export const RepoIssueCommandRead = lazyZodSchema(() =>
+  RepoSelector.extend({
+    wakeWslDistro: OptionalBoolean
+  })
+)
+
 /** `wakeWslDistro`: the user saving their own edit, which may start a stopped WSL distro; older hosts drop it. */
 export const RepoIssueCommandWrite = lazyZodSchema(() =>
   RepoSelector.extend({

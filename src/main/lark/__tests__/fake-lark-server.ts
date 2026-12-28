@@ -17,6 +17,8 @@ import { decodePbbp2Frame, encodePbbp2Frame, type Pbbp2Frame } from '../lark-pbb
 
 export type { FakeLarkAppConfig } from './fake-lark-http'
 
+const DEFAULT_WAIT_TIMEOUT_MS = 15_000
+
 export class FakeLarkServer {
   private readonly server: Server
   private readonly wss: WebSocketServer
@@ -115,7 +117,7 @@ export class FakeLarkServer {
     await new Promise<void>((r) => this.server.close(() => r()))
   }
 
-  waitForClient(appId: string, timeoutMs = 5_000): Promise<void> {
+  waitForClient(appId: string, timeoutMs = DEFAULT_WAIT_TIMEOUT_MS): Promise<void> {
     const existing = this.socketsByApp.get(appId)
     if (existing && existing.readyState === existing.OPEN) {
       return Promise.resolve()
@@ -230,7 +232,7 @@ export class FakeLarkServer {
       const timer = setTimeout(() => {
         this.pendingAcks.delete(messageId)
         reject(new Error(`Timed out waiting for ACK of ${eventType} (${messageId})`))
-      }, options.timeoutMs ?? 5_000)
+      }, options.timeoutMs ?? DEFAULT_WAIT_TIMEOUT_MS)
       timer.unref?.()
       this.pendingAcks.set(messageId, {
         sentAt: Date.now(),

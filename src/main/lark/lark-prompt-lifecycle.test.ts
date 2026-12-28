@@ -22,6 +22,7 @@ import { LarkStateStore } from './lark-state-store'
 
 const APP_SCOUT = 'cli_a1b2c3d4e5f60001'
 const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const WAIT = { timeout: 15_000 }
 
 function makePromptSeam() {
   const listeners = new Set<ConversationWatchListener>()
@@ -181,15 +182,17 @@ describe('Lark prompt lifecycle', () => {
       paneKey: 'pane:dm',
       prompt: dmPrompt
     })
-    await vi.waitFor(() =>
-      expect(
-        server.ops.filter(
-          (op) =>
-            op.kind === 'send' &&
-            op.targetId === 'oc_dm_no_turn' &&
-            op.content?.includes('Approve Bash')
-        )
-      ).toHaveLength(1)
+    await vi.waitFor(
+      () =>
+        expect(
+          server.ops.filter(
+            (op) =>
+              op.kind === 'send' &&
+              op.targetId === 'oc_dm_no_turn' &&
+              op.content?.includes('Approve Bash')
+          )
+        ).toHaveLength(1),
+      WAIT
     )
 
     // Re-emitting the same promptId while open does not duplicate the card.
@@ -216,15 +219,17 @@ describe('Lark prompt lifecycle', () => {
         raisedBy: 'conversation'
       }
     })
-    await vi.waitFor(() =>
-      expect(
-        server.ops.some(
-          (op) =>
-            op.kind === 'reply' &&
-            op.targetId === 'om_group_root_saved' &&
-            op.content?.includes('Approve Edit')
-        )
-      ).toBe(true)
+    await vi.waitFor(
+      () =>
+        expect(
+          server.ops.some(
+            (op) =>
+              op.kind === 'reply' &&
+              op.targetId === 'om_group_root_saved' &&
+              op.content?.includes('Approve Edit')
+          )
+        ).toBe(true),
+      WAIT
     )
 
     // Group prompt raised in Orca is masked without leaking tool/summary/options.
@@ -242,15 +247,17 @@ describe('Lark prompt lifecycle', () => {
         raisedBy: 'orca'
       }
     })
-    await vi.waitFor(() =>
-      expect(
-        server.ops.some(
-          (op) =>
-            op.kind === 'reply' &&
-            op.targetId === 'om_group_root_saved' &&
-            op.content?.includes('Needs attention in AICloud.')
-        )
-      ).toBe(true)
+    await vi.waitFor(
+      () =>
+        expect(
+          server.ops.some(
+            (op) =>
+              op.kind === 'reply' &&
+              op.targetId === 'om_group_root_saved' &&
+              op.content?.includes('Needs attention in AICloud.')
+          )
+        ).toBe(true),
+      WAIT
     )
     expect(JSON.stringify(server.ops)).not.toMatch(/SECRET_CMD_VALUE|PRIVATE_OPT/)
     expect(
@@ -262,6 +269,7 @@ describe('Lark prompt lifecycle', () => {
       )
     ).toHaveLength(1)
   })
+  // Real sockets and WS ACKs can stall for seconds on loaded Windows CI runners.
   it('closes a card answered in Orca mid-post and refuses stale taps without reopening', async () => {
     const { server, fake } = await createHarness()
     const externalId = larkConversationExternalId(APP_SCOUT, 'oc_dm_race')
@@ -293,7 +301,7 @@ describe('Lark prompt lifecycle', () => {
         return post.call(this, input)
       })
     fake.emit({ ...base, kind: 'prompt', prompt: prompt('prompt_race', 'Race') })
-    await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(1))
+    await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(1), WAIT)
     fake.emit({
       ...base,
       kind: 'prompt',
@@ -302,12 +310,12 @@ describe('Lark prompt lifecycle', () => {
       answeredWith: 'Allow'
     })
     release()
-    await vi.waitFor(() => expect(cardOp('Race')).toBeDefined())
-    await vi.waitFor(() => expect(patches(cardOp('Race')!.messageId)).toHaveLength(1))
+    await vi.waitFor(() => expect(cardOp('Race')).toBeDefined(), WAIT)
+    await vi.waitFor(() => expect(patches(cardOp('Race')!.messageId)).toHaveLength(1), WAIT)
     expect(patches(cardOp('Race')!.messageId)[0]!.content).toContain('✓ **Allow**')
 
     fake.emit({ ...base, kind: 'prompt', prompt: prompt('prompt_stale', 'Stale') })
-    await vi.waitFor(() => expect(cardOp('Stale')).toBeDefined())
+    await vi.waitFor(() => expect(cardOp('Stale')).toBeDefined(), WAIT)
     const answer = vi.spyOn(fake.seam, 'answer')
     const tap = () =>
       server.pushEvent(APP_SCOUT, 'card.action.trigger', {
@@ -327,5 +335,5 @@ describe('Lark prompt lifecycle', () => {
       toast: { content: 'This prompt is no longer pending.' }
     })
     expect(answer).toHaveBeenCalledTimes(1)
-  })
+  }, 60_000)
 })

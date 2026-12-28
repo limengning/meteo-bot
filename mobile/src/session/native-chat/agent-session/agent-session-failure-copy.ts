@@ -195,7 +195,7 @@ export function mobileAgentSessionFailureSay(t: Translate): AgentSessionFailureS
       sessionReplacedForMcpServers: () =>
         t(
           'session.failure.sessionReplacedForMcpServers',
-          "This chat's saved conversation may have an outdated MCP server setup, so it continues in a new conversation with its earlier messages."
+          "This chat's saved conversation may have an outdated connector setup, so it continues in a new conversation with its earlier messages."
         ),
       sessionRestoredWithHistory: (values) =>
         t(

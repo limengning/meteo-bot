@@ -94,22 +94,6 @@ function cloudEventNames(rules: readonly EventRule[]): string {
   return names.join(' and ')
 }
 
-/** `trigger-options`' line for a bot whose host isn't signed in to Orca Cloud. */
-export function signedOutTriggerOptionsNote(bot: BotConnectors): string {
-  return withServerSignInSteps(
-    [
-      `${hostNotSignedIn(bot.signInServer)}, and webhook events reach ${bot.name} through AICloud: before saving one, run \`orca bot connectors --offer webhook\` so your owner sees a Sign in line in this chat, and save it once they say they're signed in.`,
-      // An older host doesn't say whether it is a headless server: keep its terminal sign-in in view.
-      unknownHostSignInHint(bot.signInServer)
-    ]
-      .filter(Boolean)
-      .join(' '),
-    bot.signInServer,
-    bot.name,
-    'bot'
-  )
-}
-
 /** Why these rules can't start this bot and what can instead; null when every rule can. */
 export function botEventTriggerRefusal(
   bot: BotConnectors,

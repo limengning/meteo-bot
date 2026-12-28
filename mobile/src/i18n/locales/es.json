@@ -67,7 +67,7 @@
       "invalidSnapshot": "Instantánea de cuentas del host no válida",
       "loadingAccounts": "Cargando cuentas…",
       "manageAccountsHint": "Añade cuentas o vuelve a autenticarlas desde Ajustes → Cuentas en el escritorio.",
-      "mcpWindow": "MCP",
+      "mcpWindow": "conector",
       "otherAgents": "Otros agentes",
       "refreshAccounts": "Actualizar cuentas",
       "sessionWindow": "5h",

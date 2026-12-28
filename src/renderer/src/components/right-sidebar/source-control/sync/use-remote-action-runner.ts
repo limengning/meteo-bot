@@ -310,5 +310,3 @@ export function useSourceControlRemoteActionRunner({
 
   return { runRemoteAction }
 }
-
-export type SourceControlRemoteActionRunner = ReturnType<typeof useSourceControlRemoteActionRunner>

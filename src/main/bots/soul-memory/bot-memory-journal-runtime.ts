@@ -165,20 +165,24 @@ export async function readClosedSince<
 export function journaledItemsNotice(
   runtime: {
     bots: { list: () => readonly Bot[]; memory: Pick<BotMemoryRecord, 'after'> }
-    botItems: Pick<BotItemsHost, 'store' | 'views'>
+    botItems: Pick<BotItemsHost, 'store' | 'existingStore' | 'views'>
   },
   notify: (scope: BotChangeScope) => void
 ): ((scope: BotChangeScope) => void) & { catchUp: () => void } {
   const journal = createBotMemoryJournal({
     bots: () => runtime.bots.list(),
-    closedItems: (botId, since, written) =>
-      readClosedSince(
-        (query) => runtime.botItems.store().list({ botId, ...query }),
-        (records) => runtime.botItems.views(records),
-        (items) => runtime.botItems.store().closes(items),
-        since,
-        written
-      ),
+    closedItems: async (botId, since, written) => {
+      const store = await runtime.botItems.existingStore()
+      return store
+        ? readClosedSince(
+            (query) => store.list({ botId, ...query }),
+            (records) => runtime.botItems.views(records),
+            (items) => store.closes(items),
+            since,
+            written
+          )
+        : []
+    },
     folder: (bot) => botHomeFolder(bot),
     serialize: (botId, step) =>
       runtime.bots.memory.after(botId, async () => {

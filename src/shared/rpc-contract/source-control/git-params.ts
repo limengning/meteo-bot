@@ -99,19 +99,6 @@ export const GitDiscoverCommitMessageModels = lazyZodSchema(() =>
   })
 )
 
-export const GitGeneratePullRequestFields = lazyZodSchema(() =>
-  GitGenerateCommitMessage.extend({
-    base: z.string().min(1, 'Missing base branch'),
-    title: z.string(),
-    body: z.string(),
-    draft: z.boolean(),
-    provider: z
-      .enum(['github', 'gitlab', 'bitbucket', 'azure-devops', 'gitea', 'unsupported'])
-      .optional(),
-    useTemplate: z.boolean().optional()
-  })
-)
-
 export const GitBulkPaths = lazyZodSchema(() =>
   WorktreeSelector.extend({
     filePaths: z.array(z.string().min(1, 'Missing file path'))

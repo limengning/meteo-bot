@@ -1,11 +1,5 @@
-/** GitLab-specific types re-export through ./types for import compatibility. */
-import type { ClassifiedError } from '../errors/classified-error'
 import type { ExecutionHostId } from '../execution-host/execution-host'
-import type {
-  CheckStatus,
-  PRConflictSummary,
-  ProviderCheckSummary
-} from '../github/pull-requests/pull-request-types'
+import type { CheckStatus, ProviderCheckSummary } from '../github/pull-requests/pull-request-types'
 import type { HostedReviewDecision } from '../worktree/review-state-contracts'
 
 // Why: flat owner/repo is inadequate — projects nest (`group/subgroup/project`) and self-hosted hosts must travel with the path for URL/glab targeting.
@@ -15,33 +9,8 @@ export type GitLabProjectRef = { host: string; path: string; subfolder?: string 
 // Retain GitLab-native opened state rather than ambiguously mapping to GitHub open.
 
 export type MRState = 'opened' | 'closed' | 'merged' | 'locked' | 'draft'
-export type GitLabIssueState = 'opened' | 'closed'
 // Why: glab has no structured `mergeable`; we project `detailed_merge_status`/`has_conflicts` onto GitHub's three-value shape.
 export type MRMergeableState = 'MERGEABLE' | 'CONFLICTING' | 'UNKNOWN'
-
-export type MRInfo = {
-  number: number
-  title: string
-  state: MRState
-  url: string
-  pipelineStatus: CheckStatus
-  updatedAt: string
-  mergeable: MRMergeableState
-  /** GitLab `detailed_merge_status` (or a short alias) for UI that needs more than MERGEABLE/CONFLICTING/UNKNOWN. */
-  mergeStateStatus?: string | null
-  /** Full markdown description. Optional — list endpoints omit it; populated on single-MR fetch (`getMR`). */
-  description?: string
-  /** Author username (GitLab `username`). Optional for the same reason. */
-  author?: string | null
-  authorAvatarUrl?: string | null
-  /** GitLab MR head SHA — pipeline status is keyed off the head commit. */
-  headSha?: string
-  /** Target branch name for review-created worktree compare-base repair. */
-  baseRefName?: string
-  conflictSummary?: PRConflictSummary
-  /** Project the merge request was read from. */
-  projectRef?: GitLabProjectRef
-}
 
 // Why: GitLab emoji awards are open-ended, so we carry the raw award name and let the renderer decide.
 export type GitLabReaction = {
@@ -75,62 +44,7 @@ export type MRComment = {
   viewerDidAuthor?: boolean
 }
 
-export type GitLabCommentResult = { ok: true; comment: MRComment } | { ok: false; error: string }
-export type GitLabDiscussionResolveResult = { ok: true } | { ok: false; error: string }
-
-/** `autoMerge`: GitLab will merge once the pipeline passes; the merge request is still open. */
-export type GitLabMergeMRResult = { ok: true; autoMerge?: true } | { ok: false; error: string }
-
 export type GitLabJobTraceResult = { ok: true; trace: string } | { ok: false; error: string }
-
-export type GitLabRetryJobResult =
-  | { ok: true; job?: GitLabPipelineJob }
-  | { ok: false; error: string }
-
-export type GitLabIssueInfo = {
-  number: number
-  title: string
-  state: GitLabIssueState
-  url: string
-  labels: string[]
-  /** ISO 8601 timestamp. Optional — single-issue fetches may omit it. */
-  updatedAt?: string
-  /** Full markdown description. Optional — list endpoints omit it; populated on single-issue fetch (`getIssue`). */
-  description?: string
-  /** Author username — populated on single-issue fetch. */
-  author?: string | null
-  authorAvatarUrl?: string | null
-}
-
-export type GitLabViewer = {
-  username: string
-  email: string | null
-}
-
-export type GitLabAuthDiagnostic = {
-  glabAvailable: boolean
-  authenticated: boolean
-  hosts: string[]
-  activeHost: string | null
-  envTokenInProcess: 'GITLAB_TOKEN' | 'GLAB_TOKEN' | null
-  error: string | null
-}
-
-export type GitLabRateLimitBucket = {
-  limit: number
-  remaining: number
-  resetAt: number | null
-}
-
-export type GitLabRateLimitSnapshot = {
-  rest: GitLabRateLimitBucket | null
-  host: string | null
-  fetchedAt: number
-}
-
-export type GetGitLabRateLimitResult =
-  | { ok: true; snapshot: GitLabRateLimitSnapshot }
-  | { ok: false; error: string }
 
 export type GitLabAssignableUser = {
   id?: number
@@ -153,10 +67,6 @@ export type GitLabMRApprovalState = {
   approvedBy: GitLabAssignableUser[]
   rules: GitLabMRApprovalRule[]
 }
-
-export type GitLabMRReviewersUpdateResult =
-  | { ok: true; reviewers: GitLabAssignableUser[] }
-  | { ok: false; error: string }
 
 export type GitLabWorkItem = {
   id: string
@@ -197,44 +107,10 @@ export type GitLabMRFile = {
   diff?: string
 }
 
-export type GitLabMRInlineCommentInput = {
-  body: string
-  path: string
-  oldPath?: string
-  line: number
-  oldLine?: number
-  baseSha: string
-  startSha: string
-  headSha: string
-}
-
 // Reserve pinned alongside recents, matching GitHub settings without another migration for a future picker.
 export type GitLabProjectSettings = {
   pinned: { host: string; path: string }[]
   recent: { host: string; path: string; lastOpenedAt: string }[]
-}
-
-// Why: only the four Todo target types Orca renders meaningfully; others (e.g. DesignManagement::Design) fall back to a generic "open URL".
-export type GitLabTodoTargetType = 'MergeRequest' | 'Issue' | 'Commit' | 'Note'
-
-export type GitLabTodo = {
-  id: number
-  /** Free-form GitLab action name, e.g. 'assigned', 'mentioned', 'build_failed', 'review_requested'. */
-  actionName: string
-  targetType: GitLabTodoTargetType | (string & {})
-  /** iid for MR/Issue targets; absent for Commit/Note targets where the identifier is a SHA or note ID. */
-  targetIid: number | null
-  targetTitle: string
-  targetUrl: string
-  /** Project path (`group/subgroup/project`). Empty for targets that aren't project-scoped. */
-  projectPath: string
-  /** Empty when the todo was system-generated (e.g. build_failed). */
-  authorUsername: string
-  authorAvatarUrl: string
-  /** ISO timestamp from GitLab. */
-  updatedAt: string
-  /** v1 only fetches 'pending'; 'done' is on the type for future filter support. */
-  state: 'pending' | 'done'
 }
 
 // Why: per-job pipeline status for the dialog's Pipeline tab. Mirrors PRCheckDetail so the rendering component is reusable.
@@ -293,17 +169,6 @@ export type GitLabWorkItemDetails = {
   assignees?: string[]
 }
 
-export type GitLabIssueUpdate = {
-  state?: 'opened' | 'closed'
-  title?: string
-  /** Body edits use the REST issue endpoint (not `glab issue update`) so mobile can save the markdown description. */
-  body?: string
-  addLabels?: string[]
-  removeLabels?: string[]
-  addAssignees?: string[]
-  removeAssignees?: string[]
-}
-
 export type GitLabMRUpdate = {
   title?: string
   body?: string
@@ -311,21 +176,3 @@ export type GitLabMRUpdate = {
   removeLabels?: string[]
   readyForReview?: true
 }
-
-// Why: GitLab-native MR list filter replacing GitHub's search-DSL; 'all' maps to no state filter.
-export type MRListState = 'opened' | 'merged' | 'closed' | 'all'
-
-/** Narrows an MR list to the signed-in user's part in each MR; absent means everyone's. */
-export type GitLabMRInvolvement = 'authored' | 'reviewing'
-
-// Why: totalCount / totalPages come from X-Total / X-Total-Pages headers via `glab api -i`.
-export type GitLabPagedResult<T> = {
-  items: T[]
-  page: number
-  perPage: number
-  totalCount: number
-  totalPages: number
-  error?: ClassifiedError
-}
-
-export type ListMergeRequestsResult = GitLabPagedResult<GitLabWorkItem>

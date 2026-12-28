@@ -81,12 +81,6 @@ function syncOutfitOnlineListener(): void {
   }
 }
 
-/** A real step: one-off reads that failed may fetch again. */
-export function allowOutfitReadsAgain(): void {
-  for (const clear of onceFailures) {
-    clear()
-  }
-}
 const FIRST_RETRY_MS = 250
 
 async function fetchJson<T>(url: string): Promise<T> {

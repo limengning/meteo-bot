@@ -1,7 +1,6 @@
 import type { PendingWorkspaceEmojiShortcodes } from '@/lib/workspace/display/pending-workspace-emoji-shortcodes'
 import type React from 'react'
 import type { useAppStore } from '@/store'
-import type { parseGitHubIssueOrPRLink } from '../../../../../shared/github/repositories/links'
 import type { GitLabWorkItem } from '../../../../../shared/gitlab/gitlab-types'
 import type { JiraIssue, JiraSite } from '../../../../../shared/jira/jira-types'
 import type { TaskSourceContext } from '../../../../../shared/work-items/task-source-context'
@@ -60,51 +59,5 @@ export type RowEntry =
   | SmartWorkspaceSourceRow
   | { kind: 'jira-account'; value: string; site: JiraSite }
 
-export type RepoBackedSearchTarget = {
-  repo: RepoOption
-  githubSourceContext: TaskSourceContext | null
-  gitlabSourceContext: TaskSourceContext | null
-}
-
-export type CrossRepoPrompt = {
-  link: NonNullable<ReturnType<typeof parseGitHubIssueOrPRLink>>
-  matchingRepo: RepoOption | null
-}
-
-export type RepoSlugTarget = {
-  repo: RepoOption
-  sourceContext: TaskSourceContext | null | undefined
-}
-
-export const EMPTY_REPO_SEARCH_REPOS: readonly RepoOption[] = []
 export const SEARCH_DEBOUNCE_MS = 200
 export const RESULT_LIMIT = 12
-
-export type WorkItemSourceSearchProps = Pick<
-  SmartWorkspaceNameFieldProps,
-  | 'repos'
-  | 'selectedRepo'
-  | 'repoId'
-  | 'value'
-  | 'disabled'
-  | 'textOnly'
-  | 'branchesEnabled'
-  | 'repoBackedSourcesDisabled'
-  | 'repoBackedSearchRepos'
-  | 'crossRepoSwitchTarget'
-  | 'gitlabSourceContext'
-  | 'jiraSourceContext'
-> & {
-  sourceSelected?: boolean
-  gitlabEnabled?: boolean
-  typedTextEnabled?: boolean
-}
-export type NormalizedWorkItemSourceSearchProps = WorkItemSourceSearchProps & {
-  disabled: boolean
-  textOnly: boolean
-  branchesEnabled: boolean
-  repoBackedSourcesDisabled: boolean
-  repoBackedSearchRepos: readonly RepoOption[]
-  crossRepoSwitchTarget: 'project' | 'task-source'
-  jiraSourceContext: TaskSourceContext | null
-}

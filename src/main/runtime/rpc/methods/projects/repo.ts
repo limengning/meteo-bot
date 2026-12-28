@@ -24,6 +24,8 @@ import {
   RepoCloneTarget,
   RepoHooksCheck,
   RepoHooksRead,
+  RepoIssueCommandRead,
+  RepoIssueCommandWrite,
   RepoList,
   RepoPath,
   RepoReorder,
@@ -277,5 +279,23 @@ export const REPO_METHODS = [
     callers: { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
     params: RepoSelector,
     handler: async (params, { runtime }) => runtime.inspectRepoSetupScriptImports(params.repo)
+  }),
+  defineMethod({
+    name: 'repo.issueCommandRead',
+    ...notShared('workspace'),
+    callers: { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
+    params: RepoIssueCommandRead,
+    handler: async (params, { runtime }) =>
+      runtime.readRepoIssueCommand(params.repo, { wakeWslDistro: params.wakeWslDistro })
+  }),
+  defineMethod({
+    name: 'repo.issueCommandWrite',
+    ...notShared('workspace'),
+    callers: { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
+    params: RepoIssueCommandWrite,
+    handler: async (params, { runtime }) =>
+      runtime.writeRepoIssueCommand(params.repo, params.content, {
+        wakeWslDistro: params.wakeWslDistro
+      })
   })
 ]

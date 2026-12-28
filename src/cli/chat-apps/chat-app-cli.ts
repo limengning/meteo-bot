@@ -19,7 +19,6 @@ import { coreChatActionArgs, readMessageText, type CoreNonAttachVerb } from './c
 import {
   formatCoreActionResult,
   formatSaved,
-  refViewLine,
   type ActionResult,
   type RefView
 } from './chat-app-format'
@@ -28,7 +27,6 @@ export {
   coreChatActionArgs,
   formatCoreActionResult,
   readMessageText,
-  refViewLine,
   type ActionResult,
   type RefView
 }

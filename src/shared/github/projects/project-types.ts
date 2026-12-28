@@ -2,10 +2,6 @@
 
 export type GitHubProjectViewLayout = 'TABLE_LAYOUT' | 'BOARD_LAYOUT' | 'ROADMAP_LAYOUT'
 
-/** One layout allowlist serves host/tab/picker gates; unchecked raw.layout must reject unknown future values consistently. */
-export function isRenderableProjectViewLayout(layout: string): boolean {
-  return layout === 'TABLE_LAYOUT' || layout === 'BOARD_LAYOUT' || layout === 'ROADMAP_LAYOUT'
-}
 export type GitHubProjectOwnerType = 'organization' | 'user'
 
 // Unknown data types render empty, never throw; string & {} preserves unknown wire values while retaining known discriminants.
@@ -196,24 +192,6 @@ export type GitHubProjectTable = {
   parentFieldDropped: boolean
 }
 
-export type GitHubProjectSummary = {
-  id: string
-  host?: string
-  owner: string
-  ownerType: GitHubProjectOwnerType
-  number: number
-  title: string
-  url: string
-  source: 'viewer' | `org:${string}`
-}
-
-export type GitHubProjectViewSummary = {
-  id: string
-  number: number
-  name: string
-  layout: GitHubProjectViewLayout
-}
-
 export type GitHubProjectSettings = {
   pinned: { owner: string; ownerType: GitHubProjectOwnerType; number: number; host?: string }[]
   recent: {
@@ -231,11 +209,3 @@ export type GitHubProjectSettings = {
     host?: string
   } | null
 }
-
-export type GitHubProjectFieldMutationValue =
-  | { kind: 'single-select'; optionId: string }
-  | { kind: 'iteration'; iterationId: string }
-  | { kind: 'text'; text: string }
-  | { kind: 'number'; number: number }
-  /** YYYY-MM-DD. */
-  | { kind: 'date'; date: string }

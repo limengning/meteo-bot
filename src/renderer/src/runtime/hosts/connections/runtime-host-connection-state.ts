@@ -1,6 +1,4 @@
 import type { RuntimeHostStatusSnapshot } from '../../../../../shared/remote-runtime/host-status/runtime-host-status'
-import { REMOTE_RUNTIME_CONNECT_FAILURE_PHRASE } from '../../../../../shared/remote-runtime/remote-runtime-connect-bound'
-import { RuntimeRpcCallError } from '../../rpc/calls/runtime-rpc-result'
 
 import type { RuntimeHostConnectionState } from '../../../../../shared/remote-runtime/host-status/runtime-host-connection-state'
 
@@ -24,16 +22,4 @@ export function isRuntimeHostKnownUnreachable(
   return Boolean(
     snapshot?.checkedAt && snapshot.transport !== 'ready' && snapshot.verification !== 'verified'
   )
-}
-
-/** What a request to such a host would fail with, given without dialling it. */
-export function knownUnreachableRuntimeHostError(method: string): RuntimeRpcCallError {
-  return new RuntimeRpcCallError({
-    id: method,
-    ok: false,
-    error: {
-      code: 'remote_runtime_unavailable',
-      message: `${REMOTE_RUNTIME_CONNECT_FAILURE_PHRASE}.`
-    }
-  })
 }

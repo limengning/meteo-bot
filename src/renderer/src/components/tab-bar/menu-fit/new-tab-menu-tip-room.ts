@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react'
+import { createContext } from 'react'
 
 export type NewTabMenuTipRoom = {
   /** Gave its room to the agent list; stays hidden until the menu next opens. */
@@ -7,7 +7,3 @@ export type NewTabMenuTipRoom = {
 }
 
 export const NewTabMenuTipRoomContext = createContext<NewTabMenuTipRoom | null>(null)
-
-export function useNewTabMenuTipRoom(): NewTabMenuTipRoom | null {
-  return useContext(NewTabMenuTipRoomContext)
-}

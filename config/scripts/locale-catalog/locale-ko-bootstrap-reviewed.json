@@ -1,15 +1,5 @@
 [
   {
-    "key": "auto.components.editor.CheckRunDetailsPanel.2dd5ddabc4",
-    "en": "workflow #",
-    "ko": "워크플로 #"
-  },
-  {
-    "key": "auto.components.right.sidebar.checks.panel.content.2dd5ddabc4",
-    "en": "workflow #",
-    "ko": "워크플로 #"
-  },
-  {
     "key": "auto.components.settings.AccountsPane.0747d6391a",
     "en": "Use group ID from cookie",
     "ko": "쿠키의 그룹 ID 사용"

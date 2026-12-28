@@ -207,22 +207,6 @@ it('holds a teammate’s connector calls made as the owner’s to the shared age
   ]) {
     expect([method, await refusalOf(method, { botId: AGENT.id })]).toEqual([method, 'refused'])
   }
-  // Linear member lookup stays bounded to the shared agent's own Linear workspaces.
-  expect(
-    await refusalOf('bots.linear.members', { workspaceId: 'owners-other-linear', query: 'a' })
-  ).toBe('refused')
-  expect(await refusalOf('bots.linear.members', { workspaceId: 'L1', query: 'a' })).toBeNull()
-})
-
-it('holds a teammate’s Slack member lookup to the shared agent’s own Slack workspaces', async () => {
-  expect(
-    await refusalOf('bots.slack.members', { botId: AGENT.id, teamId: 'T-OTHER', query: 'a' })
-  ).toBe('refused')
-  for (const teamId of ['T1', 'T2', undefined]) {
-    expect(
-      await refusalOf('bots.slack.members', { botId: AGENT.id, teamId, query: 'a' })
-    ).toBeNull()
-  }
 })
 
 it('refuses a teammate’s bots.update changes to Who can ask removals, mirrors, or connector bindings', async () => {

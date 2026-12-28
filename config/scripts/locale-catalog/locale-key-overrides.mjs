@@ -5,10 +5,6 @@ import { mergeLocaleKeyOverrides } from './locale-key-override-merge.mjs'
 const BASE_LOCALE_KEY_OVERRIDES = {
   // "Open in" is a submenu header for "open in <app>"; bare で開く reads as broken JP.
   'auto.components.sidebar.WorktreeOpenInMenu.8009ab69a6': { ja: 'アプリで開く' },
-  // "Assigned to me" filter; the MT past-passive 割り当てられました reads as a sentence, not a filter label.
-  'auto.components.TaskPage.94f0339621': { ja: '私に割り当てられた Issue' },
-  // aria-label describing the assignee picker state; the past-passive sentence reads oddly for a static label.
-  'auto.components.TaskPage.bb63046423': { ja: '{{value0}} に割り当て済み' },
   // Bare "Cursor" terminal/theme settings = on-screen カーソル, not the Cursor product.
   'auto.components.settings.TerminalWindowSection.c9e1fdf42f': { ja: 'カーソル' },
   'auto.components.onboarding.ThemeStep.ab2a583a97': { ja: 'カーソル' },
@@ -95,11 +91,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '浮动工作区',
     ja: 'フローティングワークスペース'
   },
-  'auto.hooks.useSettingsNavigationMetadata.2b043783ef': {
-    ko: '연동',
-    zh: '集成',
-    ja: '連携'
-  },
   'auto.components.settings.SettingsSidebar.dbceaa8840': {
     ko: '설정 검색',
     zh: '搜索设置',
@@ -135,11 +126,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '知道了',
     ja: '了解'
   },
-  'auto.components.GitHubItemDialog.726db41722': {
-    ko: '워크스페이스 열기',
-    zh: '打开工作区',
-    ja: 'ワークスペースを開く'
-  },
   'auto.components.GitHubItemDialog.a459866967': {
     ko: 'PR에 연결된 워크스페이스 재개',
     zh: '恢复关联 PR 的工作区',
@@ -150,25 +136,10 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '恢复关联 PR 的工作区',
     ja: 'PR に紐づくワークスペースを再開'
   },
-  'auto.components.GitHubItemDialog.ab050dffec': {
-    ko: '닫힘',
-    zh: '已关闭',
-    ja: 'クローズ'
-  },
-  'auto.components.GitHubItemDialog.dc1ca081a8': {
-    ko: '열림',
-    zh: '开放',
-    ja: 'オープン'
-  },
   'auto.components.tab.bar.TabBarCreateEntry.b27864279e': {
     ko: '에이전트 실행',
     zh: '启动智能体',
     ja: 'Agent を起動'
-  },
-  'auto.components.sidebar.SidebarNav.c39ab10000': {
-    ko: 'Linear 작업 열기',
-    zh: '打开 Linear 任务',
-    ja: 'Linear タスクを開く'
   },
   // Onboarding pill beside Orca Mobile: "New" marks a new feature, not a create action.
   'auto.components.sidebar.SidebarNav.c86d83b5c3': {
@@ -198,7 +169,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
   // Bots: "Next" labels the next run time; "New" badges an unseen chat or a just-added install.
   'bots.automations.next': { zh: '下次运行', ja: '次回', ko: '다음 실행' },
   'bots.chats.newTag': { zh: '新' },
-  'bots.github.setup.new': { zh: '新增' },
   // Bots: "Review" opens items, an access request, a finished setup or a tidy-up, not a code review (评审).
   'bots.hover.review': { zh: '查看' },
   'bots.accessRequest.review': { zh: '审核' },
@@ -308,11 +278,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '搜索块',
     ja: 'ブロックを検索'
   },
-  'auto.components.TaskPage.eec0c5c079': {
-    ko: '검색...',
-    zh: '搜索...',
-    ja: '検索…'
-  },
   'auto.web.WebConnect.e3bcd082ac': {
     ko: 'AICloud에 연결',
     zh: '连接到气象智云',
@@ -333,60 +298,15 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '你的工作区就在你的口袋里',
     ja: 'ワークスペースをポケットに。'
   },
-  'auto.components.GitHubItemDialog.dbe5e2448e': {
-    ko: 'PR이 병합되었습니다',
-    zh: '拉取请求已合并',
-    ja: 'PR がマージされました'
-  },
-  'auto.components.PullRequestPage.c57873d721': {
-    ko: 'PR이 병합되었습니다',
-    zh: '拉取请求已合并',
-    ja: 'PR がマージされました'
-  },
-  'auto.components.TaskPage.a161925adc': {
-    ko: 'PR이 병합되었습니다',
-    zh: '拉取请求已合并',
-    ja: 'PR がマージされました'
-  },
-  'auto.components.JiraIssueWorkspace.857bd2f88f': {
-    ko: '선택한 이슈를 미리보기하고, 편집하고, 작업을 시작하세요.',
-    zh: '预览、编辑并从选定的议题开始工作',
-    ja: '選択したイシューをプレビュー・編集し、そこから作業を開始します。'
-  },
-  'auto.components.LinearIssueWorkspace.ad5dec37b7': {
-    ko: '선택한 이슈를 미리보기하고, 편집하고, 작업을 시작하세요.',
-    zh: '预览、编辑并从选定的议题开始工作',
-    ja: '選択したイシューをプレビュー・編集し、そこから作業を開始します。'
-  },
   'auto.components.TaskPage.67662ade50': {
     ko: '프로젝트 이슈',
     zh: '项目议题',
     ja: 'プロジェクトのイシュー'
   },
-  'auto.components.TaskPage.618107fab3': {
-    ko: '선택한 팀과 일치하는 가져온 이슈가 없습니다',
-    zh: '没有获取到与所选团队匹配的议题',
-    ja: '選択したチームと一致する取得済みイシューはありません'
-  },
-  'auto.components.TaskPage.1e1b2ad8f2': {
-    ko: '이 이슈를 등록하기 전에 프로젝트 워크스페이스에서 팀을 선택하세요.',
-    zh: '在提交此议题之前，请从项目工作区选择一个团队',
-    ja: 'このイシューを登録する前に、プロジェクトワークスペースからチームを選択してください。'
-  },
-  'auto.components.TaskPage.94d900518d': {
-    ko: '선택한 사전 설정과 일치하는 이슈가 없습니다.',
-    zh: '没有与所选预设匹配的议题',
-    ja: '選択したプリセットに一致するイシューはありません。'
-  },
   'auto.components.linear.project.view.surfaces.3ad562bdf4': {
     ko: '범위가 지정된 이슈',
     zh: '范围议题',
     ja: 'スコープされたイシュー'
-  },
-  'auto.components.linear.project.view.surfaces.7616c986c6': {
-    ko: '{{value0}} 이슈 열기',
-    zh: '打开 {{value0}} 议题',
-    ja: '{{value0}} イシューを開く'
   },
   'auto.components.sidebar.SidebarFeedbackDialog.d245c4ef6c': {
     ko: 'GitHub 이슈',
@@ -413,20 +333,10 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '选择你想盯着看几个小时的主题',
     ja: '何時間も眺めていたくなるテーマを選んでください。'
   },
-  'auto.components.GitLabItemDialog.e089f62594': {
-    ko: 'MR !{{value0}}을(를) 병합했습니다.',
-    zh: '合并 MR !{{value0}}',
-    ja: 'MR をマージしました !{{value0}}'
-  },
   'auto.components.right.sidebar.source.control.primary.action.3d5dccef0b': {
     ko: '커밋할 것이 없습니다. PR은 이미 병합되었습니다.',
     zh: '没有可提交的内容。PR 已合并',
     ja: 'コミットするものはありません。PR はすでにマージされています。'
-  },
-  'auto.components.settings.integrations.search.16a486a49d': {
-    ko: 'Linear에 연결해 이슈를 탐색하고 연결합니다.',
-    zh: '连接 Linear 以浏览和链接议题',
-    ja: 'Linear に接続してイシューを参照し、リンクします。'
   },
   'menu.showTitlebarAppName': {
     ko: '제목 표시줄 앱 이름 표시',
@@ -437,39 +347,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ko: '앱 이름 숨기기',
     zh: '隐藏应用名称',
     ja: 'アプリ名を非表示'
-  },
-  'auto.lib.fix.checks.agent.launch.9f00d7df0c': {
-    ko: '체크 수정 프롬프트가 비어 있습니다. 소스 제어 AI 설정을 업데이트하세요.',
-    zh: '检查提示为空。请更新源代码管理 AI 设置',
-    ja: 'チェック プロンプトが空です。ソース管理 AI 設定を更新してください。'
-  },
-  'auto.components.TaskPage.2af3ab5c58': {
-    ko: 'Linear에서 열 팀을 하나 선택하세요',
-    zh: '选择一个团队在 Linear 中打开',
-    ja: 'Linear で開くチームを 1 つ選択'
-  },
-  'auto.components.TaskPage.8964184a8b': {
-    ko: 'Linear 새로고침',
-    zh: '刷新 Linear',
-    ja: 'Linear を更新'
-  },
-  'auto.components.TaskPage.6775c05483': {
-    ko: 'Linear 상태를 업데이트할 수 없습니다',
-    zh: '无法更新 Linear 状态',
-    ja: 'Linear の状態を更新できません'
-  },
-  'auto.components.TaskPage.25ff84769a': {
-    ko: '이 Linear 컨텍스트와 일치하는 이슈가 없습니다.',
-    zh: '没有议题与此 Linear 上下文匹配',
-    ja: 'この Linear コンテキストに一致するイシューはありません。'
-  },
-  'auto.components.GitHubItemDialog.8c45901789': {
-    zh: '请求评审人 {{value0}}',
-    ja: 'レビュアーをリクエスト {{value0}}'
-  },
-  'auto.components.GitHubItemDialog.fedc09eeb9': {
-    zh: '取消请求评审人 {{value0}}',
-    ja: 'レビュアーのリクエストを取り消す {{value0}}'
   },
   'auto.components.TaskPage.be8cf68d9f': {
     ko: '이슈 보기',
@@ -490,11 +367,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ko: '머리말',
     zh: '前言',
     ja: 'フロントマター'
-  },
-  'auto.components.github.pr.merge.state.bf5e4c6c92': {
-    ko: '차단됨',
-    zh: '已阻塞',
-    ja: 'ブロック中'
   },
   'auto.components.sidebar.workspace.status.93ac840dcb': {
     ko: '차단됨',
@@ -525,11 +397,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ko: '휴대폰 모드로 전환',
     zh: '切换到手机模式',
     ja: 'スマートフォンモードに切り替え'
-  },
-  'auto.components.GitHubItemDialog.a341343303': {
-    ko: '리뷰 댓글이 추가되었습니다.',
-    zh: '已添加评审评论',
-    ja: 'レビューコメントを追加しました。'
   },
   // Port forwarding "Forward" is 転送, not the browser-navigation 進む.
   'auto.components.right.sidebar.PortsPanel.c9d106547a': { ja: '転送' },

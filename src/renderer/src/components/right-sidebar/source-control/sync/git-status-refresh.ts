@@ -1,9 +1,7 @@
 import { getRuntimeGitStatusNotingWslRefusal } from './wsl-status-refusals'
 import { settleCommitNotice, settleRemoteActionNotice } from './settle-worktree-notices'
-import { getRuntimeGitUpstreamStatus } from '@/runtime/source-control/git/runtime-git-sync-client'
 import { getBranchLineTotalMergeBase } from './branch-line-total-request-gate'
 import {
-  clearAutomaticPushTargetUpstreamStatusCache,
   getCachedAutomaticPushTargetUpstreamStatus,
   invalidateAutomaticPushTargetUpstreamStatusCache,
   storeCachedAutomaticPushTargetUpstreamStatus
@@ -19,7 +17,6 @@ import type { GitPushTarget } from '../../../../../../shared/worktree/types'
 import { needsUpstreamStatusFollowUp } from '../../../../../../shared/git/remotes/git-publish-target-status'
 import {
   beginAutomaticUpstreamRefresh,
-  beginStrictUpstreamRefresh,
   claimAutomaticUpstreamRefreshApply,
   claimAutomaticUpstreamStatusApply,
   finishAutomaticUpstreamRefresh,
@@ -231,75 +228,4 @@ export async function refreshGitStatusForWorktree({
   } finally {
     finishAutomaticUpstreamRefresh(worktreeId)
   }
-}
-
-export async function refreshGitStatusForWorktreeStrict({
-  target,
-  ownerHostId,
-  worktreeId,
-  worktreePath,
-  connectionId,
-  pushTarget,
-  deps
-}: {
-  /** The worktree owner's transport. */
-  target: RuntimeClientTarget
-  /** The copy `target` answers for, read when the request starts. */
-  ownerHostId: ExecutionHostId | null
-  worktreeId: string
-  worktreePath: string
-  connectionId?: string
-  pushTarget?: GitPushTarget
-  deps: Omit<GitStatusRefreshDeps, 'fetchUpstreamStatus'> & {
-    fetchUpstreamStatus?: GitStatusRefreshDeps['fetchUpstreamStatus']
-  }
-}): Promise<{ status: GitStatusResult; upstreamStatus: GitUpstreamStatus }> {
-  beginStrictUpstreamRefresh(worktreeId)
-  clearAutomaticPushTargetUpstreamStatusCache()
-  const strictBranchLineTotalMergeBase = getBranchLineTotalMergeBase(worktreeId)
-  const status = await getRuntimeGitStatusNotingWslRefusal(
-    {
-      target,
-      worktreeId,
-      worktreePath,
-      connectionId
-    },
-    {
-      admissionTier: 'interactive',
-      // User-triggered reconciliation bypasses automatic polling's no-upstream backoff.
-      bypassEffectiveUpstreamNegativeCache: true,
-      // Keep the total gate after commit/push so missing totals cannot blank the updated chip.
-      ...(strictBranchLineTotalMergeBase
-        ? { branchLineTotalMergeBase: strictBranchLineTotalMergeBase }
-        : {})
-    }
-  )
-
-  deps.setGitStatus(worktreeId, status)
-  // Read shell-driven branch changes from git status --branch without another worktree-list poll.
-  deps.updateWorktreeGitIdentity(
-    worktreeId,
-    {
-      head: status.head,
-      // Detached HEAD needs explicit null to clear any stale branch name.
-      branch: status.branch ?? (status.head ? null : undefined)
-    },
-    ownerHostId
-  )
-  settleCommitNotice({ target, worktreeId, worktreePath, connectionId }, ownerHostId, status)
-  if (
-    status.upstreamStatus &&
-    !needsUpstreamStatusFollowUp(status.upstreamStatus, pushTarget, 'exact')
-  ) {
-    deps.setUpstreamStatus(worktreeId, status.upstreamStatus)
-    settleRemoteActionNotice(worktreeId, ownerHostId, status, status.upstreamStatus)
-    return { status, upstreamStatus: status.upstreamStatus }
-  }
-  const upstreamStatus = await getRuntimeGitUpstreamStatus(
-    { target, worktreeId, worktreePath, connectionId },
-    pushTarget
-  )
-  deps.setUpstreamStatus(worktreeId, upstreamStatus)
-  settleRemoteActionNotice(worktreeId, ownerHostId, status, upstreamStatus)
-  return { status, upstreamStatus }
 }

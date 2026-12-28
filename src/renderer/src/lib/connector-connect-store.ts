@@ -147,15 +147,6 @@ function watchSignedInAccount(): void {
   })
 }
 
-/** Whether `owner`'s own trip linked and it hasn't carried on from it yet. */
-export function hasConnectorResume(
-  hostId: ExecutionHostId,
-  source: ConnectorConnectSource,
-  owner: string
-): boolean {
-  return readConnectorTrip(hostId, source)?.resume === owner
-}
-
 /** Takes `owner`'s linked trip, once: true only for the first call after its own trip linked. */
 export function takeConnectorResume(
   hostId: ExecutionHostId,

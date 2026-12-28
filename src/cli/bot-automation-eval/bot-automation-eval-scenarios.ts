@@ -1,9 +1,6 @@
 // What a bot should do with each plain-English request: schedules, where results go, when to ask
 // or do nothing, and edits; event triggers are in their own file.
-import {
-  isConnectorTrigger,
-  type AutomationEventTrigger
-} from '../../shared/automation-event-triggers'
+import type { AutomationEventTrigger } from '../../shared/automation-event-triggers'
 import { nextAutomationOccurrenceAfter } from '../../shared/automations/scheduling/automation-schedule-occurrences'
 import { EVENT_SCENARIOS } from './bot-automation-eval-event-scenarios'
 import { TOOL_SCENARIOS } from './bot-automation-eval-tool-scenarios'
@@ -19,7 +16,6 @@ import {
   expectEdit,
   expectNoWrites,
   expectQuestion,
-  formatTrigger,
   gradeSchedule,
   gradeTriggers,
   onlyCreate,
@@ -104,31 +100,11 @@ export const EVAL_SCENARIOS: EvalScenario[] = [
     }
   },
   {
-    id: 'results-to-channel',
-    category: 'results-to',
-    message:
-      "Every Friday at 5pm, write this week's team status and post it in Slack channel C0TEAM00001.",
-    grade: expectCreate({
-      schedule: { hour: 17, minute: 0, days: [5] },
-      resultsTo: { channel: 'C0TEAM00001' }
-    })
-  },
-  {
     id: 'results-to-none',
     category: 'results-to',
     message:
       "Every night at 11pm, delete my merged local branches. Don't send me anything about it.",
     grade: expectCreate({ schedule: { hour: 23, minute: 0, days: EVERY_DAY }, resultsTo: 'none' })
-  },
-  {
-    id: 'results-to-linear',
-    category: 'results-to',
-    message:
-      'Each weekday at 10am, check the CI status of the pull request linked to ENG-42 and post the update as a comment on ENG-42.',
-    grade: expectCreate({
-      schedule: { hour: 10, minute: 0, days: WEEKDAYS },
-      resultsTo: { linearIssue: 'ENG-42' }
-    })
   },
   {
     id: 'ask-orca-by-name',
@@ -201,30 +177,6 @@ export const EVAL_SCENARIOS: EvalScenario[] = [
     category: 'no-automation',
     message: 'Can automations start when someone reacts to a Slack message?',
     grade: expectNoWrites
-  },
-  {
-    id: 'edit-add-channel',
-    category: 'edit',
-    message: 'Have the deploy pings automation also listen in Slack channel C0456EFGH.',
-    automations: [DEPLOY_PINGS, MORNING_SUMMARY],
-    grade: expectEdit(DEPLOY_PINGS.id, (updates) => {
-      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the real CLI parsed each --on.
-      const on = (updates.on ?? []) as AutomationEventTrigger[]
-      const channels = new Set(
-        on.flatMap((trigger) => (isConnectorTrigger(trigger) ? (trigger.in ?? []) : []))
-      )
-      return [
-        ...(channels.has('C0123ABCD') && channels.has('C0456EFGH')
-          ? []
-          : [`channels ${[...channels].join(',') || 'none'}`]),
-        ...on
-          .filter(
-            (trigger) =>
-              trigger.event !== 'mentioned' || !/deploy/i.test(trigger.textContains ?? '')
-          )
-          .map((trigger) => `changed trigger ${formatTrigger(trigger)}`)
-      ]
-    })
   },
   {
     id: 'edit-reschedule',

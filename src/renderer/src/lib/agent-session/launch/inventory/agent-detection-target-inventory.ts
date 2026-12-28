@@ -1,9 +1,3 @@
-import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
-import { runtimeEnvironmentSupportsCapability } from '@/runtime/rpc/compatibility/runtime-capability-proof'
-import { ensureLocalRuntimeCapabilities } from '@/runtime/hosts/capabilities/local-runtime-capabilities'
-import { PREFLIGHT_PROJECT_LAUNCH_CONTEXT_RUNTIME_CAPABILITY } from '../../../../../../shared/remote-runtime/protocol/preflight-runtime-capabilities'
-import type { ProjectLaunchContext } from '../../../../../../shared/rpc-contract/preflight/preflight-params'
-import type { RuntimeClientTarget } from '../../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import type { AppState } from '@/store/types'
 import type { AgentDetectionTarget } from '@/lib/agent-session/launch/inventory/useDetectedAgents'
 import {
@@ -11,10 +5,6 @@ import {
   parseAgentDetectionTargetKey
 } from '@/lib/agent-session/launch/inventory/useAgentDetectionTarget'
 import { getRuntimeAgentInventoryKey } from '@/store/slices/agent-inventory/runtime-agent-inventory-key'
-import {
-  getRepoExecutionHostId,
-  parseExecutionHostId
-} from '../../../../../../shared/execution-host/execution-host'
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
 
 type DetectionReadState = Pick<
@@ -116,60 +106,6 @@ export async function loadDetectedAgentsForWorktree(
   const cached = readDetectedAgentsForWorktree(state, worktreeId)
   // Why: a shortcut pressed before the tab bar's probe lands must wait for it, not report "none".
   return cached?.length ? cached : ensureDetectedAgentsForWorktree(state, worktreeId)
-}
-
-export type RepoHostFields = { connectionId?: string | null; executionHostId?: string | null }
-
-/** Resolve project agents before workspace creation; paired projects return null until the new workspace identifies its server-owned SSH/WSL target. */
-export function ensureDetectedAgentsForRepo(
-  state: DetectionActionState,
-  repo: RepoHostFields
-): Promise<TuiAgent[]> | null {
-  const host = parseExecutionHostId(getRepoExecutionHostId(repo))
-  if (host?.kind === 'runtime') {
-    return null
-  }
-  return host?.kind === 'ssh'
-    ? state.ensureRemoteDetectedAgents(host.targetId)
-    : state.ensureDetectedAgents()
-}
-
-/** A just-created workspace's agents; names it to its project's host while the new row hydrates. */
-export function ensureDetectedAgentsForNewWorktree(
-  state: WorktreeAgentInventoryState,
-  worktreeId: string,
-  repo: RepoHostFields
-): Promise<TuiAgent[]> {
-  const target = detectionTargetForWorktree(state, worktreeId)
-  if (target) {
-    return ensureDetectedAgentsForTarget(state, target)
-  }
-  const host = parseExecutionHostId(getRepoExecutionHostId(repo))
-  return host?.kind === 'runtime'
-    ? state.ensureRuntimeDetectedAgents(host.environmentId, worktreeId)
-    : (ensureDetectedAgentsForRepo(state, repo) ?? Promise.resolve([]))
-}
-
-/** Per-attempt project facts; older hosts retain their existing pre-create validation. */
-export async function loadProjectLaunchContext(
-  target: RuntimeClientTarget,
-  repoId: string
-): Promise<ProjectLaunchContext | undefined> {
-  const capability = PREFLIGHT_PROJECT_LAUNCH_CONTEXT_RUNTIME_CAPABILITY
-  let supported = false
-  try {
-    supported =
-      target.kind === 'local'
-        ? (await ensureLocalRuntimeCapabilities())?.includes(capability) === true
-        : await runtimeEnvironmentSupportsCapability(target.environmentId, capability)
-  } catch {
-    // An unknown capability keeps the existing launch path.
-  }
-  return supported
-    ? callRuntimeRpc<ProjectLaunchContext>(target, 'preflight.detectAgents', {
-        project: { repo: `id:${repoId}` }
-      })
-    : undefined
 }
 
 /** IDs and the latest attempt outcome always describe the same target. */

@@ -1,8 +1,6 @@
 import type { PRComment } from '../../github/comments/comment-types'
 import { normalizePRCommentAuthorLogin } from './pr-bot-author-overrides'
 
-export type PRCommentAudienceFilter = 'all' | 'human' | 'bot'
-
 const BOT_LOGIN_SUFFIX = '[bot]'
 const AUTOMATION_LOGIN_PATTERNS = [
   /bot$/i,
@@ -49,31 +47,4 @@ export function isBotPRComment(
     return true
   }
   return AUTOMATION_LOGIN_PATTERNS.some((pattern) => pattern.test(author))
-}
-
-export function getPRCommentAudienceCounts(
-  comments: readonly PRComment[],
-  botAuthorOverrides?: ReadonlySet<string>
-): Record<PRCommentAudienceFilter, number> {
-  let bot = 0
-  comments.forEach((comment) => {
-    if (isBotPRComment(comment, botAuthorOverrides)) {
-      bot += 1
-    }
-  })
-  return { all: comments.length, human: comments.length - bot, bot }
-}
-
-export function filterPRCommentsByAudience(
-  comments: PRComment[],
-  filter: PRCommentAudienceFilter,
-  botAuthorOverrides?: ReadonlySet<string>
-): PRComment[] {
-  if (filter === 'bot') {
-    return comments.filter((comment) => isBotPRComment(comment, botAuthorOverrides))
-  }
-  if (filter === 'human') {
-    return comments.filter((comment) => !isBotPRComment(comment, botAuthorOverrides))
-  }
-  return comments
 }

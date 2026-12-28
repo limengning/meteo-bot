@@ -1,5 +1,3 @@
-import type { GitHubRepositoryIdentity } from '../repositories/repository-identity'
-
 export type GitHubReactionContent =
   | '+1'
   | '-1'
@@ -82,17 +80,4 @@ export type GitHubIssueTimelineItem = {
   previousColumnName?: string | null
   columnName?: string | null
   projectName?: string | null
-}
-
-export type GitHubCommentResult = { ok: true; comment: PRComment } | { ok: false; error: string }
-
-export type GitHubPRReviewCommentInput = {
-  repoPath: string
-  prRepo?: GitHubRepositoryIdentity | null
-  prNumber: number
-  commitId: string
-  path: string
-  line: number
-  startLine?: number
-  body: string
 }

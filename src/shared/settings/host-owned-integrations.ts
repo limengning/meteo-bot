@@ -3,12 +3,3 @@
  *  credential change, so one cached answer per host says what Settings may offer there. */
 export const HOST_OWNED_INTEGRATIONS = ['linear', 'jira', 'bitbucket'] as const
 export type HostOwnedIntegration = (typeof HOST_OWNED_INTEGRATIONS)[number]
-
-/** False for an older host, which would change the credential without checking who asked. */
-export function hostAcceptsIntegrationWrite(
-  settings: Readonly<Record<string, unknown>>,
-  integration: HostOwnedIntegration
-): boolean {
-  const accepted = settings.hostSettingWrites
-  return Array.isArray(accepted) && accepted.includes(integration)
-}

@@ -8,8 +8,6 @@ import type { NativeChatMessage } from '../../native-chat-types'
 /** A host status line about a finished CI result on a pull request a chat opened or pushed to. */
 export const PULL_REQUEST_EVENT_PRESENTATION = 'pull-request-event'
 
-export type PullRequestEventVerdict = 'failure' | 'success'
-
 export type PullRequestEventIdentity = {
   forgeHost: string
   owner: string
@@ -19,22 +17,7 @@ export type PullRequestEventIdentity = {
   occurrence: number
 }
 
-const ID_PREFIX = 'pr-event:'
 const ID_PATTERN = /^pr-event:([^/]+)\/([^/]+)\/([^/#]+)#(\d+):([0-9a-f]{7,64}):(\d+)$/u
-
-export function pullRequestKey(pr: {
-  forgeHost: string
-  owner: string
-  repo: string
-  number: number
-}): string {
-  return `${pr.forgeHost}/${pr.owner}/${pr.repo}#${pr.number}`.toLowerCase()
-}
-
-/** The line's whole identity: older builds keep no saved field for it (strict storage refuses one). */
-export function pullRequestEventClientMessageId(event: PullRequestEventIdentity): string {
-  return `${ID_PREFIX}${pullRequestKey(event)}:${event.headSha.toLowerCase()}:${event.occurrence}`
-}
 
 export function parsePullRequestEventItemId(itemId: string): PullRequestEventIdentity | null {
   const identity = parseAgentJournalItemKey(itemId)
@@ -66,15 +49,6 @@ export function pullRequestEventPullRequestUrl(event: PullRequestEventIdentity):
 
 export function pullRequestEventCommitUrl(event: PullRequestEventIdentity): string {
   return `https://${event.forgeHost}/${event.owner}/${event.repo}/commit/${event.headSha}`
-}
-
-/** The text every client shows; newer desktops redraw it with links from the item's identity. */
-export function pullRequestEventText(
-  verdict: PullRequestEventVerdict,
-  pr: { repo: string; number: number; headSha: string }
-): string {
-  const lead = verdict === 'failure' ? 'CI failing on' : 'CI green on'
-  return `${lead} ${pr.repo}#${pr.number} at ${pullRequestEventShortSha(pr.headSha)}`
 }
 
 /** A CI result line: a client that doesn't show them drops the whole row. */

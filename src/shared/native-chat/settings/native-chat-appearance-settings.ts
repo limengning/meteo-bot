@@ -90,13 +90,6 @@ export function nativeChatShowsCiResultLines(
   return settings?.nativeChatCiResultLines !== false
 }
 
-/** Only explicit OFF leaves bare `#123` as text; `owner/repo#123` and URLs link either way. */
-export function nativeChatLinksBareGitHubReferences(
-  settings: { readonly nativeChatLinkBareGitHubReferences?: unknown } | null | undefined
-): boolean {
-  return settings?.nativeChatLinkBareGitHubReferences !== false
-}
-
 export const MIN_NATIVE_CHAT_FONT_SIZE = 12
 export const MAX_NATIVE_CHAT_FONT_SIZE = 28
 export const DEFAULT_NATIVE_CHAT_FONT_SIZE = 13

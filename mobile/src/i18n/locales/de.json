@@ -67,7 +67,7 @@
       "invalidSnapshot": "Ungültige Momentaufnahme der Konten vom Host",
       "loadingAccounts": "Konten werden geladen…",
       "manageAccountsHint": "Konten auf dem Desktop unter Einstellungen → Konten bei KI-Anbietern hinzufügen oder erneut authentifizieren.",
-      "mcpWindow": "MCP",
+      "mcpWindow": "Konnektor",
       "otherAgents": "Weitere Agenten",
       "refreshAccounts": "Konten aktualisieren",
       "sessionWindow": "5 h",

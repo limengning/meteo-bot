@@ -21,11 +21,3 @@ export function checkRunTimes(
     ...(completed ? { completedAt: completed } : {})
   }
 }
-
-// A commit status has no run of its own: its one timestamp is when the result was posted.
-export function commitStatusTimes(
-  status: PRCheckDetail['status'],
-  createdAt: unknown
-): Pick<PRCheckDetail, 'startedAt' | 'completedAt'> {
-  return status === 'completed' ? checkRunTimes(null, createdAt) : {}
-}

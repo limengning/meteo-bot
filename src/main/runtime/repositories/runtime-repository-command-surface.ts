@@ -1,4 +1,5 @@
 import type { RuntimeRepositoryHooksSurface } from './lazy-runtime-repository-hooks-commands'
+import type { RuntimeRepositoryIssueCommandSurface } from './lazy-runtime-repository-issue-command'
 import type { ExecutionHostId } from '../../../shared/execution-host/execution-host'
 import type { Repo } from '../../../shared/repository/repo-types'
 import { getProjectGroupSubtreeIds } from '../../../shared/project/groups/project-groups'
@@ -65,12 +66,15 @@ export type RuntimeRepositoryCommandSurface = {
   getRepoHooks: RuntimeRepositoryHooksSurface['getRepoHooks']
   checkRepoHooks: RuntimeRepositoryHooksSurface['checkRepoHooks']
   inspectRepoSetupScriptImports: RuntimeRepositoryHooksSurface['inspectRepoSetupScriptImports']
+  readRepoIssueCommand: RuntimeRepositoryIssueCommandSurface['read']
+  writeRepoIssueCommand: RuntimeRepositoryIssueCommandSurface['write']
 }
 
 type RuntimeRepositoryCommandOwners = {
   repositories: RuntimeRepositoryCommands
   projectGroups: RuntimeProjectGroupController
   repositoryHooks: RuntimeRepositoryHooksSurface
+  repositoryIssueCommand: RuntimeRepositoryIssueCommandSurface
 }
 
 export function installRuntimeRepositoryCommandSurface(
@@ -92,6 +96,7 @@ export function installRuntimeRepositoryCommandSurface(
   const settings = owners.repositories.settings
   const refs = owners.repositories.refQueries
   const hooks = owners.repositoryHooks
+  const issueCommand = owners.repositoryIssueCommand
   Object.assign(target, {
     listProjects: host.listProjects.bind(host),
     updateProject: host.updateProject.bind(host),
@@ -164,6 +169,8 @@ export function installRuntimeRepositoryCommandSurface(
     getRepoBaseRefDefault: refs.getDefault.bind(refs),
     getRepoHooks: hooks.getRepoHooks.bind(hooks),
     checkRepoHooks: hooks.checkRepoHooks.bind(hooks),
-    inspectRepoSetupScriptImports: hooks.inspectRepoSetupScriptImports.bind(hooks)
+    inspectRepoSetupScriptImports: hooks.inspectRepoSetupScriptImports.bind(hooks),
+    readRepoIssueCommand: issueCommand.read.bind(issueCommand),
+    writeRepoIssueCommand: issueCommand.write.bind(issueCommand)
   } satisfies Partial<RuntimeRepositoryCommandSurface>)
 }

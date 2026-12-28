@@ -94,16 +94,16 @@ export async function showMcpStaleTerminalsToast(
     hostName === null
       ? translate(
           'settings.mcpServers.toast.staleTerminals',
-          '{{count}} agent terminals use an older MCP setup',
-          { count, defaultValue_one: '{{count}} agent terminal uses an older MCP setup' }
+          '{{count}} agent terminals use an older connector setup',
+          { count, defaultValue_one: '{{count}} agent terminal uses an older connector setup' }
         )
       : translate(
           'settings.mcpServers.toast.staleTerminalsOnHost',
-          '{{count}} agent terminals on {{host}} use an older MCP setup',
+          '{{count}} agent terminals on {{host}} use an older connector setup',
           {
             count,
             host: hostName,
-            defaultValue_one: '{{count}} agent terminal on {{host}} uses an older MCP setup'
+            defaultValue_one: '{{count}} agent terminal on {{host}} uses an older connector setup'
           }
         )
   toast(title, {
@@ -125,11 +125,11 @@ function staleTerminalsRestartLine(count: number, restartable: number, busy: num
   if (restartable === 0 && busy > 0) {
     return translate(
       'settings.mcpServers.toast.staleTerminalsAllBusy',
-      '{{count}} running sessions are still working. Restart them when idle to reconnect AICloud’s MCP servers.',
+      '{{count}} running sessions are still working. Restart them when idle to reconnect AICloud’s connectors.',
       {
         count: busy,
         defaultValue_one:
-          '{{count}} running session is still working. Restart it when idle to reconnect AICloud’s MCP servers.'
+          '{{count}} running session is still working. Restart it when idle to reconnect AICloud’s connectors.'
       }
     )
   }
@@ -161,15 +161,15 @@ function staleTerminalsRestartLine(count: number, restartable: number, busy: num
   if (restartable >= count) {
     return translate(
       'settings.mcpServers.toast.staleTerminalsRestart',
-      'Restart them to reconnect AICloud’s MCP servers.',
-      { count, defaultValue_one: 'Restart it to reconnect AICloud’s MCP servers.' }
+      'Restart them to reconnect AICloud’s connectors.',
+      { count, defaultValue_one: 'Restart it to reconnect AICloud’s connectors.' }
     )
   }
   if (restartable === 0) {
     return translate(
       'settings.mcpServers.toast.staleTerminalsRestartManual',
-      'Restart them yourself to reconnect AICloud’s MCP servers.',
-      { count, defaultValue_one: 'Restart it yourself to reconnect AICloud’s MCP servers.' }
+      'Restart them yourself to reconnect AICloud’s connectors.',
+      { count, defaultValue_one: 'Restart it yourself to reconnect AICloud’s connectors.' }
     )
   }
   return translate(

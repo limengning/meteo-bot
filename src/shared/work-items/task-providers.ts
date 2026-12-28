@@ -65,27 +65,6 @@ export function filterAvailableTaskProviders(
   return available.length > 0 ? available : ['github']
 }
 
-export function restoreAvailableDefaultTaskProvider(
-  visibleProviders: readonly TaskProvider[],
-  availability: TaskProviderAvailability,
-  preferredProvider: unknown
-): TaskProvider[] {
-  const available = filterAvailableTaskProviders(visibleProviders, availability)
-
-  // Retain access to a saved default even when other providers become available.
-  if (
-    isTaskProvider(preferredProvider) &&
-    isTaskProviderAvailable(preferredProvider, availability) &&
-    !available.includes(preferredProvider)
-  ) {
-    return TASK_PROVIDERS.filter(
-      (provider) => provider === preferredProvider || available.includes(provider)
-    )
-  }
-
-  return available
-}
-
 function isTaskProviderAvailable(
   provider: TaskProvider,
   availability: TaskProviderAvailability

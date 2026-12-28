@@ -6,7 +6,7 @@ import {
   resolveWindowsPathExecutableAsync
 } from '@orca/process-host/windows-path-executable'
 import { windowsSystem32Binary } from '@orca/process-host/windows-system-binary'
-import { getDefaultWslDistro, listWslDistrosAsync } from '../../../wsl/discovery/distro-catalog'
+import { listWslDistrosAsync } from '../../../wsl/discovery/distro-catalog'
 import { parseWslPath } from '../../../wsl/filesystem/unc-path-access'
 import type { WslUncPathInfo as WslPathInfo } from '../../../../shared/file-access/wsl-paths'
 import {
@@ -113,11 +113,6 @@ let defaultWslDistroOverride: string | null = null
 
 export function setDefaultWslDistroOverride(distro: string | null): void {
   defaultWslDistroOverride = distro
-}
-
-/** The distro a cwd-less gh/glab call falls back to when the host CLI is missing. */
-export function defaultWslCliDistro(): string | null {
-  return defaultWslDistroOverride ?? getDefaultWslDistro()
 }
 
 /** `defaultWslCliDistro` without a synchronous wsl.exe list on the main thread. */

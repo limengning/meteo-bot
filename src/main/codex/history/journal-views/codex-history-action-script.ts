@@ -1,6 +1,5 @@
 import { isDeepStrictEqual } from 'node:util'
 import { readRecord } from '../../app-server/codex-item-field-readers'
-import type { CodexThreadItem } from '../../structured/items/codex-thread-item-identity'
 
 const MAX_SCRIPT = 8192
 function bounded(value: unknown) {
@@ -33,17 +32,4 @@ export function actionHint(previous: unknown, item: Record<string, unknown>): un
     (prior.type === item.type && same(old.command, value.command) && same(old.cmd, value.cmd))
     ? item
     : null
-}
-
-export function collectHistoryActions(_defer: boolean, minimum: number, item: CodexThreadItem) {
-  // A reused helper ID can name a shorter invocation in a different turn.
-  const command = item.type === 'commandExecution'
-  const reusedMcp = item.type === 'mcpToolCall' && minimum === 0
-  return {
-    current: null,
-    minimum: command || reusedMcp ? minimum : Infinity,
-    async finish(): Promise<null> {
-      return null
-    }
-  }
 }

@@ -94,25 +94,6 @@ export const ConnectorLeaveThread = lazyZodSchema(() =>
   })
 )
 
-const createMirrorChat = () => ({ sessionId: z.string().min(1, 'Missing session id') })
-
-/** A bot's Slack thread chat: post the owner's next messages there too, or keep them in Orca. */
-export const ConnectorSlackMirrorSet = lazyZodSchema(() =>
-  z.object({ ...createMirrorChat(), on: z.boolean() })
-)
-
-/** One Orca-typed message's post to the thread: Retry, Dismiss or Delete from Slack. */
-export const ConnectorSlackMirrorPost = lazyZodSchema(() =>
-  z.object({
-    ...createMirrorChat(),
-    itemId: z.string().min(1, 'Missing item id'),
-    action: z.enum(['retry', 'dismiss', 'delete'])
-  })
-)
-
-/** What the cloud says of the chat's thread for its menu. */
-export const ConnectorSlackMirrorStatus = lazyZodSchema(() => z.object(createMirrorChat()))
-
 /** `orca bot post --to owner`: post first to a bot's paired owner DM. */
 export const ConnectorPostOwner = lazyZodSchema(() =>
   z.object({

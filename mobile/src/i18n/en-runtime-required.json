@@ -6,9 +6,6 @@
         "ownerSilent": "The device that started this sign-in stopped answering.",
         "superseded": "An account change on this host stopped the sign-in. Start it again."
       }
-    },
-    "screen": {
-      "mcpWindow": "MCP"
     }
   },
   "agentHistory": {
@@ -510,13 +507,6 @@
       "toolValueMissing": "Enter a value for each row, or remove the row.",
       "toolValuesUnmoved": "A tool still holds its saved values. Reopen the bot’s tools to move them."
     },
-    "firstScreen": {
-      "toolsDone": "Looked at your connectors",
-      "toolsMany": "{{count}} connectors: {{names}}",
-      "toolsNone": "No connectors yet",
-      "toolsOne": "1 connector: {{names}}",
-      "toolsReading": "Your tools: connectors…"
-    },
     "groups": {
       "items": {
         "needsYouCount_one": "{{count}} needs you",
@@ -736,7 +726,6 @@
       "turnedOff_other": "Look around turned off: the last {{count}} looks failed. Turn it back on in Settings."
     },
     "mcp": {
-      "readFailed": "Couldn't load connectors.",
       "status": {
         "tools_one": "{{count}} tool",
         "tools_other": "{{count}} tools"
@@ -1205,8 +1194,7 @@
       "providerResponseFailedQuoted": "{{agent}} couldn't finish this response: {{detail}}.",
       "providerSafetyStopped": "{{agent}} stopped this response after a safety check. Review your request and send again.",
       "providerUnavailable": "{{agent}} couldn't respond because the service is busy. Pick another model, or wait a little and send again.",
-      "selectedModel": "the selected model",
-      "sessionReplacedForMcpServers": "This chat's saved conversation may have an outdated connector setup, so it continues in a new conversation with its earlier messages."
+      "selectedModel": "the selected model"
     },
     "fileReader": {
       "reviewNotes_one": "{{count}} review note",

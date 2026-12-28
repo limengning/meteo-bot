@@ -1,10 +1,3 @@
-export function shouldSuppressEnterSubmit(
-  event: { isComposing: boolean; shiftKey: boolean },
-  isTextarea: boolean
-): boolean {
-  return event.isComposing || (isTextarea && event.shiftKey)
-}
-
 export function shouldAllowComposerEnterSubmitTarget(
   target: EventTarget | null,
   composer: HTMLElement | null

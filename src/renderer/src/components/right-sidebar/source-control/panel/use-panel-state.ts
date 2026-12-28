@@ -65,5 +65,3 @@ export function useSourceControlPanelState() {
     ...statusRefresh
   }
 }
-
-export type SourceControlPanelState = ReturnType<typeof useSourceControlPanelState>

@@ -1,14 +1,12 @@
 import type { SubmitFolderWorkspaceCreateParams } from './folder-workspace-composer-submit-input'
 import type { LinkedWorkItemSummary } from '@/lib/workspace/creation/new-workspace'
 import {
-  buildWorkspaceSourceSelection,
   getWorkspaceSourceName,
   getWorkspaceSourceProvider,
   shouldApplyWorkspaceSourceAutoName
 } from '../../../../../../shared/new-workspace/workspace-source'
 import type { FolderWorkspace } from '../../../../../../shared/folder-workspaces/folder-workspace-types'
 
-import type { SmartWorkspaceNameSelection } from '@/lib/workspace/creation/smart-workspace-name-field-model'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 
@@ -29,12 +27,6 @@ export function toFolderWorkspaceLinkedTask(
     ...(item.jiraIdentifier ? { jiraIdentifier: item.jiraIdentifier } : {}),
     ...(item.repoId ? { repoId: item.repoId } : {})
   }
-}
-
-export function getSmartNameSelection(
-  linkedWorkItem: LinkedWorkItemSummary | null
-): SmartWorkspaceNameSelection | null {
-  return buildWorkspaceSourceSelection({ linkedWorkItem }) as SmartWorkspaceNameSelection | null
 }
 
 export function getLinkedItemDisplayName(item: LinkedWorkItemSummary): string | null {

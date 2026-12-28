@@ -2,51 +2,6 @@
 
 const HUNK_TAIL_LINES = 8
 
-/** The hunk's last lines without its @@ header; what the host forwards so phones get the code, not the whole hunk. */
-export function tailDiffHunk(hunk: string | null | undefined): string | undefined {
-  if (!hunk) {
-    return undefined
-  }
-  const lines = hunk.split('\n').filter((line) => !line.startsWith('@@'))
-  return lines.length > 0 ? lines.slice(-HUNK_TAIL_LINES).join('\n') : undefined
-}
-
-// Only a hunk ending on the selected deletion can be numbered back from its old-file line.
-export function tailOriginalDiffHunk(
-  hunk: string | null | undefined,
-  end: number,
-  start: number
-): string | undefined {
-  if (!hunk || start < 1 || start > end) {
-    return undefined
-  }
-  const lines = hunk.split(/\r?\n/)
-  const header = /^@@ -(\d+)(?:,(\d+))? \+\d+(?:,\d+)? @@/.exec(lines.shift() ?? '')
-  if (!header) {
-    return undefined
-  }
-  const oldStart = Number(header[1])
-  if (oldStart < 1 || oldStart > start || end >= oldStart + Number(header[2] ?? 1)) {
-    return undefined
-  }
-  if (lines.at(-1) === '') {
-    lines.pop()
-  }
-  const body = lines.filter((row) => row !== '\\ No newline at end of file')
-  if (!body.at(-1)?.startsWith('-')) {
-    return undefined
-  }
-  let oldLine = oldStart - 1
-  for (const row of body) {
-    if (row.startsWith('-') || row.startsWith(' ')) {
-      oldLine++
-    } else if (!row.startsWith('+')) {
-      return undefined
-    }
-  }
-  return oldLine === end ? body.slice(-HUNK_TAIL_LINES).join('\n') : undefined
-}
-
 export type DiffHunkLine = {
   /** Position in the hunk tail; stable and unique, for list keys. */
   index: number

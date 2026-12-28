@@ -128,11 +128,3 @@ export function beginRemoteMutationUpstreamRefresh(worktreeId: string): void {
   )
   trimRefreshOrderingState()
 }
-
-export function beginStrictUpstreamRefresh(worktreeId: string): void {
-  strictUpstreamRefreshGenerationByWorktree.set(
-    worktreeId,
-    (strictUpstreamRefreshGenerationByWorktree.get(worktreeId) ?? 0) + 1
-  )
-  trimRefreshOrderingState()
-}

@@ -30,16 +30,6 @@ export const SLACK_CARD_LIMITS = {
   maxIssues: 20
 } as const
 
-export const SLACK_CARD_BLOCK_TYPES = [
-  'text',
-  'fields',
-  'table',
-  'chart',
-  'image',
-  'divider',
-  'links'
-] as const
-
 export const SLACK_CARD_SERIES_CHART_KINDS = ['bar', 'line', 'area'] as const
 
 export const codePointLength = (value: string): number => Array.from(value).length

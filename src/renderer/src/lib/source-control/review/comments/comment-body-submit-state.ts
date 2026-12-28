@@ -37,10 +37,6 @@ export function getCommentBodyPresence(
   return 'empty'
 }
 
-export function hasBoundedCommentBodyText(body: string): boolean {
-  return getCommentBodyPresence(body) === 'present'
-}
-
 export function getCommentBodySubmitState(body: string): CommentBodySubmitState {
   const presence = getCommentBodyPresence(body)
   if (presence === 'empty') {

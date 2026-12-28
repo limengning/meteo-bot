@@ -8,9 +8,8 @@ import { FakeConnectorCloud } from '../../../../../connector-cloud/fake-connecto
 import type { RpcContext } from '../../../core'
 import { BOT_CONNECT_METHODS } from './bots-connect'
 
-const START = `${CONNECTOR_PATHS.github}/connect`
-const REDEEM = `${CONNECTOR_PATHS.github}/connect/redeem`
-const LINEAR_START = `${CONNECTOR_PATHS.linear}/connect`
+const START = `${CONNECTOR_PATHS.discord}/connect`
+const REDEEM = `${CONNECTOR_PATHS.discord}/connect/redeem`
 const RESULT = 'r'.repeat(43)
 const LINKED = {
   identity: { userId: '7', name: 'Ada', handle: 'ada' },
@@ -20,11 +19,7 @@ const LINKED = {
 const fake = new FakeConnectorCloud()
 fake.forced.set(START, {
   status: 200,
-  body: { authorizeUrl: 'https://github.com/login/oauth/authorize?state=s' }
-})
-fake.forced.set(LINEAR_START, {
-  status: 200,
-  body: { authorizeUrl: 'https://linear.app/oauth/authorize?state=s' }
+  body: { authorizeUrl: 'https://discord.com/oauth2/authorize?state=s' }
 })
 // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the methods read only these runtime members.
 const context = {
@@ -54,15 +49,13 @@ async function call<Name extends Method['name']>(
 
 afterEach(async () => {
   fake.release(START)
-  fake.release(LINEAR_START)
-  await call('bots.connect.cancel', { source: 'github' })
-  await call('bots.connect.cancel', { source: 'linear' })
+  await call('bots.connect.cancel', { source: 'discord' })
   fake.requests.length = 0
 })
 
 it("skips the host's loopback, and redeems only its own trip's result, once", async () => {
   const started = await call('bots.connect.start', {
-    source: 'github',
+    source: 'discord',
     switchAccount: false,
     returnTo: 'client'
   })
@@ -76,23 +69,18 @@ it("skips the host's loopback, and redeems only its own trip's result, once", as
     result: { ok: true, value: null }
   })
 
-  // Another source has no trip here, so its link never reaches the cloud.
-  expect(await call('bots.connect.redeem', { source: 'linear', result: RESULT })).toEqual({
-    ok: false,
-    error: 'expired'
-  })
   // A stranger's result: the cloud refuses another account's trip, and this one still waits.
   fake.forced.set(REDEEM, { status: 409, body: { error: 'wrong_account' } })
-  expect(await call('bots.connect.redeem', { source: 'github', result: RESULT })).toEqual({
+  expect(await call('bots.connect.redeem', { source: 'discord', result: RESULT })).toEqual({
     ok: false,
     error: 'wrong_account'
   })
   fake.forced.set(REDEEM, { status: 200, body: LINKED })
-  expect(await call('bots.connect.redeem', { source: 'github', result: RESULT })).toEqual({
+  expect(await call('bots.connect.redeem', { source: 'discord', result: RESULT })).toEqual({
     ok: true,
     value: LINKED
   })
-  expect(await call('bots.connect.redeem', { source: 'github', result: RESULT })).toEqual({
+  expect(await call('bots.connect.redeem', { source: 'discord', result: RESULT })).toEqual({
     ok: false,
     error: 'expired'
   })
@@ -102,7 +90,7 @@ it("skips the host's loopback, and redeems only its own trip's result, once", as
 it("keeps a newer trip's fallback when an aborted returnTo start finishes late", async () => {
   fake.holdBefore.add(START)
   const first = call('bots.connect.start', {
-    source: 'github',
+    source: 'discord',
     switchAccount: false,
     returnTo: 'client'
   })
@@ -111,7 +99,7 @@ it("keeps a newer trip's fallback when an aborted returnTo start finishes late",
   }
   fake.holdBefore.delete(START)
   const second = await call('bots.connect.start', {
-    source: 'github',
+    source: 'discord',
     switchAccount: false,
     returnTo: 'client'
   })
@@ -121,7 +109,7 @@ it("keeps a newer trip's fallback when an aborted returnTo start finishes late",
   expect(await first).toEqual({ ok: false, error: 'cancelled' })
 
   fake.forced.set(REDEEM, { status: 200, body: LINKED })
-  expect(await call('bots.connect.redeem', { source: 'github', result: RESULT })).toEqual({
+  expect(await call('bots.connect.redeem', { source: 'discord', result: RESULT })).toEqual({
     ok: true,
     value: LINKED
   })

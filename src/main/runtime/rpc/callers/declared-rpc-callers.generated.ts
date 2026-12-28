@@ -1972,6 +1972,8 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
   },
   'repo.hooks': { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
   'repo.hooksCheck': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
+  'repo.issueCommandRead': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
+  'repo.issueCommandWrite': { phone: 'refused', teammate: { class: 'scoped', hostWindow: 'none' } },
   'repo.list': { phone: 'execution-host', teammate: { class: 'filtered', hostWindow: 'none' } },
   'repo.removeSparsePreset': {
     phone: 'refused',

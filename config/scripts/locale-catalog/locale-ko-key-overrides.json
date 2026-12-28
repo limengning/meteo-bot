@@ -11,155 +11,14 @@
   "auto.components.FirstLaunchBanner.958d2cc31b": {
     "ko": "어떤 기능을 사용하는지에 대한 익명 집계는 무엇을 우선 개발할지 정하는 데 도움이 됩니다. 파일 내용, 프롬프트, 터미널 출력 등 사용자를 식별할 수 있는 정보는 수집하지 않습니다. 설정 -> 개인 정보 보호 및 텔레메트리에서 언제든지 변경할 수 있습니다."
   },
-  "auto.components.GitHubItemDialog.03e542fcfe": {
-    "ko": "실패한 체크를 수정하기 위해 AI 에이전트를 시작하지 못했습니다: {{value0}}"
-  },
-  "auto.components.GitHubItemDialog.0bbdc673c1": {
-    "ko": "체크를 새로고침하지 못했습니다."
-  },
-  "auto.components.GitHubItemDialog.1690fd7f4a": {
-    "ko": "수정할 실패한 체크가 없습니다."
-  },
-  "auto.components.GitHubItemDialog.2511f44bb7": {
-    "ko": "실패한 체크 수정"
-  },
-  "auto.components.GitHubItemDialog.28986b3747": {
-    "ko": "실패한 체크를 위한 AI 에이전트를 시작했습니다."
-  },
   "auto.components.GitHubItemDialog.2d89a38d9d": {
     "ko": "{{value0}} {{value1}}을(를) 본 것으로 표시"
-  },
-  "auto.components.GitHubItemDialog.5932578f51": {
-    "ko": "병합하려면 등록된 로컬 저장소가 필요합니다."
-  },
-  "auto.components.GitHubItemDialog.71c11aff84": {
-    "ko": "모든 체크 다시 실행"
-  },
-  "auto.components.GitHubItemDialog.744197c84d": {
-    "ko": "이 체크에는 인라인 출력이 없습니다."
-  },
-  "auto.components.GitHubItemDialog.745c9089ec": {
-    "ko": "저장소 경로가 없으면 답글을 달 수 없습니다."
-  },
-  "auto.components.GitHubItemDialog.773ff70035": {
-    "ko": "알 수 없음"
-  },
-  "auto.components.GitHubItemDialog.829674460a": {
-    "ko": "PR 커밋 SHA가 누락되어 diff를 사용할 수 없습니다."
-  },
-  "auto.components.GitHubItemDialog.9157d48ddb": {
-    "ko": "체크 수정"
-  },
-  "auto.components.GitHubItemDialog.934d87ab96": {
-    "ko": "체크 세부 정보 로드 중…"
-  },
-  "auto.components.GitHubItemDialog.9e7c221b8d": {
-    "ko": "체크를 다시 실행하지 못했습니다."
-  },
-  "auto.components.GitHubItemDialog.af924014f8": {
-    "ko": "확인함"
-  },
-  "auto.components.GitHubItemDialog.b7bf31b8de": {
-    "ko": "본 상태를 GitHub와 동기화하지 못했습니다."
-  },
-  "auto.components.GitHubItemDialog.ba8e329d92": {
-    "ko": "본 것으로 표시 해제"
-  },
-  "auto.components.GitHubItemDialog.bd3b4492a0": {
-    "ko": "PR이 다시 열렸습니다"
-  },
-  "auto.components.GitHubItemDialog.bd7be7b1fd": {
-    "ko": "댓글 L"
-  },
-  "auto.components.GitHubItemDialog.c0253318d6": {
-    "ko": "이 PR의 본 상태를 동기화할 수 없습니다."
   },
   "auto.components.GitHubItemDialog.d23bbb6416": {
     "ko": "{{value0}} 건너뜀"
   },
-  "auto.components.GitHubItemDialog.dc1ca081a8": {
-    "ko": "열림"
-  },
-  "auto.components.GitHubItemDialog.e15a8b77ef": {
-    "ko": "이 체크에는 인라인 세부 정보가 없습니다."
-  },
-  "auto.components.GitHubItemDialog.e45324fbed": {
-    "ko": "체크 세부 정보를 로드하지 못했습니다."
-  },
-  "auto.components.GitHubItemDialog.e463ec935f": {
-    "ko": "체크 재실행 요청됨"
-  },
-  "auto.components.GitHubItemDialog.e7007aa1d8": {
-    "ko": "저장소 경로가 없으면 체크를 새로고침할 수 없습니다."
-  },
-  "auto.components.GitHubItemDialog.ea985e657f": {
-    "ko": "리뷰어가 요청됨"
-  },
-  "auto.components.GitHubItemDialog.ecffebc251": {
-    "ko": "체크를 찾을 수 없습니다."
-  },
-  "auto.components.GitHubItemDialog.f4b1292569": {
-    "ko": "이 체크에 기본 AI 에이전트 시작"
-  },
-  "auto.components.GitLabItemDialog.00d0d25825": {
-    "ko": "파일, 줄, 댓글이 필요합니다."
-  },
-  "auto.components.GitLabItemDialog.4168eb2c51": {
-    "ko": "해결"
-  },
-  "auto.components.GitLabItemDialog.7a7204417f": {
-    "ko": "줄"
-  },
-  "auto.components.GitLabItemDialog.865ea2703e": {
-    "ko": "MR !{{value0}}을(를) 다시 열었습니다."
-  },
-  "auto.components.GitLabItemDialog.9b11cd233f": {
-    "ko": "MR !{{value0}}을(를) 닫았습니다."
-  },
-  "auto.components.GitLabItemDialog.9bfb4a24d7": {
-    "ko": "작성자"
-  },
-  "auto.components.GitLabItemDialog.a7eb4f4916": {
-    "ko": "이전 경로: "
-  },
-  "auto.components.GitLabItemDialog.f11e3e7675": {
-    "ko": "이 MR에 실행된 파이프라인이 없습니다."
-  },
-  "auto.components.GitLabItemDialog.ffdd9a78e1": {
-    "ko": "인라인 댓글에 필요한 MR diff 참조를 사용할 수 없습니다."
-  },
-  "auto.components.JiraIssueWorkspace.666cfdd835": {
-    "ko": "알 수 없음"
-  },
-  "auto.components.LinearIssueMarkdownDescriptionEditor.28fd951b83": {
-    "ko": "취소선"
-  },
-  "auto.components.LinearIssueMarkdownDescriptionEditor.5666b4493d": {
-    "ko": "기울임"
-  },
-  "auto.components.LinearIssueMarkdownDescriptionEditor.caa88f50d0": {
-    "ko": "굵게"
-  },
   "auto.components.LinearIssueWorkspace.8a33c85e9c": {
     "ko": "누군가"
-  },
-  "auto.components.LinearIssueWorkspace.c23e79e5c0": {
-    "ko": "작업"
-  },
-  "auto.components.LinearIssueWorkspace.ca8778c124": {
-    "ko": "알 수 없음"
-  },
-  "auto.components.LinearItemDrawer.48e17e8cbd": {
-    "ko": "알 수 없음"
-  },
-  "auto.components.LinearItemDrawer.59b6cd3706": {
-    "ko": "상태 로드 중"
-  },
-  "auto.components.LinearItemDrawer.780ea6ed89": {
-    "ko": "상태를 찾을 수 없습니다."
-  },
-  "auto.components.LinearItemDrawer.fbb90300e2": {
-    "ko": "사용자 지정 추정치"
   },
   "auto.components.NewWorkspaceComposerCard.connectingSsh": {
     "ko": "SSH 연결 중..."
@@ -185,98 +44,8 @@
   "auto.components.NewWorkspaceComposerModal.fa90f739a5": {
     "ko": "워크스페이스를 만들기 전에 프로젝트, 워크스페이스 이름, 에이전트를 선택하세요."
   },
-  "auto.components.PullRequestConfirmation.closeTitle": {
-    "ko": "PR #{{number}}을(를) 닫으시겠습니까?"
-  },
-  "auto.components.PullRequestConfirmation.mergeLabel": {
-    "ko": "병합 커밋 생성"
-  },
-  "auto.components.PullRequestConfirmation.mergeTitle": {
-    "ko": "병합 커밋을 생성하여 PR #{{number}}을(를) 병합하시겠습니까?"
-  },
-  "auto.components.PullRequestConfirmation.rebaseLabel": {
-    "ko": "리베이스 및 병합"
-  },
-  "auto.components.PullRequestConfirmation.rebaseTitle": {
-    "ko": "PR #{{number}}을(를) 리베이스하여 병합하시겠습니까?"
-  },
-  "auto.components.PullRequestConfirmation.reopenTitle": {
-    "ko": "PR #{{number}}을(를) 다시 여시겠습니까?"
-  },
-  "auto.components.PullRequestConfirmation.squashLabel": {
-    "ko": "스쿼시 및 병합"
-  },
-  "auto.components.PullRequestConfirmation.squashTitle": {
-    "ko": "PR #{{number}}을(를) 스쿼시하여 병합하시겠습니까?"
-  },
-  "auto.components.PullRequestPage.00b7b82329": {
-    "ko": "헤드 브랜치"
-  },
-  "auto.components.PullRequestPage.0fa8b8faec": {
-    "ko": "이 체크에 기본 AI 에이전트 시작"
-  },
-  "auto.components.PullRequestPage.1550675e5f": {
-    "ko": "이 체크에는 인라인 출력이 없습니다."
-  },
-  "auto.components.PullRequestPage.18f2af42ac": {
-    "ko": "체크 재실행 요청됨"
-  },
-  "auto.components.PullRequestPage.246b2c6456": {
-    "ko": "체크를 새로고침하지 못했습니다."
-  },
-  "auto.components.PullRequestPage.45877f5089": {
-    "ko": "체크를 찾을 수 없습니다."
-  },
-  "auto.components.PullRequestPage.51c65c0265": {
-    "ko": "수정할 실패한 체크가 없습니다."
-  },
-  "auto.components.PullRequestPage.54cddd1858": {
-    "ko": "모든 체크 다시 실행"
-  },
-  "auto.components.PullRequestPage.6885c619e7": {
-    "ko": "저장소 경로가 없으면 답글을 달 수 없습니다."
-  },
-  "auto.components.PullRequestPage.6b1d5ee3e4": {
-    "ko": "이 체크에는 인라인 세부 정보가 없습니다."
-  },
-  "auto.components.PullRequestPage.710e47aa06": {
-    "ko": "PR이 다시 열렸습니다"
-  },
-  "auto.components.PullRequestPage.74660bd80b": {
-    "ko": "PR 커밋 SHA가 누락되어 diff를 사용할 수 없습니다."
-  },
-  "auto.components.PullRequestPage.77d9388fb0": {
-    "ko": "알 수 없음"
-  },
-  "auto.components.PullRequestPage.788a782bb0": {
-    "ko": "체크를 다시 실행하지 못했습니다."
-  },
-  "auto.components.PullRequestPage.85e62c5266": {
-    "ko": "실패한 체크를 위한 AI 에이전트를 시작했습니다."
-  },
-  "auto.components.PullRequestPage.98583589c6": {
-    "ko": "실패한 체크를 수정하기 위해 AI 에이전트를 시작하지 못했습니다: {{value0}}"
-  },
-  "auto.components.PullRequestPage.a053bdd082": {
-    "ko": "AI로 실패한 체크 수정"
-  },
   "auto.components.PullRequestPage.b8c6cbb8c4": {
     "ko": "PR {{value0}}에 실패했습니다."
-  },
-  "auto.components.PullRequestPage.c057f2fcb0": {
-    "ko": "저장소 경로가 없으면 체크를 새로고침할 수 없습니다."
-  },
-  "auto.components.PullRequestPage.c808db1dd1": {
-    "ko": "체크 수정"
-  },
-  "auto.components.PullRequestPage.d8e82b7f15": {
-    "ko": "체크 세부 정보 로드 중…"
-  },
-  "auto.components.PullRequestPage.ddfd42f460": {
-    "ko": "에이전트를 시작하기 전에 프롬프트를 검토하세요."
-  },
-  "auto.components.PullRequestPage.e04c027d98": {
-    "ko": "체크 세부 정보를 로드하지 못했습니다."
   },
   "auto.components.QuickOpen.1cf8561ab4": {
     "ko": "빠르고 gitignore를 인식하는 목록을 활성화하려면 원격 호스트에서 다음을 수행하세요:"
@@ -290,125 +59,17 @@
   "auto.components.ShortcutKeyCombo.07eb4985a1": {
     "ko": "{{value0}} 두 번 누르기"
   },
-  "auto.components.TaskPage.0c11ca0b6d": {
-    "ko": "Jira 이슈 새로 만들기"
-  },
-  "auto.components.TaskPage.1301d376f1": {
-    "ko": "할당됨"
-  },
-  "auto.components.TaskPage.297a805b64": {
-    "ko": "이전"
-  },
-  "auto.components.TaskPage.345b169f1f": {
-    "ko": "높음"
-  },
-  "auto.components.TaskPage.34d97ca682": {
-    "ko": "무슨 일이 있나요?"
-  },
-  "auto.components.TaskPage.34da8ac06c": {
-    "ko": "리드"
-  },
   "auto.components.TaskPage.3cb855080f": {
     "ko": "보기"
-  },
-  "auto.components.TaskPage.3f9604efc7": {
-    "ko": "이슈 #{{value0}}을(를) 열었습니다"
-  },
-  "auto.components.TaskPage.3feb524d42": {
-    "ko": "Linear 이슈 새로 만들기"
-  },
-  "auto.components.TaskPage.4b6e40e42c": {
-    "ko": "열린 항목 모두"
   },
   "auto.components.TaskPage.524f095d55": {
     "ko": "리뷰 필요"
   },
-  "auto.components.TaskPage.5d2d835467": {
-    "ko": "정렬 순서"
-  },
-  "auto.components.TaskPage.606a85c774": {
-    "ko": "열기"
-  },
-  "auto.components.TaskPage.6430594b18": {
-    "ko": "알 수 없는 작성자"
-  },
-  "auto.components.TaskPage.69591944e7": {
-    "ko": "낮음"
-  },
-  "auto.components.TaskPage.6d56559467": {
-    "ko": "Linear 계정 연결"
-  },
-  "auto.components.TaskPage.733b8f2421": {
-    "ko": "Linear / 보기"
-  },
-  "auto.components.TaskPage.7698af5263": {
-    "ko": "내 항목"
-  },
   "auto.components.TaskPage.7762f4b03a": {
     "ko": "/"
   },
-  "auto.components.TaskPage.8a07f21e76": {
-    "ko": "진행 현황"
-  },
-  "auto.components.TaskPage.8f06dbb9e5": {
-    "ko": "리뷰어가 요청됨"
-  },
-  "auto.components.TaskPage.903c7af49f": {
-    "ko": "Linear 이슈를 찾을 수 없습니다."
-  },
-  "auto.components.TaskPage.995dd6af9b": {
-    "ko": "PR 체크 열기"
-  },
-  "auto.components.TaskPage.9cd11ba218": {
-    "ko": "Jira"
-  },
   "auto.components.TaskPage.9f2b4c03a6": {
     "ko": "등록 위치: "
-  },
-  "auto.components.TaskPage.a04fe7ba73": {
-    "ko": "공개 범위"
-  },
-  "auto.components.TaskPage.a0544fb653": {
-    "ko": "MR !{{value0}}"
-  },
-  "auto.components.TaskPage.afc68824ff": {
-    "ko": "상태를 찾을 수 없습니다."
-  },
-  "auto.components.TaskPage.c8d5bec5f7": {
-    "ko": "우선순위"
-  },
-  "auto.components.TaskPage.cc13109b5d": {
-    "ko": "상태 로드 중"
-  },
-  "auto.components.TaskPage.cfaadb6b22": {
-    "ko": "리드 없음"
-  },
-  "auto.components.TaskPage.d1132848f8": {
-    "ko": "GitHub에서 열 GitHub 프로젝트 하나를 선택하세요."
-  },
-  "auto.components.TaskPage.d3d0998b7d": {
-    "ko": "GitHub 이슈 새로 만들기"
-  },
-  "auto.components.TaskPage.d6cda23ef1": {
-    "ko": "멤버"
-  },
-  "auto.components.TaskPage.d747aed72f": {
-    "ko": "보드"
-  },
-  "auto.components.TaskPage.e224d76876": {
-    "ko": "MR"
-  },
-  "auto.components.TaskPage.e65757a338": {
-    "ko": "페이지네이션"
-  },
-  "auto.components.TaskPage.f373ab1a4f": {
-    "ko": "긴급"
-  },
-  "auto.components.TaskPage.f4374519ae": {
-    "ko": "선호하는 이슈 소스(upstream)가 더 이상 {{value0}}에 구성되어 있지 않습니다. origin을 사용합니다."
-  },
-  "auto.components.TaskPage.linearEmptyUnfilteredScope": {
-    "ko": "이 워크스페이스 범위에 이슈가 없습니다. 검색하거나 팀을 조정해 보세요."
   },
   "auto.components.Terminal.5b2c1a9e44": {
     "ko": "에이전트 CLI를 찾지 못했습니다. 하나를 설치하거나 설정에서 기본 에이전트를 선택하세요."
@@ -635,68 +296,8 @@
   "auto.components.dashboard.DashboardAgentRowMessage.0a01046763": {
     "ko": "중단됨"
   },
-  "auto.components.editor.CheckRunDetailsPanel.066fedd446": {
-    "ko": "실패한 작업"
-  },
-  "auto.components.editor.CheckRunDetailsPanel.07eccfa397": {
-    "ko": "이 체크에 대한 세부 정보를 사용할 수 없습니다."
-  },
-  "auto.components.editor.CheckRunDetailsPanel.1f2b980522": {
-    "ko": "체크 세부 정보 불러오는 중…"
-  },
-  "auto.components.editor.CheckRunDetailsPanel.2f6d8a1c45": {
-    "ko": "시간 초과"
-  },
-  "auto.components.editor.CheckRunDetailsPanel.3d9f2b8e14": {
-    "ko": "대기 중"
-  },
-  "auto.components.editor.CheckRunDetailsPanel.4c8e1b2d73": {
-    "ko": "실패"
-  },
-  "auto.components.editor.CheckRunDetailsPanel.5a1c8e3d67": {
-    "ko": "중립"
-  },
-  "auto.components.editor.CheckRunDetailsPanel.7b3e9d4f12": {
-    "ko": "건너뜀"
-  },
-  "auto.components.editor.CheckRunDetailsPanel.834cb3f23d": {
-    "ko": "AI로 수정"
-  },
   "auto.components.editor.CheckRunDetailsPanel.91a4c7e2b0": {
     "ko": "취소됨"
-  },
-  "auto.components.editor.CheckRunDetailsPanel.a54ae21c6f": {
-    "ko": "상태:"
-  },
-  "auto.components.editor.CheckRunDetailsPanel.a916648574": {
-    "ko": "세부 정보 열기"
-  },
-  "auto.components.editor.CheckRunDetailsPanel.b3e7f9a1c2": {
-    "ko": "체크 수정 컨텍스트를 사용할 수 없습니다."
-  },
-  "auto.components.editor.CheckRunDetailsPanel.c8f1a2d4e7": {
-    "ko": "실행하기 전에 에이전트를 선택하고 전체 명령 입력을 편집하세요."
-  },
-  "auto.components.editor.CheckRunDetailsPanel.cdbfda4dec": {
-    "ko": "주석"
-  },
-  "auto.components.editor.CheckRunDetailsPanel.d098e5529a": {
-    "ko": "출력"
-  },
-  "auto.components.editor.CheckRunDetailsPanel.d5a8c2f1b9": {
-    "ko": "이 체크를 수정할 기본 AI 에이전트 시작"
-  },
-  "auto.components.editor.CheckRunDetailsPanel.e2b4d7c8a1": {
-    "ko": "이 체크를 처리할 에이전트 선택"
-  },
-  "auto.components.editor.CheckRunDetailsPanel.f1c9e3a6d4": {
-    "ko": "체크를 수정할 에이전트 선택"
-  },
-  "auto.components.editor.CheckRunDetailsPanel.f2fe8a4e8f": {
-    "ko": "주석"
-  },
-  "auto.components.editor.CheckRunDetailsPanel.fd46a70f1a": {
-    "ko": "시작됨"
   },
   "auto.components.editor.CombinedDiffViewer.3d909843bb": {
     "ko": "브랜치 diff 열기"
@@ -749,21 +350,6 @@
   "auto.components.editor.RichMarkdownToolbar.e935c6b61e": {
     "ko": "이미지"
   },
-  "auto.components.editor.check.run.details.fix.with.ai.1a8c4e2b90": {
-    "ko": "AI 작업을 실행하기 전에 워크스페이스를 선택하세요."
-  },
-  "auto.components.editor.check.run.details.fix.with.ai.2ef90c9819": {
-    "ko": "이 체크를 처리할 AI 에이전트를 시작했습니다."
-  },
-  "auto.components.editor.check.run.details.fix.with.ai.4f2d9a8c17": {
-    "ko": "AI 작업을 실행하기 전에 저장소를 선택하세요."
-  },
-  "auto.components.editor.check.run.details.fix.with.ai.7c3e1b5d42": {
-    "ko": "AI 수정을 실행하기 전에 PR 또는 MR을 여세요."
-  },
-  "auto.components.editor.check.run.details.fix.with.ai.9b2f6d4a81": {
-    "ko": "이 체크는 실패 상태가 아닙니다."
-  },
   "auto.components.editor.rich.markdown.slash.commands.0ed9a7b38c": {
     "ko": "Mermaid 코드 블록을 삽입합니다."
   },
@@ -797,9 +383,6 @@
   "auto.components.editor.rich.markdown.slash.commands.f82c78a2ee": {
     "ko": "토글 텍스트"
   },
-  "auto.components.emulator.pane.emulator.pane.toolbar.868c0f2938": {
-    "ko": "작업 중…"
-  },
   "auto.components.feature.tips.FeatureTipActions.eb04abece8": {
     "ko": "나중에"
   },
@@ -829,24 +412,6 @@
   },
   "auto.components.feature.wall.BrowserAnimatedVisual.f39be6ca14": {
     "ko": "/signup"
-  },
-  "auto.components.feature.wall.ConnectIntegrationsList.33b650af52": {
-    "ko": "팀이 작업을 추적하는 서비스를 연결하세요. AICloud는 이슈 제목, 링크, 컨텍스트가 이미 첨부된 워크스페이스를 시작합니다."
-  },
-  "auto.components.feature.wall.ConnectIntegrationsList.code_host_tasks_caption": {
-    "ko": "코드 호스트의 이슈도 작업으로 사용할 수 있습니다."
-  },
-  "auto.components.feature.wall.ConnectIntegrationsList.list_end": {
-    "ko": ", 그리고 "
-  },
-  "auto.components.feature.wall.ConnectIntegrationsList.review_step_description": {
-    "ko": "AICloud가 PR 또는 MR 상태, 체크, 리뷰를 표시할 수 있도록 리뷰 공급자를 연결하세요."
-  },
-  "auto.components.feature.wall.ConnectIntegrationsList.review_step_title": {
-    "ko": "에이전트가 작업하는 동안 PR 상태 보기"
-  },
-  "auto.components.feature.wall.ConnectIntegrationsList.task_step_title": {
-    "ko": "AICloud를 떠나지 않고 작업에서 에이전트 시작"
   },
   "auto.components.feature.wall.EditorAnimatedVisual.22ae7b4d9d": {
     "ko": "팀을 위한 간단한 메모 - 출시하기 전에 남은 항목을 정리합니다."
@@ -947,134 +512,17 @@
   "auto.components.floating.terminal.FloatingTerminalToggleButton.4cb418b991": {
     "ko": "플로팅 워크스페이스 표시, 새 활동"
   },
-  "auto.components.github.GitHubMarkdownComposer.8f1c2d4e6a": {
-    "ko": "미리 볼 내용이 없습니다"
-  },
-  "auto.components.github.GitHubMarkdownComposer.b7e4a1c902": {
-    "ko": "붙여넣거나, 끌어다 놓거나, 클릭해서 파일 추가"
-  },
-  "auto.components.github.GitHubMarkdownComposer.c91f0a2b14": {
-    "ko": "작성"
-  },
-  "auto.components.github.GitHubMarkdownComposer.d82b1e3f05": {
-    "ko": "미리보기"
-  },
-  "auto.components.github.GitHubMarkdownComposer.e3bd59143c": {
-    "ko": "삽입"
-  },
-  "auto.components.github.IssueSourceSelector.51d1608920": {
-    "ko": "origin"
-  },
-  "auto.components.github.PRFilterDropdowns.01f3f3d161": {
-    "ko": "작성자"
-  },
-  "auto.components.github.PRFilterDropdowns.9d0f2eda6d": {
-    "ko": "라벨"
-  },
-  "auto.components.github.PRFilterDropdowns.b27b7e526c": {
-    "ko": "리뷰 요청 대상"
-  },
-  "auto.components.github.PRFilterSections.24754c44ad": {
-    "ko": "작성자"
-  },
-  "auto.components.github.PRFilterSections.b1d9fdea08": {
-    "ko": "라벨"
-  },
-  "auto.components.github.pr.merge.state.039c072f94": {
-    "ko": "뒤처짐"
-  },
-  "auto.components.github.pr.merge.state.1432ecff30": {
-    "ko": "GitHub에서는 이 PR을 병합할 수 있다고 하지만 일부 체크가 실패했습니다."
-  },
-  "auto.components.github.pr.merge.state.4e2507176b": {
-    "ko": "체크 대기 중"
-  },
-  "auto.components.github.pr.merge.state.87fa36ac83": {
-    "ko": "체크 실패"
-  },
-  "auto.components.github.pr.merge.state.9bd983ce8f": {
-    "ko": "GitHub에서는 이 PR을 병합할 수 있다고 하지만 체크가 아직 실행 중입니다."
-  },
-  "auto.components.github.pr.merge.state.a5b66afb58": {
-    "ko": "체크 통과"
-  },
-  "auto.components.github.pr.merge.state.b289646bcd": {
-    "ko": "GitHub에 따르면 이 PR에 변경 요청이 있습니다."
-  },
-  "auto.components.github.pr.merge.state.fbd4f57f0a": {
-    "ko": "체크를 통과했습니다. 병합 전에 병합 가능 여부를 다시 확인합니다."
-  },
-  "auto.components.github.project.ProjectCell.54cac64427": {
-    "ko": "행에 저장소 슬러그가 없습니다."
-  },
-  "auto.components.github.project.ProjectCell.8d669084f6": {
-    "ko": "제한됨"
-  },
-  "auto.components.github.project.ProjectCell.af5d8c912a": {
-    "ko": "제한된 항목"
-  },
-  "auto.components.github.project.ProjectPicker.9b36829267": {
-    "ko": "보기를 찾을 수 없습니다."
-  },
-  "auto.components.github.project.ProjectPicker.b3044b7a25": {
-    "ko": "최근"
-  },
-  "auto.components.github.project.ProjectViewWrapper.067119985c": {
-    "ko": "GitHub 검색, 예: assignee:@me is:open"
-  },
-  "auto.components.github.project.ProjectViewWrapper.1850fceac8": {
-    "ko": "{{value0}}/{{value1}}이(가) AICloud에 추가되어 있지 않습니다. 작업을 시작하려면 추가하거나 GitHub에서 여세요."
-  },
-  "auto.components.github.project.ProjectViewWrapper.1aa7c952b9": {
-    "ko": "프로젝트 보기"
-  },
-  "auto.components.github.project.ProjectViewWrapper.4d2a77a119": {
-    "ko": "기능 요청 제출"
-  },
   "auto.components.gitlab.gitlab.rate.limit.display.3e2c982cfa": {
     "ko": "남음, 재설정까지"
   },
   "auto.components.gitlab.gitlab.rate.limit.display.ea8ad0bae8": {
     "ko": "/"
   },
-  "auto.components.jira.connect.dialog.2849ddb295": {
-    "ko": "Atlassian 이메일"
-  },
-  "auto.components.jira.connect.dialog.3d81bf3ab3": {
-    "ko": "API 토큰"
-  },
-  "auto.components.jira.connect.dialog.4a2ab52781": {
-    "ko": "확인 중…"
-  },
-  "auto.components.jira.connect.dialog.7b3967c12f": {
-    "ko": "Atlassian API 토큰"
-  },
   "auto.components.jira.connect.dialog.8090504a3e": {
     "ko": "다음에서 토큰 생성:"
   },
-  "auto.components.jira.connect.dialog.8388bdea2b": {
-    "ko": "Jira 사이트 연결"
-  },
-  "auto.components.jira.connect.dialog.d785c42b8b": {
-    "ko": "Jira Cloud 사이트 URL, Atlassian 이메일, API 토큰을 사용해 이슈를 탐색합니다."
-  },
-  "auto.components.jira.connect.dialog.e176f9d0c5": {
-    "ko": "Jira Cloud 사이트 URL"
-  },
   "auto.components.jira.connect.dialog.fdd26d81cc": {
     "ko": "Atlassian 계정 설정"
-  },
-  "auto.components.linear-issue-attribute-filter-dropdowns.allWorkspacesBody": {
-    "ko": "상태, 담당자, 라벨 필터는 단일 Linear 워크스페이스의 ID를 사용합니다. 해당 속성으로 필터링할 워크스페이스 하나를 선택하세요."
-  },
-  "auto.components.linear-issue-attribute-filter-dropdowns.allWorkspacesTitle": {
-    "ko": "워크스페이스 선택"
-  },
-  "auto.components.linear-issue-attribute-filter-dropdowns.teamRequired": {
-    "ko": "이 워크스페이스의 상태, 담당자, 라벨을 로드하려면 팀을 선택하세요."
-  },
-  "auto.components.linear.api.key.dialog.edec49dfae": {
-    "ko": "lin_api_..."
   },
   "auto.components.linear.priority.icon.c43d3e065b": {
     "ko": "우선순위:"
@@ -1082,41 +530,8 @@
   "auto.components.linear.project.view.surfaces.06b887d622": {
     "ko": "처음 표시"
   },
-  "auto.components.linear.project.view.surfaces.111bef9aa8": {
-    "ko": "리드"
-  },
-  "auto.components.linear.project.view.surfaces.20b9d09b7d": {
-    "ko": "알 수 없음"
-  },
   "auto.components.linear.project.view.surfaces.3ad562bdf4": {
     "ko": "범위 내 이슈"
-  },
-  "auto.components.linear.project.view.surfaces.3be47aed6f": {
-    "ko": "우선순위"
-  },
-  "auto.components.linear.project.view.surfaces.563501f191": {
-    "ko": "진행률"
-  },
-  "auto.components.linear.project.view.surfaces.65bda65159": {
-    "ko": "멤버"
-  },
-  "auto.components.linear.project.view.surfaces.7616c986c6": {
-    "ko": "열린 이슈 {{value0}}개"
-  },
-  "auto.components.linear.project.view.surfaces.c8db98b73b": {
-    "ko": "리소스"
-  },
-  "auto.components.linear.project.view.surfaces.ef90b21366": {
-    "ko": "보기를 찾을 수 없습니다."
-  },
-  "auto.components.linear.project.view.surfaces.f059181bd9": {
-    "ko": "비공개"
-  },
-  "auto.components.linear.project.view.surfaces.f5ef24cf46": {
-    "ko": "진행 현황"
-  },
-  "auto.components.linear.scope.selector.89f6580dbf": {
-    "ko": "팀 검색..."
   },
   "auto.components.mobile.MobilePage.e17393c6a3": {
     "ko": "휴대폰 미리보기"
@@ -1159,9 +574,6 @@
   },
   "auto.components.onboarding.AgentStep.yoloPermissionsTooltip": {
     "ko": "중단을 줄이기 위해 에이전트 권한 확인을 건너뜁니다."
-  },
-  "auto.components.onboarding.IntegrationsStep.0b4a7d23ab": {
-    "ko": "로그인 중"
   },
   "auto.components.onboarding.OnboardingFlow.windowsTerminalSubtitle": {
     "ko": "새 창에서 사용할 기본 셸과 터미널에서 오른쪽 클릭이 동작하는 방식을 선택하세요."
@@ -1301,20 +713,8 @@
   "auto.components.right.sidebar.AiVaultSessionRow.revealLog": {
     "ko": "로그 위치 열기"
   },
-  "auto.components.right.sidebar.ChecksPanel.5c88c6db07": {
-    "ko": "{{value0}}에서 열기"
-  },
-  "auto.components.right.sidebar.ChecksPanel.dda5924a40": {
-    "ko": "체크를 보려면 Git 브랜치와 호스팅 리뷰 컨텍스트가 필요합니다."
-  },
-  "auto.components.right.sidebar.ChecksPanel.fdb27637f2": {
-    "ko": "게시 중…"
-  },
   "auto.components.right.sidebar.FileExplorerRow.revealInFinder": {
     "ko": "Finder에서 보기"
-  },
-  "auto.components.right.sidebar.GitHubPRStackMap.316039b5db": {
-    "ko": "체크 결과 대기 중"
   },
   "auto.components.right.sidebar.PortsPanel.0f1d8cd324": {
     "ko": "바인딩"
@@ -1334,23 +734,14 @@
   "auto.components.right.sidebar.SourceControl.6d7f2a47e5": {
     "ko": "폴더 변경 사항 버리기"
   },
-  "auto.components.right.sidebar.SourceControl.812cb992ee": {
-    "ko": "{{value0}}에서 열기"
-  },
   "auto.components.right.sidebar.SourceControl.834cb3f23d": {
     "ko": "AI로 수정"
   },
   "auto.components.right.sidebar.SourceControl.8cde1a2fb0": {
     "ko": "스테이징"
   },
-  "auto.components.right.sidebar.SourceControl.aaf1451654": {
-    "ko": "초안 {{value0}} 만들기"
-  },
   "auto.components.right.sidebar.SourceControl.c05fe04839": {
     "ko": "{{value0}}의 포크로 푸시됩니다(origin 아님)."
-  },
-  "auto.components.right.sidebar.SourceControl.d37e68f61d": {
-    "ko": "리뷰용 브랜치를 준비하는 중…"
   },
   "auto.components.right.sidebar.SourceControlAgentActionDialog.808cfe0a3b": {
     "ko": "이 저장소"
@@ -1373,35 +764,8 @@
   "auto.components.right.sidebar.SourceControlTextGenerationDialogForm.551ffd111b": {
     "ko": "--model sonnet"
   },
-  "auto.components.right.sidebar.checks.panel.content.0975eeaaef": {
-    "ko": "충돌하는 파일"
-  },
-  "auto.components.right.sidebar.checks.panel.content.3a71a6ed0b": {
-    "ko": "체크와 병합을 완료하려면 먼저 충돌을 해결하세요."
-  },
-  "auto.components.right.sidebar.checks.panel.content.a2fb3f4408": {
-    "ko": "처음 100개 작업 표시"
-  },
-  "auto.components.right.sidebar.checks.panel.content.b45db92d0e": {
-    "ko": "수정"
-  },
   "auto.components.right.sidebar.checks.panel.content.b8c4e2a1f7": {
     "ko": "전체 로그 보기"
-  },
-  "auto.components.right.sidebar.checks.panel.content.c16762ac8c": {
-    "ko": "아래 체크와 댓글은 현재 가져온 컨텍스트를 보여줍니다."
-  },
-  "auto.components.right.sidebar.checks.panel.content.d7a2f9c401": {
-    "ko": "해결되지 않은 {{value0}} 댓글 보내기"
-  },
-  "auto.components.right.sidebar.checks.panel.content.ee07b33924": {
-    "ko": "알 수 없음"
-  },
-  "auto.components.right.sidebar.gitlab.mr.merge.state.49ac4fec10": {
-    "ko": "체크 실패"
-  },
-  "auto.components.right.sidebar.gitlab.mr.merge.state.bf628700f6": {
-    "ko": "파이프라인이 성공해야 합니다"
   },
   "auto.components.right.sidebar.index.8bc2bbc3a0": {
     "ko": "탐색기"
@@ -1430,12 +794,6 @@
   "auto.components.right.sidebar.pull.policy.notice.title": {
     "ko": "Pull 정책 필요"
   },
-  "auto.components.right.sidebar.right.panel.comment.composer.256300f8ea": {
-    "ko": "굵게"
-  },
-  "auto.components.right.sidebar.right.panel.comment.composer.542bf6a7e2": {
-    "ko": "기울임"
-  },
   "auto.components.right.sidebar.source.control.ai.recovery.launch.216f762bd7": {
     "ko": "워크스페이스 연결을 확인할 수 없습니다."
   },
@@ -1460,36 +818,6 @@
   "auto.components.right.sidebar.source.control.primary.action.5a477d80cb": {
     "ko": "모든 변경 사항 스테이징"
   },
-  "auto.components.right.sidebar.source.control.primary.action.a5d1f7b036": {
-    "ko": "{{value0}}을 만들기 전에 커밋을 게시하세요."
-  },
-  "auto.components.right.sidebar.source.control.primary.action.b6e2a8c147": {
-    "ko": "{{value0}}을 만들기 전에 커밋을 푸시하세요."
-  },
-  "auto.components.right.sidebar.source.control.primary.action.b8e4f2a901": {
-    "ko": "원격 작업이 끝날 때까지 기다리세요."
-  },
-  "auto.components.right.sidebar.source.control.primary.action.c7f3b9d258": {
-    "ko": "{{value0}}을 만들기 전에 이 브랜치를 동기화하세요."
-  },
-  "auto.components.right.sidebar.source.control.primary.action.c9f3a1b802": {
-    "ko": "{{value0}}을 만들기 전에 충돌을 해결하세요."
-  },
-  "auto.components.right.sidebar.source.control.primary.action.d8a4c0e369": {
-    "ko": "{{value0}}을 만들기 전에 인증하세요."
-  },
-  "auto.components.right.sidebar.source.control.primary.action.e3b9d5f814": {
-    "ko": "기본 브랜치에서는 {{value0}}을 만들 수 없습니다."
-  },
-  "auto.components.right.sidebar.source.control.primary.action.e9b5d1f470": {
-    "ko": "{{value0}}을 만들기 전에 브랜치를 체크아웃하세요."
-  },
-  "auto.components.right.sidebar.source.control.primary.action.f0c6e2a581": {
-    "ko": "이 브랜치는 아직 {{value0}}을 만들 준비가 되지 않았습니다."
-  },
-  "auto.components.right.sidebar.source.control.primary.action.f4c0e6a925": {
-    "ko": "{{value0}}을 만들기 전에 변경 사항을 커밋하세요."
-  },
   "auto.components.right.sidebar.source.control.primary.action.h3i4j5k607": {
     "ko": "이 브랜치에서 {{value0}}을 만들 수 있는지 확인 중…"
   },
@@ -1507,12 +835,6 @@
   },
   "auto.components.rightSidebar.FolderWorkspaceWorktreesPanel.unavailable": {
     "ko": "폴더 워크스페이스에서만 워크스페이스가 표시됩니다."
-  },
-  "auto.components.rightSidebar.FolderWorkspacePrChecksPanel.allChecksPassing": {
-    "ko": "모든 체크 통과"
-  },
-  "auto.components.rightSidebar.FolderWorkspacePrChecksPanel.reviewChecks": {
-    "ko": "리뷰 체크"
   },
   "auto.components.settings.AccountsPane.b15ce90870": {
     "ko": "{{value0}} -> {{value1}}. 이전 세션을 계속하기 전에 실행 중인 Claude 터미널을 다시 시작하세요."
@@ -1601,9 +923,6 @@
   "auto.components.settings.CommitMessageAiPane.b8b6fd55b4": {
     "ko": "{prompt}"
   },
-  "auto.components.settings.CommitMessageAiPane.d8b6764d79": {
-    "ko": "가능한 경우 리뷰 템플릿 사용"
-  },
   "auto.components.settings.DefaultWindowsProjectRuntimeSetting.defaultRuntime": {
     "ko": "기본 프로젝트 런타임"
   },
@@ -1667,29 +986,11 @@
   "auto.components.settings.GeneralPane.projectRuntimeDescription": {
     "ko": "별도로 재정의하지 않은 로컬 Windows 프로젝트의 기본 런타임입니다."
   },
-  "auto.components.settings.GeneralSupportSection.6922c1fa2b": {
-    "ko": "GitHub에서 AICloud 스타 누르기"
-  },
-  "auto.components.settings.GeneralSupportSection.964acc6bb4": {
-    "ko": "스타"
-  },
   "auto.components.settings.GeneralWorkspaceSettingsSection.5567191a6e": {
     "ko": "찾아보기"
   },
   "auto.components.settings.GeneralWorkspaceSettingsSection.ba3480642f": {
     "ko": "워크스페이스 중첩"
-  },
-  "auto.components.settings.IntegrationsPane.1683acbac4": {
-    "ko": "풀 리퀘스트, MR, 검사 및 리뷰에 사용할 호스트를 연결합니다."
-  },
-  "auto.components.settings.IntegrationsPane.3ba07f933b": {
-    "ko": "작업을 탐색하고 연결된 이슈 세부 정보로 워크스페이스를 시작합니다."
-  },
-  "auto.components.settings.LinearAgentSkillGuide.noteLinkedBody": {
-    "ko": "작업에서 만든 워크트리는 이슈가 컨텍스트로 연결되어 있어 이슈 작업이 가장 원활합니다."
-  },
-  "auto.components.settings.LinearAgentSkillPane.howToUseDescription": {
-    "ko": "클릭하면 Linear 스킬이 설치된 연결 워크트리용 프롬프트를 복사합니다."
   },
   "auto.components.settings.ManageSessionsSection.2896a50f50": {
     "ko": "터미널 {{value0}}(으)로 이동"
@@ -1699,15 +1000,6 @@
   },
   "auto.components.settings.McpConfigSection.6bac9ddfc6": {
     "ko": "SSH 저장소는 원격 파일 시스템을 통해 읽힙니다. 스타터 생성은 워크스페이스 루트 구성으로 제한됩니다."
-  },
-  "auto.components.settings.MobileEmulatorExamples.4daa95f25a": {
-    "ko": "AICloud CLI 스킬이 설치된 프로젝트의 Claude Code, Codex 또는 다른 에이전트에 이들 중 하나를 붙여넣으세요."
-  },
-  "auto.components.settings.MobileEmulatorSettingsPane.a4f1c82d90": {
-    "ko": "비활성화됨"
-  },
-  "auto.components.settings.MobileEmulatorSettingsPane.ae1612c58c": {
-    "ko": "가용성"
   },
   "auto.components.settings.NotificationsPane.4aa5085cd7": {
     "ko": "사용자 지정:"
@@ -1933,9 +1225,6 @@
   },
   "auto.components.settings.SshTargetForm.f42d844544": {
     "ko": "예: cloudflared access ssh --hostname %h"
-  },
-  "auto.components.settings.TasksPane.6b23a34f6d": {
-    "ko": "Jira"
   },
   "auto.components.settings.TerminalAppearanceSection.52854a5608": {
     "ko": "블록"
@@ -2285,24 +1574,6 @@
   "auto.components.settings.browser.use.search.d5afa54d21": {
     "ko": "Edge 프로필"
   },
-  "auto.components.settings.cli.source.control.integration.cards.54a640af7a": {
-    "ko": "GitLab CLI 설치"
-  },
-  "auto.components.settings.cli.source.control.integration.cards.6f30fc4216": {
-    "ko": "이 런타임에서는 아직 GitHub CLI 상태를 사용할 수 없습니다."
-  },
-  "auto.components.settings.cli.source.control.integration.cards.7755c28af5": {
-    "ko": "GitHub CLI 설치"
-  },
-  "auto.components.settings.cli.source.control.integration.cards.8cbc39f862": {
-    "ko": "자세히 알아보기"
-  },
-  "auto.components.settings.cli.source.control.integration.cards.account_scope_prefix": {
-    "ko": "계정 범위"
-  },
-  "auto.components.settings.cli.source.control.integration.cards.faddeb763d": {
-    "ko": "이 런타임에서는 아직 GitLab CLI 상태를 사용할 수 없습니다."
-  },
   "auto.components.settings.commit.message.ai.search.37c65bbb44": {
     "ko": "수정"
   },
@@ -2390,9 +1661,6 @@
   "auto.components.settings.general.search.2f42852568": {
     "ko": "트리"
   },
-  "auto.components.settings.general.search.36a72f0d9e": {
-    "ko": "GitHub에서 AICloud에 스타 주기"
-  },
   "auto.components.settings.general.search.3a73054565": {
     "ko": "우회"
   },
@@ -2414,9 +1682,6 @@
   "auto.components.settings.general.search.93f6ec5e70": {
     "ko": "디렉터리"
   },
-  "auto.components.settings.general.search.bdfb6dc21b": {
-    "ko": "좋아요"
-  },
   "auto.components.settings.general.search.c56cb6f1c2": {
     "ko": "네트워크"
   },
@@ -2428,9 +1693,6 @@
   },
   "auto.components.settings.general.search.e1ee631696": {
     "ko": "편집기"
-  },
-  "auto.components.settings.general.search.e4fb4516d0": {
-    "ko": "스타"
   },
   "auto.components.settings.general.search.ebf8f056b5": {
     "ko": "zed"
@@ -2453,9 +1715,6 @@
   "auto.components.settings.git.search.6ee3cfff02": {
     "ko": "git diff"
   },
-  "auto.components.settings.git.search.b7e52124c7": {
-    "ko": "속도 제한"
-  },
   "auto.components.settings.git.search.bae91effdd": {
     "ko": "최신 기준 브랜치"
   },
@@ -2464,18 +1723,6 @@
   },
   "auto.components.settings.input.search.c4440c3986": {
     "ko": "붙여넣기"
-  },
-  "auto.components.settings.integrations.search.03a7b275be": {
-    "ko": "ADO"
-  },
-  "auto.components.settings.integrations.search.129fc59aa8": {
-    "ko": "Gitea"
-  },
-  "auto.components.settings.integrations.search.20540996ef": {
-    "ko": "자격 증명"
-  },
-  "auto.components.settings.integrations.search.581844769a": {
-    "ko": "MR"
   },
   "auto.components.settings.integrations.search.617603509b": {
     "ko": "Jira 연동"
@@ -2492,50 +1739,11 @@
   "auto.components.settings.integrations.search.b027b4b318": {
     "ko": "Linear 연동"
   },
-  "auto.components.settings.integrations.search.b40cbe5de4": {
-    "ko": "glab"
-  },
   "auto.components.settings.integrations.search.b50b71ef9d": {
     "ko": "GitLab 연동"
   },
-  "auto.components.settings.integrations.search.b79c21bd42": {
-    "ko": "GitHub"
-  },
-  "auto.components.settings.integrations.search.c450244ad7": {
-    "ko": "연동"
-  },
-  "auto.components.settings.integrations.search.e1263dd748": {
-    "ko": "Jira"
-  },
   "auto.components.settings.integrations.search.f16e41cc72": {
     "ko": "GitHub 연동"
-  },
-  "auto.components.settings.mobile.emulator.search.25d7bfbcd4": {
-    "ko": "udid"
-  },
-  "auto.components.settings.mobile.emulator.search.27397fe8e9": {
-    "ko": "Xcode 명령줄 도구"
-  },
-  "auto.components.settings.mobile.emulator.search.3211e7acf9": {
-    "ko": "xcrun"
-  },
-  "auto.components.settings.mobile.emulator.search.42bfab45d8": {
-    "ko": "가용성"
-  },
-  "auto.components.settings.mobile.emulator.search.7c5a8a2bee": {
-    "ko": "Xcode"
-  },
-  "auto.components.settings.mobile.emulator.search.84e5706975": {
-    "ko": "serve-sim"
-  },
-  "auto.components.settings.mobile.emulator.search.8ef0f08d36": {
-    "ko": "런타임"
-  },
-  "auto.components.settings.mobile.emulator.search.d4b7833894": {
-    "ko": "orca cli"
-  },
-  "auto.components.settings.mobile.emulator.search.ea1f51b980": {
-    "ko": "Xcode, simctl, serve-sim 및 에뮬레이터 기기가 준비되었는지 확인하세요."
   },
   "auto.components.settings.mobile.pane.search.16bff559a0": {
     "ko": "tailnet"
@@ -2623,9 +1831,6 @@
   },
   "auto.components.settings.privacy.search.79c319948b": {
     "ko": "사용량"
-  },
-  "auto.components.settings.providerAccountScope.remoteServer": {
-    "ko": "원격 서버: {{value0}}"
   },
   "auto.components.settings.quick.commands.search.2d8aff42be": {
     "ko": "실행"
@@ -2746,42 +1951,6 @@
   },
   "auto.components.settings.source.control.action.recipe.options.commitMessage": {
     "ko": "스테이징된 변경 사항에서 커밋 메시지를 생성합니다."
-  },
-  "auto.components.settings.task.tracker.integration.cards.1a12e33fe5": {
-    "ko": "Linear 액세스 추가"
-  },
-  "auto.components.settings.task.tracker.integration.cards.3e7c10d286": {
-    "ko": "테스트 중..."
-  },
-  "auto.components.settings.task.tracker.integration.cards.60996beda6": {
-    "ko": "Jira 사이트 추가"
-  },
-  "auto.components.settings.task.tracker.integration.cards.622c224082": {
-    "ko": "워크스페이스 액세스 추가"
-  },
-  "auto.components.settings.task.tracker.integration.cards.7ca5ffffdb": {
-    "ko": "Jira Cloud 이슈를 탐색하고 생성하며, 이슈에서 작업을 시작합니다."
-  },
-  "auto.components.settings.task.tracker.integration.cards.a1093a06c7": {
-    "ko": "설정 작업을 표시하기 전에 Jira 액세스를 확인하는 중입니다."
-  },
-  "auto.components.settings.task.tracker.integration.cards.a2c0015fb8": {
-    "ko": "확인됨"
-  },
-  "auto.components.settings.task.tracker.integration.cards.c90f2ef419": {
-    "ko": "다시 확인"
-  },
-  "auto.components.settings.task.tracker.integration.cards.dd3529015d": {
-    "ko": "{{value0}} 연결 해제"
-  },
-  "auto.components.settings.task.tracker.integration.cards.e2ff968276": {
-    "ko": "Jira 연결"
-  },
-  "auto.components.settings.task.tracker.integration.cards.fe9231215b": {
-    "ko": "설정 작업을 표시하기 전에 Linear 액세스를 확인하는 중입니다."
-  },
-  "auto.components.settings.tasks.search.3d81c26d78": {
-    "ko": "소스"
   },
   "auto.components.settings.terminal.clipboard.search.2061d8db1a": {
     "ko": "neovim"
@@ -2999,68 +2168,11 @@
   "auto.components.settings.terminal.windows.search.fcfa53920b": {
     "ko": "붙여넣기"
   },
-  "auto.components.settings.token.source.control.integration.cards.05863d2599": {
-    "ko": "Gitea REST API를 통한 PR 및 커밋 상태입니다."
-  },
-  "auto.components.settings.token.source.control.integration.cards.0613928cb3": {
-    "ko": "이 런타임에서는 아직 Gitea 상태를 사용할 수 없습니다."
-  },
-  "auto.components.settings.token.source.control.integration.cards.087feb92f1": {
-    "ko": ","
-  },
-  "auto.components.settings.token.source.control.integration.cards.0b5242f8a2": {
-    "ko": "{{value0}} · PR 및 커밋 상태"
-  },
-  "auto.components.settings.token.source.control.integration.cards.0eb50d5593": {
-    "ko": "Azure DevOps REST API 토큰을 통한 PR 및 빌드 상태입니다."
-  },
-  "auto.components.settings.token.source.control.integration.cards.0fa5629dad": {
-    "ko": "PR 및 빌드 상태"
-  },
-  "auto.components.settings.token.source.control.integration.cards.19fb419c12": {
-    "ko": "Gitea 자격 증명이 구성되어 있지만 인증할 수 없습니다. 토큰, API 기본 URL, 저장소 권한을 확인하고, 환경 변수가 변경되었다면 AICloud를 다시 시작하세요."
-  },
-  "auto.components.settings.token.source.control.integration.cards.1a9475dace": {
-    "ko": "자세히 알아보기"
-  },
-  "auto.components.settings.token.source.control.integration.cards.24ac1c69dc": {
-    "ko": "이 런타임에서는 아직 Bitbucket 상태를 사용할 수 없습니다."
-  },
-  "auto.components.settings.token.source.control.integration.cards.40f678df73": {
-    "ko": "Azure DevOps 자격 증명이 구성되어 있지만 인증할 수 없습니다. 토큰, API 기본 URL, 저장소 권한을 확인하고, 환경 변수가 변경되었다면 AICloud를 다시 시작하세요."
-  },
-  "auto.components.settings.token.source.control.integration.cards.52f75876be": {
-    "ko": "감지된 저장소의 PR 및 커밋 상태"
-  },
-  "auto.components.settings.token.source.control.integration.cards.54636c65d4": {
-    "ko": "감지된 Azure Repos의 PR 및 빌드 상태"
-  },
   "auto.components.settings.token.source.control.integration.cards.60708f23da": {
     "ko": "환경 변수를 설정하세요."
   },
-  "auto.components.settings.token.source.control.integration.cards.6154b02093": {
-    "ko": "Bitbucket 자격 증명이 구성되어 있지만 인증할 수 없습니다. 토큰과 저장소 권한을 확인하고, 환경 변수가 변경되었다면 AICloud를 다시 시작하세요."
-  },
   "auto.components.settings.token.source.control.integration.cards.6da9dfa5de": {
     "ko": "환경 변수를 설정하고, AICloud가 원격에서 API URL을 추론할 수 없는 경우에만"
-  },
-  "auto.components.settings.token.source.control.integration.cards.793a06e899": {
-    "ko": "다시 확인"
-  },
-  "auto.components.settings.token.source.control.integration.cards.7bbc9c64f0": {
-    "ko": "다음 환경 변수 중 하나를 설정하세요:"
-  },
-  "auto.components.settings.token.source.control.integration.cards.7bd345e3f6": {
-    "ko": "환경 변수를 설정하세요."
-  },
-  "auto.components.settings.token.source.control.integration.cards.b8a10b07c1": {
-    "ko": ". Azure DevOps Server를 직접 호스팅하거나 AICloud가 Git 원격 저장소에서 API 기본 URL을 알아낼 수 없는 경우"
-  },
-  "auto.components.settings.token.source.control.integration.cards.ea204f5e03": {
-    "ko": "{{value0}} · PR 및 빌드 상태"
-  },
-  "auto.components.settings.token.source.control.integration.cards.f3f47dc7de": {
-    "ko": "이 런타임에서는 아직 Azure DevOps 상태를 사용할 수 없습니다."
   },
   "auto.components.settings.useWarpThemeImport.import_failed": {
     "ko": "테마를 가져오지 못했습니다."
@@ -3650,9 +2762,6 @@
   "auto.components.tab.bar.tab.create.menu.options.164c394bab": {
     "ko": "파일 열기"
   },
-  "auto.components.tab.bar.tab.create.menu.options.1baeb07c17": {
-    "ko": "iOS 시뮬레이터"
-  },
   "auto.components.tab.bar.tab.create.menu.options.37ff3ddca1": {
     "ko": "Markdown 열기"
   },
@@ -3664,9 +2773,6 @@
   },
   "auto.components.tab.bar.tab.create.menu.options.a094576900": {
     "ko": "새 터미널"
-  },
-  "auto.components.tab.bar.tab.create.menu.options.bbaf4f85a4": {
-    "ko": "모바일 에뮬레이터"
   },
   "auto.components.tab.bar.tab.create.menu.options.c87ad57785": {
     "ko": "브라우저 탭"
@@ -3683,56 +2789,8 @@
   "auto.components.tab.group.AiVaultSessionDropLayer.sessionQueued": {
     "ko": "세션이 대기열에 추가됨"
   },
-  "auto.components.task.project.source.combobox.allProjects": {
-    "ko": "모든 프로젝트"
-  },
   "auto.components.task.project.source.combobox.hostCount": {
     "ko": "호스트 {{value0}}개"
-  },
-  "auto.components.task.project.source.combobox.noMatches": {
-    "ko": "검색과 일치하는 프로젝트가 없습니다."
-  },
-  "auto.components.task.project.source.combobox.noProjects": {
-    "ko": "프로젝트 없음"
-  },
-  "auto.components.task.project.source.combobox.searchProjects": {
-    "ko": "프로젝트 검색..."
-  },
-  "auto.components.taskPageEmptyState.changeQueryDescription": {
-    "ko": "쿼리를 변경하거나 지우세요."
-  },
-  "auto.components.taskPageEmptyState.noGitLabIssuesTitle": {
-    "ko": "GitLab 이슈 없음"
-  },
-  "auto.components.taskPageEmptyState.noGitLabMrsDescription": {
-    "ko": "이 필터와 일치하는 GitLab MR이 없습니다."
-  },
-  "auto.components.taskPageEmptyState.noGitLabMrsTitle": {
-    "ko": "GitLab MR 없음"
-  },
-  "auto.components.taskPageEmptyState.noGitLabWorkDescription": {
-    "ko": "이 필터와 일치하는 GitLab 작업이 없습니다."
-  },
-  "auto.components.taskPageEmptyState.noGitLabWorkTitle": {
-    "ko": "GitLab 작업 없음"
-  },
-  "auto.components.taskPageEmptyState.noMatchingGitHubWorkTitle": {
-    "ko": "일치하는 GitHub 작업 없음"
-  },
-  "auto.components.taskPageEmptyState.noProjectSourcesDescription": {
-    "ko": "AICloud가 어느 호스트/계정에서 작업을 가져올지 알 수 있도록 프로젝트 소스를 하나 이상 선택하세요."
-  },
-  "auto.components.taskPageEmptyState.noProjectSourcesTitle": {
-    "ko": "선택한 프로젝트 소스 없음"
-  },
-  "auto.components.taskSourceContextSummary.reconnectOrUpdateTitle": {
-    "ko": "이 소스를 불러오려면 {{value0}}을(를) 다시 연결하거나 업데이트하세요."
-  },
-  "auto.components.taskSourceContextSummary.someSourceHostsUnavailable": {
-    "ko": "일부 {{value0}} 소스 호스트를 사용할 수 없음: {{value1}}"
-  },
-  "auto.components.taskSourceContextSummary.sourceUnavailable": {
-    "ko": "{{value0}} 소스를 사용할 수 없음: {{value1}}"
   },
   "auto.components.terminal.pane.TerminalContextMenu.c2f0b72b8d": {
     "ko": "삽입"
@@ -3767,20 +2825,11 @@
   "auto.hooks.useSettingsNavigationMetadata.31e57d1c70": {
     "ko": "SSH를 통해 기존 머신의 파일, 터미널, Git, 워크스페이스를 사용합니다."
   },
-  "auto.hooks.useSettingsNavigationMetadata.3d65d3f1b9": {
-    "ko": "AICloud 및 코딩 에이전트의 모바일 에뮬레이터 지원을 구성합니다."
-  },
   "auto.hooks.useSettingsNavigationMetadata.40d80bad8a": {
     "ko": "베타"
   },
   "auto.hooks.useSettingsNavigationMetadata.7682607591": {
     "ko": "에이전트 및 터미널 이벤트에 대한 네이티브 데스크톱 알림입니다."
-  },
-  "auto.lib.pr.comment.audience.a7150a17bc": {
-    "ko": "사람"
-  },
-  "auto.lib.pr.comment.audience.empty.human": {
-    "ko": "사람 댓글이 없습니다."
   },
   "auto.lib.projectSkillRuntime.distroMissing": {
     "ko": "선택한 WSL 배포판을 사용할 수 없습니다. 사용 가능한 배포판을 선택하거나 이 프로젝트를 Windows로 전환하세요."
@@ -3803,23 +2852,14 @@
   "auto.lib.sparse.preset.draft.5915a0a1f6": {
     "ko": "루트, 절대 경로, 상위 경로가 아니라 저장소 기준 상대 디렉터리를 사용하세요."
   },
-  "auto.store.slices.editor.checkRunDetailsLoadFailed": {
-    "ko": "체크 세부 정보를 불러오지 못했습니다."
-  },
   "auto.store.slices.editor.checkRunDetailsUnavailable": {
     "ko": "이 체크에 사용할 수 있는 세부 정보가 없습니다."
-  },
-  "auto.store.slices.jira.856083302c": {
-    "ko": "더 새로운 요청이 있어 Jira 연결 요청을 건너뛰었습니다."
   },
   "auto.store.slices.repos.e649269645": {
     "ko": "선택한 호스트에 경로를 입력하려면 프로젝트 추가를 사용하세요."
   },
   "auto.web.WebConnect.4a4c017be1": {
     "ko": "엔드포인트:"
-  },
-  "checksPanel.unlinked.description": {
-    "ko": "이 워크스페이스에서는 PR #{{number}}이(가) 숨겨져 있습니다. 체크와 리뷰 세부 정보를 복원하려면 다시 연결하세요."
   },
   "components.native-chat.approval.allow": {
     "ko": "허용"
@@ -4646,44 +3686,17 @@
   "auto.components.settings.orchestration.search.c34045764e": {
     "ko": "에이전트 오케스트레이션"
   },
-  "auto.components.settings.MobileEmulatorAgentControlRow.d94ca6a623": {
-    "ko": "에이전트가 모바일 에뮬레이터 제어를 포함하여 AICloud CLI 명령을 사용할 수 있도록 합니다."
-  },
-  "auto.components.settings.MobileEmulatorAgentControlRow.ff4b7e65d6": {
-    "ko": "코딩 에이전트가 AICloud CLI 명령을 사용하여 활성 모바일 에뮬레이터를 제어하도록 합니다."
-  },
   "auto.components.settings.MobileEmulatorAgentControlRow.2a674aa810": {
     "ko": "에이전트 모바일 에뮬레이터 제어"
   },
   "auto.components.settings.MobileEmulatorSettingsPane.f2f8d97bb6": {
     "ko": "에이전트 모바일 에뮬레이터 제어"
   },
-  "auto.components.settings.MobileEmulatorSettingsPane.f9af91ea26": {
-    "ko": "새 모바일 에뮬레이터를 표시하고 에이전트가 활성 에뮬레이터에 연결하도록 허용합니다."
-  },
-  "auto.components.settings.MobileEmulatorSettingsPane.bc39d0f115": {
-    "ko": "AICloud 및 코딩 에이전트에 대한 모바일 에뮬레이터 지원을 구성합니다."
-  },
   "auto.components.settings.MobileEmulatorSettingsPane.b2fd62ea75": {
     "ko": "새 에뮬레이터 탭 및 에이전트 연결 명령을 위한 기본 장치입니다. 자동 선택은 이미 실행 중인 장치를 선호합니다."
   },
-  "auto.components.settings.Settings.01f9d36292": {
-    "ko": "AICloud 및 코딩 에이전트에 대한 모바일 에뮬레이터 지원을 구성합니다."
-  },
-  "auto.components.settings.mobile.emulator.search.f8b871d655": {
-    "ko": "에이전트 CLI"
-  },
   "auto.components.settings.mobile.emulator.search.ea3eac39bb": {
     "ko": "에이전트 CLI 제어"
-  },
-  "auto.components.settings.mobile.emulator.search.b8ddd13195": {
-    "ko": "에이전트 에뮬레이터"
-  },
-  "auto.components.settings.mobile.emulator.search.9595354cff": {
-    "ko": "AICloud 및 코딩 에이전트에 대한 모바일 에뮬레이터 지원을 구성합니다."
-  },
-  "auto.components.settings.MobileEmulatorSdkStatus.b94ff260e6": {
-    "ko": "Android Studio 다운로드"
   },
   "auto.components.settings.BaseRefPicker.086ce7f369": {
     "ko": "기본 브랜치를 따르는 중({{value0}})"
@@ -4982,24 +3995,6 @@
   "auto.components.settings.AdvancedNetworkSettingsSection.823e0f15b1": {
     "ko": "AICloud 네트워크 요청 및 로컬 터미널의 자식 프로세스에 사용할 프록시 URL입니다."
   },
-  "auto.components.settings.cli.source.control.integration.cards.d5b3be8ecd": {
-    "ko": "다시 확인"
-  },
-  "auto.components.settings.cli.source.control.integration.cards.1f2b347bd3": {
-    "ko": "MR, 이슈, 할 일, 파이프라인을 지원하는"
-  },
-  "auto.components.settings.cli.source.control.integration.cards.statusUnavailable": {
-    "ko": "사용할 수 없음"
-  },
-  "auto.components.settings.linear.agent.skill.search.linear": {
-    "ko": "Linear"
-  },
-  "auto.components.settings.linear.agent.skill.search.orcaLinear": {
-    "ko": "orca-linear"
-  },
-  "auto.components.settings.bitbucket.integration.card.accountUnknown": {
-    "ko": "Bitbucket Cloud"
-  },
   "auto.components.settings.UnsealedCredentialNotice.body": {
     "ko": "{{credential}}이(가) 암호화되지 않은 상태로 저장되어 있습니다. 이 시스템에는 AICloud가 사용할 수 있는 OS 키링이 없습니다. 디스크나 디스크 백업을 읽을 수 있는 사람은 이 자격 증명도 읽을 수 있습니다. gnome-keyring 또는 kwallet을 설치하고 잠금 해제한 뒤 다시 저장해 암호화하세요."
   },
@@ -5086,18 +4081,6 @@
   },
   "auto.components.settings.SshPassphraseDialog.981352fb42": {
     "ko": "다음 연결 대상의 인증 요청을 완료하세요:"
-  },
-  "auto.components.right.sidebar.GitHubPRStackMap.e6cb964305": {
-    "ko": "열림"
-  },
-  "auto.components.right.sidebar.GitHubPRStackMap.3511405914": {
-    "ko": "닫힘"
-  },
-  "auto.components.right.sidebar.GitHubPRStackMap.8a9bdc36c0": {
-    "ko": "병합됨"
-  },
-  "auto.components.right.sidebar.GitHubPRStackMap.838aadf512": {
-    "ko": "체크 실패"
   },
   "auto.components.mobile.NetworkInterfacePicker.custom-section": {
     "ko": "사용자 지정"
@@ -5201,18 +4184,6 @@
   "auto.components.settings.VoicePane.dictationModesDescription": {
     "ko": "토글: {{shortcut}} 단축키를 한 번 누르면 받아쓰기를 시작하고, 다시 누르면 중지합니다. 길게 누르기: {{shortcut}} 단축키를 누르고 있는 동안 받아쓰기합니다."
   },
-  "auto.components.settings.task.tracker.integration.cards.connectedSiteSingular": {
-    "ko": "사이트 {{count}}개 연결됨"
-  },
-  "auto.components.settings.task.tracker.integration.cards.connectedSitePlural": {
-    "ko": "사이트 {{count}}개 연결됨"
-  },
-  "auto.components.settings.task.tracker.integration.cards.connectedWorkspaceSingular": {
-    "ko": "워크스페이스 {{count}}개 연결됨"
-  },
-  "auto.components.settings.task.tracker.integration.cards.connectedWorkspacePlural": {
-    "ko": "워크스페이스 {{count}}개 연결됨"
-  },
   "worktree.setupTerminalTitle": {
     "ko": "초기 설정"
   },
@@ -5239,12 +4210,6 @@
   },
   "auto.components.TaskPage.memberCountPlural": {
     "ko": "멤버 {{count}}명"
-  },
-  "auto.components.onboarding.IntegrationsStep.linearWorkspacesLinkedSingular": {
-    "ko": "워크스페이스 {{count}}개가 연결되었습니다. 언제든지 다른 워크스페이스를 추가하거나 접근 권한이 제한된 API 키를 교체할 수 있습니다."
-  },
-  "auto.components.onboarding.IntegrationsStep.linearWorkspacesLinkedPlural": {
-    "ko": "워크스페이스 {{count}}개가 연결되었습니다. 언제든지 다른 워크스페이스를 추가하거나 접근 권한이 제한된 API 키를 교체할 수 있습니다."
   },
   "auto.components.settings.browser.search.terminalLinkActions.actions": {
     "ko": "작업"
@@ -5275,9 +4240,6 @@
   },
   "auto.components.right.sidebar.FileExplorerRow.a06551beee": {
     "ko": "Enter"
-  },
-  "auto.components.right.sidebar.github.pr.stack.confirmation.84f6f5b9eb": {
-    "ko": "포함됨: {{numbers}}. "
   },
   "browser.history.enterKey": {
     "ko": "Enter"
@@ -5348,9 +4310,6 @@
   "auto.components.settings.browser.search.userAgent.identity": {
     "ko": "ID"
   },
-  "auto.components.PullRequestPage.03282ff3b9": {
-    "ko": "리뷰어가 요청됨"
-  },
   "auto.components.settings.PluginContributionActionSyntax.openExtension": {
     "ko": "{{value0}} 파일을 열면 적용됩니다"
   },
@@ -5366,9 +4325,6 @@
   "bots.chats.newTag": {
     "ko": "신규"
   },
-  "bots.github.setup.new": {
-    "ko": "신규"
-  },
   "components.contextualTours.badgeNew": {
     "ko": "새 기능"
   },
@@ -5381,9 +4337,6 @@
   "settings.bots.tools.sourcePlaceholder": {
     "ko": "https://… 또는 npx …"
   },
-  "auto.components.TaskPage.issueStateDuplicate": {
-    "ko": "중복"
-  },
   "settings.bots.tidyUp.review": {
     "ko": "검토"
   },
@@ -5395,9 +4348,6 @@
   },
   "components.native-chat.reply.action": {
     "ko": "답장"
-  },
-  "common.new": {
-    "ko": "새로 만들기"
   },
   "components.tabGroup.splitPaneLanding.new": {
     "ko": "새로 만들기"

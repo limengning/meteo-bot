@@ -193,5 +193,3 @@ export function useSourceControlConflictAbort({
     handleAbortRebase
   }
 }
-
-export type SourceControlConflictAbort = ReturnType<typeof useSourceControlConflictAbort>

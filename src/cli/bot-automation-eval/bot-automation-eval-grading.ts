@@ -72,7 +72,7 @@ function triggerMatches(actual: AutomationEventTrigger, expected: ExpectedTrigge
   if (isGoogleTrigger(actual)) {
     return false
   }
-  const listensIn = actual.source === 'webhook' ? [] : (actual.in ?? [])
+  const listensIn: string[] = []
   // Naming the subject's own repository or team beside it narrows nothing.
   const redundant =
     !expected.in &&

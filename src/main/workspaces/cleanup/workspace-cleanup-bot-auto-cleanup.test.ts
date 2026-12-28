@@ -10,6 +10,7 @@ import { getDefaultPersistedState } from '../../../shared/orca-profiles/constant
 import type { RuntimeWorktreePsSummary } from '../../../shared/worktree/catalog/runtime-worktree-contracts'
 import { composeWorktreeHostIdentity } from '../../../shared/worktree/host-qualified-identity'
 import { canonicalWorktreeIdentity } from '../../../shared/worktree/identity'
+import { composeWorktreeId } from '../../../shared/worktree/id'
 import type { WorktreeMeta } from '../../../shared/worktree/meta-types'
 import {
   folderWorkspaceKey,
@@ -108,7 +109,9 @@ function createRealGitRepoAndWorktree(options?: {
     badgeColor: '#000',
     addedAt: 0
   }
-  return { repo, worktreePath, worktreeId: `${repo.id}::${worktreePath}` }
+  // Why: scan ids use Git's checkout spelling (C:/… under Git for Windows), not node:path's.
+  const wtPath = git(worktreePath, ['rev-parse', '--show-toplevel'])
+  return { repo, worktreePath, worktreeId: composeWorktreeId(repo.id, wtPath) }
 }
 
 function makeSummary(args: {

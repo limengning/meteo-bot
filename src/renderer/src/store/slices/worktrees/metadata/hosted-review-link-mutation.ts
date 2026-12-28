@@ -2,7 +2,6 @@ import type { AppStoreSet } from '../../../types'
 import {
   clearCopyReviewLinks,
   deleteCopyTombstones,
-  dropCopyTombstone,
   moveCopyTombstones,
   reviewClearTombstoneKey,
   type WorktreeCopyClear,
@@ -50,43 +49,8 @@ export function hasBranchScopedHostedReviewContext(worktree: Worktree): boolean 
   return hasHostedReviewLinks(worktree) || worktree.pushTarget !== undefined
 }
 
-export function hasHostedReviewLinkUpdates(updates: Partial<WorktreeMeta>): boolean {
-  return HOSTED_REVIEW_LINK_KEYS.some((key) => key in updates) || 'pushTarget' in updates
-}
-
-export function hasChangedHostedReviewLinkUpdates(
-  updates: Partial<WorktreeMeta>,
-  worktree: Worktree
-): boolean {
-  return HOSTED_REVIEW_LINK_KEYS.some((key) => key in updates && updates[key] !== worktree[key])
-}
-
 export function getHostedReviewLinkMutationGeneration(worktreeId: string): number {
   return hostedReviewLinkMutationGenerationByWorktreeId.get(worktreeId) ?? 0
-}
-
-/** A manual relink; naming the relinked copy keeps a same-path twin's own clear guard. */
-export function bumpHostedReviewLinkMutationGeneration(
-  worktreeId: string,
-  relinkedCopy?: Partial<Pick<Worktree, 'hostId' | 'runtimeOwnerEnvironmentId'>>
-): void {
-  const generation = getHostedReviewLinkMutationGeneration(worktreeId) + 1
-  hostedReviewLinkMutationGenerationByWorktreeId.set(worktreeId, generation)
-  const owner = relinkedCopy ? worktreeCopyOwnerKey(relinkedCopy) : undefined
-  if (owner === undefined) {
-    deleteCopyTombstones(hostedReviewLinkClearTombstonesByCopy, worktreeId)
-    pruneHostedReviewLinkWorktreeAliasesForId(worktreeId)
-    return
-  }
-  const siblingGuarded = dropCopyTombstone(
-    hostedReviewLinkClearTombstonesByCopy,
-    worktreeId,
-    owner,
-    generation
-  )
-  if (!siblingGuarded) {
-    pruneHostedReviewLinkWorktreeAliasesForId(worktreeId)
-  }
 }
 
 export function pruneHostedReviewLinkMutationGenerations(worktreeIds: Iterable<string>): void {
@@ -119,18 +83,6 @@ export function resolveHostedReviewLinkWorktreeId(worktreeId: string): string {
     current = next
   }
   return worktreeId
-}
-
-export function pruneHostedReviewLinkWorktreeAliasesForId(worktreeId: string): void {
-  for (const [alias, target] of Array.from(hostedReviewLinkWorktreeIdAliases)) {
-    if (
-      alias === worktreeId ||
-      target === worktreeId ||
-      resolveHostedReviewLinkWorktreeId(alias) === worktreeId
-    ) {
-      hostedReviewLinkWorktreeIdAliases.delete(alias)
-    }
-  }
 }
 
 export function migrateHostedReviewLinkMutationGeneration(

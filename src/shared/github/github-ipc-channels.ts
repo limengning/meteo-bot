@@ -11,7 +11,6 @@ export const GITHUB_WORK_ITEM_CHANNELS = [
   'gh:notifyWorkItemMutated',
   'gh:prFileContents'
 ] as const
-export type GitHubWorkItemChannel = (typeof GITHUB_WORK_ITEM_CHANNELS)[number]
 
 export const GITHUB_PR_READ_CHANNELS = [
   'gh:repoSlug',
@@ -22,7 +21,6 @@ export const GITHUB_PR_READ_CHANNELS = [
   'gh:setPRCommentReaction',
   'gh:resolveReviewThread'
 ] as const
-export type GitHubPRReadChannel = (typeof GITHUB_PR_READ_CHANNELS)[number]
 
 export const GITHUB_PROJECT_VIEW_CHANNELS = [
   'gh:listAccessibleProjects',
@@ -42,14 +40,12 @@ export const GITHUB_PROJECT_VIEW_CHANNELS = [
   'gh:listIssueTypesBySlug',
   'gh:updateIssueTypeBySlug'
 ] as const
-export type GitHubProjectViewChannel = (typeof GITHUB_PROJECT_VIEW_CHANNELS)[number]
 
 export const GITHUB_PR_REVIEW_CHANNELS = [
   'gh:setPRFileViewed',
   'gh:addPRReviewCommentReply',
   'gh:addPRReviewComment'
 ] as const
-export type GitHubPRReviewChannel = (typeof GITHUB_PR_REVIEW_CHANNELS)[number]
 
 export const GITHUB_PR_MUTATION_CHANNELS = [
   'gh:updatePRTitle',
@@ -62,7 +58,6 @@ export const GITHUB_PR_MUTATION_CHANNELS = [
   'gh:removePRReviewers',
   'gh:submitPRReview'
 ] as const
-export type GitHubPRMutationChannel = (typeof GITHUB_PR_MUTATION_CHANNELS)[number]
 
 export const GITHUB_ISSUE_MUTATION_CHANNELS = [
   'gh:updateIssue',
@@ -70,7 +65,6 @@ export const GITHUB_ISSUE_MUTATION_CHANNELS = [
   'gh:listLabels',
   'gh:listAssignableUsers'
 ] as const
-export type GitHubIssueMutationChannel = (typeof GITHUB_ISSUE_MUTATION_CHANNELS)[number]
 
 export const GITHUB_ACCOUNT_CHANNELS = [
   'gh:viewer',
@@ -81,4 +75,3 @@ export const GITHUB_ACCOUNT_CHANNELS = [
   'gh:listBindableAccounts',
   'gh:validateAccountBinding'
 ] as const
-export type GitHubAccountChannel = (typeof GITHUB_ACCOUNT_CHANNELS)[number]

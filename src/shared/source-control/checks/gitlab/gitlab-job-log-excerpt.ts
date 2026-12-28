@@ -1,6 +1,5 @@
 import { stripAnsiEscapeSequences } from '../../../terminal/protocol/escape/ansi-escape-sequences'
 import { sliceCheckLogTail } from '../logs/check-job-log-tail-slice'
-import type { GitLabJobTraceResult } from '../../../gitlab/gitlab-types'
 
 // Runners can prefix each line with `<time> <stream><O|E>` and a space, or `+` when it continues that stream's last line.
 const TIMESTAMP_PREFIX_PATTERN = /^\d{4}-\d\d-\d\dT[\d:.]+Z ([\da-f]{2}[OE])([ +])/
@@ -53,9 +52,4 @@ export function gitLabJobTraceToLogExcerpt(trace: string): string {
     // Bare-CR progress redraws must become newlines or they defeat line-based tails.
     .replace(/\r\n?/g, '\n')
   return sliceCheckLogTail(readable).trim()
-}
-
-/** Applied in main so only the excerpt crosses IPC / the runtime RPC socket. */
-export function toGitLabJobLogExcerptResult(result: GitLabJobTraceResult): GitLabJobTraceResult {
-  return result.ok ? { ok: true, trace: gitLabJobTraceToLogExcerpt(result.trace) } : result
 }

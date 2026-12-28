@@ -51,16 +51,6 @@ function preflightCacheKey(wslTarget: WslPreflightTarget | null): string {
   return wslTarget ? `wsl:${wslTarget.distro ?? ''}` : LOCAL_PREFLIGHT_CACHE_KEY
 }
 
-/** @internal - tests need a clean preflight cache between cases. */
-export function _resetPreflightCache(): void {
-  cachedLocal = null
-  cachedByWslDistro.clear()
-  preflightInFlight.clear()
-  latestPreflightRun.clear()
-  // In-flight probes must not repopulate the cleared cache.
-  preflightCacheEpoch += 1
-}
-
 /** A CLI verdict and, on the local path, the exact copy that produced it. */
 type CommandRuntime = {
   installed: boolean

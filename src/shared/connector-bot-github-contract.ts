@@ -105,22 +105,7 @@ export function gitHubLinkedAccounts(state: ConnectorGitHubState): ConnectorGitH
     : []
 }
 
-/** The linked user an installation's row names: the first linked one that sees it. */
-export function gitHubLoginFor(state: ConnectorGitHubState, installationId: string): string | null {
-  const accounts = gitHubLinkedAccounts(state)
-  return (
-    accounts.find((entry) => entry.installations.includes(installationId))?.login ??
-    state.account?.login ??
-    null
-  )
-}
-
 /** gh is signed out on the host that answered, so its bots can't act on GitHub as their owner. */
 export function ghSignedOut(state: ConnectorGitHubState | null): boolean {
   return state?.gh === 'signed-out'
-}
-
-/** Linked, with an installation: a bot turned on for GitHub answers there. */
-export function gitHubOn(state: ConnectorGitHubState): boolean {
-  return state.account !== null && state.installations.length > 0
 }

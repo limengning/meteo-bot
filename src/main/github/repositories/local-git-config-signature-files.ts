@@ -178,20 +178,6 @@ export function gitConfigEnvSignatureKey(): string {
   ])
 }
 
-/** Resolve repo-local config roots only (`commonDir/config` and `gitDir/config.worktree`). */
-export async function resolveRepoLocalGitConfigRoots(
-  repoPath: string
-): Promise<{ headPath: string; configPaths: readonly string[] } | null> {
-  const located = await findEnclosingGitDir(repoPath, {})
-  if (!located) {
-    return null
-  }
-  return {
-    headPath: join(located.gitDir, 'HEAD'),
-    configPaths: [join(located.commonDir, 'config'), join(located.gitDir, 'config.worktree')]
-  }
-}
-
 /**
  * Resolve global/XDG/system config roots (declines signing for relative GIT_CONFIG_GLOBAL/SYSTEM overrides).
  * `knownLocation` lets a caller that just located the repository skip a second Git-dir discovery walk.

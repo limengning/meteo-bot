@@ -1,9 +1,5 @@
-import type { ClassifiedError } from '../../errors/classified-error'
 import type { ExecutionHostId } from '../../execution-host/execution-host'
-import {
-  GITHUB_ISSUE_CLOSE_REASONS,
-  type GitHubIssueCloseReason
-} from '../../work-items/issue-mutation-types'
+import { GITHUB_ISSUE_CLOSE_REASONS } from '../../work-items/issue-mutation-types'
 import type { PRCheckDetail } from '../checks/check-types'
 import type { GitHubIssueTimelineItem, PRComment } from '../comments/comment-types'
 import type {
@@ -17,22 +13,10 @@ import type {
   ProviderCheckSummary
 } from '../pull-requests/pull-request-types'
 import type { GitHubPRViewerReview } from '../pull-requests/pr-review-submission'
-import type {
-  GitHubRepositoryIdentity as GitHubOwnerRepo,
-  GitHubRepositoryIdentity
-} from '../repositories/repository-identity'
+import type { GitHubRepositoryIdentity } from '../repositories/repository-identity'
 
 export const GITHUB_ISSUE_STATE_REASONS = [...GITHUB_ISSUE_CLOSE_REASONS, 'reopened'] as const
 export type GitHubIssueStateReason = (typeof GITHUB_ISSUE_STATE_REASONS)[number]
-
-export function getClosedIssueReason(
-  item: Pick<GitHubWorkItem, 'type' | 'state' | 'stateReason'>
-): GitHubIssueCloseReason | undefined {
-  if (item.type !== 'issue' || item.state !== 'closed') {
-    return undefined
-  }
-  return GITHUB_ISSUE_CLOSE_REASONS.find((reason) => reason === item.stateReason)
-}
 
 export type GitHubWorkItem = {
   id: string
@@ -120,42 +104,4 @@ export type GitHubWorkItemDetails = {
   assignees?: string[]
 }
 
-/** Piggyback issue/PR sources on Tasks refresh to avoid another IPC round trip. Per-source failures preserve successful items;
- * render items alongside error banners (e.g. private upstream 403), never discard the other side’s success. */
-export type ListWorkItemsResult<T> = {
-  items: T[]
-  sources: {
-    /** Affirmative other-forge identity; absent on unresolved or legacy results. */
-    ineligible?: true
-    issues: GitHubOwnerRepo | null
-    prs: GitHubOwnerRepo | null
-    /** Raw origin independent of preferences; compare candidates without inferring from effective PR source.
-     * Absent from older hosts' results: unavailable evidence, distinct from a present unresolved `null`. */
-    originCandidate?: GitHubOwnerRepo | null
-    /** Raw upstream independent of preferences; selector visibility/tooltips need it even when effective issues source is origin. */
-    upstreamCandidate?: GitHubOwnerRepo | null
-  }
-  errors?: {
-    issues?: ClassifiedError
-    prs?: ClassifiedError
-  }
-  /** Present only when requested upstream was missing and origin was used; renderer shows a once-per-session toast.
-   * Optional literal true preserves legacy consumers and forbids erroneous explicit false writes. */
-  issueSourceFellBack?: true
-}
-
 export const GITHUB_WORK_ITEMS_BATCH_MAX = 4
-
-export type ListWorkItemsBatchEntry<T> = {
-  items: T[]
-  errors?: ListWorkItemsResult<T>['errors']
-  /** Set when this query threw while a sibling query in the same batch succeeded. */
-  error?: string
-}
-
-/** Multiple queries against one repo in one RPC, sharing remote resolution and one operation slot. */
-export type ListWorkItemsBatchResult<T> = {
-  results: ListWorkItemsBatchEntry<T>[]
-  sources: ListWorkItemsResult<T>['sources']
-  issueSourceFellBack?: true
-}

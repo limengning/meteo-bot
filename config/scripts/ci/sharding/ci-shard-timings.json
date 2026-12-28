@@ -3183,7 +3183,6 @@
       "tests/e2e/global-setup-inherited-git-env.unit.test.ts": 664,
       "tests/e2e/layout/publication/cleared-draft-frames.unit.test.ts": 1082,
       "tests/e2e/layout/publication/closed-tab-resume.unit.test.ts": 4597,
-      "tests/e2e/workspaces/reference-add-shared-folder.unit.test.ts": 2560,
       "tests/e2e/workspaces/worktree-rm-stale-dispatch.unit.test.ts": 23040
     }
   },

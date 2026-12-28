@@ -265,5 +265,3 @@ export function useSourceControlCommitAction({
 
   return { handleCommit, handleCompleteMerge }
 }
-
-export type SourceControlCommitAction = ReturnType<typeof useSourceControlCommitAction>

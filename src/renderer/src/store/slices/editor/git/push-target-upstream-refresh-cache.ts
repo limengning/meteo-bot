@@ -144,7 +144,3 @@ export function invalidateAutomaticPushTargetUpstreamStatusCache(input: {
     }
   }
 }
-
-export function clearAutomaticPushTargetUpstreamStatusCache(): void {
-  automaticPushTargetUpstreamRefreshCache.clear()
-}

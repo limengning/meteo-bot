@@ -91,20 +91,20 @@ function workspacesText(row: FirstLookRow, t: BotChatTranslate): string {
 
 function toolsText(row: FirstLookRow, t: BotChatTranslate): string {
   if (row.state !== 'done') {
-    return t('bots.firstScreen.toolsReading', 'Your tools: MCP servers…')
+    return t('bots.firstScreen.toolsReading', 'Your tools: connectors…')
   }
   if (row.count === undefined) {
-    return t('bots.firstScreen.toolsDone', 'Looked at your MCP servers')
+    return t('bots.firstScreen.toolsDone', 'Looked at your connectors')
   }
   if (row.count === 0) {
-    return t('bots.firstScreen.toolsNone', 'No MCP servers yet')
+    return t('bots.firstScreen.toolsNone', 'No connectors yet')
   }
   const names = namesText(row.names ?? [], t)
   return row.count === 1
-    ? t('bots.firstScreen.toolsOne', '1 MCP server: {{names}}', {
+    ? t('bots.firstScreen.toolsOne', '1 connector: {{names}}', {
         names
       })
-    : t('bots.firstScreen.toolsMany', '{{count}} MCP servers: {{names}}', {
+    : t('bots.firstScreen.toolsMany', '{{count}} connectors: {{names}}', {
         count: row.count,
         names
       })

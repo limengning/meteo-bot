@@ -21,6 +21,7 @@ import { createRuntimeSkillCommands } from '../integrations/skill/create-runtime
 import type { RuntimeSkillCommandOwner } from '../integrations/skill/runtime-skill-command-contract'
 import { createRepositoryControls } from '../repositories/create-repository-controls'
 import type { LazyRuntimeRepositoryHooksCommands } from '../repositories/lazy-runtime-repository-hooks-commands'
+import type { LazyRuntimeRepositoryIssueCommand } from '../repositories/lazy-runtime-repository-issue-command'
 import type { TabListFileOpen } from '../session-tabs/person/tab-list-file-open'
 import { createLazyMobileSpeechOwners } from '../speech/lazy-mobile-speech-owners'
 import {
@@ -46,6 +47,7 @@ export class RuntimeCommandsPart implements RuntimeCommands {
 
   readonly gitCommands: RuntimeGitCommands
   readonly repositoryHooks: LazyRuntimeRepositoryHooksCommands
+  readonly repositoryIssueCommand: LazyRuntimeRepositoryIssueCommand
 
   readonly clientSettings: RuntimeClientSettingsController
   readonly skillCommands: RuntimeSkillCommandOwner
@@ -85,7 +87,9 @@ export class RuntimeCommandsPart implements RuntimeCommands {
     this.acquireFileWatcherRemoval = watcherRemoval.acquire
 
     this.gitCommands = createRuntimeGitCommands(deps, this.runtimeFileTargets)
-    this.repositoryHooks = createRepositoryControls(deps).repositoryHooks
+    const repositoryControls = createRepositoryControls(deps)
+    this.repositoryHooks = repositoryControls.repositoryHooks
+    this.repositoryIssueCommand = repositoryControls.repositoryIssueCommand
 
     this.skillCommands = createRuntimeSkillCommands(deps)
     this.clientSettings = new RuntimeClientSettingsController(

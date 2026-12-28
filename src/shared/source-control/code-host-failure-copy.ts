@@ -1,5 +1,3 @@
-import type { ClassifiedError } from '../errors/classified-error'
-
 // One English table for GitHub/GitLab operation failures: main builds the wire `error`, the renderer translates by code.
 export const CODE_HOST_FAILURE_COPY = {
   titleRequired: 'Title is required',
@@ -60,54 +58,3 @@ export const CODE_HOST_FAILURE_COPY = {
 } as const
 
 export type CodeHostFailureCode = keyof typeof CODE_HOST_FAILURE_COPY
-
-/** Wire shape: `error` stays English for older clients; `errorDetail` is verbatim gh/glab text. */
-export type CodeHostFailure = {
-  ok: false
-  error: string
-  errorCode?: string
-  errorDetail?: string
-}
-
-export function codeHostFailureText(code: CodeHostFailureCode, detail?: string): string {
-  return CODE_HOST_FAILURE_COPY[code].replace('{{detail}}', () => detail ?? '')
-}
-
-export function codeHostFailure(code: CodeHostFailureCode, detail?: string): CodeHostFailure {
-  return {
-    ok: false,
-    error: codeHostFailureText(code, detail),
-    errorCode: code,
-    ...(detail !== undefined ? { errorDetail: detail } : {})
-  }
-}
-
-export function classifiedCodeHostError(
-  type: ClassifiedError['type'],
-  code: CodeHostFailureCode,
-  detail?: string
-): ClassifiedError {
-  return {
-    type,
-    message: codeHostFailureText(code, detail),
-    code,
-    ...(detail !== undefined ? { detail } : {})
-  }
-}
-
-/** Carries a classified gh/glab failure onto an `{ ok: false }` result. */
-export function classifiedFailure(classified: ClassifiedError): CodeHostFailure {
-  return {
-    ok: false,
-    error: classified.message,
-    ...(classified.code !== undefined ? { errorCode: classified.code } : {}),
-    ...(classified.detail !== undefined ? { errorDetail: classified.detail } : {})
-  }
-}
-
-/** A single failure keeps its code; several are joined in English only. */
-export function combinedClassifiedFailure(errors: readonly ClassifiedError[]): CodeHostFailure {
-  return errors.length === 1
-    ? classifiedFailure(errors[0])
-    : { ok: false, error: errors.map((e) => e.message).join('; ') }
-}

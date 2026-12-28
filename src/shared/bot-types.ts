@@ -39,8 +39,6 @@ export {
   type BotItemsStale,
   type BotMember,
   type BotNotifications,
-  type BotSlackApp,
-  type BotLinear,
   type BotDiscordServer,
   type BotLarkApp,
   type Bot,
@@ -226,29 +224,6 @@ export function discordMembersOf(members: readonly BotMember[], guildId: string)
 /** Feishu/Lark people allowed in one connected app. */
 export function larkMembersOf(members: readonly BotMember[], appId: string): BotMember[] {
   return botMembersFrom(members, 'lark').filter((member) => member.workspaceId === appId)
-}
-
-/**
- * GitHub people saved before orgs had rows, put in each org the bot is in now (`installationIds`,
- * less the removed ones), so an org added later starts with nobody and a removal is per org.
- */
-export function withGitHubMembersTagged<T extends Pick<Bot, 'members' | 'github'>>(
-  bot: T,
-  installationIds: readonly string[]
-): T {
-  const removed = bot.github?.removedInstallationIds ?? []
-  const orgs = installationIds.filter((id) => !removed.includes(id))
-  const untagged = (member: BotMember) =>
-    botMemberSource(member) === 'github' && member.workspaceId === undefined
-  if (!bot.github || orgs.length === 0 || !bot.members.some(untagged)) {
-    return bot
-  }
-  return {
-    ...bot,
-    members: bot.members.flatMap((member) =>
-      untagged(member) ? orgs.map((workspaceId) => ({ ...member, workspaceId })) : [member]
-    )
-  }
 }
 
 /** The GitHub people allowed to ask the bot in one installation; one saved with none (not yet tagged), in every one. */

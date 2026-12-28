@@ -1,10 +1,8 @@
-import { findGitSubcommandIndex } from '../../git/commands/git-command-classification'
 import { parseGitHubIssueOrPRLink, type RepoSlug } from '../../github/repositories/links'
 import { parseGitLabIssueOrMRLink, type ProjectSlug } from '../../new-workspace/gitlab-links'
 import type { NativeChatMessage } from '../native-chat-types'
 import { shellHeredocs, withoutHeredocBodyLines } from './native-chat-shell-heredocs'
 import { nativeChatToolCallScript } from './native-chat-tool-call-script'
-import { pairToolBlocks } from './native-chat-tool-pairs'
 
 export type NativeChatOpenedPullRequest =
   | { provider: 'github'; url: string; slug: RepoSlug; number: number }
@@ -54,22 +52,6 @@ export function shellCode(script: string): string {
   )
 }
 
-// Redirections outside quotes: an fd copy or close (`2>&1`, `>&2`, `<&-`), or a file target
-// (`>out`, `2>>log`, `&>log`, `>|f`, `< in`). Quoted text and escapes match first and stay.
-const FD = '(?:(?<=^|\\s)\\d+)?'
-const TARGET = `(?:[^\\s;&|<>()'"\\\\]|\\\\[\\s\\S]|'[^']*'|"(?:\\\\[\\s\\S]|[^"\\\\])*")+`
-const TEXT_OR_REDIRECTION = new RegExp(
-  `(${QUOTED_OR_COMMENT.source})|${FD}[<>]&(?:\\d+|-)(?=$|\\s)|(?:${FD}(?:>>|>\\||<>|>|<)|&>>|&>)\\s*${TARGET}`,
-  'gmu'
-)
-
-/** A command with its unquoted redirections removed, so `git push 2>&1` reads as `git push`. */
-export function withoutShellRedirections(command: string): string {
-  return command.replace(TEXT_OR_REDIRECTION, (match, text: string | undefined) =>
-    text === undefined ? ' ' : match
-  )
-}
-
 /** Where a script's commands sit between the separators outside quotes. */
 function shellSegmentRanges(script: string): { start: number; end: number }[] {
   const segments: { start: number; end: number }[] = []
@@ -108,26 +90,6 @@ function shellSegmentRanges(script: string): { start: number; end: number }[] {
   }
   segments.push({ start, end: script.length })
   return segments
-}
-
-/** A script split at command separators that sit outside quotes. */
-export function shellSegments(script: string): string[] {
-  return shellSegmentRanges(script).map(({ start, end }) => script.slice(start, end))
-}
-
-const WHITESPACE = /\s+/u
-// Code without this word can't push, so it skips the costlier command split and word scan.
-const PUSH_WORD = /\bpush\b/u
-
-/** Index of the `push` subcommand after a command's `git`, past its global options; -1 if none. */
-export function gitPushIndex(words: readonly string[]): number {
-  const git = words.indexOf('git')
-  if (git === -1) {
-    return -1
-  }
-  const offset = findGitSubcommandIndex(words.slice(git + 1))
-  const subcommand = git + 1 + offset
-  return offset !== -1 && words[subcommand] === 'push' ? subcommand : -1
 }
 
 /** One pull request however its URL was printed (`/pull/12` and `/pull/12/files`). */
@@ -211,136 +173,6 @@ export function pullRequestsOpenedBy(
     opened.set(nativeChatOpenedPullRequestKey(parsed), parsed)
   }
   return opened.size > creates ? [] : [...opened.values()]
-}
-
-// Commands after which a pull request's title, counts or state may have changed.
-const CHANGES_PULL_REQUEST =
-  /\b(?:git\s+push|gh\s+pr\s+(?:merge|edit|close|reopen|ready)|glab\s+mr\s+(?:merge|update|close|reopen))\b/u
-
-/** Also `git push` behind git's global options, as in `git -C <dir> push`. */
-function changesPullRequest(code: string): boolean {
-  return (
-    CHANGES_PULL_REQUEST.test(code) ||
-    (PUSH_WORD.test(code) &&
-      shellSegments(code).some((segment) => gitPushIndex(segment.trim().split(WHITESPACE)) !== -1))
-  )
-}
-
-export type NativeChatTurnOpenedPullRequests = {
-  byTurn: ReadonlyMap<string, readonly NativeChatOpenedPullRequest[]>
-  /** Create commands' results cut to a head; their full text decides what they opened. */
-  clippedCreateOutputs: readonly string[]
-  /** The newest finished command that may have changed a pull request, so cards reread it. */
-  latestChangeKey: string | undefined
-}
-
-/** What one message's own commands did; a message's blocks never change once written. */
-type MessageEvidence = {
-  opened: readonly NativeChatOpenedPullRequest[]
-  clipped: readonly string[]
-  changeKey: string | undefined
-}
-
-/** Reused across transcript updates so a streaming reply rescans only rows that changed. */
-export type NativeChatOpenedPullRequestsCache = WeakMap<NativeChatMessage, MessageEvidence>
-
-function messageEvidence(
-  message: NativeChatMessage,
-  fullOutputs: ReadonlyMap<string, string | null> | undefined
-): MessageEvidence {
-  const opened: NativeChatOpenedPullRequest[] = []
-  const clipped: string[] = []
-  let changeKey: string | undefined
-  for (const [pairIndex, { call, result }] of pairToolBlocks(message.blocks).entries()) {
-    // A failed call still opened its pull request when it printed one, as in
-    // `gh pr create && gh pr checks --watch` with a failing check.
-    if (!call || !result || call.state === 'running') {
-      continue
-    }
-    const script = nativeChatToolCallScript(call.name, call.input)
-    // Only a line continuation can join parts of a command word when stripping shell text.
-    if (!script || !/gh|glab|push|\\\n/u.test(script)) {
-      continue
-    }
-    const creates = isPullRequestCreateScript(script)
-    if (creates || changesPullRequest(shellCode(script))) {
-      changeKey = `${message.id}:${pairIndex}`
-    }
-    if (!creates || result.incompletePrEvidence) {
-      continue
-    }
-    let output = result.output
-    if (result.fullOutputItemId) {
-      const whole = fullOutputs?.get(result.fullOutputItemId)
-      if (whole === undefined) {
-        // Evidence past the clipped head can add a pull request or disqualify one; wait for it.
-        clipped.push(result.fullOutputItemId)
-        continue
-      }
-      // Null: the host can't give it whole, so the head is all the evidence there is.
-      output = whole ?? result.output
-    }
-    opened.push(...pullRequestsOpenedBy(script, commandOutputText(output)))
-  }
-  return { opened, clipped, changeKey }
-}
-
-/** Pull requests each turn's own commands opened, in the order they were opened. A partly loaded
- *  turn shows none until its create call is loaded. */
-export function nativeChatTurnOpenedPullRequests(
-  messages: readonly NativeChatMessage[],
-  turnKeys: readonly (string | undefined)[],
-  options: {
-    partialTurnKey?: string
-    /** Clipped results read whole, by `fullOutputItemId`; null when the host can't. */
-    fullOutputs?: ReadonlyMap<string, string | null>
-    /** Valid for one `fullOutputs`; pass a new one when it changes. */
-    cache?: NativeChatOpenedPullRequestsCache
-  } = {}
-): NativeChatTurnOpenedPullRequests {
-  const byTurn = new Map<string, NativeChatOpenedPullRequest[]>()
-  const clippedCreateOutputs: string[] = []
-  let latestChangeKey: string | undefined
-  for (const [index, message] of messages.entries()) {
-    let evidence = options.cache?.get(message)
-    if (!evidence) {
-      evidence = messageEvidence(message, options.fullOutputs)
-      options.cache?.set(message, evidence)
-    }
-    latestChangeKey = evidence.changeKey ?? latestChangeKey
-    const turnKey = turnKeys[index]
-    if (!turnKey || turnKey === options.partialTurnKey) {
-      continue
-    }
-    clippedCreateOutputs.push(...evidence.clipped)
-    for (const pullRequest of evidence.opened) {
-      const list = byTurn.get(turnKey) ?? []
-      const key = nativeChatOpenedPullRequestKey(pullRequest)
-      if (!list.some((known) => nativeChatOpenedPullRequestKey(known) === key)) {
-        list.push(pullRequest)
-      }
-      byTurn.set(turnKey, list)
-    }
-  }
-  return { byTurn, clippedCreateOutputs, latestChangeKey }
-}
-
-/** Older Codex transcripts keep a command's output as JSON (`{"output": "...", "metadata": ...}`). */
-function commandOutputText(output: string): string {
-  if (!output.startsWith('{')) {
-    return output
-  }
-  try {
-    const parsed: unknown = JSON.parse(output)
-    return parsed !== null &&
-      typeof parsed === 'object' &&
-      'output' in parsed &&
-      typeof parsed.output === 'string'
-      ? parsed.output
-      : output
-  } catch {
-    return output
-  }
 }
 
 /** Whether a row ran a host's create command, before its output (maybe clipped) says what opened. */

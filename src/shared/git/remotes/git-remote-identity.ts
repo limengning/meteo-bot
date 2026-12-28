@@ -173,9 +173,3 @@ export function deriveGitRemoteIdentity(stdout: string): GitRemoteIdentity | nul
       }
     : null
 }
-
-/** The remote that plays origin's role when origin is missing or a local path, picked as project identity picks it. */
-export function deriveOriginStandInRemoteName(stdout: string): string | null {
-  const selected = networkRemotesInPrimaryOrder(stdout).find((entry) => entry.name !== 'upstream')
-  return selected && selected.name !== 'origin' ? selected.name : null
-}

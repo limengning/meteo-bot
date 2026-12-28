@@ -46,6 +46,3 @@ export type ConnectorLinearMembersResponse = z.infer<typeof ConnectorLinearMembe
 
 /** The desktop's own code for a cloud with Linear off (every Linear route answers 404). */
 export const BOT_LINEAR_OFF = 'linear_off'
-
-/** A Linear issue key, e.g. ENG-123, as the cloud's comments route takes it. */
-export const LINEAR_ISSUE_KEY_PATTERN = /^[A-Za-z0-9]{1,16}-[0-9]{1,9}$/

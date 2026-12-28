@@ -3,10 +3,7 @@ import type { GitPushTarget } from '../../worktree/types'
 import type { HostedReviewState } from './hosted-review-contracts'
 import { isPositiveHostedReviewNumber } from './hosted-review-contracts'
 import { getPublishTargetDisplayName } from '../../git/remotes/git-publish-target-status'
-import {
-  gitRefTargetsBranchName,
-  splitRemoteBranchName
-} from '../../git/remotes/git-remote-branch-name'
+import { gitRefTargetsBranchName } from '../../git/remotes/git-remote-branch-name'
 
 export function hasUsableHostedReviewPushTarget(args: {
   pushTarget?: GitPushTarget
@@ -33,20 +30,6 @@ export function hasUsableHostedReviewPushTarget(args: {
   return args.upstreamStatus?.hasConfiguredPushTarget === true
 }
 
-/** Where to push a branch that was renamed while its open PR keeps the old name on the server. */
-export function resolveRenamedBranchPushTarget(
-  review: { state: HostedReviewState; headRefName?: string } | null,
-  upstreamStatus: GitUpstreamStatus | undefined
-): GitPushTarget | undefined {
-  if (!upstreamStatus?.formerBranchTip || (review?.state !== 'open' && review?.state !== 'draft')) {
-    return undefined
-  }
-  const upstream = splitRemoteBranchName(upstreamStatus.upstreamName ?? '')
-  return upstream && upstream.branchName === review.headRefName
-    ? { ...upstream, formerBranchTip: upstreamStatus.formerBranchTip }
-    : undefined
-}
-
 export function hasResolvableHostedReviewPushTargetLink(args: {
   linkedGitHubPR?: number | null
   fallbackGitHubPR?: number | null
@@ -57,23 +40,6 @@ export function hasResolvableHostedReviewPushTargetLink(args: {
     isPositiveHostedReviewNumber(args.linkedGitHubPR) ||
     isPositiveHostedReviewNumber(args.fallbackGitHubPR) ||
     isPositiveHostedReviewNumber(args.linkedGitLabMR)
-  )
-}
-
-export function hasPositiveHostedReviewNumberLink(args: {
-  linkedGitHubPR?: number | null
-  fallbackGitHubPR?: number | null
-  linkedGitLabMR?: number | null
-  linkedBitbucketPR?: number | null
-  linkedAzureDevOpsPR?: number | null
-  linkedGiteaPR?: number | null
-}): boolean {
-  // Build on resolvable links so every resolvable provider also blocks unsafe pushes.
-  return (
-    hasResolvableHostedReviewPushTargetLink(args) ||
-    isPositiveHostedReviewNumber(args.linkedBitbucketPR) ||
-    isPositiveHostedReviewNumber(args.linkedAzureDevOpsPR) ||
-    isPositiveHostedReviewNumber(args.linkedGiteaPR)
   )
 }
 

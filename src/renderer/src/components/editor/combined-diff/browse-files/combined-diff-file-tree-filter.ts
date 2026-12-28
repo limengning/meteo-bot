@@ -1,5 +1,4 @@
 import { basename } from '@/lib/path'
-import type { GitBranchChangeEntry } from '../../../../../../shared/git/diff/git-diff-compare-types'
 import type { DiffSection } from '../../diff/sections/diff-section-types'
 import { isClipboardTextByteLengthOverLimit } from '../../../../../../shared/clipboard/clipboard-text'
 import {
@@ -7,15 +6,8 @@ import {
   toComposedSearchQuery
 } from '../../../../../../shared/quick-open/quick-open-path-search'
 import {
-  buildSourceControlTree,
-  compactSourceControlTree,
-  flattenSourceControlTree
-} from '../../../../../../shared/source-control/listing/source-control-tree'
-import {
   isGitStatusEntry,
-  type CombinedDiffBranchTreeArea,
-  type CombinedDiffFileTreeEntry,
-  type CombinedDiffFileTreeMode
+  type CombinedDiffFileTreeEntry
 } from '../resolve-changes/combined-diff-section-identity'
 
 export const NO_EXTENSION_KEY = '(no extension)'
@@ -72,15 +64,4 @@ export function getCombinedDiffFileTreeEntriesMatchingStaticFilters({
     }
     return !hasQuery || includesComposedSearchText(getEntrySearchText(entry), composedQuery)
   })
-}
-
-export function getCombinedDiffBranchEntriesInTreeOrder(
-  mode: Extract<CombinedDiffFileTreeMode, 'branch' | 'commit'>,
-  entries: readonly GitBranchChangeEntry[]
-): GitBranchChangeEntry[] {
-  const area: CombinedDiffBranchTreeArea = mode === 'commit' ? 'combined-commit' : 'combined-branch'
-  const roots = compactSourceControlTree(buildSourceControlTree(area, [...entries]))
-  return flattenSourceControlTree(roots, new Set())
-    .filter((node) => node.type === 'file')
-    .map((node) => node.entry)
 }

@@ -2,12 +2,14 @@ import { projectGroupHookOwner } from '#shared/workspace-setup/hooks/workspace-h
 import { getWorktreeCreatePrefetchGitOptions } from '../../workspaces/execution-host/project-runtime-git-options'
 import type { RuntimeCommandsDeps } from '../construction/runtime-commands-contract'
 import { LazyRuntimeRepositoryHooksCommands } from './lazy-runtime-repository-hooks-commands'
+import { LazyRuntimeRepositoryIssueCommand } from './lazy-runtime-repository-issue-command'
 
 export type RepositoryControls = {
   repositoryHooks: LazyRuntimeRepositoryHooksCommands
+  repositoryIssueCommand: LazyRuntimeRepositoryIssueCommand
 }
 
-/** Wires a repository's orca.yaml hooks. */
+/** Wires a repository's orca.yaml hooks and issue command. */
 export function createRepositoryControls({
   host,
   catalog,
@@ -30,6 +32,11 @@ export function createRepositoryControls({
           gitOptions: getWorktreeCreatePrefetchGitOptions(host.requireStore(), repo)
         })
       }
+    }),
+    repositoryIssueCommand: new LazyRuntimeRepositoryIssueCommand({
+      resolveRepo: (selector) => catalog.resolveRepoSelector(selector),
+      getLocalGitArgs: (repo) => catalog.getLocalGitExecutionOptionArgs(repo),
+      getStore: () => host.store
     })
   }
 }

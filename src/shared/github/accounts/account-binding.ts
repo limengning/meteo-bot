@@ -25,29 +25,3 @@ export function normalizeGhAccountBinding(value: unknown): GhAccountBinding | nu
   }
   return { host, user }
 }
-
-/** Host-insensitive, login-exact comparison — matches how gh resolves `--hostname` and `--user`. */
-export function ghAccountBindingsEqual(
-  a: GhAccountBinding | null | undefined,
-  b: GhAccountBinding | null | undefined
-): boolean {
-  if (!a || !b) {
-    return a === b
-  }
-  return a.host === b.host && a.user === b.user
-}
-
-/** github.com/github.localhost/*.ghe.com use GH_TOKEN; other hosts use GH_ENTERPRISE_TOKEN.
- * ghe.com cloud recognition requires gh 2.46+; older clients may ignore GH_TOKEN and fail closed as gh_bound_account_unavailable. */
-export function ghTokenEnvVarForHost(host: string): 'GH_TOKEN' | 'GH_ENTERPRISE_TOKEN' {
-  const normalized = host.trim().toLowerCase()
-  if (
-    !normalized ||
-    normalized === 'github.com' ||
-    normalized === 'github.localhost' ||
-    normalized.endsWith('.ghe.com')
-  ) {
-    return 'GH_TOKEN'
-  }
-  return 'GH_ENTERPRISE_TOKEN'
-}

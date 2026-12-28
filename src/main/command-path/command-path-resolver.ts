@@ -139,11 +139,6 @@ export function hasLocalCommandSelection(command: string): boolean {
   return localCommandSelections.get(command)?.selected !== undefined
 }
 
-export function isCliSelectionStale(command: string): boolean {
-  const selection = localCommandSelections.get(command)
-  return selection !== undefined && selection.scope !== selectionScope({})
-}
-
 /** Native execution reuses preflight's selection without probing or replaying the operation. */
 export async function resolveSelectedLocalCommand(
   command: string,

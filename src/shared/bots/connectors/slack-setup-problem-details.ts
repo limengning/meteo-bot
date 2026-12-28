@@ -18,20 +18,3 @@ export function slackSetupProblemCode(problem: SlackSetupProblem): string {
       return problem.code || 'unknown'
   }
 }
-
-/** The technical lines under Details, for whoever reads them out to support. */
-export function slackSetupProblemDetails(
-  problem: SlackSetupProblem,
-  where: { botName: string; hostName: string | null }
-): string {
-  const teamId = 'teamId' in problem ? problem.teamId : undefined
-  return [
-    `code: ${slackSetupProblemCode(problem)}`,
-    `computer: ${where.hostName ?? 'this computer'}`,
-    `bot: ${where.botName}`,
-    ...(problem.kind === 'reconnecting' || problem.kind === 'offline'
-      ? [`connection: ${problem.kind}`]
-      : []),
-    ...(teamId ? [`workspace: ${teamId}`] : [])
-  ].join('\n')
-}

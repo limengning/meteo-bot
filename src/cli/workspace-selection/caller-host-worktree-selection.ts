@@ -10,8 +10,6 @@ import {
   type ExecutionHostId
 } from '../../shared/execution-host/execution-host'
 import { readOrchestrationCompatibilityEvidence } from '../../shared/orchestration/orchestration-compatibility-evidence'
-import type { RuntimeWorktreeListResult } from '../../shared/worktree/catalog/runtime-worktree-contracts'
-import type { RuntimeClient } from '../runtime/client'
 import { RuntimeClientError } from '../runtime/connection/types'
 import { refuseUnresolvedOwner, type CatalogRow } from './workspace-catalog-row'
 import { createCwdContainment, isOnCallerFilesystem } from './caller-cwd-containment'
@@ -286,18 +284,4 @@ export function selectCallerTerminalWorkspace(
     return scoped
   }
   return [trimmed, process.env.ORCA_WORKSPACE_ID?.trim()].find((id) => id?.startsWith('folder:'))
-}
-
-export async function resolveCallerPaneWorktreeSelector(
-  worktreeId: string,
-  client: RuntimeClient
-): Promise<string | undefined> {
-  const callerHostId = getCallerExecutionHostId()
-  if (callerHostId === LOCAL_EXECUTION_HOST_ID) {
-    return worktreeId
-  }
-  const worktrees = await client.call<RuntimeWorktreeListResult>('worktree.list', {
-    limit: 10_000
-  })
-  return selectWorktreeIdOnHost(worktrees.result.worktrees, worktreeId, callerHostId)
 }

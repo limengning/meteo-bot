@@ -34,10 +34,6 @@ export function getPRCommentGroupRoot(group: PRCommentGroup): PRComment {
   return group.kind === 'thread' ? group.root : group.comment
 }
 
-export function getPRCommentGroupCount(group: PRCommentGroup): number {
-  return group.kind === 'thread' ? group.replies.length + 1 : 1
-}
-
 export function isResolvedPRCommentGroup(group: PRCommentGroup): boolean {
   return getPRCommentGroupRoot(group).isResolved === true
 }

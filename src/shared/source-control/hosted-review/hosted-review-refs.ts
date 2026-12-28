@@ -27,37 +27,11 @@ export function hostedReviewBaseLabel(ref: string): string {
   return hostedReviewBaseNeedsRemoteNames(ref) ? ref.trim() : normalizeHostedReviewBaseRef(ref)
 }
 
-export function hostedReviewBaseMatchesHead(base: string, head: string): boolean {
-  return (
-    !hostedReviewBaseNeedsRemoteNames(base) &&
-    normalizeHostedReviewBaseRef(base) === normalizeHostedReviewHeadRef(head)
-  )
-}
-
 export function hostedReviewBaseForGeneration(ref: string): string {
   const selector = ref.trim()
   return selector.startsWith('refs/') || hostedReviewBaseNeedsExactRefSupport(selector)
     ? selector
     : normalizeHostedReviewBaseRef(selector)
-}
-
-/** Exclude only a remote's direct symbolic HEAD, preserving branches like feature/HEAD. */
-export function isRemoteHeadRef(
-  ref: string,
-  remotes: readonly string[] | ReadonlySet<string> = []
-): boolean {
-  if (!ref.endsWith('/HEAD')) {
-    return false
-  }
-  const shortRef = ref.startsWith('refs/remotes/') ? ref.slice('refs/remotes/'.length) : ref
-  if (shortRef === 'HEAD') {
-    return false
-  }
-  const remote = shortRef.slice(0, -'/HEAD'.length)
-  // An unconfigured remote is unambiguous only when its name is one segment.
-  return (
-    !remote.includes('/') || ('has' in remotes ? remotes.has(remote) : remotes.includes(remote))
-  )
 }
 
 export function normalizeCreateReviewBaseSearchResults(

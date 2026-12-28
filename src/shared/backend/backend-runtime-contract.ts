@@ -63,7 +63,6 @@ export const BACKEND_RUNTIME_TERMINAL_INVOKE_METHOD = 'runtime-terminal.invoke'
 export const BACKEND_RUNTIME_TERMINAL_NOTIFY_METHOD = 'runtime-terminal.notify'
 export const BACKEND_RUNTIME_CORE_IPC_INVOKE_METHOD = 'runtime-ipc.invoke'
 export const BACKEND_RUNTIME_CORE_IPC_HOST_METHOD = 'runtime-ipc.host'
-export const BACKEND_RUNTIME_JIRA_IMAGE_METHOD = 'runtime-ipc.jiraImage'
 
 export {
   BACKEND_TERMINAL_INVOKE_CHANNELS,
@@ -270,20 +269,6 @@ export const JiraImageGrantSnapshotSchema = lazyZodSchema(() =>
     .strip()
 )
 export type JiraImageGrantSnapshot = z.infer<typeof JiraImageGrantSnapshotSchema>
-
-export const BackendRuntimeJiraImageParamsSchema = lazyZodSchema(() =>
-  z
-    .object({ reference: z.string().uuid(), fallback: JiraImageGrantSnapshotSchema.optional() })
-    .strip()
-)
-
-export const BackendRuntimeJiraImageResultSchema = lazyZodSchema(() =>
-  z
-    .object({ mimeType: z.string().min(1).max(128), dataBase64: z.string() })
-    .strip()
-    .nullable()
-)
-export type BackendRuntimeJiraImageResult = z.infer<typeof BackendRuntimeJiraImageResultSchema>
 
 export const BackendRuntimeCoreIpcHostParamsSchema = lazyZodSchema(() =>
   z.discriminatedUnion('op', [

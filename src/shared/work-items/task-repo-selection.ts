@@ -1,10 +1,5 @@
 import { getRepoExecutionHostId, LOCAL_EXECUTION_HOST_ID } from '../execution-host/execution-host'
-import {
-  getProjectIdentityKey,
-  hasProjectRemoteIdentity,
-  isProjectRemoteIdentityPending
-} from '../project/host-setup/project-host-setup-projection'
-import { isGitRepoKind } from '../repository/repo-kind'
+import { getProjectIdentityKey } from '../project/host-setup/project-host-setup-projection'
 import type { Repo } from '../repository/repo-types'
 
 /** The repo fields task-source selection reads; desktop and phone both pass their repo rows. */
@@ -28,42 +23,6 @@ export type TaskProjectPickerGroup<T extends TaskRepo = Repo> = {
   sources: T[]
 }
 
-// Keep unknown/offline identities eligible until probing proves no usable remote, so repos cannot vanish without explanation.
-export function getTaskEligibleRepos<T extends TaskRepo>(repos: readonly T[]): T[] {
-  return repos.filter(
-    (repo) =>
-      isGitRepoKind(repo) &&
-      (hasProjectRemoteIdentity(repo) || isProjectRemoteIdentityPending(repo))
-  )
-}
-
-function getDefaultTaskRepoSelection(repos: readonly TaskRepo[]): Set<string> {
-  const selectedByProject = new Map<string, TaskRepo>()
-  for (const repo of repos) {
-    const projectKey = getTaskRepoProjectKey(repo)
-    const current = selectedByProject.get(projectKey)
-    if (!current || compareDefaultTaskRepoCandidate(repo, current) < 0) {
-      selectedByProject.set(projectKey, repo)
-    }
-  }
-  return new Set([...selectedByProject.values()].map((repo) => repo.id))
-}
-
-/** The selection Tasks opens on. An explicit preselection beats saved defaults so repo-scoped entry points stay single-repo. */
-export function getInitialTaskRepoSelection(
-  eligibleRepos: readonly TaskRepo[],
-  preselectedRepoId: string | undefined,
-  persistedSelection: readonly string[] | null | undefined
-): Set<string> {
-  if (preselectedRepoId && eligibleRepos.some((repo) => repo.id === preselectedRepoId)) {
-    return new Set([preselectedRepoId])
-  }
-  if (Array.isArray(persistedSelection)) {
-    return normalizeTaskRepoSelection(eligibleRepos, new Set(persistedSelection))
-  }
-  return getDefaultTaskRepoSelection(eligibleRepos)
-}
-
 export function getTaskProjectPickerGroups<T extends TaskRepo>(
   repos: readonly T[],
   preferredSelection: ReadonlySet<string> = new Set()
@@ -85,28 +44,6 @@ export function getTaskProjectPickerGroups<T extends TaskRepo>(
     ...group,
     sources: [...group.sources].sort(compareDefaultTaskRepoCandidate)
   }))
-}
-
-export function normalizeTaskRepoSelection(
-  repos: readonly TaskRepo[],
-  selection: ReadonlySet<string>
-): Set<string> {
-  const selectedByProject = new Map<string, TaskRepo>()
-  const selectedIds = new Set(selection)
-  for (const repo of repos) {
-    if (!selectedIds.has(repo.id)) {
-      continue
-    }
-    const projectKey = getTaskRepoProjectKey(repo)
-    const current = selectedByProject.get(projectKey)
-    if (!current || compareDefaultTaskRepoCandidate(repo, current) < 0) {
-      selectedByProject.set(projectKey, repo)
-    }
-  }
-  if (selectedByProject.size === 0) {
-    return getDefaultTaskRepoSelection(repos)
-  }
-  return new Set([...selectedByProject.values()].map((repo) => repo.id))
 }
 
 export function getTaskRepoProjectKey(repo: TaskRepo): string {

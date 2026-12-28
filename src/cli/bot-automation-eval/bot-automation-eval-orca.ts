@@ -22,7 +22,6 @@ import { serveOrchestration } from '../bot-orchestration-eval/bot-orchestration-
 import { serveConnector } from './bot-automation-eval-connector'
 import { installDeliveryUploads, serveDeliveries } from './bot-automation-eval-artifacts'
 import { wakingThreadRef } from './bot-automation-eval-waking-thread'
-import { serveOwnerLinear } from './bot-automation-eval-owner-linear'
 import { serveBotConnectors } from './bot-automation-eval-bot-connectors'
 import { serveBots } from '../bot-orchestration-eval/bot-orchestration-eval-bots'
 import {
@@ -143,10 +142,6 @@ function serve(method: string, params: Record<string, unknown>): unknown {
   const botConnectors = serveBotConnectors(state, method, params, io)
   if (botConnectors !== undefined) {
     return botConnectors
-  }
-  const linear = serveOwnerLinear(state, method, params, io)
-  if (linear !== undefined) {
-    return linear
   }
   const delivered = serveDeliveries(state, method, params, io, invocation)
   if (delivered !== undefined) {

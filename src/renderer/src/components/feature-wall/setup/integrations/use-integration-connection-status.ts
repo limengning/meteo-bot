@@ -1,55 +1,3 @@
-import { useAppStore } from '@/store/index'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { getLocalPreflightContext } from '@/runtime/hosts/preflight/local-preflight-context'
-import {
-  getProviderRuntimeContextKey,
-  useProviderRuntimeSessionGeneration
-} from '@/runtime/hosts/observations/provider-runtime-context'
-import { recomputeOn } from '@/lib/recompute-on'
-import { localPreflightContextKey } from '../../../../runtime/hosts/preflight/local-preflight-context-key'
-
-export type IntegrationStepState = 'active' | 'done' | 'upcoming'
-
-export function deriveIntegrationStepStates(input: {
-  reviewConnected: boolean
-  trackerConnected: boolean
-  codeHostTaskConnected: boolean
-}): { review: IntegrationStepState; task: IntegrationStepState; complete: boolean } {
-  const review: IntegrationStepState = input.reviewConnected ? 'done' : 'active'
-  const taskResolved =
-    input.trackerConnected || (input.reviewConnected && input.codeHostTaskConnected)
-  const task: IntegrationStepState = taskResolved
-    ? 'done'
-    : input.reviewConnected
-      ? 'active'
-      : 'upcoming'
-  return { review, task, complete: input.reviewConnected && taskResolved }
-}
-
-export function deriveIntegrationFlowState(input: {
-  reviewConnected: boolean
-  trackerProviderName: string | null
-  codeHostTaskProviderName: string | null
-  trackerChecking: boolean
-}): {
-  review: IntegrationStepState
-  task: IntegrationStepState
-  complete: boolean
-  taskResolved: boolean
-} {
-  const trackerConnected = input.trackerProviderName !== null
-  const codeHostTaskReady = input.codeHostTaskProviderName !== null && !input.trackerChecking
-  const stepStates = deriveIntegrationStepStates({
-    reviewConnected: input.reviewConnected,
-    trackerConnected,
-    codeHostTaskConnected: codeHostTaskReady
-  })
-  return {
-    ...stepStates,
-    taskResolved: stepStates.task === 'done'
-  }
-}
-
 type CliStatus = {
   installed?: boolean
   authenticated?: boolean
@@ -108,31 +56,4 @@ export function deriveIntegrationConnectionStatus(
     trackerChecking: false,
     checking: githubConnected || gitlabConnected ? false : reviewChecking
   }
-}
-
-export function useIntegrationConnectionStatus(): IntegrationConnectionStatus {
-  const preflightStatus = useAppStoreKey('preflightStatus')
-  const preflightStatusChecked = useAppStoreKey('preflightStatusChecked')
-  const preflightStatusContextKey = useAppStoreKey('preflightStatusContextKey')
-  const preflightStatusError = useAppStoreKey('preflightStatusError')
-  const preflightStatusLoading = useAppStoreKey('preflightStatusLoading')
-  const settings = useAppStoreKey('settings')
-  const expectedPreflightContextKey = useAppStore((s) =>
-    localPreflightContextKey(getLocalPreflightContext(s))
-  )
-
-  const providerRuntimeSessionGeneration = useProviderRuntimeSessionGeneration()
-  const providerRuntimeContextKey = recomputeOn([providerRuntimeSessionGeneration], () =>
-    getProviderRuntimeContextKey(settings)
-  )
-
-  return deriveIntegrationConnectionStatus({
-    preflightStatus,
-    preflightStatusChecked,
-    preflightStatusContextKey,
-    preflightStatusError,
-    preflightStatusLoading,
-    expectedPreflightContextKey,
-    providerRuntimeContextKey
-  })
 }

@@ -67,18 +67,6 @@ function missingRemoteError(remoteName: string): Error {
   return new Error(`error: No such remote '${remoteName}'`)
 }
 
-/** Reads each remote URL at most once while `work` runs, so a provider-by-provider scan shares one read. */
-export async function withSharedRemoteUrlReads<T>(work: () => Promise<T>): Promise<T> {
-  const scope: SharedRemoteUrlReads = { open: true, reads: new Map() }
-  try {
-    return await sharedRemoteUrlReads.run(scope, work)
-  } finally {
-    // Work scheduled from inside the scope must read fresh Git config later.
-    scope.open = false
-    scope.reads.clear()
-  }
-}
-
 /** Reads a remote URL, or null for an SSH repo, which this process does not serve. Callers that cache
  *  the answer pass the config signature they took just before, so a shared read from older config is
  *  not reused under it. */

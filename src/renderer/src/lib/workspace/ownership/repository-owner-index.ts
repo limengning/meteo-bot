@@ -76,16 +76,6 @@ export function findIndexedReviewRepository<T extends RepoOwnerRecord>(
   return position == null ? null : repos[position]
 }
 
-/** Host-only downstream APIs must reject records distinguished by nested SSH connection. */
-export function hasUniqueIndexedRepositoryHost(
-  repos: readonly RepoOwnerRecord[] | undefined,
-  repoId: string,
-  hostId: ExecutionHostId
-): boolean {
-  const evidence = repos && repositoryEvidence(repos).rows.get(evidenceKey(repoId, hostId))
-  return evidence?.directPosition != null
-}
-
 export function hasIndexedRepository(
   repos: readonly RepoOwnerRecord[],
   repository: RepoOwnerRecord

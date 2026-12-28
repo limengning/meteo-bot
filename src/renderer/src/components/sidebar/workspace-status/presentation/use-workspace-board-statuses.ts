@@ -2,7 +2,6 @@ import { useCallback, useMemo } from 'react'
 import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {
-  selectAllOfferedWorkspaceStatuses,
   selectWorkspaceBoardStatuses,
   selectWorkspaceStatusesForHost,
   type StatusColumnOwner
@@ -67,20 +66,4 @@ export function useContextWorkspaceStatuses(worktrees: readonly Worktree[]): {
     [statusesForWorktree, sharedOwner]
   )
   return { workspaceStatuses: offered, statusesForWorktree }
-}
-
-/** Every column a menu can offer, so task sync finds a host column no card uses yet. */
-export function useAllOfferedWorkspaceStatuses(): readonly WorkspaceStatusDefinition[] {
-  const workspaceStatuses = useAppStoreKey('workspaceStatuses')
-  const hostWorkspaceStatuses = useAppStoreKey('hostWorkspaceStatuses')
-  const removedRuntimeEnvironmentIds = useAppStoreKey('removedRuntimeEnvironmentIds')
-  return useMemo(
-    () =>
-      selectAllOfferedWorkspaceStatuses({
-        workspaceStatuses,
-        hostWorkspaceStatuses,
-        removedRuntimeEnvironmentIds
-      }),
-    [workspaceStatuses, hostWorkspaceStatuses, removedRuntimeEnvironmentIds]
-  )
 }

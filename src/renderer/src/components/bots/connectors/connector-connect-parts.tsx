@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Check, ExternalLink, Loader2, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -117,39 +117,6 @@ export function SignedInAs({
   )
 }
 
-/** One row per workspace to pick, and a way to add one not listed. */
-export function ConnectorWorkspacePicker({
-  prompt,
-  workspaces,
-  another
-}: {
-  prompt: string
-  workspaces: { key: string; icon: React.ReactNode; label: React.ReactNode; onPick: () => void }[]
-  another: React.ReactNode
-}): React.JSX.Element {
-  return (
-    <div className="space-y-3">
-      <p className="text-sm text-muted-foreground">{prompt}</p>
-      <div className="-mx-3 flex flex-col gap-0.5">
-        {workspaces.map((workspace) => (
-          <Button
-            key={workspace.key}
-            // A lone workspace is the likely pick: Enter takes it.
-            autoFocus={workspaces.length === 1}
-            variant="ghost"
-            className="justify-start"
-            onClick={workspace.onPick}
-          >
-            {workspace.icon}
-            {workspace.label}
-          </Button>
-        ))}
-      </div>
-      <DialogFooter>{another}</DialogFooter>
-    </div>
-  )
-}
-
 /**
  * A connector setup dialog's header: the service's mark on its tile (checked once the bot is on),
  * the title, and one line: what turning it on does, or who signed in.
@@ -253,17 +220,6 @@ export function ConnectorSetupHeader({
       </div>
     </DialogHeader>
   )
-}
-
-/** `read()` as it was when the dialog last opened, so the dialog's own change doesn't retitle it mid-flow. */
-export function useReadOnOpen<T>(open: boolean, read: () => T): T {
-  const [at, setAt] = useState(() => ({ open, value: read() }))
-  if (at.open !== open) {
-    const next = { open, value: open ? read() : at.value }
-    setAt(next)
-    return next.value
-  }
-  return at.value
 }
 
 const STEP_CARD_STYLE = {

@@ -58,5 +58,3 @@ export function useWorkItemSourceFoundation({
     ...availability
   }
 }
-
-export type WorkItemSourceFoundation = ReturnType<typeof useWorkItemSourceFoundation>

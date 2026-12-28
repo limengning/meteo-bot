@@ -15,6 +15,7 @@ import {
   worktreeWorkspaceKey
 } from '../../../shared/workspace/identity/workspace-scope'
 import { getDefaultWorkspaceCleanupRules } from '../../../shared/workspace-cleanup/workspace-cleanup-policy'
+import { composeWorktreeId } from '../../../shared/worktree/id'
 import {
   evaluateWorkspaceCleanup,
   WORKSPACE_CLEANUP_RULE_GRACE_MS
@@ -103,7 +104,9 @@ function createFeatureWorktree(branch: string): {
     badgeColor: '#000',
     addedAt: 0
   }
-  return { repo, worktreePath, worktreeId: `${repo.id}::${worktreePath}`, headOid }
+  // Why: scan ids use Git's checkout spelling (C:/… under Git for Windows), not node:path's.
+  const wtPath = git(worktreePath, ['rev-parse', '--show-toplevel'])
+  return { repo, worktreePath, worktreeId: composeWorktreeId(repo.id, wtPath), headOid }
 }
 
 function makePR(overrides: Partial<PRInfo> = {}): PRInfo {

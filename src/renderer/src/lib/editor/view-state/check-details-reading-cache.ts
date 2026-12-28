@@ -34,13 +34,10 @@ export function checkDetailsReadingKey(
   return `${tabId}::check-details::${JSON.stringify([scope, context])}`
 }
 
-export const checkReadingOuterKey = (owner: string): string => `${owner}::outer`
 export const checkReadingIntentKey = (owner: string, job: string): string =>
   `${owner}::intent:${encodeURIComponent(job)}`
 export const checkReadingLogKey = (owner: string, job: string, digest: string): string =>
   `${owner}::log:${encodeURIComponent(job)}:${digest}`
-export const checkReadingStepsKey = (owner: string, job: string, failed: boolean): string =>
-  `${owner}::steps:${encodeURIComponent(job)}:${failed}`
 const firstPayloadKey = (owner: string): string => `${owner}::first-payload`
 
 function cacheOwner(key: string, tabId: string, context: string): string | null {
@@ -55,45 +52,6 @@ function cacheOwner(key: string, tabId: string, context: string): string | null 
   } catch {
     return null
   }
-}
-
-export function cancelCheckReadingIntents(
-  tabId: string,
-  context: string,
-  pane: string,
-  job?: string
-): void {
-  const unclaimed = checkDetailsReadingKey(tabId, null, context)
-  for (const owner of [pane, unclaimed]) {
-    if (job !== undefined) {
-      scrollTopCache.delete(checkReadingIntentKey(owner, job))
-    } else {
-      for (const key of scrollTopCache.keys()) {
-        if (key === firstPayloadKey(owner) || key.startsWith(`${owner}::intent:`)) {
-          scrollTopCache.delete(key)
-        }
-      }
-    }
-  }
-}
-
-export function claimCheckReadingIntent(
-  tabId: string,
-  context: string,
-  owner: string,
-  job: string
-): boolean {
-  const local = checkReadingIntentKey(owner, job)
-  if (scrollTopCache.get(local) === -1) {
-    return true
-  }
-  const unclaimed = checkReadingIntentKey(checkDetailsReadingKey(tabId, null, context), job)
-  if (scrollTopCache.get(unclaimed) !== -1) {
-    return false
-  }
-  scrollTopCache.delete(unclaimed)
-  setWithLRU(scrollTopCache, local, -1)
-  return true
 }
 
 function seedJobs(owner: string, details: PRCheckRunDetails, isCurrent: () => boolean): void {

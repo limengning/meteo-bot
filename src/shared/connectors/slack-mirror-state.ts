@@ -1,35 +1,11 @@
-// A bot's Slack thread chat posting the owner's Orca messages back to the thread: who it starts on
-// for, what each message's post came to, and what the chat shows of it, on desktop and phone alike.
-import type { ConnectorAsker } from './connector-cloud-contract'
 import type { ConnectorMessageAsker } from '../connector-message-asker'
-import type {
-  ExternalConversationLink,
-  ExternalConversationOpener,
-  SlackMirrorBlocked,
-  SlackMirrorPost
-} from './external-conversation-link'
+import type { ExternalConversationLink, SlackMirrorBlocked } from './external-conversation-link'
 import {
   parseSlackPlace,
   slackPlaceOfConversation,
   type SlackConversationLike
 } from './slack-place'
 export * from './slack-place'
-import { sliceAtCodeUnitLimit } from '../text/surrogate-safe-text-slice'
-
-/** The posts a link keeps, newest first by when they were made; older ones lose their badge. */
-export const SLACK_MIRROR_KEPT_POSTS = 100
-
-const MAX_OPENER_NAME = 80
-
-/** Who began a conversation, from the delivery that started it. */
-export function conversationOpener(asker: ConnectorAsker): ExternalConversationOpener {
-  const name = asker.name && sliceAtCodeUnitLimit(asker.name, MAX_OPENER_NAME)
-  return {
-    role: asker.app ? 'member' : asker.role,
-    ...(name ? { name } : {}),
-    ...(asker.place.kind === 'direct_message' ? { dm: true as const } : {})
-  }
-}
 
 /** A Slack thread or DM's own chat, which can post back. The bot's Chat (`bot-chat`), which answers
  *  whichever DM wrote last, never does: what the owner types there is theirs. */
@@ -53,41 +29,6 @@ export function slackMirrorMayPost(link: SlackMirrorGate): boolean {
     link.mirror === true &&
     !link.mirrorBlocked &&
     (link.mirrorChosen === true || link.mirrorExternal !== true)
-  )
-}
-
-/** Whether a message posts now: a default-on chat waits until the thread is known not to be
- *  Slack Connect, so an unread status never posts outside the workspace. */
-export function slackMirrorPosts(link: SlackMirrorGate): boolean {
-  return slackMirrorMayPost(link) && (link.mirrorChosen === true || link.mirrorExternal === false)
-}
-
-/** Slack's answer to a post, as what the chat can still do. */
-export function slackMirrorBlockOf(error: string | null): SlackMirrorBlocked | null {
-  if (error === 'thread_not_found' || error === 'is_archived') {
-    return 'thread_unavailable'
-  }
-  return error === 'not_in_channel' ? 'not_in_channel' : null
-}
-
-/** The posts with one more (or, with null, one fewer), keeping the newest. */
-export function withSlackMirrorPost(
-  posts: Record<string, SlackMirrorPost> | undefined,
-  itemId: string,
-  post: SlackMirrorPost | null
-): Record<string, SlackMirrorPost> {
-  const next = { ...posts }
-  if (post) {
-    next[itemId] = post
-  } else {
-    delete next[itemId]
-  }
-  const entries = Object.entries(next)
-  if (entries.length <= SLACK_MIRROR_KEPT_POSTS) {
-    return next
-  }
-  return Object.fromEntries(
-    entries.sort(([, a], [, b]) => b.at - a.at).slice(0, SLACK_MIRROR_KEPT_POSTS)
   )
 }
 

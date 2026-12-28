@@ -37,9 +37,6 @@ bot-memory-salvage.ts parseSalvageAnswer
 bot-memory-salvage.ts salvageSupersededBy
 bot-outfit-art.ts outfitFiles
 bot-picture-ops.ts subscribeBotPictureEvents
-bot-pr-watch-triggers.ts buildBotPrWatchTriggers
-bot-pr-watch-triggers.ts parseBotPrWatchTriggerId
-bot-pr-watch-triggers.ts watchedExplicitPrSubject
 bot-recipient.test-fixture.ts askedBy
 bot-recipient.test-fixture.ts dispatchWorker
 bot-recipient.test-fixture.ts serveLiveChats
@@ -97,8 +94,6 @@ index.ts MobileWebShellFailureReason
 index.ts MobileWebShellLoadState
 index.ts NativeCrashEntry
 index.ts parseMobileWebShellLoadState
-jira-issue-workspace-edit-fixture.tsx saveTitle
-jira-issue-workspace-edit-fixture.tsx selectSource
 journal-deferred-indexes.ts buildJournalDeferredIndexes
 journal-outcome-format-1.ts OutcomeFormat1DeclaresEveryKey
 journal-outcome-format-2.ts OutcomeFormat2DeclaresNativeKeys

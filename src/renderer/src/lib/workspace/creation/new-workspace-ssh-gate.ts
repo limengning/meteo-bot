@@ -26,15 +26,3 @@ export function getSelectedRepoSshGate(input: {
     selectedRepoConnectInProgress: isConnectingSshStatus(selectedRepoSshStatus)
   }
 }
-
-export function canUseRepoBackedComposerSources(input: {
-  connectionId: string | null | undefined
-  status: SshConnectionStatus | null | undefined
-}): boolean {
-  // A runtime-owned target isn't a user SSH connection, so it never gates repo-backed sources.
-  return (
-    !input.connectionId ||
-    isRuntimeOwnedSshTargetId(input.connectionId) ||
-    input.status === 'connected'
-  )
-}

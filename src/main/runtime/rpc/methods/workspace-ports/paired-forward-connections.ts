@@ -26,11 +26,3 @@ export function holdForwardConnection(device: string, port: number, socket: Clos
     }
   })
 }
-
-export function openForwardConnections(device: string, port: number): number {
-  return openByDevice.get(device)?.get(port) ?? 0
-}
-
-export function holdsForwardConnection(device: string, ports: readonly number[]): boolean {
-  return ports.some((port) => openForwardConnections(device, port) > 0)
-}

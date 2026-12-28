@@ -148,7 +148,6 @@
 2 src/renderer/src/components/editor/rich-markdown/citations/useRichMarkdownSuperscriptLinkSetup.ts:wildcard
 2 src/renderer/src/components/editor/save/bytes/editor-bytes-documents.ts:wildcard
 1 src/renderer/src/components/feature-wall/setup/browser/FeatureWallBrowserAction.tsx:wildcard
-1 src/renderer/src/components/feature-wall/setup/integrations/use-integration-connection-status.ts:wildcard
 2 src/renderer/src/components/file-actions/OpenInContextSubmenu.tsx:wildcard
 1 src/renderer/src/components/file-actions/quick-open/use-quick-open-interaction.ts:wildcard
 1 src/renderer/src/components/floating-terminal/state/use-floating-terminal-panel-store-state.ts:wildcard
@@ -185,7 +184,6 @@
 1 src/renderer/src/components/plugins/page/PluginContributionActionSyntax.tsx:wildcard
 1 src/renderer/src/components/plugins/review/PluginInstallConsent.tsx:wildcard
 1 src/renderer/src/components/provider-accounts/account-switch/AccountSwitchSessionTree.tsx:wildcard
-1 src/renderer/src/components/provider-accounts/use-provider-host-scope.ts:wildcard
 1 src/renderer/src/components/rail-page/RailPageHeader.tsx:wildcard
 1 src/renderer/src/components/repo/toolchain/LocalGitToolchainScanBanner.tsx:wildcard
 1 src/renderer/src/components/right-sidebar/RightSidebar.tsx:wildcard
@@ -358,7 +356,6 @@
 2 src/renderer/src/components/tab-bar/session-actions/native-chat-cli-fork-run.ts:wildcard
 1 src/renderer/src/components/tab-group/TabGroupPanel.tsx:wildcard
 1 src/renderer/src/components/tab-group/landing/SplitPaneLanding.tsx:wildcard
-1 src/renderer/src/components/tab-group/landing/split-pane-landing-agents.tsx:wildcard
 1 src/renderer/src/components/tab-group/panel/TabWindowStripChips.tsx:wildcard
 2 src/renderer/src/components/tab-group/workspace-model/useTabGroupWorkspaceModel.ts:wildcard
 1 src/renderer/src/components/terminal-pane/account-restart/CodexRestartChip.tsx:wildcard
@@ -462,7 +459,6 @@
 1 src/renderer/src/lib/workspace/creation/setup/hook-command-delayed-delivery.ts:wildcard
 1 src/renderer/src/lib/workspace/creation/worktree-creation-ready-toast.tsx:wildcard
 1 src/renderer/src/lib/workspace/creation/worktree-creation-structured-session.ts:wildcard
-1 src/renderer/src/lib/workspace/ownership/worktree-git-copy.ts:wildcard
 1 src/renderer/src/lib/workspace/ownership/worktree-host-connection-phase.ts:wildcard
 1 src/renderer/src/runtime/activity-marks/activity-mark-host-sync.ts:wildcard
 1 src/renderer/src/runtime/agent-orchestration/remote-agent-orchestration.ts:wildcard
@@ -470,7 +466,6 @@
 1 src/renderer/src/runtime/browser/creation/web-runtime-browser-materialization-wait.ts:wildcard
 1 src/renderer/src/runtime/hosts/capabilities/useWindowsTerminalCapabilityOwnerKey.ts:wildcard
 4 src/renderer/src/runtime/hosts/connections/runtime-host-contact-regained.ts:wildcard
-1 src/renderer/src/runtime/hosts/observations/use-integration-provider-status-refresh.ts:wildcard
 2 src/renderer/src/runtime/hosts/relayed-wsl-hosts/relayed-wsl-host-status-install.ts:wildcard
 1 src/renderer/src/runtime/hosts/relayed-wsl-hosts/relayed-wsl-host-vouch-reload.ts:wildcard
 1 src/renderer/src/runtime/hosts/updates/use-remote-server-updates.ts:wildcard

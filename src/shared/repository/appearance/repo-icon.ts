@@ -35,16 +35,6 @@ export function faviconUrlFromWebsite(rawUrl: string): string | null {
 
 type GitHubAvatarSlug = { owner: string; repo: string; host?: string }
 
-/** Same-name forks use the parent avatar; renamed forks keep their own identity. */
-export function githubAvatarSlug(
-  origin: GitHubAvatarSlug | null | undefined,
-  upstream: GitHubAvatarSlug | null | undefined
-): GitHubAvatarSlug | null {
-  const renamedFork =
-    origin && upstream && origin.repo.toLowerCase() !== upstream.repo.toLowerCase()
-  return renamedFork ? origin : (upstream ?? origin ?? null)
-}
-
 export function githubAvatarIcon(slug: GitHubAvatarSlug): RepoIcon {
   const host = normalizeGitHubAvatarHost(slug.host)
   return {

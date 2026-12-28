@@ -163,7 +163,7 @@ export function useRepoMcpConfigs(repo: Repo) {
           return failUnavailable(
             translate(
               'settings.mcp.connectSshToInspect',
-              'Connect this SSH repo to inspect or add MCP configs.'
+              'Connect this SSH repo to inspect or add connector configs.'
             )
           )
         }
@@ -192,7 +192,7 @@ export function useRepoMcpConfigs(repo: Repo) {
         failUnavailable(
           extractIpcErrorMessage(
             error,
-            translate('settings.mcp.inspectConfigsFailed', 'Unable to inspect MCP configs.')
+            translate('settings.mcp.inspectConfigsFailed', 'Unable to inspect connector configs.')
           )
         )
       }

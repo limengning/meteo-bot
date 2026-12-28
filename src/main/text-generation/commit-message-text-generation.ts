@@ -5,10 +5,7 @@ import type { ConversationNameContext } from '../../shared/source-control/ai/gen
 import type { CommitMessageDraftContext } from '../../shared/source-control/ai/generation/commit-message-generation'
 import { LOCAL_COMMIT_MESSAGE_HOST_KEY } from '../../shared/source-control/ai/generation/commit-message-host-key'
 
-import type {
-  GeneratedPullRequestFields,
-  PullRequestDraftContext
-} from '../../shared/source-control/ai/generation/pull-request-generation'
+import type { GeneratedPullRequestFields } from '../../shared/source-control/ai/generation/pull-request-generation'
 import type { Repo } from '../../shared/repository/repo-types'
 import {
   resolveSourceControlAiForOperation,
@@ -30,8 +27,7 @@ import { cancelLocalGeneration } from './execution/source-control-generation-lan
 import { commandBackslashMode } from './agent-generation-request'
 import {
   generateBranchName,
-  generateCommitMessage,
-  generatePullRequestFields
+  generateCommitMessage
 } from './requests/source-control-text-generation-requests'
 import type {
   CommitMessageGenerationTarget,
@@ -108,24 +104,12 @@ export function cancelGenerateCommitMessageLocal(cwd: string): void {
   cancelLocalGeneration('commit-message', cwd)
 }
 
-export function cancelGeneratePullRequestFieldsLocal(cwd: string): void {
-  cancelLocalGeneration('pull-request-fields', cwd)
-}
-
 export function generateCommitMessageFromContext(
   context: CommitMessageDraftContext,
   params: ResolvedSourceControlAiGenerationParams,
   target: CommitMessageGenerationTarget
 ): Promise<GenerateCommitMessageResult> {
   return generateCommitMessage({ context, params, target, spawnAgent: spawnSourceControlAgent })
-}
-
-export function generatePullRequestFieldsFromContext(
-  context: PullRequestDraftContext,
-  params: ResolvedSourceControlAiGenerationParams,
-  target: CommitMessageGenerationTarget
-): Promise<GeneratePullRequestFieldsResult> {
-  return generatePullRequestFields({ context, params, target, spawnAgent: spawnSourceControlAgent })
 }
 
 export function generateBranchNameFromContext(

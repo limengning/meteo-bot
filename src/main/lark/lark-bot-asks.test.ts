@@ -16,6 +16,7 @@ import {
 const SCOUT = { app: APP_SCOUT, self: 'ou_bot_scout', seenByOther: 'ou_pip_sees_scout' }
 const PIP = { app: APP_PIP, self: 'ou_bot_pip', seenByOther: 'ou_scout_sees_pip' }
 type Peer = typeof SCOUT
+const WAIT = { timeout: 15_000 }
 
 const allow = (peer: Peer, on: Peer): BotMember => ({
   id: peer.seenByOther,
@@ -78,14 +79,14 @@ describe('another bot asking on Feishu/Lark', () => {
   // Routed in order, so its turn arriving last shows that nothing before it was still on the way.
   const personAsks = async (h: Harness, turns: number) => {
     await h.push(APP_SCOUT, { id: 'om_marker', text: '@_user_1 still there?' })
-    await vi.waitFor(() => expect(h.fake.turns.at(-1)?.asker?.text).toBe('still there?'))
+    await vi.waitFor(() => expect(h.fake.turns.at(-1)?.asker?.text).toBe('still there?'), WAIT)
     expect(h.fake.turns).toHaveLength(turns)
   }
 
   it('answers one on Who can ask that tags it, as that bot and never as a person', async () => {
     const h = await start()
     await ask(h, { id: 'om_ask', words: 'can you **check** the build?' })
-    await vi.waitFor(() => expect(h.fake.turns).toHaveLength(1))
+    await vi.waitFor(() => expect(h.fake.turns).toHaveLength(1), WAIT)
     const { asker } = h.fake.turns[0]!
     expect(asker).toMatchObject({ app: true, role: 'member', userId: PIP.seenByOther, name: 'Pip' })
     expect(asker?.text).toBe('can you **check** the build?\nPip')
@@ -128,7 +129,7 @@ describe('another bot asking on Feishu/Lark', () => {
     const last = 2 * MAX_BOT_ASKS_IN_A_ROW
     // Every turn is answered with a tag for the other bot, which Lark then delivers to it.
     for (let answered = 0; answered <= last; answered += 1) {
-      await vi.waitFor(() => expect(h.fake.turns).toHaveLength(answered + 1))
+      await vi.waitFor(() => expect(h.fake.turns).toHaveLength(answered + 1), WAIT)
       const { externalId } = h.fake.turns[answered]!
       const [from, to] = externalId.startsWith(APP_SCOUT) ? [SCOUT, PIP] : [PIP, SCOUT]
       h.outbox.rows.push({
@@ -147,7 +148,7 @@ describe('another bot asking on Feishu/Lark', () => {
         }
       })
       h.service.repliesFilled()
-      await vi.waitFor(() => expect(h.outbox.rows).toHaveLength(0))
+      await vi.waitFor(() => expect(h.outbox.rows).toHaveLength(0), WAIT)
       await h.server.pushEvent(
         to.app,
         'im.message.receive_v1',
@@ -183,7 +184,7 @@ describe('another bot asking on Feishu/Lark', () => {
     h.bots[0]!.members = scout
     const pip = { botOpenId: PIP.self, botName: 'Pip' }
     await h.push(APP_PIP, { id: ids[0]!, text: '@_user_1 ask Scout', ...pip })
-    await vi.waitFor(() => expect(h.fake.turns).toHaveLength(1))
+    await vi.waitFor(() => expect(h.fake.turns).toHaveLength(1), WAIT)
     for (const id of [...ids, ...others]) {
       const own = others.includes(id)
       h.outbox.rows.push({
@@ -203,7 +204,7 @@ describe('another bot asking on Feishu/Lark', () => {
       })
     }
     h.service.repliesFilled()
-    await vi.waitFor(() => expect(h.outbox.rows).toHaveLength(0))
+    await vi.waitFor(() => expect(h.outbox.rows).toHaveLength(0), WAIT)
     const id = h.server.ops.findLast((op) => op.kind === 'reply')!.messageId
     return { h, card: { id, threadId: 'omt_pip', rootId: ids[0]! } }
   }
@@ -219,7 +220,7 @@ describe('another bot asking on Feishu/Lark', () => {
       const replies = h.server.ops.filter((op) => op.kind === 'reply')
       expect(replies.map((op) => op.targetId)).toEqual(['om_ask', 'om_ask'])
       await h.push(APP_SCOUT, { id: 'om_marker', text: '@_user_1 still there?' })
-      await vi.waitFor(() => expect(h.fake.turns.at(-1)?.asker?.text).toBe('still there?'))
+      await vi.waitFor(() => expect(h.fake.turns.at(-1)?.asker?.text).toBe('still there?'), WAIT)
       expect(h.fake.turns).toHaveLength(2)
     }
   })

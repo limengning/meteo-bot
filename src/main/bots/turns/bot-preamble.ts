@@ -226,14 +226,6 @@ function cachedBotRulesSections(
   return sections
 }
 
-/** Share the build-owned text across sessions on the same provider, sharing, wake-connection and CLI mode. */
-export function botRulesSections(
-  agent: BotAgent,
-  bot: BotRulesOwner | null = null
-): BotRulesSections {
-  return cachedBotRulesSections(agent, bot, bot === null || botHasWakeConnection(bot))
-}
-
 /** The Orca instructions a running chat holds, as one block: what the update sends and its key hashes. */
 export function botRulesBlock(
   agent: BotAgent,

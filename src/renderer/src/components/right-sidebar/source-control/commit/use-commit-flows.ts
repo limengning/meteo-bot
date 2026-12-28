@@ -235,5 +235,3 @@ export function useSourceControlCommitFlows(foundation: SourceControlPanelFounda
     ...rebaseContinue
   }
 }
-
-export type SourceControlCommitFlows = ReturnType<typeof useSourceControlCommitFlows>

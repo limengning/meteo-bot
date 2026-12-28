@@ -42,14 +42,6 @@ function discardBlankReviewText(key: string): void {
   }
 }
 
-export function discardBlankReviewTexts(keyPrefix: string): void {
-  for (const key of unsentTexts.keys()) {
-    if (key.startsWith(keyPrefix)) {
-      discardBlankReviewText(key)
-    }
-  }
-}
-
 function discardLeftBlank(key: string): void {
   if (unsentTexts.keyListenerCount(key) === 0) {
     discardBlankReviewText(key)
@@ -94,10 +86,6 @@ function useSubscribe(key: string) {
     },
     [key]
   )
-}
-
-export function useHasUnsentReviewText(key: string): boolean {
-  return useSyncExternalStore(useSubscribe(key), () => unsentTexts.has(key))
 }
 
 /** One text box; its unsent text outlives the box. `edited` is false until something is typed. */

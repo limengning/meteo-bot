@@ -43,27 +43,3 @@ export function getCommandTokenPathBasename(token: string): string {
   }
   return token
 }
-
-export function commandContainsToken(command: string, expectedToken: string): boolean {
-  if (!expectedToken) {
-    return false
-  }
-
-  const scanLimit = Math.min(command.length, COMMAND_TOKEN_SCAN_MAX_CHARS)
-  let index = 0
-
-  while (index < scanLimit) {
-    while (index < scanLimit && isWhitespaceCode(command.charCodeAt(index))) {
-      index += 1
-    }
-    const tokenStart = index
-    while (index < scanLimit && !isWhitespaceCode(command.charCodeAt(index))) {
-      index += 1
-    }
-    if (tokenStart < index && command.slice(tokenStart, index) === expectedToken) {
-      return true
-    }
-  }
-
-  return false
-}

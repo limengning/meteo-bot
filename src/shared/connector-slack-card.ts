@@ -2,24 +2,10 @@
 // (the CLI project keeps rootDir at src/). connector-slack-card-mirror.test.ts compares the two: change both.
 import * as z from 'zod'
 import { lazyZodSchema } from './schema/lazy-zod-schema'
-import {
-  codePointLength,
-  SLACK_CARD_BLOCK_TYPES,
-  SLACK_CARD_LIMITS,
-  SLACK_CARD_SERIES_CHART_KINDS,
-  trimmedString
-} from './connector-slack-card-limits'
+import { codePointLength, SLACK_CARD_LIMITS, trimmedString } from './connector-slack-card-limits'
 import { SlackCardBlockSchema, type SlackCardBlock } from './connector-slack-card-schema'
 
-export {
-  SLACK_CARD_BLOCK_TYPES,
-  SLACK_CARD_LIMITS,
-  SLACK_CARD_SERIES_CHART_KINDS,
-  SlackCardBlockSchema,
-  type SlackCardBlock
-}
-
-const BLOCK_TYPE_LIST = SLACK_CARD_BLOCK_TYPES.join(', ')
+export { SLACK_CARD_LIMITS, SlackCardBlockSchema, type SlackCardBlock }
 
 function estimateFallbackTextLength(card: {
   title: string
@@ -251,64 +237,3 @@ export const SlackCardSchema = lazyZodSchema(() =>
 )
 
 export type SlackCard = z.infer<typeof SlackCardSchema>
-
-export type SlackCardValidationResult =
-  | { ok: true; card: SlackCard }
-  | { ok: false; issues: string[] }
-
-function formatIssuePath(path: readonly PropertyKey[]): string {
-  if (path.length === 0) {
-    return 'card'
-  }
-  return path.reduce<string>(
-    (out, segment) =>
-      typeof segment === 'number'
-        ? `${out}[${segment}]`
-        : out.length === 0
-          ? String(segment)
-          : `${out}.${String(segment)}`,
-    ''
-  )
-}
-
-function readBlockType(input: unknown, blockIndex: unknown): unknown {
-  if (typeof blockIndex !== 'number' || input === null || typeof input !== 'object') {
-    return undefined
-  }
-  const blocks = 'blocks' in input ? input.blocks : undefined
-  if (!Array.isArray(blocks)) {
-    return undefined
-  }
-  const block: unknown = blocks[blockIndex]
-  return block !== null && typeof block === 'object' && 'type' in block ? block.type : undefined
-}
-
-function formatZodIssue(issue: z.core.$ZodIssue, input: unknown): string {
-  const pathText = formatIssuePath(issue.path)
-  const isBlockType = issue.path[0] === 'blocks' && issue.path.at(-1) === 'type'
-  if (issue.code === 'invalid_union' && isBlockType) {
-    const rawType = readBlockType(input, issue.path[1])
-    if (rawType === 'button') {
-      return `${pathText}: 'button' isn't a card block; use links`
-    }
-    if (typeof rawType === 'string') {
-      return `${pathText}: '${rawType}' isn't a card block; allowed: ${BLOCK_TYPE_LIST}`
-    }
-    return `${pathText}: must be one of ${BLOCK_TYPE_LIST}`
-  }
-  if (issue.code === 'unrecognized_keys' && issue.keys.length > 0) {
-    return `${pathText}: unknown ${issue.keys.length === 1 ? 'field' : 'fields'} ${issue.keys.map((key) => `'${key}'`).join(', ')}`
-  }
-  return `${pathText}: ${issue.message}`
-}
-
-export function validateSlackCard(input: unknown): SlackCardValidationResult {
-  const parsed = SlackCardSchema.safeParse(input)
-  if (parsed.success) {
-    return { ok: true, card: parsed.data }
-  }
-  const issues = parsed.error.issues
-    .slice(0, SLACK_CARD_LIMITS.maxIssues)
-    .map((issue) => formatZodIssue(issue, input))
-  return { ok: false, issues }
-}
