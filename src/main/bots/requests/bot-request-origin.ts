@@ -23,7 +23,7 @@ export function commandOriginLine(record: BotRequestCommandOrigin): Record<strin
   return record.fromLocalCommand
     ? {
         sentBy:
-          'A local command or process without an identified Orca session supplied its own sender name. Orca cannot verify who typed it; it may be automated.'
+          'A local command or process without an identified AICloud session supplied its own sender name. AICloud cannot verify who typed it; it may be automated.'
       }
     : {}
 }

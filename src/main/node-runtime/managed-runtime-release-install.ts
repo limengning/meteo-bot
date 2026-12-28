@@ -201,7 +201,7 @@ async function copyBundledArchive(
     }
     console.warn(`[managed-runtime] ${agent} bundled archive unusable:`, error)
     throw new BundledArchiveError(
-      `The bundled ${label} archive is missing or damaged, so nothing was installed. Reinstall Orca.`,
+      `The bundled ${label} archive is missing or damaged, so nothing was installed. Reinstall AICloud.`,
       { cause: error }
     )
   }
@@ -261,13 +261,13 @@ function assertFreeSpace(
   }
   if (available === null) {
     throw new Error(
-      `Orca couldn't read this host's free disk space, so it didn't update ${label} by itself. Update installs it.`
+      `AICloud couldn't read this host's free disk space, so it didn't update ${label} by itself. Update installs it.`
     )
   }
   const automatic = needed + automaticMargin
   if (available < automatic) {
     throw new Error(
-      `Orca updates ${label} by itself only with ${formatFileSize(automatic, 'up')} free, and this host has ${formatFileSize(available, 'down')}. Update needs ${formatFileSize(manual, 'up')}.`
+      `AICloud updates ${label} by itself only with ${formatFileSize(automatic, 'up')} free, and this host has ${formatFileSize(available, 'down')}. Update needs ${formatFileSize(manual, 'up')}.`
     )
   }
 }

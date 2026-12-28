@@ -297,6 +297,11 @@ function hydrateAtoms(scope, values) {
   }
 }
 
+// src/shared/errors/error-message.ts
+function errorMessage(error) {
+  return error instanceof Error ? error.message : String(error);
+}
+
 // src/shared/plugins/declarative/runtime/declarative-error-location.ts
 var ORCA_RESERVED_PATH_PREFIX = "/__orca/";
 var STACK_FRAME_URL = /([a-z][a-z0-9+.-]*:\/\/[^\s()]+):(\d+):(\d+)\)?\s*$/i;
@@ -333,7 +338,7 @@ function pluginErrorLocation(stack, base) {
   return null;
 }
 function describePluginError(error, base = pageBase()) {
-  const message = error instanceof Error ? error.message : String(error);
+  const message = errorMessage(error);
   const stack = error instanceof Error && typeof error.stack === "string" ? error.stack : "";
   const at = base && !LOCATED_MESSAGE.test(message) ? pluginErrorLocation(stack, base) : null;
   if (!at) {
@@ -344,7 +349,7 @@ function describePluginError(error, base = pageBase()) {
 }
 function describePluginErrorForLog(error, base = pageBase()) {
   const headline = describePluginError(error, base);
-  const message = error instanceof Error ? error.message : String(error);
+  const message = errorMessage(error);
   const stack = error instanceof Error && typeof error.stack === "string" ? error.stack : "";
   if (!base || LOCATED_MESSAGE.test(message)) {
     return base ? headline : stack || headline;
@@ -448,7 +453,7 @@ var PLUGIN_DECLARATIVE_COMPONENT_PROPS = {
   EmptyState: ["title", "description", "icon"],
   Link: ["href", "onPress"],
   Code: ["block"],
-  // Catalog 2 (Orca 1.4.247).
+  // Catalog 2 (AICloud 1.4.247).
   Textarea: [
     "label",
     "labelHidden",
@@ -526,9 +531,9 @@ var PLUGIN_DECLARATIVE_COMPONENT_PROPS = {
   KeyValue: ["label", "items"],
   Callout: ["tone", "title", "icon"],
   Skeleton: ["shape", "lines", "label"],
-  // Catalog 3 (also Orca 1.4.247).
+  // Catalog 3 (also AICloud 1.4.247).
   RelativeTime: ["at", "format", "tone", "muted"],
-  // Catalog 4 (Orca 1.4.248).
+  // Catalog 4 (AICloud 1.4.248).
   Box: [
     "direction",
     "gap",
@@ -704,7 +709,7 @@ function evaluateOrcaTree(component, editsSeen = /* @__PURE__ */ new Map()) {
   function hostNode(type, props, key, parentPath, depth) {
     if (!/^[A-Z]/.test(type)) {
       throw new TypeError(
-        `<${sliceAtCodeUnitLimit(type, 64)}> is not an Orca component; panels never render DOM`
+        `<${sliceAtCodeUnitLimit(type, 64)}> is not an AICloud component; panels never render DOM`
       );
     }
     const path = `${parentPath}/${key}`;
@@ -892,7 +897,7 @@ function actSnapshotSubscriptions(on2, document2) {
 var MIN_RENDER_INTERVAL_MS = 16;
 var MAX_RETAINED_RENDERS = 32;
 var HYDRATION_TIMEOUT_MS = 3e3;
-function errorMessage(error) {
+function errorMessage2(error) {
   return sliceAtCodeUnitLimit(describePluginError(error), 4096);
 }
 function defaultSchedule(flush, delayMs) {
@@ -1155,7 +1160,7 @@ function createOrcaDeclarativeRuntime(options) {
     post(PLUGIN_DECLARATIVE_MESSAGES.error, {
       document: document2,
       revision,
-      message: errorMessage(error),
+      message: errorMessage2(error),
       ...stack ? { stack } : {}
     });
   }
@@ -1358,7 +1363,7 @@ function hostError(code, message) {
   return Object.assign(new Error(message), { code, retryable: code === "timeout" });
 }
 function unavailable(what) {
-  return Promise.reject(hostError("unavailable", `${what} is not available in this Orca`));
+  return Promise.reject(hostError("unavailable", `${what} is not available in this AICloud`));
 }
 function isComponentTag(name) {
   return Object.hasOwn(PLUGIN_DECLARATIVE_COMPONENT_PROPS, name);
@@ -1405,7 +1410,7 @@ function createOrcaSdk(source) {
     }
   });
   const env2 = Object.freeze({
-    /** Orca's UI language (BCP-47); the guest's `navigator.language` follows the OS instead. */
+    /** AICloud's UI language (BCP-47); the guest's `navigator.language` follows the OS instead. */
     get locale() {
       return source.bridge()?.locale ?? "en";
     },
@@ -1436,7 +1441,7 @@ function createOrcaSdk(source) {
   const ui2 = Object.freeze({
     /** Grows with the component catalog. */
     catalog: PLUGIN_DECLARATIVE_CATALOG_VERSION,
-    /** Whether this Orca draws `component`, and accepts `prop` on it when given. */
+    /** Whether this AICloud draws `component`, and accepts `prop` on it when given. */
     has(component, prop) {
       if (!isComponentTag(component)) {
         return false;
@@ -1451,7 +1456,7 @@ function createOrcaSdk(source) {
 // src/shared/plugins/declarative/runtime/declarative-data-sdk.ts
 function unavailable2(what) {
   return Promise.reject(
-    Object.assign(new Error(`${what} is not available in this Orca`), {
+    Object.assign(new Error(`${what} is not available in this AICloud`), {
       code: "unavailable",
       retryable: false
     })

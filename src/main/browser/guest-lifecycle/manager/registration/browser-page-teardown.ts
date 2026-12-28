@@ -146,7 +146,7 @@ export class BrowserPageTeardown {
 
   unregisterAll(): void {
     this.deps.grab.cancelAllGrabOps('evicted')
-    this.deps.downloads.cancelAll('Orca is shutting down.')
+    this.deps.downloads.cancelAll('AICloud is shutting down.')
     browserDownloadDestinationReservations.clear()
     // Before the pages go: each one's refresh then reads its tab unmuted, as the window's next start shows it.
     this.deps.windowPageRows.clearTabMutes()

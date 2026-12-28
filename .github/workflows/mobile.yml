@@ -28,9 +28,6 @@ on:
       - 'src/main/runtime/session-tabs/chat/agent-session-tab-layout.ts'
       - 'src/main/runtime/agent-session/ownership/agent-session-*.ts'
       - 'src/main/runtime/agent-session/records/agent-session-*.ts'
-      # The phone/host contract program's unmocked desktop sources and its declaration owner's inputs.
-      - 'src/main/runtime/integrations/github/runtime-github-repository-query-commands.ts'
-      - 'src/main/github/issues/issue-field-options.ts'
       - 'config/tsconfig.test.mobile-host-declarations.json'
       - 'config/tsconfig.node.json'
       - 'src/types/build-constants.d.ts'
@@ -141,9 +138,6 @@ on:
       - 'src/main/runtime/session-tabs/chat/agent-session-tab-layout.ts'
       - 'src/main/runtime/agent-session/ownership/agent-session-*.ts'
       - 'src/main/runtime/agent-session/records/agent-session-*.ts'
-      # The phone/host contract program's unmocked desktop sources and its declaration owner's inputs.
-      - 'src/main/runtime/integrations/github/runtime-github-repository-query-commands.ts'
-      - 'src/main/github/issues/issue-field-options.ts'
       - 'config/tsconfig.test.mobile-host-declarations.json'
       - 'config/tsconfig.node.json'
       - 'src/types/build-constants.d.ts'

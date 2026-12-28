@@ -36,6 +36,7 @@ import {
 import type { MobileNotificationDispatchEvent } from '../../push/notifications/runtime-mobile-notification-controller'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
 import { getRuntimeDesktopSurface } from '../../construction/runtime-desktop-surface'
+import { translateMainAppName } from '../../../i18n/main-i18n'
 import type { Bot } from '../../../../shared/bot-types'
 import { isBotAttentionSilenced } from '../../../../shared/bot-notifications'
 import { isQuietBotResult } from '../../../../shared/bot-quiet-result'
@@ -241,7 +242,10 @@ export function createStructuredAttentionMobileDelivery(
         ...(isBotSession ? { agentBotSession: true as const } : {})
       }
       const { title, body } = questionId
-        ? { title: 'Orca', body: 'An agent needs your attention. Open Orca to view.' }
+        ? {
+            title: translateMainAppName(),
+            body: 'An agent needs your attention. Open AICloud to view.'
+          }
         : buildNotificationOptions(
             notificationNeedsSlackReplyCheck(request) && deps.repliesInSlack?.(sessionId)
               ? { ...request, agentRepliesInSlack: true }

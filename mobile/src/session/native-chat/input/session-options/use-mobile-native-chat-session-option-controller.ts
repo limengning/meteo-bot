@@ -58,7 +58,7 @@ export function useMobileNativeChatSessionOptionController(args: {
     pendingId: string | null
     appliesOnAttach?: boolean
     heldPick?: boolean
-    harnessSwitch?: MobileStructuredHarnessSwitch
+    harnessSwitch?: MobileStructuredHarnessSwitch | null
     setOption: (id: string, value: SessionOptionValue) => Promise<boolean>
     invokeAction: (id: string) => Promise<boolean>
   }

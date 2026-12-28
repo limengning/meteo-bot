@@ -33,6 +33,7 @@ import { useThemedStyles } from '../../../theme/themed-styles'
 import { HostUpdateNotice } from '../../../host-update-notice/HostUpdateNotice'
 import { BRANCH_CHOICE_NEEDS_NEWER_HOST } from '../worktree-create-retry'
 import { parseExecutionHostId } from '../../../../../src/shared/execution-host/execution-host'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../src/shared/agent-launch/agent-selection-visibility'
 import { AddProjectChoices, type AddProjectWay } from '../../../project-admission/AddProjectChoices'
 
 type Composer = ReturnType<typeof useMobileComposerSource>
@@ -195,22 +196,26 @@ function NewWorktreeFormContent(props: Parameters<typeof NewWorktreeFormSheet>[0
             <Text style={styles.notice}>{props.composer.forkPushWarning}</Text>
           ) : null}
 
-          <SectionHeader title={t('components.newWorktreeFormSheet.agent', 'Agent')} />
-          <ListGroup separatorInset={LIST_LEADING_INSET}>
-            <ListRow
-              key="agent"
-              title={agentLabel}
-              leading={
-                props.agentDetectionNotice ? undefined : (
-                  <MobileAgentIcon agentId={props.selectedAgent.id} size={20} />
-                )
-              }
-              picker
-              disabled={gated}
-              onPress={props.onOpenAgent}
-              accessibilityLabel={`${t('components.newWorktreeFormSheet.agent', 'Agent')}, ${agentLabel}`}
-            />
-          </ListGroup>
+          {AGENT_SELECTION_UI_VISIBLE ? (
+            <>
+              <SectionHeader title={t('components.newWorktreeFormSheet.agent', 'Agent')} />
+              <ListGroup separatorInset={LIST_LEADING_INSET}>
+                <ListRow
+                  key="agent"
+                  title={agentLabel}
+                  leading={
+                    props.agentDetectionNotice ? undefined : (
+                      <MobileAgentIcon agentId={props.selectedAgent.id} size={20} />
+                    )
+                  }
+                  picker
+                  disabled={gated}
+                  onPress={props.onOpenAgent}
+                  accessibilityLabel={`${t('components.newWorktreeFormSheet.agent', 'Agent')}, ${agentLabel}`}
+                />
+              </ListGroup>
+            </>
+          ) : null}
 
           {props.optionsAvailable ? (
             <NewWorktreeFormOptions

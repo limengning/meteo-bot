@@ -1,5 +1,6 @@
 import type { GlobalSettings } from '../global-settings-types'
 import { isTuiAgent } from '../../agent-launch/catalog/tui-agent-config'
+import { normalizePiDeepseekModel } from '../../pi/pi-provider-config'
 import { normalizeUiLanguage } from '../../i18n/ui-language'
 
 type ValueCheck = (value: unknown) => boolean
@@ -230,6 +231,11 @@ const PORTABLE_SETTINGS = {
     (value) =>
       value === null || value === 'blank' || (typeof value === 'string' && isTuiAgent(value)),
     words([null, 'auto'], ['blank', 'none'])
+  ),
+  piDefaultModel: setting(
+    'pi.defaultModel',
+    (value) => value === null || normalizePiDeepseekModel(value) !== null,
+    words([null, 'default'], ['deepseek-flash', 'flash'], ['deepseek-v4-pro', 'pro'])
   ),
   agentDefaultSurface: setting('agents.openAs', oneOf('agentDefaultSurface')('chat', 'terminal')),
   nativeChatAutoName: setting('chat.autoName', bool),

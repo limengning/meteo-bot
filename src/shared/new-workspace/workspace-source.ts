@@ -6,6 +6,8 @@ import {
   type WorkspaceIntentWorkItem
 } from '../workspace/naming/workspace-name'
 import { isWorkItemLookupText } from './work-item-lookup-text'
+import type { JiraIssue } from '../jira/jira-types'
+import type { LinearIssue } from '../linear/issue-types'
 
 export type WorkspaceSourceProvider = FolderWorkspaceLinkedTask['provider']
 
@@ -134,4 +136,41 @@ export function shouldPreserveWorkspaceSourceOnRepoChange(
   item: WorkspaceSourceItemLike | null
 ): boolean {
   return item !== null
+}
+
+export function buildLinearWorkspaceSource(
+  issue: Pick<LinearIssue, 'identifier' | 'title' | 'url' | 'workspaceId' | 'branchName'>
+): WorkspaceSourceLinkedItem & { provider: 'linear'; type: 'issue' } {
+  // Linear uses a string identifier; numeric issue metadata stays empty. The URL's organization
+  // key is not parsed here: the mobile composer only names workspaces from these fields.
+  return {
+    provider: 'linear',
+    type: 'issue',
+    number: 0,
+    title: issue.title,
+    url: issue.url,
+    linearIdentifier: issue.identifier,
+    ...(issue.workspaceId ? { linearWorkspaceId: issue.workspaceId } : {}),
+    ...(issue.branchName?.trim() ? { linearBranchName: issue.branchName.trim() } : {})
+  }
+}
+
+export function getUsableLinearBranchName(
+  branchName: string | null | undefined
+): string | undefined {
+  // Only nonblank values enter exact Git-ref overrides; missing names retain generated fallback.
+  return branchName?.trim() || undefined
+}
+
+export function buildJiraWorkspaceSource(
+  issue: Pick<JiraIssue, 'key' | 'title' | 'url'>
+): WorkspaceSourceLinkedItem & { provider: 'jira'; type: 'issue' } {
+  return {
+    provider: 'jira',
+    type: 'issue',
+    number: 0,
+    title: issue.title,
+    url: issue.url,
+    jiraIdentifier: issue.key
+  }
 }

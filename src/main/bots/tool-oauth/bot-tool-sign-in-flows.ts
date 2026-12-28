@@ -219,7 +219,7 @@ export async function serveFlowSignIn(
             kind: 'stray',
             message: translate(
               'auth.callback.nothingToFinish',
-              'Nothing to finish here. Return to Orca.'
+              'Nothing to finish here. Return to AICloud.'
             )
           }
     },

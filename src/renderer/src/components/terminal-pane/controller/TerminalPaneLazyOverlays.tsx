@@ -8,6 +8,7 @@ import { openTerminalBesideTab } from '../context-menu/open-terminal-beside-tab'
 import type { TerminalPaneGroups } from './terminal-pane-groups'
 import { focusPanePreservingOverlays } from '@/lib/pane-manager/pane-focus/pane-overlay-focus'
 import { useAppStoreFieldsWhen } from '@/store/use-app-store-keys'
+import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
 import { useWorkspaceRuntimeEnvironmentId } from '@/lib/workspace/ownership/workspace-runtime-environment'
 import {
   selectWslHostAwaitingUserConnect,
@@ -122,7 +123,7 @@ export function TerminalPaneLazyOverlays({
     ['worktreesByRepo'],
     (state) => {
       const worktree = errorWorktreeId
-        ? (Object.values(state.worktreesByRepo)
+        ? (Object.values(selectWorktreesByRepo(state))
             .flat()
             .find((candidate) => candidate.id === errorWorktreeId) ?? null)
         : null

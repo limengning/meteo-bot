@@ -136,10 +136,6 @@ function sidebarLabel(text: string, tooltip: unknown): React.ReactNode {
   )
 }
 
-function CardTitlePrSlot(): React.JSX.Element | null {
-  return null
-}
-
 export const CARD_IDENTITY_PARTS = {
   Title: part(['dimWhenRead', 'tooltip'], (props, _children, card) => (
     <>
@@ -169,7 +165,6 @@ export const CARD_IDENTITY_PARTS = {
       <WorktreeCardTitleStatus moved={Boolean(card.windowMarkerOwnerKey)} />
     )
   ),
-  TitlePrSlot: part([], (_props, _children, _card) => <CardTitlePrSlot />),
   WindowMarkerIcon: part([], (_props, _children, card) =>
     card.windowMarkerOwnerKey ? (
       <WindowMarkerBadge windowKey={card.windowMarkerOwnerKey} variant="icon" />

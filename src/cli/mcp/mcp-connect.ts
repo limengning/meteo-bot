@@ -22,9 +22,9 @@ function normalizeConnectError(error: unknown): unknown {
   if (
     error instanceof RuntimeClientError &&
     error.code === 'runtime_unavailable' &&
-    error.message.startsWith('Could not read Orca runtime metadata')
+    error.message.startsWith('Could not read AICloud runtime metadata')
   ) {
-    return new RuntimeClientError('runtime_unavailable', "Orca isn't running.")
+    return new RuntimeClientError('runtime_unavailable', "AICloud isn't running.")
   }
   return error
 }

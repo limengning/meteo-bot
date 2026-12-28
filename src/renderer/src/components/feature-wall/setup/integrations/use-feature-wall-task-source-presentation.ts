@@ -8,10 +8,8 @@ export type FeatureWallTaskSourcePresentation = {
 }
 
 export function useFeatureWallTaskSourcePresentation(
-  isOpen: boolean,
   selected: FeatureWallWorkflow
 ): FeatureWallTaskSourcePresentation {
-  void isOpen
   return {
     workflow: selected,
     hasConnectedTaskSource: false,

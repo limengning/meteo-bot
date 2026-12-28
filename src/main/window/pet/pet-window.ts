@@ -139,7 +139,7 @@ export class PetWindow {
   private create(): void {
     const mac = process.platform === 'darwin'
     const window = new BaseWindow({
-      title: 'Orca Pet',
+      title: 'AICloud Pet',
       width: 1,
       height: 1,
       show: false,

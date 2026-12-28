@@ -92,7 +92,7 @@ function isIdTokenFresh(expiresAt: number | null): boolean {
 
 const RUN_VIBE = 'Mistral Vibe session expired — run vibe, then retry usage.'
 const MACOS_OIDC_UNREADABLE =
-  'Signed in to Mistral Vibe with a browser login, which Orca cannot read on macOS without a Keychain prompt. Set MISTRAL_API_KEY or sign in to Vibe with an API key.'
+  'Signed in to Mistral Vibe with a browser login, which AICloud cannot read on macOS without a Keychain prompt. Set MISTRAL_API_KEY or sign in to Vibe with an API key.'
 
 /** Read the Vibe Code monthly budget with the credential the Vibe CLI uses.
  * Vibe owns OIDC refresh-token rotation: never refresh or write its keyring slot. */

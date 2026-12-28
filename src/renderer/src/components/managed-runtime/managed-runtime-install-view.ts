@@ -148,7 +148,7 @@ function settledView(
           })
         : t('components.managed-runtime.reinstall', 'Reinstall {{agent}}', { agent })
     return view(
-      t('components.managed-runtime.installedByOrca', 'Installed by Orca · {{version}}', {
+      t('components.managed-runtime.installedByOrca', 'Installed by AICloud · {{version}}', {
         version: state.installedVersion
       }),
       null,
@@ -168,7 +168,7 @@ function settledView(
         : null
     const status = t(
       'components.managed-runtime.installedByOrca',
-      'Installed by Orca · {{version}}',
+      'Installed by AICloud · {{version}}',
       {
         version: state.installedVersion
       }
@@ -206,8 +206,8 @@ function settledView(
   const note =
     state.bundled === true
       ? size === undefined
-        ? t('components.managed-runtime.bundledHint', 'Included with Orca.')
-        : t('components.managed-runtime.bundledSize', '{{size}} MB included with Orca.', {
+        ? t('components.managed-runtime.bundledHint', 'Included with AICloud.')
+        : t('components.managed-runtime.bundledSize', '{{size}} MB included with AICloud.', {
             size: Math.ceil(size / 1_000_000)
           })
       : size === undefined

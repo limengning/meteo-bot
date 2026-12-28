@@ -454,6 +454,16 @@ export function repairTranslatedValue({ key, enValue, localeValue, locale }) {
       .replaceAll('シャチ', 'Orca')
   }
 
+  if (/^AICloud\b/.test(enValue)) {
+    const brand = locale === 'zh' ? '气象智云' : locale === 'zh-Hant' ? '氣象智雲' : 'AICloud'
+    result = result
+      .replaceAll('虎鲸', brand)
+      .replaceAll('逆戟鲸', brand)
+      .replaceAll('シャチ', brand)
+      .replaceAll('오르카', brand)
+      .replaceAll('범고래', brand)
+  }
+
   if (enValue.includes('orca://')) {
     result = result.replace(/シャチ:\/\//g, 'orca://')
   }
@@ -517,22 +527,22 @@ export function repairCatalog(enCatalog, localeCatalog, locale) {
 
   if (localeCatalog.menu) {
     if (locale === 'zh') {
-      if (localeCatalog.menu.exploreOrca !== '探索 Orca') {
-        localeCatalog.menu.exploreOrca = '探索 Orca'
+      if (localeCatalog.menu.exploreOrca !== '探索气象智云') {
+        localeCatalog.menu.exploreOrca = '探索气象智云'
         repaired += 1
       }
-      if (localeCatalog.menu.gettingStarted !== 'Orca 入门') {
-        localeCatalog.menu.gettingStarted = 'Orca 入门'
+      if (localeCatalog.menu.gettingStarted !== '气象智云入门') {
+        localeCatalog.menu.gettingStarted = '气象智云入门'
         repaired += 1
       }
     }
     if (locale === 'ko') {
-      if (localeCatalog.menu.exploreOrca !== 'Orca 둘러보기') {
-        localeCatalog.menu.exploreOrca = 'Orca 둘러보기'
+      if (localeCatalog.menu.exploreOrca !== 'AICloud 둘러보기') {
+        localeCatalog.menu.exploreOrca = 'AICloud 둘러보기'
         repaired += 1
       }
-      if (localeCatalog.menu.gettingStarted !== 'Orca 시작하기') {
-        localeCatalog.menu.gettingStarted = 'Orca 시작하기'
+      if (localeCatalog.menu.gettingStarted !== 'AICloud 시작하기') {
+        localeCatalog.menu.gettingStarted = 'AICloud 시작하기'
         repaired += 1
       }
     }

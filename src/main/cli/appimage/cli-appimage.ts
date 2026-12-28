@@ -95,7 +95,7 @@ export class CliAppImage {
     const extractedRoot = await ensureAppImageExtractedRoot(this.extraction)
     if (!extractedRoot) {
       throw new Error(
-        `Could not extract the Orca AppImage at ${this.path}. Check that it is executable and that ${this.cacheRootPath} has free space.`
+        `Could not extract the AICloud AppImage at ${this.path}. Check that it is executable and that ${this.cacheRootPath} has free space.`
       )
     }
     return extractedRoot

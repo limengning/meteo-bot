@@ -81,16 +81,6 @@ const SAMPLE_PARTS: Readonly<Record<string, CardInlineElement<SampleCard>['rende
   Branch: () => branch,
   IdentityLabel: () => branch,
   Indicators: () => <GitPullRequest className="size-3.5 text-muted-foreground opacity-70" />,
-  TitlePrSlot: ({ flushEnd }) => (
-    <span
-      className={cn(
-        'flex size-6 shrink-0 items-center justify-center',
-        flushEnd === true && '-mr-1.5'
-      )}
-    >
-      <GitPullRequest className="size-3.5 text-muted-foreground opacity-70" />
-    </span>
-  ),
   AgentMarkStack: () => (
     <span className="flex h-4 w-3.5 items-center justify-center">
       <AgentMarkIcon agentType={AGENT} active={false} />

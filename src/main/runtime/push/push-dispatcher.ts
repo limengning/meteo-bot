@@ -3,6 +3,7 @@ import {
   allowsMobilePushDelivery,
   mobilePushAlertContent
 } from '../../../shared/notifications/mobile-push-alert'
+import { translateMainAppName } from '../../i18n/main-i18n'
 import type { MobileNotificationEvent } from './notifications/runtime-mobile-notification-controller'
 import { isAgentSessionQuestionAttentionKey } from '../../../shared/agent-session/view/agent-session-attention'
 import {
@@ -181,7 +182,7 @@ export class PushDispatcher {
           notificationEpoch: target.notificationEpoch,
           source: 'agent-task-complete',
           agentState: null,
-          title: 'Orca',
+          title: translateMainAppName(),
           body: '',
           sound: false
         }

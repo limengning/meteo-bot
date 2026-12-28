@@ -2,6 +2,7 @@
 // chats switch on their own and mark their divider "This chat only".
 import { createContext, useMemo } from 'react'
 import { getRuntimeTargetHostId } from '@/runtime/rpc/targets/runtime-client-target'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../shared/agent-launch/agent-selection-visibility'
 import { folderWorkspaceKey } from '../../../../../shared/workspace/identity/workspace-scope'
 import {
   useNativeChatHarnessSwitch,
@@ -66,5 +67,8 @@ export function useBotChatHarnessSwitch(
       }
     }
   }, [control, place, botName, confirmHomeSwitch])
-  return { harnessSwitch, switchScope }
+  return {
+    harnessSwitch: AGENT_SELECTION_UI_VISIBLE ? harnessSwitch : null,
+    switchScope
+  }
 }

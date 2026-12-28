@@ -159,22 +159,25 @@ export function useSourceControlPanelModel() {
     return grouped.staged.some((entry) => unstagedPaths.has(entry.path))
   }, [grouped.staged, grouped.unstaged])
 
+  const stagedCount = grouped.staged.length
+  const unresolvedConflictCount = unresolvedConflicts.length
+  const branchCommitsAhead =
+    branchSummary?.status === 'ready' ? (branchSummary.commitsAhead ?? 0) : undefined
   const primaryAction = useMemo(
     () =>
       resolveCommitAreaPrimaryAction({
-        stagedCount: grouped.staged.length,
+        stagedCount,
         hasUnstagedChanges,
         hasStageableChanges,
         hasPartiallyStagedChanges,
         hasMessage: hasCommitMessage,
-        hasUnresolvedConflicts: unresolvedConflicts.length > 0,
+        hasUnresolvedConflicts: unresolvedConflictCount > 0,
         isCommitting,
         isRemoteOperationActive: isRemoteOperationActive || isAbortingOperation,
         upstreamStatus: remoteStatus,
         inFlightRemoteOpKind,
         isRemoteOperationInAnotherWorktree,
-        branchCommitsAhead:
-          branchSummary?.status === 'ready' ? (branchSummary.commitsAhead ?? 0) : undefined,
+        branchCommitsAhead,
         hasCurrentBranch: Boolean(branchName),
         suppressPullAfterRebase,
         divergedTwinsNextStep
@@ -183,7 +186,7 @@ export function useSourceControlPanelModel() {
       suppressPullAfterRebase,
       divergedTwinsNextStep,
       hasCommitMessage,
-      grouped.staged.length,
+      stagedCount,
       hasStageableChanges,
       hasUnstagedChanges,
       hasPartiallyStagedChanges,
@@ -192,11 +195,10 @@ export function useSourceControlPanelModel() {
       isRemoteOperationActive,
       inFlightRemoteOpKind,
       isRemoteOperationInAnotherWorktree,
-      branchSummary?.commitsAhead,
-      branchSummary?.status,
+      branchCommitsAhead,
       branchName,
       remoteStatus,
-      unresolvedConflicts.length
+      unresolvedConflictCount
     ]
   )
 
@@ -205,19 +207,18 @@ export function useSourceControlPanelModel() {
   const dropdownItems = useMemo(
     () =>
       resolveDropdownItems({
-        stagedCount: grouped.staged.length,
+        stagedCount,
         hasUnstagedChanges,
         hasStageableChanges,
         hasPartiallyStagedChanges,
         hasMessage: hasCommitMessage,
-        hasUnresolvedConflicts: unresolvedConflicts.length > 0,
+        hasUnresolvedConflicts: unresolvedConflictCount > 0,
         isCommitting,
         isRemoteOperationActive: isRemoteOperationActive || isAbortingOperation,
         conflictOperation,
         upstreamStatus: remoteStatus,
         inFlightRemoteOpKind,
-        branchCommitsAhead:
-          branchSummary?.status === 'ready' ? (branchSummary.commitsAhead ?? 0) : undefined,
+        branchCommitsAhead,
         hasCurrentBranch: Boolean(branchName),
         rebaseBaseRef,
         rebaseBehindCount,
@@ -236,7 +237,7 @@ export function useSourceControlPanelModel() {
       rebaseBlockedByDirtyTree,
       suppressPullAfterRebase,
       hasCommitMessage,
-      grouped.staged.length,
+      stagedCount,
       hasStageableChanges,
       hasUnstagedChanges,
       hasPartiallyStagedChanges,
@@ -245,12 +246,11 @@ export function useSourceControlPanelModel() {
       isAbortingOperation,
       isRemoteOperationActive,
       inFlightRemoteOpKind,
-      branchSummary?.commitsAhead,
-      branchSummary?.status,
+      branchCommitsAhead,
       branchName,
       rebaseBaseRef,
       remoteStatus,
-      unresolvedConflicts.length
+      unresolvedConflictCount
     ]
   )
 

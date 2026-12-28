@@ -1,13 +1,13 @@
 <h1 align="center">
-  <a href="https://orca.dev"><img src="../../resources/build/icon.png" alt="Orca" width="64" valign="middle" /></a> Orca
+  <a href="https://orca.dev"><img src="../../resources/build/icon.png" alt="AICloud" width="64" valign="middle" /></a> AICloud
 </h1>
 
 <p align="center">
   <a href="https://github.com/stablyai/orca"><img src="https://img.shields.io/github/stars/stablyai/orca?style=flat&amp;label=%E2%98%85&amp;color=08C" alt="Звёзды на GitHub" /></a>
   <a href="https://github.com/stablyai/orca/releases"><img src="../assets/readme-downloads.svg" alt="Общее число скачиваний всех выпусков" /></a>
   <img src="https://img.shields.io/badge/license-MIT-08C?style=flat" alt="Лицензия: MIT" />
-  <a href="https://discord.gg/fzjDKHxv8Q"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Присоединяйтесь к сообществу Orca в Discord" /></a>
-  <a href="https://x.com/orca_build"><img src="https://img.shields.io/badge/X-000000?logo=x&logoColor=white" alt="Подпишитесь на Orca в X" /></a>
+  <a href="https://discord.gg/fzjDKHxv8Q"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Присоединяйтесь к сообществу AICloud в Discord" /></a>
+  <a href="https://x.com/orca_build"><img src="https://img.shields.io/badge/X-000000?logo=x&logoColor=white" alt="Подпишитесь на AICloud в X" /></a>
   <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-4493F8?style=flat-square" alt="Поддерживаемые платформы: macOS, Windows и Linux" />
 </p>
 
@@ -21,10 +21,10 @@
   Открытый исходный код. Всё своё: ваш Claude Code или Codex, ваши локальные или удалённые машины, ваши инструменты. Ставьте задачи из Slack или с телефона. Когда боту понадобитесь вы, он всего в одной вкладке.
 </p>
 
-<h3 align="center"><a href="https://orca.dev/download"><ins>Скачать Orca</ins></a> &nbsp;·&nbsp; <a href="https://orca.dev/bots"><ins>Узнать о ботах →</ins></a></h3>
+<h3 align="center"><a href="https://orca.dev/download"><ins>Скачать AICloud</ins></a> &nbsp;·&nbsp; <a href="https://orca.dev/bots"><ins>Узнать о ботах →</ins></a></h3>
 
 <p align="center">
-  <img src="../assets/readme-hero.jpg" alt="Настольное приложение Orca с ботами, чатом агента, диффом и списком изменённых файлов; на переднем плане мобильное приложение Orca с тем же исправлением в чате с ботом" width="960" />
+  <img src="../assets/readme-hero.jpg" alt="Настольное приложение AICloud с ботами, чатом агента, диффом и списком изменённых файлов; на переднем плане мобильное приложение AICloud с тем же исправлением в чате с ботом" width="960" />
 </p>
 
 ## Возможности
@@ -33,15 +33,15 @@
 <tr>
 <td width="50%" valign="middle">
 
-### Orca Bots
+### AICloud Bots
 
-Попросите бота в Slack, Linear или GitHub исправить баг — и вернитесь к уже протестированному пул-реквесту. Он работает на вашем собственном Claude Code или Codex. Откройте его работу в Orca, чтобы проверить её или вмешаться.
+Попросите бота в Slack, Linear или GitHub исправить баг — и вернитесь к уже протестированному пул-реквесту. Он работает на вашем собственном Claude Code или Codex. Откройте его работу в AICloud, чтобы проверить её или вмешаться.
 
 [Обзор](https://orca.dev/bots) · [Безопасность](https://orca.dev/docs/bots/security) · [Документация →](https://orca.dev/docs/bots)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/bots"><picture><source srcset="../assets/readme-features/bots.webp" type="image/webp"><img src="../assets/readme-features/bots.poster.jpg" alt="Бот в Orca, который исправил ошибку оформления заказа с помощью двух исполнителей, привязал пул-реквест и ждёт вашего ответа на вопрос" width="100%" /></picture></a>
+  <a href="https://orca.dev/bots"><picture><source srcset="../assets/readme-features/bots.webp" type="image/webp"><img src="../assets/readme-features/bots.poster.jpg" alt="Бот в AICloud, который исправил ошибку оформления заказа с помощью двух исполнителей, привязал пул-реквест и ждёт вашего ответа на вопрос" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -55,7 +55,7 @@
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/mobile"><picture><source srcset="../assets/feature-wall/mobile-companion-app-showcase.gif" type="image/gif"><img src="../assets/feature-wall/mobile-companion-app-showcase.jpg" alt="Настольное и мобильное приложения Orca" width="100%" /></picture></a>
+  <a href="https://orca.dev/docs/mobile"><picture><source srcset="../assets/feature-wall/mobile-companion-app-showcase.gif" type="image/gif"><img src="../assets/feature-wall/mobile-companion-app-showcase.jpg" alt="Настольное и мобильное приложения AICloud" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -111,7 +111,7 @@
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/review/linear"><picture><source srcset="../../resources/onboarding/feature-wall/tile-03.webp" type="image/webp"><img src="../../resources/onboarding/feature-wall/tile-03.poster.jpg" alt="Работа с задачами GitHub и Linear в Orca" width="100%" /></picture></a>
+  <a href="https://orca.dev/docs/review/linear"><picture><source srcset="../../resources/onboarding/feature-wall/tile-03.webp" type="image/webp"><img src="../../resources/onboarding/feature-wall/tile-03.poster.jpg" alt="Работа с задачами GitHub и Linear в AICloud" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -133,7 +133,7 @@
 
 ### Комментарии к изменениям ИИ
 
-Оставляйте комментарии к любой строке в сравнении и отправляйте их агенту — проверяйте и редактируйте код, создавайте коммиты, не выходя из Orca.
+Оставляйте комментарии к любой строке в сравнении и отправляйте их агенту — проверяйте и редактируйте код, создавайте коммиты, не выходя из AICloud.
 
 [Документация →](https://orca.dev/docs/review/annotate-ai-diff)
 
@@ -159,15 +159,15 @@
 <tr>
 <td width="50%" valign="middle">
 
-### Orca CLI
+### AICloud CLI
 
-Агенты тоже управляют Orca — автоматизируйте любые рабочие процессы с помощью `orca worktree create`, `snapshot`, `click` и `fill`.
+Агенты тоже управляют AICloud — автоматизируйте любые рабочие процессы с помощью `orca worktree create`, `snapshot`, `click` и `fill`.
 
 [Документация →](https://orca.dev/docs/cli/overview)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/cli/overview"><picture><source srcset="../../resources/onboarding/feature-wall/tile-09.webp" type="image/webp"><img src="../../resources/onboarding/feature-wall/tile-09.poster.jpg" alt="Автоматизация Orca через CLI" width="100%" /></picture></a>
+  <a href="https://orca.dev/docs/cli/overview"><picture><source srcset="../../resources/onboarding/feature-wall/tile-09.webp" type="image/webp"><img src="../../resources/onboarding/feature-wall/tile-09.poster.jpg" alt="Автоматизация AICloud через CLI" width="100%" /></picture></a>
 </td>
 </tr>
 </table>
@@ -187,7 +187,7 @@
 
 ## Поддерживаемые агенты
 
-Работает с **любым CLI-агентом** — если он запускается в терминале, то запустится и в Orca.
+Работает с **любым CLI-агентом** — если он запускается в терминале, то запустится и в AICloud.
 
 <p>
   <a href="https://docs.anthropic.com/claude/docs/claude-code"><kbd><img src="../assets/claude-logo.svg" alt="Логотип Claude Code" width="16" valign="middle" /> Claude Code</kbd></a> &nbsp;
@@ -264,9 +264,9 @@ yay -S stably-orca-bin
 
 - **Discord:** Присоединяйтесь к сообществу в **[Discord](https://discord.gg/fzjDKHxv8Q)**.
 - **Twitter / X:** Подпишитесь на **[@orca_build](https://x.com/orca_build)**, чтобы узнавать об обновлениях и анонсах.
-- **WeChat:** [Присоединяйтесь к группе сообщества Orca в WeChat](https://orca.dev/wechat). Если группа заполнена, проверьте ещё раз через 24 часа.
+- **WeChat:** [Присоединяйтесь к группе сообщества AICloud в WeChat](https://orca.dev/wechat). Если группа заполнена, проверьте ещё раз через 24 часа.
 - **Отзывы и идеи:** Мы быстро выпускаем обновления. Чего-то не хватает? [Предложите новую возможность](https://github.com/stablyai/orca/issues).
-- **Конфиденциальность:** В [документации о конфиденциальности и телеметрии](https://orca.dev/docs/telemetry) описано, какие анонимные данные об использовании собирает Orca и как отказаться от их сбора.
+- **Конфиденциальность:** В [документации о конфиденциальности и телеметрии](https://orca.dev/docs/telemetry) описано, какие анонимные данные об использовании собирает AICloud и как отказаться от их сбора.
 - **Поддержите проект:** Отметьте этот репозиторий [звездой](https://github.com/stablyai/orca), чтобы следить за нашими ежедневными выпусками.
 
 ---
@@ -279,7 +279,7 @@ yay -S stably-orca-bin
 в [`cloud/`](../../cloud/README.md), с отдельным рабочим пространством pnpm и руководством по настройке.
 
 <a href="https://github.com/stablyai/orca/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=stablyai/orca" alt="Участники проекта Orca" />
+  <img src="https://contrib.rocks/image?repo=stablyai/orca" alt="Участники проекта AICloud" />
 </a>
 
 <p align="center">
@@ -292,4 +292,4 @@ yay -S stably-orca-bin
 
 ## Лицензия
 
-Orca — бесплатное ПО с открытым исходным кодом под [лицензией MIT](../../LICENSE).
+AICloud — бесплатное ПО с открытым исходным кодом под [лицензией MIT](../../LICENSE).

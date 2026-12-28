@@ -37,7 +37,7 @@ export function WslHostSetAsideDialog({
           <DialogDescription>
             {t(
               'sidebar.wslHosts.setAside.description',
-              'Orca can’t tell whether an earlier server in {{distro}} has stopped. If it has, Orca sets that server’s leftover files aside and connects. Nothing is deleted, and nothing running is stopped.',
+              'AICloud can’t tell whether an earlier server in {{distro}} has stopped. If it has, AICloud sets that server’s leftover files aside and connects. Nothing is deleted, and nothing running is stopped.',
               { distro: distro ?? '' }
             )}
           </DialogDescription>

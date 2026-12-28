@@ -61,20 +61,5 @@ export const WORKSPACE_LOCALIZED_STEP_COPY = {
           'auto.components.contextual.tours.contextual.tour.step.copy.workspace.creation.name.body',
           'Link an issue or PR, or leave blank to auto-name.'
         )
-  }),
-  'workspace-creation-agent': (options) => ({
-    title: translate(
-      'auto.components.contextual.tours.contextual.tour.step.copy.workspace.creation.agent.title',
-      'Choose an agent'
-    ),
-    body: options?.isFolderWorkspace
-      ? translate(
-          'components.contextualTours.workspaceCreation.agent.folderBody',
-          'Opens when this workspace is created.'
-        )
-      : translate(
-          'auto.components.contextual.tours.contextual.tour.step.copy.workspace.creation.agent.body',
-          'Opens when this worktree is created.'
-        )
   })
 } satisfies Record<string, StepCopyThunk>

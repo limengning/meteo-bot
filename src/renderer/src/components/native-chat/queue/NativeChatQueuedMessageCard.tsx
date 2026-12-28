@@ -152,7 +152,7 @@ export function NativeChatQueuedMessageCard({
   const unnamed =
     card.automationRun && !words
       ? t('components.native-chat.queuedMessages.automationSender', 'Automation')
-      : ORCA_SENDER
+      : t('auto.App.5096cbbc86', ORCA_SENDER)
   const cardText = card.orca ? words || unnamed : words
   // A reply's card leads with the user's own words; its quote sits under them, muted, and opens
   // in full so the user can check what the agent will read.
@@ -175,7 +175,9 @@ export function NativeChatQueuedMessageCard({
     card.from || (card.orca ? words && card.automationRun : card.itemOwner || typist) ? (
       <QueuedMessageSender card={card} typist={typist} chatWorktreeId={chatWorktreeId} />
     ) : card.orca && words ? (
-      <div className="text-xs text-chat-foreground-faint">{ORCA_SENDER}</div>
+      <div className="text-xs text-chat-foreground-faint">
+        {t('auto.App.5096cbbc86', ORCA_SENDER)}
+      </div>
     ) : null
   if (editor) {
     return (

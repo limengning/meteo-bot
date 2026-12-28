@@ -84,8 +84,10 @@ import { installStdioWriteErrorSink } from './startup/process-failure/main-proce
 import { installWorkerThreadDiagnostics } from './worker-threads/worker-thread-diagnostics'
 import { installNativeSha256Digest } from './startup/native-sha256'
 import { installAppImageMountExit } from './startup/quit/appimage-mount-exit'
+import { applyPackagedEnv } from './startup/packaged-env'
 import { ELECTRON_EMITTER_MAX_LISTENERS_PER_EVENT } from './window/electron-emitter-listener-budget'
 
+applyPackagedEnv()
 // Before anything spawns, so no daemon, PTY or agent inherits it outside e2e.
 dropE2eSpawnLogOutsideE2e()
 // `orca serve` over Windows SSH inherits sshd's fd state, which hangs Git's ssh.exe.
@@ -275,7 +277,7 @@ if (preflightReady) {
     } catch (error) {
       const detail = errorMessage(error)
       const message =
-        formatProfileStateStartupFailure(error) ?? `Orca could not finish starting: ${detail}`
+        formatProfileStateStartupFailure(error) ?? `AICloud could not finish starting: ${detail}`
       const failureClass = profileStateStartupFailureClass(error)
       if (failureClass !== undefined) {
         recordDurableCrashBreadcrumb(
@@ -340,7 +342,7 @@ if (preflightReady) {
               formatProfileStateStartupFailure(error, translateMain) ??
               translateMain(
                 'startupFailure.finishFailed',
-                'Orca could not finish starting: {{detail}}',
+                'AICloud could not finish starting: {{detail}}',
                 { detail }
               ),
             ...(failureClass === 'recovery-required' || failureClass === 'ambiguous-authority'

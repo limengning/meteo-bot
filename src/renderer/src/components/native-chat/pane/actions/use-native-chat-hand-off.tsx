@@ -8,6 +8,7 @@ import { structuredChatTabById } from '@/lib/agent-session/tab-identity/structur
 import { useStructuredChatTabNaming } from '@/runtime/native-chat/naming/structured-conversation-name'
 import { structuredChatDisplayName } from '../../../../../../shared/agent-session/view/structured-chat-row-name'
 import { AgentSessionContinuationDialog } from '@/components/agent-session-continuation/AgentSessionContinuationDialog'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../../shared/agent-launch/agent-selection-visibility'
 import { buildAgentSessionContinuationPrompt } from '../../../../../../shared/agent-session/conversation-context/agent-session-continuation'
 import type { AgentSessionContinuationRequest } from '../../../../../../shared/agent-session/conversation-context/agent-session-continuation'
 import { isTuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent-config'
@@ -80,14 +81,16 @@ export function useNativeChatHandOff({
   const currentAttempt = attempt === active.current && attempt?.key === intentKey ? attempt : null
   const request = currentAttempt?.phase === 'prepared' ? currentAttempt.request : null
   // The dialog launches in the chat's workspace, so it must be the same host the chat runs on.
-  const available = Boolean(
-    pane.isVisible &&
-    epoch &&
-    directory &&
-    isTuiAgent(pane.agent) &&
-    directory.runtimeEnvironmentId ===
-      (pane.target.kind === 'environment' ? pane.target.environmentId : null)
-  )
+  const available =
+    AGENT_SELECTION_UI_VISIBLE &&
+    Boolean(
+      pane.isVisible &&
+      epoch &&
+      directory &&
+      isTuiAgent(pane.agent) &&
+      directory.runtimeEnvironmentId ===
+        (pane.target.kind === 'environment' ? pane.target.environmentId : null)
+    )
   const prepare = useCallback(async (): Promise<void> => {
     if (!available || !directory || !epoch || !isTuiAgent(pane.agent)) {
       return

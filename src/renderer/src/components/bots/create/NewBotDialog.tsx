@@ -134,9 +134,7 @@ export function NewBotDialogBody({
   // From a template: what it comes with, its skills kept unless switched off; an older host takes the seed only.
   const template = botTemplate(proposal?.templateId)
   const templatePackages = useBotHostHas(hostId, BOTS_TEMPLATES_RUNTIME_CAPABILITY)
-  const [kept, setKept] = useState<ReadonlySet<BotTemplateSkill>>(
-    () => new Set(template?.skills ?? [])
-  )
+  const [kept] = useState<ReadonlySet<BotTemplateSkill>>(() => new Set(template?.skills ?? []))
 
   const projectField = useNewBotProjectField(
     hostId,
@@ -363,10 +361,6 @@ export function NewBotDialogBody({
               template={template}
               packages={templatePackages}
               hostLabel={submitted && blocked ? undefined : label}
-              kept={kept}
-              onKeptChange={(skill, on) =>
-                setKept(new Set(on ? [...kept, skill] : [...kept].filter((s) => s !== skill)))
-              }
             />
           ) : proposal ? (
             <div className="border-t border-border pt-4">

@@ -12,6 +12,7 @@ import { structuredChatTabById } from '@/lib/agent-session/tab-identity/structur
 import { useStructuredChatTabNaming } from '@/runtime/native-chat/naming/structured-conversation-name'
 import { structuredChatDisplayName } from '../../../../../shared/agent-session/view/structured-chat-row-name'
 import { AgentSessionContinuationDialog } from '@/components/agent-session-continuation/AgentSessionContinuationDialog'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../shared/agent-launch/agent-selection-visibility'
 import { buildAgentSessionContinuationPrompt } from '../../../../../shared/agent-session/conversation-context/agent-session-continuation'
 import type { AgentSessionContinuationRequest } from '../../../../../shared/agent-session/conversation-context/agent-session-continuation'
 import { ClaudeSwitcherMenu } from '@/components/status-bar/accounts/ClaudeSwitcherMenu'
@@ -145,6 +146,7 @@ export function NativeChatUsageLimitActionsProvider({
   const chatNaming = useStructuredChatTabNaming(chatTab)
   const request = prepared?.key === intentKey ? prepared.request : null
   const canHandOff =
+    AGENT_SELECTION_UI_VISIBLE &&
     hasUsageLimitStop &&
     pane.isVisible &&
     recovery.epoch &&

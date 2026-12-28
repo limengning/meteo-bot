@@ -93,7 +93,7 @@ export async function resolveParentEnvironment(
   if (isCallerRelative(parentSelector) && named && named.route !== LOCAL_ENVIRONMENT) {
     throw new RuntimeClientError(
       'invalid_argument',
-      `--parent-worktree ${parentSelector} names the workspace containing this terminal or cwd, which is on this machine's own Orca, not ${named.name}.`,
+      `--parent-worktree ${parentSelector} names the workspace containing this terminal or cwd, which is on this machine's own AICloud, not ${named.name}.`,
       {
         nextSteps: [
           `Drop --parent-environment, or pass --parent-environment local.`,
@@ -130,7 +130,7 @@ async function assertChildSavesCrossStoreParents(client: RuntimeClient): Promise
   const environment = await describeClientEnvironment(client)
   throw new RuntimeClientError(
     'incompatible_runtime',
-    `Update Orca in ${environmentLabel(environment)} to nest workspaces under a parent in another environment. Nothing was changed.`,
+    `Update AICloud in ${environmentLabel(environment)} to nest workspaces under a parent in another environment. Nothing was changed.`,
     { environment: environment.id, requires: WORKTREE_CROSS_STORE_LINEAGE_RUNTIME_CAPABILITY }
   )
 }
@@ -241,7 +241,7 @@ export async function resolveCrossEnvironmentParentWithOwner(
     if (!installationId) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        `Update Orca in ${environment.name} so workspaces in other environments can name it as a parent. Nothing was changed.`,
+        `Update AICloud in ${environment.name} so workspaces in other environments can name it as a parent. Nothing was changed.`,
         {
           environment: environment.route,
           requires: WORKTREE_CROSS_STORE_LINEAGE_RUNTIME_CAPABILITY
@@ -251,7 +251,7 @@ export async function resolveCrossEnvironmentParentWithOwner(
     if (!ref) {
       throw new RuntimeClientError(
         'invalid_argument',
-        "Couldn't confirm the parent's workspace identity. Refresh it in the Orca app and try again."
+        "Couldn't confirm the parent's workspace identity. Refresh it in the AICloud app and try again."
       )
     }
     const crossStoreParent = parent.result.botOwned ? { ...ref, botOwned: true as const } : ref

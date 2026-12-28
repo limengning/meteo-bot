@@ -132,7 +132,11 @@ function verifyPackagedMainChunks(resourcesDir) {
       continue
     }
     visited.add(file)
+    // Vendored libraries carry JSDoc `@typedef {import('../index.js')...}` comments; strip comments
+    // so the load scan only sees real require/import calls.
     const source = readFileSync(file, 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, ' ')
+      .replace(/(^|[^:'"\\])\/\/[^\n]*/g, '$1')
     for (const match of source.matchAll(RELATIVE_LOAD_RE)) {
       const specifier = match[2]
       const target = resolveRelativeJsTarget(file, specifier)

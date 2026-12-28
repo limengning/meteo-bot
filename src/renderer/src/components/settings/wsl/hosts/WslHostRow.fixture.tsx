@@ -75,7 +75,7 @@ export const leftoverServerFiles = defineFixture({
         ...props.status,
         state: 'failed',
         detail:
-          'Orca’s server did not start because Orca could not prove that no earlier server still owns the server data folder (this server version, probe UNKNOWN) (launch check U:UNKNOWN). Nothing was started or changed.',
+          'AICloud’s server did not start because AICloud could not prove that no earlier server still owns the server data folder (this server version, probe UNKNOWN) (launch check U:UNKNOWN). Nothing was started or changed.',
         leftoverServerFiles: true
       }}
     />

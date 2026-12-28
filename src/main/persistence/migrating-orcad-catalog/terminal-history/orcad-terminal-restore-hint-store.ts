@@ -158,7 +158,7 @@ export class OrcadTerminalRestoreHintStore {
 
   private write(next: TerminalRestoreHintStoreDocument, now: number): void {
     if (this.writtenByNewerBuild) {
-      throw new Error('terminal restore hint store was written by a newer Orca build')
+      throw new Error('terminal restore hint store was written by a newer AICloud build')
     }
     const document = {
       ...next,
@@ -230,7 +230,9 @@ function readStoreDocument(path: string): TerminalRestoreHintStoreDocument | 'ne
     }
   }
   if (NewerStoreVersionSchema.safeParse(value).success) {
-    console.warn('[orcad-migration] keeping a terminal restore hint store from a newer Orca build')
+    console.warn(
+      '[orcad-migration] keeping a terminal restore hint store from a newer AICloud build'
+    )
     return 'newer-build'
   }
   return unreadableStore()

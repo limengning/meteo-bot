@@ -30,14 +30,14 @@ internal fun saveImageToGallery(context: Context, uri: Uri, mime: String) {
   }
   val isVideo = mime.startsWith("video/")
   val extension = MimeTypeMap.getSingleton().getExtensionFromMimeType(mime)
-  val name = "Orca ${System.currentTimeMillis()}" + (extension?.let { ".$it" } ?: "")
+  val name = "AICloud ${System.currentTimeMillis()}" + (extension?.let { ".$it" } ?: "")
   val resolver = context.contentResolver
   val pending = ContentValues().apply {
     put(MediaStore.MediaColumns.DISPLAY_NAME, name)
     put(MediaStore.MediaColumns.MIME_TYPE, mime)
     put(
       MediaStore.MediaColumns.RELATIVE_PATH,
-      "${if (isVideo) Environment.DIRECTORY_MOVIES else Environment.DIRECTORY_PICTURES}/Orca"
+      "${if (isVideo) Environment.DIRECTORY_MOVIES else Environment.DIRECTORY_PICTURES}/AICloud"
     )
     put(MediaStore.MediaColumns.IS_PENDING, 1)
   }

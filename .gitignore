@@ -70,12 +70,8 @@ ehthumbs.db
 desktop.ini
 
 .oxlintcache
-/.cache/vite/
-/.cache/vite.lock/
-/.cache/typecheck/
+/.cache/
 /cloud/.cache/typecheck/
-/.cache/fixtures/
-/.cache/check-changed.json
 
 *.log
 *.log.*

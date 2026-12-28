@@ -14,7 +14,7 @@ export function translateHostAccessLinkError(
     case 'invalid-input':
       return t(
         'auto.lib.remotePairingCopy.invalidInput',
-        'Enter an Orca access link or bare pairing code.'
+        'Enter an AICloud access link or bare pairing code.'
       )
     case 'extra-text-or-quotes':
       return t(
@@ -39,17 +39,17 @@ export function translateHostAccessLinkError(
     case 'unsupported-version':
       return t(
         'auto.lib.remotePairingCopy.unsupportedVersion',
-        'This access link uses an unsupported version. Update Orca on both devices and generate a new link.'
+        'This access link uses an unsupported version. Update AICloud on both devices and generate a new link.'
       )
     case 'incompatible-payload':
       return t(
         'auto.lib.remotePairingCopy.incompatiblePayload',
-        'This access link is invalid or incompatible with this version of Orca. Generate a new link on the other host.'
+        'This access link is invalid or incompatible with this version of AICloud. Generate a new link on the other host.'
       )
     case 'mobile-only':
       return t(
         'auto.lib.remotePairingCopy.mobileOnly',
-        'This link grants mobile-only access. Generate a link for another Orca client.'
+        'This link grants mobile-only access. Generate a link for another AICloud client.'
       )
     case 'invalid-destination':
       return t(
@@ -98,8 +98,8 @@ export function translateRemotePairingFailureDescription(
     case 'host-identity-mismatch':
       return t(
         'auto.components.settings.RuntimeHostAccessForm.identityMismatchHelp',
-        'Orca reached {{endpoint}}, but that host does not match this link. Generate a new link on the other host.',
-        { endpoint: endpoint ?? 'Orca' }
+        'AICloud reached {{endpoint}}, but that host does not match this link. Generate a new link on the other host.',
+        { endpoint: endpoint ?? t('auto.App.5096cbbc86', 'AICloud') }
       )
     case 'access-link-invalid':
       return t(
@@ -109,7 +109,7 @@ export function translateRemotePairingFailureDescription(
     case 'protocol-incompatible':
       return t(
         'auto.components.settings.RuntimeHostAccessForm.incompatibleHelp',
-        'Update Orca on this device and the other host, then try again.'
+        'Update AICloud on this device and the other host, then try again.'
       )
     case 'connection-interrupted':
       return t(
@@ -119,7 +119,7 @@ export function translateRemotePairingFailureDescription(
     case 'environment-save-failed':
       return t(
         'auto.components.settings.RuntimeHostAccessForm.saveFailedHelp',
-        'The host was verified, but Orca could not save it. Check the name and local settings storage, then try again.'
+        'The host was verified, but AICloud could not save it. Check the name and local settings storage, then try again.'
       )
     case 'different-server':
       return t(
@@ -129,8 +129,8 @@ export function translateRemotePairingFailureDescription(
     case 'host-unreachable':
       return t(
         'auto.components.settings.RuntimeHostAccessForm.unavailableHelp',
-        'Make sure Orca is running on the other host and that the network or SSH tunnel can reach {{endpoint}}.',
-        { endpoint: endpoint ?? 'Orca' }
+        'Make sure AICloud is running on the other host and that the network or SSH tunnel can reach {{endpoint}}.',
+        { endpoint: endpoint ?? t('auto.App.5096cbbc86', 'AICloud') }
       )
   }
 }

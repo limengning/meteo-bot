@@ -23,7 +23,6 @@
     "folderInMeta": "vars.v1 ? vars.metaRow && options.show.branch && vars.folder && ws.identity != null : !vars.v2 && vars.folder",
     "conflict": "git.conflictOperation == 'cherry-pick'",
     "hasComment": "len(trim(ws.comment)) > 0",
-    "titlePr": "!vars.hasWindowMarker && !place.compactLine && vars.v2 && options.show.pr && (review != null || links.hasReview == true || (links.nonReviewCount != null && links.count > links.nonReviewCount))",
     "details": "!vars.hasWindowMarker && !place.compactLine && ((vars.v2 ? (links.nonReviewCount != null && links.nonReviewCount > 0) : links.count > 0) || (options.show.issue && links.issue) || (options.show.linearIssue && links.linearIssue) || (options.show.jiraIssue && links.jiraIssue) || (!vars.newStyle && options.show.pr && review != null) || (options.show.comment && vars.hasComment) || (options.show.automation && provenance.automation) || (options.show.cli && provenance.cli) || provenance.bot)",
     "ports": "!vars.hasWindowMarker && options.show.ports && ports.count > 0 && !place.compactLine",
     "indicators": "vars.details || vars.ports",
@@ -154,16 +153,7 @@
                         "gap": "sm",
                         "inset": "=place.compactLine ? 'none' : 'end'"
                       },
-                      "children": [
-                        {
-                          "el": "TitlePrSlot",
-                          "when": "!vars.metaRowTrailing && vars.titlePr",
-                          "props": { "hasHoverDetails": "=vars.hoverDetails && !ws.isRenaming" }
-                        },
-                        {
-                          "el": "TitleStatus"
-                        }
-                      ]
+                      "children": [{ "el": "TitleStatus" }]
                     }
                   ]
                 },
@@ -251,7 +241,7 @@
             },
             {
               "el": "Row",
-              "when": "vars.metaIndicators || (vars.metaRowTrailing && (vars.hostBadge || vars.titlePr))",
+              "when": "vars.metaIndicators || (vars.metaRowTrailing && vars.hostBadge)",
               "props": {
                 "push": true,
                 "keep": true,
@@ -274,14 +264,6 @@
                   "props": {
                     "hover": "=vars.classic && !vars.hoverDetails ? 'meta' : null",
                     "hasHoverDetails": "=vars.hoverDetails && !ws.isRenaming"
-                  }
-                },
-                {
-                  "el": "TitlePrSlot",
-                  "when": "vars.metaRowTrailing && vars.titlePr",
-                  "props": {
-                    "hasHoverDetails": "=vars.hoverDetails && !ws.isRenaming",
-                    "flushEnd": true
                   }
                 }
               ]

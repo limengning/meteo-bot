@@ -176,13 +176,8 @@
 1 src/main/daemon/transport/client/daemon-client-token.ts
 2 src/main/daemon/transport/stream/daemon-stream-backlog-probe.ts
 2 src/main/devin/hook-config-json.ts
+1 src/main/diagnostics/startup-diagnostics.ts
 3 src/main/dsh/hook-service.ts
-1 src/main/emulator/android/android-sdk-host-discovery.ts
-6 src/main/emulator/android/scrcpy-server-download.ts
-1 src/main/emulator/emulator-probe.ts
-2 src/main/emulator/serve-sim-detached-session.ts
-7 src/main/emulator/serve-sim-execution.ts
-19 src/main/emulator/serve-sim-runtime-materializer.ts # once per session on the first simulator command: compare bundled and cached serve-sim manifests (+2, #50283)
 12 src/main/external-editors/external-editor-launch.ts
 12 src/main/filesystem/atomic-file-publication.ts
 9 src/main/filesystem/durable-file-write.ts
@@ -220,7 +215,6 @@
 3 src/main/kiro/hook-service.ts
 1 src/main/kiro/standalone-hooks.ts
 3 src/main/lib/hidden-probe-cwd.ts
-3 src/main/linear/accounts/linear-legacy-viewer-store.ts
 1 src/main/macos-permissions/macos-tcc-prompt-notice.ts
 3 src/main/managed-data-accounts/credential-capture.ts
 18 src/main/managed-data-accounts/profile-removal.ts
@@ -260,7 +254,7 @@
 2 src/main/orcad/artifact-slots/orcad-daemon-slot-pins.ts
 2 src/main/orcad/boot.ts
 2 src/main/orcad/browser-providers/orcad-agent-browser-binary.ts
-4 src/main/orcad/credentials/orcad-plaintext-credential-migration.ts
+3 src/main/orcad/credentials/orcad-plaintext-credential-migration.ts
 11 src/main/orcad/credentials/orcad-secret-key-record.ts
 2 src/main/orcad/host-lifecycle/idle-exit/orcad-idle-stop-record.ts
 1 src/main/orcad/host-lifecycle/managed-stop/orcad-completed-stop-receipt.ts
@@ -419,7 +413,6 @@
 3 src/main/startup/cli-launch/cli-launch-redirect.ts
 2 src/main/startup/configure-process.ts
 1 src/main/startup/desktop-core-owner-store.ts # one-shot pre-Store startup read of desktop-core-owner.json
-1 src/main/diagnostics/startup-diagnostics.ts
 4 src/main/startup/gpu-recovery/gpu-fallback-marker.ts
 2 src/main/startup/linux-display/abandoned-xauth-files.ts # one-shot procfs reads when a headless serve names its Xvfb auth file
 2 src/main/startup/linux-display/single-i915-gpu.ts # one-shot sysfs probe before Wayland GPU startup
@@ -427,7 +420,6 @@
 9 src/main/startup/linux-display/xvfb-xauthority.ts # one-shot pre-ready Linux Xvfb Xauthority setup and teardown
 1 src/main/startup/linux-runtime/linux-dev-shm-policy.ts
 4 src/main/startup/linux-runtime/linux-realtime-scheduling-guard.ts
-1 src/main/system/linux-rttime-limit.ts
 2 src/main/startup/network-compatibility/http1-compatibility-marker.ts
 5 src/main/startup/network-compatibility/http1-compatibility-profile-state.ts
 2 src/main/startup/profile-startup/profile-state-recovery-preflight.ts
@@ -440,6 +432,7 @@
 3 src/main/startup/windows-startup/windows-renderer-runtime-files.ts
 3 src/main/startup/windows-startup/windows-user-data-acl.ts
 2 src/main/stats/stats-file-loader.ts
+1 src/main/system/linux-rttime-limit.ts
 2 src/main/text-generation/prompts/source-control-prompt-files.ts
 1 src/main/updater/lifecycle/windows-update-install-directory.ts
 5 src/main/updater/linux-package/appimage-descriptor.ts # one-shot AppImage O_NOFOLLOW descriptor open/fstat/read/close split out of appimage-runtime-identity.ts (net 0 sync fs, #17321)

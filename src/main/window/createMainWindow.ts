@@ -5,6 +5,7 @@ import { desktopPreloadPath, desktopRendererHtmlPath } from './desktop-bundle-pa
 import { installRendererHangStackPolicy } from '../hang-watchdog/renderer-hang-stack-policy'
 import { getAppIconPath } from './desktop-integration/app-icon'
 import { getLoadedBrowserHub, whenBrowserHubLoaded } from '../browser/hub/browser-hub-loader'
+import { translateMainAppName } from '../i18n/main-i18n'
 import { flushStartedBrowserSessionCookiesBeforeExit } from '../browser/loaded-browser-singletons'
 import { resolveWindowMaterial } from '../../shared/app-lifecycle/windows/window-material'
 import { fullWindowChromeOptions, fullWindowPreloadArguments } from './full-window-options'
@@ -136,7 +137,7 @@ export function createMainWindow(
     ...(savedBounds ? { x: savedBounds.x, y: savedBounds.y } : {}),
     minWidth: MIN_WIDTH,
     minHeight: MIN_HEIGHT,
-    title: opts?.title ?? 'Orca',
+    title: opts?.title ?? translateMainAppName(),
     show: initiallyShown,
     // Save menu-bar space on Windows/Linux; Alt reveals it and macOS uses the system menu.
     autoHideMenuBar: true,

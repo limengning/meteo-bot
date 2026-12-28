@@ -73,7 +73,7 @@ export function FeatureWallTourSurface({
     footerTextOverride === undefined
       ? t(
           'auto.components.feature.wall.FeatureWallTourSurface.reopenHint',
-          'Reopen any time from Help > Explore Orca.'
+          'Reopen any time from Help > Explore AICloud.'
         )
       : footerTextOverride
   const settings = useAppStoreKey('settings')
@@ -97,7 +97,7 @@ export function FeatureWallTourSurface({
     [selectedId]
   )
   const selected = FEATURE_WALL_WORKFLOWS[selectedIndex]
-  const taskSourcePresentation = useFeatureWallTaskSourcePresentation(isOpen, selected)
+  const taskSourcePresentation = useFeatureWallTaskSourcePresentation(selected)
   const agentsSteps = useMemo(() => getAgentsSteps(), [])
   const workbenchSteps = useMemo(() => getWorkbenchSteps(), [])
   const reviewSteps = useMemo(() => getReviewSteps(), [])

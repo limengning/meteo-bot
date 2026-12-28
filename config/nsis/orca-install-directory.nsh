@@ -140,14 +140,14 @@
     StrCpy $orcaTargetDirProblem ""
     StrLen $0 $orcaTargetDir
     ${if} $0 > ${ORCA_MAX_INSTALL_DIR_LENGTH}
-      StrCpy $orcaTargetDirProblem "This folder's path is too long for ${PRODUCT_NAME}."
+      StrCpy $orcaTargetDirProblem "This folder's path is too long for AICloud."
     ${endIf}
     ; A ";" would split the PATH entry of the orca command.
     StrCpy $0 0
     ${Do}
       StrCpy $1 $orcaTargetDir 1 $0
       ${if} $1 == ";"
-        StrCpy $orcaTargetDirProblem "${PRODUCT_NAME} cannot use a folder with a semicolon in its path."
+        StrCpy $orcaTargetDirProblem "AICloud cannot use a folder with a semicolon in its path."
       ${endIf}
       IntOp $0 $0 + 1
     ${LoopUntil} $1 == ""
@@ -161,7 +161,7 @@
       GetTempFileName $0 $orcaTargetDir
       ${if} ${Errors}
       ${orIf} $0 == ""
-        StrCpy $orcaTargetDirProblem "${PRODUCT_NAME} cannot write to this folder."
+        StrCpy $orcaTargetDirProblem "AICloud cannot write to this folder."
       ${else}
         Delete $0
       ${endIf}
@@ -172,7 +172,7 @@
         ClearErrors
         CreateDirectory "$orcaTargetDir.orca-probe"
         ${if} ${Errors}
-          StrCpy $orcaTargetDirProblem "${PRODUCT_NAME} cannot write to this folder."
+          StrCpy $orcaTargetDirProblem "AICloud cannot write to this folder."
         ${endIf}
         RMDir "$orcaTargetDir.orca-probe"
       ${endIf}

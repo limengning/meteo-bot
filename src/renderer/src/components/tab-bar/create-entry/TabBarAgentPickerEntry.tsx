@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../shared/agent-launch/agent-selection-visibility'
 import {
   useAgentPickerInventoryEntries,
   type AgentPickerInventorySource
@@ -41,7 +42,7 @@ export function TabBarAgentPickerEntry({
   if (botHome) {
     return <BotChatPickerEntry {...props} {...botHome} overrides={commandOverrides} />
   }
-  return hideAgents ? (
+  return hideAgents || !AGENT_SELECTION_UI_VISIBLE ? (
     <TabBarCreateEntry {...props} />
   ) : (
     <TabBarCreateEntry {...props} agentPickerEntries={entries} agentOptions={launchOptions} />

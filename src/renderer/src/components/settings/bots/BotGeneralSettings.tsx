@@ -45,12 +45,19 @@ import {
 import type { Bot } from '../../../../../shared/bot-types'
 import type { BotUpdateParams } from '../../../../../shared/rpc-contract/bots-params'
 import { folderWorkspaceKey } from '../../../../../shared/workspace/identity/workspace-scope'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../shared/agent-launch/agent-selection-visibility'
 import { useBotSettingsModel } from './use-bot-settings-model'
 
 type Update = (updates: BotUpdateParams['updates']) => Promise<Bot | null>
 
 /** Agent and model: the picker, under its label at any width; switching agents asks first. */
-export function BotAgentSettings({ bot, update }: { bot: Bot; update: Update }): React.JSX.Element {
+export function BotAgentSettings({
+  bot,
+  update
+}: {
+  bot: Bot
+  update: Update
+}): React.JSX.Element | null {
   const t = useTranslate()
   const menu = useBotAgentMenu(bot.hostId, true, bot.agent)
   const worktreeId = folderWorkspaceKey(bot.folderWorkspaceId)
@@ -70,6 +77,9 @@ export function BotAgentSettings({ bot, update }: { bot: Bot; update: Update }):
     if (await confirmAgentSwitch(bot.name, agent, modelLabel)) {
       await update({ agent, launch: launch ?? null })
     }
+  }
+  if (!AGENT_SELECTION_UI_VISIBLE) {
+    return null
   }
   return (
     <SettingsInsetGroup>

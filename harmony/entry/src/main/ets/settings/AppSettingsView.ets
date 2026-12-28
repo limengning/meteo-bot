@@ -122,6 +122,7 @@ import {
   checkAppUpdate,
   checkInternetReachable,
   deviceLocaleTag,
+  deviceUiLocale,
   formatEndpointHost,
   notificationPermissionGranted,
   openExternalUrl,
@@ -130,7 +131,6 @@ import {
   requestNotificationPermission,
   showAppUpdateDialog,
   testHostReachability,
-  uiLanguageOptionLabel
 } from './AppInfo';
 import { setEntryAppearance } from '../entryability/EntryAppearance';
 import { resolveHostDisplay } from '../ui/HostDisplay';
@@ -275,9 +275,37 @@ export struct AppSettingsView {
   @State i18nRev: number = 0;
   private unsubscribeI18n: (() => void) | null = null;
 
-  t(key: string, fallback: string): string {
-    return mobileT(key, fallback);
+  t(key: string, fallback: string, params?: Map<string, string>): string {
+    return mobileT(key, fallback, params);
   };
+
+  private appearanceValueLabel(value: string): string {
+    if (value === 'light') {
+      return this.t('settings.appearance.theme.light', 'Light');
+    }
+    if (value === 'dark') {
+      return this.t('settings.appearance.theme.dark', 'Dark');
+    }
+    return this.t('settings.appearance.theme.system', 'System');
+  }
+
+  private uiLanguageLabel(value: string): string {
+    if (value === 'system') {
+      const params = new Map<string, string>();
+      params.set('language', this.languageNameFor(deviceUiLocale()));
+      return this.t('settings.appearance.language.systemWithCurrent', 'System ({{language}})', params);
+    }
+    return this.languageNameFor(value);
+  }
+
+  private languageNameFor(locale: string): string {
+    for (let i = 0; i < UI_LANGUAGES.length; i++) {
+      if (UI_LANGUAGES[i] === locale) {
+        return UI_LANGUAGE_NAMES[i];
+      }
+    }
+    return 'English';
+  }
 
   onBack: () => void = (): void => {
   };
@@ -531,7 +559,7 @@ export struct AppSettingsView {
   private pageTitle(): string {
     const page = this.page;
     if (page === 'app-menu') {
-      return 'Settings';
+      return this.t('common.settings', 'Settings');
     }
     if (page === 'app-hosts') {
       return 'Hosts';
@@ -546,10 +574,10 @@ export struct AppSettingsView {
       return 'Voice';
     }
     if (page === 'terminal') {
-      return 'Terminal';
+      return this.t('settings.menuItems.terminal', 'Terminal');
     }
     if (page === 'terminal-font') {
-      return 'Font and size';
+      return this.t('app.terminalSettings.fontAndSize', 'Font and size');
     }
     if (page === 'terminal-keys') {
       return 'Key row';
@@ -561,16 +589,16 @@ export struct AppSettingsView {
       return 'Browser';
     }
     if (page === 'troubleshoot') {
-      return 'Troubleshooting';
+      return this.t('diagnostics.troubleshootView.title', 'Troubleshooting');
     }
     if (page === 'troubleshoot-log') {
       return 'Connection log';
     }
     if (page.startsWith('troubleshoot-issue')) {
-      return this.issueTitle.length > 0 ? this.issueTitle : 'Common issues';
+      return this.issueTitle.length > 0 ? this.issueTitle : this.t('diagnostics.troubleshootView.commonIssues', 'Common issues');
     }
     if (page === 'about') {
-      return 'About';
+      return this.t('settings.aboutScreen.title', 'About');
     }
     return 'Settings';
   }
@@ -889,13 +917,13 @@ export struct AppSettingsView {
 
   private updateCheckLabel(): string {
     if (this.updateCheckStatus === 'checking') {
-      return 'Checking…';
+      return this.t('settings.appUpdateSettingsRows.checking', 'Checking…');
     }
     if (this.updateCheckStatus === 'up-to-date') {
-      return 'Up to date';
+      return this.t('settings.appUpdateSettingsRows.upToDate', 'Up to date');
     }
     if (this.updateCheckStatus === 'failed') {
-      return 'Couldn\'t check';
+      return this.t('settings.appUpdateSettingsRows.checkFailed', 'Couldn\'t check');
     }
     return appUpdateCheckedLabel(this.updateLastCheckedAt > 0 ? this.updateLastCheckedAt : null,
       this.aboutNow);
@@ -1539,7 +1567,7 @@ export struct AppSettingsView {
     if (this.customPickingKey) {
       return 'Key';
     }
-    return 'Add a key';
+    return this.t('components.customKeyModal.title', 'Add a key');
   }
 
   private customEditorSubtitle(): string {
@@ -1771,7 +1799,7 @@ export struct AppSettingsView {
       return 'Predicted text style';
     }
     if (sheet === 'auto-restore') {
-      return 'When you leave the app';
+      return this.t('app.terminalSettings.leaveAppHeading', 'When you leave the app');
     }
     if (sheet === 'terminal-font') {
       return 'Terminal font';
@@ -1780,7 +1808,7 @@ export struct AppSettingsView {
       return 'Add to toolbar';
     }
     if (sheet === 'more-add') {
-      return 'Add a key';
+      return this.t('components.customKeyModal.title', 'Add a key');
     }
     if (sheet === 'voice-mode') {
       return 'Mode';
@@ -1821,37 +1849,39 @@ export struct AppSettingsView {
   private languageOptions(): PickerOption[] {
     const out: PickerOption[] = [];
     for (let i = 0; i < UI_LANGUAGES.length; i++) {
-      out.push(new PickerOption(uiLanguageOptionLabel(UI_LANGUAGES[i]), UI_LANGUAGES[i]));
+      out.push(new PickerOption(this.uiLanguageLabel(UI_LANGUAGES[i]), UI_LANGUAGES[i]));
     }
     return out;
   }
 
   private echoModeOptions(): PickerOption[] {
     return [
-      new PickerOption(PREDICTIVE_ECHO_MODE_NAMES[0], PREDICTIVE_ECHO_MODES[0],
-        'Wait for the host to echo every keystroke.'),
-      new PickerOption(PREDICTIVE_ECHO_MODE_NAMES[1], PREDICTIVE_ECHO_MODES[1],
-        'Predict typing automatically on high-latency links.'),
-      new PickerOption(PREDICTIVE_ECHO_MODE_NAMES[2], PREDICTIVE_ECHO_MODES[2],
-        'Predict typing once the prompt confirms echo.')
+      new PickerOption(this.t('app.terminalSettings.predictiveEchoOff', 'Off'), PREDICTIVE_ECHO_MODES[0],
+        this.t('app.terminalSettings.predictiveEchoOffDetail', 'Wait for the host to echo every keystroke.')),
+      new PickerOption(this.t('app.terminalSettings.predictiveEchoAuto', 'Auto'), PREDICTIVE_ECHO_MODES[1],
+        this.t('app.terminalSettings.predictiveEchoAutoDetail', 'Predict typing automatically on high-latency links.')),
+      new PickerOption(this.t('app.terminalSettings.predictiveEchoAlways', 'Always'), PREDICTIVE_ECHO_MODES[2],
+        this.t('app.terminalSettings.predictiveEchoAlwaysDetail', 'Predict typing once the prompt confirms echo.'))
     ];
   }
 
   private echoStyleOptions(): PickerOption[] {
     const out: PickerOption[] = [];
     for (let i = 0; i < PREDICTIVE_ECHO_STYLES.length; i++) {
-      out.push(new PickerOption(PREDICTIVE_ECHO_STYLE_NAMES[i], PREDICTIVE_ECHO_STYLES[i]));
+      const styleKeys: string[] = ['app.terminalSettings.predictiveEchoStyleUnderline', 'app.terminalSettings.predictiveEchoStyleDim', 'app.terminalSettings.predictiveEchoStyleNone'];
+      const styleFallbacks: string[] = ['Underline', 'Dim', 'None'];
+      out.push(new PickerOption(this.t(styleKeys[i], styleFallbacks[i]), PREDICTIVE_ECHO_STYLES[i]));
     }
     return out;
   }
 
   private terminalFontOptions(): PickerOption[] {
     return [
-      new PickerOption('System mono', 'system', 'Default', 'On this device'),
-      new PickerOption('Courier New', 'courier-new', '', 'On this device'),
-      new PickerOption('JetBrains Mono', 'jetbrains-mono', '', 'Included with Orca'),
-      new PickerOption('Fira Code', 'fira-code', '', 'Included with Orca'),
-      new PickerOption('Geist Mono', 'geist-mono', '', 'Included with Orca')
+      new PickerOption(this.t('app.terminalSettings.systemMono', 'System mono'), 'system', this.t('app.terminalSettings.defaultFont', 'Default'), this.t('app.terminalSettings.fontsOnDevice', 'On this device')),
+      new PickerOption('Courier New', 'courier-new', '', this.t('app.terminalSettings.fontsOnDevice', 'On this device')),
+      new PickerOption('JetBrains Mono', 'jetbrains-mono', '', 'Included with AICloud'),
+      new PickerOption('Fira Code', 'fira-code', '', 'Included with AICloud'),
+      new PickerOption('Geist Mono', 'geist-mono', '', 'Included with AICloud')
     ];
   }
 
@@ -2131,11 +2161,11 @@ export struct AppSettingsView {
     try {
       this.onRefreshHosts();
       pairedHosts = loadPairedHostsSnapshot();
-      this.addDiagCheck(seq, 'paired', 'Paired hosts',
-        pairedHosts.length === 0 ? 'None — scan a QR to pair' : String(pairedHosts.length) + ' paired',
+      this.addDiagCheck(seq, 'paired', this.t('diagnostics.useTroubleshootDiagnostics.pairedHosts', 'Paired hosts'),
+        pairedHosts.length === 0 ? this.t('diagnostics.useTroubleshootDiagnostics.noPairedHosts', 'None — scan a QR to pair') : this.t('diagnostics.useTroubleshootDiagnostics.pairedCount', '{{count}} paired').replace('{{count}}', String(pairedHosts.length)),
         pairedHosts.length === 0 ? 'fail' : 'pass');
     } catch (e) {
-      this.addDiagCheck(seq, 'paired', 'Paired hosts', 'Could not read host data', 'warn');
+      this.addDiagCheck(seq, 'paired', this.t('diagnostics.useTroubleshootDiagnostics.pairedHosts', 'Paired hosts'), this.t('diagnostics.useTroubleshootDiagnostics.hostDataFailed', 'Could not read host data'), 'warn');
     }
     if (seq !== this.diagSeq) {
       return;
@@ -2149,8 +2179,8 @@ export struct AppSettingsView {
     if (seq !== this.diagSeq) {
       return;
     }
-    this.addDiagCheck(seq, 'internet', 'Internet',
-      internet === 'pass' ? 'Connected' : (internet === 'warn' ? 'Unexpected response' : 'No connection'),
+    this.addDiagCheck(seq, 'internet', this.t('diagnostics.useTroubleshootDiagnostics.internet', 'Internet'),
+      internet === 'pass' ? this.t('diagnostics.useTroubleshootDiagnostics.connected', 'Connected') : (internet === 'warn' ? this.t('diagnostics.useTroubleshootDiagnostics.unexpectedResponse', 'Unexpected response') : this.t('diagnostics.useTroubleshootDiagnostics.noConnection', 'No connection')),
       internet);
     for (const host of pairedHosts) {
       if (seq !== this.diagSeq) {
@@ -2167,7 +2197,7 @@ export struct AppSettingsView {
         return;
       }
       this.addDiagCheck(seq, 'host-' + host.id, display.title,
-        reachable ? 'Reachable at ' + hostEndpointForDisplay(host.endpoint)
+        reachable ? this.t('diagnostics.useTroubleshootDiagnostics.reachable', 'Reachable at {{endpoint}}').replace('{{endpoint}}', hostEndpointForDisplay(host.endpoint))
           : unreachableHostDetail(host.endpoint, display.title),
         reachable ? 'pass' : 'fail');
     }
@@ -2176,7 +2206,7 @@ export struct AppSettingsView {
     }
     const info = platformInfo();
     const platformText = (info.name + (info.version.length > 0 ? ' ' + info.version : '')).trim();
-    this.addDiagCheck(seq, 'platform', 'Platform', platformText, 'pass');
+    this.addDiagCheck(seq, 'platform', this.t('diagnostics.useTroubleshootDiagnostics.platform', 'Platform'), platformText, 'pass');
     if (seq !== this.diagSeq) {
       return;
     }
@@ -2191,12 +2221,12 @@ export struct AppSettingsView {
       }
     }
     if (failures === 0) {
-      return 'All good';
+      return this.t('diagnostics.troubleshootView.allGood', 'All good');
     }
     if (failures === 1) {
-      return '1 problem';
+      return this.t('diagnostics.troubleshootView.problems_one', '1 problem').replace('{{count}}', '1');
     }
-    return String(failures) + ' problems';
+    return this.t('diagnostics.troubleshootView.problems_other', '{{count}} problems').replace('{{count}}', String(failures));
   }
 
   private diagCheckSymbol(check: TroubleshootCheck): Resource {
@@ -2255,7 +2285,7 @@ export struct AppSettingsView {
 
   private terminalHostValue(view: AutoRestoreHostView): string {
     if (view.offline) {
-      return 'Offline';
+      return this.t('app.terminalSettings.offline', 'Offline');
     }
     if (!view.loaded) {
       return '…';
@@ -2266,7 +2296,7 @@ export struct AppSettingsView {
   private terminalFontValue(): string {
     const at = indexOfString(TERMINAL_FONTS, this.termFont);
     return (at === -1 ? TERMINAL_FONT_NAMES[0] : TERMINAL_FONT_NAMES[at]) + ', ' +
-      String(this.termTextPx) + ' pt';
+      String(this.termTextPx) + ' ' + this.t('app.terminalSettings.sizePoints', '{{size}} pt').replace('{{size}}', '');
   }
 
   private terminalFontName(): string {
@@ -2292,12 +2322,14 @@ export struct AppSettingsView {
 
   private terminalEchoModeName(): string {
     const at = indexOfString(PREDICTIVE_ECHO_MODES, this.termEchoMode);
-    return at === -1 ? PREDICTIVE_ECHO_MODE_NAMES[0] : PREDICTIVE_ECHO_MODE_NAMES[at];
+    return at === -1 ? this.t('app.terminalSettings.predictiveEchoOff', 'Off')
+      : this.t('app.terminalSettings.predictiveEcho' + (PREDICTIVE_ECHO_MODES[at].charAt(0).toUpperCase() + PREDICTIVE_ECHO_MODES[at].slice(1)), PREDICTIVE_ECHO_MODE_NAMES[at]);
   }
 
   private terminalEchoStyleName(): string {
     const at = indexOfString(PREDICTIVE_ECHO_STYLES, this.termEchoStyle);
-    return at === -1 ? PREDICTIVE_ECHO_STYLE_NAMES[0] : PREDICTIVE_ECHO_STYLE_NAMES[at];
+    return at === -1 ? this.t('app.terminalSettings.predictiveEchoStyleUnderline', 'Underline')
+      : this.t('app.terminalSettings.predictiveEchoStyle' + PREDICTIVE_ECHO_STYLE_NAMES[at], PREDICTIVE_ECHO_STYLE_NAMES[at]);
   }
 
   private chatFontName(): string {
@@ -2367,18 +2399,18 @@ export struct AppSettingsView {
       return this.notifError;
     }
     if (kind === 'notif-blocked') {
-      return this.notifBlocked ? 'Notifications are disabled in system settings.'
-        : 'Get notified on this device when an agent needs your input or finishes a task.';
+      return this.notifBlocked ? this.t('settings.notificationSettingsScreen.notificationsBlocked', 'Notifications are disabled in system settings.')
+        : this.t('settings.notificationSettingsScreen.description', 'Get notified on this device when an agent needs your input or finishes a task.');
     }
     if (kind === 'voice-load') {
-      return this.voiceLoadError.length > 0 ? this.voiceLoadError : 'Failed to load voice settings.';
+      return this.voiceLoadError.length > 0 ? this.voiceLoadError : this.t('settings.voiceSettingsScreen.loadFailed', 'Failed to load voice settings.');
     }
     if (kind === 'voice') {
       return this.voiceError;
     }
     if (kind === 'keys') {
-      return this.keysEditing ? 'Mic and keyboard stay at the end.'
-        : 'Use Remove to take an item out. Mic and keyboard stay at the end.';
+      return this.keysEditing ? this.t('components.terminalToolbarSettings.footerEditing', 'Mic and keyboard stay at the end.')
+        : this.t('components.terminalToolbarSettings.footer', 'Swipe an item left to remove it. Mic and keyboard stay at the end.');
     }
     if (kind === 'browser') {
       return this.browserError;
@@ -2708,8 +2740,8 @@ export struct AppSettingsView {
       .padding(2)
       .borderRadius(10)
       .backgroundColor(this.pal().panel)
-      Text(this.menuDefaultView === 'chat' ? 'Read formatted messages and code.'
-        : 'Control the agent in the terminal.')
+      Text(this.menuDefaultView === 'chat' ? this.t('settings.defaultAgentView.chatDescription', 'Read formatted messages and code.')
+        : this.t('settings.defaultAgentView.tuiDescription', 'Control the agent in the terminal.'))
         .fontSize(14)
         .lineHeight(19)
         .fontColor(this.pal().textSecondary)
@@ -2901,7 +2933,7 @@ export struct AppSettingsView {
         this.SymbolNavRow({
           symbol: $r('sys.symbol.sun_max'),
           title: this.t('settings.appearance.title','Appearance'),
-          value: appearanceLabel(this.menuAppearance),
+          value: this.appearanceValueLabel(this.menuAppearance),
           onTap: (): void => {
             this.onNavigate('appearance');
           }
@@ -2990,9 +3022,9 @@ export struct AppSettingsView {
           }
         })
         this.Separator()
-        this.ExternalSymbolRow($r('sys.symbol.lock_shield'), 'Privacy policy', 'https://orca.dev/privacy')
+        this.ExternalSymbolRow($r('sys.symbol.lock_shield'), this.t('settings.menuScreen.privacyPolicy', 'Privacy policy'), 'https://orca.dev/privacy')
         this.Separator()
-        this.ExternalSymbolRow($r('sys.symbol.questionmark_circle'), 'Support',
+        this.ExternalSymbolRow($r('sys.symbol.questionmark_circle'), this.t('settings.menuScreen.support', 'Support'),
           'https://github.com/stablyai/orca/issues')
       }
       .width('100%')
@@ -3009,7 +3041,7 @@ export struct AppSettingsView {
     Column() {
       Column() {
         if (this.hosts.length === 0) {
-          Text('No computers paired yet.')
+          Text(this.t('app.terminalSettings.noComputers','No computers paired yet.'))
             .fontSize(15)
             .lineHeight(20)
             .fontColor(this.pal().textSecondary)
@@ -3070,7 +3102,7 @@ export struct AppSettingsView {
   @Builder
   AppearancePage() {
     Column() {
-      this.SectionTitle('Theme', true)
+      this.SectionTitle(this.t('settings.appearance.theme.heading', 'Theme'), true)
       Column() {
         this.RadioRow({
           title: this.t('settings.appearance.theme.system','System'),
@@ -3152,7 +3184,7 @@ export struct AppSettingsView {
       Column() {
         this.NavTextRow({
           title: this.t('settings.appearance.language.heading','Language'),
-          value: uiLanguageOptionLabel(this.languageValue),
+          value: this.uiLanguageLabel(this.languageValue),
           onTap: (): void => {
             this.sheet = 'language';
           }
@@ -3237,7 +3269,7 @@ export struct AppSettingsView {
           Row() {
             this.LeadingSymbol($r('sys.symbol.arrow_up'), this.pal().accentBlue)
             Column() {
-              Text('Update Orca on ' + this.voiceHostName)
+              Text('Update AICloud on ' + this.voiceHostName)
                 .fontSize(16)
                 .lineHeight(21)
                 .fontColor(this.pal().foreground)
@@ -3368,7 +3400,7 @@ export struct AppSettingsView {
     Column() {
       Column() {
         this.NavTextRow({
-          title: 'Font and size',
+          title: this.t('app.terminalSettings.fontAndSize','Font and size'),
           value: this.terminalFontValue(),
           onTap: (): void => {
             this.onNavigate('terminal-font');
@@ -3376,7 +3408,7 @@ export struct AppSettingsView {
         })
         this.Separator()
         this.NavTextRow({
-          title: 'Key row',
+          title: this.t('app.terminalSettings.keyRow','Key row'),
           value: '',
           onTap: (): void => {
             this.onNavigate('terminal-keys');
@@ -3389,7 +3421,7 @@ export struct AppSettingsView {
       .clip(true)
       .margin({ top: 4 })
 
-      this.SectionTitle('Typing', false)
+      this.SectionTitle(this.t('app.terminalSettings.typingHeading', 'Typing'), false)
       Column() {
         this.NavTextRow({
           title: this.t('app.terminalSettings.predictiveEcho','Predictive local echo'),
@@ -3411,12 +3443,12 @@ export struct AppSettingsView {
       .backgroundColor(this.pal().group)
       .borderRadius(16)
       .clip(true)
-      this.FooterNote('Shows typing before the host replies.', false)
+      this.FooterNote(this.t('app.terminalSettings.predictiveEchoFooter', 'Shows typing before the host replies.'), false)
 
-      this.SectionTitle('When you leave the app', false)
+      this.SectionTitle(this.t('app.terminalSettings.leaveAppHeading', 'When you leave the app'), false)
       if (this.termHostStates.length === 0) {
         Column() {
-          Text('No computers paired yet.')
+          Text(this.t('app.terminalSettings.noComputers','No computers paired yet.'))
             .fontSize(15)
             .lineHeight(20)
             .fontColor(this.pal().textSecondary)
@@ -3469,7 +3501,7 @@ export struct AppSettingsView {
         .borderRadius(16)
         .clip(true)
       }
-      this.FooterNote('Timers restore desktop size.', false)
+      this.FooterNote(this.t('app.terminalSettings.leaveAppFooter', 'Timers restore desktop size.'), false)
     }
     .width('100%')
   }
@@ -3762,7 +3794,7 @@ export struct AppSettingsView {
             .alignItems(VerticalAlign.Center)
             this.Separator()
           }, (id: string): string => 'v|' + this.builtInRowKey(id))
-          this.SymbolActionRow($r('sys.symbol.plus'), 'Add a key', (): void => {
+          this.SymbolActionRow($r('sys.symbol.plus'), this.t('components.customKeyModal.title', 'Add a key'), (): void => {
             this.openAddKeySheet();
           })
         }
@@ -3772,7 +3804,7 @@ export struct AppSettingsView {
       .borderRadius(16)
       .clip(true)
       if (!this.keysEditing) {
-        this.FooterNote('Use Remove to hide a key.', false)
+        this.FooterNote(this.t('components.terminalShortcutSettings.swipeToRemove', 'Swipe a key left to remove it.'), false)
       }
 
       if (this.visibleCustomKeys().length > 0) {
@@ -3888,7 +3920,7 @@ export struct AppSettingsView {
       Column() {
         this.StackedHeader({
           title: this.t('settings.nativeChatText.size','Text size'),
-          value: this.chatSize === 14 ? 'Default' : String(this.chatSize) + ' pt'
+          value: this.chatSize === 14 ? this.t('settings.nativeChatText.sizeDefault', 'Default') : this.t('settings.nativeChatText.sizePoints', '{{size}} pt').replace('{{size}}', String(this.chatSize))
         })
         Row({ space: 8 }) {
           Text('A')
@@ -3984,7 +4016,7 @@ export struct AppSettingsView {
         })
         this.Separator()
         this.RadioRow({
-          title: this.t('settings.browserSettingsScreen.desktopBrowser','Orca browser on desktop'),
+          title: this.t('settings.browserSettingsScreen.desktopBrowser','AICloud browser on desktop'),
           subtitle: this.t('settings.browserSettingsScreen.desktopHint','Streamed from your computer'),
           selected: this.linkOpenMode === LINK_OPEN_ORCA_BROWSER,
           onTap: (): void => {
@@ -4050,7 +4082,7 @@ export struct AppSettingsView {
           check.detail + '|' + check.status)
         Row() {
           this.LeadingSymbol($r('sys.symbol.arrow_clockwise'), this.pal().accentBlue)
-          Text(this.diagStatus === 'idle' ? 'Run check' : 'Check again')
+          Text(this.diagStatus === 'idle' ? this.t('diagnostics.troubleshootView.runCheck', 'Run check') : this.t('host.updates.checkAgain', 'Check again'))
             .fontSize(16)
             .lineHeight(21)
             .fontWeight(500)
@@ -4092,7 +4124,7 @@ export struct AppSettingsView {
       .clip(true)
       .margin({ top: 16 })
 
-      this.SectionTitle('Common issues', false)
+      this.SectionTitle(this.t('diagnostics.troubleshootView.commonIssues', 'Common issues'), false)
       Column() {
         ForEach(this.troubleshootIssues(), (issue: CommonIssue, index: number) => {
           Row() {
@@ -4194,7 +4226,7 @@ export struct AppSettingsView {
   AboutPage() {
     Column() {
       Column() {
-        Text(this.t('host.updates.orca','Orca'))
+        Text(this.t('host.updates.orca','AICloud'))
           .fontSize(25)
           .lineHeight(30)
           .fontWeight(600)
@@ -4226,7 +4258,7 @@ export struct AppSettingsView {
         if (this.updateAvailableVersion.length > 0) {
           Row() {
             this.LeadingSymbol($r('sys.symbol.arrow_down_circle'), this.pal().accentBlue)
-            Text('Update to Orca ' + this.updateAvailableVersion)
+            Text('Update to AICloud ' + this.updateAvailableVersion)
               .fontSize(16)
               .lineHeight(21)
               .fontColor(this.pal().accentBlue)
@@ -4887,7 +4919,8 @@ export struct AppSettingsView {
 
   build() {
     Stack() {
-      Column() {
+      ForEach([this.i18nRev], (rev: number) => {
+        Column() {
         this.PageHeader()
         Scroll() {
           Row() {
@@ -4908,15 +4941,19 @@ export struct AppSettingsView {
         .padding({ left: 16, right: 16, top: 8, bottom: this.safeBottom + 24 })
         .scrollBar(BarState.Off)
         .edgeEffect(EdgeEffect.Spring)
-      }
-      .width('100%')
-      .height('100%')
+        }
+        .width('100%')
+        .height('100%')
 
-      if (this.sheet === 'custom-editor') {
-        this.CustomEditorOverlay()
-      } else if (this.sheet.length > 0) {
-        this.SheetOverlay()
-      }
+        if (this.sheet === 'custom-editor') {
+          this.CustomEditorOverlay()
+        } else if (this.sheet.length > 0) {
+          this.SheetOverlay()
+        }
+      }, (rev: number): string => 'i18n-' + String(rev))
+      Text(String(this.i18nRev))
+        .fontSize(1)
+        .visibility(Visibility.None)
     }
     .width('100%')
     .height('100%')

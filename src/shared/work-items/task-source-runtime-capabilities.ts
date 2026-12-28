@@ -14,3 +14,6 @@ export const TASK_SOURCE_RUNTIME_CAPABILITIES = [
   GITHUB_ACCOUNT_EXPECTATION_RUNTIME_CAPABILITY,
   GITHUB_IMAGE_ATTACHMENT_CAPABILITY
 ] as const
+
+/** Phones may call jira.connect; older hosts keep the "connect on your desktop" prompt. */
+export const JIRA_MOBILE_CONNECT_RUNTIME_CAPABILITY = 'jira.mobile-connect.v1' as const

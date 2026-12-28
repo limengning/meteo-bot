@@ -22,10 +22,10 @@ export function pluginInstallErrorMessage(cause: unknown): string {
       'orca-plugin.json is invalid. Ask the plugin author to fix the manifest.'
     )
   }
-  if (detail.includes('requires orca')) {
+  if (detail.includes('requires orca') || detail.includes('requires aicloud')) {
     return translate(
       'auto.components.settings.pluginError.incompatible',
-      'This plugin requires a different Orca version.'
+      'This plugin requires a different AICloud version.'
     )
   }
   if (/(symlink|outside|absolute|path traversal|drive prefix)/.test(detail)) {
@@ -37,22 +37,25 @@ export function pluginInstallErrorMessage(cause: unknown): string {
   if (/(exceeds|too many)/.test(detail)) {
     return translate(
       'auto.components.settings.pluginError.installLimit',
-      "The plugin exceeds Orca's install size or file-count limits."
+      "The plugin exceeds AICloud's install size or file-count limits."
     )
   }
   if (detail.includes('moved after it was checked')) {
     return translate(
       'auto.components.settings.pluginError.installGitMoved',
-      'The repository changed after Orca checked it. Try again.'
+      'The repository changed after AICloud checked it. Try again.'
     )
   }
   // Why: a fork of an official template keeps its reserved id/publisher, and this refusal used to
   // fall through to a generic failure with no hint to rename (#12598). Checked before the Git
   // heuristic because a reserved key such as `github.x` contains "git".
-  if (detail.includes('reserved for official orca plugins')) {
+  if (
+    detail.includes('reserved for official orca plugins') ||
+    detail.includes('reserved for official aicloud plugins')
+  ) {
     return translate(
       'auto.components.settings.pluginError.installReservedIdentity',
-      'This plugin uses a name reserved for official Orca plugins, which install only from Orca’s catalog. For your own copy or fork, change "id" in orca-plugin.json so it doesn’t start with "orca-", and set "publisher" to your own name.'
+      'This plugin uses a name reserved for official AICloud plugins, which install only from AICloud’s catalog. For your own copy or fork, change "id" in orca-plugin.json so it doesn’t start with "orca-", and set "publisher" to your own name.'
     )
   }
   // Why before the Git heuristic: SSH follows a failed connection with a line about access rights.
@@ -82,10 +85,10 @@ export function invalidPluginErrorMessage(
 ): string {
   const detail = detailValue.toLowerCase()
   // Why everything but a version gap: the user of an installed copy can't fix its files.
-  if (installed && !detail.includes('requires orca')) {
+  if (installed && !detail.includes('requires orca') && !detail.includes('requires aicloud')) {
     return t(
       'auto.components.settings.pluginError.installedManifestUnloadable',
-      "This version can't load in this Orca. Update or reinstall it."
+      "This version can't load in this AICloud. Update or reinstall it."
     )
   }
   if (detail.includes('missing orca-plugin.json')) {
@@ -106,10 +109,10 @@ export function invalidPluginErrorMessage(
       'A worker or panel file is missing or unsafe. Fix it, then refresh.'
     )
   }
-  if (detail.includes('requires orca')) {
+  if (detail.includes('requires orca') || detail.includes('requires aicloud')) {
     return t(
       'auto.components.settings.pluginError.incompatible',
-      'This plugin requires a different Orca version.'
+      'This plugin requires a different AICloud version.'
     )
   }
   return t(

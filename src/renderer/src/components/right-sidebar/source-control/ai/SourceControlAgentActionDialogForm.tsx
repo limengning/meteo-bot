@@ -6,6 +6,7 @@ import {
 } from '../../../../../../shared/source-control/ai/recipes/source-control-action-selection'
 import { Info, RefreshCw, Settings, Sparkles, TriangleAlert } from 'lucide-react'
 import { AgentLaunchPicker } from '@/components/agent/AgentLaunchPicker'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../../shared/agent-launch/agent-selection-visibility'
 import { sourceControlPickerDraft } from '../../../../lib/source-control/ai/source-control-agent-launch-picker'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
@@ -185,54 +186,56 @@ export function SourceControlAgentActionDialogForm({
   return (
     <div className="flex min-h-0 flex-col gap-4">
       <div className="min-h-0 min-w-0 max-h-[min(60vh,31rem)] space-y-4 overflow-y-auto pr-1 scrollbar-sleek">
-        <div className="space-y-2">
-          <Label className="text-xs">
-            {t(
-              'auto.components.right.sidebar.SourceControlAgentActionDialogForm.15c5d85706',
-              'Agent'
-            )}
-          </Label>
-          {hasEnabledAgents || selectedAgent ? (
-            <AgentLaunchPicker
-              model={surfaceRows.model}
-              worktreeId={surfaceRows.worktreeId}
-              agent={selectedAgent}
-              cli={surfaceRows.selection.cli}
-              disabled={!surfaceRows.selection.ready || isStarting}
-              draftForEntry={draftForEntry}
-              onPick={onPickerPick}
-            />
-          ) : (
-            <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
-              <span>
-                {detecting
-                  ? t(
-                      'auto.components.right.sidebar.SourceControlAgentActionDialogForm.c7ff8cef11',
-                      'Detecting agents...'
-                    )
-                  : t(
-                      'auto.components.right.sidebar.SourceControlAgentActionDialogForm.1d47db9bf0',
-                      'No enabled agents'
+        {AGENT_SELECTION_UI_VISIBLE ? (
+          <div className="space-y-2">
+            <Label className="text-xs">
+              {t(
+                'auto.components.right.sidebar.SourceControlAgentActionDialogForm.15c5d85706',
+                'Agent'
+              )}
+            </Label>
+            {hasEnabledAgents || selectedAgent ? (
+              <AgentLaunchPicker
+                model={surfaceRows.model}
+                worktreeId={surfaceRows.worktreeId}
+                agent={selectedAgent}
+                cli={surfaceRows.selection.cli}
+                disabled={!surfaceRows.selection.ready || isStarting}
+                draftForEntry={draftForEntry}
+                onPick={onPickerPick}
+              />
+            ) : (
+              <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
+                <span>
+                  {detecting
+                    ? t(
+                        'auto.components.right.sidebar.SourceControlAgentActionDialogForm.c7ff8cef11',
+                        'Detecting agents...'
+                      )
+                    : t(
+                        'auto.components.right.sidebar.SourceControlAgentActionDialogForm.1d47db9bf0',
+                        'No enabled agents'
+                      )}
+                </span>
+                {onOpenSettings ? (
+                  <Button type="button" variant="ghost" size="xs" onClick={onOpenSettings}>
+                    <Settings className="size-3.5" />
+                    {t(
+                      'auto.components.right.sidebar.SourceControlAgentActionDialogForm.b99c33cec5',
+                      'Settings'
                     )}
-              </span>
-              {onOpenSettings ? (
-                <Button type="button" variant="ghost" size="xs" onClick={onOpenSettings}>
-                  <Settings className="size-3.5" />
-                  {t(
-                    'auto.components.right.sidebar.SourceControlAgentActionDialogForm.b99c33cec5',
-                    'Settings'
-                  )}
-                </Button>
-              ) : null}
-            </div>
-          )}
-          {statusCopy ? (
-            <p className="flex items-start gap-1.5 text-[11px] text-destructive">
-              <TriangleAlert className="mt-px size-3 shrink-0" />
-              <span>{statusCopy}</span>
-            </p>
-          ) : null}
-        </div>
+                  </Button>
+                ) : null}
+              </div>
+            )}
+            {statusCopy ? (
+              <p className="flex items-start gap-1.5 text-[11px] text-destructive">
+                <TriangleAlert className="mt-px size-3 shrink-0" />
+                <span>{statusCopy}</span>
+              </p>
+            ) : null}
+          </div>
+        ) : null}
 
         <div className="space-y-2">
           <div className="flex items-start justify-between gap-3">
@@ -246,7 +249,7 @@ export function SourceControlAgentActionDialogForm({
               <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
                 {t(
                   'auto.components.right.sidebar.SourceControlAgentActionDialogForm.5c75b24735',
-                  'Customize what the agent receives before Orca starts it.'
+                  'Customize what the agent receives before AICloud starts it.'
                 )}
               </p>
             </div>
@@ -279,7 +282,7 @@ export function SourceControlAgentActionDialogForm({
               <span>
                 {t(
                   'auto.components.right.sidebar.SourceControlAgentActionDialogForm.23280cbab1',
-                  "This template does not include {basePrompt}, so the agent will not receive Orca's default prompt."
+                  "This template does not include {basePrompt}, so the agent will not receive AICloud's default prompt."
                 )}
               </span>
             </p>

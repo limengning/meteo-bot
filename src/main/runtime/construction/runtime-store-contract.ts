@@ -163,6 +163,7 @@ export type RuntimeStore = {
     branchPrefix: GlobalSettings['branchPrefix']
     branchPrefixCustom: string
     defaultTuiAgent?: GlobalSettings['defaultTuiAgent']
+    piDefaultModel?: GlobalSettings['piDefaultModel']
     defaultWorktreeHostId?: GlobalSettings['defaultWorktreeHostId']
     newWorkspaceSetupOnly?: GlobalSettings['newWorkspaceSetupOnly']
     disabledTuiAgents?: GlobalSettings['disabledTuiAgents']

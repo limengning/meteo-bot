@@ -2,7 +2,7 @@
 # Builds the bundled word engine (PyInstaller onedir of server/engine.py).
 # Run on each target OS (CI matrix: windows, macos, linux). Requires Python >=3.10.
 # Output: the repo's resources/office-engine/<platform>/word-engine/ when this plugin lives in an
-# Orca checkout (bundled layout), else the plugin's own server/engine/<platform>/ (standalone dev).
+# AICloud checkout (bundled layout), else the plugin's own server/engine/<platform>/ (standalone dev).
 set -euo pipefail
 cd "$(dirname "$0")/../.."   # plugin root
 

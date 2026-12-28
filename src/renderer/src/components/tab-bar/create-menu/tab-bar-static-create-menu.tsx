@@ -1,10 +1,12 @@
 import React from 'react'
-import { FilePlus, FileText, Globe, TerminalSquare } from 'lucide-react'
+import { Bot, FilePlus, FileText, Globe, TerminalSquare } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
 import { ShellIcon } from '../../terminal/shells/ShellIcon'
 import { useAppStore } from '@/store/index'
 import { usePluginNewFiles } from '@/store/plugins/file-creation/plugin-new-files'
 import { PluginContributionIcon } from '../../plugins/PluginContributionIcon'
+import { launchAgentTabShortcut } from '../../terminal/keyboard-shortcuts/agent-tab-shortcut-launch'
+import { resolveTerminalAgentTabShortcut } from '../../terminal/keyboard-shortcuts/terminal-agent-tab-shortcut'
 import type { WindowsShellMenuEntry } from './tab-bar-windows-shell-options'
 import type { TabBarCreateMenuController } from './tab-bar-create-menu-contract'
 import type { TabBarProps } from '../tab-bar-props'
@@ -13,7 +15,11 @@ import {
   NEW_TAB_MENU_LAYOUT_SETTING,
   type NewTabMenuSurface
 } from '../../../../../shared/new-tab-menu/new-tab-menu-layout'
-import { CREATE_ROW_TERMINAL_ID, type TabBarCreateRowItem } from './tab-bar-create-row-item'
+import {
+  CREATE_ROW_NEW_CHAT_ID,
+  CREATE_ROW_TERMINAL_ID,
+  type TabBarCreateRowItem
+} from './tab-bar-create-row-item'
 
 const ICON_CLASS = 'size-4'
 
@@ -30,7 +36,9 @@ export type TabBarStaticCreateMenuActions = Pick<
 }
 
 export function TabBarStaticCreateMenu({
+  worktreeId,
   groupId,
+  showNewChat,
   terminalOnly,
   managedBrowserCreationEnabled,
   props,
@@ -39,7 +47,10 @@ export function TabBarStaticCreateMenu({
   queueNewActiveTerminalFocusAfterNewTabMenuClose
 }: {
   props: TabBarStaticCreateMenuActions
+  worktreeId: string
   groupId: string
+  /** Bot homes and the floating panel create their own sessions instead of a built-in chat. */
+  showNewChat: boolean
   terminalOnly: boolean
   managedBrowserCreationEnabled: boolean
   windowsShellEntries: WindowsShellMenuEntry[] | undefined
@@ -56,6 +67,30 @@ export function TabBarStaticCreateMenu({
     onOpenFileTab
   } = props
   const pluginNewFiles = usePluginNewFiles()
+
+  const chatItems: TabBarCreateRowItem[] = showNewChat
+    ? [
+        {
+          id: CREATE_ROW_NEW_CHAT_ID,
+          locked: true,
+          label: t('components.tab.bar.newChat', 'New chat'),
+          icon: <Bot className={ICON_CLASS} />,
+          actionId: 'tab.newAgent',
+          run: () => {
+            const resolved = resolveTerminalAgentTabShortcut({
+              activeWorktreeId: worktreeId,
+              keybindings: useAppStore.getState().keybindings,
+              matchShortcut: (actionId) => actionId === 'tab.newAgent'
+            })
+            launchAgentTabShortcut(
+              worktreeId,
+              resolved,
+              () => useAppStore.getState().activeWorktreeId === worktreeId
+            )
+          }
+        }
+      ]
+    : []
 
   const terminalItems: TabBarCreateRowItem[] =
     windowsShellEntries && onNewTerminalWithShell
@@ -139,7 +174,7 @@ export function TabBarStaticCreateMenu({
   const items =
     newTabMenuSurface === 'floating-panel'
       ? [...markdownItems, ...openMarkdownItems, ...terminalItems, ...browserItems]
-      : [...terminalItems, ...browserItems, ...markdownItems, ...openMarkdownItems]
+      : [...chatItems, ...terminalItems, ...browserItems, ...markdownItems, ...openMarkdownItems]
 
   return (
     <TabBarCreateRow

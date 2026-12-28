@@ -113,12 +113,12 @@ function offerDetail(
     return hero
       ? t(
           'components.managed-runtime.bundledHeroBody',
-          "Included with Orca. It's shared by {{agent}} chats on the computer running this chat.",
+          "Included with AICloud. It's shared by {{agent}} chats on the computer running this chat.",
           { agent }
         )
       : t(
           'components.managed-runtime.bundledStripSize',
-          'Included with Orca on the computer running this chat'
+          'Included with AICloud on the computer running this chat'
         )
   }
   if (!hero) {
@@ -190,7 +190,7 @@ export function managedRuntimeInstallCard(
   const size = state.downloadBytes ? String(Math.ceil(state.downloadBytes / 1_000_000)) : null
   const sizeHint = hero
     ? bundled
-      ? t('components.managed-runtime.bundledHint', 'Included with Orca.')
+      ? t('components.managed-runtime.bundledHint', 'Included with AICloud.')
       : size !== null
         ? t('components.managed-runtime.downloadSize', '{{size}} MB download.', { size })
         : null

@@ -42,7 +42,7 @@ export async function sendToAgentConversation(
     // Without a request ID there is no receipt to wait on and no safe retry.
     throw new AgentConversationRefusal(
       CODES.sendUnkeyed,
-      'This client sent `agent send` without a request ID, so Orca did not send it. Use the Orca CLI. Nothing was sent.'
+      'This client sent `agent send` without a request ID, so AICloud did not send it. Use the AICloud CLI. Nothing was sent.'
     )
   }
   // A restart's pending send resumes its saved operation, so the chat replays it, never takes it twice.
@@ -153,7 +153,7 @@ async function admitTarget(
   if (resolved.kind === 'terminal') {
     throw new AgentConversationRefusal(
       CODES.terminalUnsupported,
-      `Agent ${resolved.orcaSessionId} is a terminal agent. This Orca host can't send to terminal agents by ID yet; message it with \`orca orchestration send\` to its terminal handle, which \`orca agent show\` lists. Nothing was sent.`
+      `Agent ${resolved.orcaSessionId} is a terminal agent. This AICloud host can't send to terminal agents by ID yet; message it with \`orca orchestration send\` to its terminal handle, which \`orca agent show\` lists. Nothing was sent.`
     )
   }
   const { record, store, orcaSessionId } = resolved
@@ -169,7 +169,7 @@ async function admitTarget(
   if (running.kind === 'unverifiable') {
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Orca can't verify agent ${orcaSessionId}'s current conversation after /clear. Open the agent in Orca and try again. Nothing was sent.`
+      `AICloud can't verify agent ${orcaSessionId}'s current conversation after /clear. Open the agent in AICloud and try again. Nothing was sent.`
     )
   }
   const { sessionId } = running
@@ -177,7 +177,7 @@ async function admitTarget(
     // As the chat's own send refuses: a group member speaks through its room, for its audience.
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Agent ${orcaSessionId} belongs to a bot group. The CLI can't send to bot group conversations. Open the group's conversation in Orca to send a message instead. Nothing was sent.`
+      `Agent ${orcaSessionId} belongs to a bot group. The CLI can't send to bot group conversations. Open the group's conversation in AICloud to send a message instead. Nothing was sent.`
     )
   }
   const host = await requireInstalledStructuredHost(ctx, sessionId)
@@ -186,7 +186,7 @@ async function admitTarget(
     const command = request.text.trimEnd().toLowerCase()
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `\`orca agent send\` can't run ${command} on a chat. Clear the conversation in Orca instead. Nothing was sent.`
+      `\`orca agent send\` can't run ${command} on a chat. Clear the conversation in AICloud instead. Nothing was sent.`
     )
   }
   // Minted here on this host's clock: the chat admits only its own `<ms>-<hex>` operation shape.

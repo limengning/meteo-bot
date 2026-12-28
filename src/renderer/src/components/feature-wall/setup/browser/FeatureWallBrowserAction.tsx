@@ -261,7 +261,7 @@ function BrowserSkillInstallForRuntime({
             : installAction.kind === 'replace'
               ? t(
                   'auto.components.settings.AgentSkillSetupPanel.replaceWithOrcaCopy',
-                  'Replace with Orca’s'
+                  'Replace with AICloud’s'
                 )
               : installAction.kind === 'run' && installAction.changes
                 ? bundledSkillSetupActionLabel(installAction.changes, t)

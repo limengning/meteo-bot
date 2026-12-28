@@ -1,31 +1,24 @@
 // Where an agent's automation runs and where its results go: the desktop sidebar's Runs in, Agent and
 // Send results to, in its order, offering only the places this agent can send to.
 import type { ReactNode } from 'react'
-import { CircleOff, Hash, MessageCircle, MessageSquare } from 'lucide-react-native'
+import { CircleOff, MessageCircle, MessageSquare } from 'lucide-react-native'
 import type { AgentType } from '../../../src/shared/agent-status/contracts/agent-status-types'
 import { getAgentSessionOptionLaunchCatalog } from '../../../src/shared/agent-session/options/agent-session-option-catalog'
-import type { AutomationBotTarget } from '../../../src/shared/automations/automation-definition'
+import type {
+  AutomationBotResultsTo,
+  AutomationBotTarget
+} from '../../../src/shared/automations/automation-definition'
 import { botResultsPlace } from '../../../src/shared/automation-bot-target'
-import {
-  botResultsToChoice,
-  botResultsToOf,
-  withBotResultsPlace,
-  type BotResultsToChoice
-} from '../../../src/shared/automations/bot-automation-target-edit'
 import { botAutomationSetup } from '../../../src/shared/bots/settings/bot-agent-setup'
 import { isBotAgent, type BotAgent } from '../../../src/shared/bot-types'
 import { ListGroup, ListRow, SectionHeader } from '../components/list/ListGroup'
 import type { PickerOption } from '../components/sheets/PickerModal'
-import { FieldTextInput } from '../components/composer-input/FieldTextInput'
 import { SwitchRow } from '../host-screen/workspace-options/workspace-option-rows'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
-import { MobileConnectorSourceIcon } from '../bots/connectors/MobileConnectorSourceIcon'
 import { botAgentLabel } from '../bots/core/mobile-bot-sheet-copy'
 import type { PhoneBot } from '../bots/core/host-bots-operations'
-import { automationStylesSheet } from './automation-styles'
 import type { PresentAutomationSheet } from './AutomationSheets'
 import { useMobileColors } from '../theme/use-mobile-color-scheme'
-import { useThemedStyles } from '../theme/themed-styles'
 
 const RUNS_IN_SAVED_CHAT = 'saved-chat'
 const SAME_AS_BOT = 'same'
@@ -90,7 +83,6 @@ export function BotAutomationTargetRows(props: {
   present: PresentAutomationSheet
   disabled: boolean
 }) {
-  const styles = useThemedStyles(automationStylesSheet)
   const colors = useMobileColors()
   const t = useMobileTranslation()
   const { target, bot, onChange } = props
@@ -128,14 +120,12 @@ export function BotAutomationTargetRows(props: {
       : [])
   ]
 
-  const choice = botResultsToChoice(target.resultsTo)
-  const posted = typeof target.resultsTo === 'object' ? target.resultsTo : null
+  const choice: AutomationBotResultsTo = target.resultsTo
   const threadReady = props.threadReplies && props.hasEventThread && target.runsIn === 'new'
   const icon = (Icon: typeof MessageSquare) => () => (
     <Icon size={18} color={colors.textSecondary} strokeWidth={1.8} />
   )
-  // Places this agent can't send to yet stay out of the list, unless it already sends there.
-  const resultOptions: PickerOption<BotResultsToChoice>[] = [
+  const resultOptions: PickerOption<AutomationBotResultsTo>[] = [
     { value: 'chat', label: chatLabel, renderIcon: icon(MessageSquare) },
     // A thread answer needs its own conversation each run, and an event that has a thread.
     ...(threadReady || choice === 'thread'
@@ -144,25 +134,6 @@ export function BotAutomationTargetRows(props: {
             value: 'thread' as const,
             label: t('automations.botTarget.resultsToThread', 'The event’s thread'),
             renderIcon: icon(MessageCircle)
-          }
-        ]
-      : []),
-    // A channel post goes through the agent's Slack app, so it needs one.
-    ...(bot.slack || choice === 'channel'
-      ? [
-          {
-            value: 'channel' as const,
-            label: t('automations.botTarget.resultsToChannel', 'A channel'),
-            renderIcon: icon(Hash)
-          }
-        ]
-      : []),
-    ...(bot.linear || choice === 'linear'
-      ? [
-          {
-            value: 'linear' as const,
-            label: t('automations.botTarget.resultsToLinear', 'A Linear issue'),
-            renderIcon: () => <MobileConnectorSourceIcon source="linear" size={16} />
           }
         ]
       : []),
@@ -250,7 +221,7 @@ export function BotAutomationTargetRows(props: {
           disabled={props.disabled}
           onSelect={(next) => {
             if (next !== choice) {
-              onChange({ ...target, resultsTo: botResultsToOf(next) })
+              onChange({ ...target, resultsTo: next })
             }
           }}
         />
@@ -269,31 +240,6 @@ export function BotAutomationTargetRows(props: {
           />
         ) : null}
       </ListGroup>
-      {posted ? (
-        <FieldTextInput
-          style={[styles.input, styles.placeField]}
-          value={botResultsPlace(posted)}
-          placeholder={
-            choice === 'channel'
-              ? t('automations.botTarget.channelPlaceholder', '#channel or a Slack link')
-              : t(
-                  'automations.botTarget.linearIssuePlaceholder',
-                  'Issue key (e.g. ENG-123) or a Linear link'
-                )
-          }
-          accessibilityLabel={
-            choice === 'channel'
-              ? t('automations.botTarget.channelLabel', 'Channel')
-              : t('automations.botTarget.linearIssueLabel', 'Linear issue')
-          }
-          autoCapitalize="none"
-          autoCorrect={false}
-          editable={!props.disabled}
-          onChangeText={(place) =>
-            onChange({ ...target, resultsTo: withBotResultsPlace(posted, place) })
-          }
-        />
-      ) : null}
     </>
   )
 }

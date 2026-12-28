@@ -4,7 +4,7 @@ const SSH_HOST_NOT_SERVED_MESSAGE =
 
 /** Reconnecting cannot help before those projects are moved. */
 export const SSH_HOST_UNMOVED_PROJECTS_MESSAGE =
-  'This computer has projects or folders for this host that its Orca server doesn’t have yet, often added by an older version of Orca. Move them to this host’s Orca server in SSH Hosts settings to continue.'
+  'This computer has projects or folders for this host that its AICloud server doesn’t have yet, often added by an older version of AICloud. Move them to this host’s AICloud server in SSH Hosts settings to continue.'
 
 let holdsUnmovedProjects = (_connectionId: string): boolean => false
 
@@ -20,7 +20,7 @@ export const sshHostNotServedMessage = (connectionId: string): string =>
 
 /** Reconnecting cannot help: only the host's Orca server could delete there, and it lacks this project. */
 export const SSH_WORKTREE_REMOVAL_NOT_SERVED_MESSAGE =
-  'Orca can’t delete this workspace on its SSH host because its project isn’t served by Orca’s server there. Remove it from Orca instead; files on the host are left untouched.'
+  'AICloud can’t delete this workspace on its SSH host because its project isn’t served by AICloud’s server there. Remove it from AICloud instead; files on the host are left untouched.'
 
 export const SSH_GIT_RECONNECT_MESSAGE =
   'SSH Git provider is not available. Reconnect to this target and try again.'

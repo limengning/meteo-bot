@@ -24,7 +24,7 @@ export const KIMI_HOOK_EVENTS = [
 ] as const
 
 export const KIMI_MANAGED_HOOK_MARKERS: ManagedTomlMarkers = {
-  startMarker: '# >>> orca-managed-kimi-hooks (managed by Orca; do not edit) >>>',
+  startMarker: '# >>> orca-managed-kimi-hooks (managed by AICloud; do not edit) >>>',
   endMarker: '# <<< orca-managed-kimi-hooks <<<'
 }
 const MARKERS = KIMI_MANAGED_HOOK_MARKERS

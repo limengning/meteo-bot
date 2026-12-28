@@ -174,7 +174,7 @@ export function useMobileNativeChatSessionLane({
       nativeChatPromptSuggestion: structured ? structuredSession.promptSuggestion : null,
       nativeChatRewindUnavailable: structured ? structuredSession.rewindUnavailable : null,
       nativeChatPickedTargetSelection: structured
-        ? structuredSession.harnessSwitch.pickedTargetSelection
+        ? structuredSession.harnessSwitch?.pickedTargetSelection
         : undefined
     }
   }

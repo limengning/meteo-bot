@@ -47,7 +47,7 @@ function createOffer(
         if (!status.success) {
           throw new RuntimeClientError(
             'invalid_runtime_response',
-            'The Orca host returned an invalid status response.'
+            'The AICloud host returned an invalid status response.'
           )
         }
         if (
@@ -56,7 +56,7 @@ function createOffer(
         ) {
           throw new RuntimeClientError(
             'incompatible_runtime',
-            'The Orca running this chat can’t put a server on a bot offer yet. Update Orca there before using --on.'
+            'The AICloud running this chat can’t put a server on a bot offer yet. Update AICloud there before using --on.'
           )
         }
         if (
@@ -65,7 +65,7 @@ function createOffer(
         ) {
           throw new RuntimeClientError(
             'incompatible_runtime',
-            'This Orca can’t put a model or effort on a card yet. Update Orca, or leave out --model and --effort.'
+            'This AICloud can’t put a model or effort on a card yet. Update AICloud, or leave out --model and --effort.'
           )
         }
         if (
@@ -74,7 +74,7 @@ function createOffer(
         ) {
           throw new RuntimeClientError(
             'incompatible_runtime',
-            'This Orca can’t put an agent on a card yet. Update Orca, or leave out --agent.'
+            'This AICloud can’t put an agent on a card yet. Update AICloud, or leave out --agent.'
           )
         }
         return params

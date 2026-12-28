@@ -55,7 +55,7 @@ export function botSettingsServerDetail(
     return relayed?.stopped
       ? t(
           'settings.bots.group.relayedWslStopped',
-          'This WSL host is stopped. Start it in Orca on {{machine}} to manage its bots here',
+          'This WSL host is stopped. Start it in AICloud on {{machine}} to manage its bots here',
           { machine }
         )
       : t('settings.bots.group.offline', 'Can’t reach {{host}}', { host })
@@ -64,12 +64,16 @@ export function botSettingsServerDetail(
     return relayed
       ? t(
           'settings.bots.group.relayedWslUpdateNeeded',
-          'Update Orca in this WSL host on {{machine}} to manage its bots here',
+          'Update AICloud in this WSL host on {{machine}} to manage its bots here',
           { machine }
         )
-      : t('settings.bots.group.updateNeeded', 'Update Orca on {{host}} to manage its bots here', {
-          host
-        })
+      : t(
+          'settings.bots.group.updateNeeded',
+          'Update AICloud on {{host}} to manage its bots here',
+          {
+            host
+          }
+        )
   }
   return null
 }

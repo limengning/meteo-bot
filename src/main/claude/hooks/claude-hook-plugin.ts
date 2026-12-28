@@ -17,7 +17,7 @@ import { hasSameManagedHookInvocation, type ClaudeCompatibleHookSettings } from 
 const PLUGIN_MANIFEST = {
   name: CLAUDE_HOOK_PLUGIN_NAME,
   version: '1.0.0',
-  description: 'Orca agent status hooks for Claude config folders that have none',
+  description: 'AICloud agent status hooks for Claude config folders that have none',
   author: { name: 'stablyai' },
   license: 'MIT'
 }

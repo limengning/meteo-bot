@@ -6,10 +6,6 @@ import { Text, View } from 'react-native'
 import { Zap } from 'lucide-react-native'
 import type { AutomationOwnerPrecondition } from '../../../src/shared/automations/ownership/automation-owner-precondition'
 import type { AutomationEventSource } from '../../../src/shared/automation-event-triggers'
-import {
-  botEventsHaveThreads,
-  missingBotResultsPlace
-} from '../../../src/shared/automations/bot-automation-target-edit'
 import type { BotAgent } from '../../../src/shared/bot-types'
 import { ListGroup, ListRow, SectionHeader } from '../components/list/ListGroup'
 import { SheetHeader } from '../components/nav-bar/SheetHeader'
@@ -170,18 +166,6 @@ export function BotAutomationEditor(props: {
     }
     if (!draft.prompt.trim()) {
       setError(t('automations.botTarget.promptMissing', 'Enter what it should do.'))
-      return
-    }
-    const missing = draft.target ? missingBotResultsPlace(draft.target) : null
-    if (missing) {
-      setError(
-        missing === 'channel'
-          ? t('automations.botTarget.channelMissing', 'Enter the channel to send results to.')
-          : t(
-              'automations.botTarget.linearIssueInvalid',
-              'Enter the Linear issue to send results to, like ENG-123.'
-            )
-      )
       return
     }
     setBusy(true)
@@ -393,7 +377,7 @@ export function BotAutomationEditor(props: {
             botRow={botRow}
             agents={agents}
             threadReplies={props.threadReplies}
-            hasEventThread={botEventsHaveThreads(draft.eventsOnly, events)}
+            hasEventThread={false}
             present={props.present}
             disabled={disabled}
             onChange={(next) => change({ target: next })}

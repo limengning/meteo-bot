@@ -1,11 +1,11 @@
 ---
 title: Tabs, panes & split layouts
-description: Organize terminals, editors, diffs, and browser tabs into split panes, tab groups, and pinned boundaries across every Orca worktree.
+description: Organize terminals, editors, diffs, and browser tabs into split panes, tab groups, and pinned boundaries across every AICloud worktree.
 ---
 
 import { ImagePlaceholder } from '@/components/docs/prose'
 
-Orca's pane system is designed for watching multiple agents work without losing context. Tabs group into panes; panes split into layouts.
+AICloud's pane system is designed for watching multiple agents work without losing context. Tabs group into panes; panes split into layouts.
 
 <ImagePlaceholder
   src="/docs/videos/tab-split.mp4"
@@ -14,7 +14,7 @@ Orca's pane system is designed for watching multiple agents work without losing 
 
 ## Tabs
 
-Each tab holds one thing: a terminal, an editor buffer, a browser, a diff, a PR. Tabs live inside a **tab group**.
+Each tab holds one thing: a terminal, an editor buffer, a browser, a diff. Tabs live inside a **tab group**.
 
 - Drag a tab up-down within a group to reorder.
 - Drag a tab onto another group to move it.
@@ -26,7 +26,7 @@ Each tab holds one thing: a terminal, an editor buffer, a browser, a diff, a PR.
 
 ### Multiple windows
 
-Right-click a tab and choose **Move to New Window** to give it its own window. To return it, right-click it and choose **Move Back to Main Window**. You can also right-click a workspace or project in the sidebar, or a bot in the Bots list, to open it in a new window. You can also drag bots, workspaces, projects, and tabs to compatible Orca windows, or drag them outside to open a new window. Tabs can move between windows showing the same workspace. Each window keeps its own sidebars, and windows reopen where you left them.
+Right-click a tab and choose **Move to New Window** to give it its own window. To return it, right-click it and choose **Move Back to Main Window**. You can also right-click a workspace or project in the sidebar, or a bot in the Bots list, to open it in a new window. You can also drag bots, workspaces, projects, and tabs to compatible AICloud windows, or drag them outside to open a new window. Tabs can move between windows showing the same workspace. Each window keeps its own sidebars, and windows reopen where you left them.
 
 ### Switching tabs
 
@@ -53,7 +53,7 @@ Splits nest. You can have an agent terminal on the left, a diff view on the top-
 
 <ImagePlaceholder
   src="/docs/split-anything.webp"
-  caption="Any tab type can split with any other — agent terminal, diff, browser, editor, PR view all coexist in one pane tree."
+  caption="Any tab type can split with any other — agent terminal, diff, browser, editor all coexist in one pane tree."
 />
 
 Terminal tabs can also split inside the tab. Use the terminal tab menu for **Split Pane Right** or **Split Pane Down**, or use the split button in the active terminal pane header for a right split.

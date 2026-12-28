@@ -3,6 +3,7 @@ import { AccountsPane } from '../accounts/AccountsPane'
 import { getProviderAccountsOwnerKey } from '@/runtime/provider-accounts/observations/runtime-provider-accounts-client'
 import { AgentsPane } from '../agents/AgentsPane'
 import { AgentDefaultSurfaceSection } from '../agents/surfaces/AgentDefaultSurfaceSection'
+import { PiProviderSection } from '../agents/pi/PiProviderSection'
 import { ComputerUsePane } from '../computer-use/ComputerUsePane'
 import { OrchestrationPane } from '../orchestration/OrchestrationPane'
 import { VoicePane } from '../voice/VoicePane'
@@ -34,11 +35,16 @@ export function renderAgentsSettingsSection(
         <div className="space-y-10">
           {/* A web page's server is set from a desktop; its caption names "this computer". */}
           {model.showDesktopOnlySettings || model.settingsHostScope.target.kind === 'local' ? (
-            <AgentDefaultSurfaceSection
-              key={runtimeTargetEnvironmentId(model.settingsHostScope.target) ?? 'local'}
-              settings={model.settings}
-              hostScope={model.settingsHostScope}
-            />
+            <>
+              <AgentDefaultSurfaceSection
+                key={runtimeTargetEnvironmentId(model.settingsHostScope.target) ?? 'local'}
+                settings={model.settings}
+                hostScope={model.settingsHostScope}
+              />
+              {model.settingsHostScope.target.kind === 'local' ? (
+                <PiProviderSection settings={model.settings} />
+              ) : null}
+            </>
           ) : null}
           <AgentsPane
             settings={model.settings}
@@ -118,7 +124,7 @@ export function renderAccountsSettingsSection(
       title={t('auto.components.settings.Settings.4198aae333', 'AI provider accounts')}
       description={t(
         'auto.components.settings.Settings.21f09426ea',
-        'Orca uses your existing logins. Add accounts here to switch between them.'
+        'AICloud uses your existing logins. Add accounts here to switch between them.'
       )}
       searchEntries={navigation.getSectionSearchEntries('accounts')}
     >
@@ -171,7 +177,7 @@ export function renderOrchestrationSettingsSection(
       title={t('auto.components.settings.Settings.00c3a7950d', 'Orchestration')}
       description={t(
         'auto.components.settings.Settings.475980f53d',
-        'Coordinate multiple coding agents through Orca.'
+        'Coordinate multiple coding agents through AICloud.'
       )}
       searchEntries={navigation.getSectionSearchEntries('orchestration')}
     >

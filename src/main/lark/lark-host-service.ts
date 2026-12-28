@@ -69,7 +69,7 @@ export class LarkHostService {
       stateStore: this.stateStore,
       getClient: (appId) => this.clients.get(appId) ?? null,
       listConnectedAppIds: () => [...this.clients.keys()],
-      getBotNameForApp: (appId) => localBotName(appId) ?? 'Orca',
+      getBotNameForApp: (appId) => localBotName(appId) ?? 'AICloud',
       resolveLocalBotName: localBotName,
       resolveActorName: (appId, openId) =>
         findLarkPersonName(appId, openId, {

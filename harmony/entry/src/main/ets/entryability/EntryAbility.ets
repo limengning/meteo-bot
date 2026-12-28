@@ -39,9 +39,9 @@ export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     hilog.info(DOMAIN, 'Orca', '%{public}s', 'Ability onCreate');
     initCrashReporting(this.context);
-    initMobileI18n(this.context);
     initOrcaStorage(this.context);
     initAppPreferences(this.context);
+    initMobileI18n(this.context);
     loadEntryAppearance(this.context);
     this.handleWant(want);
   }

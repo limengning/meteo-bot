@@ -2,6 +2,11 @@ import { piConversationFiles, readPiSessionHeader, samePiDirectory } from './pi-
 export { readPiSessionHeader, samePiDirectory } from './pi-session-header'
 import { isAbsolute } from 'node:path'
 import { readSavedDeepSeekApiKey } from '../../../deepseek/deepseek-api-key-store'
+import {
+  PI_DEFAULT_DEEPSEEK_MODEL,
+  piDeepseekModelArg,
+  type PiDeepseekModel
+} from '../../../../shared/pi/pi-provider-config'
 import { agentSessionRefusalError } from '../../../../shared/agent-session/failures/agent-session-wire-refusals'
 import {
   agentSessionProviderHandleChainHead,
@@ -77,12 +82,12 @@ export type PiRpcLaunchPartDeps = {
   logger?: StructuredAgentSessionLogger
   /** Where a chat's standing instructions are written for Pi to read. */
   dataDirectory: string
+  /** This host's configured DeepSeek default model; absent uses the bundled one. */
+  resolveDefaultModel?: () => PiDeepseekModel | null
 }
 
 // RPC turns require agent_settled (Pi 0.84+); older versions remain terminal-only.
 export const PI_RPC_MINIMUM_VERSIONS = ['0.84.0'] as const
-// A fresh chat's startup default; the model picker and bot-saved choices still override it.
-const PI_DEEPSEEK_DEFAULT_MODEL_ARGS = ['--model', 'deepseek/deepseek-flash'] as const
 // Before 1.5.1 Pi shrinks prompt images but sends steered and follow-up ones as given.
 const PI_SHRINKS_EVERY_IMAGE_VERSION = '1.5.1'
 
@@ -267,9 +272,15 @@ export function piRpcLaunchPart(
         command,
         prefixArgs,
         fullAccess: deps.resolveFullAccess?.() ?? true,
-        // Scoped models only seed a new conversation; resumes keep their own model.
+        // Scoped models only seed a new conversation; resumes keep their own model. The model
+        // picker and bot-saved choices still override it.
         ...(sessionFile === undefined && forkFile === undefined && injectedDeepSeekApiKey
-          ? { extraArgs: [...PI_DEEPSEEK_DEFAULT_MODEL_ARGS] }
+          ? {
+              extraArgs: [
+                '--model',
+                piDeepseekModelArg(deps.resolveDefaultModel?.() ?? PI_DEFAULT_DEEPSEEK_MODEL)
+              ]
+            }
           : {}),
         previous,
         ...(sessionFile || forkFile

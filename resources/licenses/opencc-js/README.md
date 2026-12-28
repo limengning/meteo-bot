@@ -1,6 +1,6 @@
 # Bundled opencc-js notices
 
-Orca converts dictated Chinese to Taiwan Traditional Chinese with `opencc-js` (1.4.2,
+AICloud converts dictated Chinese to Taiwan Traditional Chinese with `opencc-js` (1.4.2,
 <https://github.com/nk2028/opencc-js>).
 
 - opencc-js: MIT License (`LICENSE`).

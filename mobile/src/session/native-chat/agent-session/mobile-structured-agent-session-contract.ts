@@ -128,7 +128,7 @@ export type StructuredMobileSession = Omit<
     /** The agent's suggested next message for an empty, idle composer; null when unavailable. */
     promptSuggestion: string | null
     preWorkAgent: string | null
-    harnessSwitch: MobileStructuredHarnessSwitch
+    harnessSwitch: MobileStructuredHarnessSwitch | null
   }
 
 export type MobileStructuredAgentSessionArgs = {

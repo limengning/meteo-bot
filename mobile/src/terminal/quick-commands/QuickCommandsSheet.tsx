@@ -7,6 +7,7 @@ import {
   LOCAL_EXECUTION_HOST_ID,
   normalizeExecutionHostId
 } from '../../../../src/shared/execution-host/execution-host'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../src/shared/agent-launch/agent-selection-visibility'
 import type { TerminalQuickCommand } from '../../../../src/shared/terminal/quick-commands/terminal-quick-command-types'
 import { terminalQuickCommandMatchesWorkspaceProject } from '../../../../src/shared/terminal/quick-commands/terminal-quick-command-project-scope'
 import { searchTerminalQuickCommands } from '../../../../src/shared/terminal/quick-commands/terminal-quick-command-search'
@@ -263,7 +264,7 @@ export function QuickCommandsSheet({
         />
       ) : null}
 
-      {view === 'agent' && draft ? (
+      {view === 'agent' && AGENT_SELECTION_UI_VISIBLE && draft ? (
         <QuickCommandAgentPicker
           selected={draft.agent}
           onSelect={(agent) => {

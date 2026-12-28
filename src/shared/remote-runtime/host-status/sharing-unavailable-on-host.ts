@@ -10,8 +10,8 @@ export function sharingUnavailableOnHostError(
   host: string
 ): { message: string; nextSteps: string[] } {
   return {
-    message: `${host} needs a newer Orca to ${FEATURE_ACTION[feature]}.`,
-    nextSteps: [`Update Orca on ${host}.`]
+    message: `${host} needs a newer AICloud to ${FEATURE_ACTION[feature]}.`,
+    nextSteps: [`Update AICloud on ${host}.`]
   }
 }
 

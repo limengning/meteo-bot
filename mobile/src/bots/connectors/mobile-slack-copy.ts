@@ -34,16 +34,20 @@ export function slackErrorMessage(
     case 'signed_out':
       return t(
         'bots.host.errors.signedOut',
-        'Sign {{host}} in to Orca Cloud to connect {{service}}.',
+        'Sign {{host}} in to AICloud to connect {{service}}.',
         {
           host: hostName,
           service: 'Slack'
         }
       )
     case 'account_changed':
-      return t('bots.host.errors.accountChanged', '{{host}}’s Orca sign-in changed. Start again.', {
-        host: hostName
-      })
+      return t(
+        'bots.host.errors.accountChanged',
+        '{{host}}’s AICloud sign-in changed. Start again.',
+        {
+          host: hostName
+        }
+      )
     case 'invalid_request':
       return t(
         'bots.slack.errors.notAToken',
@@ -62,7 +66,7 @@ export function slackErrorMessage(
       if (slackOrcaLimit(reason)) {
         return t(
           'bots.slack.errors.orcaLimit',
-          'Orca can’t add more bots to this Slack workspace right now. You can still connect only this one.'
+          'AICloud can’t add more bots to this Slack workspace right now. You can still connect only this one.'
         )
       }
       return reason
@@ -73,7 +77,7 @@ export function slackErrorMessage(
     case 'unknown_bot':
       return t(
         'bots.slack.errors.unknownBot',
-        'Orca Cloud has not seen this bot yet. Try again in a minute.'
+        'AICloud has not seen this bot yet. Try again in a minute.'
       )
     case 'wrong_workspace':
       return t(
@@ -85,7 +89,7 @@ export function slackErrorMessage(
     case 'cloud_unreachable':
       return t(
         'bots.slack.errors.unreachable',
-        'Orca Cloud could not be reached. Check your connection and try again.'
+        'AICloud could not be reached. Check your connection and try again.'
       )
     default: {
       if (reason) {

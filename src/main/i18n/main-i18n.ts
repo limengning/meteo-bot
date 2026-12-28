@@ -41,6 +41,10 @@ export const mainI18n: I18nInstance = orcaI18n.i18n
 export const translateMain = orcaI18n.translate
 export const setMainPluginLanguagePacks = orcaI18n.setPluginLanguagePacks
 
+export function translateMainAppName(): string {
+  return translateMain('auto.App.5096cbbc86', 'AICloud')
+}
+
 export function getMainSystemLocale(): string {
   return getSystemLanguageDetection()?.locale ?? DEFAULT_UI_LOCALE
 }

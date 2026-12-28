@@ -5,8 +5,7 @@ import type { RpcSendParams } from '../../../src/shared/rpc-contract/rpc-send-pa
 import { hasAutomationSchedule } from '../../../src/shared/automation-event-triggers'
 import {
   botSchedulePatch,
-  isSameBotTarget,
-  trimmedBotTarget
+  isSameBotTarget
 } from '../../../src/shared/automations/bot-automation-target-edit'
 import type { MobileAutomation } from './automation-reply-schema'
 
@@ -48,7 +47,7 @@ export function botAutomationUpdates(
   draft: BotAutomationDraft,
   now: number
 ): RpcSendParams<'automation.update'>['updates'] {
-  const target = draft.target ? trimmedBotTarget(draft.target) : null
+  const target = draft.target ?? null
   return {
     ...(draft.name.trim() !== saved.name.trim() ? { name: draft.name.trim() } : {}),
     ...(draft.prompt.trim() !== saved.prompt.trim() ? { prompt: draft.prompt.trim() } : {}),

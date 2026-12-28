@@ -14,6 +14,7 @@ import {
   type RemoteRuntimeOneLink
 } from '../../../../shared/remote-runtime/control/remote-runtime-one-link'
 import { RemoteRuntimeClientError } from '../../../../shared/remote-runtime/remote-runtime-client-error'
+import { translateMainAppName } from '../../../i18n/main-i18n'
 import { loadBrowserHub } from '../../../browser/hub/browser-hub-loader'
 import { prepareBrowserClientHostPlacement } from '../../../browser/client-hosts/lifecycle/browser-client-host-placement-preparation'
 import {
@@ -132,7 +133,10 @@ export async function prepareTeammateViewBrowserPlacement(
   if (!status.ok) {
     throw new RemoteRuntimeClientError(status.error.code, status.error.message)
   }
-  const environment = linkTeammateView(args.selector, status.result.machineName ?? 'Orca')
+  const environment = linkTeammateView(
+    args.selector,
+    status.result.machineName ?? translateMainAppName()
+  )
   return prepareBrowserClientHostPlacement({
     selector: environment.id,
     expectedPairingRevision: args.expectedPairingRevision,

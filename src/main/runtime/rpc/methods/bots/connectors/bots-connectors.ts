@@ -215,7 +215,7 @@ export const BOT_CONNECTORS_METHOD = defineMethod({
               ? places.message
               : places && !places.ok
                 ? places.message
-                : 'Orca Cloud could not list them.'
+                : 'AICloud could not list them.'
         }
     const googleConnect = await resolveGoogleConnect()
     return {

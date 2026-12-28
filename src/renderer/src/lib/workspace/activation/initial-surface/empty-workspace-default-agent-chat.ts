@@ -31,9 +31,8 @@ type DefaultChatHost = { target: AgentDetectionTarget; preferences: AgentLaunchP
 function defaultChatHost(state: AppState, worktreeId: string): DefaultChatHost | undefined {
   // Why the owner's copy: a paired host keeps its own default agent.
   const preferences = readAgentLaunchPreferencesForWorktree(state, worktreeId)
-  const chosen = preferences.defaultTuiAgent
-  // Why: only a saved agent asks for a chat here; Auto must not turn catalog order into a launch (#36594).
-  if (!chosen || chosen === 'blank' || !newAgentLaunchesMayOpenChats(state.settings)) {
+  // Built-in Pi answers without a saved pick; 'blank' still means the user declined agents.
+  if (preferences.defaultTuiAgent === 'blank' || !newAgentLaunchesMayOpenChats(state.settings)) {
     return undefined
   }
   // Why: an unresolved owner is an unknown host, not the local machine.
@@ -51,7 +50,12 @@ export function emptyWorkspaceDefaultChatAwaitsDetection(worktreeId: string): bo
   return (
     detected === null ||
     (!!detected &&
-      chosenAgentChatUnlearned(state, host?.preferences.defaultTuiAgent, detected, workspace))
+      chosenAgentChatUnlearned(
+        state,
+        host?.preferences.defaultTuiAgent ?? 'pi',
+        detected,
+        workspace
+      ))
   )
 }
 
@@ -82,7 +86,7 @@ export function openDefaultAgentChatInEmptyWorkspace(
   }
   const detected = readDetectedAgentsForTarget(state, host.target)
   const agent = pickTuiAgent(
-    host.preferences.defaultTuiAgent,
+    host.preferences.defaultTuiAgent ?? 'pi',
     detected ?? [],
     host.preferences.disabledTuiAgents,
     (chosen) => agentChoiceOpensAsChat(state, chosen, worktreeLaunchWorkspace(worktreeId), detected)

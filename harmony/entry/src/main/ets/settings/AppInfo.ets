@@ -218,12 +218,6 @@ function languageNameFor(locale: string): string {
   return 'English';
 }
 
-export function uiLanguageOptionLabel(value: string): string {
-  if (value === 'system') {
-    return 'System (' + languageNameFor(deviceUiLocale()) + ')';
-  }
-  return languageNameFor(value);
-}
 
 export function testHostReachability(endpoint: string): Promise<boolean> {
   return new Promise<boolean>((resolve: (value: boolean) => void): void => {

@@ -293,7 +293,7 @@ describe('orca discord CLI registration and /files/discord download streaming', 
       runDiscordRead(flags, { ok: true, result: { messages: [] } })
     ).rejects.toMatchObject({
       code: 'cloud_lacks_direct_files',
-      message: "Orca Cloud didn't send the file; nothing was saved."
+      message: "AICloud didn't send the file; nothing was saved."
     })
   })
 

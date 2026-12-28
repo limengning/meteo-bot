@@ -2,6 +2,7 @@ import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { AgentLaunchDefaultsFields } from '@/components/agent/AgentLaunchDefaultsFields'
 import { sameAgentLaunchPickerModel } from '@/lib/agent-session/launch/new-tab/new-tab-agent-menu-model'
 import { memo, useCallback, useLayoutEffect, useRef, type ComponentProps } from 'react'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../shared/agent-launch/agent-selection-visibility'
 import { pickSourceControlLaunchAgent } from '../../../../../shared/source-control/ai/source-control-launch-agent-selection'
 import { AgentLaunchPicker } from '@/components/agent/AgentLaunchPicker'
 import {
@@ -141,6 +142,9 @@ export function SourceControlActionAgentPickerView(props: ViewProps) {
     []
   )
   const onDefault = useCallback(() => current.current.onPick(null, {}), [])
+  if (!AGENT_SELECTION_UI_VISIBLE) {
+    return null
+  }
   return (
     <SelectedSourceControlActionAgentPicker {...props} onSelection={onPick} onDefault={onDefault} />
   )

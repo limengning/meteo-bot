@@ -9,7 +9,7 @@ export const ROOT_HELP_GROUP_ROWS: LabeledRow[] = [
   {
     label: 'artifacts',
     section: 'Artifacts',
-    summary: 'Publish, list, update, and manage shared Orca artifacts'
+    summary: 'Publish, list, update, and manage shared AICloud artifacts'
   },
   {
     label: 'plugin catalog',
@@ -20,7 +20,7 @@ export const ROOT_HELP_GROUP_ROWS: LabeledRow[] = [
     label: 'plugin system on|off',
     section: 'Plugins',
     order: 1,
-    summary: 'Turn plugins on or off for the Orca host'
+    summary: 'Turn plugins on or off for the AICloud host'
   },
   {
     label: 'slack find|check',
@@ -83,13 +83,13 @@ export const ROOT_HELP_GROUP_ROWS: LabeledRow[] = [
   {
     label: 'agent hooks',
     section: 'Agents',
-    summary: 'Inspect and toggle Orca agent lifecycle hooks'
+    summary: 'Inspect and toggle AICloud agent lifecycle hooks'
   },
   { label: 'terminal focus', section: 'Terminals', order: 1, summary: 'Alias for terminal switch' },
   {
     label: 'browser',
     section: 'Browser Automation',
-    summary: "Drive Orca's embedded browser; see `orca browser --help`"
+    summary: "Drive AICloud's embedded browser; see `orca browser --help`"
   }
 ]
 

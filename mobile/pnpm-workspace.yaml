@@ -6,6 +6,10 @@ allowBuilds:
 # Enables pnpm's global virtual store outside CI, matching the root workspace.
 pnpmfile: ../config/pnpmfile.cjs
 
+# Hoisted layout keeps native module sources at short real paths; the global virtual
+# store's deep links make CMake/ninja obj paths exceed the Windows MAX_PATH limit.
+nodeLinker: hoisted
+
 # Link @types/<peer> beside peer dependents (e.g. React/Expo) for global-virtual-store resolution.
 addMissingPeerTypes: true
 

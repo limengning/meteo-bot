@@ -1,3 +1,4 @@
+import { mobileT } from '../i18n/MobileI18n';
 import { url } from '@kit.ArkTS';
 import { J } from '../core/Json';
 
@@ -1043,67 +1044,67 @@ export function commonIssues(endpoints: string[]): CommonIssue[] {
   const out: CommonIssue[] = [];
   const wifi = new CommonIssue();
   wifi.id = 'wifi';
-  wifi.title = 'Not on the same Wi-Fi';
+  wifi.title = mobileT('diagnostics.troubleshootCommonIssues.wifiIssue', 'Not on the same Wi-Fi');
   wifi.steps = [
-    'Both devices must be on the same LAN (unless connected through Tailscale).',
-    'Ethernet and WiFi must share the same subnet.',
-    'Try reconnecting WiFi on both devices.'
+    mobileT('diagnostics.troubleshootCommonIssues.sameNetwork', 'Both devices must be on the same LAN (unless connected through Tailscale).'),
+    mobileT('diagnostics.troubleshootCommonIssues.sameSubnet', 'Ethernet and WiFi must share the same subnet.'),
+    mobileT('diagnostics.troubleshootCommonIssues.reconnectWifi', 'Try reconnecting WiFi on both devices.')
   ];
   out.push(wifi);
   for (const port of ports) {
     const firewall = new CommonIssue();
     firewall.id = 'firewall-' + port;
-    firewall.title = 'Port ' + port + ' is blocked';
+    firewall.title = mobileT('diagnostics.troubleshootCommonIssues.firewallIssue', 'Port {{port}} is blocked').replace('{{port}}', port);
     firewall.steps = [
-      'macOS: System Settings → Network → Firewall — allow Orca.',
-      'Windows: Defender Firewall → Allow app — enable Orca for Private networks.',
-      'Linux: sudo ufw allow ' + port,
-      'Corporate/school networks may block P2P — try a personal hotspot.'
+      mobileT('diagnostics.troubleshootCommonIssues.macosFirewall', 'macOS: System Settings → Network → Firewall — allow AICloud.'),
+      mobileT('diagnostics.troubleshootCommonIssues.windowsFirewall', 'Windows: Defender Firewall → Allow app — enable AICloud for Private networks.'),
+      mobileT('diagnostics.troubleshootCommonIssues.linuxFirewall', 'Linux: sudo ufw allow {{port}}').replace('{{port}}', port),
+      mobileT('diagnostics.troubleshootCommonIssues.restrictedNetwork', 'Corporate/school networks may block P2P — try a personal hotspot.')
     ];
     out.push(firewall);
   }
   const desktop = new CommonIssue();
   desktop.id = 'desktop';
-  desktop.title = 'Orca isn’t running on the computer';
+  desktop.title = mobileT('diagnostics.troubleshootCommonIssues.desktopIssue', 'AICloud isn’t running on the computer');
   desktop.steps = [
-    'Orca must be open on your desktop to accept connections.',
-    'Try restarting Orca — the companion server starts on launch.',
-    'After an update, you may need to re-pair via QR code.'
+    mobileT('diagnostics.troubleshootCommonIssues.openDesktop', 'AICloud must be open on your desktop to accept connections.'),
+    mobileT('diagnostics.troubleshootCommonIssues.restartDesktop', 'Try restarting AICloud — the companion server starts on launch.'),
+    mobileT('diagnostics.troubleshootCommonIssues.pairAfterUpdate', 'After an update, you may need to re-pair via QR code.')
   ];
   out.push(desktop);
   const timeout = new CommonIssue();
   timeout.id = 'timeout';
-  timeout.title = 'The connection times out';
+  timeout.title = mobileT('diagnostics.troubleshootCommonIssues.timeoutIssue', 'The connection times out');
   timeout.steps = [
-    'Check WiFi signal strength on your phone.',
-    'Go back to the host list and tap your host to retry.',
-    'Restart both apps if timeouts persist.'
+    mobileT('diagnostics.troubleshootCommonIssues.wifiSignal', 'Check WiFi signal strength on your phone.'),
+    mobileT('diagnostics.troubleshootCommonIssues.retryHost', 'Go back to the host list and tap your host to retry.'),
+    mobileT('diagnostics.troubleshootCommonIssues.restartBothApps', 'Restart both apps if timeouts persist.')
   ];
   out.push(timeout);
   const tailscale = new CommonIssue();
   tailscale.id = 'tailscale';
-  tailscale.title = 'Tailscale can’t reach it';
+  tailscale.title = mobileT('diagnostics.troubleshootCommonIssues.tailscaleIssue', 'Tailscale can’t reach it');
   tailscale.steps = [
-    'Host addresses like 100.x.x.x or *.ts.net connect through Tailscale — keep it ON.',
-    'iOS/Android can silently wedge the tunnel: toggle Tailscale off and back on in the Tailscale app.',
-    'Check the desktop is awake and shows as connected in your tailnet.',
-    'Update the Tailscale app — recent releases fix reconnect bugs.'
+    mobileT('diagnostics.troubleshootCommonIssues.keepTailscaleOn', 'Host addresses like 100.x.x.x or *.ts.net connect through Tailscale — keep it ON.'),
+    mobileT('diagnostics.troubleshootCommonIssues.restartTailscale', 'iOS/Android can silently wedge the tunnel: toggle Tailscale off and back on in the Tailscale app.'),
+    mobileT('diagnostics.troubleshootCommonIssues.checkTailnet', 'Check the desktop is awake and shows as connected in your tailnet.'),
+    mobileT('diagnostics.troubleshootCommonIssues.updateTailscale', 'Update the Tailscale app — recent releases fix reconnect bugs.')
   ];
   out.push(tailscale);
   const vpn = new CommonIssue();
   vpn.id = 'vpn';
-  vpn.title = 'Another VPN is on';
+  vpn.title = mobileT('diagnostics.troubleshootCommonIssues.vpnIssue', 'Another VPN is on');
   vpn.steps = [
-    'Non-Tailscale VPNs can route local traffic through a remote server.',
-    'Disable that VPN or enable split tunneling / "Allow LAN".'
+    mobileT('diagnostics.troubleshootCommonIssues.vpnRouting', 'Non-Tailscale VPNs can route local traffic through a remote server.'),
+    mobileT('diagnostics.troubleshootCommonIssues.disableVpn', 'Disable that VPN or enable split tunneling / "Allow LAN".')
   ];
   out.push(vpn);
   const notifications = new CommonIssue();
   notifications.id = 'notifications';
-  notifications.title = 'Notifications don’t arrive';
+  notifications.title = mobileT('diagnostics.troubleshootCommonIssues.notificationsIssue', 'Notifications don’t arrive');
   notifications.steps = [
-    'Check that system settings allow Orca notifications and that Focus or Do Not Disturb is off.',
-    'Try cellular or another Wi-Fi network. If alerts arrive after switching, your network may be delaying delivery.'
+    mobileT('diagnostics.troubleshootCommonIssues.allowNotifications', 'Check that system settings allow AICloud notifications and that Focus or Do Not Disturb is off.'),
+    mobileT('diagnostics.troubleshootCommonIssues.notificationNetwork', 'Try cellular or another Wi-Fi network. If alerts arrive after switching, your network may be delaying delivery.')
   ];
   out.push(notifications);
   return out;

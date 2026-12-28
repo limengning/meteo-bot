@@ -95,7 +95,7 @@ export function runWorktreeDeleteWithToast(
       offlineDistro && !removableHere
         ? translate(
             'wslMove.offline.hostRefusal',
-            "Orca on the host computer can't open this workspace while {{distro}} is offline there. Remove it from Orca on that computer.",
+            "AICloud on the host computer can't open this workspace while {{distro}} is offline there. Remove it from AICloud on that computer.",
             { distro: offlineDistro }
           )
         : error

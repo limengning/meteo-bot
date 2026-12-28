@@ -10,10 +10,6 @@ import type {
 import type { SkillCloudDownloadGrant } from '../../../shared/skills/sharing/skill-cloud-contract'
 import type { SkillBundleInstallProgress } from '../../../shared/skills/installation/skill-bundle-install-contract'
 import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
-import {
-  installSkillBundleCloudGrant,
-  installSkillCloudGrant
-} from '../../skills/cloud/skill-cloud-grant-installation'
 import { SkillRemoteInstallCancellation } from '../../skills/runtime-transfer/skill-remote-install-cancellation'
 import { classifySkillCloudInstallTarget } from '../../skills/cloud/skill-cloud-install-target'
 import { assertSkillCloudGrantVersion } from '../../skills/cloud/skill-cloud-grant-version'
@@ -36,7 +32,6 @@ import {
   skillMarketInstallSchema
 } from './skill-cloud-install-ipc-schemas'
 import { fetchMarketCatalog } from '../../market/market-client'
-import { installMarketSkill as installMarketSkillPackage } from '../../market/market-install'
 import {
   skillSharePrepareIpcSchema,
   skillSharePublishIpcSchema
@@ -100,6 +95,8 @@ function registerCloudInstallHandlers(runtime: OrcaRuntimeService): void {
       | z.infer<typeof skillCloudPackageVersionInstallSchema>
   ) => {
     if (!input.environmentId || input.environmentId.startsWith('ssh:')) {
+      const { installSkillCloudGrant } =
+        await import('../../skills/cloud/skill-cloud-grant-installation')
       return installSkillCloudGrant(runtime, grant, {
         ...input,
         operationId: input.operationId ?? randomUUID()
@@ -108,6 +105,8 @@ function registerCloudInstallHandlers(runtime: OrcaRuntimeService): void {
     const operationId = input.operationId ?? randomUUID()
     const signal = remoteInstallCancellation.begin(operationId)
     try {
+      const { installSkillCloudGrant } =
+        await import('../../skills/cloud/skill-cloud-grant-installation')
       return await installSkillCloudGrant(runtime, grant, { ...input, operationId }, signal)
     } finally {
       remoteInstallCancellation.finish(operationId, signal)
@@ -121,6 +120,8 @@ function registerCloudInstallHandlers(runtime: OrcaRuntimeService): void {
     onProgress: (progress: SkillBundleInstallProgress) => void
   ) => {
     if (!input.environmentId || input.environmentId.startsWith('ssh:')) {
+      const { installSkillBundleCloudGrant } =
+        await import('../../skills/cloud/skill-cloud-grant-installation')
       return installSkillBundleCloudGrant(
         runtime,
         grant,
@@ -135,6 +136,8 @@ function registerCloudInstallHandlers(runtime: OrcaRuntimeService): void {
     const operationId = input.operationId ?? randomUUID()
     const signal = remoteInstallCancellation.begin(operationId)
     try {
+      const { installSkillBundleCloudGrant } =
+        await import('../../skills/cloud/skill-cloud-grant-installation')
       return await installSkillBundleCloudGrant(
         runtime,
         grant,
@@ -268,6 +271,8 @@ function registerCloudInstallHandlers(runtime: OrcaRuntimeService): void {
     ) {
       return { status: 'unsupported' as const, message: SKILL_INSTALL_UPDATE_REQUIRED_MESSAGE }
     }
+    const { installMarketSkill: installMarketSkillPackage } =
+      await import('../../market/market-install')
     return installMarketSkillPackage(runtime, input)
   })
   handleMainWindowSkillIpc('skills:cancelInstall', async (_event, value: unknown) => {

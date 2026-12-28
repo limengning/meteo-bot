@@ -31,13 +31,17 @@ export async function readPublishingServerName(
 export async function publishingHostSignInError(ctx: HandlerContext): Promise<RuntimeClientError> {
   const server = await readPublishingServerName(ctx)
   if (server == null) {
-    return new RuntimeClientError('authentication_required', 'Sign in to Orca and try again.')
+    return new RuntimeClientError('authentication_required', 'Sign in to AICloud and try again.')
   }
-  return new RuntimeClientError('authentication_required', `${server} isn't signed in to Orca.`, {
-    nextSteps: [
-      `In Orca Settings > Orca Account, select ${server} and sign in, or run \`orca auth login\` on ${server}.`
-    ]
-  })
+  return new RuntimeClientError(
+    'authentication_required',
+    `${server} isn't signed in to AICloud.`,
+    {
+      nextSteps: [
+        `In AICloud Settings > AICloud Account, select ${server} and sign in, or run \`orca auth login\` on ${server}.`
+      ]
+    }
+  )
 }
 
 /** Names the host and the update step when a server too old to publish refuses. */

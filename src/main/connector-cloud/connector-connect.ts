@@ -217,7 +217,7 @@ export async function connectConnector(
               kind: 'stray',
               message: translate(
                 'auth.callback.notForThisOrca',
-                'This sign-in is not for this Orca. Return to Orca and try again.'
+                'This sign-in is not for this AICloud. Return to AICloud and try again.'
               )
             }
       },

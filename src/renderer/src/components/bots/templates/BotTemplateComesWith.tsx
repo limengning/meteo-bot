@@ -1,6 +1,6 @@
-// What a template's bot comes with, as the template page lists it: its skills, schedules made turned off,
+// What a template's bot comes with, as the template page lists it: schedules made turned off,
 // automations offered in its first chat, and connectors.
-import { BookOpen, Clock, Info, Plug, Zap } from 'lucide-react'
+import { Clock, Info, Plug, Zap } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -74,16 +74,6 @@ export function BotTemplateComesWith({ template }: { template: BotTemplate }): R
   const words = botTemplatePartWords(template, t)
   return (
     <ul>
-      {words.skills.map(({ skill, name, line }) => (
-        <Row
-          key={skill}
-          // The folder name reads as code; a translated name reads as words.
-          mono={name === skill}
-          icon={<BookOpen className="size-4" />}
-          title={name}
-          line={line}
-        />
-      ))}
       {words.schedules.map((schedule) => (
         <Row
           key={schedule.id}

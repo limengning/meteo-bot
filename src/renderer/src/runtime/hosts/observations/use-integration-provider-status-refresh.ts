@@ -40,8 +40,8 @@ export function useIntegrationProviderStatusRefresh(
       : storePreflightRuntimeKey === undefined
   const usesStorePreflight =
     !reviewHostScope || (reviewHostScope.available && storeOwnsReviewTarget === true)
-  const providerRuntimeContextKey = useEnvironmentRuntimeContextKey(environmentId)
-  void providerRuntimeContextKey
+  // Subscribe so provider-context changes re-render and the effects below re-run.
+  useEnvironmentRuntimeContextKey(environmentId)
   const preflightStatusCurrent = preflightStatusContextKey === expectedPreflightContextKey
 
   useEffect(() => {

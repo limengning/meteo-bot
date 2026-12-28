@@ -50,7 +50,7 @@ export class ServerSignInRequestRetryableError extends Error {}
 
 export class ServerSignInRequestUnsupportedError extends Error {
   constructor() {
-    super("Orca Cloud doesn't support server sign-in yet.")
+    super("AICloud doesn't support server sign-in yet.")
   }
 }
 
@@ -74,7 +74,7 @@ export async function startServerSignInRequest(
     throw new ServerSignInRequestUnsupportedError()
   }
   if (status !== 200 && status !== 201) {
-    throw new Error(`Orca Cloud didn't start the sign-in (${status}). Try again.`)
+    throw new Error(`AICloud didn't start the sign-in (${status}). Try again.`)
   }
   return parseRequest(json)
 }
@@ -92,13 +92,13 @@ export async function pollServerSignInRequest(
   )
   if (status === 404) {
     // A wrong claim token or a request the cloud no longer has; asking again cannot fix either.
-    throw new Error('Orca Cloud no longer knows this sign-in. Start again.')
+    throw new Error('AICloud no longer knows this sign-in. Start again.')
   }
   const parsed = status === 200 ? parsePoll(json) : null
   if (parsed) {
     return parsed
   }
-  throw new Error(`Orca Cloud answered ${status} while waiting for approval. Start again.`)
+  throw new Error(`AICloud answered ${status} while waiting for approval. Start again.`)
 }
 
 /**
@@ -138,15 +138,15 @@ async function post(
       throw error
     }
     // The cause can carry request details; only a fixed message leaves this function.
-    throw new ServerSignInRequestRetryableError("Couldn't reach Orca Cloud.")
+    throw new ServerSignInRequestRetryableError("Couldn't reach AICloud.")
   }
   if (response.status >= 300 && response.status < 400) {
     await response.body?.cancel().catch(() => {})
-    throw new Error('Orca Cloud redirected the sign-in request. Start again.')
+    throw new Error('AICloud redirected the sign-in request. Start again.')
   }
   if (response.status >= 500) {
     await response.body?.cancel().catch(() => {})
-    throw new ServerSignInRequestRetryableError(`Orca Cloud answered ${response.status}.`)
+    throw new ServerSignInRequestRetryableError(`AICloud answered ${response.status}.`)
   }
   const json: unknown = await response.json().catch(() => null)
   return { status: response.status, json }
@@ -157,21 +157,21 @@ function parseRequest(value: unknown): ServerSignInRequest {
   const text = (key: string): string => {
     const field = record[key]
     if (typeof field !== 'string' || field.length === 0) {
-      throw new Error(`Orca Cloud sent a sign-in request without ${key}.`)
+      throw new Error(`AICloud sent a sign-in request without ${key}.`)
     }
     return field
   }
   const seconds = (key: string): number => {
     const field = record[key]
     if (typeof field !== 'number' || !Number.isFinite(field) || field <= 0) {
-      throw new Error(`Orca Cloud sent a sign-in request without ${key}.`)
+      throw new Error(`AICloud sent a sign-in request without ${key}.`)
     }
     return field
   }
   const userCode = text('userCode')
   // Printed in a terminal, so only the expected printable shape is accepted.
   if (!USER_CODE_PATTERN.test(userCode)) {
-    throw new Error('Orca Cloud sent a sign-in code in an unexpected format. Start again.')
+    throw new Error('AICloud sent a sign-in code in an unexpected format. Start again.')
   }
   return {
     requestId: text('requestId'),
@@ -192,7 +192,7 @@ function canonicalLink(raw: string): string {
     url = null
   }
   if (!url || (url.protocol !== 'https:' && url.protocol !== 'http:')) {
-    throw new Error('Orca Cloud sent a sign-in link Orca cannot show. Start again.')
+    throw new Error('AICloud sent a sign-in link AICloud cannot show. Start again.')
   }
   return url.href
 }

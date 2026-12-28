@@ -79,7 +79,7 @@ export function automationRunPrompt(
     return prompt
   }
   const header = [
-    `[Orca event: ${AUTOMATION_EVENT_SOURCE_NAMES[event.source]} · ${event.event.replaceAll('_', ' ')} · ${new Date(event.occurredAt).toISOString()}]`,
+    `[AICloud event: ${AUTOMATION_EVENT_SOURCE_NAMES[event.source]} · ${event.event.replaceAll('_', ' ')} · ${new Date(event.occurredAt).toISOString()}]`,
     ...(event.webhook ? webhookLines(event.webhook) : []),
     ...googleLines(event),
     ...(asker ? [ASKER_LINES[asker]] : [])

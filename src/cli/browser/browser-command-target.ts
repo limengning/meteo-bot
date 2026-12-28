@@ -58,7 +58,7 @@ async function getEnforceableExpectUrl(
   if (!capabilities?.includes(requiredCapability)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This Orca runtime cannot check --expect-url yet. Update Orca on it or drop the flag.'
+      'This AICloud runtime cannot check --expect-url yet. Update AICloud on it or drop the flag.'
     )
   }
   return expectUrl

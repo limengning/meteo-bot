@@ -12,7 +12,6 @@
 1 src/main/codex-accounts/runtime-home/wsl/wsl-codex-home-paths.ts
 1 src/main/daemon/endpoint/identity/daemon-process-identity-query.ts
 1 src/main/daemon/process-scopes/terminal-scopes.ts
-1 src/main/emulator/serve-sim-runtime-materializer.ts
 3 src/main/filesystem/atomic-file-publication.ts
 1 src/main/network/macos-tailscale-dns-diagnostic.ts
 1 src/main/opencode/status-hooks/legacy-plugin-acl-retry.ts

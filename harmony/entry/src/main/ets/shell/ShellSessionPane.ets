@@ -141,9 +141,9 @@ export struct ShellSessionPane {
 
   private routeUnavailableMessage(): string {
     if (this.hostTitle.length > 0) {
-      return 'This screen needs a newer Orca on your phone or on ' + this.hostTitle + '.';
+      return 'This screen needs a newer AICloud on your phone or on ' + this.hostTitle + '.';
     }
-    return 'This screen needs a newer Orca.';
+    return 'This screen needs a newer AICloud.';
   }
 
   private wallVerdict(): ShellVerdict {
@@ -435,7 +435,7 @@ export struct ShellSessionPane {
         .fontSize(28)
         .fontColor([this.pal().textMuted])
         .margin({ bottom: 12 })
-      Text('Update Orca')
+      Text('Update AICloud')
         .fontSize(18)
         .lineHeight(23)
         .fontWeight(600)

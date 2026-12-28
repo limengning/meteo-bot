@@ -1,5 +1,6 @@
 // Sends Needs-You badge count batches to the push gateway and reconciles dead/accepted registrations.
 import type { MobilePushRegistration } from '../../../shared/notifications/mobile-push-contract'
+import { translateMainAppName } from '../../i18n/main-i18n'
 import type { PushGatewayClient } from './push-gateway-client'
 import { MAX_REGISTRATIONS_PER_SEND } from './push-dispatcher'
 import { dropDeadPushRegistrations, type PushDispatcherRegistry } from './push-target-registry'
@@ -28,7 +29,7 @@ export async function deliverBadgeBatches(args: {
         notificationSeq: args.nextSeq(),
         source: 'agent-task-complete',
         agentState: null,
-        title: 'Orca',
+        title: translateMainAppName(),
         body: ''
       }
     })

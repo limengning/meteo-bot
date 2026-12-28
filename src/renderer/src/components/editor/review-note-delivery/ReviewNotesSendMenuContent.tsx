@@ -37,6 +37,7 @@ import { agentSendDisabledReasonLabel } from '@/lib/agent-session/messaging/agen
 import { addQuoteToAgent } from '@/components/native-chat/selection-quotes/native-chat-workspace-selection'
 import React, { useCallback } from 'react'
 import { useNotesSendTargets } from './use-notes-send-targets'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../shared/agent-launch/agent-selection-visibility'
 
 export function ReviewNotesSendMenuContent({
   worktreeId,
@@ -186,23 +187,27 @@ export function ReviewNotesSendMenuContent({
         now={now}
         onSend={sendToAgentTarget}
       />
-      <DropdownMenuSeparator />
-      <DropdownMenuLabel>
-        {t('auto.components.editor.ReviewNotesSendMenuContent.a49800405b', 'New agent')}
-      </DropdownMenuLabel>
-      <QuickLaunchAgentMenuItems
-        worktreeId={worktreeId}
-        groupId={groupId}
-        onFocusTerminal={focusTerminalTabSurface}
-        prompt={prompt}
-        promptDelivery={mode === 'add-to-chat' ? 'draft' : promptDelivery}
-        launchSource={launchSource}
-        canSendPrompt={canSendPrompt}
-        onPromptDelivered={onPromptDelivered}
-        onPromptDeliveryUnconfirmed={onUnconfirmed}
-        onPromptHandedOff={onPromptHandedOff}
-        disabled={!hasPrompt}
-      />
+      {AGENT_SELECTION_UI_VISIBLE ? (
+        <>
+          <DropdownMenuSeparator />
+          <DropdownMenuLabel>
+            {t('auto.components.editor.ReviewNotesSendMenuContent.a49800405b', 'New agent')}
+          </DropdownMenuLabel>
+          <QuickLaunchAgentMenuItems
+            worktreeId={worktreeId}
+            groupId={groupId}
+            onFocusTerminal={focusTerminalTabSurface}
+            prompt={prompt}
+            promptDelivery={mode === 'add-to-chat' ? 'draft' : promptDelivery}
+            launchSource={launchSource}
+            canSendPrompt={canSendPrompt}
+            onPromptDelivered={onPromptDelivered}
+            onPromptDeliveryUnconfirmed={onUnconfirmed}
+            onPromptHandedOff={onPromptHandedOff}
+            disabled={!hasPrompt}
+          />
+        </>
+      ) : null}
     </>
   )
 }

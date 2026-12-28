@@ -26,6 +26,7 @@ import { MobileBotImportSheet, type BotImportFrom } from './MobileBotImportSheet
 import { MobileBotShareReceiveSheet } from '../sharing/MobileBotShareReceiveSheet'
 import { useBotImportSources } from './bot-import-host-reads'
 import { BOT_NAME_MAX_LENGTH, type BotAgent } from '../../../../src/shared/bot-types'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../src/shared/agent-launch/agent-selection-visibility'
 import { botCreate } from '../core/bot-sheet-operations'
 import { sendBotCreate } from '../core/send-bot-create'
 import type { ListedBot, PhoneBot } from '../core/host-bots-operations'
@@ -241,13 +242,17 @@ function NewBotForm(props: NewBotSheetProps) {
           />
         ]
       : []),
-    <NewBotAgentRow
-      key="agent"
-      agent={agentsReady ? agent : null}
-      loading={client !== null && choices === null}
-      busy={creating}
-      onPick={() => pick('agent')}
-    />
+    ...(AGENT_SELECTION_UI_VISIBLE
+      ? [
+          <NewBotAgentRow
+            key="agent"
+            agent={agentsReady ? agent : null}
+            loading={client !== null && choices === null}
+            busy={creating}
+            onPick={() => pick('agent')}
+          />
+        ]
+      : [])
   ]
   const note =
     computer?.refusal ??
@@ -296,14 +301,16 @@ function NewBotForm(props: NewBotSheetProps) {
         }}
         onClose={() => setPicking(null)}
       />
-      <NewBotAgentSheet
-        visible={props.visible && picking === 'agent'}
-        hostLabel={computer?.label ?? ''}
-        agents={choices?.length ? choices : [agent]}
-        chosen={agent}
-        onPick={setPicked}
-        onClose={() => setPicking(null)}
-      />
+      {AGENT_SELECTION_UI_VISIBLE ? (
+        <NewBotAgentSheet
+          visible={props.visible && picking === 'agent'}
+          hostLabel={computer?.label ?? ''}
+          agents={choices?.length ? choices : [agent]}
+          chosen={agent}
+          onPick={setPicked}
+          onClose={() => setPicking(null)}
+        />
+      ) : null}
       <MobileBotImportSheet
         // A folder or pick from one computer never goes to another.
         key={computerId ?? ''}

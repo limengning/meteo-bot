@@ -510,7 +510,7 @@ struct Index {
     if (host === null) {
       return '';
     }
-    return host.userDisconnected ? 'Disconnected' : 'Paired';
+    return host.userDisconnected ? this.t('connection.connectionHealth.disconnected', 'Disconnected') : this.t('connection.connectionHealth.connected', 'Connected');
   }
 
   private settingsMachineSymbol(): Resource {
@@ -552,7 +552,7 @@ struct Index {
 
   private connectionLogText(): string {
     const lines: string[] = [];
-    lines.push('Orca ' + appVersionLabel());
+    lines.push('AICloud ' + appVersionLabel());
     const platform = platformInfo();
     lines.push('Platform: ' + platform.name + (platform.version.length > 0 ? ' ' + platform.version : ''));
     lines.push('Storage: ' + (isHostStorageReady() ? 'ready' : 'unavailable'));
@@ -630,7 +630,7 @@ struct Index {
     if (tab === 'activity') {
       return this.t('activity.empty.pairComputer', 'Pair a computer to see its activity here.');
     }
-    return this.t('home.emptyState.openSettingsMobile', 'Open Orca on your computer, then Settings → Mobile.');
+    return this.t('home.emptyState.openSettingsMobile', 'Open AICloud on your computer, then Settings → Mobile.');
   }
 
   private homeTabBarLabel(tab: string): string {
@@ -1129,7 +1129,7 @@ struct Index {
     }
     const parsed = parsePairingCodeDetailed(trimmed);
     if (!parsed.ok || parsed.offer === null) {
-      this.pairError = 'Not a valid Orca QR code';
+      this.pairError = 'Not a valid AICloud QR code';
       return;
     }
     const offer = parsed.offer;
@@ -1219,7 +1219,7 @@ struct Index {
       return 'This code expired or was already used. Show a new one on your computer.';
     }
     if (err instanceof RuntimeAccessLinkError) {
-      return 'This link is for another Orca app. Scan the code in Settings → Mobile on your computer, or run orca pair --mobile on your server.';
+      return 'This link is for another AICloud app. Scan the code in Settings → Mobile on your computer, or run orca pair --mobile on your server.';
     }
     let message = '';
     if (err !== null && err !== undefined) {
@@ -1632,7 +1632,7 @@ struct Index {
               .fontColor(this.pal().foreground)
               .textAlign(TextAlign.Center)
               .margin({ top: 4 })
-            Text(this.t('home.emptyState.openSettingsMobile','Open Orca on your computer, then Settings → Mobile.'))
+            Text(this.t('home.emptyState.openSettingsMobile','Open AICloud on your computer, then Settings → Mobile.'))
               .fontSize(16)
               .lineHeight(21)
               .fontColor(this.pal().textSecondary)
@@ -2217,7 +2217,7 @@ struct Index {
             .margin({ top: 8 })
         }
         Row() {
-          Text(this.scanBusy ? 'Opening camera…' : 'Scan QR code')
+          Text(this.scanBusy ? 'Opening camera…' : this.t('account.start.scan', 'Scan QR code'))
             .fontSize(16)
             .lineHeight(21)
             .fontWeight(600)
@@ -2265,7 +2265,7 @@ struct Index {
           .layoutWeight(1)
           .height(48)
           Row() {
-            Text('Pair')
+            Text(this.t('app.pairConfirm.pairButton','Pair'))
               .fontSize(16)
               .lineHeight(21)
               .fontWeight(600)
@@ -2303,13 +2303,13 @@ struct Index {
           .fontSize(28)
           .fontColor([this.pal().textMuted])
           .margin({ bottom: 12 })
-        Text('Pair with this computer?')
+        Text(this.t('app.pairConfirm.pairThisComputer','Pair with this computer?'))
           .fontSize(18)
           .lineHeight(23)
           .fontWeight(600)
           .fontColor(this.pal().foreground)
           .textAlign(TextAlign.Center)
-        Text('Only pair with a computer you trust.')
+        Text(this.t('app.pairConfirm.onlyYourOwn','Only pair with a computer you trust.'))
           .fontSize(16)
           .lineHeight(21)
           .fontColor(this.pal().textSecondary)
@@ -2345,7 +2345,7 @@ struct Index {
             }
             if (this.pairFingerprint.length > 0) {
               Row({ space: 12 }) {
-                Text('Key fingerprint')
+                Text(this.t('app.pairConfirm.keyFingerprintLabel','Key fingerprint'))
                   .fontSize(13)
                   .lineHeight(17)
                   .fontColor(this.pal().textSecondary)
@@ -2380,7 +2380,7 @@ struct Index {
       .padding({ left: 24, right: 24 })
 
       Column({ space: 8 }) {
-        this.PrimaryButton('Pair', (): void => {
+        this.PrimaryButton(this.t('app.pairConfirm.pairButton', 'Pair'), (): void => {
           const offer = this.pairOffer;
           if (offer !== null) {
             this.beginPairing(offer);
@@ -2448,7 +2448,7 @@ struct Index {
         .fontSize(28)
         .fontColor([this.pal().textMuted])
         .margin({ bottom: 12 })
-      Text('Couldn’t pair')
+      Text(this.t('app.pairScan.couldNotPair','Couldn’t pair'))
         .fontSize(18)
         .lineHeight(23)
         .fontWeight(600)
@@ -2463,7 +2463,7 @@ struct Index {
         .margin({ top: 6 })
       Stack() {
         Row() {
-          Text('Back to home')
+          Text(this.t('app.pairConfirm.backToHome','Back to home'))
             .fontSize(13)
             .fontWeight(600)
             .fontColor(this.pal().foreground)
@@ -2562,7 +2562,7 @@ struct Index {
             .margin({ top: 6 })
           Stack() {
             Row() {
-              Text('Back to home')
+              Text(this.t('app.pairConfirm.backToHome','Back to home'))
                 .fontSize(13)
                 .fontWeight(600)
                 .fontColor(this.pal().foreground)
@@ -2874,7 +2874,7 @@ struct Index {
         .width('100%')
         .margin({ top: 16 })
       } else if (this.modal === 'crash-prompt') {
-        Text(this.crashContained ? 'Orca hit a recoverable UI error' : 'Orca closed unexpectedly')
+        Text(this.crashContained ? 'AICloud hit a recoverable UI error' : 'AICloud closed unexpectedly')
           .fontSize(17)
           .lineHeight(21)
           .fontWeight(600)
@@ -3165,14 +3165,16 @@ struct Index {
 
   build() {
     Stack() {
-      if (this.view === 'shell') {
-        this.ShellView()
-      } else if (this.view === 'pair') {
-        this.PairView()
-      } else if (this.view === 'settings') {
-        this.SettingsView()
-      } else if (this.view === 'app-settings') {
-        AppSettingsView({
+      ForEach([this.i18nRev], (rev: number) => {
+        Column() {
+        if (this.view === 'shell') {
+          this.ShellView()
+        } else if (this.view === 'pair') {
+          this.PairView()
+        } else if (this.view === 'settings') {
+          this.SettingsView()
+        } else if (this.view === 'app-settings') {
+          AppSettingsView({
           dark: this.dark,
           safeTop: this.safeTop,
           safeBottom: this.safeBottom,
@@ -3222,6 +3224,10 @@ struct Index {
       } else {
         this.HomeView()
       }
+        }
+        .width('100%')
+        .height('100%')
+      }, (rev: number): string => 'i18n-' + String(rev))
       if (this.modal !== '') {
         this.ModalView()
       }
@@ -3243,6 +3249,9 @@ struct Index {
         .height('100%')
         .hitTestBehavior(HitTestMode.None)
       }
+      Text(String(this.i18nRev))
+        .fontSize(1)
+        .visibility(Visibility.None)
     }
     .width('100%')
     .height('100%')

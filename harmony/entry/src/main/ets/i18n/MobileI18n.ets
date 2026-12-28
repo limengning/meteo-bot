@@ -74,15 +74,16 @@ export function initMobileI18n(context: common.Context): void {
 }
 
 export function activateMobileUiLocale(locale: string): void {
-  if (locale === activeLocale && activeRoot !== null) {
+  const target = locale === 'system' ? resolveUiLocale() : locale;
+  if (target === activeLocale && activeRoot !== null) {
     return;
   }
-  if (locale === 'en') {
+  if (target === 'en') {
     finishActivation('en', enRoot);
     return;
   }
-  loadCatalog(locale).then((root: J): void => {
-    finishActivation(locale, root);
+  loadCatalog(target).then((root: J): void => {
+    finishActivation(target, root);
   }, (): void => {
     finishActivation('en', enRoot);
   });

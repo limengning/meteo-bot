@@ -5,7 +5,7 @@ import { LOCAL_COMMAND_FLAGS } from '../arguments/args'
 export const MCP_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['mcp', 'list'],
-    summary: 'List the connectors configured in Orca on the selected host',
+    summary: 'List the connectors configured in AICloud on the selected host',
     rootHelp: { section: 'Connectors' },
     usage: 'orca mcp list [--json]',
     allowedFlags: [...CLI_GLOBAL_FLAGS],

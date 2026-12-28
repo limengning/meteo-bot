@@ -34,7 +34,7 @@ export function formatRemovedEnvironment(
   const lines = [`Removed environment ${removed.name} (${removed.id}).`]
   if (unsaved === 'not-running') {
     lines.push(
-      "Orca isn't running. When it starts, it deletes any unsaved edits kept for this server."
+      "AICloud isn't running. When it starts, it deletes any unsaved edits kept for this server."
     )
   } else if (typeof unsaved === 'number' && unsaved > 0) {
     lines.push(`Discarded unsaved edits in ${unsaved} ${unsaved === 1 ? 'file' : 'files'}.`)

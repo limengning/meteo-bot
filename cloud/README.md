@@ -1,12 +1,12 @@
-# Orca Relay
+# AICloud Relay
 
-The relay that connects the Orca mobile app to a desktop host. Phones and
+The relay that connects the AICloud mobile app to a desktop host. Phones and
 desktops never talk to each other directly: each opens an outbound WebSocket
 to a relay cell, the relay pairs the two sessions, and it splices frames
 between them. A director assigns hosts to cells and coordinates migrations;
 cells carry the user connections.
 
-This directory is an independent pnpm workspace inside the Orca monorepo. Run
+This directory is an independent pnpm workspace inside the AICloud monorepo. Run
 its commands from `cloud/`, not the repository root. The exception is linting and
 formatting: the root `oxlint` and `oxfmt` cover this directory. Oversized files listed in the
 root `.oxfmtrc.json` are exempt for now: braces and formatting would push them past their size
@@ -31,9 +31,9 @@ the validation required before rolling out the updated images and host pins.
 - `apps/push` and `packages/push-contract`: the mobile push gateway that holds
   the APNs key and sends to phones through APNs and FCM, and its wire contract.
   Deployment and operations are owned by the private `stablyai/orca-cloud` repository.
-- `packages/connector-contract`: the wire contract between Orca and the
+- `packages/connector-contract`: the wire contract between AICloud and the
   connector service, which receives Slack, Linear and GitHub events for signed-in
-  Orcas. The hosted service is run by Orca and is not in this repository; Orca
+  AICloud users. The hosted service is run by AICloud and is not in this repository; AICloud
   talks to it only through this contract.
 - `apps/botcloud`: the self-hosted cloud behind bot.6980.site — the public
   portal (气象数字员工 landing page), the unified account system (web console
@@ -44,7 +44,7 @@ the validation required before rolling out the updated images and host pins.
 ## Mobile push gateway
 
 `apps/push` is a separate Cloud Run service from the relay. Phones never hold an
-Orca credential for it: the desktop host authenticates with the same X25519
+AICloud credential for it: the desktop host authenticates with the same X25519
 key it uses for the relay, answering an encrypted challenge to mint a 24 hour
 session, then registers each paired phone's native push token and asks the
 gateway to push. The gateway queues each event as its own notification,

@@ -1054,16 +1054,16 @@ export function shellStatusHeadline(kind: string): string {
     return 'Checking your computer';
   }
   if (kind === 'fetching') {
-    return 'Downloading Orca';
+    return 'Downloading AICloud';
   }
   if (kind === 'activating') {
-    return 'Opening Orca';
+    return 'Opening AICloud';
   }
   if (kind === 'offline') {
     return 'Connecting to your computer';
   }
   if (kind === 'failed') {
-    return 'Couldn’t open Orca';
+    return 'Couldn’t open AICloud';
   }
-  return 'Orca';
+  return 'AICloud';
 }

@@ -187,7 +187,7 @@ export function MobileComposioConnectCard({
           ? t('chat.botCards.composio.finishInBrowser', 'Finish in your browser')
           : keyMissing
             ? t('chat.botCards.composio.keyFirst', 'Add your Composio key first.')
-            : t('chat.botCards.composio.connectKept', 'Composio keeps the sign-in, not Orca.')
+            : t('chat.botCards.composio.connectKept', 'Composio keeps the sign-in, not AICloud.')
       }
       problem={problem}
       // Folded, a cancel that was refused would go unseen.

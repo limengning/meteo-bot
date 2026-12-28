@@ -8,6 +8,8 @@ import { ListGroup, ListRow, SectionHeader } from '../../components/list/ListGro
 import { SettingsNote } from '../../settings/settings-screen-frame'
 import { HostUpdateNotice } from '../../host-update-notice/HostUpdateNotice'
 import { getQuickCommandAgentLabel } from './quick-commands'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../src/shared/agent-launch/agent-selection-visibility'
+import { MOBILE_AGENT_CATALOG } from '../../agents/mobile-agent-catalog'
 import { getTerminalQuickCommandBodySize } from '../../../../src/shared/terminal/quick-commands/terminal-quick-command-prompt-limit'
 import {
   MAX_QUICK_COMMAND_LABEL_LENGTH,
@@ -120,10 +122,16 @@ export function QuickCommandEditorForm({
           }
         ]}
         value={draft.action}
-        onChange={(action) => onChange({ action })}
+        onChange={(action) =>
+          onChange(
+            action === 'agent-prompt' && !draft.agent
+              ? { action, agent: MOBILE_AGENT_CATALOG[0].id }
+              : { action }
+          )
+        }
       />
 
-      {isAgent ? (
+      {isAgent && AGENT_SELECTION_UI_VISIBLE ? (
         <ListGroup style={styles.agentGroup}>
           <ListRow
             title={t('session.quickCommandEditorForm.agent', 'Agent')}

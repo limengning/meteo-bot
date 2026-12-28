@@ -19,7 +19,7 @@ export const MCP_LIST_HANDLERS: Record<string, CommandHandler> = {
     printResult({ ...response, result: { servers } }, json, ({ servers }) =>
       servers.length
         ? servers.map((server) => `${server.name}\t${server.transport}\t${server.id}`).join('\n')
-        : 'No connectors configured on this Orca host.'
+        : 'No connectors configured on this AICloud host.'
     )
   }
 }

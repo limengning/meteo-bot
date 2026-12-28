@@ -144,7 +144,7 @@ export const CONTEXTUAL_TOURS = [
       {
         id: 'browser-logins',
         title: 'Stay logged in',
-        body: 'Bring your existing logins into Orca to stay signed in immediately.',
+        body: 'Bring your existing logins into AICloud to stay signed in immediately.',
         // Prefer visible Import; use overflow after the hint is dismissed.
         targetSelector:
           '[data-contextual-tour-target="browser-import-hint"], [data-contextual-tour-target="browser-import-cookies-control"]',
@@ -268,12 +268,6 @@ export const CONTEXTUAL_TOURS = [
         body: 'Link an issue or PR, or leave blank to auto-name.',
         targetSelector: '[data-contextual-tour-target="workspace-creation-name"]',
         control: { kind: 'auto-rename-branch-from-work' }
-      },
-      {
-        id: 'workspace-creation-agent',
-        title: 'Choose an agent',
-        body: 'Opens when this worktree is created.',
-        targetSelector: '[data-contextual-tour-target="workspace-creation-agent"]'
       }
     ]
   },

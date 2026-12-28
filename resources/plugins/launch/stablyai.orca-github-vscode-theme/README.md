@@ -1,4 +1,4 @@
-# GitHub Themes for Orca
+# GitHub Themes for AICloud
 
 - GitHub Light Default (light)
 - GitHub Light High Contrast (light)

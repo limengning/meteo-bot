@@ -26,6 +26,7 @@ import { AutomationBotAgentField } from './AutomationBotAgentField'
 import { AutomationBotEventsField } from './AutomationBotEventsField'
 import { openBotHomeTab, useBotThreadReplies } from '@/lib/bot-catalog'
 import { isSameBot, type BotRef } from '@/lib/bot-hosts'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../shared/agent-launch/agent-selection-visibility'
 
 const SETTINGS_SIDEBAR_CLASS =
   'flex w-[320px] shrink-0 flex-col overflow-auto border-l border-border/50 bg-muted/20 px-5 py-5 scrollbar-sleek @max-[35rem]:w-full @max-[35rem]:overflow-visible @max-[35rem]:border-t @max-[35rem]:border-l-0'
@@ -216,7 +217,7 @@ export function AutomationEditorSettingsSidebar({
           target={botTarget}
           bot={targetBot}
           agentField={
-            targetBot ? (
+            targetBot && AGENT_SELECTION_UI_VISIBLE ? (
               <AutomationBotAgentField
                 target={botTarget}
                 bot={targetBot}
@@ -235,27 +236,29 @@ export function AutomationEditorSettingsSidebar({
     <aside className={SETTINGS_SIDEBAR_CLASS}>
       <div className="flex flex-col">
         <div className="mb-4 flex flex-col gap-5">
-          <Field
-            labelClassName={AUTOMATION_EDITOR_SECTION_LABEL_CLASS}
-            label={t('auto.components.automations.AutomationEditorDialog.57b722cbba', 'Agent')}
-          >
-            <AutomationAgentLaunchPicker
-              draft={draft}
-              authority={launchAuthority}
-              workspace={
-                launchWorkspace ?? {
-                  kind: 'git-worktree',
-                  repoId: draft.projectId,
-                  worktreeId: draft.workspaceId || undefined
+          {AGENT_SELECTION_UI_VISIBLE ? (
+            <Field
+              labelClassName={AUTOMATION_EDITOR_SECTION_LABEL_CLASS}
+              label={t('auto.components.automations.AutomationEditorDialog.57b722cbba', 'Agent')}
+            >
+              <AutomationAgentLaunchPicker
+                draft={draft}
+                authority={launchAuthority}
+                workspace={
+                  launchWorkspace ?? {
+                    kind: 'git-worktree',
+                    repoId: draft.projectId,
+                    worktreeId: draft.workspaceId || undefined
+                  }
                 }
-              }
-              visibleAgents={visibleAgents}
-              settings={settings}
-              surface={surface}
-              chatSupported={chatSupported}
-              onDraftChange={onDraftChange}
-            />
-          </Field>
+                visibleAgents={visibleAgents}
+                settings={settings}
+                surface={surface}
+                chatSupported={chatSupported}
+                onDraftChange={onDraftChange}
+              />
+            </Field>
+          ) : null}
         </div>
         {destination ? (
           <div className="mb-4">

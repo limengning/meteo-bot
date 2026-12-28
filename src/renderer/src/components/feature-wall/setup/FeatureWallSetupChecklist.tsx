@@ -158,7 +158,7 @@ function SelectedStepAction(props: FeatureWallSetupChecklistProps): React.JSX.El
     return <BrowserAction done={activeDone} />
   }
   if (activeStep.id === 'task-sources') {
-    return <TaskSourcesAction hostScope={props.hostScope} />
+    return <TaskSourcesAction />
   }
   if (activeStep.id === 'agent-capabilities') {
     return (
@@ -267,8 +267,7 @@ function NotificationAction(): React.JSX.Element {
   )
 }
 
-function TaskSourcesAction({ hostScope }: { hostScope?: SettingsHostScope }): React.JSX.Element {
-  void hostScope
+function TaskSourcesAction(): React.JSX.Element {
   // Integration connect cards are gone with the removed integrations.
   return <div className="space-y-5" />
 }

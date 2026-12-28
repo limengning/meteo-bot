@@ -36,7 +36,7 @@ function getRealHomeHookStateDir(userDataPath: string): string {
 
 export class HooksJsonChangedError extends Error {
   constructor() {
-    super('Codex hooks.json changed since Orca read it')
+    super('Codex hooks.json changed since AICloud read it')
     this.name = 'HooksJsonChangedError'
   }
 }
@@ -50,7 +50,7 @@ export function readRealHomeHooksFileProblem(): { detail: string; unparsable: bo
   return isAddableHooksFile(config)
     ? null
     : {
-        detail: `Orca cannot add its hook to ${hooksJsonPath}, so Orca shows no status for ~/.codex`,
+        detail: `AICloud cannot add its hook to ${hooksJsonPath}, so AICloud shows no status for ~/.codex`,
         unparsable: unparsable === true
       }
 }

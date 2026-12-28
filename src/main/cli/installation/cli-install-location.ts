@@ -128,7 +128,7 @@ export class CliInstallLocation {
         return join(
           this.environment.localAppDataPath,
           'Programs',
-          'Orca Dev',
+          'AICloud Dev',
           'bin',
           `${DEV_COMMAND_NAME}.cmd`
         )

@@ -48,6 +48,7 @@ import {
   type AgentPickerDraft
 } from '../../../../../../shared/agent-launch/picker/agent-launch-picker'
 import { AgentLaunchPicker } from '@/components/agent/AgentLaunchPicker'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../../shared/agent-launch/agent-selection-visibility'
 import { useCommitMessagePickerDetection } from '@/components/feature-wall/commit-pr-settings/ai-commit-pr-picker'
 import { getAgentCatalogForAction } from '../source-control-action-recipe-options'
 
@@ -164,7 +165,14 @@ const TextActionPicker = memo(
               }
             }
           : undefined
-      return getAgentCatalogForAction(operation, null).flatMap((agent): AgentPickerEntry[] => {
+      // With the built-in Pi there is no agent choice: only the default agent's models are offered.
+      const catalogAgents = AGENT_SELECTION_UI_VISIBLE
+        ? getAgentCatalogForAction(operation, null)
+        : getAgentCatalogForAction(operation, null).filter(
+            (agent) =>
+              agent.id === resolveCommitMessageAgentChoice(null, defaultAgent, disabledAgents)
+          )
+      return catalogAgents.flatMap((agent): AgentPickerEntry[] => {
         const capability = getCommitMessageAgentCapability(agent.id)
         if (!capability) {
           return []
@@ -275,7 +283,18 @@ const TextActionPicker = memo(
           }
         ]
       })
-    }, [source, repoAi, operation, scope, hostKey, choice, defaultAgent, legacy, hiddenOmpModelIds])
+    }, [
+      source,
+      repoAi,
+      operation,
+      scope,
+      hostKey,
+      choice,
+      defaultAgent,
+      disabledAgents,
+      legacy,
+      hiddenOmpModelIds
+    ])
     const agentArgs = props.draft.agentArgs ?? ''
     const ownerKey = JSON.stringify([
       operation,

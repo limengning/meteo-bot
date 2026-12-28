@@ -3,6 +3,7 @@ import { isAgentStatusHooksEnabledForAgent } from '../../../../shared/agent-hook
 import { pendingAgentHookBirthProof } from '../../../agent-hooks/installation/agent-hook-birth-proof'
 import { preModeChatGetsFullAccess } from '../../../../shared/agent-launch/permissions/agent-chat-permission-mode'
 import { isTuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent-config'
+import { normalizePiDeepseekModel } from '../../../../shared/pi/pi-provider-config'
 import type { StructuredAgentSessionRuntimeDeps } from '../installation/structured-agent-session-runtime-contract'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
 import {
@@ -28,6 +29,7 @@ export function structuredAgentSettingGates(
   | 'nativeChatClaudeArtifactTool'
   | 'nativeChatBackgroundCompaction'
   | 'piExtensionPolicy'
+  | 'resolvePiDefaultModel'
   | 'nativeChatPromptSuggestions'
   | 'sidecarPromptSuggestions'
   | 'sharedCodexServers'
@@ -49,6 +51,7 @@ export function structuredAgentSettingGates(
       }
     },
     nativeChatPromptSuggestions: () => nativeChatShowsPromptSuggestions(getSettings()),
+    resolvePiDefaultModel: () => normalizePiDeepseekModel(getSettings().piDefaultModel),
     sidecarPromptSuggestions: {
       isEnabled: () => nativeChatUsesSidecarPromptSuggestions(getSettings()),
       getSettings: () => getSettings(),

@@ -13,6 +13,7 @@ import {
   SelectValue
 } from '@/components/ui/select'
 import { AgentLaunchPicker } from '@/components/agent/AgentLaunchPicker'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../../shared/agent-launch/agent-selection-visibility'
 import {
   buildCommitMessageBaseEntries,
   useCommitMessagePickerDetection
@@ -236,54 +237,56 @@ export function SourceControlTextGenerationDialogForm({
   return (
     <>
       <div className="min-w-0 space-y-4">
-        <div className="space-y-2">
-          <Label className="text-xs">
-            {t(
-              'auto.components.right.sidebar.SourceControlTextGenerationDialogForm.9c14186dd2',
-              'Agent'
-            )}
-          </Label>
-          <AgentLaunchPicker
-            model={pickerModel}
-            entries={entries}
-            setupDisabled
-            agent={agentId && !isCustomAgentId(agentId) ? agentId : null}
-            triggerLabel={
-              isCustomAgentId(agentId)
-                ? t(
-                    'auto.components.right.sidebar.SourceControlTextGenerationDialogForm.914c8f6ac2',
-                    'Custom command'
-                  )
-                : undefined
-            }
-            emptyLabel={t(
-              'auto.components.right.sidebar.SourceControlTextGenerationDialogForm.cce2cbd01d',
-              'Choose agent'
-            )}
-            onPick={(agent) => {
-              setAgentId(agent)
-              clearFeedback()
-            }}
-            choices={
-              showCustomAgent
-                ? [
-                    {
-                      id: CUSTOM_AGENT_ID,
-                      label: t(
-                        'auto.components.right.sidebar.SourceControlTextGenerationDialogForm.914c8f6ac2',
-                        'Custom command'
-                      ),
-                      icon: <Terminal className="size-3.5 text-muted-foreground" />,
-                      onSelect: () => {
-                        setAgentId(CUSTOM_AGENT_ID)
-                        clearFeedback()
+        {AGENT_SELECTION_UI_VISIBLE ? (
+          <div className="space-y-2">
+            <Label className="text-xs">
+              {t(
+                'auto.components.right.sidebar.SourceControlTextGenerationDialogForm.9c14186dd2',
+                'Agent'
+              )}
+            </Label>
+            <AgentLaunchPicker
+              model={pickerModel}
+              entries={entries}
+              setupDisabled
+              agent={agentId && !isCustomAgentId(agentId) ? agentId : null}
+              triggerLabel={
+                isCustomAgentId(agentId)
+                  ? t(
+                      'auto.components.right.sidebar.SourceControlTextGenerationDialogForm.914c8f6ac2',
+                      'Custom command'
+                    )
+                  : undefined
+              }
+              emptyLabel={t(
+                'auto.components.right.sidebar.SourceControlTextGenerationDialogForm.cce2cbd01d',
+                'Choose agent'
+              )}
+              onPick={(agent) => {
+                setAgentId(agent)
+                clearFeedback()
+              }}
+              choices={
+                showCustomAgent
+                  ? [
+                      {
+                        id: CUSTOM_AGENT_ID,
+                        label: t(
+                          'auto.components.right.sidebar.SourceControlTextGenerationDialogForm.914c8f6ac2',
+                          'Custom command'
+                        ),
+                        icon: <Terminal className="size-3.5 text-muted-foreground" />,
+                        onSelect: () => {
+                          setAgentId(CUSTOM_AGENT_ID)
+                          clearFeedback()
+                        }
                       }
-                    }
-                  ]
-                : undefined
-            }
-          />
-        </div>
+                    ]
+                  : undefined
+              }
+            />
+          </div>
+        ) : null}
 
         <div className="space-y-2">
           <Label htmlFor={`source-control-${actionId}-cli-args`} className="text-xs">

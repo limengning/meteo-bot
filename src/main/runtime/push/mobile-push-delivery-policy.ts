@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { translateMainAppName } from '../../i18n/main-i18n'
 import type { MobileNotificationEvent } from './notifications/runtime-mobile-notification-controller'
 import type { NotificationDispatchRequest } from '../../../shared/notifications/notification-settings-types'
 import { NOTIFICATION_PUSH_COVERAGE_MAX_ID_CHARS } from '../../../shared/rpc-contract/notifications/notifications-params'
@@ -67,10 +68,10 @@ function redactedMobilePushBody(
 ): string {
   if (content.source === 'agent-task-complete') {
     return content.agentState === 'needs-input'
-      ? 'An agent needs your attention. Open Orca to view.'
-      : 'An agent finished. Open Orca to view.'
+      ? 'An agent needs your attention. Open AICloud to view.'
+      : 'An agent finished. Open AICloud to view.'
   }
-  return 'New notification. Open Orca to view.'
+  return 'New notification. Open AICloud to view.'
 }
 
 /** Shapes the outbound push payload according to the host's privacy mode (redacted omits paths/output). */
@@ -93,7 +94,7 @@ export function buildMobilePushNotificationPayload(
       ...(event.notificationId
         ? { notificationId: redactedMobilePushNotificationId(event.notificationId) }
         : {}),
-      title: 'Orca',
+      title: translateMainAppName(),
       body: redactedMobilePushBody(content)
     }
   }

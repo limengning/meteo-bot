@@ -1,424 +1,1144 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>气象智云 · 数字员工平台</title>
-<meta name="description" content="气象智云数字员工平台：为气象业务配置数字员工，播报成片、智能问答、报告创作与云端分享，7×24 在线交付。">
-<style>
-:root {
-  --brand: #4d6bfe;
-  --brand-2: #9c6bff;
-  --ink: #16192e;
-  --ink-2: #5b6172;
-  --line: #e8eaf3;
-  --bg: #ffffff;
-  --bg-alt: #f6f7fc;
-  --radius: 18px;
-  --shadow: 0 20px 60px rgba(35, 46, 111, .10);
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  color: var(--ink); background: var(--bg); line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
-}
-a { color: inherit; text-decoration: none; }
-img, svg { display: block; }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>气象智云 · 数字员工平台</title>
+    <meta
+      name="description"
+      content="气象智云数字员工平台：气象台与服务中心十大岗位数字员工，定时值守自动产出会商分析、预报产品、预警文案与决策专报，成果一键云端分享。"
+    />
+    <style>
+      :root {
+        --brand: #4d6bfe;
+        --brand-2: #9c6bff;
+        --ink: #16192e;
+        --ink-2: #5b6172;
+        --line: #e8eaf3;
+        --bg: #ffffff;
+        --bg-alt: #f6f7fc;
+        --radius: 18px;
+        --shadow: 0 20px 60px rgba(35, 46, 111, 0.1);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+          'Microsoft YaHei', sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img,
+      svg {
+        display: block;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
 
-/* nav */
-.nav {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(255, 255, 255, .82); backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
-}
-.nav-inner { display: flex; align-items: center; height: 64px; gap: 36px; }
-.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
-.logo-mark {
-  width: 32px; height: 32px; border-radius: 9px;
-  background: linear-gradient(135deg, var(--brand), var(--brand-2));
-  display: grid; place-items: center; color: #fff;
-}
-.nav-links { display: flex; gap: 28px; font-size: 15px; color: var(--ink-2); }
-.nav-links a:hover { color: var(--ink); }
-.nav-cta { margin-left: auto; display: flex; gap: 12px; align-items: center; }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  border-radius: 999px; font-size: 15px; font-weight: 600;
-  padding: 10px 22px; cursor: pointer; border: 1px solid transparent;
-  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
-}
-.btn:hover { transform: translateY(-1px); }
-.btn-primary {
-  color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-2));
-  box-shadow: 0 10px 24px rgba(77, 107, 254, .30);
-}
-.btn-ghost { color: var(--ink); background: #fff; border-color: var(--line); }
-.btn-ghost:hover { border-color: #c9cfEA; }
+      /* nav */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        height: 64px;
+        gap: 36px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 18px;
+      }
+      .logo-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        display: grid;
+        place-items: center;
+        color: #fff;
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        font-size: 15px;
+        color: var(--ink-2);
+      }
+      .nav-links a:hover {
+        color: var(--ink);
+      }
+      .nav-cta {
+        margin-left: auto;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 600;
+        padding: 10px 22px;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease,
+          background 0.15s ease;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn-primary {
+        color: #fff;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        box-shadow: 0 10px 24px rgba(77, 107, 254, 0.3);
+      }
+      .btn-ghost {
+        color: var(--ink);
+        background: #fff;
+        border-color: var(--line);
+      }
+      .btn-ghost:hover {
+        border-color: #c9cfea;
+      }
 
-/* hero */
-.hero { position: relative; overflow: hidden; padding: 84px 0 92px; }
-.blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .5; pointer-events: none; }
-.blob-1 { width: 480px; height: 480px; right: -120px; top: -140px; background: #d9e0ff; }
-.blob-2 { width: 420px; height: 420px; right: 220px; bottom: -200px; background: #ecd9ff; }
-.blob-3 { width: 300px; height: 300px; left: -120px; top: 120px; background: #dfe9ff; }
-.hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
-.badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 13px; color: var(--brand); background: #eef1ff;
-  border: 1px solid #dfe5ff; border-radius: 999px; padding: 6px 14px; font-weight: 600;
-}
-.hero h1 {
-  font-size: clamp(34px, 5.2vw, 62px); line-height: 1.18; letter-spacing: .01em;
-  margin: 22px 0 18px; font-weight: 800;
-}
-.hero h1 .grad {
-  background: linear-gradient(120deg, var(--brand), var(--brand-2));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.hero p.lead { font-size: 18px; color: var(--ink-2); max-width: 30em; }
-.hero-actions { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
-.hero-actions .btn-primary { padding: 13px 30px; font-size: 16px; }
-.hero-note { margin-top: 14px; font-size: 13px; color: #9aa0b4; }
-.hero-stats { display: flex; gap: 40px; margin-top: 44px; }
-.hero-stats b { display: block; font-size: 24px; font-weight: 800; }
-.hero-stats span { font-size: 13px; color: var(--ink-2); }
+      /* hero */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 84px 0 92px;
+      }
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.5;
+        pointer-events: none;
+      }
+      .blob-1 {
+        width: 480px;
+        height: 480px;
+        right: -120px;
+        top: -140px;
+        background: #d9e0ff;
+      }
+      .blob-2 {
+        width: 420px;
+        height: 420px;
+        right: 220px;
+        bottom: -200px;
+        background: #ecd9ff;
+      }
+      .blob-3 {
+        width: 300px;
+        height: 300px;
+        left: -120px;
+        top: 120px;
+        background: #dfe9ff;
+      }
+      .hero-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.02fr 0.98fr;
+        gap: 56px;
+        align-items: center;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--brand);
+        background: #eef1ff;
+        border: 1px solid #dfe5ff;
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-weight: 600;
+      }
+      .hero h1 {
+        font-size: clamp(34px, 5.2vw, 60px);
+        line-height: 1.18;
+        letter-spacing: 0.01em;
+        margin: 22px 0 18px;
+        font-weight: 800;
+      }
+      .hero h1 .grad {
+        background: linear-gradient(120deg, var(--brand), var(--brand-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero p.lead {
+        font-size: 18px;
+        color: var(--ink-2);
+        max-width: 30em;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 14px;
+        margin-top: 32px;
+        flex-wrap: wrap;
+      }
+      .hero-actions .btn-primary {
+        padding: 13px 30px;
+        font-size: 16px;
+      }
+      .hero-note {
+        margin-top: 14px;
+        font-size: 13px;
+        color: #9aa0b4;
+      }
+      .hero-stats {
+        display: flex;
+        gap: 40px;
+        margin-top: 44px;
+      }
+      .hero-stats b {
+        display: block;
+        font-size: 24px;
+        font-weight: 800;
+      }
+      .hero-stats span {
+        font-size: 13px;
+        color: var(--ink-2);
+      }
 
-/* hero visual (pure CSS/SVG) */
-.stage { position: relative; height: 448px; }
-.panel {
-  position: absolute; background: rgba(255, 255, 255, .93);
-  border: 1px solid rgba(228, 232, 248, .9); border-radius: 20px;
-  box-shadow: var(--shadow); backdrop-filter: blur(6px);
-}
-.panel-main { right: 0; top: 4px; width: 292px; height: 400px; z-index: 1; overflow: hidden; }
-.ws-head { display: flex; align-items: center; gap: 5px; padding: 13px 16px; border-bottom: 1px solid var(--line); }
-.ws-dot { width: 8px; height: 8px; border-radius: 50%; background: #dfe3f2; }
-.ws-dot:nth-child(1) { background: #ffb648; }
-.ws-dot:nth-child(2) { background: #7ee2b8; }
-.ws-title { margin-left: 8px; font-size: 12px; color: var(--ink-2); font-weight: 600; }
-.ws-task { display: flex; align-items: center; gap: 9px; padding: 9px 16px; font-size: 12.5px; color: var(--ink-2); }
-.ws-task b { color: var(--ink); font-weight: 600; }
-.ws-task svg { flex: none; }
-.task-run { background: #f4f6ff; margin: 2px 0; }
-.task-run .bar { flex: 1; height: 5px; border-radius: 99px; background: #e3e8fb; overflow: hidden; }
-.task-run .bar i { display: block; width: 68%; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--brand), var(--brand-2)); }
-.ws-preview { position: relative; margin: 10px 14px 14px; height: 208px; border-radius: 14px; overflow: hidden; background: linear-gradient(165deg, #eef3ff 0%, #f1eaff 100%); }
-.ws-preview .holo { position: absolute; filter: drop-shadow(0 4px 12px rgba(77, 107, 254, .30)); }
-.play-btn {
-  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%);
-  width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .92);
-  display: grid; place-items: center; color: var(--brand);
-  box-shadow: 0 8px 24px rgba(35, 46, 111, .22);
-}
-.preview-bar { position: absolute; left: 14px; right: 14px; bottom: 12px; }
-.preview-bar .track { height: 4px; border-radius: 99px; background: rgba(22, 25, 46, .14); overflow: hidden; }
-.preview-bar .track i { display: block; width: 46%; height: 100%; background: var(--brand); border-radius: 99px; }
-.panel-weather { left: 0; top: 30px; width: 240px; padding: 15px 17px; z-index: 2; }
-.pw-row { display: flex; align-items: center; gap: 10px; }
-.pw-row b { font-size: 24px; font-weight: 800; }
-.pw-meta { font-size: 11.5px; color: var(--ink-2); margin-top: 7px; line-height: 1.65; }
-.pw-bars { display: flex; align-items: flex-end; gap: 5px; height: 40px; margin-top: 10px; }
-.pw-bars i { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #8fa5ff, var(--brand)); opacity: .85; }
-.panel-qa { left: 0; bottom: 0; width: 272px; padding: 13px 15px; font-size: 12.5px; z-index: 3; }
-.panel-qa .q { color: var(--ink-2); }
-.panel-qa .a { margin-top: 7px; color: var(--ink); font-weight: 600; }
-.panel-qa .a em { font-style: normal; color: var(--brand); }
+      /* hero app shot */
+      .hero-shot {
+        position: relative;
+      }
+      .app-frame {
+        background: #fff;
+        border: 1px solid rgba(228, 232, 248, 0.9);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .app-bar {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .app-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #dfe3f2;
+      }
+      .app-dot:nth-child(1) {
+        background: #ffb648;
+      }
+      .app-dot:nth-child(2) {
+        background: #7ee2b8;
+      }
+      .app-dot:nth-child(3) {
+        background: #ff8f8f;
+      }
+      .app-title {
+        margin-left: 8px;
+        font-size: 12px;
+        color: var(--ink-2);
+        font-weight: 600;
+      }
+      .app-frame img {
+        width: 100%;
+      }
+      .float-chip {
+        position: absolute;
+        left: -26px;
+        bottom: 34px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(228, 232, 248, 0.9);
+        border-radius: 14px;
+        padding: 11px 15px;
+        font-size: 12.5px;
+        font-weight: 600;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(6px);
+      }
+      .float-chip .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #12b76a;
+        flex: none;
+      }
+      .float-chip small {
+        display: block;
+        font-weight: 400;
+        color: var(--ink-2);
+      }
 
-/* sections */
-section { padding: 88px 0; }
-.sec-head { text-align: center; max-width: 640px; margin: 0 auto 56px; }
-.sec-kicker { font-size: 13px; font-weight: 700; color: var(--brand); letter-spacing: .12em; }
-.sec-head h2 { font-size: clamp(26px, 3.4vw, 40px); margin: 12px 0 14px; font-weight: 800; }
-.sec-head p { color: var(--ink-2); }
-.alt { background: var(--bg-alt); }
+      /* sections */
+      section {
+        padding: 88px 0;
+      }
+      .sec-head {
+        text-align: center;
+        max-width: 660px;
+        margin: 0 auto 56px;
+      }
+      .sec-kicker {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--brand);
+        letter-spacing: 0.12em;
+      }
+      .sec-head h2 {
+        font-size: clamp(26px, 3.4vw, 40px);
+        margin: 12px 0 14px;
+        font-weight: 800;
+      }
+      .sec-head p {
+        color: var(--ink-2);
+      }
+      .alt {
+        background: var(--bg-alt);
+      }
 
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-.card {
-  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 28px 26px; transition: transform .18s ease, box-shadow .18s ease;
-}
-.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-.card h3 { font-size: 18px; margin: 16px 0 10px; font-weight: 700; }
-.card p { font-size: 14.5px; color: var(--ink-2); }
-.icon-tile {
-  width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center;
-  background: #eef1ff; color: var(--brand);
-}
-.card.violet .icon-tile { background: #f3ebff; color: var(--brand-2); }
-.card.teal .icon-tile { background: #e7f6f4; color: #0e9384; }
-.card.amber .icon-tile { background: #fff3e0; color: #d97706; }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 26px 24px;
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow);
+      }
+      .card h3 {
+        font-size: 17px;
+        margin: 14px 0 8px;
+        font-weight: 700;
+      }
+      .card p {
+        font-size: 14px;
+        color: var(--ink-2);
+      }
+      .icon-tile {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: #eef1ff;
+        color: var(--brand);
+      }
+      .card.violet .icon-tile {
+        background: #f3ebff;
+        color: var(--brand-2);
+      }
+      .card.teal .icon-tile {
+        background: #e7f6f4;
+        color: #0e9384;
+      }
+      .card.amber .icon-tile {
+        background: #fff3e0;
+        color: #d97706;
+      }
 
-/* scenarios */
-.scene { display: flex; gap: 18px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
-.scene b { font-size: 17px; display: block; margin-bottom: 6px; }
-.scene p { font-size: 14px; color: var(--ink-2); }
-.scene-num {
-  flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-  font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-2));
-}
+      /* roles */
+      .group-label {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 16px;
+        font-weight: 800;
+        margin: 34px 0 18px;
+      }
+      .group-label:first-of-type {
+        margin-top: 0;
+      }
+      .group-label small {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink-2);
+      }
+      .group-label::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+      .role-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .chip {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--brand);
+        background: #eef1ff;
+        border-radius: 999px;
+        padding: 3px 11px;
+      }
+      .role-card h3 {
+        margin-top: 14px;
+      }
+      .shot-block {
+        margin-top: 48px;
+      }
+      .shot-frame {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .shot-frame img {
+        width: 100%;
+      }
+      .shot-caption {
+        text-align: center;
+        margin-top: 14px;
+        font-size: 13px;
+        color: #9aa0b4;
+      }
 
-/* download */
-.dl { background: linear-gradient(140deg, #171a3a 0%, #232a63 55%, #3a2f7d 100%); color: #fff; border-radius: 28px; padding: 64px 48px; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
-.dl h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; margin-bottom: 12px; }
-.dl p { color: #b9c0e8; max-width: 34em; }
-.dl-btns { display: flex; flex-direction: column; gap: 12px; flex: none; }
-.dl-btn {
-  display: flex; align-items: center; gap: 12px; padding: 14px 24px; border-radius: 14px;
-  background: rgba(255, 255, 255, .10); border: 1px solid rgba(255, 255, 255, .22);
-  font-size: 15px; font-weight: 600; color: #fff; min-width: 240px;
-}
-.dl-btn:hover { background: rgba(255, 255, 255, .18); }
-.dl-btn small { display: block; font-weight: 400; color: #aab1dd; font-size: 12px; }
-.dl-soon { font-size: 12px; color: #9aa3d4; margin-top: 4px; }
+      /* showcase */
+      .shot-card {
+        padding: 18px 18px 20px;
+      }
+      .shot-card .thumb {
+        height: 190px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: #fff;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .shot-card .thumb img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+      .shot-card b {
+        display: block;
+        font-size: 15px;
+        margin-top: 14px;
+      }
+      .shot-card span {
+        font-size: 13px;
+        color: var(--ink-2);
+      }
+      .doc-card {
+        display: flex;
+        flex-direction: column;
+      }
+      .doc-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .doc-head b {
+        font-size: 15px;
+      }
+      .doc-badge {
+        flex: none;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #d97706;
+        background: #fff7e8;
+        border: 1px solid #ffe4b8;
+        border-radius: 999px;
+        padding: 2px 10px;
+      }
+      .doc-body {
+        margin-top: 12px;
+        font-size: 13.5px;
+        color: var(--ink-2);
+        line-height: 1.75;
+      }
+      .doc-body b {
+        color: var(--ink);
+      }
+      .doc-foot {
+        margin-top: auto;
+        padding-top: 12px;
+        font-size: 12px;
+        color: #9aa0b4;
+      }
 
-/* open platform */
-.open-cta { text-align: center; margin-top: 34px; }
-.open-cta .sub { margin-top: 10px; font-size: 13px; color: #9aa0b4; }
+      /* download */
+      .dl {
+        background: linear-gradient(140deg, #171a3a 0%, #232a63 55%, #3a2f7d 100%);
+        color: #fff;
+        border-radius: 28px;
+        padding: 64px 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+      }
+      .dl h2 {
+        font-size: clamp(24px, 3vw, 34px);
+        font-weight: 800;
+        margin-bottom: 12px;
+      }
+      .dl p {
+        color: #b9c0e8;
+        max-width: 34em;
+      }
+      .dl-btns {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex: none;
+      }
+      .dl-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 24px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        font-size: 15px;
+        font-weight: 600;
+        color: #fff;
+        min-width: 240px;
+      }
+      .dl-btn:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .dl-btn small {
+        display: block;
+        font-weight: 400;
+        color: #aab1dd;
+        font-size: 12px;
+      }
+      .dl-soon {
+        font-size: 12px;
+        color: #9aa3d4;
+        margin-top: 4px;
+      }
 
-/* footer */
-footer { border-top: 1px solid var(--line); padding: 40px 0 48px; font-size: 13.5px; color: var(--ink-2); }
-.foot-grid { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
-footer a:hover { color: var(--ink); }
-.foot-links { display: flex; gap: 22px; }
+      /* open platform */
+      .open-cta {
+        text-align: center;
+        margin-top: 34px;
+      }
+      .open-cta .sub {
+        margin-top: 10px;
+        font-size: 13px;
+        color: #9aa0b4;
+      }
 
-@media (max-width: 960px) {
-  .nav-links { display: none; }
-  .hero-grid { grid-template-columns: 1fr; }
-  .stage { height: 360px; margin-top: 10px; }
-  .grid-3 { grid-template-columns: 1fr 1fr; }
-  .dl { flex-direction: column; align-items: flex-start; }
-}
-@media (max-width: 620px) {
-  .grid-3, .grid-2 { grid-template-columns: 1fr; }
-  .hero { padding-top: 56px; }
-  .hero-stats { flex-wrap: wrap; gap: 22px; }
-  .stage { height: 470px; }
-  .panel-weather { display: none; }
-  .panel-main { right: 0; width: 300px; }
-  .panel-qa { width: 250px; bottom: 0; }
-  .nav-cta .btn-ghost { display: none; }
-  .nav .btn-primary { padding: 8px 16px; font-size: 14px; }
-  .nav-inner { gap: 12px; justify-content: space-between; }
-  .wrap { padding: 0 18px; }
-}
-</style>
-</head>
-<body>
+      /* footer */
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 40px 0 48px;
+        font-size: 13.5px;
+        color: var(--ink-2);
+      }
+      .foot-grid {
+        display: flex;
+        justify-content: space-between;
+        gap: 32px;
+        flex-wrap: wrap;
+      }
+      footer a:hover {
+        color: var(--ink);
+      }
+      .foot-links {
+        display: flex;
+        gap: 22px;
+      }
 
-<nav class="nav">
-  <div class="wrap nav-inner">
-    <a class="logo" href="#top">
-      <span class="logo-mark">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-.42-8.98 6 6 0 0 0-11.4 1.42A3.5 3.5 0 0 0 6.5 19z"/><circle cx="18" cy="5" r="2"/></svg>
-      </span>
-      气象智云
-    </a>
-    <div class="nav-links">
-      <a href="#features">产品能力</a>
-      <a href="#scenes">应用场景</a>
-      <a href="#open">开放平台</a>
-      <a href="#download">下载</a>
-    </div>
-    <div class="nav-cta">
-      <a class="btn btn-ghost" href="https://bot.6980.site/v1/desktop/auth/authorize?client_id=orca-desktop" title="桌面端登录入口">登录</a>
-      <a class="btn btn-primary" href="#download">免费下载</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
-  <div class="wrap hero-grid">
-    <div>
-      <span class="badge">AI × 气象业务 · 数字员工上岗</span>
-      <h1>气象智云<br><span class="grad">随叫随到的数字同事</span></h1>
-      <p class="lead">「气象智云」是面向气象业务的数字员工平台：给数字员工派个任务，播报视频、业务问答、图文报告即刻交付，成果一键云端分享。</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#download">免费下载桌面端</a>
-        <a class="btn btn-ghost" href="#features">了解产品能力</a>
-      </div>
-      <div class="hero-note">支持 Windows / macOS · 注册登录即可创建数字员工</div>
-      <div class="hero-stats">
-        <div><b>7×24</b><span>数字员工在线</span></div>
-        <div><b>分钟级</b><span>任务交付</span></div>
-        <div><b>多岗位</b><span>按业务配置</span></div>
-      </div>
-    </div>
-    <div class="stage" aria-hidden="true">
-      <div class="panel panel-main">
-        <div class="ws-head"><span class="ws-dot"></span><span class="ws-dot"></span><span class="ws-dot"></span><span class="ws-title">数字员工 · 今日任务</span></div>
-        <div class="ws-task"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#12b76a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#c7ecd9"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg><span><b>早间天气播报</b> 已完成</span></div>
-        <div class="ws-task"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#12b76a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#c7ecd9"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg><span><b>行业专报初稿</b> 已交付</span></div>
-        <div class="ws-task task-run"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4d6bfe" stroke-width="2"><path d="M12 3a9 9 0 1 1-9 9" stroke-linecap="round"/></svg><span><b>预警播报</b></span><span class="bar"><i></i></span></div>
-        <div class="ws-task"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9aa0b4" stroke-width="2"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.5 3.5"/></svg><span>服务窗口值守中</span></div>
-        <div class="ws-preview">
-          <svg class="holo" style="left:14px;top:12px" width="34" height="34" viewBox="0 0 24 24" fill="#ffb648" opacity=".9"><circle cx="12" cy="12" r="5"/><g stroke="#ffb648" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
-          <svg class="holo" style="right:12px;top:26px" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9c6bff" stroke-width="1.4"><circle cx="12" cy="12" r="9" opacity=".5"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18" opacity=".7"/></svg>
-          <svg style="position:absolute;left:50%;bottom:34px;transform:translateX(-50%)" width="150" height="112" viewBox="0 0 150 112" fill="none">
-            <defs>
-              <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f7bff"/><stop offset="1" stop-color="#3d55d9"/></linearGradient>
-              <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3cf"/><stop offset="1" stop-color="#f6cdb2"/></linearGradient>
-            </defs>
-            <ellipse cx="75" cy="114" rx="62" ry="14" fill="#c7d2ff" opacity=".45"/>
-            <path d="M36 112c0-32 17-50 39-50s39 18 39 50z" fill="url(#suit)"/>
-            <path d="M67 62l8 12 8-12-8-8z" fill="#fff" opacity=".92"/>
-            <circle cx="75" cy="40" r="23" fill="url(#skin)"/>
-            <path d="M52 37c0-15 10-23 23-23s23 8 23 23c0 4-1 6-2.5 6 .8-11-6-18-20.5-18s-21.3 7-20.5 18c-1.5 0-2.5-2-2.5-6z" fill="#3a2f55"/>
-            <circle cx="67" cy="41" r="2.2" fill="#3a2f55"/><circle cx="83" cy="41" r="2.2" fill="#3a2f55"/>
-            <path d="M69 51q6 5 12 0" stroke="#d99b78" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          </svg>
-          <div class="play-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5l10 6.5-10 6.5z"/></svg></div>
-          <div class="preview-bar"><div class="track"><i></i></div></div>
+      @media (max-width: 960px) {
+        .nav-links {
+          display: none;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .grid-3 {
+          grid-template-columns: 1fr 1fr;
+        }
+        .dl {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .float-chip {
+          left: 8px;
+        }
+      }
+      @media (max-width: 620px) {
+        .grid-3,
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding-top: 56px;
+        }
+        .hero-stats {
+          flex-wrap: wrap;
+          gap: 22px;
+        }
+        .nav-cta .btn-ghost {
+          display: none;
+        }
+        .nav .btn-primary {
+          padding: 8px 16px;
+          font-size: 14px;
+        }
+        .nav-inner {
+          gap: 12px;
+          justify-content: space-between;
+        }
+        .wrap {
+          padding: 0 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="wrap nav-inner">
+        <a class="logo" href="#top">
+          <span class="logo-mark">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M17.5 19a4.5 4.5 0 1 0-.42-8.98 6 6 0 0 0-11.4 1.42A3.5 3.5 0 0 0 6.5 19z" />
+              <circle cx="18" cy="5" r="2" />
+            </svg>
+          </span>
+          气象智云
+        </a>
+        <div class="nav-links">
+          <a href="#roles">数字员工</a>
+          <a href="#features">产品能力</a>
+          <a href="#open">开放平台</a>
+          <a href="#download">下载</a>
+        </div>
+        <div class="nav-cta">
+          <a
+            class="btn btn-ghost"
+            href="https://bot.6980.site/v1/desktop/auth/authorize?client_id=orca-desktop"
+            title="桌面端登录入口"
+            >登录</a
+          >
+          <a class="btn btn-primary" href="#download">免费下载</a>
         </div>
       </div>
-      <div class="panel panel-weather">
-        <div class="pw-row">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4d6bfe" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-.42-8.98 6 6 0 0 0-11.4 1.42A3.5 3.5 0 0 0 6.5 19z"/><path d="M8 21l1-2M12 22l1-2M16 21l1-2"/></svg>
-          <div><b>26°C</b><span style="font-size:11.5px;color:#5b6172"> 多云转小雨</span></div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="wrap hero-grid">
+        <div>
+          <span class="badge">AI × 气象业务 · 数字员工上岗</span>
+          <h1>气象智云<br /><span class="grad">随叫随到的数字同事</span></h1>
+          <p class="lead">
+            「气象智云」按气象台与服务中心的真实岗位配置数字员工：会商分析、预报产品、预警台账、发布文案定时自动产出，成果一键云端分享。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#download">免费下载桌面端</a>
+            <a class="btn btn-ghost" href="#roles">了解数字员工</a>
+          </div>
+          <div class="hero-note">支持 Windows / macOS · 注册登录即可创建数字员工</div>
+          <div class="hero-stats">
+            <div><b>7×24</b><span>数字员工在线</span></div>
+            <div><b>10 个岗位</b><span>开箱即用</span></div>
+            <div><b>分钟级</b><span>任务交付</span></div>
+          </div>
         </div>
-        <div class="pw-meta">能见度 12km · 湿度 63%<br>东南风 3 级 · 紫外线 中等</div>
-        <div class="pw-bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:78%"></i><i style="height:58%"></i><i style="height:88%"></i><i style="height:66%"></i></div>
+        <div class="hero-shot">
+          <div class="app-frame">
+            <div class="app-bar">
+              <span class="app-dot"></span><span class="app-dot"></span><span class="app-dot"></span
+              ><span class="app-title">气象智云 · 数字员工值守中</span>
+            </div>
+            <img
+              src="assets/app-hero.png"
+              alt="气象智云桌面端：首席预报员数字员工的会商前分析会话"
+            />
+          </div>
+          <div class="float-chip">
+            <span class="dot"></span>
+            <span>预警信息发送<small>大风橙色预警 · 五渠道文案已备妥</small></span>
+          </div>
+        </div>
       </div>
-      <div class="panel panel-qa">
-        <div class="q">问：今日河北中南部适合开展人工增雨作业吗？</div>
-        <div class="a">答：符合条件，<em>建议 14–18 时</em>在邢台至邯郸一带实施。</div>
-      </div>
-    </div>
-  </div>
-</header>
+    </header>
 
-<section id="features" class="alt">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">PRODUCT</div>
-      <h2>一个平台，配齐气象业务的数字员工</h2>
-      <p>播报、问答、报告、值守——按岗位配置数字员工，AI 成为气象业务团队的正式成员。</p>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></div>
-        <h3>播报成片</h3>
-        <p>「播报员」数字员工根据实况与预报自动成稿并生成口播视频，风格统一、口径可控，分钟级交付。</p>
-      </div>
-      <div class="card violet">
-        <div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 0-3.1 6.3L21 19l-.8-3.4A7.9 7.9 0 0 0 21 12z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg></div>
-        <h3>智能问答值守</h3>
-        <p>「客服」数字员工驻守问答窗口，基于气象知识库与实时数据即问即答，答案可溯源、口径统一。</p>
-      </div>
-      <div class="card teal">
-        <div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 16.5h4"/></svg></div>
-        <h3>报告一键成稿</h3>
-        <p>「分析师」数字员工撰写天气过程总结、行业专报；编辑润色后一键生成网页报告，链接直达业务方。</p>
-      </div>
-      <div class="card amber">
-        <div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16v-5M11 16V8M16 16v-8"/><circle cx="18" cy="6" r="2"/></svg></div>
-        <h3>数据可视化</h3>
-        <p>降水、气温、雷达回波等要素动态呈现；播报与报告中自动嵌入图表，让数据开口说话。</p>
-      </div>
-      <div class="card">
-        <div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="16" r="2.5"/><path d="M7.8 8.6L10.5 14M16.2 8.6L13.5 14"/></svg></div>
-        <h3>数字员工团队</h3>
-        <p>多个数字员工按岗位协作：资料收集、成稿、审核、播报流水线作业，复杂任务自动拆解推进。</p>
-      </div>
-      <div class="card violet">
-        <div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="13" height="9" rx="2"/><rect x="14" y="11" width="8" height="9" rx="2"/><path d="M6 20h5"/></svg></div>
-        <h3>多端协同</h3>
-        <p>Windows / macOS 桌面端随时管理你的数字员工；支持本地与远程主机协同，接入现有业务流程。</p>
-      </div>
-    </div>
-  </div>
-</section>
+    <section id="roles">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">DIGITAL WORKERS</div>
+          <h2>十个岗位，开箱即用</h2>
+          <p>
+            按气象台与服务中心的真实业务分工配置数字员工，选定岗位即到岗，按业务节奏自动值守；也随时自定义专属岗位。
+          </p>
+        </div>
 
-<section id="scenes">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">SCENARIOS</div>
-      <h2>数字员工，即刻上岗</h2>
-      <p>给每个业务触点配一名对口的数字员工，从公众服务到行业支撑全面覆盖。</p>
-    </div>
-    <div class="grid-2">
-      <div class="scene"><span class="scene-num">01</span><div><b>播报员 · 天气预报播报</b><p>每日定时自动产出播报视频，节假日极端天气加更不费力，风格统一、口径可控。</p></div></div>
-      <div class="scene"><span class="scene-num">02</span><div><b>通讯员 · 应急预警发布</b><p>预警信息分钟级转译为播报与图文，多渠道分发，让预警跑在灾害前面。</p></div></div>
-      <div class="scene"><span class="scene-num">03</span><div><b>客服 · 政务服务窗口</b><p>气象问答进驻服务大厅与热线，口径统一、全年无休，显著减轻咨询压力。</p></div></div>
-      <div class="scene"><span class="scene-num">04</span><div><b>分析师 · 行业气象服务</b><p>面向农业、交通、能源等行业定制专报与风险提示，服务产品批量产出。</p></div></div>
-    </div>
-  </div>
-</section>
+        <div class="group-label">气象台 <small>预报与预警业务岗</small></div>
+        <div class="grid-3">
+          <div class="card role-card">
+            <h3>首席预报员</h3>
+            <p>把关当天的天气结论：上午分析、8 时会商和晚间订正，昼夜结论一致。</p>
+            <div class="role-chips">
+              <span class="chip">7:30 会商前分析</span><span class="chip">16:00 午后复盘</span
+              ><span class="chip">21:00 夜间守望</span>
+            </div>
+          </div>
+          <div class="card role-card">
+            <h3>短期预报主班</h3>
+            <p>把上午会商做成当天的预报产品，滚动订正保持最新。</p>
+            <div class="role-chips">
+              <span class="chip">10:30 预报产品</span><span class="chip">16:30 傍晚订正</span>
+            </div>
+          </div>
+          <div class="card role-card">
+            <h3>短临预报</h3>
+            <p>每小时盯雷达和自动站，强天气苗头第一时间报告。</p>
+            <div class="role-chips"><span class="chip">逐小时 6:00–23:00</span></div>
+          </div>
+          <div class="card role-card">
+            <h3>延伸期展望</h3>
+            <p>看向一周之后：未来两周过程展望，附置信度，每周更新。</p>
+            <div class="role-chips"><span class="chip">周一 8:00</span></div>
+          </div>
+          <div class="card role-card">
+            <h3>决策服务</h3>
+            <p>为政府读者写每日专报：昨天实况、今天风险、建议措施。</p>
+            <div class="role-chips">
+              <span class="chip">工作日 9:00</span><span class="chip">周五过程复盘</span>
+            </div>
+          </div>
+          <div class="card role-card">
+            <h3>预警值守</h3>
+            <p>跟踪每条预警从起草、发布到解除，追办叫应回执。</p>
+            <div class="role-chips">
+              <span class="chip">逐小时台账</span><span class="chip">22:00 日结</span>
+            </div>
+          </div>
+        </div>
 
-<section id="open" class="alt">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">OPEN PLATFORM</div>
-      <h2>开放平台：智云的能力生态</h2>
-      <p>开发者在开放平台发布技能与连接器，每一台智云桌面端即装即用；安全扫描全程把关，能力生长在生态上。</p>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div>
-        <h3>技能市场</h3>
-        <p>为数字员工装上新能力。开发者上传技能，通过安全扫描后发布上线；桌面端技能市场一键安装，开箱即用。</p>
-      </div>
-      <div class="card violet">
-        <div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/><path d="M7 7h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5z"/><path d="M12 16v3M9 21h6"/></svg></div>
-        <h3>连接器</h3>
-        <p>把气象业务系统与数据源接进数字员工的工作流：授权即接入、随时可启停，让数字员工直接读懂业务数据。</p>
-      </div>
-      <div class="card teal">
-        <div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></div>
-        <h3>开发者控制台</h3>
-        <p>官网账号即开发者身份：上传、扫描、发布封装成一键操作；技能归属保护与版本管理，改了就发、发了就能用。</p>
-      </div>
-    </div>
-    <div class="open-cta">
-      <a class="btn btn-primary" href="/open">前往开放平台</a>
-      <div class="sub">使用官网账号登录开发者控制台，即可发布你的第一个技能</div>
-    </div>
-  </div>
-</section>
+        <div class="group-label">服务中心 <small>公众与行业服务岗</small></div>
+        <div class="grid-2">
+          <div class="card role-card">
+            <h3>预警信息发送</h3>
+            <p>
+              把每条新预警做成五渠道可发送文案——决策短信、媒体邮件、运营商短信、电话叫应、社交媒体，晚间汇总发送台账。
+            </p>
+            <div class="role-chips">
+              <span class="chip">预警即响应</span><span class="chip">21:00 发送台账</span>
+            </div>
+          </div>
+          <div class="card role-card">
+            <h3>影视与融媒体</h3>
+            <p>根据当天预报产品拟电视脚本和社交文案，口径统一、语气可控。</p>
+            <div class="role-chips">
+              <span class="chip">7:00 早间文案</span><span class="chip">16:30 电视脚本</span>
+            </div>
+          </div>
+          <div class="card role-card">
+            <h3>专业气象服务</h3>
+            <p>把一周天气写成行业专报：电力、交通、农业等，一行业一建议。</p>
+            <div class="role-chips"><span class="chip">周一 10:00</span></div>
+          </div>
+          <div class="card role-card">
+            <h3>科普宣传</h3>
+            <p>每周拟一篇科普，跟着季节和天气日历走，附配图提示。</p>
+            <div class="role-chips"><span class="chip">周三 9:00</span></div>
+          </div>
+        </div>
 
-<section id="download">
-  <div class="wrap">
-    <div class="dl">
-      <div>
-        <h2>下载气象智云桌面端，组建你的数字员工团队</h2>
-        <p>安装后使用邮箱注册 / 登录，即可创建第一批数字员工：派任务、盯进度、收成果。</p>
-        <p style="margin-top:10px;font-size:13px">系统要求：Windows 10+ / macOS 12+ · 登录账号免费创建</p>
+        <div class="shot-block" style="text-align: center">
+          <span class="chip" style="font-size: 13px; padding: 8px 18px"
+            >岗位开箱即用 · 定时任务随岗自动生效 · 亦可自定义专属岗位</span
+          >
+        </div>
       </div>
-      <div class="dl-btns">
-        <a class="dl-btn" href="#" title="安装包整理中">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-.7v6.7H3zM3 12.5h7.5v6.7L3 18.5zM11.5 4.7L21 4v7.5h-9.5zM11.5 12.5H21V20l-9.5-.8z"/></svg>
-          <span>Windows 下载<small>Windows 10 及以上 · 64 位</small></span>
-        </a>
-        <a class="dl-btn" href="#" title="安装包整理中">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.7 12.9c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9C6.8 7.4 5.2 8.3 4.4 9.8c-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.8zM14.4 5.6c.7-.8 1.1-1.9 1-3.1-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
-          <span>macOS 下载<small>macOS 12 及以上 · Apple Silicon / Intel</small></span>
-        </a>
-        <div class="dl-soon">安装包发布前可联系管理员获取体验版本</div>
+    </section>
+
+    <section id="features" class="alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">PRODUCT</div>
+          <h2>数字员工背后的产品能力</h2>
+          <p>定时调度、预警流程、取数成图、报告分享——把气象业务流程交给数字员工跑起来。</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-tile">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3.5 2" />
+              </svg>
+            </div>
+            <h3>定时值守</h3>
+            <p>
+              数字员工按业务节奏自动到岗：会商前分析、滚动订正、逐小时监视、夜间台账收尾，全程无需盯守。
+            </p>
+          </div>
+          <div class="card amber">
+            <div class="icon-tile">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3l9 16H3z" />
+                <path d="M12 10v4M12 16.5v.5" />
+              </svg>
+            </div>
+            <h3>预警全流程</h3>
+            <p>
+              预警起草、发布、到期核查、叫应回执一台账管理；重大预警自动备妥审批单与五渠道发送文案。
+            </p>
+          </div>
+          <div class="card teal">
+            <div class="icon-tile">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 20h18M6 16v-5M11 16V8M16 16v-8" />
+                <circle cx="18" cy="6" r="2" />
+              </svg>
+            </div>
+            <h3>气象取数成图</h3>
+            <p>接入资料源后，逐小时实况、集合预报、延伸期趋势一键成图，图表自动嵌入会话与报告。</p>
+          </div>
+          <div class="card violet">
+            <div class="icon-tile">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                <path d="M14 3v5h5M9 13h6M9 16.5h4" />
+              </svg>
+            </div>
+            <h3>报告成稿与分享</h3>
+            <p>
+              决策专报、行业专报、电视脚本随写随编，Word
+              随开随改；一键生成网页报告，链接直达业务方。
+            </p>
+          </div>
+          <div class="card violet">
+            <div class="icon-tile">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 12a8 8 0 1 0-3.1 6.3L21 19l-.8-3.4A7.9 7.9 0 0 0 21 12z" />
+                <path d="M8.5 11h7M8.5 14h4.5" />
+              </svg>
+            </div>
+            <h3>业务问答</h3>
+            <p>
+              基于接入的资料源与技能即问即答，答案可溯源；复杂任务自动拆解，多岗位数字员工协作推进。
+            </p>
+          </div>
+          <div class="card">
+            <div class="icon-tile">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2.5" y="4" width="13" height="9" rx="2" />
+                <rect x="14" y="11" width="8" height="9" rx="2" />
+                <path d="M6 20h5" />
+              </svg>
+            </div>
+            <h3>多端协同</h3>
+            <p>
+              Windows / macOS 桌面端与手机端随时派任务、盯进度、收成果；支持本地与远程主机协同。
+            </p>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<footer>
-  <div class="wrap foot-grid">
-    <div>
-      <b style="color:var(--ink)">气象智云</b>
-      <div style="margin-top:6px">服务气象业务的 AI 数字员工平台</div>
-      <div style="margin-top:10px;color:#9aa0b4">© 2026 气象智云 · 冀云气象</div>
-    </div>
-    <div class="foot-links">
-      <a href="#features">产品能力</a>
-      <a href="#scenes">应用场景</a>
-      <a href="#download">下载</a>
-      <a href="https://bot.6980.site/v1/desktop/auth/authorize?client_id=orca-desktop">登录</a>
-    </div>
-  </div>
-</footer>
+    <section id="output">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">SHOWCASE</div>
+          <h2>数字员工的真实交付</h2>
+          <p>以下产品由数字员工按业务流程自动产出（演练环境样本，不代表真实事件）。</p>
+        </div>
+        <div class="grid-3">
+          <div class="card shot-card">
+            <div class="thumb"><img src="assets/chart-hourly.png" alt="逐小时要素图" /></div>
+            <b>逐小时要素图</b>
+            <span>首席预报员 · 会商前分析配图</span>
+          </div>
+          <div class="card shot-card">
+            <div class="thumb"><img src="assets/chart-ensemble.png" alt="集合预报散布图" /></div>
+            <b>集合预报散布图</b>
+            <span>延伸期展望 · 过程不确定性研判</span>
+          </div>
+          <div class="card shot-card">
+            <div class="thumb"><img src="assets/chart-trend.png" alt="未来16天趋势图" /></div>
+            <b>未来 16 天趋势图</b>
+            <span>延伸期展望 · 每周更新配图</span>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top: 22px">
+          <div class="card doc-card">
+            <div class="doc-head">
+              <b>石家庄市气象决策晨报</b><span class="doc-badge">演练样本</span>
+            </div>
+            <div class="doc-body">
+              <b>昨日回顾</b>：全市晴、无降水，市区 -2.9～6.6℃，空气干燥；井陉午后阵风一度 15
+              m/s。<br />
+              <b>今日风险</b>：① 干燥火险偏高——建议林业、应急部门加强林区火源管控；②
+              夜间低温——明晨市区低至 -6℃ 左右，建议提示供暖保障与供水设施防冻。<br />
+              <b>预警值守</b
+              >：大风橙色预警临近到期，实测阵风远低于解除标准，建议按流程解除；一处叫应回执未确认，跟踪闭环。
+            </div>
+            <div class="doc-foot">决策服务 · 工作日 9:00 自动产出，随预警滚动更新</div>
+          </div>
+          <div class="card doc-card">
+            <div class="doc-head">
+              <b>预警发送台账与五渠道文案</b><span class="doc-badge">演练样本</span>
+            </div>
+            <div class="doc-body">
+              <b>大风橙色（重大）</b>：公开发布前审批单与渠道路条已备妥，五渠道文案即取即发——①
+              决策短信 ② 媒体邮件 ③ 运营商短信 ④ 电话叫应话术 ⑤ 社交媒体（签批后 30 分钟内）。<br />
+              <b>暴雨黄色（已过期）</b>：不出发布文案，登记归档；叫应已回执闭环。<br />
+              <b>日结台账</b>：今日发出、待签批、未回执逐项在账，待办追办清单同步列出。
+            </div>
+            <div class="doc-foot">预警信息发送 · 预警触发即响应，21:00 汇总发送台账</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-</body>
+    <section id="open" class="alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">OPEN PLATFORM</div>
+          <h2>开放平台：智云的能力生态</h2>
+          <p>
+            开发者在开放平台发布技能与连接器，每一台智云桌面端即装即用；安全扫描全程把关，能力生长在生态上。
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-tile">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" />
+                <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+              </svg>
+            </div>
+            <h3>技能市场</h3>
+            <p>
+              为数字员工装上新能力。开发者上传技能，通过安全扫描后发布上线；桌面端技能市场一键安装，开箱即用。
+            </p>
+          </div>
+          <div class="card violet">
+            <div class="icon-tile">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
+                <path d="M7 7h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5z" />
+                <path d="M12 16v3M9 21h6" />
+              </svg>
+            </div>
+            <h3>连接器</h3>
+            <p>
+              把气象业务系统与数据源接进数字员工的工作流：授权即接入、随时可启停，让数字员工直接读懂业务数据。
+            </p>
+          </div>
+          <div class="card teal">
+            <div class="icon-tile">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 5h16v14H4z" />
+                <path d="M7 9l3 3-3 3M12 15h5" />
+              </svg>
+            </div>
+            <h3>开发者控制台</h3>
+            <p>
+              官网账号即开发者身份：上传、扫描、发布封装成一键操作；技能归属保护与版本管理，改了就发、发了就能用。
+            </p>
+          </div>
+        </div>
+        <div class="open-cta">
+          <a class="btn btn-primary" href="/open">前往开放平台</a>
+          <div class="sub">使用官网账号登录开发者控制台，即可发布你的第一个技能</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <div class="dl">
+          <div>
+            <h2>下载气象智云桌面端，组建你的数字员工团队</h2>
+            <p>安装后使用邮箱注册 / 登录，即可创建第一批数字员工：派任务、盯进度、收成果。</p>
+            <p style="margin-top: 10px; font-size: 13px">
+              系统要求：Windows 10+ / macOS 12+ · 登录账号免费创建
+            </p>
+          </div>
+          <div class="dl-btns">
+            <a class="dl-btn" href="/downloads/orca-windows-setup.exe">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M3 5.5l7.5-.7v6.7H3zM3 12.5h7.5v6.7L3 18.5zM11.5 4.7L21 4v7.5h-9.5zM11.5 12.5H21V20l-9.5-.8z"
+                />
+              </svg>
+              <span>Windows 下载<small>v1.4.214 · Windows 10 及以上 · 64 位</small></span>
+            </a>
+            <a class="dl-btn" href="#" title="安装包整理中">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M16.7 12.9c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9C6.8 7.4 5.2 8.3 4.4 9.8c-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.8zM14.4 5.6c.7-.8 1.1-1.9 1-3.1-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"
+                />
+              </svg>
+              <span>macOS 下载<small>macOS 12 及以上 · Apple Silicon / Intel</small></span>
+            </a>
+            <div class="dl-soon">安装后登录账号即可创建数字员工，接口默认连接本站服务</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap foot-grid">
+        <div>
+          <b style="color: var(--ink)">气象智云</b>
+          <div style="margin-top: 6px">服务气象业务的 AI 数字员工平台</div>
+          <div style="margin-top: 10px; color: #9aa0b4">© 2026 气象智云 · 冀云气象</div>
+        </div>
+        <div class="foot-links">
+          <a href="#roles">数字员工</a>
+          <a href="#features">产品能力</a>
+          <a href="#open">开放平台</a>
+          <a href="#download">下载</a>
+          <a href="https://bot.6980.site/v1/desktop/auth/authorize?client_id=orca-desktop">登录</a>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

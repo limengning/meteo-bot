@@ -20,9 +20,9 @@ function userMessage(
 describe('nativeChatSentPrompts', () => {
   it('recalls what the owner wrote, not the turns Orca wrote', () => {
     const messages = [
-      userMessage('1', 'Orca: you were just created.', { orcaNotice: 'bot-created' }),
+      userMessage('1', 'AICloud: you were just created.', { orcaNotice: 'bot-created' }),
       userMessage('2', 'Card answered.', { orcaNotice: 'card-answer' }),
-      userMessage('3', 'Orca: take over this workspace.', {
+      userMessage('3', 'AICloud: take over this workspace.', {
         orcaNotice: 'took-over',
         tookOver: { workspace: 'parser' }
       }),

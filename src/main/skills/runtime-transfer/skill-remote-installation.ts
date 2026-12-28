@@ -1,16 +1,13 @@
 import type { RuntimeCapability } from '../../../shared/remote-runtime/protocol/protocol-version'
 import type { RuntimeRpcResponse } from '../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
-import {
-  SkillBundleInstallProgressSchema,
-  SkillBundleInstallResultSchema,
-  type SkillBundleInstallProgress,
-  type SkillBundleInstallRequest,
-  type SkillBundleInstallResult
+import type {
+  SkillBundleInstallProgress,
+  SkillBundleInstallRequest,
+  SkillBundleInstallResult
 } from '../../../shared/skills/installation/skill-bundle-install-contract'
-import {
-  SkillInstallResultSchema,
-  type SkillInstallRequest,
-  type SkillInstallResult
+import type {
+  SkillInstallRequest,
+  SkillInstallResult
 } from '../../../shared/skills/installation/skill-install-contract'
 import {
   SKILL_BUNDLE_INSTALL_CAPABILITY,
@@ -75,6 +72,8 @@ async function readBundleInstallProgress(
   if (response.ok !== true || response.result === null) {
     return null
   }
+  const { SkillBundleInstallProgressSchema } =
+    await import('../../../shared/skills/installation/skill-bundle-install-contract')
   const parsed = SkillBundleInstallProgressSchema.safeParse(response.result)
   return parsed.success ? parsed.data : null
 }
@@ -141,6 +140,8 @@ export async function installSkillOnRemoteRuntime(input: {
     if (direct.ok !== true) {
       throw remoteFailure(direct)
     }
+    const { SkillInstallResultSchema } =
+      await import('../../../shared/skills/installation/skill-install-contract')
     return SkillInstallResultSchema.parse(direct.result)
   }
   if (!input.capabilities.includes(SKILL_UPLOAD_CAPABILITY)) {
@@ -177,6 +178,8 @@ export async function installSkillOnRemoteRuntime(input: {
         if (staged.ok !== true) {
           throw remoteFailure(staged)
         }
+        const { SkillInstallResultSchema } =
+          await import('../../../shared/skills/installation/skill-install-contract')
         return SkillInstallResultSchema.parse(staged.result)
       } finally {
         await transfer.cleanup().catch(() => undefined)
@@ -230,6 +233,8 @@ export async function installSkillBundleOnRemoteRuntime(input: {
       if (direct.ok !== true) {
         throw remoteFailure(direct)
       }
+      const { SkillBundleInstallResultSchema } =
+        await import('../../../shared/skills/installation/skill-bundle-install-contract')
       return SkillBundleInstallResultSchema.parse(direct.result)
     }
     if (!input.capabilities.includes(SKILL_UPLOAD_CAPABILITY)) {
@@ -265,6 +270,8 @@ export async function installSkillBundleOnRemoteRuntime(input: {
           if (staged.ok !== true) {
             throw remoteFailure(staged)
           }
+          const { SkillBundleInstallResultSchema } =
+            await import('../../../shared/skills/installation/skill-bundle-install-contract')
           return SkillBundleInstallResultSchema.parse(staged.result)
         } finally {
           await transfer.cleanup().catch(() => undefined)

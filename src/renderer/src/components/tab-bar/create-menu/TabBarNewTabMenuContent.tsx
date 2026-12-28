@@ -22,6 +22,7 @@ import type { Bot } from '../../../../../shared/bot-types'
 import type { BotGroup } from '../../../../../shared/bots/groups/bot-group'
 import { BotGroupNewThreadMenuItems } from '../../bots/groups/BotGroupNewThreadMenuItems'
 import { advanceAgentSessionsTourPastNewTab } from '@/components/contextual-tours/agent-sessions-tour-new-tab'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../shared/agent-launch/agent-selection-visibility'
 import { floatingTerminalCreateActions } from '@/components/floating-terminal/workspace/use-floating-terminal-create-actions'
 import { isFloatingWorkspaceId } from '../../../../../shared/workspace/identity/floating-workspace-worktree'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
@@ -204,7 +205,11 @@ const TabBarNewTabMenuBody = React.memo(function TabBarNewTabMenuBody({
       {showStaticCreateMenuItems ? (
         <TabBarStaticCreateMenu
           props={staticCreateMenuActions}
+          worktreeId={worktreeId}
           groupId={resolvedGroupId}
+          showNewChat={
+            !terminalOnly && bot === null && botGroup === null && newTabMenuSurface === 'tab-bar'
+          }
           terminalOnly={terminalOnly}
           managedBrowserCreationEnabled={managedBrowserCreationEnabled}
           windowsShellEntries={windowsShellEntries}
@@ -287,7 +292,7 @@ export function TabBarNewTabMenuContent({
         worktreeId={props.worktreeId}
         resolvedGroupId={runtime.resolvedGroupId}
         terminalOnly={props.terminalOnly ?? false}
-        showAgentLaunchItems={props.showAgentLaunchItems ?? true}
+        showAgentLaunchItems={(props.showAgentLaunchItems ?? true) && AGENT_SELECTION_UI_VISIBLE}
         excludedTabId={activeClientHostedBrowserRowId === null ? activeUnifiedTabId : null}
         newTabMenuOpen={createMenu.newTabMenuOpen}
         setNewTabMenuOpen={createMenu.setNewTabMenuOpen}

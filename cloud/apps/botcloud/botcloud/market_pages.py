@@ -317,7 +317,7 @@ def open_connector_detail(name: str):
   <div class="desc">{esc(detail.get('description'))}</div>
   <div class="hint" style="margin-top:10px;">状态：{esc(detail.get('status') or '-')} · owner: {esc(detail.get('owner') or '-')}</div>
   <div class="install">
-    <div class="hint" style="color:#cbd5e1;">在 Orca 桌面端「设置 → 连接器」中以 MCP 方式添加此服务；后续版本将支持一键安装。</div>
+    <div class="hint" style="color:#cbd5e1;">在气象智云桌面端「设置 → 连接器」中以 MCP 方式添加此服务；后续版本将支持一键安装。</div>
   </div>
 </div>
 <h2 class="section" style="margin-top:18px;">版本</h2>
@@ -363,7 +363,7 @@ def open_detail(name: str):
     if latest_version and has_package:
         proxy_url = market.download_url(name)
         install_inner = f"""
-<a class="btn" href="orca://market/install/{esc(name)}">在 Orca 中安装</a>
+<a class="btn" href="orca://market/install/{esc(name)}">在气象智云中安装</a>
 <div class="hint" style="color:#cbd5e1;margin-top:10px;">或 <a style="color:#7dd3fc" href="/v1/market/skills/{esc(name)}/download">直接下载 zip</a></div>
 <div class="hint">也可以直接下载：<a style="color:#7dd3fc" href="/v1/market/skills/{esc(name)}/download">{esc(name)}.zip</a></div>"""
     rows = "".join(

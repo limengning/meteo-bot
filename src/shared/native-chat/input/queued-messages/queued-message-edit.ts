@@ -34,7 +34,7 @@ export type QueuedMessageEditResult =
   | { ok: true; body: AgentJournalMessageItem }
   | { ok: false; reason: 'not-editable' | 'empty' | 'too-large' | 'too-many-blocks' }
 
-export const ORCA_SENDER = 'Orca'
+export const ORCA_SENDER = 'AICloud'
 export const ORCA_SENDS: ReadonlySet<unknown> = new Set([
   'bot-created',
   'card-answer',

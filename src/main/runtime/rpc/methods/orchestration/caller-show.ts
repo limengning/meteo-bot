@@ -83,7 +83,7 @@ function closedWorkerHandle(
 
 function sessionParty(sessionId: string, db: OrchestrationDb): OrchestrationSessionParty {
   if (!isOrcaSessionId(sessionId)) {
-    throw new OrchestrationError(CODES.unknown, `${sessionId} is not an Orca session ID.`, {
+    throw new OrchestrationError(CODES.unknown, `${sessionId} is not an AICloud session ID.`, {
       effectsApplied: false
     })
   }

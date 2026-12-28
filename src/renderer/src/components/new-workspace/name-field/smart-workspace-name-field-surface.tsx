@@ -79,7 +79,7 @@ function SmartWorkspaceSourcePopover({
           <div role="alert" className="flex items-center justify-between gap-2 px-3 py-2 text-xs">
             {t(
               'auto.components.error.boundaries.RecoverableRenderErrorBoundary.ab855c11f4',
-              'This part of Orca hit an error.'
+              'This part of AICloud hit an error.'
             )}
             <Button
               ref={resultsRetryRef}

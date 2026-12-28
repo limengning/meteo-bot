@@ -163,7 +163,7 @@ export function MobileNativeChatConnectorOfferRow({
       <MobileNativeChatNotificationRow
         leading={mark}
         title={named}
-        warning={t('bots.connectorOffer.paused', 'Paused until {{host}} signs in to Orca.', {
+        warning={t('bots.connectorOffer.paused', 'Paused until {{host}} signs in to AICloud.', {
           host: host?.hostLabel
         })}
         wraps
@@ -210,7 +210,7 @@ export function MobileNativeChatConnectorOfferRow({
   // Orca on the computer connects it where this phone has no page for it.
   const elsewhere = openSetup
     ? null
-    : t('chat.botCards.google.connect.inOrca', 'In Orca on your computer')
+    : t('chat.botCards.google.connect.inOrca', 'In AICloud on your computer')
   if (connected && addsAccess) {
     return (
       <MobileNativeChatCard

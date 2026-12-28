@@ -266,13 +266,6 @@
     "reason": "Actual Claude CLI tool-result line in the terminal still; preserve the illustrative output and line count."
   },
   {
-    "filePath": "src/renderer/src/components/emulator-pane/streaming/use-emulator-video-stream.ts",
-    "kind": "object-property:error",
-    "text": "This build does not support WebCodecs H.264 decoding.",
-    "dynamic": false,
-    "count": 1
-  },
-  {
     "filePath": "src/renderer/src/components/sidebar/workspace-card/identity/worktree-card-header-items.tsx",
     "kind": "jsx-attribute:label",
     "text": "sidebar",
@@ -468,20 +461,5 @@
     "dynamic": false,
     "count": 1,
     "reason": "Shape of a Telegram bot token, not prose."
-  },
-  {
-    "filePath": "src/renderer/src/components/task-page/linear/issue-workspace/LinearIssueLinkPopover.tsx",
-    "kind": "jsx-attribute:placeholder",
-    "text": "https://",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "src/renderer/src/components/emulator-pane/devices/emulator-open-url-form.tsx",
-    "kind": "jsx-attribute:placeholder",
-    "text": "myapp://path",
-    "dynamic": false,
-    "count": 1,
-    "reason": "Shape of a deep link, not prose."
   }
 ]

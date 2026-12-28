@@ -30,6 +30,7 @@ import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translat
 import { getTerminalQuickCommandAgentOptions } from './terminal-quick-command-agent-options'
 import type { TerminalQuickCommandDialogDraftMemory } from './terminal-quick-command-dialog-draft'
 import { TerminalQuickCommandAppendEnterSwitch } from './TerminalQuickCommandAppendEnterSwitch'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../shared/agent-launch/agent-selection-visibility'
 
 const QUICK_COMMAND_AGENT_OPTIONS = getTerminalQuickCommandAgentOptions()
 // Why: long pastes are the common way to hit the cap, so the count appears before Save disables.
@@ -75,7 +76,7 @@ function getBodyRefusalLabel(belowCurrentPromptCap: boolean, t: Translate = tran
   return belowCurrentPromptCap
     ? t(
         'auto.components.terminal.quick.commands.TerminalQuickCommandDialog.prompt_over_host_limit',
-        'Too long for this host. Update Orca on the host to save longer prompts.'
+        'Too long for this host. Update AICloud on the host to save longer prompts.'
       )
     : t(
         'auto.components.terminal.quick.commands.TerminalQuickCommandDialog.length_over_limit',
@@ -211,24 +212,28 @@ export function TerminalQuickCommandContentSection({
                 : '-translate-y-1 opacity-0 delay-0'
             )}
           >
-            <Label>
-              {t(
-                'auto.components.terminal.quick.commands.TerminalQuickCommandDialog.0adba8fa0c',
-                'Agent'
-              )}
-            </Label>
-            <AgentLaunchPicker
-              model={pickerModel}
-              entries={entries}
-              agent={selectedAgent}
-              emptyLabel={t(
-                'auto.components.terminal.quick.commands.TerminalQuickCommandDialog.346d409ab2',
-                'Choose agent'
-              )}
-              setupDisabled
-              disabled={disabled || !isAgentAction}
-              onPick={selectAgent}
-            />
+            {AGENT_SELECTION_UI_VISIBLE ? (
+              <>
+                <Label>
+                  {t(
+                    'auto.components.terminal.quick.commands.TerminalQuickCommandDialog.0adba8fa0c',
+                    'Agent'
+                  )}
+                </Label>
+                <AgentLaunchPicker
+                  model={pickerModel}
+                  entries={entries}
+                  agent={selectedAgent}
+                  emptyLabel={t(
+                    'auto.components.terminal.quick.commands.TerminalQuickCommandDialog.346d409ab2',
+                    'Choose agent'
+                  )}
+                  setupDisabled
+                  disabled={disabled || !isAgentAction}
+                  onPick={selectAgent}
+                />
+              </>
+            ) : null}
           </div>
         </div>
       </div>

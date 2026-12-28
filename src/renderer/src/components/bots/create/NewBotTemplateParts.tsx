@@ -1,16 +1,14 @@
 // New bot from a template: one row of chips, one per kind of part it comes with. A chip opens the parts
-// of that kind; skills switch off there. A host on an older Orca takes the instructions only, said in one line.
+// of that kind. A host on an older Orca takes the instructions only, said in one line.
 import { useState } from 'react'
-import { BookOpen, Clock, Plug, Zap } from 'lucide-react'
+import { Clock, Plug, Zap } from 'lucide-react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { Switch } from '@/components/ui/switch'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { BotAppBrandLogo, hasBotAppBrand } from '../apps/BotAppBrandLogo'
 import {
   BOT_CONNECTOR_NAMES,
-  type BotTemplate,
-  type BotTemplateSkill
+  type BotTemplate
 } from '../../../../../shared/bots/create/bot-templates'
 import type { BotPackageConnector } from '../../../../../shared/bots/sharing/bot-package'
 import { botTemplatePartWords } from '../../../../../shared/bots/create/bot-template-text'
@@ -105,17 +103,13 @@ function PartRow({
 export function NewBotTemplateParts({
   template,
   packages,
-  hostLabel,
-  kept,
-  onKeptChange
+  hostLabel
 }: {
   template: BotTemplate
   /** The picked computer applies template packages (`bots.templates.v2`). */
   packages: boolean
   /** Omitted when the Computer field already explains the block. */
   hostLabel?: string
-  kept: ReadonlySet<BotTemplateSkill>
-  onKeptChange: (skill: BotTemplateSkill, on: boolean) => void
 }): React.JSX.Element | null {
   const t = useTranslate()
   const [row, setRow] = useState<HTMLDivElement | null>(null)
@@ -125,7 +119,7 @@ export function NewBotTemplateParts({
     }
     const note = t(
       'bots.new.parts.olderHost',
-      '{{host}} needs an Orca update to add skills and schedules',
+      '{{host}} needs an AICloud update to add skills and schedules',
       { host: hostLabel }
     )
     return (
@@ -134,54 +128,15 @@ export function NewBotTemplateParts({
       </p>
     )
   }
-  const { skills, events, schedules, connectors } = template
+  const { events, schedules, connectors } = template
   const words = botTemplatePartWords(template, t)
-  if (!skills.length && !events.length && !schedules.length && !connectors.length) {
+  if (!events.length && !schedules.length && !connectors.length) {
     return null
   }
-  const keptCount = skills.filter((skill) => kept.has(skill)).length
   const firstApp = connectors[0]
   const boundary = row?.closest('[role="dialog"]') ?? null
   return (
     <div ref={setRow} className="flex flex-wrap gap-1.5">
-      {skills.length ? (
-        <PartsChip
-          boundary={boundary}
-          icon={<BookOpen />}
-          tone={keptCount < skills.length ? 'partial' : 'plain'}
-          label={
-            keptCount < skills.length
-              ? t('bots.new.parts.skillsKept', '{{kept}}/{{count}} skills', {
-                  kept: keptCount,
-                  count: skills.length,
-                  defaultValue_one: '{{kept}}/{{count}} skill'
-                })
-              : t('bots.new.parts.skills', '{{count}} skills', {
-                  count: skills.length,
-                  defaultValue_one: '{{count}} skill'
-                })
-          }
-        >
-          {words.skills.map(({ skill, name, line }) => (
-            <PartRow
-              key={skill}
-              // The folder name reads as code; a translated name reads as words.
-              mono={name === skill}
-              icon={<BookOpen />}
-              title={name}
-              line={line}
-              state={
-                <Switch
-                  size="compact"
-                  checked={kept.has(skill)}
-                  onCheckedChange={(on) => onKeptChange(skill, on)}
-                  aria-label={t('bots.templates.keepSkill', 'Add the {{skill}} skill', { skill })}
-                />
-              }
-            />
-          ))}
-        </PartsChip>
-      ) : null}
       {events.length ? (
         <PartsChip
           boundary={boundary}

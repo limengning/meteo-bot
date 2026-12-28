@@ -114,23 +114,23 @@ function savedStateText(
   return names
     ? translate(
         'wslMove.orchestrator.autoMovedNoticeBlockedNamed',
-        '{{count}} projects stayed on this computer because Orca can’t move some of their saved data yet: {{names}}. Move projects on the {{distro}} host in Settings says why.',
+        '{{count}} projects stayed on this computer because AICloud can’t move some of their saved data yet: {{names}}. Move projects on the {{distro}} host in Settings says why.',
         {
           count,
           names,
           distro,
           defaultValue_one:
-            '{{count}} project stayed on this computer because Orca can’t move some of its saved data yet: {{names}}. Move projects on the {{distro}} host in Settings says why.'
+            '{{count}} project stayed on this computer because AICloud can’t move some of its saved data yet: {{names}}. Move projects on the {{distro}} host in Settings says why.'
         }
       )
     : translate(
         'wslMove.orchestrator.autoMovedNoticeBlocked',
-        '{{count}} projects stayed on this computer because Orca can’t move some of their saved data yet. Move projects on the {{distro}} host in Settings says why.',
+        '{{count}} projects stayed on this computer because AICloud can’t move some of their saved data yet. Move projects on the {{distro}} host in Settings says why.',
         {
           count,
           distro,
           defaultValue_one:
-            '{{count}} project stayed on this computer because Orca can’t move some of its saved data yet. Move projects on the {{distro}} host in Settings says why.'
+            '{{count}} project stayed on this computer because AICloud can’t move some of its saved data yet. Move projects on the {{distro}} host in Settings says why.'
         }
       )
 }
@@ -188,7 +188,7 @@ function noticeText(
     return {
       title: translate(
         'wslMove.orchestrator.autoMovedNotice',
-        'Orca moved your {{distro}} projects to its WSL host while you were away.',
+        'AICloud moved your {{distro}} projects to its WSL host while you were away.',
         { distro }
       ),
       description: skipped ? `${moved} ${skipped}` : moved
@@ -212,7 +212,7 @@ function noticeText(
   return {
     title: translate(
       'wslMove.orchestrator.autoStoppedNotice',
-      'Orca stopped moving your {{distro}} projects on its own.',
+      'AICloud stopped moving your {{distro}} projects on its own.',
       { distro }
     ),
     description:

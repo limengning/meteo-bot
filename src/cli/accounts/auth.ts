@@ -22,7 +22,7 @@ function assertHostSupportsSignIn(
   return assertHostCapability(
     ctx,
     capability,
-    'The running Orca on this host is too old to sign in from the terminal. Update Orca on this host and try again.'
+    'The running AICloud on this host is too old to sign in from the terminal. Update AICloud on this host and try again.'
   )
 }
 
@@ -43,12 +43,10 @@ function formatStatus(status: OrcaAccountServerStatus): string {
     const org = status.orgName ? ` · ${status.orgName}` : ''
     lines.push(`Signed in as ${status.email ?? 'unknown'}${org}`)
     if (status.lastConfirmedAt) {
-      lines.push(
-        `Last confirmed by Orca Cloud: ${new Date(status.lastConfirmedAt).toLocaleString()}`
-      )
+      lines.push(`Last confirmed by AICloud: ${new Date(status.lastConfirmedAt).toLocaleString()}`)
     }
   } else if (status.state === 'unconfigured') {
-    lines.push('Orca account sign-in is not configured for this build.')
+    lines.push('AICloud account sign-in is not configured for this build.')
   } else {
     lines.push(
       status.state === 'reconnect-required' ? 'Signed out: sign in again.' : 'Not signed in.'
@@ -61,7 +59,7 @@ function formatStatus(status: OrcaAccountServerStatus): string {
   if (warning) {
     lines.push(warning)
   } else if (status.storage.kind === 'refused') {
-    lines.push(`Orca can't save a sign-in on this host: ${status.storage.reason}`)
+    lines.push(`AICloud can't save a sign-in on this host: ${status.storage.reason}`)
   }
   return lines.join('\n')
 }
@@ -111,7 +109,7 @@ export async function runAuthLogin(
       const warning = describeStorageWarning(before)
       process.stderr.write(
         [
-          `Sign in Orca on ${prompt.machineLabel}:`,
+          `Sign in AICloud on ${prompt.machineLabel}:`,
           '',
           `  ${prompt.verificationUrl}`,
           '',

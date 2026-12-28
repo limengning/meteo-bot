@@ -71,7 +71,7 @@ export const BOT_COMPOSIO_EVENTS_METHODS = [
     callers: { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
     params: ComposioEventsSetUp,
     handler: async ({ botId, hookId, trigger, config, replace, byHand }, context) => {
-      ownerOnly(context, 'Only your owner answers setup cards, in Orca.')
+      ownerOnly(context, 'Only your owner answers setup cards, in AICloud.')
       composio(context, botId)
       await requireSetupCaller(context, 'composio', botId)
       const { bots, events, setup } = instanceOf(context.runtime)
@@ -97,7 +97,7 @@ export const BOT_COMPOSIO_EVENTS_METHODS = [
     callers: { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
     params: ComposioEventsByHand,
     handler: async ({ botId, hookId }, context) => {
-      ownerOnly(context, 'Only your owner answers setup cards, in Orca.')
+      ownerOnly(context, 'Only your owner answers setup cards, in AICloud.')
       composio(context, botId)
       await requireSetupCaller(context, 'composio', botId)
       const { events, setup } = instanceOf(context.runtime)

@@ -222,6 +222,7 @@ export function buildDefaultSettings(args: {
     terminalModelQueryAuthority: true,
     terminalHiddenOutputTailReplay: true,
     defaultTuiAgent: null,
+    piDefaultModel: null,
     disabledTuiAgents: [...DEFAULT_DISABLED_TUI_AGENTS],
     pluginSystemEnabled: true,
     pluginSystemDefaultedOn: true,

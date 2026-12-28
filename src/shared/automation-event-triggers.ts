@@ -6,7 +6,8 @@ import { assertAutomationOnce } from './automation-once'
 import {
   assertGoogleTrigger,
   isGoogleTrigger,
-  type AutomationGoogleTrigger
+  type AutomationGoogleTrigger,
+  type GoogleEventSource
 } from './automation-google-triggers'
 
 /**
@@ -22,6 +23,8 @@ export const AUTOMATION_EVENT_KINDS = {
 } as const
 
 export type AutomationEventSource = keyof typeof AUTOMATION_EVENT_KINDS
+/** The sources AICloud Cloud delivers: a connector app's events. */
+export type ConnectorEventSource = Exclude<AutomationEventSource, 'webhook' | GoogleEventSource>
 /** One source's event, as `AUTOMATION_EVENT_KINDS` lists it. */
 export type AutomationEventKind = {
   [Source in AutomationEventSource]: {
@@ -124,7 +127,7 @@ export type AutomationRunEvent = {
 
 // Said where --results-to thread is refused because the host's Orca Cloud can't bind the thread.
 export const THREAD_REPLIES_UNSUPPORTED =
-  "Orca Cloud doesn't support this yet: results can't go to the event's thread. Send them to the Chat or a channel instead."
+  "AICloud doesn't support this yet: results can't go to the event's thread. Send them to the Chat or a channel instead."
 
 export const MAX_AUTOMATION_EVENT_TRIGGERS = 20
 // A run remembers this many folded events; a resend older than that is past any source's retries.
@@ -264,4 +267,8 @@ function assertOnceStarts(automation: Automation): void {
     throw new Error('A run-once automation needs an event (--on) or a time (--by).')
   }
   assertAutomationOnce(automation)
+}
+
+export function isConnectorSource(source: AutomationEventSource): source is ConnectorEventSource {
+  return source !== 'webhook' && !isGoogleTrigger({ source })
 }

@@ -410,7 +410,7 @@ it("sends the answer of a chat's own request to it after a restart, with its wor
   vi.useRealTimers()
   await vi.waitFor(() => expect(told.some((event) => event.startsWith('turn-ended'))).toBe(true))
   expect(chat.filled).toMatchObject([{ stamps: [{ deliveryId: 'delivery-1' }], prose: ANSWER }])
-  expect(told.filter((event) => event.endsWith('in Orca'))).toEqual([])
+  expect(told.filter((event) => event.endsWith('in AICloud'))).toEqual([])
 })
 
 it.each([

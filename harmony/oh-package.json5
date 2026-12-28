@@ -1,8 +1,8 @@
 {
-  "modelVersion": "5.0.0",
-  "name": "orca-harmony",
-  "version": "1.0.0",
-  "description": "Orca for HarmonyOS NEXT",
-  "dependencies": {},
-  "devDependencies": {}
+  modelVersion: '5.0.0',
+  name: 'orca-harmony',
+  version: '1.0.0',
+  description: 'AICloud for HarmonyOS NEXT',
+  dependencies: {},
+  devDependencies: {}
 }

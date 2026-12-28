@@ -4,6 +4,7 @@ import type { NewTabMenuArrangeable } from '../../../../../shared/new-tab-menu/n
 
 // Ids persisted in newTabMenuLayout; renaming one loses users' saved placement.
 export const CREATE_ROW_TERMINAL_ID = 'terminal'
+export const CREATE_ROW_NEW_CHAT_ID = 'new-chat'
 
 /** One icon in the + menu's create row. */
 export type TabBarCreateRowItem = NewTabMenuArrangeable & {

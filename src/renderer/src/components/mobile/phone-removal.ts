@@ -31,7 +31,7 @@ export function useConfirmPhoneRemoval(): (
         description: phone.signedIn
           ? translate(
               'auto.components.mobile.phoneRemoval.description',
-              'It will be signed out of Orca and can’t open your computers anymore.'
+              'It will be signed out of AICloud and can’t open your computers anymore.'
             )
           : translate(
               'auto.components.mobile.phoneRemoval.pairedDescription',
@@ -68,11 +68,11 @@ export function toastPhoneRemoved({
       description: signOutUnsaved
         ? translate(
             'auto.components.mobile.phoneRemoval.signOutUnsaved',
-            'Orca couldn’t sign the phone out yet, so it can still open your other computers. Orca will keep trying, but only until you quit it.'
+            'AICloud couldn’t sign the phone out yet, so it can still open your other computers. AICloud will keep trying, but only until you quit it.'
           )
         : translate(
             'auto.components.mobile.phoneRemoval.stillSignedIn',
-            'Orca couldn’t sign the phone out yet, so it can still open your other computers. Orca will keep trying.'
+            'AICloud couldn’t sign the phone out yet, so it can still open your other computers. AICloud will keep trying.'
           )
     }
   )

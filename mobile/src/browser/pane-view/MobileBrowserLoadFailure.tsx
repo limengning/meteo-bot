@@ -252,13 +252,13 @@ function certificateFailureDescription(t: Translate, code: number, host: string)
   if (reason === 'authority-invalid') {
     return t(
       'browser.loadFailure.certificateAuthorityInvalid',
-      "Orca doesn't trust the authority that issued the certificate for {{value0}}.",
+      "AICloud doesn't trust the authority that issued the certificate for {{value0}}.",
       { value0: host }
     )
   }
   return t(
     'browser.loadFailure.certificateVerificationFailed',
-    "Orca couldn't verify the certificate for {{value0}}.",
+    "AICloud couldn't verify the certificate for {{value0}}.",
     { value0: host }
   )
 }
@@ -283,7 +283,7 @@ function certificateProceedFailureText(
   if (kind === 'request-failed') {
     return t(
       'browser.loadFailure.certificateProceedFailed',
-      'Orca could not approve this certificate request. Retry the page and try again.'
+      'AICloud could not approve this certificate request. Retry the page and try again.'
     )
   }
   return t(

@@ -9,6 +9,7 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/class-names'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../../shared/agent-launch/agent-selection-visibility'
 import type {
   SourceControlActionRecipe,
   SourceControlLaunchActionId
@@ -94,6 +95,28 @@ export function SourceControlFixSplitButton({
   const [composerOpen, setComposerOpen] = useState(false)
   const canLaunch = Boolean(worktreeId && groupId && prompt && !disabledReason)
   const dividerClass = variant === 'default' ? 'border-primary-foreground/20' : 'border-border'
+
+  if (!AGENT_SELECTION_UI_VISIBLE) {
+    return (
+      <Button
+        type="button"
+        variant={variant}
+        size={size}
+        className={primaryClassName}
+        disabled={isLaunching || !canLaunch}
+        title={disabledReason ?? primaryTitle}
+        aria-label={primaryAriaLabel}
+        onClick={() => void onFixWithDefaultAgent()}
+      >
+        {isLaunching ? (
+          <RefreshCw className={cn(iconClassName, 'animate-spin')} />
+        ) : (
+          <Sparkle className={iconClassName} />
+        )}
+        {label}
+      </Button>
+    )
+  }
 
   return (
     <>

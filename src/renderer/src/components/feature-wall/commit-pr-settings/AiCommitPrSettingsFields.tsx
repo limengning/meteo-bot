@@ -6,6 +6,7 @@ import {
   type CommitMessageAgentCapability
 } from '../../../../../shared/source-control/ai/generation/commit-message-agent-spec'
 import type { CommitMessageAiSettings } from '../../../../../shared/source-control/ai/generation/commit-message-ai-types'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../shared/agent-launch/agent-selection-visibility'
 import { Input } from '../../ui/input'
 import { Label } from '../../ui/label'
 import { AgentLaunchPicker } from '../../agent/AgentLaunchPicker'
@@ -43,6 +44,28 @@ export function AiCommitPrSettingsFields({
   const t = useTranslate()
   const [menuOpen, setMenuOpen] = useState(false)
   const { entries, model } = useCommitMessagePickerDetection(pickerEntries, 'local', menuOpen)
+  const customCommand = isCustom ? (
+    <div className="space-y-1.5">
+      <Label htmlFor="feature-wall-ai-commit-custom-command" className="text-xs">
+        {t('auto.components.feature.wall.AiCommitPrSettingsCard.9ee54037a4', 'Custom command')}
+      </Label>
+      <Input
+        id="feature-wall-ai-commit-custom-command"
+        value={config.customAgentCommand}
+        onChange={(event) => writeConfig({ customAgentCommand: event.target.value })}
+        placeholder={t(
+          'auto.components.feature.wall.AiCommitPrSettingsCard.8d4152701a',
+          'e.g. ollama run llama3.1 {{value0}}',
+          { value0: CUSTOM_PROMPT_PLACEHOLDER }
+        )}
+        spellCheck={false}
+        className="h-8 font-mono text-xs"
+      />
+    </div>
+  ) : null
+  if (!AGENT_SELECTION_UI_VISIBLE) {
+    return <div className="flex flex-col gap-2.5">{customCommand}</div>
+  }
   return (
     <div className="flex flex-col gap-2.5">
       <div className="grid grid-cols-[92px_minmax(0,1fr)] items-center gap-3">
@@ -93,26 +116,7 @@ export function AiCommitPrSettingsFields({
           </p>
         ) : null}
       </div>
-
-      {isCustom ? (
-        <div className="space-y-1.5">
-          <Label htmlFor="feature-wall-ai-commit-custom-command" className="text-xs">
-            {t('auto.components.feature.wall.AiCommitPrSettingsCard.9ee54037a4', 'Custom command')}
-          </Label>
-          <Input
-            id="feature-wall-ai-commit-custom-command"
-            value={config.customAgentCommand}
-            onChange={(event) => writeConfig({ customAgentCommand: event.target.value })}
-            placeholder={t(
-              'auto.components.feature.wall.AiCommitPrSettingsCard.8d4152701a',
-              'e.g. ollama run llama3.1 {{value0}}',
-              { value0: CUSTOM_PROMPT_PLACEHOLDER }
-            )}
-            spellCheck={false}
-            className="h-8 font-mono text-xs"
-          />
-        </div>
-      ) : null}
+      {customCommand}
     </div>
   )
 }

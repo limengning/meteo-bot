@@ -1,5 +1,6 @@
 import { View } from 'react-native'
 import { getRepoExecutionHostId } from '../../../../../src/shared/execution-host/execution-host'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../src/shared/agent-launch/agent-selection-visibility'
 import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
 import type { SmartModeAvailabilityInput } from '../../source-selection/mobile-smart-source-modes'
 import type { PasteRepoCandidate } from '../../source-selection/smart-source-paste-intent'
@@ -132,21 +133,23 @@ export function NewWorktreeModalDrawers(props: {
         renderIcon={(item) => <HostKindIcon hostId={item.hostId} size={18} />}
       />
 
-      <PickerListDrawer
-        visible={props.visible && props.drawerView === 'agent'}
-        title={t('components.newWorktreeModalDrawers.agent', 'Agent')}
-        subtitle={props.agentPicker.notice}
-        trailing={
-          props.agentPicker.retry
-            ? { label: t('common.retry', 'Retry'), onPress: props.agentPicker.retry }
-            : undefined
-        }
-        items={props.agentPicker.options}
-        selectedId={props.agentPicker.selectedId}
-        onSelect={props.onAgentChange}
-        onClose={props.onTransitionToForm}
-        renderIcon={(agent) => <MobileAgentIcon agentId={agent.id} size={20} />}
-      />
+      {AGENT_SELECTION_UI_VISIBLE ? (
+        <PickerListDrawer
+          visible={props.visible && props.drawerView === 'agent'}
+          title={t('components.newWorktreeModalDrawers.agent', 'Agent')}
+          subtitle={props.agentPicker.notice}
+          trailing={
+            props.agentPicker.retry
+              ? { label: t('common.retry', 'Retry'), onPress: props.agentPicker.retry }
+              : undefined
+          }
+          items={props.agentPicker.options}
+          selectedId={props.agentPicker.selectedId}
+          onSelect={props.onAgentChange}
+          onClose={props.onTransitionToForm}
+          renderIcon={(agent) => <MobileAgentIcon agentId={agent.id} size={20} />}
+        />
+      ) : null}
 
       <OrcaHookTrustDrawer
         visible={props.visible && props.drawerView === 'trust' && props.setupTrustPrompt != null}

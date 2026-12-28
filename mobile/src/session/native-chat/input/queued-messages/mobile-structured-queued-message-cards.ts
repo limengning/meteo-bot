@@ -108,7 +108,7 @@ function queuedMessageCardWords(card: QueuedMessageCard, t: Translate) {
   const sender = card.automationRun
     ? t('session.queuedMessageCardRow.automation', 'Automation')
     : card.orca
-      ? ORCA_SENDER
+      ? t('host.updates.orca', ORCA_SENDER)
       : ''
   return { line: line || sender, sender: line && sender }
 }

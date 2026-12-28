@@ -50,7 +50,7 @@ export const pluginMcpServerContributionSchema = z
       .optional()
       .meta(
         pluginFieldDoc(
-          'Arguments for `command`. An argument starting `./` or `../` names a path inside this plugin folder; Orca resolves it when it launches the server.',
+          'Arguments for `command`. An argument starting `./` or `../` names a path inside this plugin folder; AICloud resolves it when it launches the server.',
           SINCE,
           [['-y', '@acme/mcp-server'], ['./server.mjs']]
         )
@@ -60,7 +60,7 @@ export const pluginMcpServerContributionSchema = z
       .optional()
       .meta(
         pluginFieldDoc(
-          "Environment variables for `command`; nothing secret. A value starting `${resources}` names a path inside Orca's own resources, resolved when Orca launches the server.",
+          "Environment variables for `command`; nothing secret. A value starting `${resources}` names a path inside AICloud's own resources, resolved when AICloud launches the server.",
           SINCE
         )
       )
@@ -75,12 +75,12 @@ export const pluginMcpServerContributionSchema = z
   })
   .meta({
     id: 'McpServerContribution',
-    description: 'An MCP server Orca offers to the agents it launches, beside the user’s own.'
+    description: 'An MCP server AICloud offers to the agents it launches, beside the user’s own.'
   })
 
 export type PluginMcpServerContribution = z.infer<typeof pluginMcpServerContributionSchema>
 
-/** The server as Orca's tools file holds it; the contribution's rules are the file's, or stricter. */
+/** The server as AICloud's tools file holds it; the contribution's rules are the file's, or stricter. */
 export function pluginMcpServerTool(contribution: PluginMcpServerContribution): BotToolServer {
   const { name, url, command, args, env } = contribution
   if (url !== undefined) {

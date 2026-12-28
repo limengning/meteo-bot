@@ -1,4 +1,5 @@
 import { useMobileStructuredAsyncQuestions } from './use-mobile-structured-async-questions'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../src/shared/agent-launch/agent-selection-visibility'
 import { useMobileStructuredReadError } from './use-mobile-structured-read-error'
 import { useMobileUnresolvedFailureRows } from '../status/use-mobile-unresolved-failure-rows'
 import { structuredChatTranscriptIdentity } from '../transcript/persistence/mobile-native-chat-transcript-store'
@@ -296,9 +297,11 @@ export function useMobileStructuredAgentSession(
     unresolvedFailureRows: useMobileUnresolvedFailureRows(state.items),
     promptSuggestion: sessionState.promptSuggestion,
     preWorkAgent: preWorkAgent(sessionState, transcript, busy, queued, harnessSwitchBase),
-    harnessSwitch: {
-      ...harnessSwitchBase,
-      queuedSwitchAgent: queuedAgentSwitch(queued.cards)?.agent ?? null
-    }
+    harnessSwitch: AGENT_SELECTION_UI_VISIBLE
+      ? {
+          ...harnessSwitchBase,
+          queuedSwitchAgent: queuedAgentSwitch(queued.cards)?.agent ?? null
+        }
+      : null
   }
 }

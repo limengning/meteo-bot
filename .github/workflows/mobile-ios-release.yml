@@ -184,10 +184,10 @@ jobs:
           set -euo pipefail
           # zip succeeds with a file missing; a half-filled asset would look complete.
           test -s build/main.jsbundle.map
-          test -s build/Orca.app.dSYM.zip
+          test -s build/AICloud.app.dSYM.zip
           zip -q -X -j "$RUNNER_TEMP/orca-mobile-ios-sourcemaps-${{ steps.release_metadata.outputs.version }}-${{ steps.release_metadata.outputs.build_number }}.zip" \
             build/main.jsbundle.map \
-            build/Orca.app.dSYM.zip
+            build/AICloud.app.dSYM.zip
 
       - name: Upload source maps artifact
         if: steps.sourcemaps.outcome == 'success'
@@ -233,10 +233,10 @@ jobs:
             gh release create "$TAG" \
               --repo "$GITHUB_REPOSITORY" \
               --target "$GITHUB_SHA" \
-              --title "Orca Mobile iOS symbols $TAG" \
+              --title "AICloud Mobile iOS symbols $TAG" \
               --prerelease \
               --latest=false \
-              --notes "Source maps and debug symbols for Orca Mobile iOS crash reports. Install the app from the App Store or TestFlight."
+              --notes "Source maps and debug symbols for AICloud Mobile iOS crash reports. Install the app from the App Store or TestFlight."
           fi
           gh release upload "$TAG" "$RUNNER_TEMP"/sourcemaps/*.zip --clobber --repo "$GITHUB_REPOSITORY"
 

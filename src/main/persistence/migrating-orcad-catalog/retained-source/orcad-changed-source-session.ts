@@ -94,7 +94,7 @@ async function handOverTextsOfChangedSources(
   try {
     await reconcileManagedOrcadSshTargets(appUserDataPath(), store)
   } catch (error) {
-    console.warn('[ssh] Could not check for hosts an older Orca changed:', error)
+    console.warn('[ssh] Could not check for hosts an older AICloud changed:', error)
   }
   for (const { id, orcadFence } of store.getSshTargets()) {
     try {
@@ -111,7 +111,7 @@ async function handOverTextsOfChangedSources(
       }
     } catch (error) {
       // The texts stay in the old session, so the next start tries again.
-      console.warn('[ssh] Could not hand over the texts an older Orca left:', error)
+      console.warn('[ssh] Could not hand over the texts an older AICloud left:', error)
     }
   }
 }

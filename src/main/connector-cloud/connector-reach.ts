@@ -89,7 +89,7 @@ export class ConnectorReach {
       this.outageCauseLogged = false
     } else if (result.cause && !this.outageCauseLogged) {
       this.outageCauseLogged = true
-      console.warn(`[connector] Orca Cloud is unreachable: ${result.cause}`)
+      console.warn(`[connector] AICloud is unreachable: ${result.cause}`)
     }
     if (
       this.unreachable !== unreachable ||

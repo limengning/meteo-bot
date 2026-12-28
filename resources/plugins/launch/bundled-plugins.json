@@ -4,17 +4,17 @@
     {
       "pluginKey": "stablyai.orca-github-vscode-theme",
       "path": "stablyai.orca-github-vscode-theme",
-      "contentHash": "7e17af8557dd0163ee0bc74aca3a6eb227f00bdd4b2ca04a68d78d891a24afb3"
+      "contentHash": "e7a9622ff83f354a97d9e3f9d4d7d71b2928f79cefd6d342e155cfd787344e12"
     },
     {
       "pluginKey": "stablyai.orca-vscode-default-themes",
       "path": "stablyai.orca-vscode-default-themes",
-      "contentHash": "ce11b29f4c21bedeaa3613e7ce9c4a6863f800e6945754ad1e36d04e24991139"
+      "contentHash": "00752d69977ca57118d5007664a1cd3500560a2a3d5e9bfd0e5fd926a7944a06"
     },
     {
       "pluginKey": "stablyai.orca-office-word",
       "path": "stablyai.orca-office-word",
-      "contentHash": "db392305cc7008424b21308797e5df1431e20154f7e4d4f47111e03aed8fd5c4"
+      "contentHash": "dc819f054a5f2d54f0e064c4c4d98d6b789c0be77dad8464b22a738594b10226"
     }
   ]
 }

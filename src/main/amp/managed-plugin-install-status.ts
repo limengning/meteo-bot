@@ -84,7 +84,7 @@ export function statusFromState(
         state: 'partial',
         configPath: pluginPath,
         managedHooksPresent: false,
-        detail: 'Amp Orca status plugin exists but is not Orca-managed'
+        detail: 'Amp AICloud status plugin exists but is not AICloud-managed'
       }
     case 'error':
       return {

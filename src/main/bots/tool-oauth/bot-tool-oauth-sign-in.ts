@@ -76,7 +76,7 @@ function clientMetadata(redirectUri: string, metadata: AuthorizationServerMetada
       ? 'client_secret_post'
       : undefined
   return {
-    client_name: 'Orca',
+    client_name: 'AICloud',
     redirect_uris: [redirectUri],
     response_types: ['code'],
     ...(method ? { token_endpoint_auth_method: method } : {})

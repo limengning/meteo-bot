@@ -6,6 +6,7 @@ import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
 import { cn } from '@/lib/class-names'
 import { UNRESOLVED_OWNER_HOST_ID } from '../../../../../shared/execution-host/execution-host'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../shared/agent-launch/agent-selection-visibility'
 import { isBotAgent, type BotAgent } from '../../../../../shared/bot-types'
 import { agentMenuRowTooOld } from '../../../../../shared/agent-launch/picker/agent-launch-picker-rows'
 import { chatUnavailableLabel } from '../../agent/launch-menu/agent-menu-row-presentation'
@@ -34,10 +35,10 @@ function computerErrorLabel(blocked: BotCreateHostBlock, updatable: boolean, t: 
       return t('bots.new.validation.computerOffline', 'Offline')
     case 'no-bots':
       return updatable
-        ? t('bots.new.validation.updateOrca', 'Update Orca')
+        ? t('bots.new.validation.updateOrca', 'Update AICloud')
         : t('bots.new.validation.botsUnavailable', 'Bots unavailable')
     case 'needs-server':
-      return t('bots.new.hostNeedsServer', 'Needs Orca server')
+      return t('bots.new.hostNeedsServer', 'Needs AICloud server')
   }
 }
 
@@ -94,9 +95,13 @@ export function BotRunsOnPicker({
       ? botCreateDefaultUnavailableHint(hostChoice.defaultUnavailable, t)
       : null) ??
     (otherAccount
-      ? t('bots.new.computerAccountHint', 'Where the bot runs, signed in to Orca as {{account}}.', {
-          account: otherAccount
-        })
+      ? t(
+          'bots.new.computerAccountHint',
+          'Where the bot runs, signed in to AICloud as {{account}}.',
+          {
+            account: otherAccount
+          }
+        )
       : null)
   const noAgents = model.state === 'settled' && choices.length === 0
   const computerRef = useRef<HTMLDivElement>(null)
@@ -147,84 +152,86 @@ export function BotRunsOnPicker({
           </p>
         ) : null}
       </div>
-      <div className="min-w-0 space-y-1">
-        <Label variant="settings">{agentLabel}</Label>
-        <div
-          role="group"
-          tabIndex={-1}
-          aria-label={agentLabel}
-          aria-invalid={agentInvalid || undefined}
-          aria-describedby={agentInvalid ? agentErrorId : undefined}
-          className="group/agent rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:aria-invalid:ring-destructive/20 dark:focus-visible:aria-invalid:ring-destructive/40"
-        >
-          {settingUp || noAgents || (hostWaking && wslDistro) ? (
-            <div
+      {AGENT_SELECTION_UI_VISIBLE ? (
+        <div className="min-w-0 space-y-1">
+          <Label variant="settings">{agentLabel}</Label>
+          <div
+            role="group"
+            tabIndex={-1}
+            aria-label={agentLabel}
+            aria-invalid={agentInvalid || undefined}
+            aria-describedby={agentInvalid ? agentErrorId : undefined}
+            className="group/agent rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:aria-invalid:ring-destructive/20 dark:focus-visible:aria-invalid:ring-destructive/40"
+          >
+            {settingUp || noAgents || (hostWaking && wslDistro) ? (
+              <div
+                className={cn(
+                  COMBOBOX_FIELD_SHELL,
+                  'text-sm text-muted-foreground group-aria-invalid/agent:border-destructive'
+                )}
+              >
+                <span className="truncate">
+                  {settingUp
+                    ? t('bots.new.wslSetup.waiting', 'Waiting for {{distro}}…', {
+                        distro: setupState.distro.name
+                      })
+                    : hostWaking && wslDistro
+                      ? t('bots.new.wslWaking', 'Waking {{distro}}…', { distro: wslDistro })
+                      : wslDistro
+                        ? t('bots.new.wslNoAgent.field', 'No agent in {{distro}}', {
+                            distro: wslDistro
+                          })
+                        : tooOldAgent
+                          ? `${getAgentLabel(tooOldAgent)} · ${chatUnavailableLabel('too-old', t)}`
+                          : t('bots.new.validation.noAgents', 'No agents')}
+                </span>
+              </div>
+            ) : (
+              <BotAgentLaunchPicker
+                key={host.hostId}
+                disabled={host.hostId === UNRESOLVED_OWNER_HOST_ID}
+                hostId={host.hostId}
+                model={model}
+                choices={choices.length ? choices : [chosen]}
+                value={setup}
+                onChange={onSetupChange}
+                keptPermission={keptPermission}
+                showChatDefaultHint={false}
+                chatDefault={chatDefault}
+              />
+            )}
+          </div>
+          {agentInvalid ? (
+            <p id={agentErrorId} role="alert" className="text-2xs text-destructive">
+              {t('bots.new.validation.noAgentsAvailable', 'No agents available')}
+            </p>
+          ) : null}
+          {findingAgents ? (
+            <p role="status" className="text-2xs text-muted-foreground">
+              {t('bots.new.validation.findingAgents', 'Finding agents…')}
+            </p>
+          ) : null}
+          {agentAsked && !agentInvalid && !findingAgents ? (
+            <p
               className={cn(
-                COMBOBOX_FIELD_SHELL,
-                'text-sm text-muted-foreground group-aria-invalid/agent:border-destructive'
+                'text-2xs',
+                agentAsked.on === 'swapped' ? 'text-status-warning-text' : 'text-muted-foreground'
               )}
             >
-              <span className="truncate">
-                {settingUp
-                  ? t('bots.new.wslSetup.waiting', 'Waiting for {{distro}}…', {
-                      distro: setupState.distro.name
-                    })
-                  : hostWaking && wslDistro
-                    ? t('bots.new.wslWaking', 'Waking {{distro}}…', { distro: wslDistro })
-                    : wslDistro
-                      ? t('bots.new.wslNoAgent.field', 'No agent in {{distro}}', {
-                          distro: wslDistro
-                        })
-                      : tooOldAgent
-                        ? `${getAgentLabel(tooOldAgent)} · ${chatUnavailableLabel('too-old', t)}`
-                        : t('bots.new.validation.noAgents', 'No agents')}
-              </span>
-            </div>
-          ) : (
-            <BotAgentLaunchPicker
-              key={host.hostId}
-              disabled={host.hostId === UNRESOLVED_OWNER_HOST_ID}
-              hostId={host.hostId}
-              model={model}
-              choices={choices.length ? choices : [chosen]}
-              value={setup}
-              onChange={onSetupChange}
-              keptPermission={keptPermission}
-              showChatDefaultHint={false}
-              chatDefault={chatDefault}
-            />
-          )}
+              {agentAsked.on === 'swapped'
+                ? t(
+                    'bots.new.agentAskedUnavailable',
+                    '{{bot}} asked for {{agent}}, which this computer can’t run.',
+                    { bot: agentAsked.by, agent: getAgentLabel(agentAsked.agent) }
+                  )
+                : t('bots.new.agentAsked', '{{bot}} asked for {{agent}}.', {
+                    bot: agentAsked.by,
+                    agent: getAgentLabel(agentAsked.agent)
+                  })}
+            </p>
+          ) : null}
         </div>
-        {agentInvalid ? (
-          <p id={agentErrorId} role="alert" className="text-2xs text-destructive">
-            {t('bots.new.validation.noAgentsAvailable', 'No agents available')}
-          </p>
-        ) : null}
-        {findingAgents ? (
-          <p role="status" className="text-2xs text-muted-foreground">
-            {t('bots.new.validation.findingAgents', 'Finding agents…')}
-          </p>
-        ) : null}
-        {agentAsked && !agentInvalid && !findingAgents ? (
-          <p
-            className={cn(
-              'text-2xs',
-              agentAsked.on === 'swapped' ? 'text-status-warning-text' : 'text-muted-foreground'
-            )}
-          >
-            {agentAsked.on === 'swapped'
-              ? t(
-                  'bots.new.agentAskedUnavailable',
-                  '{{bot}} asked for {{agent}}, which this computer can’t run.',
-                  { bot: agentAsked.by, agent: getAgentLabel(agentAsked.agent) }
-                )
-              : t('bots.new.agentAsked', '{{bot}} asked for {{agent}}.', {
-                  bot: agentAsked.by,
-                  agent: getAgentLabel(agentAsked.agent)
-                })}
-          </p>
-        ) : null}
-      </div>
+      ) : null}
     </>
   )
   return (

@@ -3,6 +3,7 @@ import type { TargetAccount } from '../launch/structured-agent-account-route'
 import type { StructuredAgentLaunchSources } from '../launch/structured-agent-launch-composition'
 import type { SessionEnvResolver } from '../launch/structured-session-env-resolver'
 import type { PiExtensionPolicy } from '../../../pi/rpc/launch/pi-chat-roster'
+import type { PiDeepseekModel } from '../../../../shared/pi/pi-provider-config'
 import type { TeammateHomeBots } from '../records/agent-session-record-home-names'
 import type { ReadOnlySessionMode } from '../../../bots/bot-look-around-policy'
 import type { SessionMcpTools } from '../../../mcp-servers/session-mcp-tools'
@@ -71,6 +72,8 @@ export type StructuredAgentSessionRuntimeDeps = StructuredAgentSessionTransportO
   nativeChatBackgroundCompaction?: () => boolean
   /** How this host delivers Pi Chat subagent status. */
   piExtensionPolicy?: () => PiExtensionPolicy
+  /** Built-in Pi's DeepSeek new-chat default model, read from this host's settings at launch. */
+  resolvePiDefaultModel?: () => PiDeepseekModel | null
   /** This host's preference for agents' suggested next prompts, read when a chat starts one. */
   nativeChatPromptSuggestions?: () => boolean
   /** Opt-in sidecar prompt suggestions for ACP and other non-native structured agents. */

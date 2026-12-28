@@ -1,4 +1,5 @@
 import { branchRefLabel } from '../../../../src/shared/git/refs/branch-ref-label'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../src/shared/agent-launch/agent-selection-visibility'
 import type { ConnectionPresentationModel } from '../screen-state/use-mobile-tasks-connection-presentation'
 import { BottomDrawer } from '../../components/bottom-drawer/BottomDrawer'
 import { View, Text } from 'react-native'
@@ -105,18 +106,23 @@ export function renderMobileTasksWorkspaceCreateDrawer(
               }
               accessibilityLabel={`${repositoryTitle}, ${repositoryValue}`}
             />
-            <ListRow
-              key="agent"
-              title={agentTitle}
-              value={agentValue}
-              leading={
-                <MobileAgentIcon agentId={workspaceAgentIconId(resolvedWorkspaceAgent)} size={20} />
-              }
-              picker
-              disabled={workspaceCreateRequiresSshConnection}
-              onPress={() => setShowWorkspaceAgentPicker(true)}
-              accessibilityLabel={`${agentTitle}, ${agentValue}`}
-            />
+            {AGENT_SELECTION_UI_VISIBLE ? (
+              <ListRow
+                key="agent"
+                title={agentTitle}
+                value={agentValue}
+                leading={
+                  <MobileAgentIcon
+                    agentId={workspaceAgentIconId(resolvedWorkspaceAgent)}
+                    size={20}
+                  />
+                }
+                picker
+                disabled={workspaceCreateRequiresSshConnection}
+                onPress={() => setShowWorkspaceAgentPicker(true)}
+                accessibilityLabel={`${agentTitle}, ${agentValue}`}
+              />
+            ) : null}
           </ListGroup>
 
           {workspaceCreateTargetConnectionId ? (

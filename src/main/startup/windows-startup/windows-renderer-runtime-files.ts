@@ -76,9 +76,9 @@ export function ensureWindowsRendererRuntimeFiles(isServeMode: boolean): boolean
     return true
   }
   const message =
-    `Orca's installation is incomplete: ${fileName} is missing, empty, or in use. ` +
-    'If Orca is updating, wait for the installer to finish, then open Orca again. ' +
-    'Otherwise, reinstall Orca.'
+    `AICloud's installation is incomplete: ${fileName} is missing, empty, or in use. ` +
+    'If AICloud is updating, wait for the installer to finish, then open AICloud again. ' +
+    'Otherwise, reinstall AICloud.'
   console.error(`[startup] ${message}`)
   handleMainProcessPreflightFailure(new Error(message))
   return false

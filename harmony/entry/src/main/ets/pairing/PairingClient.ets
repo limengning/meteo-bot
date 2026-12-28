@@ -34,7 +34,7 @@ export const TICKET_EXCHANGE_RUNTIME_CAPABILITY: string = 'pairing.ticket-exchan
 export const REGISTER_DEVICE_KEY_METHOD: string = 'pairing.registerDeviceKey';
 export const EXCHANGE_PAIRING_TICKET_METHOD: string = 'pairing.exchangeTicket';
 const PAIRING_TIMEOUT_MS: number = 25_000;
-const PLACEHOLDER_MOBILE_LABEL_RE: RegExp = /^(?:Mobile(?: Device)?|Orca Mobile|Unknown)$/i;
+const PLACEHOLDER_MOBILE_LABEL_RE: RegExp = /^(?:Mobile(?: Device)?|(?:Orca|AICloud) Mobile|Unknown)$/i;
 const GENERIC_DEVICE_LABEL_RE: RegExp = /^(?:iPhone|iPad|Android)$/i;
 
 export class PairingCodeRejectedError extends Error {

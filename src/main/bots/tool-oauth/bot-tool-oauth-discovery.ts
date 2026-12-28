@@ -82,7 +82,7 @@ function initialize({ send, url, signal }: SessionRequest, protocolVersion: stri
       params: {
         protocolVersion,
         capabilities: {},
-        clientInfo: { name: 'Orca', version: '1' }
+        clientInfo: { name: 'AICloud', version: '1' }
       }
     })
   })
