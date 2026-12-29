@@ -41,7 +41,7 @@
       "plugins": "插件",
       "agents": "智能体",
       "chatVoice": "聊天与语音",
-      "bots": "机器人",
+      "bots": "数字员工",
       "orchestration": "编排",
       "automations": "自动化",
       "browserComputerUse": "浏览器与电脑操控",
@@ -65,7 +65,7 @@
       "open": "侧边栏设置",
       "intro": {
         "title": "让侧边栏更合你心意",
-        "body": "只显示你使用的分区：项目、Bots 或新的对话视图",
+        "body": "只显示你使用的分区：项目、数字员工或新的对话视图",
         "notNow": "暂不",
         "preview": "试一试",
         "previewTitle": "选择你的分区",
@@ -77,7 +77,7 @@
         "keptDescription": "你可以随时在“设置 › 外观”中更改"
       },
       "description": "至少保留一个分区可见",
-      "botsUnavailable": "Bots 已关闭"
+      "botsUnavailable": "数字员工已关闭"
     },
     "chat": {
       "permissionsAgentsLink": "设置 → 智能体",
@@ -863,7 +863,7 @@
         "tabNavigation": "标签页导航",
         "tabs": "标签页",
         "terminalPanes": "终端窗格",
-        "bots": "Bots"
+        "bots": "数字员工"
       }
     },
     "network": {
@@ -949,15 +949,15 @@
       "placeholder": "npx --no-install prettier --stdin-filepath \"${file}\""
     },
     "sharedLinks": {
-      "bots": "Bots",
+      "bots": "数字员工",
       "skills": "技能",
       "title": "分享链接",
       "description": "你已发布的链接",
-      "keywordBots": "bots",
+      "keywordBots": "数字员工",
       "keywordSkills": "技能",
       "keywordShare": "分享",
-      "botsOff": "开启 bots 以查看你已发布的 bot 链接。",
-      "openBots": "打开 Bots"
+      "botsOff": "开启数字员工以查看已发布的链接。",
+      "openBots": "打开数字员工"
     },
     "groupHooks": {
       "example": "示例：在每个仓库中创建一个工作树（仅限此计算机）",
@@ -1438,12 +1438,12 @@
       "connectors": "通道",
       "connectorsDescription": "人们可以通过这些渠道联系你的 bots",
       "comingSoon": "即将推出",
-      "pageTitle": "Bots > {{name}}",
+      "pageTitle": "数字员工 > {{name}}",
       "fileSaveFailed": "无法保存文件",
-      "title": "Bots",
-      "description": "你的 AI 队友，拥有名字、记忆和自动化",
+      "title": "数字员工",
+      "description": "气象数字员工，拥有岗位、记忆和自动任务",
       "slackConnected": "已连接",
-      "enable": "启用 bots",
+      "enable": "启用数字员工",
       "enableDescription": "显示本地和远程 bots，并允许本地 bots 接收消息和运行自动化。关闭后隐藏 bots，但保留文件、记忆和聊天。",
       "avatarSlackNote": "Slack 会同步头像，但不包括颜色或装扮",
       "avatarSlackNoteColor": "Slack 会同步头像，但不包括颜色",
@@ -2347,13 +2347,13 @@
         "stayOnStandard": "继续使用标准运行时"
       },
       "slackQuestionCards": {
-        "title": "Bots 的 Slack 提问卡片",
-        "description": "事项需要你回答时，Bots 会在 Slack 中通过卡片提问。",
+        "title": "数字员工的 Slack 提问卡片",
+        "description": "事项需要你回答时，数字员工会在 Slack 中通过卡片提问。",
         "kw": {
           "slack": "slack",
           "question": "问题",
           "cards": "卡片",
-          "bots": "机器人",
+          "bots": "数字员工",
           "items": "事项"
         }
       },
@@ -6779,8 +6779,8 @@
           "80611a8b10": "搜索",
           "0c3395fd32": "搜索工作树和浏览器标签页",
           "c86d83b5c3": "新功能",
-          "1b5c41caee": "气象智云移动端",
-          "f323383e9a": "自动化",
+          "1b5c41caee": "手机配对",
+          "f323383e9a": "计划任务",
           "d599269755": "从侧边栏隐藏",
           "artifacts": "产物",
           "skills": "技能"
@@ -10556,7 +10556,7 @@
               "inbox": "收件箱",
               "notifications": "通知",
               "agents": "智能体",
-              "bots": "bot"
+              "bots": "数字员工"
             }
           }
         },
@@ -17585,7 +17585,7 @@
           "926e785e4d": "搜索智能体...",
           "491043ee45": "没有智能体符合你的搜索",
           "agent": "智能体",
-          "bot": "Bot",
+          "bot": "数字员工",
           "lastRun": "上次运行",
           "all": "全部",
           "failed": "失败",
@@ -19038,9 +19038,9 @@
         "placeholder": "随心输入，@ 引用文件，/ 使用命令",
         "loadingFiles": "正在加载文件...",
         "noFiles": "没有匹配的文件",
-        "noBots": "没有 bots",
-        "noBotsMatch": "没有与“{{query}}”匹配的 bots",
-        "botCount_other": "{{count}} 个 bot",
+        "noBots": "没有数字员工",
+        "noBotsMatch": "没有与“{{query}}”匹配的数字员工",
+        "botCount_other": "{{count}} 个数字员工",
         "fileCount_other": "{{count}} 个文件",
         "filesLoadFailed": "无法加载文件",
         "attach": "附加文件",
@@ -19060,7 +19060,7 @@
         "imageUnavailable": "预览不可用",
         "agents": "智能体",
         "recent": "最近",
-        "bots": "Bots",
+        "bots": "数字员工",
         "files": "文件",
         "skillPillLabel": "技能：{{name}}",
         "filePillLabel": "文件：{{name}}",
@@ -26229,7 +26229,7 @@
       "45347db2a3": "标签页导航",
       "aab2837fa5": "快捷命令",
       "3492a954c8": "终端窗格",
-      "bots": "Bots"
+      "bots": "数字员工"
     },
     "searchKeyword": {
       "worktreePaletteFormerTitle": "切换工作树",
@@ -27535,25 +27535,25 @@
       "tidyEveryWeekAfter": "每 7 天 {{time}} 之后"
     },
     "palette": {
-      "description": "搜索 bots、聊天、终端、工作区、任务、设置和操作",
-      "scopedPlaceholder": "搜索 bots...",
-      "scopedLabel": "搜索 bots",
-      "scopeHint": "输入 @ 只显示 bots",
-      "chip": "Bots",
-      "chipLabel": "Bots，显示全部",
+      "description": "搜索数字员工、聊天、终端、工作区、任务、设置和操作",
+      "scopedPlaceholder": "搜索数字员工...",
+      "scopedLabel": "搜索数字员工",
+      "scopeHint": "输入 @ 只显示数字员工",
+      "chip": "数字员工",
+      "chipLabel": "数字员工，显示全部",
       "searchEverything": "在全部内容中搜索“{{text}}”",
-      "noMatch": "没有与“{{text}}”匹配的 bots",
-      "noBotsYet": "还没有 bots",
-      "filtersPaused": "筛选仅适用于工作区，不适用于 bots",
+      "noMatch": "没有与“{{text}}”匹配的数字员工",
+      "noBotsYet": "还没有数字员工",
+      "filtersPaused": "筛选仅适用于工作区，不适用于数字员工",
       "showEverything": "显示全部",
-      "footerBots": "Bots",
+      "footerBots": "数字员工",
       "matchesPurpose": "与用途匹配",
-      "scopedStatus_other": "仅显示 bots。找到 {{count}} 个结果",
-      "sidebarSearchLabel": "搜索 bots、工作区和浏览器标签页",
-      "section": "Bots",
+      "scopedStatus_other": "仅显示数字员工。找到 {{count}} 个结果",
+      "sidebarSearchLabel": "搜索数字员工、工作区和浏览器标签页",
+      "section": "数字员工",
       "upNext_one": "{{count}} 条新建议",
       "upNext_other": "{{count}} 条新建议",
-      "scopedStatus_one": "仅显示 bots。找到 {{count}} 个结果"
+      "scopedStatus_one": "仅显示数字员工。找到 {{count}} 个结果"
     },
     "templates": {
       "browse": "浏览模板",
@@ -27848,7 +27848,7 @@
       "changePicture": "更换头像",
       "validation": {
         "addName": "添加名称",
-        "botsUnavailable": "无法运行机器人",
+        "botsUnavailable": "数字员工不可用",
         "computerOffline": "离线",
         "findingAgents": "正在查找智能体…",
         "identityTooLong": "内容过长",
@@ -29708,11 +29708,11 @@
       "newBotOrigin": "来自 {{name}}。创建后，它会接管该工作区",
       "title": "将 {{name}} 交给 bot",
       "noAgents": "它没有正在运行的智能体",
-      "oneAgent": "它的智能体会继续运行，并为该 bot 工作",
-      "agents": "它的 {{n}} 个智能体会继续运行，并为该 bot 工作",
-      "newBot": "新建 bot…",
-      "newBotNote": "为此工作区设置一个 bot",
-      "pick": "Bots",
+      "oneAgent": "它的智能体会继续运行，并为该数字员工工作",
+      "agents": "它的 {{n}} 个智能体会继续运行，并为该数字员工工作",
+      "newBot": "新建数字员工…",
+      "newBotNote": "为此工作区设置一个数字员工",
+      "pick": "数字员工",
       "hasIt": "当前持有",
       "goal": "希望它如何处理这个工作区？",
       "optional": "（可选）",
@@ -29835,7 +29835,7 @@
       "fixAskDone": "新对话将以“请求批准”模式开始",
       "undo": "撤销",
       "separateBot": "为团队单独创建的 bot 拥有自己的权限、Google 开关和工具。它仍会以你的身份在 {{computer}} 上运行",
-      "newBot": "新建 bot…",
+      "newBot": "新建数字员工…",
       "reachGoogleEmail": "读取和发送你的邮件",
       "reachGoogleCalendar": "使用你的日历",
       "reachGoogleUnknown": "你的 Google 账户，在你登录时授权的范围内",
@@ -29936,18 +29936,18 @@
     "section": {
       "scrollLeft": "向左滚动 · 隐藏 {{amount}} 个",
       "scrollRight": "向右滚动 · 隐藏 {{amount}} 个",
-      "title": "Bots",
-      "newBot": "新建 bot",
-      "emptyCardTitle": "你的 AI 队友",
+      "title": "数字员工",
+      "newBot": "新建数字员工",
+      "emptyCardTitle": "气象数字员工",
       "emptySkip": "跳过",
-      "expand": "展开 Bots",
-      "collapse": "折叠 Bots",
-      "summary": "{{action}}，{{total}} 个 bot，{{attention}} 个需要你，{{unread}} 个未读，{{working}} 个工作中",
-      "new": "新建 bot 或群组",
-      "expandAll": "展开所有 bots",
-      "collapseAll": "折叠所有 bots",
-      "emptyCardDetail": "分配任务或安排定时工作。",
-      "skipHint": "在这台电脑上停用 bot"
+      "expand": "展开数字员工",
+      "collapse": "折叠数字员工",
+      "summary": "{{action}}，{{total}} 个数字员工，{{attention}} 个需要你，{{unread}} 个未读，{{working}} 个工作中",
+      "new": "新建数字员工或群组",
+      "expandAll": "展开所有数字员工",
+      "collapseAll": "折叠所有数字员工",
+      "emptyCardDetail": "分配预报任务，制作气象产品。",
+      "skipHint": "在这台电脑上停用数字员工"
     },
     "paused": {
       "banner": "已暂停。在你重新开启之前，不会为你运行任何内容",
