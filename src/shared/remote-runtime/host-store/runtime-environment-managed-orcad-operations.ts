@@ -90,7 +90,7 @@ export function addManagedOrcadEnvironment(
   if (!registered?.orcadDeployment) {
     throw new RuntimeEnvironmentStoreError(
       'runtime_error',
-      'This host’s AICloud server was saved without its deployment link.'
+      'This host’s imeteo server was saved without its deployment link.'
     )
   }
   return registered

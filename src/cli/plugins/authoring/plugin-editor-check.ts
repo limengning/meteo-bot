@@ -40,7 +40,7 @@ export async function checkPluginEditors(
   )
   const check = loaded.checkPluginEditorEntry
   if (!check) {
-    throw new Error('this AICloud build has no custom editor check')
+    throw new Error('this imeteo build has no custom editor check')
   }
   const checks: PluginEditorCheck[] = []
   for (const editor of editors) {

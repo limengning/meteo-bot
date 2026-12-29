@@ -104,7 +104,7 @@ export function CommitMessageAiPane({
       title: t('auto.components.settings.CommitMessageAiPane.47e45cbd5a', 'Custom command'),
       description: t(
         'auto.components.settings.CommitMessageAiPane.1ef29f8c29',
-        'Command line AICloud runs when a text recipe uses Custom command.'
+        'Command line imeteo runs when a text recipe uses Custom command.'
       ),
       keywords: searchKeywords(
         [
@@ -182,7 +182,7 @@ export function CommitMessageAiPane({
         title={t('auto.components.settings.CommitMessageAiPane.47e45cbd5a', 'Custom command')}
         description={t(
           'auto.components.settings.CommitMessageAiPane.1ef29f8c29',
-          'Command line AICloud runs when a text recipe uses Custom command.'
+          'Command line imeteo runs when a text recipe uses Custom command.'
         )}
         keywords={customCommandSearchEntry.keywords}
         className="space-y-2 py-3"

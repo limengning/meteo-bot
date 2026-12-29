@@ -202,7 +202,7 @@ export async function deleteOldOrcaChats(
       }
     })
   } catch (error) {
-    console.warn('[workspace-cleanup] Deleting old AICloud chats stopped', error)
+    console.warn('[workspace-cleanup] Deleting old imeteo chats stopped', error)
   }
   reportChatHistoryCleanupRun({
     trigger: 'settings',

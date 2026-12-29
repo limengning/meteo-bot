@@ -28,7 +28,7 @@ function runtimeStatusLabel(state: RuntimeHostConnectionState, t: Translate = tr
     case 'runtime-unavailable':
       return t(
         'auto.components.status.bar.SshStatusSegment.runtime_unavailable_transport_up',
-        'AICloud unavailable'
+        'imeteo unavailable'
       )
     case 'workspace-window-closed':
       return t(
@@ -105,22 +105,22 @@ function runtimeFailureSummary(
     case 'runtime-unavailable':
       return t(
         'auto.components.status.bar.RuntimeHostStatusRow.runtime_unavailable',
-        'SSH transport is connected, but the AICloud runtime is unavailable'
+        'SSH transport is connected, but the imeteo runtime is unavailable'
       )
     case 'checking':
       return t(
         'auto.components.status.bar.RuntimeHostStatusRow.checking_host',
-        'AICloud is checking whether this host is reachable'
+        'imeteo is checking whether this host is reachable'
       )
     case 'reconnecting':
       return t(
         'auto.components.status.bar.RuntimeHostStatusRow.restoring_connection',
-        'AICloud is trying to restore the connection'
+        'imeteo is trying to restore the connection'
       )
     case 'disconnected':
       return t(
         'auto.components.status.bar.RuntimeHostStatusRow.host_unreachable',
-        'AICloud isn’t reachable on this host'
+        'imeteo isn’t reachable on this host'
       )
   }
 }
@@ -135,12 +135,12 @@ function runtimeFailureExplanation(
   if (state === 'runtime-unavailable') {
     return t(
       'auto.components.status.bar.RuntimeHostStatusRow.runtime_unavailable_explanation',
-      'The remote host may still be running; only the AICloud runtime connection is unavailable.'
+      'The remote host may still be running; only the imeteo runtime connection is unavailable.'
     )
   }
   return t(
     'auto.components.status.bar.RuntimeHostStatusRow.contact_note',
-    'The host may still be running; only the AICloud connection is unavailable.'
+    'The host may still be running; only the imeteo connection is unavailable.'
   )
 }
 

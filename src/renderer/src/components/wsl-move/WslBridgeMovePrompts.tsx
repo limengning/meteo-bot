@@ -88,7 +88,7 @@ export function WslBridgeMovePromptCard({
       <p className="text-xs leading-snug text-muted-foreground">
         {t(
           'wslMove.bridgePrompt.waits',
-          "Projects with running work can't move until it ends. AICloud won't stop it for you."
+          "Projects with running work can't move until it ends. imeteo won't stop it for you."
         )}
       </p>
       <div className="flex flex-wrap gap-1.5">

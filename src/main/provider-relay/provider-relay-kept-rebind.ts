@@ -1,13 +1,13 @@
 import { providerDiagnostic } from '../../shared/agent-session/failures/agent-session-failure'
 import type { ProviderRelayPlacementLogFields } from './provider-relay-placed-records'
 const KEPT_UNREACHABLE_START_DETAIL =
-  "AICloud can't reach this chat's agent, which may still be running, so it won't start a second one. Send again once AICloud reconnects to it."
+  "imeteo can't reach this chat's agent, which may still be running, so it won't start a second one. Send again once imeteo reconnects to it."
 const KEPT_UNDER_NEWER_ORCA_START_DETAIL =
-  "This chat's agent may still be running under a newer version of AICloud, so this version won't start a second one. Update AICloud to reconnect to it."
+  "This chat's agent may still be running under a newer version of imeteo, so this version won't start a second one. Update imeteo to reconnect to it."
 const KEPT_UNROUTED_START_DETAIL =
   "This chat's agent may still be running from an earlier session. Send again once it stops."
 const KEPT_TREE_CLOSE_UNPROVEN_START_DETAIL =
-  "This chat's previous agent exited, but AICloud couldn't confirm all of its subprocesses stopped, so it won't start a second one yet. Send again in a moment. If it keeps happening, restart the terminal daemon on the computer running this chat."
+  "This chat's previous agent exited, but imeteo couldn't confirm all of its subprocesses stopped, so it won't start a second one yet. Send again in a moment. If it keeps happening, restart the terminal daemon on the computer running this chat."
 
 export type KeptProviderRelayUnreachableReason =
   | 'unreachable'

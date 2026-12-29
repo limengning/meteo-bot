@@ -251,7 +251,7 @@ export function AddProjectHostSubmenu({
                     <span className="text-[11px] text-muted-foreground">
                       {t(
                         'auto.components.sidebar.AddRepoHostSelector.addRemoteServerDetail',
-                        'AICloud on another computer, no SSH needed.'
+                        'imeteo on another computer, no SSH needed.'
                       )}
                     </span>
                   </span>
@@ -273,7 +273,7 @@ export function AddProjectHostSubmenu({
                       <span className="text-[11px] text-muted-foreground">
                         {t(
                           'auto.components.sidebar.AddRepoHostSelector.addWslHostDetailNative',
-                          'Run an AICloud server inside a WSL 2 distro.'
+                          'Run an imeteo server inside a WSL 2 distro.'
                         )}
                       </span>
                     </span>

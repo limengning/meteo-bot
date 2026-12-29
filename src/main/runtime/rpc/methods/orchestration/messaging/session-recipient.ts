@@ -100,7 +100,7 @@ export function readSessionRecipient(
       ? { sessionId, address: formatOrcaSessionAddress(sessionId) }
       : {
           code: CODES.unknown,
-          message: `${recipient} does not name an AICloud session ID. No message was sent.`
+          message: `${recipient} does not name an imeteo session ID. No message was sent.`
         }
   }
   const sessionId = isOrcaSessionId(recipient) ? recipient : null
@@ -168,7 +168,7 @@ function refuseUnreachableSessionRecipient(
   if (!store) {
     return {
       code: CODES.unknown,
-      message: `Agent session ${sessionId} cannot be verified: this AICloud is not running its agent-session host. ${noEffect}`,
+      message: `Agent session ${sessionId} cannot be verified: this imeteo is not running its agent-session host. ${noEffect}`,
       unreachable: 'unverifiable'
     }
   }
@@ -179,7 +179,7 @@ function refuseUnreachableSessionRecipient(
   if (found.kind === 'unknown') {
     return {
       code: CODES.unknown,
-      message: `No AICloud agent session ${sessionId} exists on this host. ${noEffect}`,
+      message: `No imeteo agent session ${sessionId} exists on this host. ${noEffect}`,
       unreachable: 'unverifiable'
     }
   }
@@ -224,7 +224,7 @@ function providerIdRefusal(
   const address = `${ORCA_SESSION_ADDRESS_PREFIX}${root}`
   return {
     code: CODES.providerId,
-    message: `${id} is the provider's own session id, which changes on /clear. This session's AICloud session ID is ${address}; address it by that instead. ${noEffect}`
+    message: `${id} is the provider's own session id, which changes on /clear. This session's imeteo session ID is ${address}; address it by that instead. ${noEffect}`
   }
 }
 

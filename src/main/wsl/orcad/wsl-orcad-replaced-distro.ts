@@ -6,8 +6,8 @@ import type { WslAccountFacts } from './wsl-orcad-account-facts'
 export class WslDistroReplacedError extends OrcadHostUnsupportedError {
   constructor(distro: string) {
     super(
-      `${distro} was replaced, restored or imported again since AICloud last used it. If it is the ` +
-        'distro you want, choose Connect for it in Settings → Remote AICloud servers. If not, remove ' +
+      `${distro} was replaced, restored or imported again since imeteo last used it. If it is the ` +
+        'distro you want, choose Connect for it in Settings → Remote imeteo servers. If not, remove ' +
         'the host there. Nothing in the distro is deleted.'
     )
     this.name = 'WslDistroReplacedError'
@@ -30,7 +30,7 @@ export async function refuseReplacedDistro(
   }
   if (!account) {
     throw new Error(
-      `AICloud couldn't check whether ${distro} is still the distro it last used. Nothing was changed.`
+      `imeteo couldn't check whether ${distro} is still the distro it last used. Nothing was changed.`
     )
   }
   if (!pairedKey || ownKey !== pairedKey) {

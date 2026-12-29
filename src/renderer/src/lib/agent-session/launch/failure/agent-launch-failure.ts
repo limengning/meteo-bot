@@ -21,19 +21,19 @@ export function agentLaunchRecoveryMessage(recovery: Recovery): string {
     case 'reconnectServer':
       return translate(
         'agentLaunch.reconnectServer',
-        'Reconnect to this workspace’s AICloud server, then try again.'
+        'Reconnect to this workspace’s imeteo server, then try again.'
       )
     case 'updateServer':
       return translate(
         'agentLaunch.updateServer',
-        'Update AICloud on this workspace’s server, then try again.'
+        'Update imeteo on this workspace’s server, then try again.'
       )
     case 'wakeHost':
       return translate('agentLaunch.wakeHost', 'Wake this WSL host, then try again.')
     case 'refreshProjects':
       return translate(
         'auto.store.slices.workspace.cleanup.hostUnresolved',
-        'AICloud cannot tell which host owns this workspace. Refresh projects and review it again.'
+        'imeteo cannot tell which host owns this workspace. Refresh projects and review it again.'
       )
   }
 }

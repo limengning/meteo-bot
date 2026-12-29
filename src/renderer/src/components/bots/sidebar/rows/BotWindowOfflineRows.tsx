@@ -40,7 +40,7 @@ export function BotWindowOfflineStrip({
           : down === 'full'
             ? t(
                 'sidebar.botWindow.hostFullNotice',
-                '{{bot}}’s computer has reached its connection limit. AICloud will keep trying.',
+                '{{bot}}’s computer has reached its connection limit. imeteo will keep trying.',
                 { bot: botName }
               )
             : t(

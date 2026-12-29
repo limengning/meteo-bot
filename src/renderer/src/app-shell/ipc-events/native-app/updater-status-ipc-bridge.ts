@@ -11,7 +11,7 @@ function applyUpdaterStatus(status: UpdateStatus): void {
   if (status.automaticDownload && status.state === 'downloading') {
     if (!previous.automaticDownload || previous.state !== 'downloading') {
       toast.info(
-        translate('updates.automatic.downloading', 'Downloading AICloud {{version}}…', {
+        translate('updates.automatic.downloading', 'Downloading imeteo {{version}}…', {
           version: status.version
         }),
         { id: AUTOMATIC_UPDATE_TOAST_ID }
@@ -20,14 +20,14 @@ function applyUpdaterStatus(status: UpdateStatus): void {
   } else if (status.automaticDownload && status.state === 'downloaded' && status.installing) {
     if (!previous.automaticDownload || previous.state !== 'downloaded' || !previous.installing) {
       toast.loading(
-        translate('updates.automatic.installing', 'Installing AICloud {{version}}…', {
+        translate('updates.automatic.installing', 'Installing imeteo {{version}}…', {
           version: status.version
         }),
         {
           id: AUTOMATIC_UPDATE_TOAST_ID,
           description: translate(
             'updates.automatic.restarting',
-            'AICloud will restart automatically.'
+            'imeteo will restart automatically.'
           )
         }
       )

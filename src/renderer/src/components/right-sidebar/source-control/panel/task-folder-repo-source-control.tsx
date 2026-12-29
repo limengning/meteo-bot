@@ -350,7 +350,7 @@ function TaskFolderCompanion({
       <span>
         {t(
           'sourceControl.multiRepo.repoNotLoaded',
-          'This repository’s checkout isn’t loaded in AICloud yet.'
+          'This repository’s checkout isn’t loaded in imeteo yet.'
         )}
       </span>
       {canRegister ? (

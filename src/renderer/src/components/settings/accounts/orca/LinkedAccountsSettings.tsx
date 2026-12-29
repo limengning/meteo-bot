@@ -35,16 +35,16 @@ function linksErrorMessage(code: string, hostName: string | null): string {
       return hostName
         ? translate(
             'settings.linkedAccounts.signedOutOnHost',
-            'Sign {{host}} in to AICloud again.',
+            'Sign {{host}} in to imeteo again.',
             {
               host: hostName
             }
           )
-        : translate('settings.linkedAccounts.signedOut', 'Sign in to AICloud again.')
+        : translate('settings.linkedAccounts.signedOut', 'Sign in to imeteo again.')
     case 'cloud_unreachable':
       return translate(
         'settings.linkedAccounts.unreachable',
-        'AICloud could not be reached. Check your connection and try again.'
+        'imeteo could not be reached. Check your connection and try again.'
       )
     default:
       return translate('bots.errors.generic', 'Something went wrong. Try again.')

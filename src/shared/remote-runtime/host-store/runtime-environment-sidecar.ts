@@ -81,8 +81,8 @@ export class RuntimeEnvironmentSidecarInvalidError extends Error {
   constructor(path: string, environmentId?: string) {
     super(
       environmentId === undefined
-        ? `Could not read AICloud environment links at ${path}; the file is invalid.`
-        : `Could not read the AICloud environment link for ${environmentId} at ${path}; it may need a newer version of AICloud.`
+        ? `Could not read imeteo environment links at ${path}; the file is invalid.`
+        : `Could not read the imeteo environment link for ${environmentId} at ${path}; it may need a newer version of imeteo.`
     )
     this.name = 'RuntimeEnvironmentSidecarInvalidError'
   }

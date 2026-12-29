@@ -45,7 +45,7 @@ export async function checkManagedServerUpdate(
       onUpdating
     })
   } catch (error) {
-    console.warn('[ssh] Could not check the managed AICloud server for an update:', error)
+    console.warn('[ssh] Could not check the managed imeteo server for an update:', error)
     return {
       note: {
         state: 'check-failed',

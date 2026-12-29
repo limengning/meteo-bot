@@ -24,7 +24,7 @@ export type BotToolLostLoginFix = 'sign-in' | 'key' | null
 
 /** What the relay tells an agent, and `orca bot tools` its owner, about a lost login. */
 export const BOT_TOOL_LOST_LOGIN =
-  'AICloud can’t find this tool’s saved sign-in or key on this computer. Sign in again, or enter its key again, in AICloud.'
+  'imeteo can’t find this tool’s saved sign-in or key on this computer. Sign in again, or enter its key again, in imeteo.'
 
 export function lostBotToolLogin(
   reader: BotToolCredentialsReader,

@@ -248,8 +248,8 @@ export function McpDiscoveredRow({
         {server.movable ? (
           <Button variant="outline" size="sm" disabled={busy} onClick={moves ? onMove : onCopy}>
             {moves
-              ? t('settings.mcpServers.found.move', 'Move to AICloud')
-              : t('settings.mcpServers.found.copy', 'Copy to AICloud')}
+              ? t('settings.mcpServers.found.move', 'Move to imeteo')
+              : t('settings.mcpServers.found.copy', 'Copy to imeteo')}
           </Button>
         ) : null}
         {(server.movable && moves) || (onOpenFile && server.files.length > 0) ? (
@@ -271,7 +271,7 @@ export function McpDiscoveredRow({
                 <>
                   <DropdownMenuItem onSelect={onCopy}>
                     <Copy />
-                    {t('settings.mcpServers.found.copy', 'Copy to AICloud')}
+                    {t('settings.mcpServers.found.copy', 'Copy to imeteo')}
                   </DropdownMenuItem>
                   {onOpenFile && server.files.length > 0 ? <DropdownMenuSeparator /> : null}
                 </>

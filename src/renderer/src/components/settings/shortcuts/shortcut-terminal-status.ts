@@ -61,7 +61,7 @@ export function getShortcutTerminalStatus(
     }).length > 0
   return activeInTerminal
     ? {
-        label: t('auto.components.settings.ShortcutsPane.2a0e8aeccf', 'AICloud first'),
+        label: t('auto.components.settings.ShortcutsPane.2a0e8aeccf', 'imeteo first'),
         description: t(
           'auto.components.settings.ShortcutsPane.dfa8ff612f',
           'Also runs while a terminal or TUI has keyboard focus.'

@@ -84,7 +84,7 @@ async function verifyWslOrcadPairing(
   if (identity.verdict === 'unreachable') {
     noteUnansweredWslServer(launch.distro)
     console.warn(
-      `[wsl] AICloud server in ${launch.distro} did not answer its bridge: ${identity.detail}`
+      `[wsl] imeteo server in ${launch.distro} did not answer its bridge: ${identity.detail}`
     )
   }
   return pairingOffer
@@ -112,6 +112,6 @@ export async function verifyWslOrcadIdentity(
       })
     : {
         verdict: 'foreign',
-        detail: 'The AICloud server in WSL published an invalid pairing offer.'
+        detail: 'The imeteo server in WSL published an invalid pairing offer.'
       }
 }

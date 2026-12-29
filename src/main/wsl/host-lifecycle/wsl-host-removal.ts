@@ -24,7 +24,7 @@ export type WslHostRemoval = { serverStop: WslHostServerStop; removed: boolean }
 const FORGOTTEN: WslHostServerStop = {
   stopped: false,
   verdict: 'unverifiable',
-  reason: 'AICloud didn’t contact the distro, so its server may still be running there.',
+  reason: 'imeteo didn’t contact the distro, so its server may still be running there.',
   forgotten: true
 }
 

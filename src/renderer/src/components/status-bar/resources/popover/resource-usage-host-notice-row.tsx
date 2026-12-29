@@ -71,12 +71,12 @@ export function HostRecoveryBlock({
             unreachable
               ? t(
                   'bots.page.serverDownBody',
-                  'Check that AICloud is running on {{host}}, then reconnect.',
+                  'Check that imeteo is running on {{host}}, then reconnect.',
                   { host: HOST_MARK }
                 )
               : t(
                   'resourceManager.serverNeedsUpdateBody',
-                  'Update AICloud on {{host}} to see its resources.',
+                  'Update imeteo on {{host}} to see its resources.',
                   { host: HOST_MARK }
                 ),
             host

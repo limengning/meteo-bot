@@ -204,7 +204,7 @@ export class ConnectorPollClient {
       }
     }
     if (this.stopReason) {
-      console.warn(`[connector] AICloud stopped this connection: ${this.stopReason}`)
+      console.warn(`[connector] imeteo stopped this connection: ${this.stopReason}`)
     }
   }
 

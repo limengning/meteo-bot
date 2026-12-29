@@ -84,7 +84,7 @@ export function statusFromState(
         state: 'partial',
         configPath: pluginPath,
         managedHooksPresent: false,
-        detail: 'Amp AICloud status plugin exists but is not AICloud-managed'
+        detail: 'Amp imeteo status plugin exists but is not imeteo-managed'
       }
     case 'error':
       return {

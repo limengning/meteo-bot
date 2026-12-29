@@ -142,7 +142,7 @@ export function UpdateErrorCardContent({
 
       {blockers && blockers.length > 0 && (
         <ul
-          aria-label={t('updates.installBlock.instancesLabel', 'Instances using AICloud')}
+          aria-label={t('updates.installBlock.instancesLabel', 'Instances using imeteo')}
           className="space-y-2"
         >
           {blockers.map(({ pid, kind }) => (
@@ -153,8 +153,8 @@ export function UpdateErrorCardContent({
                   : kind === 'server'
                     ? t('updates.installBlock.serverLabel', 'Background server')
                     : kind === 'window'
-                      ? t('updates.installBlock.windowLabel', 'Other AICloud window')
-                      : t('updates.installBlock.instanceLabel', 'Other AICloud instance')}
+                      ? t('updates.installBlock.windowLabel', 'Other imeteo window')
+                      : t('updates.installBlock.instanceLabel', 'Other imeteo instance')}
               </span>
               <span className="font-mono text-muted-foreground">
                 {t('updates.installBlock.processId', 'PID {{pid}}', { pid })}

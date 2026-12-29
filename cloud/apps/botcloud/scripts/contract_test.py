@@ -1,4 +1,4 @@
-"""Contract test: simulates the exact AICloud desktop flow against a running server.
+"""Contract test: simulates the exact imeteo desktop flow against a running server.
 
 Usage: .venv/Scripts/python.exe scripts/contract_test.py [base_url]
 """

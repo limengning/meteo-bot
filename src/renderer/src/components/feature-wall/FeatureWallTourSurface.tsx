@@ -73,7 +73,7 @@ export function FeatureWallTourSurface({
     footerTextOverride === undefined
       ? t(
           'auto.components.feature.wall.FeatureWallTourSurface.reopenHint',
-          'Reopen any time from Help > Explore AICloud.'
+          'Reopen any time from Help > Explore imeteo.'
         )
       : footerTextOverride
   const settings = useAppStoreKey('settings')

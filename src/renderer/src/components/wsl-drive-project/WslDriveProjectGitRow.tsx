@@ -80,7 +80,7 @@ export function WslDriveProjectGitRow({
           label={t('wslDriveProject.label', 'Git')}
           description={t(
             'wslDriveProject.converted',
-            'AICloud runs Git on Windows for this project. Terminals and agents still run in {{distro}}.',
+            'imeteo runs Git on Windows for this project. Terminals and agents still run in {{distro}}.',
             { distro: resolution.runtime.distro }
           )}
           control={null}
@@ -99,7 +99,7 @@ export function WslDriveProjectGitRow({
       setStep({ kind: 'review', preview: await window.api.wslDriveProject.preview(projectId) })
     } catch {
       setStep({ kind: 'idle' })
-      toast.error(t('wslDriveProject.checkFailed', 'AICloud could not check this project.'))
+      toast.error(t('wslDriveProject.checkFailed', 'imeteo could not check this project.'))
     }
   }
   const convert = async (preview: WslDriveProjectPreview): Promise<void> => {
@@ -117,7 +117,7 @@ export function WslDriveProjectGitRow({
       setStep({ kind: 'idle' })
     } catch {
       setStep({ kind: 'review', preview })
-      toast.error(t('wslDriveProject.convertFailed', 'AICloud could not switch Git.'))
+      toast.error(t('wslDriveProject.convertFailed', 'imeteo could not switch Git.'))
     }
   }
   // Git for Windows rewrites the WSL-made links, then the project is checked again.
@@ -144,7 +144,7 @@ export function WslDriveProjectGitRow({
           legacy
             ? t(
                 'wslDriveProject.legacyDescription',
-                'AICloud runs Git for this project on Windows, except workspace commands, which run in {{distro}}. Pick one Git for all of it; terminals and agents stay in {{distro}}.',
+                'imeteo runs Git for this project on Windows, except workspace commands, which run in {{distro}}. Pick one Git for all of it; terminals and agents stay in {{distro}}.',
                 { distro: resolution.runtime.distro }
               )
             : t(
@@ -182,7 +182,7 @@ export function WslDriveProjectGitRow({
           <p className="text-xs text-muted-foreground">
             {t(
               'wslDriveProject.review',
-              'Nothing in AICloud changes for this project: its tabs, terminals, chats and workspaces stay as they are. Running terminals keep going.'
+              'Nothing in imeteo changes for this project: its tabs, terminals, chats and workspaces stay as they are. Running terminals keep going.'
             )}
           </p>
           {offersLineEndings ? (

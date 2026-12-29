@@ -75,7 +75,7 @@ pub fn run_if_requested() {
         .status()
     {
         Ok(status) => std::process::exit(status.code().unwrap_or(1)),
-        Err(error) => crate::fail(&format!("Unable to reopen AICloud: {error}")),
+        Err(error) => crate::fail(&format!("Unable to reopen imeteo: {error}")),
     }
 }
 

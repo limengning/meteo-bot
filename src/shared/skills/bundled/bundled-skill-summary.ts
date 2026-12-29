@@ -38,13 +38,13 @@ const OP_PLAN_STATE: Readonly<Record<BundledSkillOpKind, BundledSkillPlanState>>
 
 export const BUNDLED_SKILL_LEAVE_REASON_TEXT: Readonly<Record<BundledSkillLeaveReason, string>> = {
   // Why neutral: an older Orca release with extra files and a hand edit both land here.
-  edited: "This copy differs from AICloud's",
-  'other-build': 'Installed by another AICloud version',
+  edited: "This copy differs from imeteo's",
+  'other-build': 'Installed by another imeteo version',
   other: 'A different skill uses this name',
-  unwritable: "AICloud can't write to this folder",
-  unreadable: "AICloud can't read every file",
+  unwritable: "imeteo can't write to this folder",
+  unreadable: "imeteo can't read every file",
   busy: 'Another install is still running',
-  'shared-not-current': "The shared copy isn't AICloud's"
+  'shared-not-current': "The shared copy isn't imeteo's"
 }
 
 /** What Update does at one location, for plain-text surfaces; the app translates its own. */

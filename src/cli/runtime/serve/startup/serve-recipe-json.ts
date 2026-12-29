@@ -85,8 +85,8 @@ export function waitForRecipeJson(child: ChildProcess): Promise<number> {
         new RuntimeClientError(
           'runtime_serve_failed',
           typeof code === 'number'
-            ? `AICloud serve exited before printing valid recipe JSON with code ${code}.`
-            : `AICloud serve exited before printing valid recipe JSON via ${signal}.`
+            ? `imeteo serve exited before printing valid recipe JSON with code ${code}.`
+            : `imeteo serve exited before printing valid recipe JSON via ${signal}.`
         )
       )
     }

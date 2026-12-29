@@ -96,7 +96,7 @@ function formatForkSyncResult(result: GitForkSyncResult): { title: string; descr
       blockedDescription ??
       translate(
         'auto.components.settings.RepositoryForkSyncSection.blockedFallback',
-        'AICloud could not fast-forward this fork safely.'
+        'imeteo could not fast-forward this fork safely.'
       )
   }
 }

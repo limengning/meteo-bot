@@ -41,7 +41,7 @@ export class RecipeWorkspaceRemovals {
 
   remove(params: RecipeWorkspaceRemoveParams): Promise<RecipeWorkspaceRemoval> {
     if (!this.hooks) {
-      throw new Error('This AICloud host cannot remove recipe workspaces.')
+      throw new Error('This imeteo host cannot remove recipe workspaces.')
     }
     return this.hooks.remove(params)
   }

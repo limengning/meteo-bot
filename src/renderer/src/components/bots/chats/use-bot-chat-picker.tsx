@@ -149,14 +149,14 @@ export function useBotChatPicker(
           why: hostLabel
             ? t(
                 'bots.chat.mentionChatOlderHost',
-                "The AICloud on {{host}} can't send to a specific chat yet.",
+                "The imeteo on {{host}} can't send to a specific chat yet.",
                 {
                   host: hostLabel
                 }
               )
             : t(
                 'bots.chat.mentionChatOlderHostHere',
-                "This AICloud can't send to a specific chat yet."
+                "This imeteo can't send to a specific chat yet."
               )
         }
       }
@@ -340,7 +340,7 @@ function chatPick(
         state: 'unavailable',
         why: t(
           'bots.chat.mentionChatUnverifiable',
-          "AICloud can't confirm this chat can take messages."
+          "imeteo can't confirm this chat can take messages."
         )
       }
   }

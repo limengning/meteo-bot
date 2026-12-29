@@ -242,7 +242,7 @@ export function MobileBotSlackSetup(props: {
                   ? step.unsure
                     ? t(
                         'bots.slack.reconnect.whyNeeded',
-                        'AICloud has no working Slack token for this workspace.'
+                        'imeteo has no working Slack token for this workspace.'
                       )
                     : t(
                         'bots.slack.reconnect.stopped',
@@ -251,7 +251,7 @@ export function MobileBotSlackSetup(props: {
                       )
                   : t(
                       'bots.slack.token.kept',
-                      'AICloud keeps this token encrypted so your next bots in this workspace can reuse it.'
+                      'imeteo keeps this token encrypted so your next bots in this workspace can reuse it.'
                     )
               }
             >

@@ -73,11 +73,11 @@ export function emitBrowserCookieRefreshToast({
     keptChangedSites.length > 0
       ? translate(
           'browser.cookieRefresh.toast.keptChanged',
-          'Kept {{count}} sites that changed in AICloud: {{sites}}',
+          'Kept {{count}} sites that changed in imeteo: {{sites}}',
           {
             count: keptChangedSites.length,
             sites: formatKeptSiteList(keptChangedSites),
-            defaultValue_one: 'Kept {{count}} site that changed in AICloud: {{sites}}'
+            defaultValue_one: 'Kept {{count}} site that changed in imeteo: {{sites}}'
           }
         )
       : null

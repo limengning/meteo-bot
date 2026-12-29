@@ -26,13 +26,13 @@ function showClaudeThemeSyncOffer(): void {
   // Why settle before showing: shown means answered, so a dismiss, quit or reload never asks again.
   void updateSettings({ claudeCodeThemeSyncOffer: 'settled' })
   toast(
-    translate('terminal.claudeThemeSyncOffer.title', 'Match Claude Code to your AICloud theme?'),
+    translate('terminal.claudeThemeSyncOffer.title', 'Match Claude Code to your imeteo theme?'),
     {
       // Why a stable id: a late settings sync can't stack a second offer.
       id: OFFER_TOAST_ID,
       description: translate(
         'terminal.claudeThemeSyncOffer.description',
-        'Claude Code on this computer would use your terminal colors and follow theme changes, including outside AICloud. You can change this in Settings.'
+        'Claude Code on this computer would use your terminal colors and follow theme changes, including outside imeteo. You can change this in Settings.'
       ),
       duration: Infinity,
       classNames: TRAILING_ACTIONS_CLASS_NAMES,
@@ -47,7 +47,7 @@ function showClaudeThemeSyncOffer(): void {
                 {
                   description: translate(
                     'terminal.claudeThemeSyncOffer.acceptedDescription',
-                    'New Claude Code sessions on this computer use your AICloud theme.'
+                    'New Claude Code sessions on this computer use your imeteo theme.'
                   )
                 }
               ),

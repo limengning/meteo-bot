@@ -71,12 +71,12 @@ export async function mergeUpstreamFiles({ ours, base, theirs, paths, write = tr
         }
         report.removed.push(file)
       } else {
-        report.conflicts.push(`${file}: upstream deleted it, AICloud changed it`)
+        report.conflicts.push(`${file}: upstream deleted it, imeteo changed it`)
       }
       continue
     }
     if (mine === null && before !== null) {
-      report.conflicts.push(`${file}: AICloud deleted it, upstream changed it`)
+      report.conflicts.push(`${file}: imeteo deleted it, upstream changed it`)
       continue
     }
     if (mine !== null && before === null) {

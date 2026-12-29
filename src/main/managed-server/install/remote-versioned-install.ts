@@ -47,15 +47,15 @@ export async function readLocalFullVersion(localDir: string): Promise<string> {
       throw error
     }
     throw new Error(
-      `AICloud's local server build is missing its version marker at ${versionFile}. ` +
-        `This usually indicates a packaging or build problem; reinstall AICloud.`
+      `imeteo's local server build is missing its version marker at ${versionFile}. ` +
+        `This usually indicates a packaging or build problem; reinstall imeteo.`
     )
   })
   const v = raw.trim()
   if (!v) {
     throw new Error(
-      `AICloud's local server version marker at ${versionFile} is empty. ` +
-        `This usually indicates a packaging or build problem; reinstall AICloud.`
+      `imeteo's local server version marker at ${versionFile} is empty. ` +
+        `This usually indicates a packaging or build problem; reinstall imeteo.`
     )
   }
   return v

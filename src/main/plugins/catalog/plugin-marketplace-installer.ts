@@ -112,7 +112,7 @@ export class PluginMarketplaceInstaller {
         ok: false,
         error: listing.blockedByKillList?.team
           ? blockedReason
-          : `plugin is blocked by AICloud's safety list: ${blockedReason}`
+          : `plugin is blocked by imeteo's safety list: ${blockedReason}`
       }
     }
     const incompatible = this.releaseCompatibilityError(listing)

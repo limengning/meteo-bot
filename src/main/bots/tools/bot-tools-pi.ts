@@ -24,7 +24,7 @@ export function piMcpServersExtensionSource(envName: string): string {
     '    try {',
     '      pi.registerMcpServer(name, config)',
     '    } catch (error) {',
-    '      console.error(`AICloud could not add the tool ${name}:`, error)',
+    '      console.error(`imeteo could not add the tool ${name}:`, error)',
     '    }',
     '  }',
     '}',

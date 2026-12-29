@@ -23,7 +23,7 @@ export function CodexSharedSettingsNoticeCardBody({
         <div className="flex items-center gap-2">
           <Info className="size-4 text-muted-foreground" />
           <CardTitle id="codex-shared-settings-notice-heading">
-            {t('terminal.codexSharedSettingsNotice.title', 'Codex in AICloud now uses ~/.codex')}
+            {t('terminal.codexSharedSettingsNotice.title', 'Codex in imeteo now uses ~/.codex')}
           </CardTitle>
         </div>
       </CardHeader>
@@ -31,7 +31,7 @@ export function CodexSharedSettingsNoticeCardBody({
         <CardDescription>
           {t(
             'terminal.codexSharedSettingsNotice.description',
-            'Codex may ask again to trust folders or approve commands. Re-add any connectors you added only in AICloud.'
+            'Codex may ask again to trust folders or approve commands. Re-add any connectors you added only in imeteo.'
           )}
         </CardDescription>
       </CardContent>

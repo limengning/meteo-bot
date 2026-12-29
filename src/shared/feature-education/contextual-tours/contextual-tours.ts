@@ -144,7 +144,7 @@ export const CONTEXTUAL_TOURS = [
       {
         id: 'browser-logins',
         title: 'Stay logged in',
-        body: 'Bring your existing logins into AICloud to stay signed in immediately.',
+        body: 'Bring your existing logins into imeteo to stay signed in immediately.',
         // Prefer visible Import; use overflow after the hint is dismissed.
         targetSelector:
           '[data-contextual-tour-target="browser-import-hint"], [data-contextual-tour-target="browser-import-cookies-control"]',

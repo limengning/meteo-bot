@@ -92,11 +92,11 @@ export async function createManagedOrcadEnvironment(
     const targetGeneration = claimed.generation
     if (targetGeneration === undefined) {
       throw new Error(
-        'The SSH registration for this host’s AICloud server has no durable generation.'
+        'The SSH registration for this host’s imeteo server has no durable generation.'
       )
     }
     if (registered && getOrcadSshDeployment(registered)?.sshTargetGeneration !== targetGeneration) {
-      throw new Error('The saved AICloud server for this host has a stale SSH target generation.')
+      throw new Error('The saved imeteo server for this host has a stale SSH target generation.')
     }
     let environmentRegistered = false
     let wslHold: Awaited<ReturnType<typeof holdWslForSshUpgrade>> = null
@@ -117,7 +117,7 @@ export async function createManagedOrcadEnvironment(
         const current = await ensureOrcadManagedTunnel(userDataPath, registered.id)
         const activeVersion = context.activationRecord.active
         if (!activeVersion) {
-          throw new Error('This host’s AICloud server has no active runtime version.')
+          throw new Error('This host’s imeteo server has no active runtime version.')
         }
         return {
           outcome: 'already-current',

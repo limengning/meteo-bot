@@ -49,18 +49,18 @@ const agentsListResult = lazyZodSchema(() =>
       .array(
         z.object({
           /** Its terminal, as `workspace.readContext` and `terminal.sendText` name it; null when
-           *  AICloud cannot tie the agent's pane to a terminal it lists. */
+           *  imeteo cannot tie the agent's pane to a terminal it lists. */
           terminalId: z.string().min(1).max(1024).nullable(),
           title: z.string().max(512).nullable(),
-          /** Which agent runs there (`claude`, `codex`, ...), when AICloud knows. */
+          /** Which agent runs there (`claude`, `codex`, ...), when imeteo knows. */
           agent: z.string().max(128).nullable(),
           state: z.enum(AGENT_STATUS_STATES),
           /** When it entered `state`, in ms since the epoch. */
           stateStartedAt: z.number().finite(),
-          /** The agent's own session id, which `agent.resume` takes; null when AICloud has none.
+          /** The agent's own session id, which `agent.resume` takes; null when imeteo has none.
            *  Absent before host API 1.8. */
           sessionId: pluginAgentSessionIdSchema.nullable().optional(),
-          /** The orchestration task AICloud dispatched to this agent and that is still open, with its
+          /** The orchestration task imeteo dispatched to this agent and that is still open, with its
            *  title (`''` when the task has none); null when it runs none, including once its task
            *  completed or failed. Absent before host API 1.9. */
           task: z

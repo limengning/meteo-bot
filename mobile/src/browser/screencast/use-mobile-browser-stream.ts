@@ -190,7 +190,7 @@ export function useMobileBrowserStream(args: MobileBrowserStreamArgs) {
         setError(
           translate(
             'browser.stream.updateApp',
-            'Update the AICloud app to stream browser tabs here.'
+            'Update the imeteo app to stream browser tabs here.'
           )
         )
       } else if (screencastSupported === false) {

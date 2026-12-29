@@ -5,7 +5,7 @@ description: Local worktree setup, terminal defaults, shared directories, and co
 
 Put `orca.yaml` and `.worktreeinclude` at the repository root. `orca.yaml` supplies project defaults; `.worktreeinclude` lists ignored files to carry into new worktrees. Commit these configuration files so other users can use the same rules. Keep secrets in the ignored files they refer to.
 
-This reference covers **local Git worktrees**. [Folder workspaces](/docs/model/worktrees#multi-repo-project-groups--folder-workspaces) do not create a Git checkout or run these copy/share steps. For other execution targets, see [Ways to run AICloud](/docs/ways-to-run).
+This reference covers **local Git worktrees**. [Folder workspaces](/docs/model/worktrees#multi-repo-project-groups--folder-workspaces) do not create a Git checkout or run these copy/share steps. For other execution targets, see [Ways to run imeteo](/docs/ways-to-run).
 
 ## Example
 
@@ -31,7 +31,7 @@ The `.cache` directory must already exist and be gitignored in the primary check
 
 ## Accepted keys and defaults
 
-All keys are optional. Script, title, command, and path values must be strings; AICloud trims them and drops empty or oversized values. Invalid fields are skipped while valid siblings still apply. Unknown keys do not configure additional behavior.
+All keys are optional. Script, title, command, and path values must be strings; imeteo trims them and drops empty or oversized values. Invalid fields are skipped while valid siblings still apply. Unknown keys do not configure additional behavior.
 
 | Key                          | Accepted value                                                                                                                                                                                        | When omitted                                                          |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
@@ -46,7 +46,7 @@ All keys are optional. Script, title, command, and path values must be strings; 
 
 ### Parse failures and limits
 
-**Invalid YAML or a duplicate mapping key anywhere rejects the whole file.** AICloud does not keep the last duplicate value. A non-mapping root, excessive alias expansion, or an oversized file also produces no configuration. A YAML checker that accepts duplicate keys does not establish that AICloud will accept the file.
+**Invalid YAML or a duplicate mapping key anywhere rejects the whole file.** imeteo does not keep the last duplicate value. A non-mapping root, excessive alias expansion, or an oversized file also produces no configuration. A YAML checker that accepts duplicate keys does not establish that imeteo will accept the file.
 
 | Limit                                                                                                     | Result when exceeded                                                                                          |
 | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -59,7 +59,7 @@ All keys are optional. Script, title, command, and path values must be strings; 
 
 ## Which checkout supplies the configuration?
 
-The **primary checkout** is the repository folder registered in AICloud. It may be on a different branch from the new worktree.
+The **primary checkout** is the repository folder registered in imeteo. It may be on a different branch from the new worktree.
 
 | Configuration                                         | Read from                                                                                    |
 | ----------------------------------------------------- | -------------------------------------------------------------------------------------------- |
@@ -73,7 +73,7 @@ Changing a feature branch's `.worktreeinclude` or shared-directory list does not
 
 ## Setup, archive, and command selection
 
-In **Settings → Repository**, setup can run automatically, ask each time, or be skipped by default. A new repository defaults to running setup. The [CLI](/docs/cli/reference#worktrees) accepts `--setup run|skip|inherit`; `inherit` follows that Settings policy. A valid file does not bypass AICloud's command approval.
+In **Settings → Repository**, setup can run automatically, ask each time, or be skipped by default. A new repository defaults to running setup. The [CLI](/docs/cli/reference#worktrees) accepts `--setup run|skip|inherit`; `inherit` follows that Settings policy. A valid file does not bypass imeteo's command approval.
 
 **Command source & orca.yaml** controls setup and archive scripts:
 
@@ -83,13 +83,13 @@ In **Settings → Repository**, setup can run automatically, ask each time, or b
 | **Local only** (`local-only`)      | Only the local hook; the YAML hook is ignored.  |
 | **Run both** (`run-both`)          | YAML first, then local, joined into one script. |
 
-When no source choice is saved, a nonempty local hook selects **Local only** for that hook; otherwise AICloud uses **orca.yaml only**. Shared directories are independent of this command-source choice.
+When no source choice is saved, a nonempty local hook selects **Local only** for that hook; otherwise imeteo uses **orca.yaml only**. Shared directories are independent of this command-source choice.
 
-Setup runs in a **Setup** terminal. On macOS/Linux, AICloud writes a Bash runner with `set -e`; supported shell options on a leading `#!` line are replayed. On native Windows, the runner uses `.cmd` syntax. `if`, `for`, `( )` blocks, `rem`, `::`, labels and `^` continuations run as written, and AICloud puts `call` before each command so npm and pnpm `.cmd` shims return to the script. Setup stops after any line that fails, including lines inside blocks; a one-line `for` is checked after its last pass. `exit /b N` sets the setup exit code. A leading POSIX-shell `#!` line opts into Bash only when Git Bash is configured and available; otherwise the `.cmd` runner refuses the script before running any commands. Choosing PowerShell as the terminal does not turn a setup script into PowerShell code.
+Setup runs in a **Setup** terminal. On macOS/Linux, imeteo writes a Bash runner with `set -e`; supported shell options on a leading `#!` line are replayed. On native Windows, the runner uses `.cmd` syntax. `if`, `for`, `( )` blocks, `rem`, `::`, labels and `^` continuations run as written, and imeteo puts `call` before each command so npm and pnpm `.cmd` shims return to the script. Setup stops after any line that fails, including lines inside blocks; a one-line `for` is checked after its last pass. `exit /b N` sets the setup exit code. A leading POSIX-shell `#!` line opts into Bash only when Git Bash is configured and available; otherwise the `.cmd` runner refuses the script before running any commands. Choosing PowerShell as the terminal does not turn a setup script into PowerShell code.
 
-When a Windows workspace runs setup across linked repositories, all scripts share one shell. To use Git Bash, select it in AICloud and start each setup script with `#!/usr/bin/env bash`. To use cmd, write each script in batch syntax and omit interpreter lines. AICloud stops before running setup if the scripts mix these formats.
+When a Windows workspace runs setup across linked repositories, all scripts share one shell. To use Git Bash, select it in imeteo and start each setup script with `#!/usr/bin/env bash`. To use cmd, write each script in batch syntax and omit interpreter lines. imeteo stops before running setup if the scripts mix these formats.
 
-In a multi-repository batch, each repository runs as a subroutine. Use unique label names across repositories. AICloud scopes a plain `exit` to the current subroutine. Inside a nested `call :label`, `exit 0` returns to its caller and setup continues there. To end setup for that repository, run `exit /b 0` at the top level of its script.
+In a multi-repository batch, each repository runs as a subroutine. Use unique label names across repositories. imeteo scopes a plain `exit` to the current subroutine. Inside a nested `call :label`, `exit 0` returns to its caller and setup continues there. To end setup for that repository, run `exit /b 0` at the top level of its script.
 
 The setup runner receives:
 
@@ -140,9 +140,9 @@ Use **one entry per line**. Blank lines and lines starting with `#` are ignored;
 - **Literal paths** are lines without `*`, `?`, or a leading `!`. They are anchored to the repository root, so `.env` and `/.env` both mean only the root `.env`. Backslashes, a leading `./` or `/`, and trailing `/` are normalized and duplicates are removed. Use relative paths without traversal or `.git`.
 - **Patterns** are all other lines. Git matches them with its own `.gitignore` rules: `**/.envrc` matches at any depth, a leading `/` anchors to the root, a trailing `/` matches only directories, and `!` excludes what an earlier pattern matched. Use `/` as the separator. As in `.gitignore`, `!` cannot exclude a file inside a directory that already matched, so write `cache/*` rather than `cache/` before `!cache/secret.json`. `!` does not remove a literal path.
 
-AICloud searches inside a gitignored directory only when a pattern spells out that directory's name or the name of one of its parents. Below a named parent, it looks only as deep as the pattern can match: `apps/*/.env` looks inside a gitignored `apps/web/`, but not inside `apps/web/dist/`. `node_modules/` is searched only when a pattern spells out its own name, so `**/.envrc` does not look inside it, while `**/generated-src/jooq/**` does look inside `generated-src/`. A directory that contains another worktree is never copied by a pattern.
+imeteo searches inside a gitignored directory only when a pattern spells out that directory's name or the name of one of its parents. Below a named parent, it looks only as deep as the pattern can match: `apps/*/.env` looks inside a gitignored `apps/web/`, but not inside `apps/web/dist/`. `node_modules/` is searched only when a pattern spells out its own name, so `**/.envrc` does not look inside it, while `**/generated-src/jooq/**` does look inside `generated-src/`. A directory that contains another worktree is never copied by a pattern.
 
-The include file must be a regular file no larger than 256 KiB. AICloud considers at most 1,000 valid literal paths and copies at most 10,000 pattern matches.
+The include file must be a regular file no larger than 256 KiB. imeteo considers at most 1,000 valid literal paths and copies at most 10,000 pattern matches.
 
 Ordinary include copying is limited to **2 GiB total file bytes and 50,000 filesystem entries** per new worktree, measured before copying. APFS clones do not consume the byte budget, but still consume the entry budget; a fallback to ordinary copying must fit the byte budget. An entry that exceeds the remaining budget is skipped and creation reports a warning. Earlier refused entries can also exhaust the bounded sizing walk, leaving later entries unmeasured. These are admission limits, not quotas against files growing during copying.
 

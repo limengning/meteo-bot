@@ -56,8 +56,8 @@ export function MobileBotComputerPage(props: {
         : account.state === 'signed-in'
           ? account.email
           : account.state === 'signed-out'
-            ? t('bots.settings.signedOut', 'Signed out of AICloud')
-            : t('bots.settings.signInChanged', 'AICloud sign-in changed')
+            ? t('bots.settings.signedOut', 'Signed out of imeteo')
+            : t('bots.settings.signInChanged', 'imeteo sign-in changed')
   const CopyIcon = copiedText === folderPath ? Check : Copy
   const icon = (Icon: typeof Laptop) => <Icon size={18} color={colors.textSecondary} />
   return (
@@ -85,7 +85,7 @@ export function MobileBotComputerPage(props: {
         />
         <ListRow
           leading={icon(CircleUserRound)}
-          title={t('bots.settings.orcaAccount', 'AICloud account')}
+          title={t('bots.settings.orcaAccount', 'imeteo account')}
           value={accountLine}
         />
         {folderPath ? (

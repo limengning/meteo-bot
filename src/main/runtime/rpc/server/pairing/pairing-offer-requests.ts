@@ -40,7 +40,7 @@ const NO_PAIRING_ADDRESS_GUIDANCE =
   'No reachable network address is available for pairing. Connect to Wi‑Fi or Tailscale, or pick an address manually.'
 
 const LOOPBACK_PINNED_GUIDANCE =
-  'This AICloud listens only on loopback, so nothing can dial it directly. Give an address that forwards to it, such as a tunnel or SSH port-forward.'
+  'This imeteo listens only on loopback, so nothing can dial it directly. Give an address that forwards to it, such as a tunnel or SSH port-forward.'
 
 function isLoopbackPinned(server: PairingOfferServer): boolean {
   return pinnedListenerAddress(server.getNetworkExposureBindHost()) === null
@@ -56,7 +56,7 @@ function noPairingAddress(
   return pairingUnavailable(
     'invalid_advertised_endpoint',
     scope === 'mobile'
-      ? `${LOOPBACK_PINNED_GUIDANCE} Or pair the phone through AICloud Relay.`
+      ? `${LOOPBACK_PINNED_GUIDANCE} Or pair the phone through imeteo Relay.`
       : LOOPBACK_PINNED_GUIDANCE
   )
 }
@@ -179,15 +179,15 @@ function ownerRelayGuidance(
     return null
   }
   if (failure.code === 'relay_signed_out') {
-    return 'AICloud Relay needs this host signed in to AICloud. Run `orca auth login` here, then retry.'
+    return 'imeteo Relay needs this host signed in to imeteo. Run `orca auth login` here, then retry.'
   }
   if (failure.code === 'relay_not_entitled') {
-    return 'AICloud Relay isn’t included with the AICloud account this host is signed in to.'
+    return 'imeteo Relay isn’t included with the imeteo account this host is signed in to.'
   }
   if (failure.stage === 'provider_missing') {
-    return 'AICloud Relay isn’t running on this host yet. Retry in a moment; `orca auth status` shows whether this host is signed in.'
+    return 'imeteo Relay isn’t running on this host yet. Retry in a moment; `orca auth status` shows whether this host is signed in.'
   }
-  return loopbackPinned ? 'AICloud Relay could not create a pairing invite. Retry.' : null
+  return loopbackPinned ? 'imeteo Relay could not create a pairing invite. Retry.' : null
 }
 
 export async function createOwnerPairingOffer(

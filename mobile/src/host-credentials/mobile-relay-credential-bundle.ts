@@ -149,6 +149,6 @@ export async function deleteMobileRelayCredentialBundle(hostId: string): Promise
 
 function requireNativeSecretStore(): void {
   if (Platform.OS === 'web') {
-    throw new Error('AICloud Relay credentials require a native secret store')
+    throw new Error('imeteo Relay credentials require a native secret store')
   }
 }

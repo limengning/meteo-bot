@@ -22,14 +22,14 @@ export function peerMailLocalCaller(args: {
   if (!args.from || !paneKey) {
     throw new OrchestrationError(
       'invalid_argument',
-      'Mail to another computer needs a terminal or chat agent on this AICloud to receive the replies. Run it from that agent. Nothing was sent.',
+      'Mail to another computer needs a terminal or chat agent on this imeteo to receive the replies. Run it from that agent. Nothing was sent.',
       NOTHING_SENT
     )
   }
   if (args.runtime.getOrchestrationDb().remoteStops.findActiveRemoteAttachmentForPane(paneKey)) {
     throw new OrchestrationError(
       'invalid_argument',
-      "This terminal is a worker for another AICloud's Run; its mail goes to that Run's coordinator, not to other servers. Nothing was sent.",
+      "This terminal is a worker for another imeteo's Run; its mail goes to that Run's coordinator, not to other servers. Nothing was sent.",
       NOTHING_SENT
     )
   }

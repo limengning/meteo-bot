@@ -133,7 +133,7 @@ export function useMobileStructuredSendWithOutcome(args: {
         onSendError(
           translate(
             'session.writeNotice.unsupported',
-            'This needs a newer AICloud on the computer running this chat. Update AICloud there, then try again.'
+            'This needs a newer imeteo on the computer running this chat. Update imeteo there, then try again.'
           )
         )
         return 'rejected'

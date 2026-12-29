@@ -84,8 +84,8 @@ async function createHomeFolder(): Promise<HomeReservation> {
     await assertUntouched(reservation)
     return reservation
   } catch (error) {
-    console.warn('[startup] Default projects directory unavailable, trying ~/AICloud Home:', error)
-    const reservation: HomeReservation = [await reserveWorkspaceFolder(home, 'AICloud Home')]
+    console.warn('[startup] Default projects directory unavailable, trying ~/imeteo Home:', error)
+    const reservation: HomeReservation = [await reserveWorkspaceFolder(home, 'imeteo Home')]
     await assertUntouched(reservation)
     return reservation
   }

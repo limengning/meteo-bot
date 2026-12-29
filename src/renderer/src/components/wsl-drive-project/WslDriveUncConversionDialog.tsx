@@ -61,12 +61,12 @@ const WslDriveUncConversionDialog = React.memo(function WslDriveUncConversionDia
             {linkedWorktrees
               ? t(
                   'wslDriveUnc.reviewWorktreeLinks',
-                  'AICloud pauses this project’s terminals, restarts, and reopens it at {{drivePath}}. Tabs, terminals with their history, chats and settings come along.',
+                  'imeteo pauses this project’s terminals, restarts, and reopens it at {{drivePath}}. Tabs, terminals with their history, chats and settings come along.',
                   { drivePath }
                 )
               : t(
                   'wslDriveUnc.review',
-                  'AICloud pauses this project’s terminals, restarts, and reopens it at {{drivePath}}. Tabs, terminals with their history, chats and settings come along, and paused terminals pick up where they were.',
+                  'imeteo pauses this project’s terminals, restarts, and reopens it at {{drivePath}}. Tabs, terminals with their history, chats and settings come along, and paused terminals pick up where they were.',
                   { drivePath }
                 )}
           </DialogDescription>
@@ -83,7 +83,7 @@ const WslDriveUncConversionDialog = React.memo(function WslDriveUncConversionDia
           start={
             problem && remove ? (
               <Button type="button" variant="ghost" size="sm" onClick={remove}>
-                {t('wslMove.offline.remove', 'Remove from AICloud…')}
+                {t('wslMove.offline.remove', 'Remove from imeteo…')}
               </Button>
             ) : undefined
           }

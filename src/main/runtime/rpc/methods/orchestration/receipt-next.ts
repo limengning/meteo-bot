@@ -10,13 +10,13 @@ import {
 import type { WorkerTerminalListRow } from '../../../orchestration/db/worker-terminal/worker-terminal-list-page-read'
 
 // Only an empty check sees the whole mailbox, so only it says to stop.
-const AWAIT_WAKE = "AICloud wakes you when workers report; end your turn when you're done."
+const AWAIT_WAKE = "imeteo wakes you when workers report; end your turn when you're done."
 const CODE_WORK_TIP =
   'Tell your owner once: another agent does this in the background, and they can ask you to make code changes yourself.'
 const FINISH_MAILBOX = 'Finish the rest of your mail.'
 const MORE_MAIL = 'More mail is waiting: run check again.'
 const AWAIT_WORKER_REPORTS =
-  'AICloud wakes you when a worker reports. Once every worker you need is started, end your turn. Do not poll.'
+  'imeteo wakes you when a worker reports. Once every worker you need is started, end your turn. Do not poll.'
 export const WORKER_DONE_RECORDED_NEXT = 'Recorded. End your turn.'
 // From the request, queue time included; the reader's own timeout starts only once a read runs.
 const WORKER_REPORT_WAIT_READ_DEADLINE_MS = 3_000

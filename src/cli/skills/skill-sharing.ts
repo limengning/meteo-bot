@@ -47,7 +47,7 @@ function rejectForwardedSkillFilesystem(ctx: HandlerContext, command: string): v
   }
   throw new RuntimeClientError(
     'invalid_environment',
-    `orca skills ${command} must run on the machine whose installed skills you want to use. Run the command from an AICloud terminal on that machine.`
+    `orca skills ${command} must run on the machine whose installed skills you want to use. Run the command from an imeteo terminal on that machine.`
   )
 }
 
@@ -137,7 +137,7 @@ async function callShare(
     if (error instanceof RuntimeRpcFailureError && error.code === 'method_not_found') {
       throw new RuntimeClientError(
         'update_required',
-        'The connected AICloud runtime does not support agent skill sharing yet. Update AICloud on that machine and try again.'
+        'The connected imeteo runtime does not support agent skill sharing yet. Update imeteo on that machine and try again.'
       )
     }
     throw error

@@ -86,7 +86,7 @@ export function WorkspaceCleanupSettingsPane({
       <p className="px-1 text-sm text-muted-foreground">
         {t(
           'components.settings.workspaceCleanup.unsupportedHost',
-          'This host runs an AICloud version without automatic cleanup. Update AICloud on it to use these settings.'
+          'This host runs an imeteo version without automatic cleanup. Update imeteo on it to use these settings.'
         )}
       </p>
     )

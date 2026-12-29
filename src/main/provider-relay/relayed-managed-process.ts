@@ -16,10 +16,10 @@ const RELAY_CLOSE_WAIT_MS = 15_000
 
 const RELAY_FAILURE_WORDS: Record<ProviderRelayFailure, string> = {
   'line-too-large':
-    'The agent sent a message too large to relay (over 256 MiB), so AICloud stopped it.',
-  'line-unreadable': "AICloud couldn't read the agent's output, so it stopped the agent.",
-  'line-undeliverable': "AICloud couldn't keep the agent's output, so it stopped the agent.",
-  'spool-unreadable': "AICloud lost the agent's saved output, so it stopped the agent."
+    'The agent sent a message too large to relay (over 256 MiB), so imeteo stopped it.',
+  'line-unreadable': "imeteo couldn't read the agent's output, so it stopped the agent.",
+  'line-undeliverable': "imeteo couldn't keep the agent's output, so it stopped the agent.",
+  'spool-unreadable': "imeteo lost the agent's saved output, so it stopped the agent."
 }
 
 /** Visible words for why the terminal host ended a chat's agent itself; null for an ordinary exit. */

@@ -22,7 +22,7 @@ export const ORCHESTRATION_PEER_RUN_METHODS = [
       if (orchestrationCaller?.kind !== 'peer') {
         throw new OrchestrationError(
           'forbidden',
-          'Only the paired AICloud that coordinates a Run cancels it. No effects were applied.',
+          'Only the paired imeteo that coordinates a Run cancels it. No effects were applied.',
           { effectsApplied: false }
         )
       }

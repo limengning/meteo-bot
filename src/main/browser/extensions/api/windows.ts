@@ -196,7 +196,7 @@ export function registerWindowsNamespace(): void {
       remove: defineBrowserExtensionMethod(z.tuple([windowIdSchema]), (caller, windowId) => {
         const entry = requireCallerWindow(caller, windowId)
         if (entry.isMain) {
-          throw new BrowserExtensionApiError("Extensions cannot close AICloud's main window")
+          throw new BrowserExtensionApiError("Extensions cannot close imeteo's main window")
         }
         entry.window.close()
       })

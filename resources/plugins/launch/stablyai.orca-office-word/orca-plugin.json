@@ -3,10 +3,10 @@
   "manifestVersion": 2,
   "id": "orca-office-word",
   "publisher": "stablyai",
-  "name": "Word Editing for AICloud",
+  "name": "Word Editing for imeteo",
   "version": "0.1.0",
   "execution": "declarative",
-  "description": "Draft-based editing of local .docx files for AICloud agents: read blocks, apply atomic text ops, check, save with conflict detection. Powered by a bundled python-docx engine.",
+  "description": "Draft-based editing of local .docx files for imeteo agents: read blocks, apply atomic text ops, check, save with conflict detection. Powered by a bundled python-docx engine.",
   "license": "MIT",
   "engines": {
     "orca": ">=1.4.214"

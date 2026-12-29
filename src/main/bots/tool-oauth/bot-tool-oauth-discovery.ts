@@ -82,7 +82,7 @@ function initialize({ send, url, signal }: SessionRequest, protocolVersion: stri
       params: {
         protocolVersion,
         capabilities: {},
-        clientInfo: { name: 'AICloud', version: '1' }
+        clientInfo: { name: 'imeteo', version: '1' }
       }
     })
   })

@@ -168,12 +168,12 @@ export function LarkManualStep(
       )}
       <p className="text-xs leading-relaxed text-muted-foreground">
         {isUpdate
-          ? t('bots.lark.manual.updateStorageNote', 'Stored on {{host}}. Never sent to AICloud.', {
+          ? t('bots.lark.manual.updateStorageNote', 'Stored on {{host}}. Never sent to imeteo.', {
               host: p.hostLabel
             })
           : t(
               'bots.lark.manual.storageNote',
-              'Stored on {{host}}. Never sent to AICloud. After connecting, AICloud shows the remaining console steps.',
+              'Stored on {{host}}. Never sent to imeteo. After connecting, imeteo shows the remaining console steps.',
               { host: p.hostLabel }
             )}
       </p>

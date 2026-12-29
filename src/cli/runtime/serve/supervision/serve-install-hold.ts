@@ -16,11 +16,11 @@ export const SERVE_INSTALL_HOLD_REASON_TEXT: Record<
   Extract<ServeInstallEvidence, { kind: 'hold' }>['reason'],
   string
 > = {
-  'bundle-missing': 'the AICloud executable is missing, likely mid-install',
-  'installer-running': "macOS's updater (ShipIt) is replacing this AICloud app",
+  'bundle-missing': 'the imeteo executable is missing, likely mid-install',
+  'installer-running': "macOS's updater (ShipIt) is replacing this imeteo app",
   'installer-unknown':
-    "could not check whether macOS's updater (ShipIt) is replacing this AICloud app",
-  'install-park': 'the AICloud desktop app paused this server to install an update'
+    "could not check whether macOS's updater (ShipIt) is replacing this imeteo app",
+  'install-park': 'the imeteo desktop app paused this server to install an update'
 }
 
 type ListProcesses = () => Promise<string | null>

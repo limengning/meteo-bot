@@ -41,7 +41,7 @@ export function useFileSharer(): FileSharer | null {
             ),
             translate(
               'files.fileExplorerRowActions.shareHostOutdated',
-              'Update AICloud where this workspace runs to share files'
+              'Update imeteo where this workspace runs to share files'
             )
           )
         }
@@ -62,7 +62,7 @@ export function useFileSharer(): FileSharer | null {
                 ),
                 translate(
                   'files.filePreviewShare.videoHostOutdated',
-                  'Update AICloud where this workspace runs to save videos'
+                  'Update imeteo where this workspace runs to save videos'
                 )
               )
             }

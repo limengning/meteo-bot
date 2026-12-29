@@ -86,15 +86,15 @@ function runDesktopRecovery(argv: readonly string[]): void {
         buttons: [translateMain('profileState.recoveryNotApplied.quitButton', 'Quit')],
         title: translateMain(
           'profileState.recoveryNotApplied.title',
-          'AICloud could not finish recovering this profile'
+          'imeteo could not finish recovering this profile'
         ),
         message: translateMain(
           'profileState.recoveryNotApplied.message',
-          'AICloud could not apply the selected profile state.'
+          'imeteo could not apply the selected profile state.'
         ),
         detail: `${response.message}\n\n${translateMain(
           'profileState.recoveryNotApplied.reopenDetail',
-          'Reopen AICloud to choose again.'
+          'Reopen imeteo to choose again.'
         )}`
       })
     )
@@ -126,7 +126,7 @@ function runRecoveryRequest(payload: string | undefined): ProfileStateRecoveryRe
       if (!acquireSingleInstanceLock(app, () => {})) {
         throw new ProfileStateRecoveryCommandError(
           'runtime_error',
-          'Stop AICloud before profile-state rollback so no process can write the SQLite database.'
+          'Stop imeteo before profile-state rollback so no process can write the SQLite database.'
         )
       }
       return {

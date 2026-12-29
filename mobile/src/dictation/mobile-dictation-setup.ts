@@ -41,7 +41,7 @@ function isLegacyDesktopSpeechSetupReply(reply: RpcResponse): boolean {
 function speechlessServerMessage(t: Translate): string {
   return t(
     'dictation.setup.serverUpdateRequired',
-    'Update AICloud on this server to use voice dictation.'
+    'Update imeteo on this server to use voice dictation.'
   )
 }
 
@@ -195,7 +195,7 @@ export async function fetchDictationSetup(
     throw new DictationHostUpdateError(
       translate(
         'dictation.setup.desktopUpdateRequired',
-        'Update the paired desktop AICloud app to use mobile voice settings.'
+        'Update the paired desktop imeteo app to use mobile voice settings.'
       )
     )
   }

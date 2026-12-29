@@ -89,7 +89,7 @@ export function AppUpdateSettingsRows(props: {
           key="update"
           title={t(
             'settings.appUpdateSettingsRows.updateToVersion',
-            'Update to AICloud {{version}}',
+            'Update to imeteo {{version}}',
             {
               version: available.version
             }

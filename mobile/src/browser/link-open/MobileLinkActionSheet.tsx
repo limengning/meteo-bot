@@ -59,7 +59,7 @@ export function MobileLinkActionSheet(props: {
   if (openInOrca) {
     actions.push({
       id: 'openInOrca',
-      label: t('session.linkActionSheet.openInOrca', 'Open in AICloud browser'),
+      label: t('session.linkActionSheet.openInOrca', 'Open in imeteo browser'),
       icon: Globe,
       loading: waiting,
       skipAutoClose: true,

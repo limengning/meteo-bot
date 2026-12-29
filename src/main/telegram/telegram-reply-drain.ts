@@ -131,7 +131,7 @@ export async function handleTelegramTurnEndReply(input: {
       externalId,
       target,
       markdown: ownedReply,
-      botName: bot?.name ?? 'AICloud'
+      botName: bot?.name ?? 'imeteo'
     }).then(
       () => true,
       () => false
@@ -226,7 +226,7 @@ async function drainAnswer(
   const ack = () =>
     p.journal.sent(group.map((r) => ({ account: r.account, deliveryId: r.deliveryId })))
   try {
-    const botName = p.getBot()?.name ?? 'AICloud'
+    const botName = p.getBot()?.name ?? 'imeteo'
     const sentence =
       progress.posted || leaveLineOutdated({ source: 'telegram', externalId }, first)
         ? null

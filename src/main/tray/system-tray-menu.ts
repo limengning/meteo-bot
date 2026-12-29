@@ -26,7 +26,7 @@ export function buildTrayMenu(opts: SystemTrayOptions, devLabel: string | null):
       : []),
     {
       id: 'open',
-      label: translateMain('tray.openOrca', 'Open AICloud'),
+      label: translateMain('tray.openOrca', 'Open imeteo'),
       click: safeMenuAction(() => opts.onOpen())
     },
     { type: 'separator' },

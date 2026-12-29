@@ -43,7 +43,7 @@ export function antigravityAlternativeHint(
     case 'gemini-api-key':
       return option.source === 'environment'
         ? t('components.native-chat.antigravityAuth.apiKeyEnvironment', 'From your environment')
-        : t('components.native-chat.antigravityAuth.apiKeySaved', 'Saved in AICloud')
+        : t('components.native-chat.antigravityAuth.apiKeySaved', 'Saved in imeteo')
     case 'agent-platform':
       return t('components.native-chat.antigravityAuth.gcloudProject', 'Project {{project}}', {
         project: option.project
@@ -75,7 +75,7 @@ export function antigravityAlternativeQuestion(
           )
         : t(
             'components.native-chat.antigravityAuth.askApiKeySaved',
-            'Use the Gemini API key saved in AICloud instead?'
+            'Use the Gemini API key saved in imeteo instead?'
           )
     case 'agent-platform':
       return t(

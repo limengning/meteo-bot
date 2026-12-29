@@ -62,7 +62,7 @@ export function sendFederatedControlMail(args: {
   if (params.interrupt) {
     throw new OrchestrationError(
       'unsupported_capability',
-      `Federated Dispatch ${dispatchId} does not support --interrupt; start a fresh worker after updating its AICloud server.`
+      `Federated Dispatch ${dispatchId} does not support --interrupt; start a fresh worker after updating its imeteo server.`
     )
   }
   if (params.delivery === 'immediate') {
@@ -124,7 +124,7 @@ export function federatedControlMailRefusal(
   if (protocolVersion < ORCHESTRATION_FEDERATION_CONTROL_MAIL_PROTOCOL_VERSION) {
     return {
       code: 'capability_unsupported',
-      message: `Federated Dispatch ${dispatchId} does not support coordinator control mail; start a fresh worker after updating its AICloud server.`
+      message: `Federated Dispatch ${dispatchId} does not support coordinator control mail; start a fresh worker after updating its imeteo server.`
     }
   }
   if (workerState() !== 'ready') {

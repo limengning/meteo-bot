@@ -51,10 +51,10 @@ ${body}
 
 \`\`\`sh
 orca plugin validate .
-orca plugin dev watch .    # loads this folder into AICloud and prints its logs and reloads; Ctrl-C unloads it
+orca plugin dev watch .    # loads this folder into imeteo and prints its logs and reloads; Ctrl-C unloads it
 \`\`\`
 
-AICloud names the publisher after where the plugin is installed from: the GitHub or GitLab owner of
+imeteo names the publisher after where the plugin is installed from: the GitHub or GitLab owner of
 its repository, or \`local\` for a folder. See
 https://github.com/stablyai/orca/blob/main/docs/reference/plugin-authoring.md.
 `

@@ -133,7 +133,7 @@ async function assertNotManagedServerHost(targetId: string): Promise<void> {
 
 function managedServerHostRemovalError(): Error {
   return new Error(
-    'AICloud runs on this host. Use Stop… under Settings › AICloud on your SSH hosts to stop it and remove it from the host first, or Forget… there if the host is gone.'
+    'imeteo runs on this host. Use Stop… under Settings › imeteo on your SSH hosts to stop it and remove it from the host first, or Forget… there if the host is gone.'
   )
 }
 

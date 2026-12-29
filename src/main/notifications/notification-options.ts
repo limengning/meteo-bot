@@ -53,8 +53,8 @@ export function buildNotificationOptions(
 
   if (args.source === 'test') {
     return {
-      title: translate('notifications.test.title', 'AICloud notifications are on'),
-      body: translate('notifications.test.body', 'This is a test notification from AICloud.')
+      title: translate('notifications.test.title', 'imeteo notifications are on'),
+      body: translate('notifications.test.body', 'This is a test notification from imeteo.')
     }
   }
 

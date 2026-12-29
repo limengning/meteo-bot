@@ -1,6 +1,6 @@
 # Bot Cloud
 
-气象智云桌面端自建云：自定义账号体系（开放注册）+ 产物共享 API + 静态官网。
+imeteo 桌面端自建云：自定义账号体系（开放注册）+ 产物共享 API + 静态官网。
 部署于 `39.98.118.35`，域名 `https://bot.6980.site`（与官网同域，nginx 按路径分流）。
 
 ## 服务拓扑
@@ -24,7 +24,7 @@
 ```bash
 ORCA_CLOUD_API_URL=https://bot.6980.site
 ORCA_ARTIFACTS_API_URL=https://bot.6980.site
-ORCA_ARTIFACTS_EXTRA_ALLOWED_HOSTS=bot.6980.site   # 需含此改动后的气象智云构建
+ORCA_ARTIFACTS_EXTRA_ALLOWED_HOSTS=bot.6980.site   # 需含此改动后的 imeteo 构建
 ```
 
 ## 运维

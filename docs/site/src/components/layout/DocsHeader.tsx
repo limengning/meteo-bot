@@ -48,7 +48,7 @@ export async function DocsHeader() {
             className="flex items-center gap-2.5 text-white transition-opacity hover:opacity-80"
           >
             <Image src="/docs/logo.svg" alt="" width={32} height={20} preload />
-            <span className="text-[15px] font-semibold tracking-[-0.02em]">AICloud</span>
+            <span className="text-[15px] font-semibold tracking-[-0.02em]">imeteo</span>
           </a>
 
           <nav className="hidden items-center gap-1 sm:flex" aria-label="Primary">
@@ -81,7 +81,7 @@ export async function DocsHeader() {
               href="https://discord.gg/fzjDKHxv8Q"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Join the AICloud Discord"
+              aria-label="Join the imeteo Discord"
               className="flex size-8 items-center justify-center rounded-md text-white/60 transition-colors hover:bg-white/[0.05] hover:text-white"
             >
               <DiscordIcon className="size-4" />
@@ -90,7 +90,7 @@ export async function DocsHeader() {
               href="https://x.com/orca_build"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Follow AICloud on X"
+              aria-label="Follow imeteo on X"
               className="flex size-8 items-center justify-center rounded-md text-white/60 transition-colors hover:bg-white/[0.05] hover:text-white"
             >
               <XIcon className="size-3.5" />

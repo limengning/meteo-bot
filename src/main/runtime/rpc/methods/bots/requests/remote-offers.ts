@@ -20,7 +20,7 @@ import { sendOfferKickoff } from '../chats/bots-kickoff'
 import { botShareCreateDeps } from '../sharing/share-create-deps'
 
 async function offerHost(context: RpcContext, expected?: string) {
-  const refusal = 'Only your owner accepts bot offers, in AICloud.'
+  const refusal = 'Only your owner accepts bot offers, in imeteo.'
   if (!context.caller || context.plugin) {
     throw new InvalidArgumentError(refusal)
   }
@@ -30,7 +30,7 @@ async function offerHost(context: RpcContext, expected?: string) {
     getPublishedHostDescriptor(runtime.getRuntimeId())?.installationId ??
     (await runtime.readStoreInstallationId())
   if (!id || (expected !== undefined && id !== expected)) {
-    throw new InvalidArgumentError('This offer request names a different AICloud installation.')
+    throw new InvalidArgumentError('This offer request names a different imeteo installation.')
   }
   return id
 }

@@ -45,7 +45,7 @@ export function useWslBridgeOfflineActions(
       return [
         {
           id: 'restart',
-          label: t('wslMove.offline.restart', 'Restart AICloud'),
+          label: t('wslMove.offline.restart', 'Restart imeteo'),
           run: () => restartOrcaFromUi(t)
         }
       ]

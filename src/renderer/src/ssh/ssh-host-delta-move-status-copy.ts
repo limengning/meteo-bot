@@ -14,7 +14,7 @@ export function withUnshownMovedEdits(
   }
   const text = t(
     'auto.components.settings.sshHostServer.unsavedEditsAfterRestart',
-    'Your unsaved edits in the moved projects will appear after you restart AICloud.'
+    'Your unsaved edits in the moved projects will appear after you restart imeteo.'
   )
   return line ? { hint: text, ...line } : { tone: 'warning', text }
 }
@@ -24,7 +24,7 @@ export function sourceChangedLine(t: Translate = translate): SshHostServerStatus
     tone: 'warning',
     text: t(
       'auto.components.settings.sshHostServer.sourceChanged',
-      'This computer has projects or folders for this host that its AICloud server doesn’t have yet, often added by an older version of AICloud. Move them to this host’s AICloud server, or keep the server’s version, to connect again.'
+      'This computer has projects or folders for this host that its imeteo server doesn’t have yet, often added by an older version of imeteo. Move them to this host’s imeteo server, or keep the server’s version, to connect again.'
     )
   }
 }

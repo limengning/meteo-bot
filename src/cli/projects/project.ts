@@ -88,7 +88,7 @@ async function getOptionalSetupHostId(
   if (!status.result.capabilities?.includes(PROJECT_HOST_SETUP_HOST_TARGET_RUNTIME_CAPABILITY)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This AICloud server cannot pick a project setup by host yet. Update AICloud on the server and try again.'
+      'This imeteo server cannot pick a project setup by host yet. Update imeteo on the server and try again.'
     )
   }
   // Unresolved, like the setup paths: a removed SSH target's stale setup must stay deletable.

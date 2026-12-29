@@ -32,18 +32,14 @@ export function slackErrorMessage(
     case HOST_OFFLINE:
       return t('bots.items.write.offline', '{{host}} is offline.', { host: hostName })
     case 'signed_out':
-      return t(
-        'bots.host.errors.signedOut',
-        'Sign {{host}} in to AICloud to connect {{service}}.',
-        {
-          host: hostName,
-          service: 'Slack'
-        }
-      )
+      return t('bots.host.errors.signedOut', 'Sign {{host}} in to imeteo to connect {{service}}.', {
+        host: hostName,
+        service: 'Slack'
+      })
     case 'account_changed':
       return t(
         'bots.host.errors.accountChanged',
-        '{{host}}’s AICloud sign-in changed. Start again.',
+        '{{host}}’s imeteo sign-in changed. Start again.',
         {
           host: hostName
         }
@@ -66,7 +62,7 @@ export function slackErrorMessage(
       if (slackOrcaLimit(reason)) {
         return t(
           'bots.slack.errors.orcaLimit',
-          'AICloud can’t add more bots to this Slack workspace right now. You can still connect only this one.'
+          'imeteo can’t add more bots to this Slack workspace right now. You can still connect only this one.'
         )
       }
       return reason
@@ -77,7 +73,7 @@ export function slackErrorMessage(
     case 'unknown_bot':
       return t(
         'bots.slack.errors.unknownBot',
-        'AICloud has not seen this bot yet. Try again in a minute.'
+        'imeteo has not seen this bot yet. Try again in a minute.'
       )
     case 'wrong_workspace':
       return t(
@@ -89,7 +85,7 @@ export function slackErrorMessage(
     case 'cloud_unreachable':
       return t(
         'bots.slack.errors.unreachable',
-        'AICloud could not be reached. Check your connection and try again.'
+        'imeteo could not be reached. Check your connection and try again.'
       )
     default: {
       if (reason) {

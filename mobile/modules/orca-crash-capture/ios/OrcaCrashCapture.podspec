@@ -4,7 +4,7 @@ Pod::Spec.new do |s|
   s.summary = 'Saves native crash diagnostics for the next launch'
   s.description = s.summary
   s.license = { :type => 'MIT' }
-  s.author = 'AICloud'
+  s.author = 'imeteo'
   s.homepage = 'https://orca.dev'
   s.source = { :git => 'https://github.com/stablyai/orca.git' }
   s.platforms = { :ios => '16.4' }

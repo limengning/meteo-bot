@@ -39,7 +39,7 @@ export async function buildWithPairingRepair(
     if (!(error instanceof OrcadManagedPairingRejectedError)) {
       throw error
     }
-    console.warn('[managed-orcad] The AICloud server refused this desktop; pairing again:', error)
+    console.warn('[managed-orcad] The imeteo server refused this desktop; pairing again:', error)
   }
   // Revision matching joins already-completed repairs instead of repeating host work.
   const repaired = await recovery.repairs.repair(environmentId, pairingRevisionOf(refused))

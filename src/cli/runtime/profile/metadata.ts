@@ -16,7 +16,7 @@ export function readMetadata(userDataPath: string): RuntimeMetadata {
     if (!metadata || !findTransport(metadata, 'unix', 'named-pipe') || !metadata.authToken) {
       throw new RuntimeClientError(
         'runtime_unavailable',
-        `AICloud runtime metadata is incomplete at ${metadataPath}`,
+        `imeteo runtime metadata is incomplete at ${metadataPath}`,
         { requestSent: false }
       )
     }
@@ -30,7 +30,7 @@ export function readMetadata(userDataPath: string): RuntimeMetadata {
       denied ??
       new RuntimeClientError(
         'runtime_unavailable',
-        `Could not read AICloud runtime metadata at ${metadataPath}.`,
+        `Could not read imeteo runtime metadata at ${metadataPath}.`,
         { requestSent: false }
       )
     )
@@ -94,7 +94,7 @@ export function getPlatformUserDataPath(
     if (!appData) {
       throw new RuntimeClientError(
         'runtime_unavailable',
-        'APPDATA is not set, so the AICloud runtime metadata path cannot be resolved.'
+        'APPDATA is not set, so the imeteo runtime metadata path cannot be resolved.'
       )
     }
     return join(appData, 'orca')

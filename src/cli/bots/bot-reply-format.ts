@@ -37,7 +37,7 @@ export function formatOffered(offered: NonNullable<BotReplyResult['offered']>): 
   }
   return [
     offered.queued
-      ? `Sent with ${buttons}; AICloud will post it to ${place}.${offered.unconfirmed ? " AICloud couldn't confirm it posted; read the thread before sending it again." : ''}`
+      ? `Sent with ${buttons}; imeteo will post it to ${place}.${offered.unconfirmed ? " imeteo couldn't confirm it posted; read the thread before sending it again." : ''}`
       : `Posted to ${place} with ${buttons}.`,
     // The agent waits on this, so it should know what a press looks like when it comes.
     "A press comes back to you as that person's next message in this thread, with the button's label as its text.",
@@ -52,7 +52,7 @@ export function formatReply(reply: ConnectorReply): string {
       ? `Posted to ${place}.`
       : reply.local
         ? `Queued for ${place}.`
-        : `Sent; AICloud will post it to ${place}.`,
+        : `Sent; imeteo will post it to ${place}.`,
     ...(reply.notices ?? [])
   ].join('\n')
 }
@@ -65,11 +65,11 @@ export function formatAttached(attached: NonNullable<BotReplyResult['attached']>
       ? `${attached.files} files, one message each,`
       : `${attached.files} files`
   const place = attached.place ?? attached.target?.label ?? 'the thread'
-  const queued = `${what} went to AICloud, which posts ${one ? 'it' : 'them'} to ${place} shortly.`
+  const queued = `${what} went to imeteo, which posts ${one ? 'it' : 'them'} to ${place} shortly.`
   const status = !attached.queued
     ? `${what} posted to ${place}.`
     : attached.unconfirmed
-      ? `${queued} AICloud couldn't confirm ${one ? 'it' : 'they'} posted; read the thread before sending ${one ? 'it' : 'them'} again.`
+      ? `${queued} imeteo couldn't confirm ${one ? 'it' : 'they'} posted; read the thread before sending ${one ? 'it' : 'them'} again.`
       : queued
   return [status, ...(attached.notices ?? [])].join('\n')
 }

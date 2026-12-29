@@ -55,7 +55,7 @@ async function updateCandidate(
   const { source } = entry
   switch (source.kind) {
     case 'bundled':
-      return { status: 'pinned', reason: 'It is bundled with AICloud and updates with AICloud.' }
+      return { status: 'pinned', reason: 'It is bundled with imeteo and updates with imeteo.' }
     case 'marketplace':
       return catalogUpdateCandidate(host, deps.catalogs, entry, settleDroppedCatalog)
     case 'local-path':
@@ -111,7 +111,7 @@ export async function updatePluginFromCli(
   if (!entry) {
     throw new PluginCliError(
       PLUGIN_NOT_FOUND_CODE,
-      `${pluginKey} is not installed on this AICloud host.`,
+      `${pluginKey} is not installed on this imeteo host.`,
       {
         pluginKey,
         nextSteps: [

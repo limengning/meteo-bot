@@ -176,7 +176,7 @@ export function dependentStateSummary(dependencies: OrcadMigrationDependency[]):
 
 export function dependentStateMessage(dependencies: OrcadMigrationDependency[]): string {
   return (
-    'This SSH target is still referenced by saved AICloud state that this host’s AICloud server cannot take ' +
+    'This SSH target is still referenced by saved imeteo state that this host’s imeteo server cannot take ' +
     `over yet: ${dependentStateSummary(dependencies)}. Remove it, or keep this host in direct SSH mode.`
   )
 }

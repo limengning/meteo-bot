@@ -70,7 +70,7 @@ export function noteClaudeAgentReplaced(session: {
     {
       kind: 'status',
       tone: 'neutral',
-      text: 'AICloud restarted this chat\u2019s agent to send your message.'
+      text: 'imeteo restarted this chat\u2019s agent to send your message.'
     },
     { turnScope: { kind: 'thread' } }
   )

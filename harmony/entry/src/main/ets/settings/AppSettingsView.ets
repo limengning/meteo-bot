@@ -1879,9 +1879,9 @@ export struct AppSettingsView {
     return [
       new PickerOption(this.t('app.terminalSettings.systemMono', 'System mono'), 'system', this.t('app.terminalSettings.defaultFont', 'Default'), this.t('app.terminalSettings.fontsOnDevice', 'On this device')),
       new PickerOption('Courier New', 'courier-new', '', this.t('app.terminalSettings.fontsOnDevice', 'On this device')),
-      new PickerOption('JetBrains Mono', 'jetbrains-mono', '', 'Included with AICloud'),
-      new PickerOption('Fira Code', 'fira-code', '', 'Included with AICloud'),
-      new PickerOption('Geist Mono', 'geist-mono', '', 'Included with AICloud')
+      new PickerOption('JetBrains Mono', 'jetbrains-mono', '', 'Included with imeteo'),
+      new PickerOption('Fira Code', 'fira-code', '', 'Included with imeteo'),
+      new PickerOption('Geist Mono', 'geist-mono', '', 'Included with imeteo')
     ];
   }
 
@@ -3269,7 +3269,7 @@ export struct AppSettingsView {
           Row() {
             this.LeadingSymbol($r('sys.symbol.arrow_up'), this.pal().accentBlue)
             Column() {
-              Text('Update AICloud on ' + this.voiceHostName)
+              Text('Update imeteo on ' + this.voiceHostName)
                 .fontSize(16)
                 .lineHeight(21)
                 .fontColor(this.pal().foreground)
@@ -4016,7 +4016,7 @@ export struct AppSettingsView {
         })
         this.Separator()
         this.RadioRow({
-          title: this.t('settings.browserSettingsScreen.desktopBrowser','AICloud browser on desktop'),
+          title: this.t('settings.browserSettingsScreen.desktopBrowser','imeteo browser on desktop'),
           subtitle: this.t('settings.browserSettingsScreen.desktopHint','Streamed from your computer'),
           selected: this.linkOpenMode === LINK_OPEN_ORCA_BROWSER,
           onTap: (): void => {
@@ -4226,7 +4226,7 @@ export struct AppSettingsView {
   AboutPage() {
     Column() {
       Column() {
-        Text(this.t('host.updates.orca','AICloud'))
+        Text(this.t('host.updates.orca','imeteo'))
           .fontSize(25)
           .lineHeight(30)
           .fontWeight(600)
@@ -4258,7 +4258,7 @@ export struct AppSettingsView {
         if (this.updateAvailableVersion.length > 0) {
           Row() {
             this.LeadingSymbol($r('sys.symbol.arrow_down_circle'), this.pal().accentBlue)
-            Text('Update to AICloud ' + this.updateAvailableVersion)
+            Text('Update to imeteo ' + this.updateAvailableVersion)
               .fontSize(16)
               .lineHeight(21)
               .fontColor(this.pal().accentBlue)

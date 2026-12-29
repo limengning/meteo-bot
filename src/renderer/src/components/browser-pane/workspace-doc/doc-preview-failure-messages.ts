@@ -18,7 +18,7 @@ export function docPreviewFailureDetail(
   // Entry documents are served as text; unsupported formats fail only as subresources and belong in a notice.
   return t(
     'auto.components.editor.HtmlDocPreview.documentUnreadablePanel',
-    'AICloud could not read this file from the workspace.'
+    'imeteo could not read this file from the workspace.'
   )
 }
 
@@ -54,7 +54,7 @@ export function docPreviewAssetNotice(
   }
   return t(
     'auto.components.editor.HtmlDocPreview.assetUnreadableNotice',
-    'AICloud could not read {{path}} from the workspace.',
+    'imeteo could not read {{path}} from the workspace.',
     { path: first.relativePath }
   )
 }

@@ -134,7 +134,7 @@ export function installMainWindowCloseLifecycle(args: {
           title: translateMainAppName(),
           body: translateMain(
             'tray.minimizeNotice.body',
-            'AICloud is still running in the system tray'
+            'imeteo is still running in the system tray'
           )
         }).show()
       } catch {

@@ -65,7 +65,7 @@ export function SshManagedHostRemoveDialog({
           <DialogDescription className="break-words">
             {t(
               'auto.components.settings.sshManagedHostRemove.descriptionServerHost',
-              'AICloud runs on {{label}}. In Remote AICloud Servers, open the ⋯ menu on {{label}} and choose Stop… to remove AICloud from the host, or Forget… if the host is gone. Then you can remove this SSH host.',
+              'imeteo runs on {{label}}. In Remote imeteo Servers, open the ⋯ menu on {{label}} and choose Stop… to remove imeteo from the host, or Forget… if the host is gone. Then you can remove this SSH host.',
               { label: label ?? '' }
             )}
           </DialogDescription>

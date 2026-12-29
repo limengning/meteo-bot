@@ -28,7 +28,7 @@ export async function explainOlderRuntimeRunRequired(
   return older
     ? new RuntimeClientError(
         'incompatible_runtime',
-        `This AICloud server is an older version and needs a Run first. Run \`${renderCommand([resolveOrchestrationCliExecutable()])} orchestration run-create --objective "<goal>" --json\`, then run this worker-start again.`
+        `This imeteo server is an older version and needs a Run first. Run \`${renderCommand([resolveOrchestrationCliExecutable()])} orchestration run-create --objective "<goal>" --json\`, then run this worker-start again.`
       )
     : error
 }
@@ -56,5 +56,5 @@ export function olderRuntimeUnboundRunNext(runId: string): string {
     runId,
     '--json'
   ])
-  return `This AICloud server is an older version and keeps one Run per coordinator; ${runId} is no longer bound to you. Switch back with \`${command}\`.`
+  return `This imeteo server is an older version and keeps one Run per coordinator; ${runId} is no longer bound to you. Switch back with \`${command}\`.`
 }

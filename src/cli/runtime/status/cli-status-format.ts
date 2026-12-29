@@ -28,6 +28,6 @@ function formatStatusCaller(caller: CliStatusCaller): string {
 }
 
 function formatRestarting(restarting: NonNullable<CliStatusResult['app']['restarting']>): string {
-  const overdue = restarting.overdue ? ' (overdue: AICloud may be down)' : ''
+  const overdue = restarting.overdue ? ' (overdue: imeteo may be down)' : ''
   return `restarting: ${restarting.reason} since ${restarting.since}${overdue}`
 }

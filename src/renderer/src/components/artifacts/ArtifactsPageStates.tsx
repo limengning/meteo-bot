@@ -44,7 +44,7 @@ export function ArtifactsPageAuthState({
           {needsReconnect
             ? t(
                 'auto.components.artifacts.ArtifactsPage.reconnectHeading',
-                'Sign in to AICloud again'
+                'Sign in to imeteo again'
               )
             : t(
                 'auto.components.artifacts.ArtifactsPage.shareSignInHeading',
@@ -59,7 +59,7 @@ export function ArtifactsPageAuthState({
               )
             : t(
                 'auto.components.artifacts.ArtifactsPage.shareSignInCopy',
-                'Use your AICloud account to upload artifacts and manage their public links.'
+                'Use your imeteo account to upload artifacts and manage their public links.'
               )}
         </p>
       </div>
@@ -68,7 +68,7 @@ export function ArtifactsPageAuthState({
           <OrcaSignInButton size="sm">
             {needsReconnect
               ? t('auto.components.artifacts.ArtifactsPage.signInAgainAction', 'Sign in again')
-              : t('auto.components.artifacts.ArtifactsPage.signIn', 'Sign in to AICloud')}
+              : t('auto.components.artifacts.ArtifactsPage.signIn', 'Sign in to imeteo')}
           </OrcaSignInButton>
           <OrcaSignInWaitNotice className="justify-center" />
         </>
@@ -77,7 +77,7 @@ export function ArtifactsPageAuthState({
           <p className="max-w-sm text-xs leading-5 text-muted-foreground">
             {t(
               'auto.components.artifacts.ArtifactsPage.unconfiguredCopy',
-              'AICloud account sign-in is not configured on this machine yet.'
+              'imeteo account sign-in is not configured on this machine yet.'
             )}
           </p>
           <Button variant="outline" size="sm" onClick={onOpenAccountSettings}>

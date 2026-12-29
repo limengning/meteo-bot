@@ -64,7 +64,7 @@ function ChoiceLine({
             />
             {t(
               'auto.components.skills.SkillUpdateRow.replaceWithOrca',
-              "Replace with this AICloud version's copy (keeps a backup)"
+              "Replace with this imeteo version's copy (keeps a backup)"
             )}
           </label>
           <span

@@ -83,13 +83,13 @@ describe('structured-agent-session person caller gate', () => {
       })
     ]) {
       await expect(approval.handler(approvalParams, ctx)).rejects.toThrow(
-        'Only a person using AICloud desktop or mobile can answer agent session prompts.'
+        'Only a person using imeteo desktop or mobile can answer agent session prompts.'
       )
       await expect(question.handler(questionParams, ctx)).rejects.toThrow(
-        'Only a person using AICloud desktop or mobile can answer agent session prompts.'
+        'Only a person using imeteo desktop or mobile can answer agent session prompts.'
       )
       await expect(setOption.handler(permissionModeParams, ctx)).rejects.toThrow(
-        'Only a person using AICloud desktop or mobile can change agent session permission mode.'
+        'Only a person using imeteo desktop or mobile can change agent session permission mode.'
       )
     }
   })

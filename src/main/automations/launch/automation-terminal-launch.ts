@@ -197,7 +197,7 @@ export async function launchAutomationTerminalAgent(
             ? settled.reason.message
             : String(settled.reason)
           : settled.value.prompt?.outcome === 'not-delivered'
-            ? `${tuiAgentDisplayName(agent)} started, but AICloud could not send this run's prompt.`
+            ? `${tuiAgentDisplayName(agent)} started, but imeteo could not send this run's prompt.`
             : null
     }))
   }

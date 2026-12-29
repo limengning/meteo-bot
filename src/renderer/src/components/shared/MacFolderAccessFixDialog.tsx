@@ -69,7 +69,7 @@ function allowStepHelper(
   if (canResetPermission(mismatch)) {
     return t(
       'auto.components.shared.MacFolderAccessFixDialog.stepAllowDenied',
-      'AICloud is already allowed, but macOS isn’t applying it to the terminal service. Reset asks macOS for the permission again. Click Allow when it prompts.'
+      'imeteo is already allowed, but macOS isn’t applying it to the terminal service. Reset asks macOS for the permission again. Click Allow when it prompts.'
     )
   }
   return undefined
@@ -96,12 +96,12 @@ function FixSteps({
             canResetPermission(mismatch)
               ? t(
                   'auto.components.shared.MacFolderAccessFixDialog.stepReallow',
-                  'Re-allow AICloud for your {{folder}}',
+                  'Re-allow imeteo for your {{folder}}',
                   { folder }
                 )
               : t(
                   'auto.components.shared.MacFolderAccessFixDialog.stepAllow',
-                  'Allow AICloud under Files and Folders'
+                  'Allow imeteo under Files and Folders'
                 )
           }
           helper={restartState === 'done' ? undefined : allowStepHelper(mismatch, t)}
@@ -110,7 +110,7 @@ function FixSteps({
           done={restartState === 'done'}
           label={t(
             'auto.components.shared.MacFolderAccessFixDialog.stepRestart',
-            'Restart AICloud’s terminal service'
+            'Restart imeteo’s terminal service'
           )}
           helper={
             restartState === 'done'
@@ -367,11 +367,11 @@ function FolderAccessFix({
             {adoptedNonce
               ? t(
                   'components.shared.useDaemonActions.adoptedDescription',
-                  'AICloud connected to an existing terminal service. Restarting it will end its terminals and agents, including those with no open tab. Unsaved work will be lost.'
+                  'imeteo connected to an existing terminal service. Restarting it will end its terminals and agents, including those with no open tab. Unsaved work will be lost.'
                 )
               : t(
                   'auto.components.shared.MacFolderAccessFixDialog.lead',
-                  'macOS is blocking AICloud’s terminal service from this folder.'
+                  'macOS is blocking imeteo’s terminal service from this folder.'
                 )}
           </DialogDescription>
         </DialogHeader>

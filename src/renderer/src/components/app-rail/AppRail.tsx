@@ -247,7 +247,7 @@ export function AppRail({
       case 'plugins':
         return t('auto.components.settings.PluginsSettingsSection.title', 'Plugins')
       case 'mobile':
-        return t('auto.components.sidebar.SidebarNav.1b5c41caee', 'AICloud Mobile')
+        return t('auto.components.sidebar.SidebarNav.1b5c41caee', 'imeteo Mobile')
     }
   }
   const destinationIcon = (

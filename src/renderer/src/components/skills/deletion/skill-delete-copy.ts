@@ -15,7 +15,7 @@ export function skillDeleteBlockReasonLabel(
     case 'bundled': {
       return t(
         'auto.components.skills.SkillDelete.reasonBundled',
-        'Bundled with AICloud — it would be restored'
+        'Bundled with imeteo — it would be restored'
       )
     }
     case 'plugin': {
@@ -27,7 +27,7 @@ export function skillDeleteBlockReasonLabel(
     case 'unowned': {
       return t(
         'auto.components.skills.SkillDelete.reasonUnowned',
-        'This skill lives outside AICloud’s skill folders — delete it where it is stored'
+        'This skill lives outside imeteo’s skill folders — delete it where it is stored'
       )
     }
     case 'missing': {

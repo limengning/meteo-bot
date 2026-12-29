@@ -32,7 +32,7 @@ export const BOT_ACCESS_METHODS = [
     callers: { phone: 'execution-host', teammate: 'refused' },
     params: BotAccessDecide,
     handler: async (params, context) => {
-      ownerOnly(context, 'Only your owner answers access requests, in AICloud.')
+      ownerOnly(context, 'Only your owner answers access requests, in imeteo.')
       const { runtime, pairedDeviceId } = context
       const result = await decideHostAccessRequest(
         accessHost(runtime),

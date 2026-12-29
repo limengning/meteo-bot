@@ -162,7 +162,7 @@ export function refusePeerAddressClaim(declared: string | undefined): void {
   if (isPeerCoordinatorAddress(declared)) {
     throw new OrchestrationError(
       'forbidden',
-      `${declared} is a paired AICloud's coordinator address, and only that AICloud can act as it. No effects were applied.`,
+      `${declared} is a paired imeteo's coordinator address, and only that imeteo can act as it. No effects were applied.`,
       NO_EFFECTS
     )
   }

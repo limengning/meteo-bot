@@ -12,7 +12,7 @@ import { withMacBundlePublishLock } from './macos-bundle-publish-lock'
 
 /** Both helpers share this name; only the Node one ships inside the app. */
 export const MAC_TERMINAL_HOST_BUNDLE = 'Orca Agents.app'
-export const MAC_TERMINAL_HOST_EXECUTABLE = 'AICloud Agents'
+export const MAC_TERMINAL_HOST_EXECUTABLE = 'imeteo Agents'
 export const MAC_DAEMON_COPY_PREFIX = 'terminal-host-'
 
 export type MacDaemonRuntime = 'node' | 'bun-jit'

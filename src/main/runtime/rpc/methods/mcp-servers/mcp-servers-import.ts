@@ -84,11 +84,11 @@ export function agentMcpImportHost(runtime: OrcaRuntimeService): AgentMcpImportH
 function editFailure(error: AgentMcpConfigEditError): string {
   switch (error.reason) {
     case 'changed':
-      return `${error.path} changed after AICloud listed it, so the server stays there too. Refresh and move it again.`
+      return `${error.path} changed after imeteo listed it, so the server stays there too. Refresh and move it again.`
     case 'unparseable':
-      return `AICloud couldn’t read ${error.path}, so the server stays there too.`
+      return `imeteo couldn’t read ${error.path}, so the server stays there too.`
     case 'not-editable':
-      return `AICloud couldn’t take the server out of ${error.path} safely, so it stays there too.`
+      return `imeteo couldn’t take the server out of ${error.path} safely, so it stays there too.`
     case 'locked':
       return `Claude Code was saving ${error.path}, so the server stays there too. Try again in a moment.`
   }

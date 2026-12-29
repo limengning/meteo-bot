@@ -44,7 +44,7 @@ export function reportWslWorktreeRepair(
     toast.error(
       t(
         'wslMove.repair.recordsUnreadable',
-        'AICloud could not read this repository’s worktree records at {{path}}. Check that the folder is reachable, then choose Repair again.',
+        'imeteo could not read this repository’s worktree records at {{path}}. Check that the folder is reachable, then choose Repair again.',
         { path: result.path }
       )
     )
@@ -85,7 +85,7 @@ function blockedRecordLine(record: WslWorktreeRepairBlockedRecord, t: Translate)
     case 'unreadable':
       return t(
         'wslMove.repair.blockedUnreadable',
-        '{{path}} (AICloud can’t access its folder)',
+        '{{path}} (imeteo can’t access its folder)',
         record
       )
     case 'out-of-reach':
@@ -125,7 +125,7 @@ export function reportWslWorktreeRepairThrew(t: Translate = translate): void {
   toast.error(
     t(
       'wslMove.repair.failed',
-      'AICloud couldn’t repair these worktrees. Nothing was deleted. Check them with git worktree list, then try again.'
+      'imeteo couldn’t repair these worktrees. Nothing was deleted. Check them with git worktree list, then try again.'
     )
   )
 }

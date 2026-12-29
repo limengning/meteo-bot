@@ -104,7 +104,7 @@ function markTooltip(state: RuntimeHostMarkState, hostLabel: string | null, t: T
               hostName
             }
           )
-        : t('auto.components.sidebar.WorktreeCard.runtimeHostProject', 'Project on AICloud server')
+        : t('auto.components.sidebar.WorktreeCard.runtimeHostProject', 'Project on imeteo server')
   }
 }
 

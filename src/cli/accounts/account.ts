@@ -234,7 +234,7 @@ async function assertAccountImportSupported(
   if (!status.result.capabilities?.includes(capability)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'The running AICloud runtime is too old to add accounts from the CLI. Update or restart AICloud and try again.'
+      'The running imeteo runtime is too old to add accounts from the CLI. Update or restart imeteo and try again.'
     )
   }
 }

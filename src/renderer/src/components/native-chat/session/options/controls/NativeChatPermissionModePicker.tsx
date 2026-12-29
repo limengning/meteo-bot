@@ -172,7 +172,7 @@ function NativeChatPermissionModePickerInner({
     hint === 'unnamed-report'
       ? t(
           'components.native-chat.composer.permissionAgentSettingsUnnamedHint',
-          "Uses your {{agent}} permission settings. AICloud can't show this mode.",
+          "Uses your {{agent}} permission settings. imeteo can't show this mode.",
           { agent: settingsAgent }
         )
       : hint === 'settings'

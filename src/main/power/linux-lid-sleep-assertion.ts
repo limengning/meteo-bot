@@ -98,10 +98,10 @@ export class LinuxLidSleepAssertion {
         'systemd-inhibit',
         [
           '--what=sleep:handle-lid-switch',
-          '--who=AICloud',
+          '--who=imeteo',
           '--why=Agents are working',
           '--mode=block',
-          // EOF releases the inhibitor even when AICloud is killed without running cleanup.
+          // EOF releases the inhibitor even when imeteo is killed without running cleanup.
           'cat'
         ],
         {

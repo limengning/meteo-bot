@@ -3,7 +3,7 @@ import { CLI_GLOBAL_FLAGS as GLOBAL_FLAGS } from '../../shared/cli/cli-argument-
 
 export const WORKTREE_SET_COMMAND_SPEC: CommandSpec = {
   path: ['worktree', 'set'],
-  summary: 'Update AICloud metadata for a worktree',
+  summary: 'Update imeteo metadata for a worktree',
   rootHelp: { section: 'Worktrees' },
   usage:
     'orca worktree set --worktree <selector> [--display-name <name>] [--comment <text>] [--workspace-status <id>] [--unread|--read] [--parent-worktree <selector> [--parent-environment <environment>]|--no-parent] [--json]',

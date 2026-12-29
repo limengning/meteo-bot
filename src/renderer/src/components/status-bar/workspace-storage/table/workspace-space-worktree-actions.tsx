@@ -59,7 +59,7 @@ export function WorkspaceSpaceWorktreeMenuItems({
                 : !canOpenWorkspace
                   ? t(
                       'workspaceSpace.delete.unmanaged',
-                      'This workspace is no longer managed by AICloud.'
+                      'This workspace is no longer managed by imeteo.'
                     )
                   : t(
                       'workspaceSpace.delete.unavailable',

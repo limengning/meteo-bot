@@ -20,7 +20,7 @@ const guards = new AsyncLocalStorage<Guard>()
 
 export class ConcurrentFileEditError extends Error {
   constructor(filePath: string) {
-    super(`${filePath} changed while AICloud was updating it`)
+    super(`${filePath} changed while imeteo was updating it`)
     this.name = 'ConcurrentFileEditError'
   }
 }

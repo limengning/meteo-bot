@@ -37,7 +37,7 @@ export async function relayDesktopHttpFetch(
   }
   if (!(await savedProxyApplied)) {
     throw new Error(
-      'AICloud could not apply the saved network proxy. Try again after it reconnects.'
+      'imeteo could not apply the saved network proxy. Try again after it reconnects.'
     )
   }
   const httpClient = getMainHttpClient()

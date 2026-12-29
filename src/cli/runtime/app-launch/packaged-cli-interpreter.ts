@@ -34,7 +34,7 @@ export function reenterPackagedElectron(): void {
   if (!execve) {
     throw new RuntimeClientError(
       'unsupported_runtime',
-      'The installed AICloud runtime is unavailable. Reinstall AICloud and try again.'
+      'The installed imeteo runtime is unavailable. Reinstall imeteo and try again.'
     )
   }
   const entryScript =
@@ -47,7 +47,7 @@ export function reenterPackagedElectron(): void {
   } catch {
     throw new RuntimeClientError(
       'app_not_found',
-      'The installed AICloud app is unavailable. Reinstall AICloud and try again.'
+      'The installed imeteo app is unavailable. Reinstall imeteo and try again.'
     )
   }
   execve.call(

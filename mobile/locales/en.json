@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Allow AICloud to use the camera for QR code scanning.",
-    "NSLocalNetworkUsageDescription": "AICloud connects to the desktop app on your LAN.",
-    "NSMicrophoneUsageDescription": "Allow AICloud to use your microphone for voice dictation, transcribed on this phone or on your paired computer.",
-    "NSPhotoLibraryAddUsageDescription": "Allow AICloud to save images from your sessions to Photos.",
-    "NSPhotoLibraryUsageDescription": "Allow AICloud to attach photos from your library to a terminal session on your paired desktop.",
-    "CFBundleDisplayName": "AICloud"
+    "NSCameraUsageDescription": "Allow imeteo to use the camera for QR code scanning.",
+    "NSLocalNetworkUsageDescription": "imeteo connects to the desktop app on your LAN.",
+    "NSMicrophoneUsageDescription": "Allow imeteo to use your microphone for voice dictation, transcribed on this phone or on your paired computer.",
+    "NSPhotoLibraryAddUsageDescription": "Allow imeteo to save images from your sessions to Photos.",
+    "NSPhotoLibraryUsageDescription": "Allow imeteo to attach photos from your library to a terminal session on your paired desktop.",
+    "CFBundleDisplayName": "imeteo"
   }
 }

@@ -218,23 +218,23 @@ function HostRemoveDialogBody({
     target.kind === 'wsl'
       ? t(
           'auto.components.sidebar.HostRemoveDialog.wslHostEndsTerminalsUnlessShared',
-          'Removes {{value0}} from AICloud. Unless another AICloud that’s open on this computer is using it, this also ends its open terminals and stops AICloud’s server in that distro. Files in the distro are untouched.',
+          'Removes {{value0}} from imeteo. Unless another imeteo that’s open on this computer is using it, this also ends its open terminals and stops imeteo’s server in that distro. Files in the distro are untouched.',
           { value0: label }
         )
       : target.kind === 'runtime'
         ? t(
             'auto.components.sidebar.HostRemoveDialog.4d5e6f7a8b',
-            'This opens the AICloud servers settings where you can remove this server.'
+            'This opens the imeteo servers settings where you can remove this server.'
           )
         : hasWorkspaces
           ? t(
               'auto.components.sidebar.HostRemoveDialog.hostKeepsWorkspaces',
-              'Removes {{host}} and its credentials from this computer. Its {{count}} workspaces stay in AICloud — remote files are not touched.',
+              'Removes {{host}} and its credentials from this computer. Its {{count}} workspaces stay in imeteo — remote files are not touched.',
               {
                 host: label,
                 count: workspaceCount,
                 defaultValue_one:
-                  'Removes {{host}} and its credentials from this computer. Its {{count}} workspace stays in AICloud — remote files are not touched.'
+                  'Removes {{host}} and its credentials from this computer. Its {{count}} workspace stays in imeteo — remote files are not touched.'
               }
             )
           : t(
@@ -244,8 +244,8 @@ function HostRemoveDialogBody({
 
   const deleteOptionLabel = t(
     'auto.components.sidebar.HostRemoveDialog.alsoRemoveWorkspaces',
-    'Also remove these {{count}} workspaces from AICloud',
-    { count: workspaceCount, defaultValue_one: 'Also remove this workspace from AICloud' }
+    'Also remove these {{count}} workspaces from imeteo',
+    { count: workspaceCount, defaultValue_one: 'Also remove this workspace from imeteo' }
   )
 
   return (
@@ -301,7 +301,7 @@ function HostRemoveDialogBody({
                   <span className="mt-0.5 block text-muted-foreground">
                     {t(
                       'auto.components.sidebar.HostRemoveDialog.alsoForgetLocalHint',
-                      'Clears them from AICloud only. Remote files, worktrees, and branches are left untouched.'
+                      'Clears them from imeteo only. Remote files, worktrees, and branches are left untouched.'
                     )}
                   </span>
                 </span>

@@ -100,7 +100,7 @@ export function FloatingTerminalOrchestrationDialog({
           <DialogDescription className="sr-only">
             {t(
               'auto.components.floating.terminal.FloatingTerminalOrchestrationDialog.6f0aed26b8',
-              'Install the AICloud CLI and orchestration skill so agents can coordinate through AICloud.'
+              'Install the imeteo CLI and orchestration skill so agents can coordinate through imeteo.'
             )}
           </DialogDescription>
         </DialogHeader>
@@ -112,7 +112,7 @@ export function FloatingTerminalOrchestrationDialog({
           )}
           description={t(
             'auto.components.floating.terminal.FloatingTerminalOrchestrationDialog.f726054620',
-            'Enables agents to hand off context and coordinate work through AICloud.'
+            'Enables agents to hand off context and coordinate work through imeteo.'
           )}
           skillNames={[ORCHESTRATION_SKILL_NAME]}
           installed={orchestrationSkillDetected}

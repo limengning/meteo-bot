@@ -111,7 +111,7 @@ export class BackendDocumentPeers {
           return this.direct.invoke(binding, method, params, signal)
         }
         if (!isBackendDocumentMethod(method)) {
-          throw new Error('This operation is not available to AICloud windows.')
+          throw new Error('This operation is not available to imeteo windows.')
         }
         return this.serve(binding, method, params, signal)
       },

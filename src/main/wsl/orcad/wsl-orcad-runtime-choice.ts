@@ -80,7 +80,7 @@ export async function deployWslOrcadRuntime(
     admitRecord: (record: OrcadActivationRecord, candidate: string): string | null =>
       record.active === bundled
         ? (input.admitRecord?.(record, candidate) ?? null)
-        : 'This host’s server changed while AICloud was connecting.'
+        : 'This host’s server changed while imeteo was connecting.'
   }
   try {
     const { result } = await deployOrcadForHost({

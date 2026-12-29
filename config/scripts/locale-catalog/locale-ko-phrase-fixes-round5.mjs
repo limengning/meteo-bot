@@ -47,7 +47,7 @@ export const KO_PHRASE_FIXES_ROUND5 = [
     whenEnIncludes: 'actionable issues'
   },
   { pattern: /설정 > 통합/g, replacement: '설정 > 연동', whenEnIncludes: 'Integrations' },
-  { pattern: /AICloud 기술/g, replacement: 'AICloud 스킬', whenEnIncludes: 'AICloud skill' },
+  { pattern: /imeteo 기술/g, replacement: 'imeteo 스킬', whenEnIncludes: 'imeteo skill' },
   { pattern: /확인하다 #/g, replacement: '체크 #', whenEnIncludes: 'check #' },
   { pattern: /제출하다\./g, replacement: '제출.', whenEnIncludes: 'to submit.' },
   { pattern: /추적하다/g, replacement: '추적', whenEnIncludes: 'trace' },

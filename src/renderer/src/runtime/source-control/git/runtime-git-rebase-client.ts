@@ -42,7 +42,7 @@ export async function continueRuntimeGitRebase(
         outcome: 'failed',
         message: translate(
           'auto.runtime.runtimeGitSyncClient.continueRebaseNeedsNewerHost',
-          'Continuing a rebase needs a newer AICloud on this host. Update AICloud on that host.'
+          'Continuing a rebase needs a newer imeteo on this host. Update imeteo on that host.'
         )
       }
     }

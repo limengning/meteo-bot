@@ -22,7 +22,7 @@ function gateHeading(
         title: t('auto.components.ManagedSignInGate.invalidTitle', 'Organization policy error'),
         description: t(
           'auto.components.ManagedSignInGate.invalidDescription',
-          'This device has an invalid AICloud managed configuration. Contact your IT administrator to fix the policy.'
+          'This device has an invalid imeteo managed configuration. Contact your IT administrator to fix the policy.'
         )
       }
     case 'org-switch-required':
@@ -55,13 +55,13 @@ function gateHeading(
         ),
         description: t(
           'auto.components.ManagedSignInGate.offlineExpiredDescription',
-          'AICloud needs to confirm your organization session online. Connect to the internet and refresh or sign in again.'
+          'imeteo needs to confirm your organization session online. Connect to the internet and refresh or sign in again.'
         )
       }
     case 'sign-in-required':
     case undefined:
       return {
-        title: t('auto.components.ManagedSignInGate.signInTitle', 'Sign in to use AICloud'),
+        title: t('auto.components.ManagedSignInGate.signInTitle', 'Sign in to use imeteo'),
         description: gate.ssoDomainHint
           ? t(
               'auto.components.ManagedSignInGate.signInDescriptionWithDomain',

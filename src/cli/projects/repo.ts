@@ -134,8 +134,8 @@ export const REPO_HANDLERS: Record<string, CommandHandler> = {
       throw new RuntimeClientError(
         'incompatible_runtime',
         visibility === undefined
-          ? 'This AICloud host does not support per-repo browser profiles. Update AICloud on that host.'
-          : 'This AICloud host does not support per-repo browser profiles, so only the worktree visibility was saved. Update AICloud on that host.'
+          ? 'This imeteo host does not support per-repo browser profiles. Update imeteo on that host.'
+          : 'This imeteo host does not support per-repo browser profiles, so only the worktree visibility was saved. Update imeteo on that host.'
       )
     }
     printResult(result, json, formatRepoShow)

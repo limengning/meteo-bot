@@ -210,7 +210,7 @@ export function EphemeralVmsPane(): React.JSX.Element {
           <WhatItem
             text={t(
               'auto.components.settings.EphemeralVmsPane.whatScaffold',
-              'Writes the recipe & scripts for your provider — connected over an AICloud server or SSH.'
+              'Writes the recipe & scripts for your provider — connected over an imeteo server or SSH.'
             )}
           />
           <WhatItem

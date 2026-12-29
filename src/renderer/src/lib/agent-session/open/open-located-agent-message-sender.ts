@@ -173,7 +173,7 @@ export function showLookupFailure(
     toast.error(
       translate(
         'components.native-chat.writeNotice.unreachable',
-        "AICloud couldn't reach the agent."
+        "imeteo couldn't reach the agent."
       )
     )
   } else {

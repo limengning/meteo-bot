@@ -49,7 +49,7 @@ export function createRuntimeEnvironmentsApi(): PreloadApi['runtimeEnvironments'
     addFromPairingCode: async ({ name, pairingCode }) => {
       const offer = parseWebPairingInput(pairingCode)
       if (!offer) {
-        throw new Error('Invalid AICloud pairing code.')
+        throw new Error('Invalid imeteo pairing code.')
       }
       const previousEnvironment = webRuntimeState.activeEnvironment
       notifyRateLimitsEnvironmentChanged(null)
@@ -128,7 +128,7 @@ export function createRuntimeEnvironmentsApi(): PreloadApi['runtimeEnvironments'
           kind: 'host-unreachable',
           message: translate(
             'auto.web.webPreloadApi.remotePairingUnreachable',
-            'Cannot reach AICloud at {{endpoint}}.',
+            'Cannot reach imeteo at {{endpoint}}.',
             { endpoint: parsed.value.displayEndpoint }
           )
         }
@@ -154,7 +154,7 @@ export function createRuntimeEnvironmentsApi(): PreloadApi['runtimeEnvironments'
           kind: 'environment-save-failed',
           message: translate(
             'auto.web.webPreloadApi.remotePairingSaveFailed',
-            'AICloud verified the host but could not save it. Check browser storage and try again.'
+            'imeteo verified the host but could not save it. Check browser storage and try again.'
           )
         }
       }

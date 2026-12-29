@@ -227,7 +227,7 @@ export default function AiVaultSessionDropLayer({
         toast.error(
           translate(
             'auto.components.tab.group.AiVaultSessionDropLayer.oldPayload',
-            'This session was dragged from an older AICloud window. Resume it from Session History instead.'
+            'This session was dragged from an older imeteo window. Resume it from Session History instead.'
           )
         )
         return true
@@ -257,11 +257,11 @@ export default function AiVaultSessionDropLayer({
               result.substituteCodexHome
                 ? translate(
                     'auto.components.tab.group.AiVaultSessionDropLayer.legacyDragCannotRetarget',
-                    'This session was dragged from an older AICloud window, so AICloud cannot retarget it to the selected Codex account. Resume it from the Session History panel instead.'
+                    'This session was dragged from an older imeteo window, so imeteo cannot retarget it to the selected Codex account. Resume it from the Session History panel instead.'
                   )
                 : translate(
                     'auto.components.tab.group.AiVaultSessionDropLayer.legacyDragPrepareFailed',
-                    'AICloud could not prepare this legacy Codex session. Retry resume.'
+                    'imeteo could not prepare this legacy Codex session. Retry resume.'
                   )
             )
           }

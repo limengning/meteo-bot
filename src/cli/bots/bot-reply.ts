@@ -133,7 +133,7 @@ async function stageReplyFiles(
     if (!slot.result.upload) {
       throw new RuntimeClientError(
         'cloud_lacks_direct_files',
-        "AICloud didn't say where to send the file; nothing was posted. Update AICloud and try again."
+        "imeteo didn't say where to send the file; nothing was posted. Update imeteo and try again."
       )
     }
     await uploadFile(slot.result.upload.url, file)

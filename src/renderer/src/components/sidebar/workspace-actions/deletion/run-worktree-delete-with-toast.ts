@@ -95,7 +95,7 @@ export function runWorktreeDeleteWithToast(
       offlineDistro && !removableHere
         ? translate(
             'wslMove.offline.hostRefusal',
-            "AICloud on the host computer can't open this workspace while {{distro}} is offline there. Remove it from AICloud on that computer.",
+            "imeteo on the host computer can't open this workspace while {{distro}} is offline there. Remove it from imeteo on that computer.",
             { distro: offlineDistro }
           )
         : error

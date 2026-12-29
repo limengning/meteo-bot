@@ -74,11 +74,11 @@ export class CliInstaller {
     const launcherPath = await this.resolveLauncherPath()
     if (!launcherPath) {
       const detail = this.appImage.hasUnverifiedRuntime
-        ? 'AICloud could not verify the inherited AppImage runtime identity, so CLI registration is unavailable.'
+        ? 'imeteo could not verify the inherited AppImage runtime identity, so CLI registration is unavailable.'
         : this.appImage.isInUse
           ? `The AppImage file at ${this.appImage.path} is missing. Move it back or re-run CLI registration from the current AppImage location.`
           : this.environment.isPackaged
-            ? 'The bundled CLI launcher is missing from this AICloud build.'
+            ? 'The bundled CLI launcher is missing from this imeteo build.'
             : 'Development mode uses a generated launcher for validation only.'
       return {
         platform: this.environment.platform,
@@ -116,7 +116,7 @@ export class CliInstaller {
         ? {
             ...inspectedStatus,
             state: 'stale' as const,
-            detail: `${spec.commandPath} does not point to the current AICloud AppImage payload.`
+            detail: `${spec.commandPath} does not point to the current imeteo AppImage payload.`
           }
         : inspectedStatus
     const pathDirectory = dirname(spec.commandPath)
@@ -140,7 +140,7 @@ export class CliInstaller {
     }
     if (initialStatus.state === 'conflict') {
       throw new Error(
-        `Refusing to replace non-AICloud command at ${initialStatus.commandPath}. Remove it and register again if it is no longer needed.`
+        `Refusing to replace non-imeteo command at ${initialStatus.commandPath}. Remove it and register again if it is no longer needed.`
       )
     }
     const extractedRoot = await this.appImage.ensurePayload()
@@ -152,7 +152,7 @@ export class CliInstaller {
     }
     if (status.state === 'conflict') {
       throw new Error(
-        `Refusing to replace non-AICloud command at ${status.commandPath}. Remove it and register again if it is no longer needed.`
+        `Refusing to replace non-imeteo command at ${status.commandPath}. Remove it and register again if it is no longer needed.`
       )
     }
 
@@ -201,10 +201,10 @@ export class CliInstaller {
       return status
     }
     if (status.state === 'conflict') {
-      throw new Error(`Refusing to remove non-AICloud command at ${status.commandPath}.`)
+      throw new Error(`Refusing to remove non-imeteo command at ${status.commandPath}.`)
     }
     if (status.state === 'stale' && status.installMethod !== 'symlink') {
-      throw new Error(`Refusing to remove a command not owned by AICloud at ${status.commandPath}.`)
+      throw new Error(`Refusing to remove a command not owned by imeteo at ${status.commandPath}.`)
     }
 
     if (status.state === 'stale' && this.isAppImageRegistrationOwnedBySibling(status)) {

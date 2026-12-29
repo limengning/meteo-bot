@@ -55,10 +55,7 @@ export function RuntimeServerRowDetails({
   const rawError = [problem, updateError].filter(Boolean).join('\n')
   const kind = unreachable ? endpointKind(endpoint) : null
   const lead = unreachable
-    ? t(
-        'auto.components.settings.serverList.unreachableLead',
-        'AICloud couldn’t reach this server.'
-      )
+    ? t('auto.components.settings.serverList.unreachableLead', 'imeteo couldn’t reach this server.')
     : updateError
       ? t('auto.components.settings.serverList.updateFailedLead', 'The last update didn’t finish.')
       : null
@@ -70,7 +67,7 @@ export function RuntimeServerRowDetails({
           {joinSentences([
             t(
               'auto.components.settings.serverList.unreachableHint',
-              'Check that AICloud is running on the server and that this computer can reach its address.'
+              'Check that imeteo is running on the server and that this computer can reach its address.'
             ),
             kind === 'tailscale'
               ? t(

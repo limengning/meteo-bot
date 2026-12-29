@@ -69,7 +69,7 @@ export type PluginApprovalGrants = {
   executionDescription: string
   capabilities: { kind: string; description: string }[]
   contributions: PluginContributionSummaryItem[]
-  /** Commands that run in place of AICloud's own actions; absent when there are none. */
+  /** Commands that run in place of imeteo's own actions; absent when there are none. */
   replacements?: { command: string; action: string }[]
 }
 
@@ -111,11 +111,11 @@ type ApprovalSubject = {
 const EXECUTION_DESCRIPTIONS: Record<PluginExecutionProfile, string> = {
   data: 'Content only (themes, icons, syntaxes, translations); nothing runs.',
   declarative:
-    'Runs AICloud actions you could run yourself through the commands, shortcuts or VM recipes it declares.',
+    'Runs imeteo actions you could run yourself through the commands, shortcuts or VM recipes it declares.',
   'sandboxed-ui':
-    'Shows its own code in sandboxed panels or editors inside AICloud; an editor reads every file it opens.',
+    'Shows its own code in sandboxed panels or editors inside imeteo; an editor reads every file it opens.',
   'trusted-worker':
-    'Runs its own code in a separate Node.js process on the AICloud host, with your user account’s access to that machine.'
+    'Runs its own code in a separate Node.js process on the imeteo host, with your user account’s access to that machine.'
 }
 
 /** Content-only plugins never need the flag; main decides this from the verified manifest. */
@@ -194,8 +194,8 @@ export function buildPluginApprovalRequest(
     isDev: subject.isDev,
     grants,
     why: pluginNeedsCliApproval(subject.manifest)
-      ? `It can run code or act in AICloud, so AICloud does not enable it without an explicit approval bound to exactly these files and this access.${devNote}`
-      : 'It now comes from a different repository or folder, so AICloud does not keep it on without an explicit approval bound to exactly these files.',
+      ? `It can run code or act in imeteo, so imeteo does not enable it without an explicit approval bound to exactly these files and this access.${devNote}`
+      : 'It now comes from a different repository or folder, so imeteo does not keep it on without an explicit approval bound to exactly these files.',
     approveFlag,
     nextSteps: [
       'Approving grants the access listed above. Confirm with your user first unless they already asked for exactly this plugin and access.',
@@ -241,7 +241,7 @@ export function formatPluginApprovalMessage(request: PluginApprovalRequest, stal
     ...request.grants.capabilities.map((capability) => `- ${capability.description}`),
     ...(request.grants.replacements ?? []).map(
       (replacement) =>
-        `- Runs "${replacement.command}" instead of AICloud's own ${replacement.action} (switch it back on the plugin's page)`
+        `- Runs "${replacement.command}" instead of imeteo's own ${replacement.action} (switch it back on the plugin's page)`
     )
   ]
   if (request.grants.contributions.length > 0) {
@@ -279,12 +279,12 @@ export class PluginNotFoundError extends Error {
   readonly data: { pluginKey: string; nextSteps: string[] }
 
   constructor(pluginKey: string) {
-    super(`No valid plugin ${pluginKey} is loaded on this AICloud host.`)
+    super(`No valid plugin ${pluginKey} is loaded on this imeteo host.`)
     this.name = 'PluginNotFoundError'
     this.data = {
       pluginKey,
       nextSteps: [
-        'Check the plugin key, and that the plugin is installed or loaded on this AICloud host.'
+        'Check the plugin key, and that the plugin is installed or loaded on this imeteo host.'
       ]
     }
   }

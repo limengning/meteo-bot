@@ -54,7 +54,7 @@ function humanizePermission(permission: string, t: Translate = translate): strin
     case 'openExternal':
       return t(
         'browser.notices.permission.openExternal',
-        'permission to open a link outside AICloud'
+        'permission to open a link outside imeteo'
       )
     case 'fileSystem':
       return t('browser.notices.permission.fileSystem', 'access to your files or folders')
@@ -88,13 +88,13 @@ export function formatPermissionNotice(
   if (event.origin === 'unknown') {
     return t(
       'browser.notices.permission.deniedFromThisPage',
-      'This page asked for {{permission}}, and AICloud denied it.',
+      'This page asked for {{permission}}, and imeteo denied it.',
       { permission }
     )
   }
   return t(
     'browser.notices.permission.deniedFromOrigin',
-    '{{origin}} asked for {{permission}}, and AICloud denied it.',
+    '{{origin}} asked for {{permission}}, and imeteo denied it.',
     { origin: event.origin, permission }
   )
 }
@@ -122,12 +122,12 @@ export function formatPopupNotice(
   if (event.origin === 'unknown') {
     return t(
       'browser.notices.popup.blockedFromSite',
-      'A site tried to open a popup AICloud does not support here.'
+      'A site tried to open a popup imeteo does not support here.'
     )
   }
   return t(
     'browser.notices.popup.blockedFromOrigin',
-    '{{origin}} tried to open a popup AICloud does not support here.',
+    '{{origin}} tried to open a popup imeteo does not support here.',
     { origin: event.origin }
   )
 }
@@ -192,13 +192,13 @@ export function formatLoadFailureDescription(
     if (reason === 'authority-invalid') {
       return t(
         'browser.loadFailure.certificateAuthorityInvalid',
-        "AICloud doesn't trust the authority that issued the certificate for {{value0}}.",
+        "imeteo doesn't trust the authority that issued the certificate for {{value0}}.",
         { value0: host }
       )
     }
     return t(
       'browser.loadFailure.certificateVerificationFailed',
-      "AICloud couldn't verify the certificate for {{value0}}.",
+      "imeteo couldn't verify the certificate for {{value0}}.",
       { value0: host }
     )
   }

@@ -70,7 +70,7 @@ async function awaitInstalledHandoff(
   await recordServeUpdateHandoffFailure(
     handoffPath,
     handoff,
-    `Timed out waiting for AICloud ${handoff.targetVersion} to be installed.`
+    `Timed out waiting for imeteo ${handoff.targetVersion} to be installed.`
   )
   return null
 }

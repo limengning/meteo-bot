@@ -31,7 +31,7 @@ import { translate } from '@/i18n/i18n'
 function quickOpenRemoteUpdateRequiredMessage(): string {
   return translate(
     'auto.runtime.errors.quickOpenUpdateRequired',
-    'Quick Open search requires a newer paired AICloud host. Update the remote host and reconnect.'
+    'Quick Open search requires a newer paired imeteo host. Update the remote host and reconnect.'
   )
 }
 

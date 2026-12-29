@@ -28,7 +28,7 @@ export async function deliverFederatedWorkerBrief(args: {
     taskId: params.taskId,
     dispatchId: params.dispatchId,
     taskSpec: params.taskSpec,
-    coordinatorHandle: 'Run home (relayed by AICloud)',
+    coordinatorHandle: 'Run home (relayed by imeteo)',
     workerHandle: terminalHandle,
     devMode: params.devMode,
     // Enforce the execution host's nesting cap using its own setting.

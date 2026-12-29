@@ -73,7 +73,7 @@ function wslBridgeOfflineWhy(
     case 'checking':
       return t(
         'wslMove.offline.noLongerOpens',
-        'AICloud no longer opens WSL projects from Windows. Your files stay where they are.'
+        'imeteo no longer opens WSL projects from Windows. Your files stay where they are.'
       )
     case 'moving':
       return t(
@@ -84,7 +84,7 @@ function wslBridgeOfflineWhy(
     case 'finishRemoval':
       return t(
         'wslMove.offline.finishRemoval',
-        'AICloud couldn’t finish removing the {{distro}} host. Remove it again in WSL hosts settings, then move this project.',
+        'imeteo couldn’t finish removing the {{distro}} host. Remove it again in WSL hosts settings, then move this project.',
         { distro }
       )
     case 'move':

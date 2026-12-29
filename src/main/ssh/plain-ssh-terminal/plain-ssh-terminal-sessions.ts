@@ -54,8 +54,8 @@ let quitting = false
 
 function sshMissingMessage(platform: NodeJS.Platform): string {
   return platform === 'win32'
-    ? 'AICloud couldn’t find OpenSSH (ssh.exe) on this computer. Install “OpenSSH Client” in Windows Settings > System > Optional features, then try again.'
-    : 'AICloud couldn’t find ssh on this computer. Install the OpenSSH client, then try again.'
+    ? 'imeteo couldn’t find OpenSSH (ssh.exe) on this computer. Install “OpenSSH Client” in Windows Settings > System > Optional features, then try again.'
+    : 'imeteo couldn’t find ssh on this computer. Install the OpenSSH client, then try again.'
 }
 
 function clampSize(value: unknown, fallback: number): number {

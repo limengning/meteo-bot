@@ -21,7 +21,7 @@ const RELAY_DIAL_ADVICE: Record<
     nextStep: (t) =>
       t(
         'diagnostics.analysis.relayHostOfflineNextStep',
-        'Check the desktop is awake, AICloud is running, and it is signed in to AICloud.'
+        'Check the desktop is awake, imeteo is running, and it is signed in to imeteo.'
       )
   },
   'credential-refused': {
@@ -60,7 +60,7 @@ const RELAY_DIAL_ADVICE: Record<
     nextStep: (t) =>
       t(
         'diagnostics.analysis.relayDialClosedNextStep',
-        'Keep AICloud open while Relay recovery retries.'
+        'Keep imeteo open while Relay recovery retries.'
       )
   }
 }

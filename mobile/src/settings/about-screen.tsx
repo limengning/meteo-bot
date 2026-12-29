@@ -56,7 +56,7 @@ export default function AboutScreen({
     <SettingsScreen title={t('settings.aboutScreen.title', 'About')} onBack={onBack}>
       <View style={styles.brand}>
         <OrcaLogo size={28} />
-        <Text style={styles.brandName}>{t('host.updates.orca', 'AICloud')}</Text>
+        <Text style={styles.brandName}>{t('host.updates.orca', 'imeteo')}</Text>
         <Text style={styles.brandSub}>
           {t('settings.aboutScreen.tagline', 'Open-source agent IDE for 100x builders')}
         </Text>
@@ -67,21 +67,21 @@ export default function AboutScreen({
           key="website"
           title="orca.dev"
           leading={<Globe size={18} color={colors.textSecondary} />}
-          accessibilityLabel={t('settings.aboutScreen.website', 'AICloud website')}
+          accessibilityLabel={t('settings.aboutScreen.website', 'imeteo website')}
           onPress={() => openLink('https://orca.dev')}
         />
         <ListRow
           key="source"
           title="stablyai/orca"
           leading={<GithubIcon size={18} />}
-          accessibilityLabel={t('settings.aboutScreen.sourceCode', 'AICloud source code')}
+          accessibilityLabel={t('settings.aboutScreen.sourceCode', 'imeteo source code')}
           onPress={() => openLink('https://github.com/stablyai/orca')}
         />
         <ListRow
           key="social"
           title="@orca_build"
           leading={<XIcon size={18} />}
-          accessibilityLabel={t('settings.aboutScreen.socialProfile', 'AICloud on X')}
+          accessibilityLabel={t('settings.aboutScreen.socialProfile', 'imeteo on X')}
           onPress={() => openLink('https://x.com/orca_build')}
         />
       </SettingsSection>

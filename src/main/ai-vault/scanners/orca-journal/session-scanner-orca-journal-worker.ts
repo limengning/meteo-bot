@@ -48,17 +48,17 @@ export class OrcaJournalSqliteWorkerClient {
       idleTeardownMs: options.idleTeardownMs ?? IDLE_TEARDOWN_MS,
       queueCap: {
         maxQueuedCalls: 64,
-        describeFull: () => 'AICloud journal SQLite reader queue is full.'
+        describeFull: () => 'imeteo journal SQLite reader queue is full.'
       },
       maxConsecutiveDeaths: MAX_CONSECUTIVE_DEATHS,
       createUnavailableError: (message) => new OrcaJournalWorkerUnavailableError(message),
-      describeTimeout: (ms) => `AICloud journal SQLite worker timed out after ${ms}ms`,
-      describeExit: (code) => `AICloud journal SQLite worker exited with code ${code}`,
+      describeTimeout: (ms) => `imeteo journal SQLite worker timed out after ${ms}ms`,
+      describeExit: (code) => `imeteo journal SQLite worker exited with code ${code}`,
       describeCrashLoop: (lastError) =>
-        `AICloud journal SQLite worker crashed repeatedly; skipping remaining sessions (${lastError})`,
+        `imeteo journal SQLite worker crashed repeatedly; skipping remaining sessions (${lastError})`,
       onUnavailable: (err) =>
         log(
-          `AICloud journal SQLite worker unavailable; skipping journal history. ${errorMessage(err)}`
+          `imeteo journal SQLite worker unavailable; skipping journal history. ${errorMessage(err)}`
         )
     })
   }
@@ -87,7 +87,7 @@ export class OrcaJournalSqliteWorkerClient {
         args.signal
       )
       if (response.kind !== 'orcaJournalDiscover') {
-        throw new Error('Unexpected AICloud journal discover response.')
+        throw new Error('Unexpected imeteo journal discover response.')
       }
       args.issues.push(...response.value.issues)
       return response.value.rows
@@ -135,7 +135,7 @@ export class OrcaJournalSqliteWorkerClient {
       args.signal
     )
     if (response.kind !== 'orcaJournalParse') {
-      throw new Error('Unexpected AICloud journal parse response.')
+      throw new Error('Unexpected imeteo journal parse response.')
     }
     return response.value
   }
@@ -168,7 +168,7 @@ export class OrcaJournalSqliteWorkerClient {
       args.signal
     )
     if (response.kind !== 'orcaJournalCapture') {
-      throw new Error('Unexpected AICloud journal capture response.')
+      throw new Error('Unexpected imeteo journal capture response.')
     }
     return parseOrcaJournalCaptureValue(response.value)
   }
@@ -181,7 +181,7 @@ export class OrcaJournalSqliteWorkerClient {
       signal
     )
     if (response.kind !== 'orcaJournalHoldsChats') {
-      throw new Error('Unexpected AICloud journal chats response.')
+      throw new Error('Unexpected imeteo journal chats response.')
     }
     return response.value
   }
@@ -239,7 +239,7 @@ export function getOrcaJournalSqliteClient(): Promise<OrcaJournalSqliteWorkerCli
       ...(workerPath ? {} : { log: reportMissingBundleOnce }),
       workerFactory: () => {
         if (!workerPath) {
-          throw new Error(`AICloud journal SQLite worker entry not found under ${__dirname}`)
+          throw new Error(`imeteo journal SQLite worker entry not found under ${__dirname}`)
         }
         return spawnWorkerThread(workerPath, { name: 'orca-foreign-sqlite-reader' })
       }

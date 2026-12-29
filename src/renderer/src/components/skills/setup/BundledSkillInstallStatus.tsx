@@ -47,7 +47,7 @@ export function BundledSkillInstallStatus(props: {
             )
           : t(
               'auto.components.settings.BundledSkillInstallStatus.updateServer',
-              'Update AICloud on the server to install its skills.'
+              'Update imeteo on the server to install its skills.'
             )}
       </p>
     )

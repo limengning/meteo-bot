@@ -6,7 +6,7 @@ import { PluginSettingsSection } from './PluginSettingsSection'
 const settings: PluginDeclaredSettingsSnapshot['settings'] = [
   {
     key: 'markThroughCli',
-    title: "Mark and remove workspaces through AICloud's CLI",
+    title: "Mark and remove workspaces through imeteo's CLI",
     description: 'Experimental. Uses the orca CLI instead of the plugin API.',
     type: 'boolean',
     default: false

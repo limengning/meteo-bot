@@ -106,7 +106,7 @@ export function WslMoveLeftOutProjectActions({
               <p className="text-foreground">
                 {t(
                   'wslMove.leftOut.removeFolderConfirm',
-                  'This only removes {{name}} from AICloud on this computer. Its files stay where they are, and its group’s Archive script doesn’t run.',
+                  'This only removes {{name}} from imeteo on this computer. Its files stay where they are, and its group’s Archive script doesn’t run.',
                   { name }
                 )}
               </p>

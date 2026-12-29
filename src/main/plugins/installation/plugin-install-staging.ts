@@ -76,7 +76,7 @@ async function readInstallManifest(
   if (!satisfiesOrcaEngineRange(hostVersion, parsed.manifest.engines.orca)) {
     return {
       ok: false,
-      error: `plugin requires AICloud ${parsed.manifest.engines.orca} (this is ${hostVersion})`
+      error: `plugin requires imeteo ${parsed.manifest.engines.orca} (this is ${hostVersion})`
     }
   }
   return { ok: true, manifest: parsed.manifest }
@@ -194,7 +194,7 @@ export async function installStagedPluginTree(input: {
   }
   const blockedReason = input.blockedPluginReason?.(sourceInspection.pluginKey)
   if (blockedReason) {
-    return { ok: false, error: `plugin is blocked by AICloud's safety list: ${blockedReason}` }
+    return { ok: false, error: `plugin is blocked by imeteo's safety list: ${blockedReason}` }
   }
   const manifestError = input.manifestError?.(sourceInspection.manifest)
   if (manifestError) {

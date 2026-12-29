@@ -292,7 +292,7 @@ export async function completeRuntimeGitMerge(
         success: false,
         error: translate(
           'auto.runtime.runtimeGitSyncClient.completeMergeNeedsNewerHost',
-          'Completing a merge needs a newer AICloud on this host. Update AICloud on that host.'
+          'Completing a merge needs a newer imeteo on this host. Update imeteo on that host.'
         )
       }
     }

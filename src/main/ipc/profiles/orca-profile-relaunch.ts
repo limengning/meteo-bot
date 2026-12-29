@@ -27,7 +27,7 @@ async function showReopenOrcaNotice(
     defaultId: 0,
     title,
     message: title,
-    detail: translateMain('orcaProfiles.reopenNotice.detail', 'Reopen AICloud to finish.')
+    detail: translateMain('orcaProfiles.reopenNotice.detail', 'Reopen imeteo to finish.')
   })
 }
 

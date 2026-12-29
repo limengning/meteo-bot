@@ -280,7 +280,7 @@ export class WslOrcadConnectionManager {
           distro,
           remotePort: launch.port,
           localPort: preferredLocalPort,
-          label: `AICloud server in WSL: ${label}`
+          label: `imeteo server in WSL: ${label}`
         },
         this.dependencies.listen
       )

@@ -284,12 +284,12 @@ const copy = {
   uncheckable: () =>
     translate(
       'session.terminalChatContinuation.uncheckable',
-      "AICloud couldn't check what's running in this terminal. Try again."
+      "imeteo couldn't check what's running in this terminal. Try again."
     ),
   terminalChanged: () =>
     translate(
       'session.terminalChatContinuation.terminalChanged',
-      'This terminal changed while AICloud checked it. Try again.'
+      'This terminal changed while imeteo checked it. Try again.'
     ),
   tryAgain: () => translate('session.terminalChatContinuation.tryAgain', 'Try again.'),
   failed: (detail: string, terminalClosed: boolean) =>
@@ -309,7 +309,7 @@ const copy = {
   unconfirmed: () =>
     translate(
       'session.terminalChatContinuation.unconfirmed',
-      "AICloud couldn't confirm the chat opened. Check your tabs before trying again."
+      "imeteo couldn't confirm the chat opened. Check your tabs before trying again."
     ),
   workerTaskOpen: () =>
     translate(

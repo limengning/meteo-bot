@@ -14,7 +14,7 @@ function stepLabel(step: BotWslSetupStage, t: Translate): string {
     case 'starting-distro':
       return t('bots.new.wslSetup.startingDistro', 'Starting the distro')
     case 'installing-server':
-      return t('bots.new.wslSetup.installing', 'Installing AICloud’s server in ~/.orca-remote')
+      return t('bots.new.wslSetup.installing', 'Installing imeteo’s server in ~/.orca-remote')
     case 'connecting':
       return t('bots.new.wslSetup.connecting', 'Connecting')
     case 'finding-agents':
@@ -92,7 +92,7 @@ function FailedBody({
           {state.message ??
             t(
               'bots.new.wslSetup.failedGeneric',
-              'AICloud’s server didn’t start in the distro. Details say what stopped it.'
+              'imeteo’s server didn’t start in the distro. Details say what stopped it.'
             )}
         </p>
         {state.detail ? (

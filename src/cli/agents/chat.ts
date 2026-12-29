@@ -55,7 +55,7 @@ function explainRenameRefusal(error: unknown, sessionId: string): unknown {
   ) {
     return new RuntimeClientError(
       'incompatible_runtime',
-      'This AICloud host cannot rename chats from the CLI. Update AICloud on that host, or check that it has chats turned on.'
+      'This imeteo host cannot rename chats from the CLI. Update imeteo on that host, or check that it has chats turned on.'
     )
   }
   return error

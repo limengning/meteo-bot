@@ -81,7 +81,7 @@ async function checkUpstreamBuild(work) {
   }
   if (different.length > 0) {
     throw new Error(
-      `AICloud's tools no longer reproduce xterm's published bundles:\n  ${different.join('\n  ')}`
+      `imeteo's tools no longer reproduce xterm's published bundles:\n  ${different.join('\n  ')}`
     )
   }
   console.log(

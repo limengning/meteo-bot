@@ -73,7 +73,7 @@ export async function createWorktreeWithAgent(args: {
     if (hasLaunchModelFlags(flags)) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'This AICloud host cannot start an agent on a chosen model or effort. Update AICloud on the execution host, or omit --model and --effort.'
+        'This imeteo host cannot start an agent on a chosen model or effort. Update imeteo on the execution host, or omit --model and --effort.'
       )
     }
     if (launch.surface) {

@@ -57,38 +57,38 @@ export function FolderGroupWslBridgeOfflineIndicator({
         step === 'drivePath'
           ? t(
               'wslMove.offline.folderDriveWhy',
-              'AICloud no longer opens Windows-drive folders through WSL. Open these folder workspaces at {{drivePath}} to keep using them, or remove them from AICloud. Your files stay where they are.',
+              'imeteo no longer opens Windows-drive folders through WSL. Open these folder workspaces at {{drivePath}} to keep using them, or remove them from imeteo. Your files stay where they are.',
               { drivePath: drivePath ?? '' }
             )
           : step === 'noDrivePath'
             ? t(
                 'wslMove.offline.folderDriveNoPathWhy',
-                'AICloud no longer opens Windows-drive folders through WSL, and these have no Windows drive path AICloud can open. You can remove these folder workspaces from AICloud. Your files stay where they are.'
+                'imeteo no longer opens Windows-drive folders through WSL, and these have no Windows drive path imeteo can open. You can remove these folder workspaces from imeteo. Your files stay where they are.'
               )
             : offline.drive && step === 'none'
               ? t(
                   'wslMove.offline.folderDrivePausedWhy',
-                  'AICloud no longer opens Windows-drive folders through WSL, and opening them at their drive path is paused for now. You can remove these folder workspaces from AICloud. Your files stay where they are.'
+                  'imeteo no longer opens Windows-drive folders through WSL, and opening them at their drive path is paused for now. You can remove these folder workspaces from imeteo. Your files stay where they are.'
                 )
               : step === 'convert'
                 ? t(
                     'wslMove.offline.folderWsl1',
-                    '{{distro}} uses WSL 1, which can’t run an AICloud host. Convert it with {{command}}, then move these folder workspaces to its host, or remove them from AICloud.',
+                    '{{distro}} uses WSL 1, which can’t run an imeteo host. Convert it with {{command}}, then move these folder workspaces to its host, or remove them from imeteo.',
                     { distro, command: wslSetVersion2Command(distro) }
                   )
                 : step === 'restart'
                   ? t(
                       'wslMove.offline.folderRestartWhy',
-                      'WSL hosts are off. Restart AICloud to open these folder workspaces from Windows again, or remove them from AICloud. Your files stay where they are.'
+                      'WSL hosts are off. Restart imeteo to open these folder workspaces from Windows again, or remove them from imeteo. Your files stay where they are.'
                     )
                   : step === 'none'
                     ? t(
                         'wslMove.offline.folderPausedWhy',
-                        'AICloud no longer opens WSL folders from Windows, and moves to WSL hosts are paused for now. You can remove these folder workspaces from AICloud. Your files stay where they are.'
+                        'imeteo no longer opens WSL folders from Windows, and moves to WSL hosts are paused for now. You can remove these folder workspaces from imeteo. Your files stay where they are.'
                       )
                     : t(
                         'wslMove.offline.folderWhy',
-                        'AICloud no longer opens WSL folders from Windows. Move these folder workspaces to the {{distro}} host to keep using them, or remove them from AICloud. Your files stay where they are.',
+                        'imeteo no longer opens WSL folders from Windows. Move these folder workspaces to the {{distro}} host to keep using them, or remove them from imeteo. Your files stay where they are.',
                         { distro }
                       )
       }

@@ -86,7 +86,7 @@ export async function resolveFederatedChildParent(args: {
     }
   }
   if (!supportsCrossStoreLineage(args.serverCapabilities)) {
-    return notNested(`${args.serverName} needs an AICloud update to nest across machines`)
+    return notNested(`${args.serverName} needs an imeteo update to nest across machines`)
   }
   const resolved = await args.projects.resolveCallerParentForAnotherStore(
     {

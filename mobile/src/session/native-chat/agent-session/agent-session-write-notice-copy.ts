@@ -14,7 +14,7 @@ const HOST_UPDATE_SENTENCES: Partial<
   Record<AgentSessionWriteNoticeSentence, (t: Translate, update: string) => string>
 > = {
   capacity: (t, update) =>
-    joinSentences([t('session.writeNotice.requestLimit', 'AICloud hit a request limit.'), update]),
+    joinSentences([t('session.writeNotice.requestLimit', 'imeteo hit a request limit.'), update]),
   unsupported: (_t, update) => update,
   updateOrcaToKeepUsing: (_t, update) => update,
   updateOrcaToOpenChat: (_t, update) => update
@@ -84,17 +84,17 @@ function baseWriteNoticeSentences(
     capacity: () =>
       t(
         'session.writeNotice.capacity',
-        'AICloud on the computer running this chat has hit a request limit. Update AICloud there, then try again.'
+        'imeteo on the computer running this chat has hit a request limit. Update imeteo there, then try again.'
       ),
     outcomeUnknown: () =>
       t(
         'session.writeNotice.outcomeUnknown',
-        "AICloud couldn't confirm what happened. Check the chat."
+        "imeteo couldn't confirm what happened. Check the chat."
       ),
     sendOutcomeLost: () =>
       t(
         'session.writeNotice.sendOutcomeLost',
-        "AICloud couldn't confirm your message reached the agent. Check the chat, then send it again if needed."
+        "imeteo couldn't confirm your message reached the agent. Check the chat, then send it again if needed."
       ),
     continuationSuperseded: () =>
       t(
@@ -109,15 +109,12 @@ function baseWriteNoticeSentences(
     cancelNotSaved: () =>
       t('session.writeNotice.cancelNotSaved', "Couldn't cancel this question or approval."),
     historyUnreadable: () =>
-      t(
-        'session.writeNotice.historyUnreadable',
-        "AICloud couldn't read this chat's saved history."
-      ),
+      t('session.writeNotice.historyUnreadable', "imeteo couldn't read this chat's saved history."),
     historyUnusable: () => t('session.writeNotice.historyUnusable', 'Unable to load this chat.'),
     historyUnavailable: () =>
       t(
         'session.writeNotice.historyUnavailable',
-        "AICloud couldn't open this chat's history right now."
+        "imeteo couldn't open this chat's history right now."
       ),
     diskFull: () =>
       t('session.writeNotice.diskFull', 'The disk on the computer running this chat is full.'),
@@ -126,24 +123,24 @@ function baseWriteNoticeSentences(
     savedInOtherFolder: () =>
       t('session.writeNotice.savedInOtherFolder', 'This conversation was saved in another folder.'),
     savedByNewerOrca: () =>
-      t('session.writeNotice.savedByNewerOrca', 'Chats were saved by a newer AICloud.'),
+      t('session.writeNotice.savedByNewerOrca', 'Chats were saved by a newer imeteo.'),
     updateOrcaToKeepUsing: () =>
-      t('session.writeNotice.updateOrcaToKeepUsing', 'Update AICloud to keep using them.'),
+      t('session.writeNotice.updateOrcaToKeepUsing', 'Update imeteo to keep using them.'),
     chatSavedByNewerOrca: () =>
-      t('session.writeNotice.chatSavedByNewerOrca', 'This chat was saved by a newer AICloud.'),
+      t('session.writeNotice.chatSavedByNewerOrca', 'This chat was saved by a newer imeteo.'),
     updateOrcaToOpenChat: () =>
-      t('session.writeNotice.updateOrcaToOpenChat', 'Update AICloud to open it.'),
+      t('session.writeNotice.updateOrcaToOpenChat', 'Update imeteo to open it.'),
     unsupported: () =>
       t(
         'session.writeNotice.unsupported',
-        'This needs a newer AICloud on the computer running this chat. Update AICloud there, then try again.'
+        'This needs a newer imeteo on the computer running this chat. Update imeteo there, then try again.'
       ),
     notAvailable: () => t('session.writeNotice.notAvailable', "This isn't available in this chat."),
     cannotRunHere: () =>
-      t('session.writeNotice.cannotRunHere', "AICloud can't run this agent in a chat here."),
-    unreachable: () => t('session.writeNotice.unreachable', "AICloud couldn't reach the agent."),
+      t('session.writeNotice.cannotRunHere', "imeteo can't run this agent in a chat here."),
+    unreachable: () => t('session.writeNotice.unreachable', "imeteo couldn't reach the agent."),
     recordFailed: () =>
-      t('session.writeNotice.recordFailed', "AICloud couldn't save this to the chat's history."),
+      t('session.writeNotice.recordFailed', "imeteo couldn't save this to the chat's history."),
     attachmentExpired: () => t('session.writeNotice.attachmentExpired', 'This attachment expired.'),
     reattachFile: () => t('session.writeNotice.reattachFile', 'Remove it and attach it again.'),
     reattachFiles: () =>
@@ -270,17 +267,17 @@ function baseWriteNoticeSentences(
     hostReconciling: () =>
       t(
         'session.writeNotice.hostReconciling',
-        'AICloud is still checking on this chat after restarting.'
+        'imeteo is still checking on this chat after restarting.'
       ),
     waitMoment: () => t('session.writeNotice.waitMoment', 'Wait a moment.'),
     recordUnreadable: () =>
-      t('session.writeNotice.recordUnreadable', "AICloud couldn't read this chat's saved state."),
+      t('session.writeNotice.recordUnreadable', "imeteo couldn't read this chat's saved state."),
     mailOwnerUnconfirmed: () =>
       t(
         'session.writeNotice.mailOwnerUnconfirmed',
-        "AICloud couldn't confirm this message is still meant for this chat."
+        "imeteo couldn't confirm this message is still meant for this chat."
       ),
-    chatNotFound: () => t('session.writeNotice.chatNotFound', "AICloud can't find this chat."),
+    chatNotFound: () => t('session.writeNotice.chatNotFound', "imeteo can't find this chat."),
     startNewChat: () => t('session.writeNotice.startNewChat', 'Start a new chat to continue.'),
     tryAgain: () => t('session.writeNotice.tryAgain', 'Try again.')
   }

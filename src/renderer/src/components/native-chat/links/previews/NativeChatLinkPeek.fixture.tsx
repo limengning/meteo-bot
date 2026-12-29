@@ -30,7 +30,7 @@ function LinkPreview() {
                 destination: anchor.href,
                 anchorX: bounds.left,
                 anchorY: bounds.top,
-                primary: { label: 'AICloud Browser', external: false, run: () => {} },
+                primary: { label: 'imeteo Browser', external: false, run: () => {} },
                 alternate: { label: 'System Browser', external: true, run: () => {} },
                 restoreFocus: () => anchor.focus()
               })

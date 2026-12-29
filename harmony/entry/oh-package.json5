@@ -1,7 +1,7 @@
 {
   name: 'entry',
   version: '1.0.0',
-  description: 'AICloud HarmonyOS entry module',
+  description: 'imeteo HarmonyOS entry module',
   main: '',
   author: '',
   license: '',

@@ -45,7 +45,7 @@ const FEATURE_TIP_COPY: Record<
     title: () =>
       translate(
         'auto.components.feature.tips.feature.tip.copy.3eacedec93',
-        'Let agents drive AICloud with the AICloud CLI'
+        'Let agents drive imeteo with the imeteo CLI'
       ),
     description: () =>
       translate(

@@ -41,7 +41,7 @@ export function PairedServerAgentAccessSwitch({
       title={server}
       detail={
         unsupported
-          ? t('settings.pairedServerAccess.updateServer', 'Update AICloud on {{server}}', {
+          ? t('settings.pairedServerAccess.updateServer', 'Update imeteo on {{server}}', {
               server
             })
           : sharedAgentName

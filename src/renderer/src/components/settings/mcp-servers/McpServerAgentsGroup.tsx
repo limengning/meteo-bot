@@ -110,14 +110,14 @@ export function McpServerAgentsGroup({
         confirm({
           title: t(
             'settings.mcpServers.fileAgent.title',
-            'Let AICloud edit {{agent}}’s connector config file?',
+            'Let imeteo edit {{agent}}’s connector config file?',
             {
               agent: label
             }
           ),
           description: t(
             'settings.mcpServers.fileAgent.line',
-            'AICloud manages its servers in {{agent}}’s settings ({{file}}) and leaves your entries intact.',
+            'imeteo manages its servers in {{agent}}’s settings ({{file}}) and leaves your entries intact.',
             { agent: label, file: AGENT_FILES[agent] }
           ),
           confirmLabel: t('settings.mcpServers.fileAgent.allow', 'Allow'),
@@ -190,7 +190,7 @@ export function McpServerAgentsGroup({
             !problemText && isOn(agent) && isMcpFileAgent(agent) && !agentFiles[agent]
               ? t(
                   'settings.mcpServers.fileAgent.terminalsWait',
-                  'Not in {{agent}} terminals until AICloud can edit its connector config file',
+                  'Not in {{agent}} terminals until imeteo can edit its connector config file',
                   { agent: label }
                 )
               : null

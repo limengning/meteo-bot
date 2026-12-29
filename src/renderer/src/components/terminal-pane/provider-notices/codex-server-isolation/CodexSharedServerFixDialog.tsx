@@ -192,7 +192,7 @@ export function CodexSharedServerFixDialog({
                 )
               : t(
                   'terminal.codexSharedServerBanner.dialogSummary',
-                  'Turns off Codex server sharing, also outside AICloud.'
+                  'Turns off Codex server sharing, also outside imeteo.'
                 )}
           </DialogDescription>
         </DialogHeader>
@@ -208,7 +208,7 @@ export function CodexSharedServerFixDialog({
             <Label htmlFor={checkboxId} variant="dialog">
               {t(
                 'terminal.codexSharedServerBanner.alsoStop',
-                'Also stop the running server (closes all Codex sessions using it, including outside AICloud)'
+                'Also stop the running server (closes all Codex sessions using it, including outside imeteo)'
               )}
             </Label>
           </div>

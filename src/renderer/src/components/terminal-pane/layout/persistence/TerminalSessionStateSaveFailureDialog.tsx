@@ -51,7 +51,7 @@ export function TerminalSessionStateSaveFailureDialog({
                 )
               : t(
                   'terminal.sessionSaveFailure.unknown',
-                  'AICloud could not save the terminal state. Try again. If this continues, share the AICloud logs with support so we can identify the cause.'
+                  'imeteo could not save the terminal state. Try again. If this continues, share the imeteo logs with support so we can identify the cause.'
                 )}
           </DialogDescription>
         </DialogHeader>

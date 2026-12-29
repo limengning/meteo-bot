@@ -32,20 +32,29 @@ export function scanAstGrep(
   if (threads) {
     args.push('--threads', String(threads))
   }
-  const result = spawnSync(resolveAstGrepBinary(), [...args, '--', ...paths], {
-    cwd: root,
-    encoding: 'utf8',
-    maxBuffer: 256 * 1024 * 1024,
-    windowsHide: true
-  })
-  if (result.error) {
-    throw result.error
+
+  // Windows argv caps near 32K chars, so a whole-repo rename's file list scans in batches.
+  const binary = resolveAstGrepBinary()
+  const stdoutChunks = []
+  const batchSize = 200
+  for (let start = 0; start < paths.length; start += batchSize) {
+    const result = spawnSync(binary, [...args, '--', ...paths.slice(start, start + batchSize)], {
+      cwd: root,
+      encoding: 'utf8',
+      maxBuffer: 256 * 1024 * 1024,
+      windowsHide: true
+    })
+    if (result.error) {
+      throw result.error
+    }
+    if (result.status !== 0 && result.status !== 1) {
+      process.stderr.write(result.stderr)
+      throw new Error(`ast-grep scan failed with exit code ${result.status}.`)
+    }
+    stdoutChunks.push(result.stdout)
   }
-  if (result.status !== 0 && result.status !== 1) {
-    process.stderr.write(result.stderr)
-    throw new Error(`ast-grep scan failed with exit code ${result.status}.`)
-  }
-  return result.stdout
+  return stdoutChunks
+    .join('')
     .split('\n')
     .filter((line) => line.trim())
     .map((line) => JSON.parse(line))

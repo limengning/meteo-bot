@@ -175,7 +175,7 @@ function McpHostUpdateNotice({ t }: { t: Translate }) {
   const target = useHostUpdateNoticeTarget()
   return (
     <Notice
-      text={t('chat.mcp.needsNewerOrca', 'Update AICloud on {{host}} to manage connectors here.', {
+      text={t('chat.mcp.needsNewerOrca', 'Update imeteo on {{host}} to manage connectors here.', {
         host: target.name
       })}
       action={

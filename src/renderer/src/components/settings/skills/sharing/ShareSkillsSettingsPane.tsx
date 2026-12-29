@@ -80,7 +80,7 @@ export function ShareSkillsSettingsPane({
     if (agentSharing.state === 'unsupported') {
       return t(
         'settings.shareSkills.hostUnsupported',
-        '{{host}} needs a newer AICloud to share skills. Update AICloud on {{host}}.',
+        '{{host}} needs a newer imeteo to share skills. Update imeteo on {{host}}.',
         {
           host: hostLabel
         }
@@ -144,7 +144,7 @@ export function ShareSkillsSettingsPane({
         <SettingsSwitchRow
           label={t(
             'auto.components.settings.shareSkills.allowAgentPublishing',
-            'Allow agents and the AICloud CLI to publish skill links'
+            'Allow agents and the imeteo CLI to publish skill links'
           )}
           description={agentSharingDescription()}
           checked={agentSharingEnabled}
@@ -179,11 +179,11 @@ export function ShareSkillsSettingsPane({
                 {isWebClient
                   ? t(
                       'auto.components.settings.shareSkills.signInWebDescription',
-                      'Publishing and link management are available in the AICloud desktop app.'
+                      'Publishing and link management are available in the imeteo desktop app.'
                     )
                   : t(
                       'auto.components.settings.shareSkills.signInDescription',
-                      'Use your AICloud account to publish bundles and manage their links. Recipients do not need an account.'
+                      'Use your imeteo account to publish bundles and manage their links. Recipients do not need an account.'
                     )}
               </p>
             </div>
@@ -191,7 +191,7 @@ export function ShareSkillsSettingsPane({
               <OrcaSignInButton size="sm" disabled={authStatus?.configured !== true}>
                 {authStatus?.state === 'reconnect-required'
                   ? t('auto.components.settings.shareSkills.signInAgain', 'Sign in again')
-                  : t('auto.components.settings.shareSkills.signIn', 'Sign in to AICloud')}
+                  : t('auto.components.settings.shareSkills.signIn', 'Sign in to imeteo')}
               </OrcaSignInButton>
             ) : null}
             {!isWebClient ? <OrcaSignInWaitNotice className="basis-full" /> : null}

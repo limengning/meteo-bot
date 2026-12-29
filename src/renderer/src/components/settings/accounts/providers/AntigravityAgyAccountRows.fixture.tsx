@@ -271,7 +271,7 @@ export const keychainDenied = defineFixture({
   render: () =>
     rows(unread, {
       error:
-        "AICloud was denied access to agy's login in the keychain. Allow it when asked to show or switch accounts."
+        "imeteo was denied access to agy's login in the keychain. Allow it when asked to show or switch accounts."
     })
 })
 

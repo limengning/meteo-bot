@@ -23,7 +23,7 @@ const MOCK_INDEX_HTML = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AICloud Mock Shell</title>
+<title>imeteo Mock Shell</title>
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>

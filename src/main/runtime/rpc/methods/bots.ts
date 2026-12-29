@@ -202,7 +202,7 @@ export const BOT_METHODS = [
     callers: { phone: 'execution-host', teammate: 'refused' },
     params: BotDelete,
     handler: (params, context) => {
-      ownerOnly(context, 'Only your owner deletes a bot, in AICloud.')
+      ownerOnly(context, 'Only your owner deletes a bot, in imeteo.')
       return deleteBotHandler(params, context.runtime)
     }
   }),

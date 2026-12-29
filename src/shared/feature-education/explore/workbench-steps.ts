@@ -23,14 +23,14 @@ export const WORKBENCH_STEPS: readonly WorkbenchStep[] = [
     id: 'editor',
     name: 'Editor',
     subtitle: 'Editor',
-    description: 'Use our Notion-style markdown editor to write notes without leaving AICloud.'
+    description: 'Use our Notion-style markdown editor to write notes without leaving imeteo.'
   },
   {
     id: 'browser',
     name: 'Browser',
     subtitle: 'Browser',
     description:
-      "Run your app in AICloud's browser, send selected UI elements to agents, and let your agents interact with your webpage."
+      "Run your app in imeteo's browser, send selected UI elements to agents, and let your agents interact with your webpage."
   }
 ] as const
 

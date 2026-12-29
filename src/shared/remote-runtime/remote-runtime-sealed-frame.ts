@@ -34,9 +34,9 @@ export function acceptSealedReady(
 export type SealedFrameFailure = 'undecryptable' | 'corrupt_compressed' | 'unexpected_binary'
 
 export const SEALED_FRAME_FAILURE_MESSAGES: Record<SealedFrameFailure, string> = {
-  undecryptable: 'Remote AICloud runtime returned an undecryptable frame.',
-  corrupt_compressed: 'Remote AICloud runtime returned a corrupt compressed frame.',
-  unexpected_binary: 'Remote AICloud runtime returned an unexpected binary frame.'
+  undecryptable: 'Remote imeteo runtime returned an undecryptable frame.',
+  corrupt_compressed: 'Remote imeteo runtime returned a corrupt compressed frame.',
+  unexpected_binary: 'Remote imeteo runtime returned an unexpected binary frame.'
 }
 
 type FailedFrame = { kind: 'failed'; failure: SealedFrameFailure }

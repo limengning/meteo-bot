@@ -105,7 +105,7 @@ export class OrcadManagedTunnelTransportProvider implements SshPortForwardProvid
       rememberOrcadTunnelTransport(options.connectionId, 'tcp_forward')
       return outcome
     }
-    console.warn(`[ssh] Managed AICloud server tunnel takes the stdio bridge: ${outcome.failure}`)
+    console.warn(`[ssh] Managed imeteo server tunnel takes the stdio bridge: ${outcome.failure}`)
     try {
       return await this.startBridge(conn, options, generation, outcome.failure)
     } catch (error) {
@@ -137,7 +137,7 @@ export class OrcadManagedTunnelTransportProvider implements SshPortForwardProvid
       SSH_CREDENTIAL_TIMEOUT_MS
     )
     if ('failure' in outcome) {
-      console.warn(`[ssh] Managed AICloud server tunnel could not log in: ${outcome.failure}`)
+      console.warn(`[ssh] Managed imeteo server tunnel could not log in: ${outcome.failure}`)
       throw bridgeError
     }
     // A rebuild tries the silent login first: the answer may have reached an SSH agent.
@@ -205,7 +205,7 @@ export class OrcadManagedTunnelTransportProvider implements SshPortForwardProvid
     this.bridgedGenerations.set(conn, generation)
     if (!this.dependencies.stdio.canHandle(conn)) {
       throw new Error(
-        `The tunnel to this host’s AICloud server has no route: ${forwardFailure}, and there is no stdio bridge.`
+        `The tunnel to this host’s imeteo server has no route: ${forwardFailure}, and there is no stdio bridge.`
       )
     }
     // Closed/orphaned ssh -L processes may still hold the persisted port.

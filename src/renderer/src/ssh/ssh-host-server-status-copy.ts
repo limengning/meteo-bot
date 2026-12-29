@@ -53,7 +53,7 @@ function serverStatusLine(
       tone: 'warning',
       text: t(
         'auto.components.settings.sshHostServer.notServing',
-        'AICloud couldn’t confirm that its server on {{host}} is answering.',
+        'imeteo couldn’t confirm that its server on {{host}} is answering.',
         { host: target.label }
       ),
       detail: status.serving.detail
@@ -144,7 +144,7 @@ function unavailableLine(
       tone: 'destructive',
       text: t(
         'auto.components.settings.sshHostServer.unsupported',
-        'This host isn’t supported by this version of AICloud ({{reason}}). To keep using it, install an older version of AICloud.',
+        'This host isn’t supported by this version of imeteo ({{reason}}). To keep using it, install an older version of imeteo.',
         { reason: cause }
       )
     }
@@ -153,7 +153,7 @@ function unavailableLine(
     tone: 'destructive',
     text: t(
       'auto.components.settings.sshHostServer.unsupportedUnknown',
-      'This host isn’t supported by this version of AICloud. To keep using it, install an older version of AICloud.'
+      'This host isn’t supported by this version of imeteo. To keep using it, install an older version of imeteo.'
     ),
     ...(reason ? { detail: reason } : {})
   }
@@ -164,17 +164,17 @@ function unavailableCause(reason: string, t: Translate = translate): string | nu
     case 'unsupported_host':
       return t(
         'auto.components.settings.sshHostServer.cause.unsupportedHost',
-        'AICloud has no server build for this system'
+        'imeteo has no server build for this system'
       )
     case 'artifacts_unavailable':
       return t(
         'auto.components.settings.sshHostServer.cause.artifactsUnavailable',
-        'this AICloud build doesn’t include the server'
+        'this imeteo build doesn’t include the server'
       )
     case 'libc_unidentified':
       return t(
         'auto.components.settings.sshHostServer.cause.libcUnidentified',
-        'AICloud couldn’t identify the host’s system libraries'
+        'imeteo couldn’t identify the host’s system libraries'
       )
     case 'runtime_self_test':
       return t(
@@ -201,7 +201,7 @@ function tunnelUnavailableLine(t: Translate = translate): SshHostServerStatusLin
     tone: 'destructive',
     text: t(
       'auto.components.settings.sshHostServer.tunnelUnsupported',
-      'This host isn’t supported by this version of AICloud: its SSH server doesn’t allow port forwarding, and AICloud couldn’t reach its server through the SSH session either. To keep using it, install an older version of AICloud.'
+      'This host isn’t supported by this version of imeteo: its SSH server doesn’t allow port forwarding, and imeteo couldn’t reach its server through the SSH session either. To keep using it, install an older version of imeteo.'
     )
   }
 }
@@ -220,7 +220,7 @@ function contactLostLine(t: Translate = translate): SshHostServerStatusLine {
     tone: 'warning',
     text: t(
       'auto.components.settings.sshHostServer.setupContactLost',
-      'AICloud lost contact with this host while setting up its server. Nothing on the host was stopped. Connect again to continue.'
+      'imeteo lost contact with this host while setting up its server. Nothing on the host was stopped. Connect again to continue.'
     )
   }
 }
@@ -230,7 +230,7 @@ function heldMoveLine(t: Translate = translate): SshHostServerStatusLine {
     tone: 'warning',
     text: t(
       'auto.components.settings.sshHostServer.moveHeld',
-      'AICloud paused moving this host’s projects to its AICloud server because it couldn’t confirm the server’s copy. Nothing is lost: the host keeps its projects and stays locked until the move finishes. Connect again to resume. If the server can’t come back, stop or forget it in Settings > AICloud on your SSH hosts.'
+      'imeteo paused moving this host’s projects to its imeteo server because it couldn’t confirm the server’s copy. Nothing is lost: the host keeps its projects and stays locked until the move finishes. Connect again to resume. If the server can’t come back, stop or forget it in Settings > imeteo on your SSH hosts.'
     )
   }
 }
@@ -248,17 +248,17 @@ function linkedProjectsLine(
       count > 0
         ? t(
             'auto.components.settings.sshHostServer.linkedProjects',
-            'This host’s AICloud server already had {{paths}}, so this desktop now uses the server’s copy. This desktop’s tabs and {{count}} automations there were not moved, and worktrees it created there show as external worktrees.',
+            'This host’s imeteo server already had {{paths}}, so this desktop now uses the server’s copy. This desktop’s tabs and {{count}} automations there were not moved, and worktrees it created there show as external worktrees.',
             {
               paths,
               count,
               defaultValue_one:
-                'This host’s AICloud server already had {{paths}}, so this desktop now uses the server’s copy. This desktop’s tabs and {{count}} automation there were not moved, and worktrees it created there show as external worktrees.'
+                'This host’s imeteo server already had {{paths}}, so this desktop now uses the server’s copy. This desktop’s tabs and {{count}} automation there were not moved, and worktrees it created there show as external worktrees.'
             }
           )
         : t(
             'auto.components.settings.sshHostServer.linkedProjectsNoAutomations',
-            'This host’s AICloud server already had {{paths}}, so this desktop now uses the server’s copy. This desktop’s tabs there were not moved, and worktrees it created there show as external worktrees.',
+            'This host’s imeteo server already had {{paths}}, so this desktop now uses the server’s copy. This desktop’s tabs there were not moved, and worktrees it created there show as external worktrees.',
             { paths }
           )
   }
@@ -277,16 +277,16 @@ function unservedLine(
         text: status.terminals
           ? t(
               'auto.components.settings.sshHostServer.olderTerminals',
-              '{{count}} terminals started by an older version of AICloud are still running on this host, and they don’t stop on their own. Close them in that version of AICloud or end them on the host, then reconnect.',
+              '{{count}} terminals started by an older version of imeteo are still running on this host, and they don’t stop on their own. Close them in that version of imeteo or end them on the host, then reconnect.',
               {
                 count: status.terminals,
                 defaultValue_one:
-                  '{{count}} terminal started by an older version of AICloud is still running on this host, and it doesn’t stop on its own. Close it in that version of AICloud or end it on the host, then reconnect.'
+                  '{{count}} terminal started by an older version of imeteo is still running on this host, and it doesn’t stop on its own. Close it in that version of imeteo or end it on the host, then reconnect.'
               }
             )
           : t(
               'auto.components.settings.sshHostServer.olderTerminalsUncounted',
-              'Terminals started by an older version of AICloud are still running on this host, and they don’t stop on their own. Close them in that version of AICloud or end them on the host, then reconnect.'
+              'Terminals started by an older version of imeteo are still running on this host, and they don’t stop on their own. Close them in that version of imeteo or end them on the host, then reconnect.'
             )
       }
     case 'relay_terminals_unverifiable':
@@ -294,7 +294,7 @@ function unservedLine(
         tone: 'warning',
         text: t(
           'auto.components.settings.sshHostServer.olderTerminalsUnverifiable',
-          'AICloud couldn’t confirm that terminals started by an older version of AICloud have exited. Reconnect to try again.'
+          'imeteo couldn’t confirm that terminals started by an older version of imeteo have exited. Reconnect to try again.'
         )
       }
     case 'orcad_unavailable':

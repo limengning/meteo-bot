@@ -119,7 +119,7 @@ export const advancedSection = defineFixture({
       <SettingsGroup title="Uninstall">
         <OrcaUninstallPanel model={UNINSTALL_PREVIEW_MODEL} />
       </SettingsGroup>
-      <SettingsGroup title="AICloud account">
+      <SettingsGroup title="imeteo account">
         <DeleteAccountSection />
       </SettingsGroup>
     </div>

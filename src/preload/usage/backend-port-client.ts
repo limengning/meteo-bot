@@ -205,7 +205,7 @@ ipcRenderer.on(BACKEND_CONNECTION_CHANGED, (_event, state: BackendConnectionStat
 
 export function invokeDirect(method: string, params?: unknown): Promise<unknown> {
   if (!ORCA_DESKTOP_CORE_OWNER_IS_BACKEND || !isDirectMethod(method)) {
-    return Promise.reject(new Error('This operation is not available to AICloud windows.'))
+    return Promise.reject(new Error('This operation is not available to imeteo windows.'))
   }
   if (!connection && method === 'terminalPreview:fit') {
     return Promise.resolve(null)

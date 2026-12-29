@@ -24,8 +24,8 @@ fn main() {
     let (major, minor, patch) = numeric_version_parts(&version);
 
     let mut resource = winresource::WindowsResource::new();
-    resource.set("ProductName", "AICloud");
-    resource.set("FileDescription", "AICloud CLI Launcher");
+    resource.set("ProductName", "imeteo");
+    resource.set("FileDescription", "imeteo CLI Launcher");
     resource.set("CompanyName", "Stably AI");
     resource.set(
         "LegalCopyright",

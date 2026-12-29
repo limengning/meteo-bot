@@ -40,8 +40,8 @@ export function wslMoveBlockerTitle(
           )
     case 'unverifiable':
       return one
-        ? t('wslMove.blocker.unverifiableOne', 'AICloud cannot check a terminal right now')
-        : t('wslMove.blocker.unverifiableMany', 'AICloud cannot check {{n}} terminals right now', {
+        ? t('wslMove.blocker.unverifiableOne', 'imeteo cannot check a terminal right now')
+        : t('wslMove.blocker.unverifiableMany', 'imeteo cannot check {{n}} terminals right now', {
             n
           })
     case 'automation-running':
@@ -81,10 +81,10 @@ function wslMoveChatBlockerTitle(
     return names
       ? t(
           'wslMove.blocker.chatUnverifiableNamed',
-          'AICloud cannot check these chats right now: {{names}}',
+          'imeteo cannot check these chats right now: {{names}}',
           { names }
         )
-      : t('wslMove.blocker.chatUnverifiable', 'AICloud cannot check a chat right now')
+      : t('wslMove.blocker.chatUnverifiable', 'imeteo cannot check a chat right now')
   }
   return names
     ? t('wslMove.blocker.chatWorkingNamed', 'Chats working or waiting for an answer: {{names}}', {

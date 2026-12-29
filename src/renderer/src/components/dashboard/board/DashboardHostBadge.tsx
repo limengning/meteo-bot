@@ -47,8 +47,8 @@ export function dashboardHostTooltipLabel(
       : t('dashboardPopout.host.ssh', 'SSH host')
   }
   return label
-    ? t('dashboardPopout.host.remoteNamed', 'Remote AICloud host · {{host}}', { host: label })
-    : t('dashboardPopout.host.remote', 'Remote AICloud host')
+    ? t('dashboardPopout.host.remoteNamed', 'Remote imeteo host · {{host}}', { host: label })
+    : t('dashboardPopout.host.remote', 'Remote imeteo host')
 }
 
 export function DashboardHostBadge({

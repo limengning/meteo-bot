@@ -298,11 +298,11 @@ export function renameUnsupportedOnOldHost(error: unknown, hostLabel: string | n
     hostLabel === null
       ? translate(
           'accounts.rename.unsupportedHostNoName',
-          'Update AICloud on the remote server to change this setting there.'
+          'Update imeteo on the remote server to change this setting there.'
         )
       : translate(
           'accounts.rename.unsupportedHost',
-          'Update AICloud on {{host}} to change this setting there.',
+          'Update imeteo on {{host}} to change this setting there.',
           { host: hostLabel }
         )
   )

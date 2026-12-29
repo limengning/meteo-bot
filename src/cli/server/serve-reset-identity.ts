@@ -4,7 +4,7 @@ import { resolveLaunchUserDataPath } from '../runtime/profile/launch-user-data-p
 import { pluginDevWatchConfirmFor } from '../plugins/dev-watch/plugin-dev-watch-approval'
 
 const RESET_WARNING =
-  "This gives this machine's AICloud server a new pairing key and installation id and removes every " +
+  "This gives this machine's imeteo server a new pairing key and installation id and removes every " +
   'paired device. Desktops and phones paired with it must pair again.'
 
 export async function resetServeHostIdentity(userDataPath: string): Promise<void> {
@@ -15,13 +15,13 @@ export async function resetServeHostIdentity(userDataPath: string): Promise<void
   if (result.status === 'missing') {
     throw new RuntimeClientError(
       'not_found',
-      `No AICloud data at ${userDataPath}; nothing to reset.`
+      `No imeteo data at ${userDataPath}; nothing to reset.`
     )
   }
   if (result.status === 'running') {
     throw new RuntimeClientError(
       'runtime_running',
-      `Stop AICloud (the desktop app or \`orca serve\`) for ${userDataPath} first. ${result.message}`
+      `Stop imeteo (the desktop app or \`orca serve\`) for ${userDataPath} first. ${result.message}`
     )
   }
   if (result.status === 'failed') {
@@ -30,7 +30,7 @@ export async function resetServeHostIdentity(userDataPath: string): Promise<void
   if (result.status === 'incomplete') {
     throw new RuntimeClientError(
       'reset_incomplete',
-      `The reset did not finish (${result.message}). The next AICloud start for ${userDataPath} finishes it before pairing is served; fix the cause first.`
+      `The reset did not finish (${result.message}). The next imeteo start for ${userDataPath} finishes it before pairing is served; fix the cause first.`
     )
   }
 }
@@ -58,7 +58,7 @@ export const SERVE_RESET_IDENTITY_HANDLERS: Record<string, CommandHandler> = {
       return
     }
     console.log(
-      `Reset the pairing identity in ${userDataPath}. Start AICloud again and pair clients with it.`
+      `Reset the pairing identity in ${userDataPath}. Start imeteo again and pair clients with it.`
     )
   }
 }

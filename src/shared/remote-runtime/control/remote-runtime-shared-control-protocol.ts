@@ -69,12 +69,12 @@ export function getCleanupRequest(
 export function formatSharedControlCloseMessage(code: number, reason: Buffer): string {
   const reasonText = reason.toString().trim()
   if (code !== 1005 && code !== 1006 && reasonText) {
-    return `Remote AICloud runtime closed the connection (${code}: ${reasonText}).`
+    return `Remote imeteo runtime closed the connection (${code}: ${reasonText}).`
   }
   if (code !== 1005 && code !== 1006) {
-    return `Remote AICloud runtime closed the connection (${code}).`
+    return `Remote imeteo runtime closed the connection (${code}).`
   }
-  return 'Remote AICloud runtime closed the connection.'
+  return 'Remote imeteo runtime closed the connection.'
 }
 
 export function sendSharedControlEncrypted(args: {

@@ -58,7 +58,7 @@ export type BotShareable = {
 const BOT_TOOLS_FILE_SEGMENTS = relative('home', botToolsPath('home')).split(sep)
 
 const SHARE_SOUL_MISSING =
-  "SOUL.md is missing or is a link; AICloud shares only the bot's own files."
+  "SOUL.md is missing or is a link; imeteo shares only the bot's own files."
 
 /** An HTTP tool's address without its sign-in part, query or fragment; the path stays. */
 function shareableToolUrl(url: string): string {

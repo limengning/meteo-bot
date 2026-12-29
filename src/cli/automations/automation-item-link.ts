@@ -38,7 +38,7 @@ export async function automationItemFlag(
   if (!status.result.capabilities?.includes(BOTS_ITEM_WAITING_CAPABILITY)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This AICloud host cannot link automations to items. Update AICloud on that host.'
+      'This imeteo host cannot link automations to items. Update imeteo on that host.'
     )
   }
   const shown = await client.call<{ item: BotItem }>('bots.items.show', {

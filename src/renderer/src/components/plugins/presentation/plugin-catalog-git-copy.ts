@@ -10,13 +10,13 @@ export function pluginCatalogGitCopy(cause: unknown, t: Translate): string | und
   if (code === CATALOG_WINDOWS_GIT_MISSING) {
     return t(
       'plugins.catalogWindowsGitMissing',
-      'AICloud can’t find Git on Windows. Git in WSL alone won’t work. Install Git for Windows or add Git to the Windows PATH, then restart AICloud and refresh.'
+      'imeteo can’t find Git on Windows. Git in WSL alone won’t work. Install Git for Windows or add Git to the Windows PATH, then restart imeteo and refresh.'
     )
   }
   if (code === CATALOG_GIT_MISSING) {
     return t(
       'plugins.catalogGitMissing',
-      'AICloud can’t find Git. Install Git on this computer or add it to PATH, then restart AICloud and refresh.'
+      'imeteo can’t find Git. Install Git on this computer or add it to PATH, then restart imeteo and refresh.'
     )
   }
   return undefined

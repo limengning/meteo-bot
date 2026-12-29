@@ -182,50 +182,50 @@ function projectWhy(
   return step === 'drivePath'
     ? t(
         'wslMove.offline.driveWhy',
-        'AICloud no longer opens Windows-drive projects through WSL. Open this project at {{drivePath}} to keep using it, or remove it from AICloud. Your files stay where they are.',
+        'imeteo no longer opens Windows-drive projects through WSL. Open this project at {{drivePath}} to keep using it, or remove it from imeteo. Your files stay where they are.',
         { drivePath: drivePath ?? '' }
       )
     : step === 'noDrivePath'
       ? t(
           'wslMove.offline.driveNoPathWhy',
-          'AICloud no longer opens Windows-drive projects through WSL, and this one has no Windows drive path AICloud can open. You can remove it from AICloud. Your files stay where they are.'
+          'imeteo no longer opens Windows-drive projects through WSL, and this one has no Windows drive path imeteo can open. You can remove it from imeteo. Your files stay where they are.'
         )
       : drive && step === 'none'
         ? t(
             'wslMove.offline.drivePausedWhy',
-            'AICloud no longer opens Windows-drive projects through WSL, and opening them at their drive path is paused for now. You can remove this project from AICloud. Your files stay where they are.'
+            'imeteo no longer opens Windows-drive projects through WSL, and opening them at their drive path is paused for now. You can remove this project from imeteo. Your files stay where they are.'
           )
         : step === 'convert'
           ? cannotMove
             ? t(
                 'wslMove.offline.wsl1CannotMove',
-                '{{distro}} uses WSL 1, which can’t run an AICloud host. Convert it with {{command}}, then open this menu again to see how to use this project on its host, or remove it from AICloud.',
+                '{{distro}} uses WSL 1, which can’t run an imeteo host. Convert it with {{command}}, then open this menu again to see how to use this project on its host, or remove it from imeteo.',
                 { distro, command: wslSetVersion2Command(distro) }
               )
             : t(
                 'wslMove.offline.wsl1',
-                '{{distro}} uses WSL 1, which can’t run an AICloud host. Convert it with {{command}}, then move this project to its host, or remove it from AICloud.',
+                '{{distro}} uses WSL 1, which can’t run an imeteo host. Convert it with {{command}}, then move this project to its host, or remove it from imeteo.',
                 { distro, command: wslSetVersion2Command(distro) }
               )
           : step === 'restart'
             ? t(
                 'wslMove.offline.restartWhy',
-                'WSL hosts are off. Restart AICloud to open this project from Windows again, or remove it from AICloud. Your files stay where they are.'
+                'WSL hosts are off. Restart imeteo to open this project from Windows again, or remove it from imeteo. Your files stay where they are.'
               )
             : step === 'none'
               ? t(
                   'wslMove.offline.pausedWhy',
-                  'AICloud no longer opens WSL projects from Windows, and moves to WSL hosts are paused for now. You can remove this project from AICloud. Your files stay where they are.'
+                  'imeteo no longer opens WSL projects from Windows, and moves to WSL hosts are paused for now. You can remove this project from imeteo. Your files stay where they are.'
                 )
               : step === 'cannotMove'
                 ? t(
                     'wslMove.offline.cannotMoveWhy',
-                    'AICloud no longer opens WSL projects from Windows, and this one can’t move to the {{distro}} host as it is. See why and what you can do, or remove it from AICloud. Your files stay where they are.',
+                    'imeteo no longer opens WSL projects from Windows, and this one can’t move to the {{distro}} host as it is. See why and what you can do, or remove it from imeteo. Your files stay where they are.',
                     { distro }
                   )
                 : t(
                     'wslMove.offline.why',
-                    'AICloud no longer opens WSL projects from Windows. Move this project to the {{distro}} host to keep using it, or remove it from AICloud. Your files stay where they are.',
+                    'imeteo no longer opens WSL projects from Windows. Move this project to the {{distro}} host to keep using it, or remove it from imeteo. Your files stay where they are.',
                     { distro }
                   )
 }

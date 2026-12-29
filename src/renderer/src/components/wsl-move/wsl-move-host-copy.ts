@@ -16,27 +16,27 @@ export function wslMoveHostUpdateRequiredMessage(
   if (detail === WSL_MOVE_HOST_NOT_WSL_LAUNCHED_DETAIL) {
     return t(
       'wslMove.refusal.hostNotWslLaunched',
-      "The AICloud server in {{distro}} was not started as a WSL host (an SSH host for this distro usually started it), so it can't take these projects. Updating won't help. Choose Restart as WSL host on the {{distro}} host in Settings, then try again.",
+      "The imeteo server in {{distro}} was not started as a WSL host (an SSH host for this distro usually started it), so it can't take these projects. Updating won't help. Choose Restart as WSL host on the {{distro}} host in Settings, then try again.",
       { distro }
     )
   }
   if (detail === WSL_MOVE_HOST_DISTRO_ID_UNPROVEN_DETAIL) {
     return t(
       'wslMove.refusal.hostDistroIdUnproven',
-      "The AICloud server in {{distro}} started without the ID Windows gives this distro, so it can't take these projects. Choose Restart as WSL host on the {{distro}} host in Settings, then try again.",
+      "The imeteo server in {{distro}} started without the ID Windows gives this distro, so it can't take these projects. Choose Restart as WSL host on the {{distro}} host in Settings, then try again.",
       { distro }
     )
   }
   if (detail === WSL_MOVE_HOST_LAUNCH_UNPROVEN_DETAIL) {
     return t(
       'wslMove.refusal.hostLaunchUnproven',
-      "The AICloud server in {{distro}} runs this version of AICloud but can't take these projects, so updating won't help. It may have been started outside WSL hosts, such as by an SSH host. Remove the {{distro}} host in Settings, then add it again.",
+      "The imeteo server in {{distro}} runs this version of imeteo but can't take these projects, so updating won't help. It may have been started outside WSL hosts, such as by an SSH host. Remove the {{distro}} host in Settings, then add it again.",
       { distro }
     )
   }
   return t(
     'wslMove.refusal.hostUpdateRequired',
-    'The {{distro}} host runs an older version of AICloud. Update it in Settings, then try again.',
+    'The {{distro}} host runs an older version of imeteo. Update it in Settings, then try again.',
     { distro }
   )
 }
@@ -50,7 +50,7 @@ export function wslMoveResetReason(
   return detail.includes(ORCAD_MIGRATION_SOURCE_NOT_THIS_HOST)
     ? t(
         'wslMove.result.resetHostNotProven',
-        "The AICloud server in {{distro}} couldn't confirm that it runs in this distro. Quit and reopen AICloud, then connect the {{distro}} host in Settings. If the host offers Restart as WSL host, choose it. Then try again.",
+        "The imeteo server in {{distro}} couldn't confirm that it runs in this distro. Quit and reopen imeteo, then connect the {{distro}} host in Settings. If the host offers Restart as WSL host, choose it. Then try again.",
         { distro }
       )
     : t('wslMove.result.resetReason', 'Why it stopped: {{detail}}', { detail })

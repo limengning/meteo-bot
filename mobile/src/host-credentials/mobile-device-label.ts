@@ -27,5 +27,5 @@ export function resolveMobileDeviceLabel(): string {
       ? 'iPad'
       : 'iPhone'
   }
-  return 'AICloud Mobile'
+  return 'imeteo Mobile'
 }

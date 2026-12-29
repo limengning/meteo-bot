@@ -60,7 +60,7 @@ async function assertHardLinks(target: string): Promise<void> {
     await link(target, probe)
   } catch (error) {
     if (isHardLinkUnsupported(error)) {
-      throw Object.assign(new Error(`AICloud can't edit ${target} safely on this drive`), {
+      throw Object.assign(new Error(`imeteo can't edit ${target} safely on this drive`), {
         code: errnoCodeOrUnknown(error)
       })
     }
@@ -105,7 +105,7 @@ export async function readAgentConfigText(
           return null
         }
         if (attempt >= 5) {
-          throw new Error(`${target} is currently being updated by another AICloud instance`)
+          throw new Error(`${target} is currently being updated by another imeteo instance`)
         }
         await sleep(20)
       }

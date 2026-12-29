@@ -66,20 +66,20 @@ export class RuntimeSourceFence {
     if (response.ok === false) {
       throw new RuntimeClientError(
         'runtime_source_unverifiable',
-        `Could not confirm that the running AICloud is the one that launched this terminal: ${response.error.message}`
+        `Could not confirm that the running imeteo is the one that launched this terminal: ${response.error.message}`
       )
     }
     const sourceId = response.result.hostDescriptor?.installationId
     if (!sourceId) {
       throw new RuntimeClientError(
         'runtime_source_unverifiable',
-        'The running AICloud does not report which profile it serves, so this terminal cannot confirm it is the AICloud that launched it. Nothing was sent. Open a new terminal from the AICloud you want to control.'
+        'The running imeteo does not report which profile it serves, so this terminal cannot confirm it is the imeteo that launched it. Nothing was sent. Open a new terminal from the imeteo you want to control.'
       )
     }
     if (sourceId !== this.expected.sourceId) {
       throw new RuntimeClientError(
         'runtime_source_mismatch',
-        'The running AICloud is not the one that launched this terminal (another profile or instance took over its runtime record). Nothing was sent. Open a new terminal from the AICloud you want to control.'
+        'The running imeteo is not the one that launched this terminal (another profile or instance took over its runtime record). Nothing was sent. Open a new terminal from the imeteo you want to control.'
       )
     }
     this.verifiedRuntimeIds.add(metadata.runtimeId)

@@ -3,7 +3,7 @@ const COMMAND_GROUP_FLAG_HELP: readonly { group: string; flags: Record<string, s
   {
     group: 'orchestration',
     flags: {
-      full: '--full                 Print the full record AICloud returned instead of the concise view',
+      full: '--full                 Print the full record imeteo returned instead of the concise view',
       from: '--from <handle>        Caller handle (optional; defaults to the current chat session or ORCA_TERMINAL_HANDLE)'
     }
   },

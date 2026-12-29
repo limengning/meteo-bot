@@ -126,7 +126,7 @@ export async function refuseClientDoneWithoutKey(
       applied(botId, 'owner', { action: 'key-missed' })
     }
     throw new InvalidArgumentError(
-      "AICloud doesn't have this setup's key, so client isn't done. Your owner's card shows: Make a new key · Import a key file."
+      "imeteo doesn't have this setup's key, so client isn't done. Your owner's card shows: Make a new key · Import a key file."
     )
   }
 }
@@ -141,7 +141,7 @@ export function requireUnchangedRun(
   if (!checked) {
     if (!allowNewRun && current) {
       throw new InvalidArgumentError(
-        'This Google setup changed while AICloud checked it. Run `orca bot google-setup show` and carry on from there.'
+        'This Google setup changed while imeteo checked it. Run `orca bot google-setup show` and carry on from there.'
       )
     }
     return
@@ -155,7 +155,7 @@ export function requireUnchangedRun(
     homeChanged
   ) {
     throw new InvalidArgumentError(
-      'This Google setup changed while AICloud checked it. Run `orca bot google-setup show` and carry on from there.'
+      'This Google setup changed while imeteo checked it. Run `orca bot google-setup show` and carry on from there.'
     )
   }
 }
@@ -260,7 +260,7 @@ export function requireCurrentAnswer(
 ): void {
   const latest = run && googleSetupAnswerCopy(run, card, values)
   if (copy === undefined && latest && card === 'step' && values[0] === 'take-over') {
-    throw new InvalidArgumentError('Update AICloud to hand this replacement step back to the bot.')
+    throw new InvalidArgumentError('Update imeteo to hand this replacement step back to the bot.')
   }
   if (
     copy === undefined &&
@@ -268,7 +268,7 @@ export function requireCurrentAnswer(
     (card === 'account' || card === 'services' || (card === 'path' && values[0] !== 'import')) &&
     run?.answers[card]
   ) {
-    throw new InvalidArgumentError('Update AICloud to answer this replacement setup card again.')
+    throw new InvalidArgumentError('Update imeteo to answer this replacement setup card again.')
   }
   const connected = card === 'step' && values[0] === 'done' && values[1] === 'connect'
   if (
@@ -292,7 +292,7 @@ export async function requireGoogleSetupRun(
     throw new InvalidArgumentError('This Google setup card changed. Use the latest card in Home.')
   }
   if (!runId && run.restarted) {
-    throw new InvalidArgumentError('Update AICloud to answer cards after restarting Google setup.')
+    throw new InvalidArgumentError('Update imeteo to answer cards after restarting Google setup.')
   }
   return run.id
 }

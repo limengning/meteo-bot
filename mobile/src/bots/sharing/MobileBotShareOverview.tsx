@@ -292,7 +292,7 @@ export function ShareFoot(props: {
             <ListRow
               leading={<LoadingSpinner size={18} color={colors.textSecondary} />}
               title={t('bots.share.waitingSignIn', 'Waiting for sign-in in your browser')}
-              subtitle={t('bots.share.signInFor', 'Signs {{host}} in to AICloud.', {
+              subtitle={t('bots.share.signInFor', 'Signs {{host}} in to imeteo.', {
                 host: props.hostName
               })}
               accessory={
@@ -308,8 +308,8 @@ export function ShareFoot(props: {
             {signIn.view.phase === 'failed'
               ? hostCopyCodeText(signIn.view.errorCode, t, signIn.view.errorParams) ||
                 signIn.view.error ||
-                t('bots.share.signIn', 'Sign in to AICloud to share.')
-              : t('bots.share.signIn', 'Sign in to AICloud to share.')}
+                t('bots.share.signIn', 'Sign in to imeteo to share.')
+              : t('bots.share.signIn', 'Sign in to imeteo to share.')}
           </Text>
         )}
         {waiting ? null : (

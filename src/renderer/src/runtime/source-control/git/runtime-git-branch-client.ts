@@ -30,7 +30,7 @@ export async function switchRuntimeGitBranch(
       throw new Error(
         translate(
           'sourceControl.branchPicker.updateHost',
-          'Update AICloud on {{host}} to switch branches from here.',
+          'Update imeteo on {{host}} to switch branches from here.',
           { host: hostLabel }
         )
       )

@@ -176,7 +176,7 @@ function DeleteWorktreeFailureToastBody({
               onRemoveFromOrca()
             }}
           >
-            {t('auto.components.sidebar.ForgetSshWorkspaceDialog.forget', 'Remove from AICloud')}
+            {t('auto.components.sidebar.ForgetSshWorkspaceDialog.forget', 'Remove from imeteo')}
           </Button>
         ) : null}
         {canWaiveArchiveHook ? (

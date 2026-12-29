@@ -68,7 +68,7 @@ export function RuntimeInstallServerDialog({
         toast.message(managedServerOutcomeLabel(result))
       } else {
         toast.success(
-          t('auto.components.settings.serverList.setUpDone', 'AICloud is set up on {{name}}.', {
+          t('auto.components.settings.serverList.setUpDone', 'imeteo is set up on {{name}}.', {
             name: result.environment.name
           })
         )
@@ -96,7 +96,7 @@ export function RuntimeInstallServerDialog({
       toast.message(
         t(
           'auto.components.settings.serverList.settingUpInBackground',
-          'Setting up AICloud on {{name}} in the background. It appears in the list when it’s ready.',
+          'Setting up imeteo on {{name}} in the background. It appears in the list when it’s ready.',
           { name: serverName }
         )
       )
@@ -121,7 +121,7 @@ export function RuntimeInstallServerDialog({
             <DialogTitle>
               {t(
                 'auto.components.settings.serverList.setUpOnSshHost',
-                'Set up AICloud on an SSH host'
+                'Set up imeteo on an SSH host'
               )}
             </DialogTitle>
             <DialogDescription asChild>
@@ -129,14 +129,14 @@ export function RuntimeInstallServerDialog({
                 <p>
                   {t(
                     'auto.components.settings.managedServers.description',
-                    'AICloud installs itself on an empty SSH host and keeps itself up to date.'
+                    'imeteo installs itself on an empty SSH host and keeps itself up to date.'
                   )}
                 </p>
                 {}
                 <p>
                   {t(
                     'auto.components.settings.managedServers.reassurance',
-                    'Connect over SSH. Only AICloud’s list of projects, tabs and terminals moves to the host. Code and files stay in place.'
+                    'Connect over SSH. Only imeteo’s list of projects, tabs and terminals moves to the host. Code and files stay in place.'
                   )}
                 </p>
               </div>
@@ -153,18 +153,18 @@ export function RuntimeInstallServerDialog({
               onChange={setTargetId}
               placeholder={t(
                 'auto.components.settings.serverList.installHostPlaceholder',
-                'Choose an SSH host without AICloud'
+                'Choose an SSH host without imeteo'
               )}
             />
             <p className="text-xs text-muted-foreground">
               {emptyTargets.length === 0
                 ? t(
                     'auto.components.settings.serverList.installNoHosts',
-                    'No SSH hosts without an AICloud server.'
+                    'No SSH hosts without an imeteo server.'
                   )
                 : t(
                     'auto.components.settings.serverList.installHostHelp',
-                    'Only hosts without an AICloud server.'
+                    'Only hosts without an imeteo server.'
                   )}{' '}
               <button
                 type="button"
@@ -181,7 +181,7 @@ export function RuntimeInstallServerDialog({
               <p className="text-xs text-destructive">
                 {t(
                   'auto.components.settings.managedServers.loadFailed',
-                  'AICloud couldn’t load SSH hosts and unfinished moves. Reopen Settings to try again.'
+                  'imeteo couldn’t load SSH hosts and unfinished moves. Reopen Settings to try again.'
                 )}
               </p>
             ) : null}
@@ -217,7 +217,7 @@ export function RuntimeInstallServerDialog({
               {deploying
                 ? t(
                     'auto.components.settings.sshHostServer.deploying',
-                    'Setting up AICloud on {{host}}…',
+                    'Setting up imeteo on {{host}}…',
                     {
                       host: targetLabel
                     }

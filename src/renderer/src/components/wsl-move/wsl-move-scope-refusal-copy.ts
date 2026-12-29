@@ -35,12 +35,12 @@ export function wslMoveScopeRefusalReason(
     case 'git-unreadable':
       return t(
         'wslMove.scopeRefused.gitUnreadable',
-        'AICloud couldn’t read its Git details in time to check them, so it stays on this computer. Check again in a moment.'
+        'imeteo couldn’t read its Git details in time to check them, so it stays on this computer. Check again in a moment.'
       )
     case 'mapped-drive-unverifiable':
       return t(
         'wslMove.scopeRefused.mappedDriveUnverifiable',
-        'AICloud couldn’t check where its drive letter points just now. Open the drive in File Explorer so Windows reconnects it, then choose Check again.'
+        'imeteo couldn’t check where its drive letter points just now. Open the drive in File Explorer so Windows reconnects it, then choose Check again.'
       )
     case 'host-path-conflict':
       return t(
@@ -55,12 +55,12 @@ export function wslMoveScopeRefusalReason(
     case 'saved-state-blocked':
       return t(
         'wslMove.scopeRefused.savedStateBlocked',
-        'AICloud can’t move some of its saved data yet, so it stays on this computer.'
+        'imeteo can’t move some of its saved data yet, so it stays on this computer.'
       )
     case 'shared-automation-blocked':
       return t(
         'wslMove.scopeRefused.sharedAutomationBlocked',
-        'It shares an automation with another project, and AICloud can’t move some of their saved data yet, so they stay on this computer.'
+        'It shares an automation with another project, and imeteo can’t move some of their saved data yet, so they stay on this computer.'
       )
     case 'saved-state-clash':
       return t(

@@ -54,11 +54,11 @@ async function prepareEphemeralVmRecipeRequest(
         sourceRepo && isProjectRemoteIdentityPending(sourceRepo)
           ? translate(
               'auto.lib.ephemeralVmWorktreeCreation.remoteIdentityPending',
-              "AICloud is still checking this repository's Git remote. Try again shortly."
+              "imeteo is still checking this repository's Git remote. Try again shortly."
             )
           : translate(
               'auto.lib.ephemeralVmWorktreeCreation.hostLocalProjectUnsupported',
-              'Ephemeral VMs need a project with a network Git remote, such as GitHub. Add one to this repository, then try again after AICloud re-checks it, which can take a few minutes.'
+              'Ephemeral VMs need a project with a network Git remote, such as GitHub. Add one to this repository, then try again after imeteo re-checks it, which can take a few minutes.'
             )
     })
     return null

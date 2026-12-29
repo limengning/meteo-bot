@@ -67,7 +67,7 @@ export const WorktreeCardMetaBadges = React.forwardRef<
       {/* A bot's worker makes its workspaces through the CLI, so the bot is the origin worth showing. */}
       {cliProvenance && !bot && (
         <MetaIconBadge
-          label={t('auto.components.sidebar.WorktreeCardMeta.cliCreated', 'Created by AICloud CLI')}
+          label={t('auto.components.sidebar.WorktreeCardMeta.cliCreated', 'Created by imeteo CLI')}
         >
           <SquareTerminal className="text-muted-foreground" />
         </MetaIconBadge>

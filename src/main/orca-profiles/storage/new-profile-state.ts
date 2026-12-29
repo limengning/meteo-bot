@@ -27,7 +27,7 @@ export async function initializeNewOrcaProfileState(
   creator?: Pick<GlobalSettings, 'workspaceBoardAvailable' | 'skillsPageAvailable'>
 ): Promise<void> {
   if (!isSqliteAvailable()) {
-    throw new Error('Creating profile state requires the bundled AICloud runtime.')
+    throw new Error('Creating profile state requires the bundled imeteo runtime.')
   }
   const admission = acquireProfileStateRuntimeAdmission(userDataPath)
   try {

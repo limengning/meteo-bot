@@ -1,20 +1,20 @@
 import { pluginInstallTrustee, pluginRepositoryOrigin } from '../catalog/plugin-repository-link'
 import { gitUrlPluginPublisher } from './plugin-publisher-derivation'
 
-/** Where a CLI install comes from, as AICloud read it; shown so a person can judge the author. */
+/** Where a CLI install comes from, as imeteo read it; shown so a person can judge the author. */
 export type PluginInstallSourceInfo = {
   kind: 'catalog' | 'git' | 'local-path'
-  /** Only AICloud's official catalog vouches for an author. */
+  /** Only imeteo's official catalog vouches for an author. */
   official: boolean
-  /** The publisher AICloud installs as: the repository owner or the catalog listing, never the manifest. */
+  /** The publisher imeteo installs as: the repository owner or the catalog listing, never the manifest. */
   publisher: string | null
-  /** `host/owner/repo` parsed by AICloud from the URL it downloads. */
+  /** `host/owner/repo` parsed by imeteo from the URL it downloads. */
   repository: string | null
   url: string | null
   ref: string | null
   /** The exact commit the files come from; null for a local folder. */
   commit: string | null
-  /** A local folder on the AICloud host. */
+  /** A local folder on the imeteo host. */
   path: string | null
   catalog: { id: string; name: string; url: string; official: boolean } | null
 }
@@ -69,7 +69,7 @@ function trustee(source: PluginInstallSourceInfo): string {
 export function pluginInstallSourceLines(source: PluginInstallSourceInfo): string[] {
   const lines: string[] = []
   if (source.kind === 'local-path') {
-    lines.push(`Source: the folder ${source.path ?? '(unknown)'} on the AICloud host.`)
+    lines.push(`Source: the folder ${source.path ?? '(unknown)'} on the imeteo host.`)
   } else {
     const at = source.commit ? ` at commit ${source.commit.slice(0, 12)}` : ''
     const ref = source.ref && source.ref !== source.commit ? ` (${source.ref})` : ''
@@ -77,7 +77,7 @@ export function pluginInstallSourceLines(source: PluginInstallSourceInfo): strin
   }
   if (source.catalog) {
     lines.push(
-      `Listed by: ${source.catalog.name || source.catalog.url}${source.catalog.official ? " (AICloud's official catalog)" : ''}.`
+      `Listed by: ${source.catalog.name || source.catalog.url}${source.catalog.official ? " (imeteo's official catalog)" : ''}.`
     )
   }
   if (source.publisher) {
@@ -88,8 +88,8 @@ export function pluginInstallSourceLines(source: PluginInstallSourceInfo): strin
   }
   lines.push(
     source.kind === 'local-path'
-      ? 'Make sure you trust this folder: AICloud has not checked it, so only install it if you trust where it came from.'
-      : `Make sure you trust ${trustee(source)}: this plugin is not from AICloud and AICloud has not checked this repository, so only install it if you trust ${trustee(source)}.`
+      ? 'Make sure you trust this folder: imeteo has not checked it, so only install it if you trust where it came from.'
+      : `Make sure you trust ${trustee(source)}: this plugin is not from imeteo and imeteo has not checked this repository, so only install it if you trust ${trustee(source)}.`
   )
   return lines
 }

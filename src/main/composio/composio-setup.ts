@@ -164,7 +164,7 @@ export class ComposioSetup {
       botId,
       composioSetupAnswerLine(
         'key',
-        `added; AICloud shows the ${next.card?.card ?? 'connect'} ${app.slug} card. ${next.message}`
+        `added; imeteo shows the ${next.card?.card ?? 'connect'} ${app.slug} card. ${next.message}`
       )
     )
   }
@@ -211,7 +211,7 @@ export class ComposioSetup {
     addedFilter?: string
   ): { message: string } {
     const added = addedFilter
-      ? ` AICloud added ${addedFilter} to the automation's filter, so it takes only your events, not your owner's other bots'.`
+      ? ` imeteo added ${addedFilter} to the automation's filter, so it takes only your events, not your owner's other bots'.`
       : ''
     const shown = this.writeCard(this.chat.chatOf(botId), {
       botId,

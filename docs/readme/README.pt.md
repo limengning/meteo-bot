@@ -1,13 +1,13 @@
 <h1 align="center">
-  <a href="https://orca.dev"><img src="../../resources/build/icon.png" alt="AICloud" width="64" valign="middle" /></a> AICloud
+  <a href="https://orca.dev"><img src="../../resources/build/icon.png" alt="imeteo" width="64" valign="middle" /></a> imeteo
 </h1>
 
 <p align="center">
   <a href="https://github.com/stablyai/orca"><img src="https://img.shields.io/github/stars/stablyai/orca?style=flat&amp;label=%E2%98%85&amp;color=08C" alt="Estrelas no GitHub" /></a>
   <a href="https://github.com/stablyai/orca/releases"><img src="../assets/readme-downloads.svg" alt="Total de downloads em todas as versões" /></a>
   <img src="https://img.shields.io/badge/license-MIT-08C?style=flat" alt="Licença: MIT" />
-  <a href="https://discord.gg/fzjDKHxv8Q"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Entre no Discord do AICloud" /></a>
-  <a href="https://x.com/orca_build"><img src="https://img.shields.io/badge/X-000000?logo=x&logoColor=white" alt="Siga o AICloud no X" /></a>
+  <a href="https://discord.gg/fzjDKHxv8Q"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Entre no Discord do imeteo" /></a>
+  <a href="https://x.com/orca_build"><img src="https://img.shields.io/badge/X-000000?logo=x&logoColor=white" alt="Siga o imeteo no X" /></a>
   <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-4493F8?style=flat-square" alt="Plataformas compatíveis: macOS, Windows e Linux" />
 </p>
 
@@ -21,10 +21,10 @@
   Código aberto. Traga tudo seu: seu Claude Code ou Codex, suas máquinas locais ou remotas, suas ferramentas. Peça pelo Slack ou pelo celular. Quando ele precisar de você, está a uma aba de distância.
 </p>
 
-<h3 align="center"><a href="https://orca.dev/download"><ins>Baixar o AICloud</ins></a> &nbsp;·&nbsp; <a href="https://orca.dev/bots"><ins>Conhecer os bots →</ins></a></h3>
+<h3 align="center"><a href="https://orca.dev/download"><ins>Baixar o imeteo</ins></a> &nbsp;·&nbsp; <a href="https://orca.dev/bots"><ins>Conhecer os bots →</ins></a></h3>
 
 <p align="center">
-  <img src="../assets/readme-hero.jpg" alt="App desktop do AICloud com bots, o chat de um agente, um diff e seus arquivos alterados, e à frente o app móvel do AICloud com a mesma correção no chat de um bot" width="960" />
+  <img src="../assets/readme-hero.jpg" alt="App desktop do imeteo com bots, o chat de um agente, um diff e seus arquivos alterados, e à frente o app móvel do imeteo com a mesma correção no chat de um bot" width="960" />
 </p>
 
 ## Recursos
@@ -33,15 +33,15 @@
 <tr>
 <td width="50%" valign="middle">
 
-### AICloud Bots
+### imeteo Bots
 
-Peça a um bot no Slack, no Linear ou no GitHub para corrigir um bug e volte para encontrar um PR já testado. Ele roda no seu próprio Claude Code ou Codex. Abra o trabalho dele no AICloud para revisar ou assumir.
+Peça a um bot no Slack, no Linear ou no GitHub para corrigir um bug e volte para encontrar um PR já testado. Ele roda no seu próprio Claude Code ou Codex. Abra o trabalho dele no imeteo para revisar ou assumir.
 
 [Visão geral](https://orca.dev/bots) · [Segurança](https://orca.dev/docs/bots/security) · [Docs →](https://orca.dev/docs/bots)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/bots"><picture><source srcset="../assets/readme-features/bots.webp" type="image/webp"><img src="../assets/readme-features/bots.poster.jpg" alt="Um bot no AICloud que corrigiu um bug do checkout com dois workers, vinculou o PR e aguarda sua resposta a uma pergunta" width="100%" /></picture></a>
+  <a href="https://orca.dev/bots"><picture><source srcset="../assets/readme-features/bots.webp" type="image/webp"><img src="../assets/readme-features/bots.poster.jpg" alt="Um bot no imeteo que corrigiu um bug do checkout com dois workers, vinculou o PR e aguarda sua resposta a uma pergunta" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -55,7 +55,7 @@ Monitore e conduza seus agentes pelo celular — receba uma notificação quando
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/mobile"><picture><source srcset="../assets/feature-wall/mobile-companion-app-showcase.gif" type="image/gif"><img src="../assets/feature-wall/mobile-companion-app-showcase.jpg" alt="AICloud desktop com o app companion móvel" width="100%" /></picture></a>
+  <a href="https://orca.dev/docs/mobile"><picture><source srcset="../assets/feature-wall/mobile-companion-app-showcase.gif" type="image/gif"><img src="../assets/feature-wall/mobile-companion-app-showcase.jpg" alt="imeteo desktop com o app companion móvel" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -111,7 +111,7 @@ Navegue por PRs, issues e quadros de projeto dentro do app — abra um worktree 
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/review/linear"><picture><source srcset="../../resources/onboarding/feature-wall/tile-03.webp" type="image/webp"><img src="../../resources/onboarding/feature-wall/tile-03.poster.jpg" alt="Fluxos de trabalho de tarefas do GitHub e Linear no AICloud" width="100%" /></picture></a>
+  <a href="https://orca.dev/docs/review/linear"><picture><source srcset="../../resources/onboarding/feature-wall/tile-03.webp" type="image/webp"><img src="../../resources/onboarding/feature-wall/tile-03.poster.jpg" alt="Fluxos de trabalho de tarefas do GitHub e Linear no imeteo" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -133,7 +133,7 @@ Execute agentes em uma máquina remota potente com edição completa de arquivos
 
 ### Anotar diffs de IA
 
-Deixe comentários em qualquer linha de diff e envie-os de volta ao agente — revise, edite e faça commit sem sair do AICloud.
+Deixe comentários em qualquer linha de diff e envie-os de volta ao agente — revise, edite e faça commit sem sair do imeteo.
 
 [Docs →](https://orca.dev/docs/review/annotate-ai-diff)
 
@@ -159,15 +159,15 @@ O editor do VS Code com salvamento automático em todos os lugares — arraste a
 <tr>
 <td width="50%" valign="middle">
 
-### AICloud CLI
+### imeteo CLI
 
-Agentes também controlam o AICloud — automatize qualquer fluxo de trabalho com `orca worktree create`, `snapshot`, `click` e `fill`.
+Agentes também controlam o imeteo — automatize qualquer fluxo de trabalho com `orca worktree create`, `snapshot`, `click` e `fill`.
 
 [Docs →](https://orca.dev/docs/cli/overview)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/cli/overview"><picture><source srcset="../../resources/onboarding/feature-wall/tile-09.webp" type="image/webp"><img src="../../resources/onboarding/feature-wall/tile-09.poster.jpg" alt="Automatize o AICloud pela CLI" width="100%" /></picture></a>
+  <a href="https://orca.dev/docs/cli/overview"><picture><source srcset="../../resources/onboarding/feature-wall/tile-09.webp" type="image/webp"><img src="../../resources/onboarding/feature-wall/tile-09.poster.jpg" alt="Automatize o imeteo pela CLI" width="100%" /></picture></a>
 </td>
 </tr>
 </table>
@@ -187,7 +187,7 @@ Agentes também controlam o AICloud — automatize qualquer fluxo de trabalho co
 
 ## Agentes compatíveis
 
-Funciona com **qualquer agente CLI** — se roda em um terminal, roda no AICloud.
+Funciona com **qualquer agente CLI** — se roda em um terminal, roda no imeteo.
 
 <p>
   <a href="https://docs.anthropic.com/claude/docs/claude-code"><kbd><img src="../assets/claude-logo.svg" alt="Logotipo do Claude Code" width="16" valign="middle" /> Claude Code</kbd></a> &nbsp;
@@ -264,7 +264,7 @@ Conecte ao app desktop para monitorar e conduzir seus agentes pelo celular.
 - **Discord:** Entre na comunidade no **[Discord](https://discord.gg/fzjDKHxv8Q)**.
 - **Twitter / X:** Siga **[@orca_build](https://x.com/orca_build)** para atualizações e anúncios.
 - **Feedback e ideias:** Lançamos rápido. Sentiu falta de algo? [Peça um novo recurso](https://github.com/stablyai/orca/issues).
-- **Privacidade:** Veja a [documentação de privacidade e telemetria](https://orca.dev/docs/telemetry) para saber quais dados anônimos de uso o AICloud coleta e como desativar.
+- **Privacidade:** Veja a [documentação de privacidade e telemetria](https://orca.dev/docs/telemetry) para saber quais dados anônimos de uso o imeteo coleta e como desativar.
 - **Mostre apoio:** Dê uma [estrela](https://github.com/stablyai/orca) neste repositório para acompanhar nossos lançamentos diários.
 
 ---
@@ -274,9 +274,9 @@ Conecte ao app desktop para monitorar e conduzir seus agentes pelo celular.
 Quer contribuir ou rodar localmente? Veja nosso guia [CONTRIBUTING.md](../../.github/CONTRIBUTING.md).
 
 <a href="https://github.com/stablyai/orca/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=stablyai/orca" alt="Contribuidores do AICloud" />
+  <img src="https://contrib.rocks/image?repo=stablyai/orca" alt="Contribuidores do imeteo" />
 </a>
 
 ## Licença
 
-AICloud é livre e de código aberto sob a [Licença MIT](../../LICENSE).
+imeteo é livre e de código aberto sob a [Licença MIT](../../LICENSE).

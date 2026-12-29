@@ -115,11 +115,11 @@ export function orcadUpdateSkipRefusal(
   return plan.reason === 'rolled-back'
     ? `This host's server rolled back from ${candidateVersion}, so a connect does not activate ` +
         'it again; choose Update or Force to retry it.'
-    : `AICloud ${record.activeAppVersion} last ran this host's server, newer than this ` +
-        `AICloud (${appVersion}). Update AICloud to start it.`
+    : `imeteo ${record.activeAppVersion} last ran this host's server, newer than this ` +
+        `imeteo (${appVersion}). Update imeteo to start it.`
 }
 
-/** Content hashes cannot order updates: compare AICloud versions, or for legacy hosts offer only this desktop's previously deferred build. */
+/** Content hashes cannot order updates: compare imeteo versions, or for legacy hosts offer only this desktop's previously deferred build. */
 export function availableManagedOrcadUpdate(input: {
   record: OrcadActivationRecord
   candidateVersion: string | null

@@ -84,12 +84,12 @@ function diagnoseFailure(
         ? t('diagnostics.analysis.relayUnavailable', 'Relay service was temporarily unavailable.')
         : t(
             'diagnostics.analysis.relayUnavailableRetry',
-            'Relay service was temporarily unavailable and asked AICloud to retry in {{delay}}.',
+            'Relay service was temporarily unavailable and asked imeteo to retry in {{delay}}.',
             { delay: formatDelay(retryMs) }
           ),
       t(
         'diagnostics.analysis.keepOpenRetryAuto',
-        'Keep AICloud open; recovery should retry automatically.'
+        'Keep imeteo open; recovery should retry automatically.'
       )
     )
   }
@@ -108,7 +108,7 @@ function diagnoseFailure(
       ),
       t(
         'diagnostics.analysis.suspendedDialNextStep',
-        'AICloud is re-dialing to check the connection. Keep the app open while it retries.'
+        'imeteo is re-dialing to check the connection. Keep the app open while it retries.'
       )
     )
   }
@@ -130,7 +130,7 @@ function diagnoseFailure(
       ),
       t(
         'diagnostics.analysis.livenessTimeoutNextStep',
-        'AICloud closed the stale session and started recovery.'
+        'imeteo closed the stale session and started recovery.'
       ),
       relayLiveness ? 'orca-relay' : 'none'
     )
@@ -141,7 +141,7 @@ function diagnoseFailure(
       t('diagnostics.analysis.relaySessionFailed', 'The active Relay session closed unexpectedly.'),
       t(
         'diagnostics.analysis.relaySessionFailedNextStep',
-        'AICloud started Relay recovery; the event history includes the cell close reason.'
+        'imeteo started Relay recovery; the event history includes the cell close reason.'
       ),
       failure?.code === 'relay-session-failed' && failure.path === 'relay' ? 'orca-relay' : 'none'
     )
@@ -174,7 +174,7 @@ function diagnoseFailure(
       args.pendingPath === 'relay'
         ? t(
             'diagnostics.analysis.relayRecoveryInProgress',
-            'Relay recovery is in progress; keep AICloud open while it retries.'
+            'Relay recovery is in progress; keep imeteo open while it retries.'
           )
         : t(
             'diagnostics.analysis.checkNetworkAndDesktop',
@@ -187,11 +187,11 @@ function diagnoseFailure(
     return makeDiagnosis(
       t(
         'diagnostics.analysis.handshakeTimeout',
-        'The endpoint opened, but the encrypted AICloud handshake did not finish.'
+        'The endpoint opened, but the encrypted imeteo handshake did not finish.'
       ),
       t(
         'diagnostics.analysis.handshakeTimeoutNextStep',
-        'Confirm the desktop is running a compatible AICloud version and retry.'
+        'Confirm the desktop is running a compatible imeteo version and retry.'
       )
     )
   }

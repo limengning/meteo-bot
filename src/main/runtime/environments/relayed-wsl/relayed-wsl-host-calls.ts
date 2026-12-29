@@ -85,7 +85,7 @@ export function relayedWslHostRefusal(
     message: verified
       ? translate(
           'relayedWsl.errors.computerNeedsUpdate',
-          'The computer this WSL host runs on needs an AICloud update to open it from here.'
+          'The computer this WSL host runs on needs an imeteo update to open it from here.'
         )
       : translate(
           'relayedWsl.errors.computerNotConnected',
@@ -164,7 +164,7 @@ export async function callRelayedWslHost<TResult = unknown>(
         code: 'forbidden',
         message: translate(
           'relayedWsl.errors.updateFromHostComputer',
-          'Update this WSL host from AICloud on the computer it runs on.'
+          'Update this WSL host from imeteo on the computer it runs on.'
         )
       }
     }
@@ -266,7 +266,7 @@ function machineRefusalForThisClient<TResult>(
   const translate = getRuntimeDesktopSurface().translateNotification ?? englishTranslate
   const message = translate(
     'relayedWsl.errors.machineCantReach',
-    '{{machine}} can’t reach this WSL host right now. If it’s stopped, start it in AICloud on {{machine}}, then try again.',
+    '{{machine}} can’t reach this WSL host right now. If it’s stopped, start it in imeteo on {{machine}}, then try again.',
     { machine: machine.name }
   )
   return { ...response, error: { ...response.error, message } }

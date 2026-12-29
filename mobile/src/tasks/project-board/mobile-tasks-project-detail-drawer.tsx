@@ -286,7 +286,7 @@ export function renderMobileTasksProjectDetailDrawer(model: ConnectionPresentati
                     ? undefined
                     : t(
                         'tasks.projectDetailDrawer.mergeRepositoryRequirement',
-                        'Merge requires this repository in AICloud.'
+                        'Merge requires this repository in imeteo.'
                       )
                 }
                 leading={<GitBranch size={16} color={colors.textPrimary} />}

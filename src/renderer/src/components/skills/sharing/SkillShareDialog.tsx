@@ -33,11 +33,11 @@ function operationError(status: string): string {
   return status === 'reconnect-required'
     ? translate(
         'auto.components.skills.SkillShareDialog.reconnect',
-        'Reconnect your AICloud account before sharing.'
+        'Reconnect your imeteo account before sharing.'
       )
     : translate(
         'auto.components.skills.SkillShareDialog.unconfigured',
-        'Connect an AICloud account before sharing.'
+        'Connect an imeteo account before sharing.'
       )
 }
 
@@ -257,7 +257,7 @@ export function SkillShareDialog({
       setError(
         t(
           'auto.components.skills.SkillShareDialog.cancelRequestFailed',
-          'AICloud could not send the cancellation request. The upload may still finish.'
+          'imeteo could not send the cancellation request. The upload may still finish.'
         )
       )
     }

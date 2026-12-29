@@ -102,7 +102,7 @@ function sentTimeout({ requestId }: SentAttempt): never {
   keyed(
     new RuntimeClientError(
       'runtime_timeout',
-      'Timed out waiting for the AICloud runtime to respond.'
+      'Timed out waiting for the imeteo runtime to respond.'
     ),
     requestId
   )
@@ -112,7 +112,7 @@ function sentConnectionLost({ requestId }: SentAttempt): never {
   keyed(
     new RuntimeConnectionLostError(
       'remote_runtime_unavailable',
-      'Remote AICloud runtime stopped responding; the connection was reset.'
+      'Remote imeteo runtime stopped responding; the connection was reset.'
     ),
     requestId
   )
@@ -122,7 +122,7 @@ function sentUnavailable({ requestId }: SentAttempt): never {
   keyed(
     new RuntimeClientError(
       'runtime_unavailable',
-      'AICloud closed the connection before responding.'
+      'imeteo closed the connection before responding.'
     ),
     requestId
   )
@@ -132,7 +132,7 @@ function unsentPreflightTimeout({ requestId }: SentAttempt): never {
   keyed(
     new RuntimeClientError(
       'runtime_timeout',
-      'Timed out waiting for the AICloud runtime to respond.'
+      'Timed out waiting for the imeteo runtime to respond.'
     ),
     requestId,
     true

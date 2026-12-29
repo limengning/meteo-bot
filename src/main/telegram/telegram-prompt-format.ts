@@ -82,13 +82,13 @@ export async function postTelegramPrompt(
   // Outside a private chat an Orca-raised prompt shows neither its text nor its option labels.
   const masked = prompt.raisedBy === 'orca' && !isPrivateTelegramChatId(target.chatId)
   const text = masked
-    ? 'Needs attention in AICloud.'
+    ? 'Needs attention in imeteo.'
     : isApproval
       ? prompt.summary
         ? `${prompt.tool}\n\n${prompt.summary}`
         : `Approve ${prompt.tool}?`
       : prompt.kind === 'unsupported'
-        ? (prompt.text ?? 'Needs attention in AICloud.')
+        ? (prompt.text ?? 'Needs attention in imeteo.')
         : prompt.header
           ? `${prompt.header}\n\n${prompt.question}`
           : prompt.question
@@ -97,7 +97,7 @@ export async function postTelegramPrompt(
   const msg = await client.sendMessage({
     chatId: target.chatId,
     text: orcaOnly
-      ? promptWithStatus(text, 'Answer in AICloud to continue.')
+      ? promptWithStatus(text, 'Answer in imeteo to continue.')
       : sliceAtCodeUnitLimit(text, TELEGRAM_MAX_MESSAGE_CHARS),
     parseMode: orcaOnly ? 'HTML' : undefined,
     messageThreadId: target.kind === 'topic' ? target.threadId : undefined,
@@ -133,8 +133,8 @@ export async function retireTelegramPrompts(
           ? '✓ Answered here'
           : `✓ ${
               why.answeredWith
-                ? `${entry.isApproval ? '' : 'Selected: '}${why.answeredWith} in AICloud`
-                : 'Answered in AICloud'
+                ? `${entry.isApproval ? '' : 'Selected: '}${why.answeredWith} in imeteo`
+                : 'Answered in imeteo'
             }`
     await client
       .editMessageText({

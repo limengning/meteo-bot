@@ -78,13 +78,13 @@ async function write(
               if (!status.success) {
                 throw new RuntimeClientError(
                   'invalid_runtime_response',
-                  'The AICloud host returned an invalid status response.'
+                  'The imeteo host returned an invalid status response.'
                 )
               }
               if (!status.data.capabilities?.includes(BOTS_ITEM_SET_VERSION_RUNTIME_CAPABILITY)) {
                 throw new RuntimeClientError(
                   'incompatible_runtime',
-                  'This AICloud host cannot check an item version before writing. Update AICloud on that host.'
+                  'This imeteo host cannot check an item version before writing. Update imeteo on that host.'
                 )
               }
               return request

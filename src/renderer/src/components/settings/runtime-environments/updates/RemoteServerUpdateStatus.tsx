@@ -117,7 +117,7 @@ export function getRemoteServerManualUpdateHelp(
   if (entry.managedOverSsh) {
     return t(
       'auto.components.settings.RemoteServerUpdateStatus.managedOverSshRowMenuHelp',
-      'This desktop updates this server over SSH. In Remote AICloud Servers, choose Update AICloud on this host in its ⋯ menu.'
+      'This desktop updates this server over SSH. In Remote imeteo Servers, choose Update imeteo on this host in its ⋯ menu.'
     )
   }
   const support = entry.support
@@ -132,40 +132,40 @@ export function getRemoteServerManualUpdateHelp(
     return headless
       ? t(
           'auto.components.settings.RemoteServerUpdateStatus.nodeServerHelp',
-          'Install the newer AICloud release on the server, then restart orca serve.'
+          'Install the newer imeteo release on the server, then restart orca serve.'
         )
       : t(
           'auto.components.settings.RemoteServerUpdateStatus.updaterNotStartedHelp',
-          'AICloud on this server has not started its updater. Restart AICloud there and check again, or update it on the server.'
+          'imeteo on this server has not started its updater. Restart imeteo there and check again, or update it on the server.'
         )
   }
   if (support?.reason === 'manual-service-update-required') {
     return headless
       ? t(
           'auto.components.settings.RemoteServerUpdateStatus.headlessServeHelp',
-          'This server runs orca serve without an update supervisor. Update AICloud on the server, then restart its service.'
+          'This server runs orca serve without an update supervisor. Update imeteo on the server, then restart its service.'
         )
       : t(
           'auto.components.settings.RemoteServerUpdateStatus.systemPackageHelp',
-          'Update AICloud on the server with its package manager, for example apt or dnf for a .deb or .rpm.'
+          'Update imeteo on the server with its package manager, for example apt or dnf for a .deb or .rpm.'
         )
   }
   if (support?.reason === 'pinned-update-unsupported') {
     return t(
       'auto.components.settings.RemoteServerUpdateStatus.pinnedUpdateUnsupportedHelp',
-      'This server is too old to enforce your team’s update policy. Update AICloud on the server once to enable automatic updates.'
+      'This server is too old to enforce your team’s update policy. Update imeteo on the server once to enable automatic updates.'
     )
   }
   if (support?.reason === 'updates-disabled-by-policy') {
     return t(
       'auto.components.settings.RemoteServerUpdateStatus.updatesDisabledByPolicyHelp',
-      'Your team disabled AICloud updates.'
+      'Your team disabled imeteo updates.'
     )
   }
   if (support?.reason === 'disabled-by-host-policy') {
     return t(
       'auto.components.settings.RemoteServerUpdateStatus.disabledByHostPolicyHelp',
-      'This server’s administrator turned off AICloud updates.'
+      'This server’s administrator turned off imeteo updates.'
     )
   }
   if (support?.reason === 'unpackaged-build') {
@@ -176,6 +176,6 @@ export function getRemoteServerManualUpdateHelp(
   }
   return t(
     'auto.components.settings.RemoteServerUpdateStatus.legacyHelp',
-    'Update AICloud on the server host.'
+    'Update imeteo on the server host.'
   )
 }

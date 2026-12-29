@@ -82,9 +82,9 @@ export function SettingsFileSettingView({
               {unreadable
                 ? t(
                     'settings.general.settingsFile.unreadable',
-                    'AICloud can’t read this file, so your last settings stay in use.'
+                    'imeteo can’t read this file, so your last settings stay in use.'
                   )
-                : t('settings.general.settingsFile.unwritable', 'AICloud can’t save to this file.')}
+                : t('settings.general.settingsFile.unwritable', 'imeteo can’t save to this file.')}
               {status.pendingCount > 0
                 ? ` ${t(
                     'settings.general.settingsFile.pending',

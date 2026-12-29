@@ -203,7 +203,7 @@ export function updateAgentHookSettingsInProfileState(
 export function assertOfflineProfileStateMutationRuntime(): void {
   if (!isProfileStateSqliteAvailable()) {
     throw new Error(
-      'Changing agent hooks offline requires the bundled AICloud CLI. Run that launcher, or start AICloud and retry this command.'
+      'Changing agent hooks offline requires the bundled imeteo CLI. Run that launcher, or start imeteo and retry this command.'
     )
   }
 }

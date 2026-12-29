@@ -330,7 +330,7 @@ export function renderMobileTasksLinearConnectDrawer(model: ConnectionPresentati
         <SettingsNote>
           {t(
             'tasks.tasksCreateDrawers.tasksComputerKeyHint',
-            'Your key is stored on the computer AICloud uses for Tasks.'
+            'Your key is stored on the computer imeteo uses for Tasks.'
           )}
         </SettingsNote>
       )}

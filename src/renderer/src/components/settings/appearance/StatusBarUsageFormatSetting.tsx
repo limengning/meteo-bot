@@ -166,7 +166,7 @@ export function StatusBarUsageFormatSetting({
           ) : (
             t(
               'auto.components.settings.StatusBarUsageFormatSetting.previewBuiltin',
-              'Leave empty to use AICloud’s built-in format.'
+              'Leave empty to use imeteo’s built-in format.'
             )
           )}
         </div>

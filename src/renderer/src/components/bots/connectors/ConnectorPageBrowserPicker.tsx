@@ -46,10 +46,10 @@ function connectorBrowserOptions(t: Translate, service: string, host: string) {
       Icon: Globe
     },
     local: {
-      label: t('bots.connectorBrowser.localOrcaBrowser', 'AICloud browser on this computer'),
+      label: t('bots.connectorBrowser.localOrcaBrowser', 'imeteo browser on this computer'),
       description: t(
         'bots.connectorBrowser.localOrcaSignIn',
-        '{{service}} sign-in in AICloud on this computer.',
+        '{{service}} sign-in in imeteo on this computer.',
         {
           service
         }
@@ -57,10 +57,10 @@ function connectorBrowserOptions(t: Translate, service: string, host: string) {
       Icon: Monitor
     },
     paired: {
-      label: t('bots.connectorBrowser.pairedOrcaBrowser', 'AICloud browser on {{host}}', { host }),
+      label: t('bots.connectorBrowser.pairedOrcaBrowser', 'imeteo browser on {{host}}', { host }),
       description: t(
         'bots.connectorBrowser.pairedOrcaSignIn',
-        '{{service}} sign-in in AICloud for {{host}}.',
+        '{{service}} sign-in in imeteo for {{host}}.',
         {
           service,
           host

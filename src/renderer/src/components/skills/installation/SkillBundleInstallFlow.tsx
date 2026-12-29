@@ -187,7 +187,7 @@ export function SkillBundleInstallFlow(props: {
           operation.status === 'reconnect-required'
             ? t(
                 'auto.components.skills.install.reconnectBeforeInstalling',
-                'Reconnect your AICloud account before installing.'
+                'Reconnect your imeteo account before installing.'
               )
             : operation.message
         )
@@ -206,7 +206,7 @@ export function SkillBundleInstallFlow(props: {
       setError(
         t(
           'auto.components.skills.install.bundleVerificationFailed',
-          'Installation failed before AICloud could verify the requested bundle.'
+          'Installation failed before imeteo could verify the requested bundle.'
         )
       )
     } finally {

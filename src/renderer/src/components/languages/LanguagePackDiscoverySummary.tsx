@@ -123,7 +123,7 @@ export function LanguagePackDiscoverySummary({
         ) : (
           t(
             'languages.offerSentence',
-            'AICloud is available in {{language}} as a community translation.',
+            'imeteo is available in {{language}} as a community translation.',
             {
               language: offerLanguage
             }

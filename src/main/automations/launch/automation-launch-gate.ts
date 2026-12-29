@@ -3,7 +3,7 @@
 
 import type { AutomationLaunch } from './automation-launch'
 
-const WITHDRAWN = 'This run had already failed to start, so AICloud withdrew it.'
+const WITHDRAWN = 'This run had already failed to start, so imeteo withdrew it.'
 
 export class AutomationLaunchWithdrawnError extends Error {
   constructor() {

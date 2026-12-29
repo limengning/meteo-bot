@@ -285,7 +285,7 @@ describe('backend core IPC forwarding and host', () => {
 
     await expect(killHandler(event, { pid: process.pid, port: 9222 })).resolves.toEqual({
       ok: false,
-      reason: 'AICloud cannot stop its own process.'
+      reason: 'imeteo cannot stop its own process.'
     })
     expect(callRuntimeControl).not.toHaveBeenCalled()
 

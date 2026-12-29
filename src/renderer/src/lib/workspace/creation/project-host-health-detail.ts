@@ -66,7 +66,7 @@ export function getHostSetupUnavailableDetail(
   if (host.health === 'blocked') {
     return t(
       'auto.components.settings.RepositoryPane.hostSetupBlockedVersion',
-      'AICloud server version is incompatible'
+      'imeteo server version is incompatible'
     )
   }
   if (host.kind !== 'runtime') {
@@ -85,7 +85,7 @@ export function getHostSetupUnavailableDetail(
   ) {
     return t(
       'auto.components.settings.RepositoryPane.hostSetupMissingCapability',
-      'Update AICloud on this host to set up projects'
+      'Update imeteo on this host to set up projects'
     )
   }
   return null

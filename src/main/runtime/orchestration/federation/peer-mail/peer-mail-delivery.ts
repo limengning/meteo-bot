@@ -121,7 +121,7 @@ export async function requirePeerMailServer(
   if (status.success && !takesPeerMailFromHere(server, status.data.capabilities)) {
     throw new OrchestrationError(
       'server_mail_unsupported',
-      `${server.name} is shared with you from a computer running an older AICloud, which can't take mail from your agents. Ask its owner to update AICloud, then send again. Nothing was sent.`,
+      `${server.name} is shared with you from a computer running an older imeteo, which can't take mail from your agents. Ask its owner to update imeteo, then send again. Nothing was sent.`,
       { ...NOTHING_SENT, server: server.name }
     )
   }
@@ -131,7 +131,7 @@ export async function requirePeerMailServer(
   ) {
     throw new OrchestrationError(
       'server_mail_unsupported',
-      `Server ${server.name} runs an older AICloud that cannot receive agent mail from another server. Update AICloud on ${server.name}, then send again. Nothing was sent.`,
+      `Server ${server.name} runs an older imeteo that cannot receive agent mail from another server. Update imeteo on ${server.name}, then send again. Nothing was sent.`,
       { ...NOTHING_SENT, server: server.name }
     )
   }
@@ -141,7 +141,7 @@ export async function requirePeerMailServer(
   ) {
     throw new OrchestrationError(
       'server_mail_unsupported',
-      `Server ${server.name} runs an older AICloud that cannot take questions or mail for its bots from another server. Update AICloud on ${server.name}, then send again. Nothing was sent.`,
+      `Server ${server.name} runs an older imeteo that cannot take questions or mail for its bots from another server. Update imeteo on ${server.name}, then send again. Nothing was sent.`,
       { ...NOTHING_SENT, server: server.name }
     )
   }
@@ -157,7 +157,7 @@ export async function requirePeerMailServer(
   ) {
     throw new OrchestrationError(
       'server_mail_unsupported',
-      `Server ${server.name} runs an older AICloud that cannot receive --type ${type} agent mail. Nothing was sent. Update AICloud on ${server.name}, or send it again as --type status, which it accepts.`,
+      `Server ${server.name} runs an older imeteo that cannot receive --type ${type} agent mail. Nothing was sent. Update imeteo on ${server.name}, or send it again as --type status, which it accepts.`,
       { ...NOTHING_SENT, server: server.name }
     )
   }

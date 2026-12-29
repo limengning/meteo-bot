@@ -60,7 +60,7 @@ export class PairingParseResult {
 
 export class RuntimeAccessLinkError extends Error {
   constructor() {
-    super('pairing link is for another AICloud client, not AICloud Mobile');
+    super('pairing link is for another imeteo client, not imeteo Mobile');
     this.name = 'RuntimeAccessLinkError';
   }
 }

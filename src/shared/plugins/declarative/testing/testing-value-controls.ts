@@ -41,7 +41,7 @@ function fallbackOf(element: TestElement): ControlValue {
 }
 
 /**
- * What AICloud shows in each value control, owned as AICloud owns it: an edit stays until the panel
+ * What imeteo shows in each value control, owned as imeteo owns it: an edit stays until the panel
  * renders a value having seen it (see the edit protocol in the components runtime).
  */
 export function createValueControls() {

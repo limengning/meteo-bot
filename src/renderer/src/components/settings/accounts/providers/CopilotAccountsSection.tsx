@@ -171,7 +171,7 @@ export function CopilotAccountsSection(): React.JSX.Element {
       }
       description={t(
         'auto.components.settings.CopilotAccountsSection.subtitle',
-        'Read credits from your local Copilot CLI login. AICloud never uses or stores your GitHub token.'
+        'Read credits from your local Copilot CLI login. imeteo never uses or stores your GitHub token.'
       )}
       action={
         <a
@@ -215,7 +215,7 @@ export function CopilotAccountsSection(): React.JSX.Element {
                 {readingSource
                   ? t(
                       'auto.components.settings.CopilotAccountsSection.signedInFrom',
-                      'Signed in. AICloud reads AI credits from {{source}}.',
+                      'Signed in. imeteo reads AI credits from {{source}}.',
                       { source: readingSource }
                     )
                   : t(

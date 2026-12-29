@@ -20,8 +20,8 @@ fn main() {
     let (major, minor, patch) = numeric_version_parts(&version);
 
     let mut resource = winresource::WindowsResource::new();
-    resource.set("ProductName", "AICloud");
-    resource.set("FileDescription", "AICloud Agent Hook");
+    resource.set("ProductName", "imeteo");
+    resource.set("FileDescription", "imeteo Agent Hook");
     resource.set("CompanyName", "Stably AI");
     resource.set(
         "LegalCopyright",

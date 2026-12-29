@@ -29,7 +29,7 @@ fn main() {
     administrator_status::run_if_requested();
     let launcher = match env::current_exe() {
         Ok(path) => path,
-        Err(error) => fail(&format!("Unable to start the AICloud CLI: {error}")),
+        Err(error) => fail(&format!("Unable to start the imeteo CLI: {error}")),
     };
     if let Some(config) = launcher
         .parent()
@@ -67,7 +67,7 @@ fn main() {
         .join("index.js");
     if !cli_path.is_file() {
         fail(&format!(
-            "Unable to locate the AICloud CLI entrypoint at \"{}\"",
+            "Unable to locate the imeteo CLI entrypoint at \"{}\"",
             cli_path.display()
         ));
     }
@@ -203,7 +203,7 @@ fn resolve_desktop_bun_aot_runtime(resources_directory: &Path) -> Option<PathBuf
 fn run_server_cli(config_path: &Path) -> ! {
     let config = fs::read_to_string(config_path).unwrap_or_else(|error| {
         fail(&format!(
-            "Unable to read the AICloud CLI configuration at \"{}\": {error}",
+            "Unable to read the imeteo CLI configuration at \"{}\": {error}",
             config_path.display()
         ))
     });
@@ -213,13 +213,13 @@ fn run_server_cli(config_path: &Path) -> ! {
     let runtime_kind = optional_config_value(&config, "runtime");
     if !node_path.is_file() {
         fail(&format!(
-            "Unable to locate \"{}\"; reconnect to the AICloud server to refresh the CLI",
+            "Unable to locate \"{}\"; reconnect to the imeteo server to refresh the CLI",
             node_path.display()
         ));
     }
     if runtime_kind != Some("bun-aot") && !cli_path.is_file() {
         fail(&format!(
-            "Unable to locate \"{}\"; reconnect to the AICloud server to refresh the CLI",
+            "Unable to locate \"{}\"; reconnect to the imeteo server to refresh the CLI",
             cli_path.display()
         ));
     }
@@ -283,7 +283,7 @@ fn optional_config_value<'a>(config: &'a str, key: &str) -> Option<&'a str> {
 fn config_value<'a>(config: &'a str, key: &str, config_path: &Path) -> &'a str {
     optional_config_value(config, key).unwrap_or_else(|| {
         fail(&format!(
-            "The AICloud CLI configuration at \"{}\" has no {key}",
+            "The imeteo CLI configuration at \"{}\" has no {key}",
             config_path.display()
         ))
     })
@@ -304,7 +304,7 @@ fn run_cli_with_prefix(program: &Path, prefix_args: &[OsString], cli_path: &Path
 
     match command.status() {
         Ok(status) => exit(status.code().unwrap_or(1)),
-        Err(error) => fail(&format!("Unable to start the AICloud CLI: {error}")),
+        Err(error) => fail(&format!("Unable to start the imeteo CLI: {error}")),
     }
 }
 

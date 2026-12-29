@@ -75,11 +75,11 @@ export function maybeRedirectCliLaunch(
     return { redirected: false }
   }
   if (env[REDIRECT_ATTEMPT_ENV] === '1') {
-    process.stderr.write('Unable to start the AICloud CLI through Electron node mode.\n')
+    process.stderr.write('Unable to start the imeteo CLI through Electron node mode.\n')
     return { redirected: true, status: 1 }
   }
   if (!exists(cliEntryPath)) {
-    process.stderr.write(`Unable to locate the AICloud CLI entrypoint at ${cliEntryPath}\n`)
+    process.stderr.write(`Unable to locate the imeteo CLI entrypoint at ${cliEntryPath}\n`)
     return { redirected: true, status: 1 }
   }
 
@@ -156,7 +156,7 @@ function execDirectServe(
     execve(execPath, [execPath, cliEntryPath, ...serve.args], childEnv)
   } catch (error) {
     process.stderr.write(
-      `[serve] Serving in-process; could not start the AICloud CLI: ${errorMessage(error)}\n`
+      `[serve] Serving in-process; could not start the imeteo CLI: ${errorMessage(error)}\n`
     )
   }
 }

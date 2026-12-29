@@ -15,17 +15,17 @@ export function profileStateWriteFailureDialogOptions(error: Error): MessageBoxO
     title: translateMain('profileState.writeFailure.title', 'Saving stopped'),
     message: translateMain(
       'profileState.writeFailure.message',
-      'AICloud has stopped saving this profile.'
+      'imeteo has stopped saving this profile.'
     ),
     detail:
       profileStateWriterFailureOutcome(error) === 'indeterminate'
         ? translateMain(
             'profileState.writeFailure.indeterminateDetail',
-            'AICloud could not confirm whether your most recent change was saved. New changes will not be saved until you restart AICloud.'
+            'imeteo could not confirm whether your most recent change was saved. New changes will not be saved until you restart imeteo.'
           )
         : translateMain(
             'profileState.writeFailure.safeDetail',
-            'Changes saved before this point are safe. New changes will not be saved until you restart AICloud.'
+            'Changes saved before this point are safe. New changes will not be saved until you restart imeteo.'
           ),
     buttons: [translateMain('profileState.writeFailure.okButton', 'OK')]
   }

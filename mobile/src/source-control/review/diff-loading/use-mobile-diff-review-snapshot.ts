@@ -116,7 +116,7 @@ export function useMobileDiffReviewSnapshot(input: SnapshotInput) {
           kind: 'unavailable',
           message: translate(
             'session.useDiffReviewController.commitMissing',
-            'Update the AICloud app to open commit files here.'
+            'Update the imeteo app to open commit files here.'
           )
         })
         return

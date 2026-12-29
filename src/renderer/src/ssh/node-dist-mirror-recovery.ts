@@ -108,7 +108,7 @@ export async function saveNodeDistMirrorAndRetry(
           ? error.message
           : translate(
               'auto.components.settings.nodeDistMirrorDialog.saveFailed',
-              'AICloud couldn’t save the mirror.'
+              'imeteo couldn’t save the mirror.'
             )
     }
   }

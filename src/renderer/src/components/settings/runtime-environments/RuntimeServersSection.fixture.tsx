@@ -133,10 +133,8 @@ function Section({
     <SettingsSection
       id="servers"
       forceVisible
-      title="Remote AICloud servers"
-      description={
-        web ? 'Connect to a saved AICloud server.' : 'Work on another machine from here.'
-      }
+      title="Remote imeteo servers"
+      description={web ? 'Connect to a saved imeteo server.' : 'Work on another machine from here.'}
       fullWidthDescriptionOnNarrow
     >
       <div className="space-y-6">

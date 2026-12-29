@@ -102,7 +102,7 @@ function absorbOlderOrcaWrites(stateDirectory: string, destination: string): voi
       db.close()
     }
   } catch (error) {
-    console.warn('[agent-session-journal] reading chats an older AICloud saved failed', error)
+    console.warn('[agent-session-journal] reading chats an older imeteo saved failed', error)
   }
 }
 

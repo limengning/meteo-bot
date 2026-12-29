@@ -131,7 +131,7 @@ function MobileTasksJiraConnectDrawer({ model }: { model: JiraConnectDrawerModel
         err instanceof JiraConnectRefusedError
           ? t(
               'tasks.jiraConnect.serverNeedsUpdate',
-              'This server needs an AICloud update first. Connect Jira in AICloud desktop instead.'
+              'This server needs an imeteo update first. Connect Jira in imeteo desktop instead.'
             )
           : err instanceof Error && err.message
             ? err.message
@@ -214,7 +214,7 @@ function MobileTasksJiraConnectDrawer({ model }: { model: JiraConnectDrawerModel
         <SettingsNote>
           {t(
             'tasks.jiraConnect.tasksComputerStorageHint',
-            'Your token is stored on the computer AICloud uses for Tasks.'
+            'Your token is stored on the computer imeteo uses for Tasks.'
           )}
         </SettingsNote>
       )}

@@ -10,13 +10,13 @@ export async function assertParentInAnotherStore(
   if (!own) {
     throw new RuntimeLineageError(
       'LINEAGE_PARENT_CONTEXT_MISSING',
-      "This AICloud install's identity is unavailable, so it can't save a parent from another machine."
+      "This imeteo install's identity is unavailable, so it can't save a parent from another machine."
     )
   }
   if (parent.installationId === own) {
     throw new RuntimeLineageError(
       'LINEAGE_PARENT_CONTEXT_CONFLICT',
-      'That parent is in this AICloud install. Choose it as a parent here instead.'
+      'That parent is in this imeteo install. Choose it as a parent here instead.'
     )
   }
 }

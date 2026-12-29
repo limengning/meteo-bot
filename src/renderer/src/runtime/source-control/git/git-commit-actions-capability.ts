@@ -29,7 +29,7 @@ export function useGitCommitActionsSupport(target: RuntimeClientTarget | null, h
     supported: state === 'supported',
     reason:
       state === 'unsupported'
-        ? t('gitGraph.updateActionsHost', 'Update AICloud on {{host}} to act on commits', {
+        ? t('gitGraph.updateActionsHost', 'Update imeteo on {{host}} to act on commits', {
             host:
               environmentName ??
               (hostName === 'local' ? undefined : hostName) ??

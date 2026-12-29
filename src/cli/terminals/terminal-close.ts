@@ -78,7 +78,7 @@ export const terminalCloseHandler: CommandHandler = async ({ flags, client, cwd,
       if (error instanceof RuntimeClientError && error.code === 'method_not_found') {
         throw new RuntimeClientError(
           'incompatible_runtime',
-          'This AICloud host does not support closing every terminal in a workspace yet. Update AICloud on the host and try again.'
+          'This imeteo host does not support closing every terminal in a workspace yet. Update imeteo on the host and try again.'
         )
       }
       throw error

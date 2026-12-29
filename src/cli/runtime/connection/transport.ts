@@ -23,8 +23,8 @@ import { daemonSocketDirIsTrusted } from '../../../main/daemon/endpoint/publicat
 
 // Agents read these; a blip must not send them to `orca open`, which raises the window.
 const TRANSIENT_DISCONNECT_NEXT_STEPS = [
-  'AICloud is usually busy or restarting: wait a few seconds, then retry. If the command changes something, first check whether it already took effect, and retry with the request ID this error names, if any.',
-  "Do not run 'orca open' to recover. Run it only if the user asks, or if 'orca status --json' reports AICloud is not running or still cannot connect after about 30 seconds of retries."
+  'imeteo is usually busy or restarting: wait a few seconds, then retry. If the command changes something, first check whether it already took effect, and retry with the request ID this error names, if any.',
+  "Do not run 'orca open' to recover. Run it only if the user asks, or if 'orca status --json' reports imeteo is not running or still cannot connect after about 30 seconds of retries."
 ]
 
 export async function sendRequest<TResult>(
@@ -53,7 +53,7 @@ export async function sendRequest<TResult>(
       reject(
         new RuntimeClientError(
           'runtime_unavailable',
-          'No compatible transport found in AICloud runtime metadata.'
+          'No compatible transport found in imeteo runtime metadata.'
         )
       )
       return
@@ -63,7 +63,7 @@ export async function sendRequest<TResult>(
       reject(
         new RuntimeClientError(
           'runtime_unavailable',
-          'AICloud runtime socket directory is not private to this user.'
+          'imeteo runtime socket directory is not private to this user.'
         )
       )
       return
@@ -88,7 +88,7 @@ export async function sendRequest<TResult>(
       reject(
         new RuntimeClientError(
           'runtime_timeout',
-          'Timed out waiting for the AICloud runtime to respond.',
+          'Timed out waiting for the imeteo runtime to respond.',
           requestWritten ? undefined : { requestSent: false }
         )
       )
@@ -120,7 +120,7 @@ export async function sendRequest<TResult>(
           classifySocketError(error) ??
           new RuntimeClientError(
             'runtime_unavailable',
-            'This terminal could not connect to AICloud.',
+            'This terminal could not connect to imeteo.',
             { nextSteps: TRANSIENT_DISCONNECT_NEXT_STEPS }
           )
       })
@@ -131,7 +131,7 @@ export async function sendRequest<TResult>(
         ok: false,
         error: new RuntimeClientError(
           'runtime_unavailable',
-          'AICloud closed the connection before responding.',
+          'imeteo closed the connection before responding.',
           { nextSteps: TRANSIENT_DISCONNECT_NEXT_STEPS }
         )
       })
@@ -164,7 +164,7 @@ export async function sendRequest<TResult>(
             ok: false,
             error: new RuntimeClientError(
               'invalid_runtime_response',
-              'The AICloud runtime returned an invalid response frame.'
+              'The imeteo runtime returned an invalid response frame.'
             )
           })
           return
@@ -183,7 +183,7 @@ export async function sendRequest<TResult>(
             ok: false,
             error: new RuntimeClientError(
               'invalid_runtime_response',
-              'The AICloud runtime returned an invalid response frame.'
+              'The imeteo runtime returned an invalid response frame.'
             )
           })
           return
@@ -201,7 +201,7 @@ export async function sendRequest<TResult>(
             ok: false,
             error: new RuntimeClientError(
               'invalid_runtime_response',
-              'The AICloud runtime returned a mismatched response id.'
+              'The imeteo runtime returned a mismatched response id.'
             )
           })
           return
@@ -211,7 +211,7 @@ export async function sendRequest<TResult>(
             ok: false,
             error: new RuntimeClientError(
               'runtime_unavailable',
-              'The AICloud runtime changed while the request was in flight.',
+              'The imeteo runtime changed while the request was in flight.',
               { nextSteps: ['Retry the command.'] }
             )
           })

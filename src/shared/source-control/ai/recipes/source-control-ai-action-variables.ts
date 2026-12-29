@@ -32,7 +32,7 @@ export type SourceControlActionVariableInfo = {
 export const SOURCE_CONTROL_ACTION_VARIABLE_INFO = {
   basePrompt: {
     description:
-      'AICloud’s built-in prompt for this action, including the context AICloud knows how to gather safely.',
+      'imeteo’s built-in prompt for this action, including the context imeteo knows how to gather safely.',
     example:
       'Commit messages include staged diff guidance; PR details include branch comparison guidance; fix actions include the failure summary.'
   },
@@ -78,7 +78,7 @@ export const SOURCE_CONTROL_ACTION_VARIABLE_INFO = {
     example: 'Fix CI and commit the result'
   },
   assistantMessage: {
-    description: 'The initial agent response, when AICloud has one available.',
+    description: 'The initial agent response, when imeteo has one available.',
     example: 'I will inspect the failing check, patch the issue, and run tests.'
   },
   linkedIssue: {

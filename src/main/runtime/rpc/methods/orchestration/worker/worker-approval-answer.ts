@@ -106,7 +106,7 @@ export async function answerWorkerApproval(
   if (custody === 'unverifiable' && !runtime.terminalWorkerApprovals.isHeld(params.prompt)) {
     throw new OrchestrationError(
       'approval_refused',
-      `AICloud could not read the worker's chat, so ${params.prompt} was not answered. Try again.`,
+      `imeteo could not read the worker's chat, so ${params.prompt} was not answered. Try again.`,
       { effectsApplied: false }
     )
   }

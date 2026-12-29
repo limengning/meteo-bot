@@ -32,7 +32,7 @@ function requireBridge(
   bridge: PluginPanelBridgeServices | null | undefined
 ): PluginPanelBridgeServices {
   if (!bridge) {
-    throw new PluginHostCallError('unavailable', 'panels cannot reach their worker in this AICloud')
+    throw new PluginHostCallError('unavailable', 'panels cannot reach their worker in this imeteo')
   }
   return bridge
 }

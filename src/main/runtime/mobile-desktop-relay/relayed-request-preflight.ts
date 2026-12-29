@@ -128,7 +128,7 @@ export async function runRelayedRequestPreflight(args: {
       (error instanceof Error && error.message === GITHUB_EXACT_OPERATION_UNSUPPORTED)
     return refuse(
       unavailable ? 'remote_runtime_unavailable' : 'runtime_source_mismatch',
-      error instanceof Error ? error.message : 'Unable to confirm the executing AICloud server.'
+      error instanceof Error ? error.message : 'Unable to confirm the executing imeteo server.'
     )
   }
 }

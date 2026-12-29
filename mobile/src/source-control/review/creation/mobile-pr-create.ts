@@ -26,7 +26,7 @@ export function getMobilePrCreateSuccessWarning(
   if (outcome.linkError) {
     return translate(
       'sourceControl.prCreate.createdNotRefreshed',
-      '{{titleLabel}} created, but AICloud could not refresh it yet.',
+      '{{titleLabel}} created, but imeteo could not refresh it yet.',
       { titleLabel: copy.titleLabel }
     )
   }
@@ -56,7 +56,7 @@ export function getMobilePrCreateBlockMessage(
   ) {
     return t(
       'sourceControl.prCreate.lookupUnconfirmed',
-      'AICloud could not confirm whether this branch already has a {{reviewLabel}}. Try again in a moment.',
+      'imeteo could not confirm whether this branch already has a {{reviewLabel}}. Try again in a moment.',
       { reviewLabel: copy.reviewLabel }
     )
   }

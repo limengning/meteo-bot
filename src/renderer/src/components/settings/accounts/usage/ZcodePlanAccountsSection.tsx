@@ -139,7 +139,7 @@ export function ZcodePlanAccountsSection({
             <p className="text-xs text-muted-foreground">
               {t(
                 'auto.components.settings.ZcodePlanAccountsSection.detailsUnavailable',
-                'Plan credential details are only readable on the computer running AICloud.'
+                'Plan credential details are only readable on the computer running imeteo.'
               )}
             </p>
           ) : (
@@ -175,7 +175,7 @@ export function ZcodePlanAccountsSection({
         <p className="text-xs text-muted-foreground">
           {t(
             'auto.components.settings.ZcodePlanAccountsSection.hostOnly',
-            'Change the plan site and API key in the desktop app on the computer running AICloud.'
+            'Change the plan site and API key in the desktop app on the computer running imeteo.'
           )}
         </p>
       ) : null}
@@ -264,7 +264,7 @@ export function ZcodePlanAccountsSection({
         <p className="text-xs text-muted-foreground">
           {t(
             'auto.components.settings.ZcodePlanAccountsSection.keyHelp',
-            'Use your coding tool’s plan key. Changing sites changes where AICloud sends it.'
+            'Use your coding tool’s plan key. Changing sites changes where imeteo sends it.'
           )}
         </p>
       </SearchableSetting>

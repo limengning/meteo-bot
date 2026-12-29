@@ -139,7 +139,7 @@ export const BOT_HANDLERS: Record<string, CommandHandler> = {
       if (error instanceof RuntimeClientError && error.code === 'method_not_found') {
         throw new RuntimeClientError(
           'incompatible_runtime',
-          'This AICloud cannot close chats yet. Update AICloud and try again.'
+          'This imeteo cannot close chats yet. Update imeteo and try again.'
         )
       }
       throw error

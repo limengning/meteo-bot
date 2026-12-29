@@ -129,7 +129,7 @@ export function HostUpdateNotice(props: {
     ...(knownName ? { hostName: knownName } : {})
   })
   const target = props.serverName ? { name: props.serverName, action: null } : routeTarget
-  const title = t('host.updateNotice.title', 'Update AICloud on {{host}}', { host: target.name })
+  const title = t('host.updateNotice.title', 'Update imeteo on {{host}}', { host: target.name })
   const primary = props.unreachable ?? target.action
   if (props.variant === 'row') {
     return (
@@ -165,7 +165,7 @@ export function useHostUpdateToast(
 } {
   const t = useMobileTranslation()
   const target = useHostUpdateNoticeTarget(hostId, serverName ? { hostName: serverName } : {})
-  const message = t('host.updateNotice.toast', 'Needs a newer AICloud on {{host}}', {
+  const message = t('host.updateNotice.toast', 'Needs a newer imeteo on {{host}}', {
     host: toastHostName(serverName ?? target.name)
   })
   const label = serverName ? undefined : target.action?.label

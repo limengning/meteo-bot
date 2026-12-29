@@ -1,29 +1,29 @@
 ---
-title: Commit & push from AICloud
-description: Stage, commit, force-push with lease, generate commit messages with AI action recipes, inspect Git Graph, and resolve conflicts inside AICloud.
+title: Commit & push from imeteo
+description: Stage, commit, force-push with lease, generate commit messages with AI action recipes, inspect Git Graph, and resolve conflicts inside imeteo.
 ---
 
-You can commit and push without leaving AICloud. The commit panel lives next to the diff viewer and is designed for the common case — review, stage, commit, push, move on.
+You can commit and push without leaving imeteo. The commit panel lives next to the diff viewer and is designed for the common case — review, stage, commit, push, move on.
 
 ## Commit
 
 1. Stage changed files from the Source Control panel.
-1. Write a commit message in the bottom panel, or use **Generate with AI** when you want AICloud to draft one from the staged changes.
+1. Write a commit message in the bottom panel, or use **Generate with AI** when you want imeteo to draft one from the staged changes.
 1. Hit **Commit** (`Cmd-Enter` on macOS, `Ctrl-Enter` on Windows / Linux) when focus is in Source Control and the primary action is Commit.
 
-Pre-commit hooks from the repo run as usual. If a hook fails AICloud surfaces the output inline.
+Pre-commit hooks from the repo run as usual. If a hook fails imeteo surfaces the output inline.
 
 When a commit fails, use **Fix with AI** from the failure details to start the default agent in the active worktree with the hook output, attempted commit message, and staged file list. The agent gets a repair prompt only — it is not asked to bypass hooks, commit, or push.
 
 ## Push
 
-**Push** pushes the worktree's branch to `origin`, setting upstream the first time. If the branch is behind, AICloud will not silently force-push.
+**Push** pushes the worktree's branch to `origin`, setting upstream the first time. If the branch is behind, imeteo will not silently force-push.
 
 When you've rewritten history (rebase, amend, squash) and the remote only has older copies of your local commits, the Source Control panel surfaces **Force push with lease** as an explicit, separate action — never as a fallback for plain Push. The label shows the commit count being replaced and the upstream branch name so you know exactly what's about to change. Force push uses `--force-with-lease`, so a stale local view of the remote aborts the push instead of clobbering someone else's commits.
 
 ## Per-repo AI action recipes
 
-**Generate with AI**, **Fix with AI**, and **Resolve with AI** are all Source Control AI actions — each one is backed by an **action recipe** that picks the agent, CLI arguments, and prompt template AICloud runs when you trigger the action. Edit them under [Settings → Git & Source Control](/docs/settings) → **Action recipes**, either as your global default or scoped to the current repository. For commit messages, branch names, and chat names, choose the agent, **Model**, and **Effort** in the action card and save your changes. The commit message model is the default for the other text actions unless they specify their own. Existing Arguments continue to work; when a picker replaces a recognized model or effort flag, AICloud removes that flag on save.
+**Generate with AI**, **Fix with AI**, and **Resolve with AI** are all Source Control AI actions — each one is backed by an **action recipe** that picks the agent, CLI arguments, and prompt template imeteo runs when you trigger the action. Edit them under [Settings → Git & Source Control](/docs/settings) → **Action recipes**, either as your global default or scoped to the current repository. For commit messages, branch names, and chat names, choose the agent, **Model**, and **Effort** in the action card and save your changes. The commit message model is the default for the other text actions unless they specify their own. Existing Arguments continue to work; when a picker replaces a recognized model or effort flag, imeteo removes that flag on save.
 
 Templates can include variables such as `{basePrompt}`, `{branch}`, `{stagedFiles}`, and `{stagedPatch}` for commit messages.
 
@@ -31,7 +31,7 @@ When a repository has its own recipe for an action, saving changes to the global
 
 ## Amend
 
-Amending is explicit — **Commit → Amend**. AICloud won't amend commits that have already been pushed unless you confirm.
+Amending is explicit — **Commit → Amend**. imeteo won't amend commits that have already been pushed unless you confirm.
 
 ## Source control panel
 

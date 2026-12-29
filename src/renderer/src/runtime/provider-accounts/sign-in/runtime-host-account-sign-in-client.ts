@@ -92,8 +92,8 @@ async function follow(attempt: Attempt): Promise<HostAccountSignInStatus> {
   if (!proof.supported) {
     throw new Error(
       attempt.accountId
-        ? 'This server runs an older AICloud that cannot re-authenticate accounts from here. Update AICloud on that server, or remove the account and add it again.'
-        : 'This server runs an older AICloud that cannot add accounts from here. Update AICloud on that server, or run `orca account add` in a terminal there.'
+        ? 'This server runs an older imeteo that cannot re-authenticate accounts from here. Update imeteo on that server, or remove the account and add it again.'
+        : 'This server runs an older imeteo that cannot add accounts from here. Update imeteo on that server, or run `orca account add` in a terminal there.'
     )
   }
   if (attempt.cancelRequested) {

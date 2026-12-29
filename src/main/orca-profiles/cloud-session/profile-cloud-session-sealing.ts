@@ -6,7 +6,7 @@ import {
 
 export class OrcaCloudSessionStorageRefusedError extends Error {
   constructor(reason: string) {
-    super(`AICloud can't save your sign-in on this host: ${reason}`)
+    super(`imeteo can't save your sign-in on this host: ${reason}`)
     this.name = 'OrcaCloudSessionStorageRefusedError'
   }
 }

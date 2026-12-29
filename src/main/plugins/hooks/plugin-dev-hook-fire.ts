@@ -41,7 +41,7 @@ export async function firePluginDevHook(input: {
   const { service, event } = input
   assertPluginSystemEnabled(service)
   if (!isPluginHookName(event)) {
-    throw refuse(`${event} is not an AICloud plugin hook.`, [
+    throw refuse(`${event} is not an imeteo plugin hook.`, [
       `Pass one of: ${PLUGIN_HOOK_NAMES.join(', ')}.`
     ])
   }

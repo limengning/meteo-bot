@@ -82,8 +82,8 @@ export class RelayHostFullBackoff {
     return new RemoteRuntimeClientError(
       'remote_runtime_unavailable',
       this.full
-        ? 'That computer already has as many connections as it can take. AICloud will try again.'
-        : 'Could not connect to that computer. AICloud will try again.',
+        ? 'That computer already has as many connections as it can take. imeteo will try again.'
+        : 'Could not connect to that computer. imeteo will try again.',
       { closeCode: MOBILE_RELAY_CLOSE_CODE.LIMIT_EXCEEDED }
     )
   }

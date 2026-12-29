@@ -94,7 +94,7 @@ export function settleJournalLegacyCompare(
   }
   deleteMeta(db, key)
   if ('error' in compare) {
-    console.warn('[agent-session-journal] keeping an older AICloud chat failed', compare.error)
+    console.warn('[agent-session-journal] keeping an older imeteo chat failed', compare.error)
     recordJournalLegacyFailure(db, {
       sessionId: compare.sessionId,
       revision: compare.revision,

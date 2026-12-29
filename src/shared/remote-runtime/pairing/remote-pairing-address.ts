@@ -127,7 +127,7 @@ function mapPairingCodeFailure(reason: PairingCodeParseFailureReason): ParseHost
       return {
         ok: false,
         kind: 'mobile-only',
-        message: 'This link grants mobile-only access. Generate a link for another AICloud client.'
+        message: 'This link grants mobile-only access. Generate a link for another imeteo client.'
       }
     case 'expired-link':
       return {
@@ -140,21 +140,21 @@ function mapPairingCodeFailure(reason: PairingCodeParseFailureReason): ParseHost
         ok: false,
         kind: 'unsupported-version',
         message:
-          'This access link uses an unsupported version. Update AICloud on both devices and generate a new link.'
+          'This access link uses an unsupported version. Update imeteo on both devices and generate a new link.'
       }
     case 'incompatible-payload':
       return {
         ok: false,
         kind: 'incompatible-payload',
         message:
-          'This access link is invalid or incompatible with this version of AICloud. Generate a new link on the other host.'
+          'This access link is invalid or incompatible with this version of imeteo. Generate a new link on the other host.'
       }
     case 'empty':
     case 'invalid-input':
       return {
         ok: false,
         kind: 'invalid-input',
-        message: 'Enter an AICloud access link or bare pairing code.'
+        message: 'Enter an imeteo access link or bare pairing code.'
       }
   }
 }
@@ -169,7 +169,7 @@ export function parseHostAccessLink(input: string): ParseHostAccessLinkResult {
     return {
       ok: false,
       kind: 'mobile-only',
-      message: 'This link grants mobile-only access. Generate a link for another AICloud client.'
+      message: 'This link grants mobile-only access. Generate a link for another imeteo client.'
     }
   }
   let endpoint: URL

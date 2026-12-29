@@ -93,12 +93,12 @@ function authorOf(t: BotChatTranslate, { by, chat }: BotMemoryHistoryView): stri
           })
         : named
     case 'kept':
-      return t('settings.bots.memoryHistory.kept', 'AICloud · {{chat}} wrote over it', {
+      return t('settings.bots.memoryHistory.kept', 'imeteo · {{chat}} wrote over it', {
         chat: named
       })
     case 'owner':
       return by.via === 'cli'
-        ? t('settings.bots.memoryHistory.cli', 'From the AICloud CLI')
+        ? t('settings.bots.memoryHistory.cli', 'From the imeteo CLI')
         : t('settings.bots.memoryHistory.owner', 'You, in Settings')
     case 'bot':
       return t('settings.bots.memoryHistory.bot', 'Forget, from {{chat}}', { chat: named })

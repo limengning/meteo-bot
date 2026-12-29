@@ -34,7 +34,7 @@ export function holdPaneTabMove(
     toast.error(
       translate(
         'terminal.paneMove.draftsUnavailable',
-        'This pane can only move once AICloud has loaded saved chat drafts.'
+        'This pane can only move once imeteo has loaded saved chat drafts.'
       )
     )
     return null
@@ -61,7 +61,7 @@ export function reportUnconfirmedPaneMove(): void {
   toast.warning(
     translate(
       'terminal.paneMove.unconfirmed',
-      "AICloud couldn't confirm the pane move. Check your tabs before trying again."
+      "imeteo couldn't confirm the pane move. Check your tabs before trying again."
     )
   )
 }

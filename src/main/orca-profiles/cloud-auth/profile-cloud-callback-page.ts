@@ -133,7 +133,7 @@ export function orcaCallbackSuccessPage(heading: string, line?: string): string 
  */
 export const orcaCallbackReceivedPage = (): string => {
   const translate = callbackTranslate()
-  return `${pageStart(translate('auto.App.5096cbbc86', 'AICloud'))}${pageMain(
+  return `${pageStart(translate('auto.App.5096cbbc86', 'imeteo'))}${pageMain(
     translate('bots.toolApp.finishing', 'Finishing sign-in…'),
     null,
     'waiting',
@@ -173,7 +173,7 @@ export function orcaCloudCallbackOutcome(outcome: OrcaCloudCallbackOutcome): str
   if (outcome.status === 'connected') {
     return orcaCallbackOutcome({
       ok: true,
-      heading: translate('bots.cloudSignIn.signedIn', 'Signed in to AICloud'),
+      heading: translate('bots.cloudSignIn.signedIn', 'Signed in to imeteo'),
       line: translate(
         'auth.callback.closeTabReturnApp',
         'You can close this tab and return to the app.'
@@ -183,19 +183,19 @@ export function orcaCloudCallbackOutcome(outcome: OrcaCloudCallbackOutcome): str
   if (outcome.status === 'cancelled') {
     return orcaCallbackOutcome({
       ok: null,
-      heading: translate('auth.callback.orcaCancelled', 'AICloud sign-in was cancelled'),
+      heading: translate('auth.callback.orcaCancelled', 'imeteo sign-in was cancelled'),
       line: translate(
         'auth.callback.stoppedWaiting',
-        'AICloud stopped waiting for this sign-in. Return to AICloud to sign in again.'
+        'imeteo stopped waiting for this sign-in. Return to imeteo to sign in again.'
       )
     })
   }
   return orcaCallbackOutcome({
     ok: false,
-    heading: translate('auth.callback.orcaFailed', 'AICloud could not finish signing in'),
+    heading: translate('auth.callback.orcaFailed', 'imeteo could not finish signing in'),
     line: translate(
       'auth.callback.tryAgainWithError',
-      'Return to AICloud and try again. ({{error}})',
+      'Return to imeteo and try again. ({{error}})',
       { error: outcome.error }
     )
   })

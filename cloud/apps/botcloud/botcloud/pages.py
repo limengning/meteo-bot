@@ -108,7 +108,7 @@ def authorize_page(params: dict, active_tab: str = "login", error: str | None = 
     <input type="password" name="password" required minlength="8" autocomplete="new-password">
     <button type="submit">创建账号</button>
   </form>
-  <div class="foot">授权请求来自气象智云桌面端 · 请确认浏览器地址栏的跳转目标为本机回环地址</div>
+  <div class="foot">授权请求来自 imeteo 桌面端 · 请确认浏览器地址栏的跳转目标为本机回环地址</div>
 </div>
 <script>
 const params = new URLSearchParams(location.search);

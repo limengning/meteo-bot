@@ -5,7 +5,7 @@ const APPIMAGE_CLI_SCRIPT = [
   'try{',
   'const path=require("path");',
   'const appDir=process.env.APPDIR;',
-  'if(!appDir){console.error("AICloud AppImage runtime did not set APPDIR.");process.exit(1);}',
+  'if(!appDir){console.error("imeteo AppImage runtime did not set APPDIR.");process.exit(1);}',
   'const cli=path.join(appDir,"resources","app.asar.unpacked","out","cli","index.js");',
   'await Promise.resolve(require(cli).main(process.argv.slice(1)));',
   '}catch(error){',
@@ -27,8 +27,8 @@ export function buildLegacyAppImageCliWrapper(appImagePath: string): string {
 set -euo pipefail
 APPIMAGE=${quotePosixShellDoubleQuotedApostrophe(appImagePath)}
 if [ ! -f "$APPIMAGE" ]; then
-  echo "AICloud AppImage not found at $APPIMAGE" >&2
-  echo "If you moved the AppImage, re-run CLI registration from AICloud Settings." >&2
+  echo "imeteo AppImage not found at $APPIMAGE" >&2
+  echo "If you moved the AppImage, re-run CLI registration from imeteo Settings." >&2
   exit 1
 fi
 export ORCA_NODE_OPTIONS="\${NODE_OPTIONS-}"

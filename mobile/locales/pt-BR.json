@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Permita que o AICloud use a câmera para ler códigos QR.",
-    "NSLocalNetworkUsageDescription": "O AICloud se conecta ao aplicativo para desktop na sua rede local (LAN).",
-    "NSMicrophoneUsageDescription": "Permita que o AICloud use seu microfone para ditado por voz, transcrito neste celular ou no seu computador pareado.",
-    "NSPhotoLibraryAddUsageDescription": "Permita que o AICloud salve imagens das suas sessões no app Fotos.",
-    "NSPhotoLibraryUsageDescription": "Permita que o AICloud anexe fotos da sua biblioteca a uma sessão de terminal no seu desktop pareado.",
-    "CFBundleDisplayName": "AICloud"
+    "NSCameraUsageDescription": "Permita que o imeteo use a câmera para ler códigos QR.",
+    "NSLocalNetworkUsageDescription": "O imeteo se conecta ao aplicativo para desktop na sua rede local (LAN).",
+    "NSMicrophoneUsageDescription": "Permita que o imeteo use seu microfone para ditado por voz, transcrito neste celular ou no seu computador pareado.",
+    "NSPhotoLibraryAddUsageDescription": "Permita que o imeteo salve imagens das suas sessões no app Fotos.",
+    "NSPhotoLibraryUsageDescription": "Permita que o imeteo anexe fotos da sua biblioteca a uma sessão de terminal no seu desktop pareado.",
+    "CFBundleDisplayName": "imeteo"
   }
 }

@@ -65,7 +65,7 @@ export async function handleLarkReadDownload(
   }
   const store = getAgentSessionAttachmentStore()
   if (!store) {
-    return refuse('unavailable', "AICloud's attachment store isn't ready; couldn't save that file.")
+    return refuse('unavailable', "imeteo's attachment store isn't ready; couldn't save that file.")
   }
   let downloaded: { bytes: Buffer; contentType?: string }
   try {

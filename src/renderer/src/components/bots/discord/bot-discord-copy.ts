@@ -21,7 +21,7 @@ export function botDiscordErrorMessage(code: string, hostName: string | null): s
     case 'discord_capacity_reached':
       return translate(
         'bots.discord.errors.capacityReached',
-        "AICloud can't be added to more Discord servers right now. Try again later."
+        "imeteo can't be added to more Discord servers right now. Try again later."
       )
     case 'not_linked':
       return translate(
@@ -31,7 +31,7 @@ export function botDiscordErrorMessage(code: string, hostName: string | null): s
     case 'not_installed':
       return translate(
         'bots.discord.errors.notInstalled',
-        'AICloud isn’t installed in that Discord server.'
+        'imeteo isn’t installed in that Discord server.'
       )
     case 'not_connected':
       return translate(
@@ -51,7 +51,7 @@ export function botDiscordErrorMessage(code: string, hostName: string | null): s
     case 'wrong_account':
       return translate(
         'bots.discord.errors.wrongAccount',
-        'This sign-in was started from another AICloud account. Link Discord again from this one.'
+        'This sign-in was started from another imeteo account. Link Discord again from this one.'
       )
     case 'rate_limited':
       return translate(
@@ -61,11 +61,11 @@ export function botDiscordErrorMessage(code: string, hostName: string | null): s
     case 'discord_unavailable':
       return translate('bots.discord.errors.unavailable', 'Discord did not answer. Try again.')
     case 'signed_out':
-      return translate('bots.discord.errors.signedOut', 'Sign in to AICloud to connect Discord.')
+      return translate('bots.discord.errors.signedOut', 'Sign in to imeteo to connect Discord.')
     case 'cloud_unreachable':
       return translate(
         'bots.discord.errors.unreachable',
-        'AICloud could not be reached. Check your connection and try again.'
+        'imeteo could not be reached. Check your connection and try again.'
       )
     default:
       return translate('bots.errors.generic', 'Something went wrong. Try again.')

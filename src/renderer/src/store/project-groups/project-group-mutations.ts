@@ -219,7 +219,7 @@ export function createProjectGroupMutationActions(
         if (stillExists) {
           failedProjectRemovals.push({
             projectId,
-            reason: 'Project remained in AICloud after removeProject completed.'
+            reason: 'Project remained in imeteo after removeProject completed.'
           })
         } else {
           removedProjectIds.push(projectId)

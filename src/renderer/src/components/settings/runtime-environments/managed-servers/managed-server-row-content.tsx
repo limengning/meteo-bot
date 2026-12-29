@@ -71,7 +71,7 @@ export function ManagedServerDetailLines({
       <p>
         {t(
           'auto.components.settings.managedServers.row.orcaVersion',
-          'AICloud on this host: {{version}}',
+          'imeteo on this host: {{version}}',
           {
             version: managedServerVersionLabel(status, statusError, t)
           }
@@ -273,7 +273,7 @@ export function ManagedServerConfirmations({
       <ConfirmStrip
         message={t(
           'auto.components.settings.managedServers.row.stopOrcaDescription',
-          'Stops AICloud on the SSH host and removes it from this list.'
+          'Stops imeteo on the SSH host and removes it from this list.'
         )}
         confirmLabel={t(
           'auto.components.settings.managedServers.row.confirmStop',
@@ -354,7 +354,7 @@ export function ManagedServerMenuItems({
         <ArrowUpCircle />
         {t(
           'auto.components.settings.managedServers.row.updateOrcaOnHost',
-          'Update AICloud on this host'
+          'Update imeteo on this host'
         )}
       </DropdownMenuItem>
       {status?.rollbackAvailable ? (

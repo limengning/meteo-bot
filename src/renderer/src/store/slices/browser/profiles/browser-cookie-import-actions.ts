@@ -47,7 +47,7 @@ async function importOnServer(
         ok: false,
         reason: translate(
           'browser.cookieImport.errors.serverCantImportSites',
-          'Update AICloud on this server to import chosen sites.'
+          'Update imeteo on this server to import chosen sites.'
         )
       }
     }

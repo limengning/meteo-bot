@@ -72,7 +72,7 @@ export class SharedControlReadinessTimer {
             onUnresponsive: (generation) =>
               args.retire(
                 remoteRuntimeUnavailableError(
-                  'Remote AICloud runtime stopped answering requests; resetting the control connection.'
+                  'Remote imeteo runtime stopped answering requests; resetting the control connection.'
                 ),
                 generation,
                 'runtime_unresponsive'
@@ -101,7 +101,7 @@ export class SharedControlReadinessTimer {
       this.timer = null
       this.args.retire(
         remoteRuntimeUnavailableError(
-          'Remote AICloud runtime did not finish connecting; resetting the control connection.'
+          'Remote imeteo runtime did not finish connecting; resetting the control connection.'
         ),
         generation,
         'ready_timeout'

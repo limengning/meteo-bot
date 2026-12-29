@@ -29,40 +29,40 @@ export function unservedServerStatus(
 }
 
 const HELD_MOVE_MESSAGE =
-  'AICloud paused moving this host’s projects to its AICloud server because it couldn’t confirm the server’s copy. Nothing is lost: the host keeps its projects and stays locked until the move finishes. Connect again to resume. If the server can’t come back, stop or forget it in Settings > AICloud on your SSH hosts.'
+  'imeteo paused moving this host’s projects to its imeteo server because it couldn’t confirm the server’s copy. Nothing is lost: the host keeps its projects and stays locked until the move finishes. Connect again to resume. If the server can’t come back, stop or forget it in Settings > imeteo on your SSH hosts.'
 
 // Host-fixable reasons carry their own remedy; others fall back to the unsupported-version line.
 const UNAVAILABLE_MESSAGES: Record<string, string> = {
   runtime_missing_library:
-    'This host is missing a system library that AICloud’s server needs, usually libstdc++. Install it on the host (Alpine: apk add libstdc++; Debian or Ubuntu: apt install libstdc++6), then connect again.',
+    'This host is missing a system library that imeteo’s server needs, usually libstdc++. Install it on the host (Alpine: apk add libstdc++; Debian or Ubuntu: apt install libstdc++6), then connect again.',
   runtime_noexec:
-    'This host doesn’t allow running programs from ~/.orca-remote, so AICloud can’t start its server there. This usually means the home folder is mounted with noexec. Ask the host’s administrator to allow running programs there, then connect again.',
+    'This host doesn’t allow running programs from ~/.orca-remote, so imeteo can’t start its server there. This usually means the home folder is mounted with noexec. Ask the host’s administrator to allow running programs there, then connect again.',
   windows_build_unsupported:
-    'This host runs a version of Windows older than Windows 10 and Windows Server 2016, so it can’t run AICloud’s server. Use a host with a newer version of Windows, or a Linux or macOS host.',
+    'This host runs a version of Windows older than Windows 10 and Windows Server 2016, so it can’t run imeteo’s server. Use a host with a newer version of Windows, or a Linux or macOS host.',
   windows_no_extractor:
-    'This Windows host has neither tar.exe nor PowerShell’s Expand-Archive, so AICloud can’t unpack its server there. Install Windows PowerShell 5.1 on the host, then connect again.'
+    'This Windows host has neither tar.exe nor PowerShell’s Expand-Archive, so imeteo can’t unpack its server there. Install Windows PowerShell 5.1 on the host, then connect again.'
 }
 
 const CONTACT_LOST_MESSAGE =
-  'AICloud lost contact with this host while setting up its server. Nothing on the host was stopped. Connect again to continue.'
+  'imeteo lost contact with this host while setting up its server. Nothing on the host was stopped. Connect again to continue.'
 
 const NODE_DOWNLOAD_BLOCKED_MESSAGES: Record<NodeDistMirrorAttempt, string> = {
   unset:
-    'Neither this computer nor this host could download Node.js, which AICloud’s server needs. Set a Node.js download mirror in Settings > Advanced > Network, or check the network on both machines, then connect again.',
+    'Neither this computer nor this host could download Node.js, which imeteo’s server needs. Set a Node.js download mirror in Settings > Advanced > Network, or check the network on both machines, then connect again.',
   tried:
     'Neither this computer nor this host could download Node.js, including from the Node.js download mirror. Check the mirror in Settings > Advanced > Network, then connect again.',
   unsupported:
-    'Neither this computer nor this host could download Node.js, which AICloud’s server needs. Check the network or proxy on both machines, then connect again.'
+    'Neither this computer nor this host could download Node.js, which imeteo’s server needs. Check the network or proxy on both machines, then connect again.'
 }
 
 const SETUP_REMEDY_MESSAGES: Record<SshHostServerSetupRemedy, string> = {
-  retry: 'AICloud couldn’t start its server on this host. Try connecting again.',
+  retry: 'imeteo couldn’t start its server on this host. Try connecting again.',
   'free-host-space':
-    'This host doesn’t have enough free disk space for AICloud to keep a backup of its server data while starting it. Free up space on the host, then connect again.',
+    'This host doesn’t have enough free disk space for imeteo to keep a backup of its server data while starting it. Free up space on the host, then connect again.',
   'stop-unmanaged-runtime':
-    'An AICloud server this app didn’t start still appears to be using this host’s AICloud data. Stop it on the host, then connect again. This host’s Details, in Settings > SSH Hosts, names its process.',
+    'An imeteo server this app didn’t start still appears to be using this host’s imeteo data. Stop it on the host, then connect again. This host’s Details, in Settings > SSH Hosts, names its process.',
   'see-details':
-    'AICloud couldn’t start its server on this host. The cause is in this host’s Details, in Settings > SSH Hosts.'
+    'imeteo couldn’t start its server on this host. The cause is in this host’s Details, in Settings > SSH Hosts.'
 }
 
 /** Reuse untranslated status wording for logs/clients without the catalog. */
@@ -74,13 +74,13 @@ export function unservedHostServerMessage(decision: UnservedDecision): string {
     case 'orcad_unavailable':
       return (
         (decision.detail && UNAVAILABLE_MESSAGES[decision.detail]) ||
-        'This SSH host isn’t supported by this version of AICloud. To keep using it, install an older version of AICloud.'
+        'This SSH host isn’t supported by this version of imeteo. To keep using it, install an older version of imeteo.'
       )
     case 'relay_terminals_live':
     case 'relay_terminals_unverifiable':
-      return 'Terminals started by an older version of AICloud are still running on this host, and they don’t stop on their own. Close them in that version of AICloud or end them on the host, then reconnect.'
+      return 'Terminals started by an older version of imeteo are still running on this host, and they don’t stop on their own. Close them in that version of imeteo or end them on the host, then reconnect.'
     case 'refused':
-      return decision.detail ?? 'AICloud couldn’t set up its server on this host.'
+      return decision.detail ?? 'imeteo couldn’t set up its server on this host.'
     case 'source_changed':
       return SSH_HOST_UNMOVED_PROJECTS_MESSAGE
     case 'deferred':

@@ -89,7 +89,7 @@ export function createDeclarativeStorageSync(options: {
   }
 }
 
-/** Persisted atoms that change: `storage` ones go to the plugin's storage, the rest to AICloud. */
+/** Persisted atoms that change: `storage` ones go to the plugin's storage, the rest to imeteo. */
 export function createDeclarativePersistence(options: {
   bridge: OrcaBridge | null
   report: (error: unknown) => void

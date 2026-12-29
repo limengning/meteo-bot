@@ -53,7 +53,7 @@ export const clearWindowTitleAgentStatus = (paneKey: string): void =>
 const formatFullWindowBaseTitle = (windowKey: string, ownedTitle: string): string =>
   windowKey === MAIN_WINDOW_KEY || !ownedTitle || ownedTitle === windowKey
     ? translateMainAppName()
-    : translateMain('menu.windowTitleFormat', '{{title}} — AICloud', { title: ownedTitle })
+    : translateMain('menu.windowTitleFormat', '{{title}} — imeteo', { title: ownedTitle })
 
 export type WindowTitleSource = {
   describeWindowTitle(windowKey: string): string

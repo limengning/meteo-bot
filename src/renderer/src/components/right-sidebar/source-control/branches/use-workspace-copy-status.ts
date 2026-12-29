@@ -95,7 +95,7 @@ export function useWorkspaceCopyStatus({
                 ? error.message
                 : translate(
                     'sourceControl.branchPicker.statusFailed',
-                    "AICloud couldn't read this checkout's changes. Refresh Source Control before switching."
+                    "imeteo couldn't read this checkout's changes. Refresh Source Control before switching."
                   )
           })
         }

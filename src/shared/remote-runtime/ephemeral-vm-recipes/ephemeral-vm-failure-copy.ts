@@ -13,14 +13,14 @@ export const EPHEMERAL_VM_FAILURE_COPY = {
   runtimeRepoMissing: 'Ephemeral VM runtime has no repo id: {{runtimeId}}',
   provisionCancelled: 'Provisioning cancelled.',
   provisionInterrupted:
-    'AICloud stopped while this VM was being created. Destroy it to release any provider resources.',
+    'imeteo stopped while this VM was being created. Destroy it to release any provider resources.',
   startRefUnresolved: 'Could not resolve provisioned-root start ref: {{ref}}',
   defaultStartRefUnresolved: 'Could not resolve a default provisioned-root start ref.',
   recipeExited: 'Recipe exited with code {{exitCode}}.',
   recipeExitedWithoutCode: 'Recipe exited with code unknown.',
   recipeResultMissing: 'Recipe produced no JSON result.',
   recipeResultNotJsonObject: 'Recipe stdout must be one JSON object.',
-  recipeResultPairingCodeInvalid: 'Recipe result pairingCode is not a valid AICloud pairing code.',
+  recipeResultPairingCodeInvalid: 'Recipe result pairingCode is not a valid imeteo pairing code.',
   recipeResultProjectRootNotAbsolute: 'Recipe result projectRoot must be an absolute runtime path.',
   provisionedRootResultRequired:
     'Provisioned-root recipes must return schemaVersion 2 with checkoutMode "provisioned-root".',
@@ -31,7 +31,7 @@ export const EPHEMERAL_VM_FAILURE_COPY = {
   resumeExited: 'Resume exited with code {{exitCode}}.',
   resumeExitedWithoutCode: 'Resume exited with code unknown.',
   recipeTimedOut:
-    'The recipe {{mode}} step did not finish within {{timeout}}, so AICloud stopped it. Check the recipe output, or raise timeoutSeconds in orca.yaml if it needs longer.',
+    'The recipe {{mode}} step did not finish within {{timeout}}, so imeteo stopped it. Check the recipe output, or raise timeoutSeconds in orca.yaml if it needs longer.',
   destroyExited: 'Destroy exited with code {{exitCode}}.',
   destroyExitedWithoutCode: 'Destroy exited with code unknown.',
   destroyFailed: 'Destroy failed.',

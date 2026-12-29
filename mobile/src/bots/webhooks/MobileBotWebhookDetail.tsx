@@ -140,7 +140,7 @@ export function MobileBotWebhookDetail(props: DetailProps) {
         <SettingsNote>
           {t(
             'bots.webhooks.orphanedNote',
-            '{{bot}}’s AICloud no longer lists this automation, so calls aren’t run.',
+            '{{bot}}’s imeteo no longer lists this automation, so calls aren’t run.',
             { bot: props.botName }
           )}
         </SettingsNote>

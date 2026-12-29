@@ -104,7 +104,7 @@ async function requestWorkerStop(
 function helperTitle(name: string | undefined): string {
   return translate(
     'components.native-chat.workers.stopHelperUnconfirmed',
-    'AICloud couldn’t confirm a helper of {{agent}} stopped.',
+    'imeteo couldn’t confirm a helper of {{agent}} stopped.',
     { agent: name || translate('auto.lib.activateAiVaultStructuredSession.theAgent', 'the agent') }
   )
 }
@@ -113,7 +113,7 @@ function notStopped(
   reason: string | null,
   title = translate(
     'components.native-chat.workers.stopUnconfirmed',
-    'AICloud couldn’t confirm the worker stopped.'
+    'imeteo couldn’t confirm the worker stopped.'
   )
 ): void {
   toast.error(title, reason ? { description: reason } : undefined)

@@ -84,13 +84,13 @@ export function useMacTccAttributionSeveredNotice(): void {
       toast.warning(
         translate(
           'auto.hooks.useMacTccAttributionSeveredNotice.title',
-          'macOS permissions may not reach AICloud terminals'
+          'macOS permissions may not reach imeteo terminals'
         ),
         {
           id: SEVERED_TCC_NOTICE_ID,
           description: translate(
             'auto.hooks.useMacTccAttributionSeveredNotice.description',
-            'Running AICloud terminals are hosted by a daemon started by a previous AICloud installation. macOS may not apply AICloud’s Accessibility, Automation, or protected-file permissions to them. Restart the daemon from Manage Sessions to restore access. This will close all running AICloud terminals.'
+            'Running imeteo terminals are hosted by a daemon started by a previous imeteo installation. macOS may not apply imeteo’s Accessibility, Automation, or protected-file permissions to them. Restart the daemon from Manage Sessions to restore access. This will close all running imeteo terminals.'
           ),
           duration: Infinity,
           action: {
@@ -136,7 +136,7 @@ export function useMacTccAttributionSeveredNotice(): void {
           id: FOLDER_ACCESS_MISMATCH_NOTICE_ID,
           description: translate(
             'auto.hooks.useMacTccAttributionSeveredNotice.folderAccessDescription',
-            'macOS is blocking AICloud’s terminal service from this folder, so commands run there may fail until it’s fixed.'
+            'macOS is blocking imeteo’s terminal service from this folder, so commands run there may fail until it’s fixed.'
           ),
           duration: Infinity,
           action: {

@@ -253,7 +253,7 @@ export type PluginDeclarativeProps<T extends PluginDeclarativeComponentName> = z
 >
 export type PluginDeclarativeTone = (typeof PLUGIN_DECLARATIVE_TONES)[number]
 
-/** A component this AICloud does not know (a newer catalog, or a typo): drawn as a neutral placeholder. */
+/** A component this imeteo does not know (a newer catalog, or a typo): drawn as a neutral placeholder. */
 export type PluginDeclarativeUnsupportedNode = {
   type: 'Unsupported'
   key?: string

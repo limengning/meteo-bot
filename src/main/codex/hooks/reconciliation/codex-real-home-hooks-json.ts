@@ -36,7 +36,7 @@ function getRealHomeHookStateDir(userDataPath: string): string {
 
 export class HooksJsonChangedError extends Error {
   constructor() {
-    super('Codex hooks.json changed since AICloud read it')
+    super('Codex hooks.json changed since imeteo read it')
     this.name = 'HooksJsonChangedError'
   }
 }
@@ -50,7 +50,7 @@ export function readRealHomeHooksFileProblem(): { detail: string; unparsable: bo
   return isAddableHooksFile(config)
     ? null
     : {
-        detail: `AICloud cannot add its hook to ${hooksJsonPath}, so AICloud shows no status for ~/.codex`,
+        detail: `imeteo cannot add its hook to ${hooksJsonPath}, so imeteo shows no status for ~/.codex`,
         unparsable: unparsable === true
       }
 }

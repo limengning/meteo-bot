@@ -73,7 +73,7 @@ export async function readLinuxFallbackCredential(
     })
     if (appFlag === 'unreadable') {
       throw new Error(
-        'AICloud cannot tell which Antigravity login agy uses; refresh before retrying.'
+        'imeteo cannot tell which Antigravity login agy uses; refresh before retrying.'
       )
     }
     if (appFlag === 'present') {
@@ -243,7 +243,7 @@ export async function resolveHostWriteSlotAccess(
       })
       if (appFlag === 'unreadable') {
         throw new Error(
-          'AICloud cannot tell which Antigravity login agy uses; refresh before retrying.'
+          'imeteo cannot tell which Antigravity login agy uses; refresh before retrying.'
         )
       }
       if (appFlag === 'present') {

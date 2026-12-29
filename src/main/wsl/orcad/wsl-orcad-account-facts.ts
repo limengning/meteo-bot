@@ -111,7 +111,7 @@ export function noteWslOtherAccountServer(distro: string, other: WslLinuxAccount
   if (!warnedPeers.has(key)) {
     warnedPeers.add(key)
     console.warn(
-      `[wsl-hosts] ${distro} also runs AICloud’s server for the Linux user ${accountName(other)}; this host keeps its own account’s server and port.`
+      `[wsl-hosts] ${distro} also runs imeteo’s server for the Linux user ${accountName(other)}; this host keeps its own account’s server and port.`
     )
   }
 }
@@ -152,7 +152,7 @@ export class WslHostAccountChangedError extends OrcadHostUnsupportedError {
   ) {
     // Neutral: a reset identity looks the same; only Connect's search can tell the user changed.
     super(
-      `The AICloud server for ${distro}’s default Linux user (${accountName(account)}) isn’t the one ` +
+      `The imeteo server for ${distro}’s default Linux user (${accountName(account)}) isn’t the one ` +
         'this desktop paired with. Click Connect to look for it under the distro’s other Linux ' +
         'users, or remove the WSL host and add it again to use this one.'
     )
@@ -165,8 +165,8 @@ export class WslHostPairedAccountMissingError extends OrcadHostUnsupportedError 
   readonly code = 'wsl_host_paired_account_missing'
   constructor(distro: string) {
     super(
-      `No Linux user in ${distro} runs the AICloud server this desktop paired with (it was ` +
-        'reinstalled, its identity was reset, or AICloud couldn’t look as root). Remove the WSL host ' +
+      `No Linux user in ${distro} runs the imeteo server this desktop paired with (it was ` +
+        'reinstalled, its identity was reset, or imeteo couldn’t look as root). Remove the WSL host ' +
         'and add it again.'
     )
     this.name = 'WslHostPairedAccountMissingError'

@@ -224,10 +224,10 @@ export async function foreignNamespaceRefusal(
   }
   const restarted = 'Its PID namespace ended on this boot (the WSL distro restarted).'
   return (await isAppManagedWslDataRoot(dataRoot))
-    ? `${restarted} AICloud reclaims it when the AICloud app next connects to this distro as a WSL host. ` +
+    ? `${restarted} imeteo reclaims it when the imeteo app next connects to this distro as a WSL host. ` +
         'A hand-started `orca serve` or an SSH connection into this distro does not; for those, ' +
-        'connect once from the AICloud app, or delete the lock once you are sure nothing runs AICloud ' +
+        'connect once from the imeteo app, or delete the lock once you are sure nothing runs imeteo ' +
         'for this profile.'
-    : `${restarted} The AICloud app uses only ~/.orca in this distro, so connecting from it does not ` +
-        'clear this lock. Delete the lock once you are sure nothing runs AICloud for this profile.'
+    : `${restarted} The imeteo app uses only ~/.orca in this distro, so connecting from it does not ` +
+        'clear this lock. Delete the lock once you are sure nothing runs imeteo for this profile.'
 }

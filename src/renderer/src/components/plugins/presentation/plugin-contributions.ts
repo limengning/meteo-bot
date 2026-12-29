@@ -178,7 +178,7 @@ function languageDetail(
     return {
       detail: t(
         'auto.components.settings.pluginContributions.languageIncomplete',
-        '{{value0}}% translated, too incomplete to use as AICloud’s language',
+        '{{value0}}% translated, too incomplete to use as imeteo’s language',
         { value0: coverage }
       ),
       tone: 'warning'

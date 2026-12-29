@@ -23,9 +23,9 @@ export function botLinkUpdateNeededLine(
   intlLocale: string
 ): string {
   if (hostNames.length === 0) {
-    return t('bots.link.updateNeededUnnamed', 'Update AICloud on your computer to open this link.')
+    return t('bots.link.updateNeededUnnamed', 'Update imeteo on your computer to open this link.')
   }
-  return t('bots.link.updateNeeded', 'Update AICloud on {{names}} to open this link.', {
+  return t('bots.link.updateNeeded', 'Update imeteo on {{names}} to open this link.', {
     names: joinHostNames(t, hostNames, intlLocale)
   })
 }
@@ -38,19 +38,19 @@ export function botLinkUnreachableLine(
   if (hostNames.length === 0) {
     return t(
       'bots.link.unreachableUnnamed',
-      'Couldn’t reach your computer. Make sure AICloud is running there, then try again.'
+      'Couldn’t reach your computer. Make sure imeteo is running there, then try again.'
     )
   }
   if (hostNames.length === 1) {
     return t(
       'bots.link.unreachableSingle',
-      'Couldn’t reach {{name}}. Make sure AICloud is running there, then try again.',
+      'Couldn’t reach {{name}}. Make sure imeteo is running there, then try again.',
       { name: hostNames[0] }
     )
   }
   return t(
     'bots.link.unreachable',
-    'Couldn’t reach {{names}}. Make sure AICloud is running on one, then try again.',
+    'Couldn’t reach {{names}}. Make sure imeteo is running on one, then try again.',
     {
       names: joinHostNames(
         t,
@@ -70,12 +70,12 @@ export function botLinkAmbiguousLine(
   if (hostNames.length === 0) {
     return t(
       'bots.link.ambiguousUnnamed',
-      'This bot is on more than one computer. Open the chat in AICloud on the one you want.'
+      'This bot is on more than one computer. Open the chat in imeteo on the one you want.'
     )
   }
   return t(
     'bots.link.ambiguous',
-    'This bot is on {{names}}. Open the chat in AICloud on the one you want.',
+    'This bot is on {{names}}. Open the chat in imeteo on the one you want.',
     { names: joinHostNames(t, hostNames, intlLocale) }
   )
 }
@@ -88,7 +88,7 @@ export function botLinkMissingLine(t: Translate): string {
 export function botItemLinkNotOwnerLine(t: Translate): string {
   return t(
     'bots.link.itemNotOwner',
-    'This work is tracked in its owner’s AICloud. Only the agent’s owner can open it.'
+    'This work is tracked in its owner’s imeteo. Only the agent’s owner can open it.'
   )
 }
 

@@ -61,11 +61,11 @@ export function troubleshootCommonIssues(
       steps: [
         t(
           'diagnostics.troubleshootCommonIssues.macosFirewall',
-          'macOS: System Settings → Network → Firewall — allow AICloud.'
+          'macOS: System Settings → Network → Firewall — allow imeteo.'
         ),
         t(
           'diagnostics.troubleshootCommonIssues.windowsFirewall',
-          'Windows: Defender Firewall → Allow app — enable AICloud for Private networks.'
+          'Windows: Defender Firewall → Allow app — enable imeteo for Private networks.'
         ),
         t('diagnostics.troubleshootCommonIssues.linuxFirewall', 'Linux: sudo ufw allow {{port}}', {
           port
@@ -80,16 +80,16 @@ export function troubleshootCommonIssues(
       id: 'desktop',
       title: t(
         'diagnostics.troubleshootCommonIssues.desktopIssue',
-        'AICloud isn’t running on the computer'
+        'imeteo isn’t running on the computer'
       ),
       steps: [
         t(
           'diagnostics.troubleshootCommonIssues.openDesktop',
-          'AICloud must be open on your desktop to accept connections.'
+          'imeteo must be open on your desktop to accept connections.'
         ),
         t(
           'diagnostics.troubleshootCommonIssues.restartDesktop',
-          'Try restarting AICloud — the companion server starts on launch.'
+          'Try restarting imeteo — the companion server starts on launch.'
         ),
         t(
           'diagnostics.troubleshootCommonIssues.pairAfterUpdate',
@@ -160,7 +160,7 @@ export function troubleshootCommonIssues(
       steps: [
         t(
           'diagnostics.troubleshootCommonIssues.allowNotifications',
-          'Check that system settings allow AICloud notifications and that Focus or Do Not Disturb is off.'
+          'Check that system settings allow imeteo notifications and that Focus or Do Not Disturb is off.'
         ),
         t(
           'diagnostics.troubleshootCommonIssues.notificationNetwork',

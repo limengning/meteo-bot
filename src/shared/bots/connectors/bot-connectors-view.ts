@@ -199,7 +199,7 @@ function serviceLines(service: BotConnectorService, botName: string): string[] {
     service.source !== 'github' && service.source !== 'linear'
       ? null
       : service.wakes
-        ? `  Connected: AICloud wakes ${botName} on @mentions and watched events here.`
+        ? `  Connected: imeteo wakes ${botName} on @mentions and watched events here.`
         : `  Not connected for wakes: \`orca bot connectors --offer ${service.source}\` to be @mentioned or to watch.`
   return [
     `${name}: \`${service.tool}\`, ${as}. ${state}`,

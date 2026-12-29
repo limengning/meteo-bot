@@ -92,7 +92,7 @@ async function readRequiredSharedProviderSession(
   if (!sessionId || !SESSION_ID_RE.test(sessionId)) {
     throw new RuntimeClientError(
       'session_tool_caller_missing',
-      'AICloud could not identify which shared chat session ran this command (missing session id), so it ran nothing.'
+      'imeteo could not identify which shared chat session ran this command (missing session id), so it ran nothing.'
     )
   }
   const path = join(home, place.dir, `${sessionId}.json`)
@@ -104,19 +104,19 @@ async function readRequiredSharedProviderSession(
     if (code === 'EPERM' || code === 'EACCES') {
       throw new RuntimeClientError(
         'session_tool_caller_unreadable',
-        `AICloud could not read this session's caller identity file (${code}, likely blocked by the agent sandbox), so it ran nothing. Re-run with BypassSandbox: true or outside the sandbox.`
+        `imeteo could not read this session's caller identity file (${code}, likely blocked by the agent sandbox), so it ran nothing. Re-run with BypassSandbox: true or outside the sandbox.`
       )
     }
     throw new RuntimeClientError(
       'session_tool_caller_missing',
-      'This command ran inside a shared AICloud chat without a readable session identity file (the chat may have ended), so it ran nothing. Start a new chat and try again.'
+      'This command ran inside a shared imeteo chat without a readable session identity file (the chat may have ended), so it ran nothing. Start a new chat and try again.'
     )
   }
   const published = safeJson(raw)
   if (!isRecord(published)) {
     throw new RuntimeClientError(
       'session_tool_caller_missing',
-      "This command's AICloud session identity file was unreadable, so it ran nothing. Start a new chat and try again."
+      "This command's imeteo session identity file was unreadable, so it ran nothing. Start a new chat and try again."
     )
   }
   const fileToken = readNonEmptyString(published[ORCA_AGENT_SESSION_TOOL_TOKEN_ENV])
@@ -124,8 +124,8 @@ async function readRequiredSharedProviderSession(
     throw new RuntimeClientError(
       'session_tool_caller_missing',
       published[SHARED_TOOL_PROCESS_BOT_FIELD] === '1'
-        ? "This bot's tool ran without its AICloud identity (its chat closed, or AICloud's plugin stopped serving it), so it ran nothing. Start a new chat with the bot."
-        : "This command's shared chat session has ended in AICloud, so it ran nothing. Start a new chat and try again."
+        ? "This bot's tool ran without its imeteo identity (its chat closed, or imeteo's plugin stopped serving it), so it ran nothing. Start a new chat with the bot."
+        : "This command's shared chat session has ended in imeteo, so it ran nothing. Start a new chat and try again."
     )
   }
   return { token: fileToken, record: published }
@@ -224,7 +224,7 @@ export async function adoptSessionToolCaller(
     if (entries.some((entry) => entry.record[SHARED_TOOL_PROCESS_BOT_FIELD] === '1')) {
       throw new RuntimeClientError(
         'session_tool_caller_missing',
-        "This bot's tool ran without its AICloud identity (its chat closed, or AICloud's plugin stopped serving it), so it ran nothing. Start a new chat with the bot."
+        "This bot's tool ran without its imeteo identity (its chat closed, or imeteo's plugin stopped serving it), so it ran nothing. Start a new chat with the bot."
       )
     }
     return
@@ -245,14 +245,14 @@ export async function adoptSessionToolCaller(
   const answer = await trade(token).catch((error: unknown) => {
     throw new RuntimeClientError(
       'session_tool_caller_unavailable',
-      `AICloud could not confirm which chat ran this command, so it ran nothing: ${errorMessage(error)}`
+      `imeteo could not confirm which chat ran this command, so it ran nothing: ${errorMessage(error)}`
     )
   })
   const caller = isRecord(answer) && isRecord(answer.env) ? answer.env : null
   if (!caller) {
     throw new RuntimeClientError(
       'session_tool_caller_ended',
-      "This command's chat process has ended in AICloud (the chat closed or restarted, or AICloud did), so it ran nothing. Run it again from the chat."
+      "This command's chat process has ended in imeteo (the chat closed or restarted, or imeteo did), so it ran nothing. Run it again from the chat."
     )
   }
   for (const key of CALLER_IDENTITY_ENV) {

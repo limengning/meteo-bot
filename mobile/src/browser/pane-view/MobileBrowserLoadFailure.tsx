@@ -252,13 +252,13 @@ function certificateFailureDescription(t: Translate, code: number, host: string)
   if (reason === 'authority-invalid') {
     return t(
       'browser.loadFailure.certificateAuthorityInvalid',
-      "AICloud doesn't trust the authority that issued the certificate for {{value0}}.",
+      "imeteo doesn't trust the authority that issued the certificate for {{value0}}.",
       { value0: host }
     )
   }
   return t(
     'browser.loadFailure.certificateVerificationFailed',
-    "AICloud couldn't verify the certificate for {{value0}}.",
+    "imeteo couldn't verify the certificate for {{value0}}.",
     { value0: host }
   )
 }
@@ -283,7 +283,7 @@ function certificateProceedFailureText(
   if (kind === 'request-failed') {
     return t(
       'browser.loadFailure.certificateProceedFailed',
-      'AICloud could not approve this certificate request. Retry the page and try again.'
+      'imeteo could not approve this certificate request. Retry the page and try again.'
     )
   }
   return t(

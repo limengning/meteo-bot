@@ -139,7 +139,7 @@ export function PluginDetailInfo({
               label={t('auto.components.settings.PluginDetailPage.requires', 'Requires')}
               value={t(
                 'auto.components.settings.PluginDetailPage.requiresValue',
-                'AICloud {{value0}} or later',
+                'imeteo {{value0}} or later',
                 { value0: entry.minimumOrca }
               )}
             />

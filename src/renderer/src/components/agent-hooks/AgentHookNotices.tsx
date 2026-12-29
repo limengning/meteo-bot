@@ -226,13 +226,13 @@ function failureBody(failed: FailedAgentHook[], vars: { agent: string }, t: Tran
   let fileSentence: string
   switch (cause) {
     case 'save':
-      return t('agentHooks.failedSave', 'AICloud couldn’t save your settings.')
+      return t('agentHooks.failedSave', 'imeteo couldn’t save your settings.')
     case 'disk_full':
       return t('agentHooks.failedDiskFull', 'Your disk is full.')
     case 'not_found':
       return t(
         'agentHooks.failedNotFound',
-        'AICloud couldn’t find {{agent}} on this computer.',
+        'imeteo couldn’t find {{agent}} on this computer.',
         vars
       )
     case 'version':
@@ -256,19 +256,19 @@ function failureBody(failed: FailedAgentHook[], vars: { agent: string }, t: Tran
       fileSentence = many
         ? t(
             'agentHooks.failedPermissionMany',
-            'AICloud doesn’t have permission to change their <file>settings files</file>.'
+            'imeteo doesn’t have permission to change their <file>settings files</file>.'
           )
         : t(
             'agentHooks.failedPermission',
-            'AICloud doesn’t have permission to change the <file>{{agent}} settings file</file>.'
+            'imeteo doesn’t have permission to change the <file>{{agent}} settings file</file>.'
           )
       break
     case 'read':
       fileSentence = many
-        ? t('agentHooks.failedReadMany', 'AICloud couldn’t read their <file>settings files</file>.')
+        ? t('agentHooks.failedReadMany', 'imeteo couldn’t read their <file>settings files</file>.')
         : t(
             'agentHooks.failedRead',
-            'AICloud couldn’t read the <file>{{agent}} settings file</file>.'
+            'imeteo couldn’t read the <file>{{agent}} settings file</file>.'
           )
       break
   }

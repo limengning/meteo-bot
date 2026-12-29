@@ -65,7 +65,7 @@ export function DiscordAccountSettings(p: {
       title: t('bots.discord.account.disconnectTitle', 'Disconnect {{server}}?', { server }),
       description: t(
         'bots.discord.account.disconnectNote',
-        'Disconnects {{server}} from your AICloud account. Make sure no other computer on your account still uses it. AICloud stays in Discord if another AICloud account still uses it.',
+        'Disconnects {{server}} from your imeteo account. Make sure no other computer on your account still uses it. imeteo stays in Discord if another imeteo account still uses it.',
         { server }
       ),
       confirmLabel: t('bots.discord.account.disconnect', 'Disconnect'),
@@ -184,7 +184,7 @@ export function DiscordAccountSettings(p: {
           {isPairedWebClientWindow()
             ? t(
                 'bots.discord.account.linkFromApp',
-                'Link Discord from AICloud on a computer paired to {{host}}.',
+                'Link Discord from imeteo on a computer paired to {{host}}.',
                 { host: hostName ?? '' }
               )
             : t(

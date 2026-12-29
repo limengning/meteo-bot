@@ -224,7 +224,7 @@ export function useMobileTasksProjectLoadingActions(model: TaskPaginationActions
           throw new Error(
             translate(
               'tasks.githubProjectPickers.unsupportedLayout',
-              "AICloud doesn't support this GitHub Project layout yet."
+              "imeteo doesn't support this GitHub Project layout yet."
             )
           )
         }

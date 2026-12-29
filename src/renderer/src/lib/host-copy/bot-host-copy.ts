@@ -33,7 +33,7 @@ export function hostSetupErrorMessage(
       return hostName
         ? translate(
             'bots.host.errors.signedOut',
-            'Sign {{host}} in to AICloud to connect {{service}}.',
+            'Sign {{host}} in to imeteo to connect {{service}}.',
             {
               host: hostName,
               service
@@ -44,29 +44,29 @@ export function hostSetupErrorMessage(
       return hostName
         ? translate(
             'bots.host.errors.accountChanged',
-            '{{host}}’s AICloud sign-in changed. Start again.',
+            '{{host}}’s imeteo sign-in changed. Start again.',
             {
               host: hostName
             }
           )
         : translate(
             'bots.host.errors.accountChangedHere',
-            'This computer’s AICloud sign-in changed. Start again.'
+            'This computer’s imeteo sign-in changed. Start again.'
           )
     case CONNECT_NOT_ROUTED:
       return translate(
         'bots.host.errors.notRouted',
-        '{{service}}’s page has to open in AICloud’s browser for {{host}}. Reconnect {{host}}, then start again.',
+        '{{service}}’s page has to open in imeteo’s browser for {{host}}. Reconnect {{host}}, then start again.',
         { service, host: hostName ?? '' }
       )
     case CONNECT_NO_BOT:
       return botHostNeedsBotMessage(hostName ?? '')
     case CONNECT_UPDATE_HOST:
       return hostName
-        ? translate('bots.toolApp.updateHostShort', 'Update AICloud on {{host}}', {
+        ? translate('bots.toolApp.updateHostShort', 'Update imeteo on {{host}}', {
             host: hostName
           })
-        : translate('bots.toolApp.updateServerShort', 'Update AICloud on the server')
+        : translate('bots.toolApp.updateServerShort', 'Update imeteo on the server')
     default:
       return null
   }

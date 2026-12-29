@@ -31,11 +31,11 @@ export function remoteHelpers(
 ): Pick<WorkerStopReceipt, 'helpers' | 'helperWarning' | 'helperStopError'> {
   if (!status.capabilities?.includes(ORCHESTRATION_WORKER_STOP_HELPERS_RUNTIME_CAPABILITY)) {
     return {
-      helperWarning: `${serverName} runs an older AICloud that leaves helpers this worker started there running; update it to stop them with the worker.`
+      helperWarning: `${serverName} runs an older imeteo that leaves helpers this worker started there running; update it to stop them with the worker.`
     }
   }
   if (remote.helpers !== undefined && !Array.isArray(remote.helpers)) {
-    return { helperStopError: `${serverName} returned a helper list this AICloud cannot read.` }
+    return { helperStopError: `${serverName} returned a helper list this imeteo cannot read.` }
   }
   const items = remote.helpers ?? []
   return items.length ? { helpers: items.map(readRemoteHelper) } : {}
@@ -51,7 +51,7 @@ function readRemoteHelper(item: unknown): HelperStopOutcome {
       dispatchId: 'unknown',
       creatorDispatchId: 'unknown',
       outcome: 'unconfirmed',
-      lastError: 'The host reported a helper this AICloud cannot read.'
+      lastError: 'The host reported a helper this imeteo cannot read.'
     }
   }
   const outcome = HelperStopOutcome.shape.outcome.safeParse(helper.data.outcome)

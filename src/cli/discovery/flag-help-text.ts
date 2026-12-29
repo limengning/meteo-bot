@@ -1,8 +1,8 @@
 export const FLAG_HELP_TEXT: Record<string, string> = {
-  org: '--org <id|name>        Organization to use when your AICloud account has more than one',
-  switch: '--switch               Replace the AICloud account this host is already signed in to',
+  org: '--org <id|name>        Organization to use when your imeteo account has more than one',
+  switch: '--switch               Replace the imeteo account this host is already signed in to',
   'external-worktree-visibility':
-    '--external-worktree-visibility show|hide|inherit  Override or inherit non-AICloud worktree visibility',
+    '--external-worktree-visibility show|hide|inherit  Override or inherit non-imeteo worktree visibility',
   upstream: "--upstream none       Clear this repo's GitHub project link",
   'browser-profile':
     '--browser-profile <id>|inherit  Browser profile for new tabs in this repo, or inherit the Browser setting',
@@ -10,20 +10,20 @@ export const FLAG_HELP_TEXT: Record<string, string> = {
   'agent-wait': "--agent-wait           Add each agent row's terminal wait verdict to JSON output",
   'base-branch': '--base-branch <ref>    Base branch/ref to create the worktree from',
   command: '--command <text>       Command to run in the terminal on startup',
-  comment: '--comment <text>       Comment stored in AICloud metadata',
+  comment: '--comment <text>       Comment stored in imeteo metadata',
   cursor: '--cursor <n>           Line cursor from a previous read (returns only new output)',
   action: '--action <name>       Secondary accessibility action name',
-  activate: '--activate             Reveal the new worktree in the AICloud app',
+  activate: '--activate             Reveal the new worktree in the imeteo app',
   app: '--app <app>            App name, bundle ID, or pid:N',
   'allow-system-shortcut':
     '--allow-system-shortcut Send a quit, log out or lock shortcut that is refused by default',
   direction:
     '--direction <dir>      Direction: up|down|left|right for scroll, horizontal|vertical for split',
-  'display-name': '--display-name <name>  Override the AICloud display name',
+  'display-name': '--display-name <name>  Override the imeteo display name',
   environment:
-    "--environment <selector> Run against a saved paired AICloud server (id or name), a WSL host it relays (the `relayed-wsl:` selector `orca host list --include-wsl` prints), or `local` for this machine's own AICloud over ORCA_ENVIRONMENT/ORCA_PAIRING_CODE; terminal handles belong to the server that issued them",
+    "--environment <selector> Run against a saved paired imeteo server (id or name), a WSL host it relays (the `relayed-wsl:` selector `orca host list --include-wsl` prints), or `local` for this machine's own imeteo over ORCA_ENVIRONMENT/ORCA_PAIRING_CODE; terminal handles belong to the server that issued them",
   'pairing-code':
-    '--pairing-code <code>  Run against a remote AICloud server using an orca://pair?... code',
+    '--pairing-code <code>  Run against a remote imeteo server using an orca://pair?... code',
   'element-index': '--element-index <n>   Element index from get-app-state',
   title: '--title <text>         Custom title for the terminal tab (omit to reset)',
   enter: '--enter                Append Enter after sending text',
@@ -33,7 +33,7 @@ export const FLAG_HELP_TEXT: Record<string, string> = {
     '--retry-request <id>  Reissue an earlier request by its ID; replays its result instead of repeating it',
   'retry-launch':
     '--retry-launch <operationId> Re-issue a lost agent launch with the operation ID from its error',
-  focus: '--focus                Reveal the created terminal session in AICloud',
+  focus: '--focus                Reveal the created terminal session in imeteo',
   headless:
     '--headless             On a server or SSH host, open the tab in its own headless browser',
   'from-element-index': '--from-element-index <n> Source element index from get-app-state',

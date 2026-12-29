@@ -92,7 +92,7 @@ export function SkillSharedLinkRow({
         toast.error(
           t(
             'auto.components.skills.SkillSharedLinkRow.deleteFailed',
-            'AICloud could not delete this from the Cloud.'
+            'imeteo could not delete this from the Cloud.'
           )
         )
         return

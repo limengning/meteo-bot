@@ -240,10 +240,7 @@ export function installedPluginControls(
         ) : plugin.bundled ? (
           <DropdownMenuItem disabled>
             <Trash2 />
-            {t(
-              'auto.components.settings.PluginManagerRows.bundledWithOrca',
-              'Bundled with AICloud'
-            )}
+            {t('auto.components.settings.PluginManagerRows.bundledWithOrca', 'Bundled with imeteo')}
           </DropdownMenuItem>
         ) : null}
       </MoreButton>

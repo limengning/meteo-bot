@@ -76,7 +76,7 @@ function asksOnlyForFolder(options: Parameters<CanUseTool>[2]): boolean {
 function denySafeResult(toolUseId: string | undefined): PermissionResult {
   return {
     behavior: 'deny',
-    message: 'AICloud could not decode this permission request.',
+    message: 'imeteo could not decode this permission request.',
     ...(toolUseId ? { toolUseID: toolUseId } : {})
   }
 }

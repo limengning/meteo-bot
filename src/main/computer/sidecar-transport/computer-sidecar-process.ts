@@ -51,7 +51,7 @@ const IDLE_SHUTDOWN_MS = 2 * 60_000
 function ignoreStaleChildError(): void {}
 
 export function computerSidecarMissingMessage(entryPath: string): string {
-  return `Computer use isn't available on this host: its AICloud install has no computer-use sidecar (${entryPath}). On an AICloud server installed before computer use shipped with it, update or reprovision the server.`
+  return `Computer use isn't available on this host: its imeteo install has no computer-use sidecar (${entryPath}). On an imeteo server installed before computer use shipped with it, update or reprovision the server.`
 }
 
 export class ComputerSidecarProcess {

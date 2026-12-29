@@ -19,7 +19,7 @@ import { storedSenderName } from '../../../../../../shared/orchestration/mailbox
 
 const SEND_MESSAGE_TYPE_ERROR = [
   `Invalid --type. Expected one of: ${MESSAGE_TYPES.join(', ')}.`,
-  'To answer a worker question, use the same AICloud CLI executable with orchestration reply --id <msg_id> --body <text>.'
+  'To answer a worker question, use the same imeteo CLI executable with orchestration reply --id <msg_id> --body <text>.'
 ].join(' ')
 
 export const SendParams = lazyZodSchema(() =>

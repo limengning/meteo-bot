@@ -361,11 +361,11 @@ export function GeneralRemoteServerUpdates({
     <SearchableSetting
       title={t(
         'auto.components.settings.GeneralRemoteServerUpdates.fdd271abf0',
-        'Remote AICloud servers'
+        'Remote imeteo servers'
       )}
       description={t(
         'auto.components.settings.GeneralRemoteServerUpdates.description',
-        'Check and update paired AICloud servers from this client.'
+        'Check and update paired imeteo servers from this client.'
       )}
       keywords={getRemoteServerUpdatesSearchEntry().keywords}
       forceVisible={forceVisible}

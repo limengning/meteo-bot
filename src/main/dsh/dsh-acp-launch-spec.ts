@@ -94,7 +94,7 @@ export function apply(ctx) {
     const names = ['read-only', 'workspace-write', 'danger-full-access']
     const sandbox = (session) => ctx.sandboxPolicy.resolve({ session }).mode
     const refuseSwitch = (session, name) => {
-      if (name !== sandbox(session)) throw new Error('AICloud sets the permission of this chat. Change it in AICloud.')
+      if (name !== sandbox(session)) throw new Error('imeteo sets the permission of this chat. Change it in imeteo.')
     }
     ctx.provide('permissionPresets', {
       names,

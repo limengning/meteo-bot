@@ -23,7 +23,7 @@ export function accountSettingsItem(
       }
     : {
         id: 'account',
-        label: t('account.signIn.title', 'Sign in to AICloud'),
+        label: t('account.signIn.title', 'Sign in to imeteo'),
         icon: UserRound,
         onPress: () => push('/sign-in')
       }

@@ -191,12 +191,12 @@ export async function commitServeSupervisorPark(
   const blockers = await listBlockers().catch(() => null)
   if (blockers === null || blockers.length > 0) {
     await releaseServeSupervisorPark()
-    throw new Error('An AICloud server started again before the install began.')
+    throw new Error('An imeteo server started again before the install began.')
   }
   if (now() + COMMIT_DEADLINE_MARGIN_MS >= activePark.record.parkDeadlineAt) {
     // Expired holds may have restarted servers that block ShipIt; abort installation.
     await releaseServeSupervisorPark()
-    throw new Error('Paused AICloud serve services resumed before the install began.')
+    throw new Error('Paused imeteo serve services resumed before the install began.')
   }
   const record: ServeParkRecord = {
     ...activePark.record,
@@ -276,10 +276,10 @@ export function serveInstallRefusalMessage(
 ): string {
   const pids = result.pids.slice(0, 10).join(', ')
   if (result.reason === 'unresponsive') {
-    return `Background orca serve services (process IDs: ${pids}) did not pause for the update in time. AICloud remains open; retry the update, or stop those services first.`
+    return `Background orca serve services (process IDs: ${pids}) did not pause for the update in time. imeteo remains open; retry the update, or stop those services first.`
   }
   if (result.reason === 'busy') {
-    return 'Another AICloud window is already installing this update. AICloud remains open; retry in a minute.'
+    return 'Another imeteo window is already installing this update. imeteo remains open; retry in a minute.'
   }
-  return `Close the other AICloud instances (process IDs: ${pids}) before installing this update. Background orca serve instances also need to stop. AICloud remains open; retry the update after closing them.`
+  return `Close the other imeteo instances (process IDs: ${pids}) before installing this update. Background orca serve instances also need to stop. imeteo remains open; retry the update after closing them.`
 }

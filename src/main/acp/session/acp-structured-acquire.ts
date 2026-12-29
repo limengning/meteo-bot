@@ -200,7 +200,7 @@ export async function acquireAcpStructuredSession(input: {
       onFailed: (reason) =>
         input.forceClose(
           sessionId,
-          `AICloud stopped ${agentName} after its chat journal refused a write (${reason})`
+          `imeteo stopped ${agentName} after its chat journal refused a write (${reason})`
         )
     })
     slot.open({

@@ -42,7 +42,7 @@ export function requestPluginViewFromRenderer(
     const timer = setTimeout(
       () =>
         finish({
-          error: new Error('AICloud did not answer in time; is its window still loading?')
+          error: new Error('imeteo did not answer in time; is its window still loading?')
         }),
       timeoutMs
     )

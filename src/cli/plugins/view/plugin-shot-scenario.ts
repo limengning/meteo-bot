@@ -48,7 +48,7 @@ function requireLocal(ctx: HandlerContext): void {
   if (process.env.ORCA_CLI_CWD || ctx.client.isRemote) {
     throw refuse(
       'invalid_environment',
-      "shot --scenario runs the plugin's code on this machine and shows it in the AICloud on this machine, so it does not reach another host. Run it where AICloud and the plugin folder are, without --environment."
+      "shot --scenario runs the plugin's code on this machine and shows it in the imeteo on this machine, so it does not reach another host. Run it where imeteo and the plugin folder are, without --environment."
     )
   }
 }
@@ -97,7 +97,7 @@ async function resolveFolder(
   const plugins = await callPlugins<PluginHostListEntry[]>(ctx, 'plugins.list')
   const entry = plugins.find((plugin) => plugin.pluginKey === target)
   if (!entry) {
-    throw refuse('plugin_not_found', `AICloud has no plugin ${target}.`, [
+    throw refuse('plugin_not_found', `imeteo has no plugin ${target}.`, [
       'Pass the plugin folder instead: `orca plugin shot <dir> --scenario <name>`.'
     ])
   }
@@ -113,7 +113,7 @@ async function resolveFolder(
   if (!enclosing || !manifest || folderKey(manifest) !== target) {
     throw refuse(
       'invalid_argument',
-      `Run this inside ${target}'s folder, or pass the folder; AICloud does not share where a development folder is.`,
+      `Run this inside ${target}'s folder, or pass the folder; imeteo does not share where a development folder is.`,
       [`orca plugin shot <dir> --scenario <name>`]
     )
   }
@@ -211,7 +211,7 @@ export async function takePluginScenarioShot(
   if (reply.replay !== true) {
     throw refuse(
       'runtime_unsupported',
-      'This AICloud does not draw shot --scenario previews; update AICloud, then run it again.'
+      'This imeteo does not draw shot --scenario previews; update imeteo, then run it again.'
     )
   }
   const path =

@@ -194,16 +194,16 @@ export function McpServersPane({
       }
       const title =
         mode === 'copy'
-          ? t('settings.mcpServers.found.copied', 'Copied {{name}} to AICloud', {
+          ? t('settings.mcpServers.found.copied', 'Copied {{name}} to imeteo', {
               name: mcpServerTitle(servers[0]?.name ?? '')
             })
           : imported === 1
-            ? t('settings.mcpServers.found.moved', 'Moved {{name}} to AICloud', {
+            ? t('settings.mcpServers.found.moved', 'Moved {{name}} to imeteo', {
                 name: mcpServerTitle(servers[0]?.name ?? '')
               })
-            : t('settings.mcpServers.found.movedMany', 'Moved {{count}} servers to AICloud', {
+            : t('settings.mcpServers.found.movedMany', 'Moved {{count}} servers to imeteo', {
                 count: imported,
-                defaultValue_one: 'Moved {{count}} server to AICloud'
+                defaultValue_one: 'Moved {{count}} server to imeteo'
               })
       await showMcpServerChangeToast(target, title)
     })()
@@ -235,22 +235,22 @@ export function McpServersPane({
     )
     const ok = await confirm({
       title: one
-        ? t('settings.mcpServers.move.title', 'Move {{name}} to AICloud?', {
+        ? t('settings.mcpServers.move.title', 'Move {{name}} to imeteo?', {
             name: mcpServerTitle(one.name)
           })
-        : t('settings.mcpServers.move.allTitle', 'Move {{count}} servers to AICloud?', {
+        : t('settings.mcpServers.move.allTitle', 'Move {{count}} servers to imeteo?', {
             count: servers.length,
-            defaultValue_one: 'Move {{count}} server to AICloud?'
+            defaultValue_one: 'Move {{count}} server to imeteo?'
           }),
       description: one
         ? t(
             'settings.mcpServers.move.line',
-            'Add or reuse this host’s server entry. AICloud tries to remove eligible copies from the settings for {{agents}}. It backs up each file before editing it.',
+            'Add or reuse this host’s server entry. imeteo tries to remove eligible copies from the settings for {{agents}}. It backs up each file before editing it.',
             { agents: agentNames }
           )
         : t(
             'settings.mcpServers.move.allLine',
-            'Move one server at a time, stopping on failure. AICloud adds or reuses each host entry and tries to remove eligible copies from the settings for {{agents}}. It backs up each file before editing it.',
+            'Move one server at a time, stopping on failure. imeteo adds or reuses each host entry and tries to remove eligible copies from the settings for {{agents}}. It backs up each file before editing it.',
             { agents: agentNames }
           ),
       confirmLabel: t('settings.mcpServers.move.confirm', 'Move')
@@ -298,7 +298,7 @@ export function McpServersPane({
               disabled={moving.size > 0}
               onClick={() => void move(movable)}
             >
-              {t('settings.mcpServers.found.moveAll', 'Move all to AICloud')}
+              {t('settings.mcpServers.found.moveAll', 'Move all to imeteo')}
             </Button>
           ) : undefined
         }

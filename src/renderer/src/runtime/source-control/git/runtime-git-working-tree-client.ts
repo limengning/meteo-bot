@@ -61,7 +61,7 @@ export async function resolveRuntimeGitConflict(
       throw new Error(
         translate(
           'auto.runtime.runtimeGitWorkingTreeClient.resolveConflictNeedsNewerHost',
-          'Resolving conflicts needs a newer AICloud on this host. Update AICloud on that host.'
+          'Resolving conflicts needs a newer imeteo on this host. Update imeteo on that host.'
         )
       )
     }
@@ -181,7 +181,7 @@ export async function discardStagedRuntimeGitPaths(
     throw new Error(
       translate(
         'auto.runtime.runtimeGitWorkingTreeClient.discardStagedNeedsNewerHost',
-        'Safe staged discard needs a newer AICloud on this host. Update AICloud, or use Unstage and review the changes before discarding.'
+        'Safe staged discard needs a newer imeteo on this host. Update imeteo, or use Unstage and review the changes before discarding.'
       )
     )
   }

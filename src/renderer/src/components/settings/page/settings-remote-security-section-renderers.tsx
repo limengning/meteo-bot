@@ -19,13 +19,10 @@ export function renderServersSettingsSection(
     <RuntimeServersPageProvider>
       <SettingsSection
         id="servers"
-        title={t('auto.components.settings.Settings.022effa46f', 'Remote AICloud servers')}
+        title={t('auto.components.settings.Settings.022effa46f', 'Remote imeteo servers')}
         description={
           model.isWebClient
-            ? t(
-                'auto.components.settings.Settings.7686cb5c36',
-                'Connect to a saved AICloud server.'
-              )
+            ? t('auto.components.settings.Settings.7686cb5c36', 'Connect to a saved imeteo server.')
             : t(
                 'auto.components.settings.Settings.remoteServersDescription',
                 'Work on another machine from here.'

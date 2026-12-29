@@ -64,7 +64,7 @@ export async function installAntigravityHooksRemote(
     }
     return remoteErrorStatus(
       remoteConfigPath,
-      `${remoteConfigPath} kept changing while AICloud updated it`
+      `${remoteConfigPath} kept changing while imeteo updated it`
     )
   } catch (err) {
     return remoteErrorStatus(remoteConfigPath, errorMessage(err))

@@ -314,7 +314,7 @@ export default function PluginCustomEditorFrame({
               )
             : t(
                 'auto.components.editor.PluginCustomEditorFrame.editsHeld',
-                '{{value0}} is sending changes too quickly; AICloud applies the latest one shortly.',
+                '{{value0}} is sending changes too quickly; imeteo applies the latest one shortly.',
                 { value0: editor.title }
               )}
         </div>

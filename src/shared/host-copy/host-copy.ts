@@ -8,17 +8,17 @@ import { GOOGLE_HOST_COPY } from './google-host-copy'
  */
 export const HOST_COPY = {
   transcriptUnavailable: 'Transcript unavailable',
-  mcpServerRemoved: 'AICloud removed this server. Your next message restarts the chat without it.',
-  claudeUnrenderableContent: 'Claude sent content AICloud cannot display yet',
+  mcpServerRemoved: 'imeteo removed this server. Your next message restarts the chat without it.',
+  claudeUnrenderableContent: 'Claude sent content imeteo cannot display yet',
   commandNotStarted: 'The command has not started yet.',
   piDialogTooLarge:
-    'Pi requested a dialog that was too large or exceeded the open dialog limit, so AICloud cancelled it.',
+    'Pi requested a dialog that was too large or exceeded the open dialog limit, so imeteo cancelled it.',
   skillSourceRepo: 'Repo {{name}}',
   skillSourceClaudePlugin: 'Claude plugin {{plugin}}',
   skillSourceAntigravityPlugin: 'Antigravity plugin {{plugin}}',
   skillSourceClaudePlugins: 'Claude plugins',
   orcaAccountCertificateFailed:
-    'AICloud couldn’t verify the sign-in server’s certificate ({{code}}). Check your network or proxy settings.',
+    'imeteo couldn’t verify the sign-in server’s certificate ({{code}}). Check your network or proxy settings.',
   orcaAccountOrgPolicyInvalid:
     'This device has an invalid organization policy ({{error}}). Contact your IT administrator.',
   orcaAccountOrgNotApproved:

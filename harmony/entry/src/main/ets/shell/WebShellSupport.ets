@@ -1054,16 +1054,16 @@ export function shellStatusHeadline(kind: string): string {
     return 'Checking your computer';
   }
   if (kind === 'fetching') {
-    return 'Downloading AICloud';
+    return 'Downloading imeteo';
   }
   if (kind === 'activating') {
-    return 'Opening AICloud';
+    return 'Opening imeteo';
   }
   if (kind === 'offline') {
     return 'Connecting to your computer';
   }
   if (kind === 'failed') {
-    return 'Couldn’t open AICloud';
+    return 'Couldn’t open imeteo';
   }
-  return 'AICloud';
+  return 'imeteo';
 }

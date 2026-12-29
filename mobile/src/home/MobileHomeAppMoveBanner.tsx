@@ -17,8 +17,8 @@ export function MobileHomeAppMoveBanner() {
     return null
   }
   const title = playStoreAvailable
-    ? t('appMove.play.title', 'AICloud is now on Google Play')
-    : t('appMove.download.title', 'Get the new AICloud app')
+    ? t('appMove.play.title', 'imeteo is now on Google Play')
+    : t('appMove.download.title', 'Get the new imeteo app')
   const link = t('appMove.banner.seeHowToSwitch', 'See how to switch')
   return (
     <Pressable

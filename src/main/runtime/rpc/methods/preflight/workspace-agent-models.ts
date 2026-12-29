@@ -21,7 +21,7 @@ export function readWorkspaceAgentModels(
       if (host.kind !== 'local' || getPreflightWslTarget(host.context)) {
         throw new OrchestrationError(
           'capability_unsupported',
-          'This workspace runs agents outside the native AICloud host. Query an AICloud runtime running on its execution host.'
+          'This workspace runs agents outside the native imeteo host. Query an imeteo runtime running on its execution host.'
         )
       }
       // A catalog read with an unresolved folder can return the host account's models.
@@ -31,7 +31,7 @@ export function readWorkspaceAgentModels(
       if (!workspacePath || workspacePath !== path) {
         throw new OrchestrationError(
           'resource_server_mismatch',
-          'AICloud could not verify the workspace folder for this model catalog.'
+          'imeteo could not verify the workspace folder for this model catalog.'
         )
       }
       const { agents, settings } = await readInstalledAgentsOnHost(ctx.runtime, host, agent)

@@ -1402,7 +1402,7 @@ export class RpcClient {
           if (idx !== -1) {
             this.waiters.splice(idx, 1);
           }
-          reject(new RpcError('Timed out while connecting to the remote AICloud runtime.'));
+          reject(new RpcError('Timed out while connecting to the remote imeteo runtime.'));
         }, Math.max(0, timeoutMs));
       }
       this.waiters.push(waiter);

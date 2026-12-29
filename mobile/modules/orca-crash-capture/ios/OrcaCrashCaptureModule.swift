@@ -15,7 +15,7 @@ public class OrcaCrashCaptureModule: Module {
     // Off the JS call, so it ends the process as a native crash and not as a JS error.
     Function("crashForTest") {
       DispatchQueue.main.async {
-        fatalError("AICloud crash test: native")
+        fatalError("imeteo crash test: native")
       }
     }
   }

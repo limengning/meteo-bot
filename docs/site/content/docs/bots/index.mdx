@@ -6,7 +6,7 @@ keywords: ['bots', 'orca bots', 'ai teammate', 'bot quickstart']
 
 import { Callout, ImagePlaceholder } from '@/components/docs/prose'
 
-A bot takes jobs from its chat, Discord, Telegram or a schedule. It works on your computer with your own Claude Code or Codex, or another supported agent, and reports back where you asked. When it needs a decision, it waits for you in AICloud.
+A bot takes jobs from its chat, Discord, Telegram or a schedule. It works on your computer with your own Claude Code or Codex, or another supported agent, and reports back where you asked. When it needs a decision, it waits for you in imeteo.
 
 This page gets you from no bot to one with a first job, a schedule and a way for teammates to reach it. For ideas, see [Use cases](/docs/bots/use-cases).
 
@@ -14,9 +14,9 @@ Each bot has a name, a purpose, a memory and automations, and lives in a folder 
 
 ## Before you start
 
-- AICloud on your computer, on the latest version.
+- imeteo on your computer, on the latest version.
 - Claude Code, Codex or another supported agent, installed and signed in on that computer. The bot runs on it, so its work counts against that plan.
-- To reach the bot from Discord: sign in to AICloud. Chat, schedules, Telegram and Google work without it.
+- To reach the bot from Discord: sign in to imeteo. Chat, schedules, Telegram and Google work without it.
 
 ## Create a bot
 
@@ -61,9 +61,9 @@ A template comes with a purpose and, for some, abilities and schedules. Its sche
 
 Select the bot in the sidebar to open its chat and ask it anything. In another agent's chat, type `@` to mention a bot. This tells that agent who the bot is and how to message it, but doesn't start the bot. Ask the agent to message the bot, or write in the bot's own chat.
 
-By default, your follow-ups to a busy bot in AICloud join its current turn. To wait until it finishes instead, turn on **Queue follow-ups while a bot works** in **Settings → Bots**. This setting also applies to your posts answering a busy bot in a group room and is separate from the [Chat UI follow-up setting](/docs/agents/native-chat).
+By default, your follow-ups to a busy bot in imeteo join its current turn. To wait until it finishes instead, turn on **Queue follow-ups while a bot works** in **Settings → Bots**. This setting also applies to your posts answering a busy bot in a group room and is separate from the [Chat UI follow-up setting](/docs/agents/native-chat).
 
-On macOS and Linux, supported local bot chats can keep running and retain their tools across an AICloud restart or update. Tool calls made while AICloud is restarting may need to be retried. This depends on the agent and background service; chats on Windows or remote hosts still end with the app.
+On macOS and Linux, supported local bot chats can keep running and retain their tools across an imeteo restart or update. Tool calls made while imeteo is restarting may need to be retried. This depends on the agent and background service; chats on Windows or remote hosts still end with the app.
 
 When the bot needs you, for a decision, a sign-in or an approval, it says so, and the request waits under **Needs you** on the bot's **Home** until you answer. Pick one of the replies it suggests, or answer in your own words. Items waiting on something else, such as CI, a review or a deploy, can show **Waiting** with the reason.
 
@@ -87,7 +87,7 @@ In an open item, use **Assignee** to assign it to yourself or another bot on the
 
 ## Work together in a group
 
-A bot group can include bots from this computer and paired computers. At least one bot must live on the computer hosting the group, and members must have distinct names. Mention a remote bot in the group to send it a question on its own computer; its answer appears under your post. Post from the hosting computer's AICloud window. Phones and paired windows can read the group, but cannot post to a group with remote members. Images in the post do not reach remote members, and stopping the room does not stop their work. Update the paired computer if AICloud asks you to before adding its bot. See [Remote AICloud Server](/docs/remote-servers).
+A bot group can include bots from this computer and paired computers. At least one bot must live on the computer hosting the group, and members must have distinct names. Mention a remote bot in the group to send it a question on its own computer; its answer appears under your post. Post from the hosting computer's imeteo window. Phones and paired windows can read the group, but cannot post to a group with remote members. Images in the post do not reach remote members, and stopping the room does not stop their work. Update the paired computer if imeteo asks you to before adding its bot. See [Remote imeteo Server](/docs/remote-servers).
 
 An automation created from a group room can run in that room. Its member can mention other members in the room as it works; if that member leaves the room, the run is refused. See [Scheduled automations](/docs/cli/automations).
 
@@ -108,17 +108,17 @@ Schedules can be hourly, daily, weekdays, weekly, cron or RRULE. The events a bo
 
 <Callout title="The computer has to be on">
   A bot works while the computer it lives on is awake and online. The **Keep computer awake**
-  setting in AICloud prevents idle sleep while agents work; on a Mac, closing the lid still sleeps
+  setting in imeteo prevents idle sleep while agents work; on a Mac, closing the lid still sleeps
   it. Requests from Discord wait up to a day for the computer to come back. To keep a bot reachable,
-  run it on a [server you've paired with AICloud](/docs/remote-servers) and keep that server awake.
+  run it on a [server you've paired with imeteo](/docs/remote-servers) and keep that server awake.
 </Callout>
 
 ## Step in
 
-A bot's work stays in AICloud, so you can pick it up at any point:
+A bot's work stays in imeteo, so you can pick it up at any point:
 
 - **A worker's workspace:** select the worker under the bot in the sidebar. You get its worktree with the editor, terminal and browser, where the worker left off.
-- **A conversation from Discord or Telegram:** it has its own chat under the bot. In Discord, look for the **Open this thread in AICloud** link in the thread.
+- **A conversation from Discord or Telegram:** it has its own chat under the bot. In Discord, look for the **Open this thread in imeteo** link in the thread.
 
 ## Reach it from Discord
 
@@ -128,7 +128,7 @@ Add a channel from the bot's **Channels** tab. Then people ask it where they alr
 
 ## Decide who can ask
 
-By default, only you can ask your bot. To let teammates ask it from Discord, add them under **Who can ask**. Their requests run on your access, on your computer, so add only people you'd trust at your keyboard. When someone who isn't on the list asks, AICloud normally replies with a note to ask you. You decide in AICloud.
+By default, only you can ask your bot. To let teammates ask it from Discord, add them under **Who can ask**. Their requests run on your access, on your computer, so add only people you'd trust at your keyboard. When someone who isn't on the list asks, imeteo normally replies with a note to ask you. You decide in imeteo.
 
 Before you add anyone, read [Security](/docs/bots/security). Consider switching the bot to **Ask for approval**, if its agent supports it; see [Permissions](/docs/bots/security#permissions).
 
@@ -136,12 +136,12 @@ Before you add anyone, read [Security](/docs/bots/security). Consider switching 
 
 Besides your asks and automations, a bot does two small jobs on its own. Both use your agent's plan:
 
-- **Look around:** a few times a day, a bot on Claude Code or Codex reads what's waiting for you in your channels and projects, and lists next steps under **Suggestions**. It is read-only: it can't post or change files. By default it is scheduled every 4 hours from 8 AM to 8 PM on weekdays, and runs while AICloud is running on the bot's computer. Change how often, or turn it off, under **Look around** in the bot's settings.
+- **Look around:** a few times a day, a bot on Claude Code or Codex reads what's waiting for you in your channels and projects, and lists next steps under **Suggestions**. It is read-only: it can't post or change files. By default it is scheduled every 4 hours from 8 AM to 8 PM on weekdays, and runs while imeteo is running on the bot's computer. Change how often, or turn it off, under **Look around** in the bot's settings.
 - **Memory upkeep:** by default, after a day with new chats, a bot on Claude Code or Codex tidies its memory that night after 3 AM, when it isn't paused or busy. A run missed while the computer was asleep can catch up once it wakes. You can review the changes, and restore `MEMORY.md` with **Undo** when it's available. Switch it to once a week, or turn it off, under **Memory upkeep** in the bot's settings.
 
 ## Bring over a bot you already have
 
-If you run a bot in another bot app, select **+** in the **Bots** section, then **New bot** → **Import from another app…**. Your new bot reads the old one, shows you a plan and sets itself up. Import skips key and login files, and you reconnect each service in AICloud. See [Import a bot](/docs/bots/import).
+If you run a bot in another bot app, select **+** in the **Bots** section, then **New bot** → **Import from another app…**. Your new bot reads the old one, shows you a plan and sets itself up. Import skips key and login files, and you reconnect each service in imeteo. See [Import a bot](/docs/bots/import).
 
 ## Next steps
 

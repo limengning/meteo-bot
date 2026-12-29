@@ -52,7 +52,7 @@ export const ORCHESTRATION_WORKER_LAUNCH_HANDLER: Record<string, CommandHandler>
       ) {
         throw new RuntimeClientError(
           'incompatible_runtime',
-          'The connected AICloud runtime does not support worker model or effort overrides. Update or restart AICloud and try again.'
+          'The connected imeteo runtime does not support worker model or effort overrides. Update or restart imeteo and try again.'
         )
       }
     }

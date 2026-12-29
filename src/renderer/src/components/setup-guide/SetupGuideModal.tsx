@@ -160,7 +160,7 @@ function SetupGuideModalContent({
           <DialogDescription className="text-sm text-muted-foreground">
             {t(
               'auto.components.setup.guide.SetupGuideModal.3598a3ca0c',
-              'Finish the core workflows that make AICloud useful for parallel agent work.'
+              'Finish the core workflows that make imeteo useful for parallel agent work.'
             )}
           </DialogDescription>
         </DialogHeader>

@@ -10,7 +10,7 @@ export const getArtifactsSettingsSearchEntries = createLocalizedCatalog(() => [
     ),
     description: translate(
       'auto.components.settings.artifacts.allowPublishingSearchDescription',
-      'Allow AICloud to publish HTML and Markdown files as public links.'
+      'Allow imeteo to publish HTML and Markdown files as public links.'
     ),
     keywords: searchKeywords([
       ['auto.components.settings.artifacts.keywordArtifacts', 'artifacts'],

@@ -10,7 +10,7 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { appStoreActions } from '@/store/actions'
 
 function showCopyError(error: unknown): void {
-  console.warn('Could not copy the AICloud sign-in link:', error)
+  console.warn('Could not copy the imeteo sign-in link:', error)
   toast.error(
     translate('auto.components.OrcaSignInProgress.copyFailed', 'Could not copy the link.')
   )

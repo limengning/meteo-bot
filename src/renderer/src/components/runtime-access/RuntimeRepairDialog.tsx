@@ -140,7 +140,7 @@ function RuntimeRepairForm({
         <DialogDescription>
           {t(
             'auto.components.settings.RuntimeRepairDialog.descriptionShareComputer',
-            '{{name}} no longer accepts this computer. On {{name}}, open Settings → Remote AICloud Servers → Share this computer, create a link for another AICloud, then paste it here.',
+            '{{name}} no longer accepts this computer. On {{name}}, open Settings → Remote imeteo Servers → Share this computer, create a link for another imeteo, then paste it here.',
             { name }
           )}
         </DialogDescription>

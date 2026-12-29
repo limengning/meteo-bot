@@ -8,7 +8,7 @@ const base: HostHeaderRow = {
   hostId: 'runtime:vm',
   kind: 'runtime',
   label: 'feature-login VM',
-  detail: 'AICloud server',
+  detail: 'imeteo server',
   health: 'available',
   collapsed: false,
   count: 1

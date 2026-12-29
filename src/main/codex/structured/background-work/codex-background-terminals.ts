@@ -96,7 +96,7 @@ async function readBackgroundTerminals(
     }
     cursor = next
   }
-  throw new Error('codex app-server listed more background terminals than AICloud reads')
+  throw new Error('codex app-server listed more background terminals than imeteo reads')
 }
 
 async function stillRunning(

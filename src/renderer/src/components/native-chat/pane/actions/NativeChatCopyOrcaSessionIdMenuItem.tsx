@@ -82,18 +82,18 @@ export function NativeChatCopyOrcaSessionIdMenuItem({
       resolveOrcaSessionId={resolveOrcaSessionId}
       icon={icon}
       copy={{
-        label: t('components.native-chat.contextMenu.copyOrcaSessionId', 'Copy AICloud Session ID'),
+        label: t('components.native-chat.contextMenu.copyOrcaSessionId', 'Copy imeteo Session ID'),
         tooltip: t(
           'components.native-chat.contextMenu.orcaSessionIdTooltip',
-          "AICloud's ID for this chat, separate from the agent CLI's own session ID. Agents use it to refer to each other through AICloud."
+          "imeteo's ID for this chat, separate from the agent CLI's own session ID. Agents use it to refer to each other through imeteo."
         ),
         copied: t(
           'components.native-chat.contextMenu.orcaSessionIdCopied',
-          'AICloud session ID copied'
+          'imeteo session ID copied'
         ),
         failed: t(
           'components.native-chat.contextMenu.orcaSessionIdCopyFailed',
-          'Unable to copy AICloud session ID'
+          'Unable to copy imeteo session ID'
         )
       }}
     />

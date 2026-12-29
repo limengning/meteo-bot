@@ -213,7 +213,7 @@ export async function sendQueuedStructuredAgentMessage(
               refusal: refuse(
                 'execution_owner_reconciling',
                 { reason: 'mailOwnerUnconfirmed' },
-                "AICloud can't confirm this queued mail is still owed to this chat."
+                "imeteo can't confirm this queued mail is still owed to this chat."
               )
             }
           }

@@ -254,7 +254,7 @@ describe('Lark prompt lifecycle', () => {
             (op) =>
               op.kind === 'reply' &&
               op.targetId === 'om_group_root_saved' &&
-              op.content?.includes('Needs attention in AICloud.')
+              op.content?.includes('Needs attention in imeteo.')
           )
         ).toBe(true),
       WAIT

@@ -72,7 +72,7 @@ export async function importValidatedCookies(
     return {
       ok: false,
       reason:
-        'This AICloud client cannot report cookies skipped for an unreadable site partition. Update AICloud on this device and try again.'
+        'This imeteo client cannot report cookies skipped for an unreadable site partition. Update imeteo on this device and try again.'
     }
   }
   // Partition skips are already part of skippedCookies; count them only once.

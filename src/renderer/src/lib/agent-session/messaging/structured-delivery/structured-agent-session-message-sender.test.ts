@@ -180,7 +180,7 @@ describe('structured agent session message sender', () => {
             : { recorded: false }
         }
       }
-      throw new Error('Remote AICloud runtime closed the connection')
+      throw new Error('Remote imeteo runtime closed the connection')
     })
     const paired = { target: { kind: 'environment', environmentId } } as const
     const first = send('first lost', paired)

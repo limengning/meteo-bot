@@ -4,7 +4,7 @@ import { ORCHESTRATION_COMMAND_SCOPED_FLAG_HELP } from './orchestration-command-
 
 // File focus differs from terminal create's shared --focus help.
 const FILE_OPEN_FOCUS_HELP =
-  "--focus                Bring the user to the file (switches AICloud's window to its worktree)"
+  "--focus                Bring the user to the file (switches imeteo's window to its worktree)"
 
 const BOT_ITEM_TITLE_HELP = "--title <text>         The item's title"
 
@@ -94,9 +94,9 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
   },
   'plugin create': {
     template: '--template <name>      Template to scaffold from (see Usage)',
-    publisher: '--publisher <name>     Repository owner; only for AICloud older than 1.4.246',
+    publisher: '--publisher <name>     Repository owner; only for imeteo older than 1.4.246',
     id: '--id <id>              Plugin id (default: the folder name)',
-    name: '--name <display name>  Plugin name shown in AICloud'
+    name: '--name <display name>  Plugin name shown in imeteo'
   },
   'host name': {
     name: '--name <name>          Name reported to clients by the selected runtime'
@@ -154,9 +154,9 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
   },
   'worktree rm': {
     force:
-      '--force                Remove anyway: discards uncommitted and untracked files and unpushed submodule work, deletes a folder Git no longer tracks, and continues even if AICloud cannot prove that stopped terminals and agent sessions exited; does not force branch deletion',
+      '--force                Remove anyway: discards uncommitted and untracked files and unpushed submodule work, deletes a folder Git no longer tracks, and continues even if imeteo cannot prove that stopped terminals and agent sessions exited; does not force branch deletion',
     'delete-branch':
-      '--delete-branch        Also delete the local branch, only when AICloud proves it is merged',
+      '--delete-branch        Also delete the local branch, only when imeteo proves it is merged',
     'run-hooks': "--run-hooks            Run the repo's orca.yaml archive hook before removing",
     'allow-failed-archive-hook':
       '--allow-failed-archive-hook Remove anyway after the archive hook failed (requires --run-hooks)'

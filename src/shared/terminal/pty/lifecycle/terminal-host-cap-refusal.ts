@@ -74,5 +74,5 @@ export function describeTerminalHostCapRefusal(
     refusal.inUse !== undefined && refusal.limit !== undefined
       ? ` (${refusal.inUse} of ${refusal.limit} terminals in use)`
       : ''
-  return `AICloud refused ${subject} ${DESCRIBED_CAP}${counts}. Free terminals, then try again: release finished workers (list them with your AICloud CLI's \`orchestration worker-list --terminal-state reclaimable\`, release each with \`orchestration worker-release --dispatch <dispatch_id>\`), or close terminals you no longer need.`
+  return `imeteo refused ${subject} ${DESCRIBED_CAP}${counts}. Free terminals, then try again: release finished workers (list them with your imeteo CLI's \`orchestration worker-list --terminal-state reclaimable\`, release each with \`orchestration worker-release --dispatch <dispatch_id>\`), or close terminals you no longer need.`
 }

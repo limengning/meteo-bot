@@ -274,7 +274,7 @@ function notifyDeliveryUnconfirmed(agentLabel: string, prompt: string): void {
   toast.warning(
     translate(
       'components.agentSessionContinuation.deliveryUnconfirmed',
-      'AICloud could not confirm {{agent}} received the session context. Check the new session, and paste it yourself if its input is empty.',
+      'imeteo could not confirm {{agent}} received the session context. Check the new session, and paste it yourself if its input is empty.',
       { agent: agentLabel }
     ),
     copyPromptToastAction(prompt)

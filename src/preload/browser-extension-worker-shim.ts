@@ -43,7 +43,7 @@ import {
 
 const FAILED: BrowserExtensionInvokeReply = {
   ok: false,
-  error: 'AICloud could not handle this extension call'
+  error: 'imeteo could not handle this extension call'
 }
 const RECONNECT_DELAY_MS = 1000
 

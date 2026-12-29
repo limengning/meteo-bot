@@ -153,7 +153,7 @@ export function registerPetWindowHandlers(
     }
     Menu.buildFromTemplate([
       {
-        label: translateMain('native.pet.openOrca', 'Open AICloud'),
+        label: translateMain('native.pet.openOrca', 'Open imeteo'),
         click: () => {
           const target = publisher()
           const orca = target && windowOfSender(target)?.window
@@ -164,7 +164,7 @@ export function registerPetWindowHandlers(
       },
       { type: 'separator' },
       {
-        label: translateMain('native.pet.moveInside', 'Move back into AICloud'),
+        label: translateMain('native.pet.moveInside', 'Move back into imeteo'),
         click: () => dismiss('move-inside')
       },
       {

@@ -60,7 +60,7 @@ export function MobileSettingsPane({
             <p>
               {t(
                 'auto.components.settings.MobileSettingsPane.installIntro',
-                'Install AICloud Mobile from the'
+                'Install imeteo Mobile from the'
               )}{' '}
               <button
                 type="button"
@@ -104,11 +104,11 @@ export function MobileSettingsPane({
         <SearchableSetting
           title={t(
             'auto.components.settings.MobileSettingsPane.49089c92b3',
-            'Show AICloud Mobile button'
+            'Show imeteo Mobile button'
           )}
           description={t(
             'auto.components.settings.MobileSettingsPane.682293cadf',
-            'Show the AICloud Mobile button at the top of the left sidebar.'
+            'Show the imeteo Mobile button at the top of the left sidebar.'
           )}
           keywords={getMobileSidebarShortcutSearchEntry().keywords}
         >
@@ -116,11 +116,11 @@ export function MobileSettingsPane({
           <SettingsSwitchRow
             label={t(
               'auto.components.settings.MobileSettingsPane.49089c92b3',
-              'Show AICloud Mobile button'
+              'Show imeteo Mobile button'
             )}
             description={t(
               'auto.components.settings.MobileSettingsPane.d4f2b65f30',
-              'Show the AICloud Mobile shortcut in the sidebar.'
+              'Show the imeteo Mobile shortcut in the sidebar.'
             )}
             checked={showMobileButton}
             onChange={() => updateSettings({ showMobileButton: !showMobileButton })}

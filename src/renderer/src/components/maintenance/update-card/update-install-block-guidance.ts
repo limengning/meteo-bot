@@ -13,10 +13,10 @@ export function getUpdateInstallBlockGuidance(
 } {
   if (block.reason === 'busy') {
     return {
-      title: t('updates.installBlock.busyTitle', 'Another AICloud is updating'),
+      title: t('updates.installBlock.busyTitle', 'Another imeteo is updating'),
       summary: t(
         'updates.installBlock.busySummary',
-        'An update is already being installed by another AICloud instance.'
+        'An update is already being installed by another imeteo instance.'
       ),
       explainer: t(
         'updates.installBlock.busyGuidance',
@@ -29,7 +29,7 @@ export function getUpdateInstallBlockGuidance(
       title: t('updates.installBlock.unresponsiveTitle', 'Waiting for background servers'),
       summary: t(
         'updates.installBlock.unresponsiveSummary',
-        'AICloud could not finish pausing its background servers for the update.'
+        'imeteo could not finish pausing its background servers for the update.'
       ),
       explainer: t(
         'updates.installBlock.unresponsiveGuidance',
@@ -43,11 +43,11 @@ export function getUpdateInstallBlockGuidance(
       title: t('updates.installBlock.readyTitle', 'Your update is ready'),
       summary: t(
         'updates.installBlock.browserSummary',
-        "A background AICloud server's browser is still using this app."
+        "A background imeteo server's browser is still using this app."
       ),
       explainer: t(
         'updates.installBlock.browserGuidance',
-        'End the process below, then retry: its server keeps running without a browser. If another computer uses this Mac as an SSH host, updating AICloud there lets the browser pause for updates on its own.'
+        'End the process below, then retry: its server keeps running without a browser. If another computer uses this Mac as an SSH host, updating imeteo there lets the browser pause for updates on its own.'
       )
     }
   }
@@ -60,11 +60,11 @@ export function getUpdateInstallBlockGuidance(
     summary: onlyServers
       ? t(
           'updates.installBlock.serverSummary',
-          'A background AICloud server is still using this app.'
+          'A background imeteo server is still using this app.'
         )
       : t(
           'updates.installBlock.instanceSummary',
-          'Another AICloud instance is still using this app.'
+          'Another imeteo instance is still using this app.'
         ),
     explainer: onlyServers
       ? t(
@@ -74,11 +74,11 @@ export function getUpdateInstallBlockGuidance(
       : hasServers
         ? t(
             'updates.installBlock.mixedGuidance',
-            'Close any other AICloud windows and stop the server from the terminal or service that started it. Connected devices will disconnect. Then retry.'
+            'Close any other imeteo windows and stop the server from the terminal or service that started it. Connected devices will disconnect. Then retry.'
           )
         : t(
             'updates.installBlock.instanceGuidance',
-            'Quit other AICloud instances, then retry. Your downloaded update will be kept ready.'
+            'Quit other imeteo instances, then retry. Your downloaded update will be kept ready.'
           )
   }
 }

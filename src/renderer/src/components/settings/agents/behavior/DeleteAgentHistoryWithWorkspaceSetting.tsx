@@ -81,7 +81,7 @@ function DeleteOrcaChatsSwitch(props: HistorySettingProps): React.JSX.Element {
             <TooltipContent side="bottom" className="max-w-72">
               {t(
                 'components.settings.agents.deleteHistoryWithWorkspace.orcaChatHistoryTooltip',
-                'Total AICloud chat history on {{host}}, including current workspaces.',
+                'Total imeteo chat history on {{host}}, including current workspaces.',
                 { host: hostLabel }
               )}
             </TooltipContent>
@@ -90,11 +90,11 @@ function DeleteOrcaChatsSwitch(props: HistorySettingProps): React.JSX.Element {
       }
       confirmTitle={t(
         'components.settings.agents.deleteHistoryWithWorkspace.orcaConfirmTitle',
-        'Delete AICloud chats from deleted workspaces?'
+        'Delete imeteo chats from deleted workspaces?'
       )}
       confirmDescription={t(
         'components.settings.agents.deleteHistoryWithWorkspace.orcaConfirmDescription',
-        "AICloud will delete its chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
+        "imeteo will delete its chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
       )}
     />
   )
@@ -163,7 +163,7 @@ function DeleteCliHistorySwitch(props: HistorySettingProps): React.JSX.Element {
       )}
       confirmDescription={t(
         'components.settings.agents.deleteHistoryWithWorkspace.cliConfirmDescription',
-        "AICloud will delete Claude Code and Codex chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
+        "imeteo will delete Claude Code and Codex chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
       )}
     />
   )
@@ -185,7 +185,7 @@ function LegacyCombinedHistorySwitch(props: HistorySettingProps): React.JSX.Elem
         ),
         description: t(
           'components.settings.agents.deleteHistoryWithWorkspace.legacyDescription',
-          'Permanently delete AICloud, Claude Code and Codex chats when you delete a workspace.'
+          'Permanently delete imeteo, Claude Code and Codex chats when you delete a workspace.'
         )
       }}
       confirmTitle={t(
@@ -194,7 +194,7 @@ function LegacyCombinedHistorySwitch(props: HistorySettingProps): React.JSX.Elem
       )}
       confirmDescription={t(
         'components.settings.agents.deleteHistoryWithWorkspace.legacyConfirmDescription',
-        "AICloud will delete AICloud, Claude Code and Codex chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
+        "imeteo will delete imeteo, Claude Code and Codex chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
       )}
     />
   )
@@ -262,7 +262,7 @@ function HistoryDeletionSwitch({
             setting.state === 'unsupported'
               ? t(
                   'components.settings.agents.deleteHistoryWithWorkspace.unsupported',
-                  'Update AICloud on {{host}} to use this setting there.',
+                  'Update imeteo on {{host}} to use this setting there.',
                   { host: hostLabel }
                 )
               : search.description

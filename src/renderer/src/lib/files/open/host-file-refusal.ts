@@ -24,7 +24,7 @@ export async function hostAbsentRefusal(
   return new HostFileRefusal(
     translate(
       'components.terminalPane.hostFile.updateHostForOutsideFiles',
-      'Update AICloud on {{value0}} to open files outside its workspaces',
+      'Update imeteo on {{value0}} to open files outside its workspaces',
       { value0: getRuntimeEnvironmentDisplayName(useAppStore.getState(), environmentId) }
     )
   )

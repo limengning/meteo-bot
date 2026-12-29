@@ -165,7 +165,7 @@ launcher=${quotedLauncherPath}
 expected_runtime_identity=${expectedRuntimeIdentity}
 expected_launcher_identity=${expectedLauncherIdentity}
 fail() {
-  printf 'AICloud CLI is unavailable; reopen AICloud or register the CLI again.\\n' >&2
+  printf 'imeteo CLI is unavailable; reopen imeteo or register the CLI again.\\n' >&2
   exit 1
 }
 runtime_identity="$(stat -Lc '%d:%i:%s:%Y:%Z' -- "$runtime_root" 2>/dev/null)" || fail

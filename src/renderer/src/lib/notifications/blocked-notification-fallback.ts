@@ -12,12 +12,12 @@ export function showBlockedNotificationFallbackToast(): void {
   toast.warning(
     translate(
       'auto.lib.blocked.notification.fallback.de50bef680',
-      'macOS is blocking AICloud notifications'
+      'macOS is blocking imeteo notifications'
     ),
     {
       description: translate(
         'auto.components.onboarding.mac.notification.permission.card.721d2bedb6',
-        'Turn on Allow notifications for AICloud in System Settings.'
+        'Turn on Allow notifications for imeteo in System Settings.'
       ),
       action: {
         label: translate(

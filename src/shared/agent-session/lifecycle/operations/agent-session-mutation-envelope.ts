@@ -125,7 +125,7 @@ export function refuseUnlessWriterAdmitted(
       : refuse(
           'agent_session_conflict',
           { reason: 'ownerUnproven' },
-          "AICloud has not yet confirmed that this chat's previous agent process stopped. Reopen the chat to check again."
+          "imeteo has not yet confirmed that this chat's previous agent process stopped. Reopen the chat to check again."
         )
   }
   return refuse(

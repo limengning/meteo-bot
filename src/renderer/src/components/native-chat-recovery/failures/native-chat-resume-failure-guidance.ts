@@ -222,7 +222,7 @@ function reasonGuidance(failure: GuidedFailure, t: Translate = translate): Resum
     return {
       text: t(
         'auto.components.NativeChatResumeFailureGuidance.unsupportedShort',
-        'AICloud can’t resume this agent.'
+        'imeteo can’t resume this agent.'
       ),
       primary: 'open',
       secondary: 'dismiss'

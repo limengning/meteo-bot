@@ -91,8 +91,8 @@ export async function prepareRuntimeLocalWorktreeSetup(args: {
   }
   if (lacksApproval) {
     const skipped = isFolderRepo(repo)
-      ? 'orca.yaml setup skipped for this folder workspace because it was not approved; approve it in AICloud or pass --setup run to run it.'
-      : 'orca.yaml setup skipped because it was not approved; approve it in AICloud or pass --setup run to run it.'
+      ? 'orca.yaml setup skipped for this folder workspace because it was not approved; approve it in imeteo or pass --setup run to run it.'
+      : 'orca.yaml setup skipped because it was not approved; approve it in imeteo or pass --setup run to run it.'
     warning = warning ? `${warning} Also ${skipped}` : skipped
   }
   let defaultTabs: CreateWorktreeResult['defaultTabs']
@@ -132,7 +132,7 @@ export async function prepareRuntimeLocalWorktreeSetup(args: {
       } catch (error) {
         console.error(`[hooks] Failed to prepare setup runner for ${worktreePath}:`, error)
         if (isFolderRepo(repo)) {
-          const failed = `Setup did not run: AICloud could not write its setup file in ${worktreePath}.`
+          const failed = `Setup did not run: imeteo could not write its setup file in ${worktreePath}.`
           warning = warning ? `${warning} Also ${failed}` : failed
         }
       }

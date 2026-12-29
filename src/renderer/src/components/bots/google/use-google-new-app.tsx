@@ -76,7 +76,7 @@ export function useGoogleNewApp(
         <p className="text-xs text-muted-foreground">
           {t(
             'bots.google.updateToSetUpNewApp',
-            'Update AICloud on {{host}} to set up a new Google app.',
+            'Update imeteo on {{host}} to set up a new Google app.',
             {
               host
             }

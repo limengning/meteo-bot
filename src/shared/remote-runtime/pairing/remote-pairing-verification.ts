@@ -77,7 +77,7 @@ export function verifyRemotePairingRuntimeStatus(
     return {
       ok: false,
       kind: 'access-link-invalid',
-      message: 'This link grants mobile-only access. Generate a link for another AICloud client.'
+      message: 'This link grants mobile-only access. Generate a link for another imeteo client.'
     }
   }
   const versionFields = [
@@ -110,8 +110,8 @@ export function verifyRemotePairingRuntimeStatus(
       kind: 'protocol-incompatible',
       message:
         compatibility.reason === 'client-too-old'
-          ? 'Update this AICloud client before adding the remote host.'
-          : 'Update AICloud on the remote host before adding it.'
+          ? 'Update this imeteo client before adding the remote host.'
+          : 'Update imeteo on the remote host before adding it.'
     }
   }
   if (!hasValidRuntimeStatus(status)) {

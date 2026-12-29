@@ -20,11 +20,11 @@ export function triggerStartupNotificationRegistration(store: Store): void {
   const notification = new Notification({
     title: translateMain(
       'notifications.startupRegistration.title',
-      'AICloud is ready to notify you'
+      'imeteo is ready to notify you'
     ),
     body: translateMain(
       'notifications.startupRegistration.body',
-      'Allow notifications so AICloud can alert you when agents finish or terminals need attention.'
+      'Allow notifications so imeteo can alert you when agents finish or terminals need attention.'
     )
   })
 

@@ -85,7 +85,7 @@ export function WslBridgeOfflineStrip({
           ) : null}
           {step === 'noDrivePath' ? (
             <Button type="button" size="xs" variant="outline" onClick={project.onRemove}>
-              {t('wslMove.offline.remove', 'Remove from AICloud…')}
+              {t('wslMove.offline.remove', 'Remove from imeteo…')}
             </Button>
           ) : null}
           <WslBridgeOfflineMenu project={project} align="end">
@@ -119,14 +119,14 @@ export function WslBridgeOfflineDriveProjectStrip({
       title={t('wslMove.offline.workspaceTitle', 'Offline: inside {{distro}}', { distro })}
       actions={
         <Button type="button" size="xs" variant="outline" onClick={onRemove}>
-          {t('wslMove.offline.remove', 'Remove from AICloud…')}
+          {t('wslMove.offline.remove', 'Remove from imeteo…')}
         </Button>
       }
     >
       <p>
         {t(
           'wslMove.offline.workspaceWhy',
-          'AICloud no longer opens folders inside WSL from Windows. Remove it from AICloud (its files stay in WSL), or open it from a WSL terminal.'
+          'imeteo no longer opens folders inside WSL from Windows. Remove it from imeteo (its files stay in WSL), or open it from a WSL terminal.'
         )}
       </p>
     </StripFrame>

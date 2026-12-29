@@ -11,20 +11,20 @@ function gapLine(gap: DesktopWslHostGap, computer: string, t: Translate): string
   if (gap.reason === 'stopped') {
     return t(
       'worktree.desktopWslHostNotice.stopped',
-      'Projects on {{host}} aren’t available: the distro is stopped. Open AICloud on {{computer}} to start it.',
+      'Projects on {{host}} aren’t available: the distro is stopped. Open imeteo on {{computer}} to start it.',
       options
     )
   }
   if (gap.reason === 'update-needed') {
     return t(
       'worktree.desktopWslHostNotice.updateNeeded',
-      'Projects on {{host}} aren’t available: its AICloud server needs an update. Open AICloud on {{computer}} to update it.',
+      'Projects on {{host}} aren’t available: its imeteo server needs an update. Open imeteo on {{computer}} to update it.',
       options
     )
   }
   return t(
     'worktree.desktopWslHostNotice.notConnected',
-    'Projects on {{host}} aren’t available: {{computer}} isn’t connected to it. Open AICloud on {{computer}} to connect it.',
+    'Projects on {{host}} aren’t available: {{computer}} isn’t connected to it. Open imeteo on {{computer}} to connect it.',
     options
   )
 }

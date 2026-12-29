@@ -104,8 +104,8 @@ export async function postLarkPromptCard(
     const shownTitle = card.header?.title.content
     const fallbackText =
       prompt.kind === 'approval'
-        ? `${shownTitle}: please approve or deny in AICloud.`
-        : `${shownTitle}: please answer in AICloud.`
+        ? `${shownTitle}: please approve or deny in imeteo.`
+        : `${shownTitle}: please answer in imeteo.`
     await deliverLarkMessage(
       client,
       target,

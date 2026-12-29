@@ -87,7 +87,7 @@ export function AccountScreen() {
         <>
           <ConfirmModal
             visible={askingSignOut}
-            title={t('account.signOut.title', 'Sign out of AICloud?')}
+            title={t('account.signOut.title', 'Sign out of imeteo?')}
             message={t(
               'account.signOut.message',
               'Computers you paired with a QR code stay on this phone.'

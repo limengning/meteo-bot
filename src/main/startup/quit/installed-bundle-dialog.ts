@@ -5,15 +5,15 @@ export function installedBundleDialog(detail: string): MessageBoxOptions {
   return {
     type: 'info',
     buttons: [
-      translateMain('installedBundleReplaced.restart', 'Restart AICloud'),
+      translateMain('installedBundleReplaced.restart', 'Restart imeteo'),
       translateMain('installedBundleReplaced.later', 'Later')
     ],
     defaultId: 0,
     cancelId: 1,
-    title: translateMain('installedBundleReplaced.title', 'AICloud was updated on disk'),
+    title: translateMain('installedBundleReplaced.title', 'imeteo was updated on disk'),
     message: translateMain(
       'installedBundleReplaced.message',
-      'AICloud was updated on this computer while it was running.'
+      'imeteo was updated on this computer while it was running.'
     ),
     detail
   }

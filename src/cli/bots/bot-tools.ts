@@ -166,7 +166,7 @@ export async function runRemoteBotToolSignIn(
   await assertHostCapability(
     ctx,
     BOTS_TOOLS_OWNED_SIGN_IN_RUNTIME_CAPABILITY,
-    `Update AICloud on ${host} to sign in to apps.`
+    `Update imeteo on ${host} to sign in to apps.`
   )
   const started = await ctx.client.call<BotToolSignInAttemptView>('bots.tools.signIn.start', {
     ...target,

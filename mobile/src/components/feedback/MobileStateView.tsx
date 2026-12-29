@@ -228,7 +228,7 @@ export function MobileOfflineState({
       }
       message={
         message ??
-        t('common.offline.message', 'Check that the host is awake and AICloud is running.')
+        t('common.offline.message', 'Check that the host is awake and imeteo is running.')
       }
       action={
         onReconnect

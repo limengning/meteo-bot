@@ -200,7 +200,7 @@ export function createUsageService(host: UsageStoreHost) {
     privileged: boolean
   ): Promise<unknown> => {
     if (!accepting) {
-      throw new Error('Usage service is stopping. Try again after AICloud reconnects.')
+      throw new Error('Usage service is stopping. Try again after imeteo reconnects.')
     }
     if (privileged && method === 'claudeUsage:getAutomationRunUsage') {
       return stores.claudeUsage.getAutomationRunUsage(automationSchema.parse(params))

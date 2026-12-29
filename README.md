@@ -1,13 +1,13 @@
 <h1 align="center">
-  <a href="https://orca.dev"><img src="resources/build/icon.png" alt="AICloud" width="64" valign="middle" /></a> AICloud
+  <a href="https://orca.dev"><img src="resources/build/icon.png" alt="imeteo" width="64" valign="middle" /></a> imeteo
 </h1>
 
 <p align="center">
   <a href="https://github.com/stablyai/orca"><img src="https://img.shields.io/github/stars/stablyai/orca?style=flat&amp;label=%E2%98%85&amp;color=08C" alt="GitHub stars" /></a>
   <a href="https://github.com/stablyai/orca/releases"><img src="docs/assets/readme-downloads.svg" alt="Total downloads across all releases" /></a>
   <img src="https://img.shields.io/badge/license-MIT-08C?style=flat" alt="License: MIT" />
-  <a href="https://discord.gg/fzjDKHxv8Q"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Join the AICloud Discord" /></a>
-  <a href="https://x.com/orca_build"><img src="https://img.shields.io/badge/X-000000?logo=x&logoColor=white" alt="Follow AICloud on X" /></a>
+  <a href="https://discord.gg/fzjDKHxv8Q"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Join the imeteo Discord" /></a>
+  <a href="https://x.com/orca_build"><img src="https://img.shields.io/badge/X-000000?logo=x&logoColor=white" alt="Follow imeteo on X" /></a>
   <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-4493F8?style=flat-square" alt="Supported platforms: macOS, Windows, and Linux" />
 </p>
 
@@ -21,10 +21,10 @@
   Open source. Bring your own everything: your Claude Code or Codex, your local or remote machines, your tools. Ask from Telegram, Lark, Discord, iMessage, or your phone. When it needs you, it's one tab away.
 </p>
 
-<h3 align="center"><a href="https://orca.dev/download"><ins>Download AICloud</ins></a> &nbsp;·&nbsp; <a href="https://orca.dev/bots"><ins>Explore bots →</ins></a></h3>
+<h3 align="center"><a href="https://orca.dev/download"><ins>Download imeteo</ins></a> &nbsp;·&nbsp; <a href="https://orca.dev/bots"><ins>Explore bots →</ins></a></h3>
 
 <p align="center">
-  <img src="docs/assets/readme-hero.jpg" alt="AICloud desktop app with bots, an agent chat, a diff and its changed files, and the AICloud mobile app in front showing the same fix in a bot chat" width="960" />
+  <img src="docs/assets/readme-hero.jpg" alt="imeteo desktop app with bots, an agent chat, a diff and its changed files, and the imeteo mobile app in front showing the same fix in a bot chat" width="960" />
 </p>
 
 ## Features
@@ -33,15 +33,15 @@
 <tr>
 <td width="50%" valign="middle">
 
-### AICloud Bots
+### imeteo Bots
 
-Hand a bot a task from Telegram, Lark, Discord, iMessage, or a webhook, and it runs on your own Claude Code or Codex. Open its work in AICloud to review it or step in.
+Hand a bot a task from Telegram, Lark, Discord, iMessage, or a webhook, and it runs on your own Claude Code or Codex. Open its work in imeteo to review it or step in.
 
 [Overview](https://orca.dev/bots) · [Security](https://orca.dev/docs/bots/security) · [Docs →](https://orca.dev/docs/bots)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/bots"><picture><source srcset="docs/assets/readme-features/bots.webp" type="image/webp"><img src="docs/assets/readme-features/bots.poster.jpg" alt="A bot in AICloud that fixed a checkout bug with two workers and is waiting on a question under Needs you" width="100%" /></picture></a>
+  <a href="https://orca.dev/bots"><picture><source srcset="docs/assets/readme-features/bots.webp" type="image/webp"><img src="docs/assets/readme-features/bots.poster.jpg" alt="A bot in imeteo that fixed a checkout bug with two workers and is waiting on a question under Needs you" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -77,7 +77,7 @@ Hand a big task to one agent. It splits the work, starts worker agents in their 
 
 ### Run Anywhere
 
-Pair a Remote AICloud Server, work on any SSH host, or give a worktree its own cloud VM. Your agents keep running when your laptop sleeps.
+Pair a Remote imeteo Server, work on any SSH host, or give a worktree its own cloud VM. Your agents keep running when your laptop sleeps.
 
 [Docs →](https://orca.dev/docs/ways-to-run)
 
@@ -91,13 +91,13 @@ Pair a Remote AICloud Server, work on any SSH host, or give a worktree its own c
 
 ### Mobile App
 
-Pair AICloud with the mobile app to get pinged when an agent needs you, reply in chat, and keep work moving on any of your machines when you are away from your desk.
+Pair imeteo with the mobile app to get pinged when an agent needs you, reply in chat, and keep work moving on any of your machines when you are away from your desk.
 
 [iOS App Store](https://apps.apple.com/us/app/orca-ide/id6766130217) · [Google Play](https://play.google.com/store/apps/details?id=dev.orca.app) · [Android APK 0.0.84](https://github.com/stablyai/orca/releases/download/android-v0.0.84/app-release.apk) · [Docs →](https://orca.dev/docs/mobile)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/mobile"><picture><source srcset="docs/assets/readme-features/mobile-companion.webp" type="image/webp"><img src="docs/assets/readme-features/mobile-companion.poster.jpg" alt="The AICloud mobile app getting a notification that an agent needs input, opening the session, and replying so the agent continues its work" width="100%" /></picture></a>
+  <a href="https://orca.dev/docs/mobile"><picture><source srcset="docs/assets/readme-features/mobile-companion.webp" type="image/webp"><img src="docs/assets/readme-features/mobile-companion.poster.jpg" alt="The imeteo mobile app getting a notification that an agent needs input, opening the session, and replying so the agent continues its work" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -147,21 +147,21 @@ Quickly split tasks into isolated environments, so multiple agents can work side
 
 ### Design Mode
 
-Click any element in AICloud's browser to copy its HTML, styles, and selector, then paste it into your agent's chat.
+Click any element in imeteo's browser to copy its HTML, styles, and selector, then paste it into your agent's chat.
 
 [Docs →](https://orca.dev/docs/browser/design-mode)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/browser/design-mode"><picture><source srcset="docs/assets/readme-features/design-mode.webp" type="image/webp"><img src="docs/assets/readme-features/design-mode.poster.jpg" alt="Picking a button in AICloud's browser and sending it to the agent's chat" width="100%" /></picture></a>
+  <a href="https://orca.dev/docs/browser/design-mode"><picture><source srcset="docs/assets/readme-features/design-mode.webp" type="image/webp"><img src="docs/assets/readme-features/design-mode.poster.jpg" alt="Picking a button in imeteo's browser and sending it to the agent's chat" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="middle">
 
-### AICloud CLI
+### imeteo CLI
 
-Anything you can do in AICloud, your agents can do too: create worktrees, start workers, drive the browser and desktop apps, and schedule automations, all from the command line.
+Anything you can do in imeteo, your agents can do too: create worktrees, start workers, drive the browser and desktop apps, and schedule automations, all from the command line.
 
 [Docs →](https://orca.dev/docs/cli/overview)
 
@@ -181,7 +181,7 @@ Themes, editors, languages, and panels from the community, installed in a click.
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/plugins"><picture><source srcset="docs/assets/readme-features/plugins.webp" type="image/webp"><img src="docs/assets/readme-features/plugins.poster.jpg" alt="Installing the AICloud Midnight theme from the plugin catalog" width="100%" /></picture></a>
+  <a href="https://orca.dev/plugins"><picture><source srcset="docs/assets/readme-features/plugins.webp" type="image/webp"><img src="docs/assets/readme-features/plugins.poster.jpg" alt="Installing the imeteo Midnight theme from the plugin catalog" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -207,7 +207,7 @@ Put agents, terminals, browsers, and diffs side by side in split panes shaped to
 - **[Drag Files to Agents](https://orca.dev/docs/editing/file-explorer)**: drag files from the explorer, or images from your desktop, straight into an agent's prompt.
 - **[Jump Anywhere](https://orca.dev/docs/model/quick-open)**: one shortcut jumps to any workspace or tab across every repo and host.
 - **[Rich Previews](https://orca.dev/docs/editing/viewers)**: open images, PDFs, and Markdown right in the workspace, next to the agent that made them.
-- **[Dictation](https://orca.dev/docs/settings#voice)**: press a shortcut and talk. AICloud types what you say into the agent's prompt or terminal.
+- **[Dictation](https://orca.dev/docs/settings#voice)**: press a shortcut and talk. imeteo types what you say into the agent's prompt or terminal.
 - **[Usage &amp; Accounts](https://orca.dev/docs/agents/usage-tracking)**: see how much of your agent limits you've used and when they reset, and switch accounts without logging out.
 - **[Automations](https://orca.dev/docs/cli/automations)**: schedule prompts to run on any repo: nightly dependency bumps, weekly triage, flaky-test sweeps.
 - **[Computer Use](https://orca.dev/docs/cli/computer-use)**: when there's no CLI or API, agents can see and drive desktop apps and external browsers.
@@ -217,7 +217,7 @@ Put agents, terminals, browsers, and diffs side by side in split panes shaped to
 
 ## Supported Agents
 
-Works with **any CLI agent** — if it runs in a terminal, it runs in AICloud.
+Works with **any CLI agent** — if it runs in a terminal, it runs in imeteo.
 
 <p>
   <a href="https://docs.anthropic.com/claude/docs/claude-code"><kbd><img src="docs/assets/claude-logo.svg" alt="Claude Code logo" width="16" valign="middle" /> Claude Code</kbd></a> &nbsp;
@@ -296,9 +296,9 @@ Pair with your desktop app to monitor and steer your agents from your phone.
 
 - **Discord:** Join the community on **[Discord](https://discord.gg/fzjDKHxv8Q)**.
 - **Twitter / X:** Follow **[@orca_build](https://x.com/orca_build)** for updates and announcements.
-- **WeChat:** [Join the AICloud community on WeChat](https://orca.dev/wechat). If the group is full, check back in 24 hours.
+- **WeChat:** [Join the imeteo community on WeChat](https://orca.dev/wechat). If the group is full, check back in 24 hours.
 - **Feedback &amp; Ideas:** We ship fast. Missing something? [Request a new feature](https://github.com/stablyai/orca/issues).
-- **Privacy:** See the [privacy &amp; telemetry docs](https://orca.dev/docs/telemetry) for what anonymous usage data AICloud collects and how to opt out.
+- **Privacy:** See the [privacy &amp; telemetry docs](https://orca.dev/docs/telemetry) for what anonymous usage data imeteo collects and how to opt out.
 - **Show Support:** [Star](https://github.com/stablyai/orca) this repo to follow along with our daily ships.
 
 ---
@@ -308,7 +308,7 @@ Pair with your desktop app to monitor and steer your agents from your phone.
 Want to contribute or run locally? See our [CONTRIBUTING.md](.github/CONTRIBUTING.md) guide, and [ARCHITECTURE.md](docs/ARCHITECTURE.md) for a map of the code.
 
 <a href="https://github.com/stablyai/orca/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=stablyai/orca&max=500&columns=30" alt="AICloud contributors" />
+  <img src="https://contrib.rocks/image?repo=stablyai/orca&max=500&columns=30" alt="imeteo contributors" />
 </a>
 
 <p align="center">
@@ -321,4 +321,4 @@ Windows code signing sponsored/provided by [SignPath.io](https://signpath.io), c
 
 ## License
 
-AICloud is free and open source under the [MIT License](LICENSE).
+imeteo is free and open source under the [MIT License](LICENSE).

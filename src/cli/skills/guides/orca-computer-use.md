@@ -7,12 +7,12 @@ description: >-
   in native apps and external browser windows (Chrome, Edge, Safari) or webviews.
   Prefer a programmatic path (shell, filesystem, git, HTTP, existing CLIs) whenever
   it can complete the task. Use only when an app window needs GUI control those
-  cannot reach. Do not use for AICloud's embedded browser (`orca-cli`).
+  cannot reach. Do not use for imeteo's embedded browser (`orca-cli`).
 ---
 
-# AICloud Computer Use
+# imeteo Computer Use
 
-Use this skill to drive an app window through `orca computer`, in the background where the platform allows, so the user can keep working. Prefer a programmatic path (shell, filesystem, git, HTTP, existing CLIs) whenever it can complete the task; use this skill only when an app window needs GUI control those cannot reach. Do not use it for AICloud's embedded browser (`orca-cli`).
+Use this skill to drive an app window through `orca computer`, in the background where the platform allows, so the user can keep working. Prefer a programmatic path (shell, filesystem, git, HTTP, existing CLIs) whenever it can complete the task; use this skill only when an app window needs GUI control those cannot reach. Do not use it for imeteo's embedded browser (`orca-cli`).
 
 ## Preconditions
 

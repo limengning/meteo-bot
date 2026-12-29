@@ -149,7 +149,7 @@ function finalizeOverride(
     throw plan
       ? withProviderDiagnostic(
           refusal,
-          providerDiagnostic(`'${plan.program}' isn't a program AICloud can find`, 'person')
+          providerDiagnostic(`'${plan.program}' isn't a program imeteo can find`, 'person')
         )
       : refusal
   }

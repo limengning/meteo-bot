@@ -214,7 +214,7 @@ export function MobileHeroPairingStep({
             i18n={i18n}
             defaults={t(
               'auto.components.mobile.MobileHero.openAppAndScan',
-              'Open AICloud Mobile, tap <strong>Pair Desktop</strong>, and scan the code.'
+              'Open imeteo Mobile, tap <strong>Pair Desktop</strong>, and scan the code.'
             )}
             components={{ strong: <strong /> }}
           />
@@ -290,7 +290,7 @@ export function MobileHeroPairingStep({
             <span className="min-w-0">
               {t(
                 'auto.components.mobile.MobileHero.pairingQrError',
-                'This pairing code couldn’t be rendered as a QR code. Copy it into AICloud Mobile instead.'
+                'This pairing code couldn’t be rendered as a QR code. Copy it into imeteo Mobile instead.'
               )}
             </span>
           </p>

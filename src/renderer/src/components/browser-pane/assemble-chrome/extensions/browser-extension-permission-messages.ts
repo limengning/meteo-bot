@@ -173,7 +173,7 @@ export function describeUnsupportedBrowserExtensionFeatures(
   if (features.length === 0) {
     return null
   }
-  return t('browserExtensions.unsupported.line', 'Not available in AICloud yet: {{features}}.', {
+  return t('browserExtensions.unsupported.line', 'Not available in imeteo yet: {{features}}.', {
     features: features.join(', ')
   })
 }

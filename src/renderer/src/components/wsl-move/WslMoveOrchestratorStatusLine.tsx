@@ -70,7 +70,7 @@ export function showBlockingChat({ sessionId, workspaceId }: WslMoveBlockingChat
     void toast(
       translate(
         'wslMove.orchestrator.chatNotOpened',
-        'AICloud could not open that chat. Check again to refresh.'
+        'imeteo could not open that chat. Check again to refresh.'
       )
     )
   void openExistingStructuredSession(

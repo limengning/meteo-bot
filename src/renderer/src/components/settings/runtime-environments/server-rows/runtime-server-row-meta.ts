@@ -117,7 +117,7 @@ export function getRuntimeServerProblemLine(
     return {
       text: t(
         'auto.components.settings.serverList.manualUpdate',
-        'Update AICloud on the server host'
+        'Update imeteo on the server host'
       ),
       destructive: false
     }

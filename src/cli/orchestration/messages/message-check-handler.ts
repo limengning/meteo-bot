@@ -146,7 +146,7 @@ function namedDispatchSelection(params: unknown): RuntimeRequestSelection {
       if (!capabilities.includes(ORCHESTRATION_CHECK_DISPATCH_RUNTIME_CAPABILITY)) {
         throw new RuntimeClientError(
           'invalid_argument',
-          'The connected AICloud runtime cannot read a named Dispatch. Update AICloud there, or check without --dispatch. No messages were read.'
+          'The connected imeteo runtime cannot read a named Dispatch. Update imeteo there, or check without --dispatch. No messages were read.'
         )
       }
       return params

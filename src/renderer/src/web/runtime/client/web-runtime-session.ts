@@ -206,7 +206,7 @@ export function resolveEnvironment(selector: string): StoredWebRuntimeEnvironmen
   if (environment.compatibleEnvironmentIds?.includes(selector)) {
     return environment
   }
-  throw new Error(`Unknown AICloud runtime environment: ${selector}`)
+  throw new Error(`Unknown imeteo runtime environment: ${selector}`)
 }
 
 export function requireActiveEnvironment(): StoredWebRuntimeEnvironment {
@@ -214,7 +214,7 @@ export function requireActiveEnvironment(): StoredWebRuntimeEnvironment {
     webRuntimeState.activeEnvironment ?? readStoredWebRuntimeEnvironment()
   if (!webRuntimeState.activeEnvironment) {
     throw new Error(
-      translate('web.runtime.pairServerFirst', 'Pair this web client with an AICloud server first.')
+      translate('web.runtime.pairServerFirst', 'Pair this web client with an imeteo server first.')
     )
   }
   return webRuntimeState.activeEnvironment
@@ -231,7 +231,7 @@ registerActiveWebEnvironmentReader((mode) =>
 )
 
 const PAIRING_CHANGED_MESSAGE =
-  'The paired AICloud server changed while the request was in progress.'
+  'The paired imeteo server changed while the request was in progress.'
 
 export function assertActiveEnvironment(environmentId: string): void {
   if (requireActiveEnvironment().id !== environmentId) {

@@ -130,7 +130,7 @@ const ACCOUNT_METHOD_DEFINITIONS = [
     params: HostAccountLaunchEnvParams,
     handler: async (params, { runtime, clientKind }) => {
       if (clientKind === 'mobile') {
-        throw new Error('Only the AICloud desktop that owns this host can set its accounts.')
+        throw new Error('Only the imeteo desktop that owns this host can set its accounts.')
       }
       runtime.setHostAccountLaunchEnv(params)
       return {}
@@ -144,7 +144,7 @@ const ACCOUNT_METHOD_DEFINITIONS = [
     params: BeginClaudeSignInParams,
     handler: async (params, { runtime, clientKind }) => {
       if (clientKind !== undefined) {
-        throw new Error('Sign in on the AICloud execution host.')
+        throw new Error('Sign in on the imeteo execution host.')
       }
       return runtime.beginClaudeSignIn(params)
     }
@@ -156,7 +156,7 @@ const ACCOUNT_METHOD_DEFINITIONS = [
     params: FinishClaudeSignInParams,
     handler: async (params, { runtime, clientKind }) => {
       if (clientKind !== undefined) {
-        throw new Error('Sign in on the AICloud execution host.')
+        throw new Error('Sign in on the imeteo execution host.')
       }
       return runtime.finishClaudeSignIn(params)
     }
@@ -168,7 +168,7 @@ const ACCOUNT_METHOD_DEFINITIONS = [
     params: FinishClaudeSignInParams,
     handler: async (params, { runtime, clientKind }) => {
       if (clientKind !== undefined) {
-        throw new Error('Sign in on the AICloud execution host.')
+        throw new Error('Sign in on the imeteo execution host.')
       }
       await runtime.cancelClaudeSignIn(params)
       return {}
@@ -253,7 +253,7 @@ const ACCOUNT_METHOD_DEFINITIONS = [
     params: AddClaudeFromConfigDirParams,
     handler: async () => {
       throw new Error(
-        'Update the AICloud CLI to add accounts. Importing Claude logins is no longer supported.'
+        'Update the imeteo CLI to add accounts. Importing Claude logins is no longer supported.'
       )
     }
   }),
@@ -264,7 +264,7 @@ const ACCOUNT_METHOD_DEFINITIONS = [
     params: AddCodexFromHomeParams,
     handler: async (params, { runtime, clientKind }) => {
       if (clientKind !== undefined) {
-        throw new Error('Adding Codex accounts is only available on the AICloud host runtime.')
+        throw new Error('Adding Codex accounts is only available on the imeteo host runtime.')
       }
       return runtime.addCodexAccountFromHome(params.sourceHome, {
         runtime: params.runtime,

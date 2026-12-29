@@ -88,7 +88,7 @@ async function requireStoppedRuntime(client: RuntimeClient): Promise<void> {
   if (status.reachable || status.legacyPidRunning) {
     throw new RuntimeClientError(
       'runtime_error',
-      'Stop AICloud before profile-state rollback so no process can write the SQLite database.'
+      'Stop imeteo before profile-state rollback so no process can write the SQLite database.'
     )
   }
 }

@@ -86,22 +86,22 @@ export function orcaCloudSignInReason(what: 'slack' | 'github' | 'linear' | 'dis
     case 'slack':
       return translate(
         'bots.cloudSignIn.slack',
-        'Slack connects through AICloud. Sign in to AICloud to continue.'
+        'Slack connects through imeteo. Sign in to imeteo to continue.'
       )
     case 'github':
       return translate(
         'bots.cloudSignIn.github',
-        'GitHub connects through AICloud. Sign in to AICloud to continue.'
+        'GitHub connects through imeteo. Sign in to imeteo to continue.'
       )
     case 'linear':
       return translate(
         'bots.cloudSignIn.linear',
-        'Linear connects through AICloud. Sign in to AICloud to continue.'
+        'Linear connects through imeteo. Sign in to imeteo to continue.'
       )
     case 'discord':
       return translate(
         'bots.cloudSignIn.discord',
-        'Discord connects through AICloud. Sign in to AICloud to continue.'
+        'Discord connects through imeteo. Sign in to imeteo to continue.'
       )
   }
 }

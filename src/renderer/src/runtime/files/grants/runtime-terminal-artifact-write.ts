@@ -117,7 +117,7 @@ export async function writeRuntimeTerminalArtifactFile(
     // Why: a grant can only rewrite a file that exists; the host has no route to recreate one.
     if (current === null && args.precondition.allowMissing === true) {
       throw new Error(
-        `${args.absolutePath} was deleted on its host; AICloud can't recreate it there.`
+        `${args.absolutePath} was deleted on its host; imeteo can't recreate it there.`
       )
     }
     const comparison = compareDiskWritePrecondition(args.precondition, current, args.content)

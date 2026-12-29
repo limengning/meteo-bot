@@ -16,7 +16,7 @@ export class SharedControlSocketGeneration {
     const generation = this.peek()
     return () => {
       if (!this.isCurrent(generation) || !ready()) {
-        throw new Error('Remote AICloud runtime changed before sending')
+        throw new Error('Remote imeteo runtime changed before sending')
       }
     }
   }

@@ -66,7 +66,7 @@ export function createCrewPartyRegistry({
         heads[0],
         [...component].sort().map((id) => {
           if (!isOrcaSessionId(id)) {
-            throw new Error(`Not an AICloud session id: ${id}`)
+            throw new Error(`Not an imeteo session id: ${id}`)
           }
           return formatOrcaSessionAddress(id)
         })

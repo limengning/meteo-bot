@@ -34,9 +34,9 @@ export function automationWontFire<B extends ListedBot>(
     const label = hasAutomationSchedule(automation)
       ? translate(
           'bots.cloudSignIn.automationScheduledOnly',
-          'Runs on its schedule only: its events are paused while signed out of AICloud'
+          'Runs on its schedule only: its events are paused while signed out of imeteo'
         )
-      : translate('bots.cloudSignIn.automationPaused', 'Paused while signed out of AICloud')
+      : translate('bots.cloudSignIn.automationPaused', 'Paused while signed out of imeteo')
     return { bot: owner, label, needsConnector: false }
   }
   const unheard = automationUnheardSources(
@@ -55,9 +55,9 @@ export function automationWontFire<B extends ListedBot>(
     const label = scheduled
       ? translate(
           'automations.webhooksOffScheduled',
-          'Runs on its schedule only: AICloud doesn’t support webhooks yet'
+          'Runs on its schedule only: imeteo doesn’t support webhooks yet'
         )
-      : translate('automations.webhooksOff', 'Won’t run: AICloud doesn’t support webhooks yet')
+      : translate('automations.webhooksOff', 'Won’t run: imeteo doesn’t support webhooks yet')
     return { bot, label, needsConnector: false }
   }
   const connectors = new Intl.ListFormat(getIntlLocale(), { type: 'disjunction' }).format(names)

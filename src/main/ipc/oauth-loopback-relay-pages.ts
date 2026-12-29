@@ -15,20 +15,20 @@ export const oauthLoopbackOutcomeHtml = ({ ok, heading, line }: OauthLoopbackOut
       (ok
         ? translateMain(
             'auth.callback.closeTabReturnOrca',
-            'You can close this tab and return to AICloud.'
+            'You can close this tab and return to imeteo.'
           )
-        : translateMain('auth.callback.returnAndTryAgain', 'Return to AICloud and try again.'))
+        : translateMain('auth.callback.returnAndTryAgain', 'Return to imeteo and try again.'))
   })
 
 export const oauthLoopbackHoldPendingHtml = (): string =>
   orcaCallbackOutcome({
     ok: null,
-    heading: translateMain('auth.callback.finishingInOrca', 'Finishing in AICloud'),
+    heading: translateMain('auth.callback.finishingInOrca', 'Finishing in imeteo'),
     line: translateMain(
       'auth.callback.checkInOrca',
-      'Return to AICloud to check whether sign-in completed.'
+      'Return to imeteo to check whether sign-in completed.'
     )
   })
 
 export const oauthLoopbackStrayMessage = (): string =>
-  translateMain('auth.callback.nothingToFinish', 'Nothing to finish here. Return to AICloud.')
+  translateMain('auth.callback.nothingToFinish', 'Nothing to finish here. Return to imeteo.')

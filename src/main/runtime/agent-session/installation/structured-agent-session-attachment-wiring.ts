@@ -78,7 +78,7 @@ export function installAgentSessionAttachments(deps: {
         if (!custodyWarned) {
           custodyWarned = true
           console.warn(
-            "[agent-session-attachments] keeping every upload: an older AICloud's chats can't be checked for them"
+            "[agent-session-attachments] keeping every upload: an older imeteo's chats can't be checked for them"
           )
         }
       }

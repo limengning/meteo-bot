@@ -76,7 +76,7 @@ export function resolveWindowFocusKey(
 function rejectRemoteWindowSelection(flags: ReadonlyMap<string, string | boolean>): void {
   rejectNonlocalSelectionFlags(
     flags,
-    '`orca window` commands; they act only on the AICloud windows of this computer. Drop the flag, or run the command on the other computer.'
+    '`orca window` commands; they act only on the imeteo windows of this computer. Drop the flag, or run the command on the other computer.'
   )
 }
 

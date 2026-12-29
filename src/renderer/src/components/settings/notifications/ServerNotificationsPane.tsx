@@ -76,7 +76,7 @@ export function ServerNotificationsPane({
           setting.state === 'unsupported'
             ? t(
                 'components.settings.notifications.server.unsupported',
-                'Update AICloud on {{host}} to change its notifications here.',
+                'Update imeteo on {{host}} to change its notifications here.',
                 { host }
               )
             : t(

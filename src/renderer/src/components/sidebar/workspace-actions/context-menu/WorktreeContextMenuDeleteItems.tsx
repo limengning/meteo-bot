@@ -32,7 +32,7 @@ export function WorktreeContextMenuDeleteItems({ model }: { model: WorktreeConte
         : removesProject
           ? t(
               'auto.components.sidebar.WorktreeContextMenu.f5ac91531d',
-              'Remove Project from AICloud'
+              'Remove Project from imeteo'
             )
           : lineageDescendantCount > 0
             ? t(

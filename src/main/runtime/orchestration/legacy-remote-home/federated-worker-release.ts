@@ -195,7 +195,7 @@ export async function releaseFederatedWorker(
     const detail = errorMessage(error)
     return {
       ...receipt,
-      lastError: `The execution host acknowledged ${remote.state}, but AICloud could not apply the confirmed release to the home projection: ${detail}`,
+      lastError: `The execution host acknowledged ${remote.state}, but imeteo could not apply the confirmed release to the home projection: ${detail}`,
       recovery: confirmedReleaseProjectionRecovery(args.dispatchId)
     }
   }

@@ -24,7 +24,7 @@ import {
   HERMES_SESSION_ID_PATTERN
 } from './hermes-managed-plugin-source'
 
-const GATEWAY_OUTDATED = "Hermes' gateway runs an older AICloud plugin and did not reload it"
+const GATEWAY_OUTDATED = "Hermes' gateway runs an older imeteo plugin and did not reload it"
 
 export const publishHermesSessionToolEnv: PublishSharedToolProcessSessionEnv = async ({
   env,
@@ -35,9 +35,7 @@ export const publishHermesSessionToolEnv: PublishSharedToolProcessSessionEnv = a
   agentVersion
 }) => {
   if (!new RegExp(`^${HERMES_SESSION_ID_PATTERN}$`).test(providerSessionId)) {
-    throw new Error(
-      'Hermes named its session with characters AICloud does not write to a file name'
-    )
+    throw new Error('Hermes named its session with characters imeteo does not write to a file name')
   }
   const home = await chatProfileHome(env)
   // Without Orca's plugin loaded in this profile nothing reads the file; its tools keep no identity.
@@ -90,7 +88,7 @@ export const hermesSessionEnvGap: SharedToolProcessSessionEnvGap = async ({
   }
   const home = await chatProfileHome(env)
   if (home === null || !(await pluginEnabled(home))) {
-    return "AICloud's agent status hooks for Hermes are off in the Hermes profile its chats run in"
+    return "imeteo's agent status hooks for Hermes are off in the Hermes profile its chats run in"
   }
   return (await ensureHermesGatewayPluginCurrent(home)) === 'stale' ? GATEWAY_OUTDATED : null
 }
@@ -120,7 +118,7 @@ async function writeStaged(file: string, values: Readonly<Record<string, string 
 function assertBotToolsCanBeReached(installed: boolean, version: string | undefined): void {
   if (!installed) {
     throw new AgentSessionAcquisitionRefusal(
-      "Hermes bots need AICloud's agent status hooks for Hermes.",
+      "Hermes bots need imeteo's agent status hooks for Hermes.",
       'botToolsNeedStatusHooks'
     )
   }

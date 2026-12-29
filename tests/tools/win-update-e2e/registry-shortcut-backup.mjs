@@ -18,7 +18,7 @@ export function discoverInstallRegistryState({ failClosed = false } = {}) {
     `$uninstallName = $null; $displayName = $null; $displayVersion = $null; $uninstallString = $null`,
     `foreach ($k in @(Get-ChildItem $un -ErrorAction SilentlyContinue)) {`,
     `  $dn = $k.GetValue('DisplayName'); $il = $k.GetValue('InstallLocation')`,
-    `  if ($dn -eq 'Orca' -or $dn -eq 'AICloud' -or ($il -and $il -match '\\\\Programs\\\\orca')) {`,
+    `  if ($dn -eq 'Orca' -or $dn -eq 'imeteo' -or ($il -and $il -match '\\\\Programs\\\\orca')) {`,
     `    $uninstallName = $k.PSChildName; $displayName = $dn; $displayVersion = $k.GetValue('DisplayVersion')`,
     `    $us = $k.GetValue('UninstallString'); if ($us) { $uninstallString = $us }`,
     `  }`,
@@ -26,7 +26,7 @@ export function discoverInstallRegistryState({ failClosed = false } = {}) {
     `$appName = $null; $installLocation = $null`,
     `foreach ($k in @(Get-ChildItem 'HKCU:\\Software' -ErrorAction SilentlyContinue)) {`,
     `  $il = $k.GetValue('InstallLocation'); $sn = $k.GetValue('ShortcutName')`,
-    `  if ($il -and ($sn -eq 'Orca' -or $sn -eq 'AICloud' -or $il -match 'orca')) {`,
+    `  if ($il -and ($sn -eq 'Orca' -or $sn -eq 'imeteo' -or $il -match 'orca')) {`,
     `    $appName = $k.PSChildName; $installLocation = $il`,
     `  }`,
     `}`,
@@ -91,7 +91,11 @@ function collectOrcaLnks(dir, out) {
     const full = path.join(dir, entry.name)
     if (entry.isDirectory()) {
       collectOrcaLnks(full, out)
-    } else if (entry.isFile() && /\.lnk$/i.test(entry.name) && /orca|aicloud/i.test(entry.name)) {
+    } else if (
+      entry.isFile() &&
+      /\.lnk$/i.test(entry.name) &&
+      /orca|aicloud|imeteo/i.test(entry.name)
+    ) {
       out.push(full)
     }
   }
@@ -231,8 +235,8 @@ function printMismatchWarning(manifest, expected, actual) {
   console.error('!! WIN-UPDATE-E2E: REGISTRY RESTORE VERIFICATION FAILED')
   console.error(`!! Expected InstallLocation: ${expected ?? '(none / no pre-existing install)'}`)
   console.error(`!! Actual   InstallLocation: ${actual ?? '(none)'}`)
-  console.error('!! Your REAL AICloud install pointer may be hijacked to the test directory.')
-  console.error('!! The next real AICloud update could install into the test location.')
+  console.error('!! Your REAL imeteo install pointer may be hijacked to the test directory.')
+  console.error('!! The next real imeteo update could install into the test location.')
   console.error('!! Recover manually by running these command(s) in an elevated-free shell:')
   for (const cmd of recovery) {
     console.error(`!!   ${cmd}`)

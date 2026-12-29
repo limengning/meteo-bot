@@ -961,7 +961,7 @@ export function recordScreenCrash(errorName: string, message: string, stack: str
 }
 
 export function recordSimulatedContainedCrash(run: string): CrashReport | null {
-  return recordScreenCrash('Error', 'AICloud crash test: screen render ' + run, '', 'about');
+  return recordScreenCrash('Error', 'imeteo crash test: screen render ' + run, '', 'about');
 }
 
 function recordFatalError(name: string, message: string, stack: string): void {
@@ -1003,8 +1003,8 @@ function endAfterFatal(): void {
 }
 
 export function recordSimulatedFatalCrash(run: string): void {
-  recordFatalError('Error', 'AICloud crash test: fatal JS error ' + run,
-    'Error: AICloud crash test: fatal JS error ' + run + '\n    at crashTest (about.ets:1:1)');
+  recordFatalError('Error', 'imeteo crash test: fatal JS error ' + run,
+    'Error: imeteo crash test: fatal JS error ' + run + '\n    at crashTest (about.ets:1:1)');
   endAfterFatal();
 }
 

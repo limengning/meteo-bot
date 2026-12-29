@@ -40,7 +40,7 @@ export function installChromeWebStoreBridge(): void {
         )
         return reply
       } catch {
-        return { error: 'AICloud could not handle this request' }
+        return { error: 'imeteo could not handle this request' }
       }
     },
     onEvent: (handler) => {

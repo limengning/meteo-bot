@@ -33,13 +33,13 @@ public struct PermissionWindowCopy: Equatable, Sendable {
     }
 
     private static let english = PermissionWindowCopy(
-        windowTitle: "Enable AICloud Computer Use",
+        windowTitle: "Enable imeteo Computer Use",
         checkingTitle: "Checking Computer Use",
         readyTitle: "Computer Use is Ready",
-        enableTitle: "Enable AICloud Computer Use",
+        enableTitle: "Enable imeteo Computer Use",
         checkingSubtitle: "Checking Accessibility and Screenshots.",
-        readySubtitle: "AICloud can use local apps when you ask.",
-        permissionSubtitle: "Grant permissions so AICloud can use apps when you ask.",
+        readySubtitle: "imeteo can use local apps when you ask.",
+        permissionSubtitle: "Grant permissions so imeteo can use apps when you ask.",
         accessibilityTitle: "Accessibility",
         accessibilityDetail: "Read and control app interfaces",
         screenshotsTitle: "Screenshots",
@@ -47,20 +47,20 @@ public struct PermissionWindowCopy: Equatable, Sendable {
         screenRecordingDescription: "Screen Recording",
         allowButton: "Allow",
         doneButton: "Done",
-        dragWindowTitle: "Drag AICloud Computer Use",
-        dragAccessibilityInstruction: "Drag AICloud Computer Use into the list above to allow Accessibility.",
-        dragScreenshotsInstruction: "Drag AICloud Computer Use into the list above to allow Screenshots.",
+        dragWindowTitle: "Drag imeteo Computer Use",
+        dragAccessibilityInstruction: "Drag imeteo Computer Use into the list above to allow Accessibility.",
+        dragScreenshotsInstruction: "Drag imeteo Computer Use into the list above to allow Screenshots.",
         closeButtonDescription: "Close"
     )
 
     private static let chinese = PermissionWindowCopy(
-        windowTitle: "启用气象智云计算机使用功能",
+        windowTitle: "启用 imeteo 计算机使用功能",
         checkingTitle: "正在检查计算机使用权限",
         readyTitle: "计算机使用功能已就绪",
-        enableTitle: "启用气象智云计算机使用功能",
+        enableTitle: "启用 imeteo 计算机使用功能",
         checkingSubtitle: "正在检查辅助功能和屏幕截图权限",
-        readySubtitle: "当你提出要求时，气象智云可以使用本地应用",
-        permissionSubtitle: "授予权限，以便气象智云在你提出要求时使用应用",
+        readySubtitle: "当你提出要求时，imeteo 可以使用本地应用",
+        permissionSubtitle: "授予权限，以便 imeteo 在你提出要求时使用应用",
         accessibilityTitle: "辅助功能",
         accessibilityDetail: "读取并控制应用界面",
         screenshotsTitle: "屏幕截图",
@@ -68,9 +68,9 @@ public struct PermissionWindowCopy: Equatable, Sendable {
         screenRecordingDescription: "屏幕录制",
         allowButton: "允许",
         doneButton: "完成",
-        dragWindowTitle: "拖入 AICloud Computer Use",
-        dragAccessibilityInstruction: "将 AICloud Computer Use 拖入上方列表以允许辅助功能",
-        dragScreenshotsInstruction: "将 AICloud Computer Use 拖入上方列表以允许屏幕截图",
+        dragWindowTitle: "拖入 imeteo Computer Use",
+        dragAccessibilityInstruction: "将 imeteo Computer Use 拖入上方列表以允许辅助功能",
+        dragScreenshotsInstruction: "将 imeteo Computer Use 拖入上方列表以允许屏幕截图",
         closeButtonDescription: "关闭"
     )
 

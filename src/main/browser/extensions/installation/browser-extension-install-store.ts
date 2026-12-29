@@ -13,7 +13,7 @@ const INSTALLED_FILE_NAME = 'installed.json'
 const REMOVALS_FILE_NAME = 'uninstalled.json'
 const DEGRADED_READ_RETRY_MS = 1_000
 const UNREADABLE_LIST_ERROR =
-  'The installed browser extension list could not be read; refusing to overwrite it. Restart AICloud and try again.'
+  'The installed browser extension list could not be read; refusing to overwrite it. Restart imeteo and try again.'
 
 const installedExtensionSchema = lazyZodSchema(() =>
   z.object({

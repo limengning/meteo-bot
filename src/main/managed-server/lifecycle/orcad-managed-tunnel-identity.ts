@@ -56,8 +56,8 @@ export class OrcadManagedIdentityError extends Error {
   ): OrcadManagedIdentityError {
     return new OrcadManagedIdentityError(
       'foreign-port',
-      `the server on remote port ${remotePort} is not this host’s AICloud server ` +
-        '(another AICloud may be using that port)',
+      `the server on remote port ${remotePort} is not this host’s imeteo server ` +
+        '(another imeteo may be using that port)',
       detail,
       sealed
     )
@@ -73,10 +73,10 @@ export class OrcadManagedIdentityError extends Error {
     const selector = quotePosixShellUnlessPlain(environment.id)
     return new OrcadManagedIdentityError(
       'replaced-server',
-      `${environmentName} is not the AICloud server this desktop paired with (AICloud now connects ` +
+      `${environmentName} is not the imeteo server this desktop paired with (imeteo now connects ` +
         'to the host as a different SSH user, or the server was reinstalled), so reconnecting ' +
         `won’t restore access. To pair with the host’s current server, open the ⋯ menu on ` +
-        `${environmentName} in Settings › Remote AICloud Servers and choose Forget… (or run ` +
+        `${environmentName} in Settings › Remote imeteo Servers and choose Forget… (or run ` +
         `\`orca environment forget --environment ${selector} --yes\`), then click ` +
         'Connect on the SSH host',
       detail
@@ -114,7 +114,7 @@ export class OrcadManagedIdentityError extends Error {
 
 function wslHostServerExplanation(distro: string): string {
   return (
-    `the AICloud server in ${distro} is not the one this desktop paired with (it was ` +
+    `the imeteo server in ${distro} is not the one this desktop paired with (it was ` +
     'reinstalled or its identity was reset), so reconnecting won’t restore access. Remove ' +
     'the WSL host and add it again'
   )
@@ -139,7 +139,7 @@ export class OrcadManagedPairingRejectedError extends Error {
   readonly code = ORCAD_PAIRING_REJECTED_CODE
   constructor(detail: string) {
     super(
-      `${ORCAD_PAIRING_REJECTED_CODE}: this host’s AICloud server no longer accepts ` +
+      `${ORCAD_PAIRING_REJECTED_CODE}: this host’s imeteo server no longer accepts ` +
         `this desktop's pairing (its saved devices were reset, or this desktop was removed ` +
         `there), so reconnecting alone won't restore access: ${detail}`
     )
@@ -220,7 +220,7 @@ export function deployedOrcadTunnelChecks(
         ? verifyOrcadPairingIdentity(pairedRuntimeConnectionFromOffer(pairing), {
             runtimeId: readiness.runtimeId || null
           })
-        : { verdict: 'foreign', detail: 'This host’s AICloud server published an invalid pairing.' }
+        : { verdict: 'foreign', detail: 'This host’s imeteo server published an invalid pairing.' }
     }
   }
 }

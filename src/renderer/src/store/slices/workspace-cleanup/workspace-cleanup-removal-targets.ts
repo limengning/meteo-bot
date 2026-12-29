@@ -76,7 +76,7 @@ function ambiguousHostFailure(
       reasonCode: 'host-owner-unclear',
       message: translate(
         'auto.store.slices.workspace.cleanup.hostUnresolved',
-        'AICloud cannot tell which host owns this workspace. Refresh projects and review it again.'
+        'imeteo cannot tell which host owns this workspace. Refresh projects and review it again.'
       )
     }
   }

@@ -203,7 +203,7 @@ export function withSkippedIdentityFileDetail(
     return error
   }
   const detail = [...skipped].map(([keyPath, problem]) => `"${keyPath}" (${problem})`).join(', ')
-  error.message = `${error.message.replace(/\.$/, '')}. AICloud skipped identity file ${detail}.`
+  error.message = `${error.message.replace(/\.$/, '')}. imeteo skipped identity file ${detail}.`
   return error
 }
 

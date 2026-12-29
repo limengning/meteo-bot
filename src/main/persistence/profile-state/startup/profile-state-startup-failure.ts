@@ -96,7 +96,7 @@ export function formatProfileStateStartupFailure(
         ),
         translate(
           'profileState.startupFailure.repairCommand',
-          'Stop AICloud, then run `{{command}}` to repair only the damaged parts and keep everything else. AICloud keeps a copy of the damaged file.',
+          'Stop imeteo, then run `{{command}}` to repair only the damaged parts and keep everything else. imeteo keeps a copy of the damaged file.',
           {
             command: `orca profile state rollback --repair --profile-id ${error.profileId}`
           }
@@ -115,7 +115,7 @@ export function formatProfileStateStartupFailure(
     return [
       translate(
         'profileState.startupFailure.sqliteUnreadable',
-        'AICloud cannot safely open the active profile because its SQLite state is unreadable.'
+        'imeteo cannot safely open the active profile because its SQLite state is unreadable.'
       ),
       translate('profileState.startupFailure.legacyJsonPath', 'Legacy JSON path: {{path}}', {
         path: error.dataFile
@@ -127,7 +127,7 @@ export function formatProfileStateStartupFailure(
       retainedExports,
       translate(
         'profileState.startupFailure.chooseRecoveryArtifact',
-        'Stop AICloud, then run `{{command}}` and choose a known-good recovery artifact.',
+        'Stop imeteo, then run `{{command}}` and choose a known-good recovery artifact.',
         { command: 'orca profile state exports' }
       ),
       translate(
@@ -145,7 +145,7 @@ export function formatProfileStateStartupFailure(
     return [
       translate(
         'profileState.startupFailure.authorityAmbiguous',
-        'AICloud cannot safely choose a profile-state authority: {{detail}}',
+        'imeteo cannot safely choose a profile-state authority: {{detail}}',
         { detail: error.message }
       ),
       translate(
@@ -154,7 +154,7 @@ export function formatProfileStateStartupFailure(
       ),
       translate(
         'profileState.startupFailure.authorityCopyFirst',
-        'Stop AICloud and copy the profile directory before choosing which state to keep.'
+        'Stop imeteo and copy the profile directory before choosing which state to keep.'
       ),
       translate(
         'profileState.startupFailure.authorityKeepJson',
@@ -194,19 +194,19 @@ export function formatProfileStateStartupFailure(
   if (failureClass === 'newer-schema') {
     return translate(
       'profileState.startupFailure.newerSchema',
-      'This profile was saved by a newer version of AICloud. Open it with that version or a newer release. Your profile has not been changed.'
+      'This profile was saved by a newer version of imeteo. Open it with that version or a newer release. Your profile has not been changed.'
     )
   }
   if (failureClass === 'revision-conflict') {
     return translate(
       'profileState.startupFailure.revisionConflict',
-      'The active profile changed while AICloud was starting. Close other AICloud processes using this profile, then restart AICloud.'
+      'The active profile changed while imeteo was starting. Close other imeteo processes using this profile, then restart imeteo.'
     )
   }
   if (failureClass === 'writer-unavailable') {
     return translate(
       'profileState.startupFailure.writerUnavailable',
-      'AICloud could not start profile persistence. Restart AICloud; if the problem continues, repair or reinstall this build.'
+      'imeteo could not start profile persistence. Restart imeteo; if the problem continues, repair or reinstall this build.'
     )
   }
 
@@ -221,16 +221,16 @@ export function profileStatePublicationFailureText(
   return [
     translate(
       'profileState.startupFailure.publicationUnavailable',
-      'AICloud could not safely publish profile state in {{directory}}.',
+      'imeteo could not safely publish profile state in {{directory}}.',
       { directory }
     ),
     translate(
       'profileState.startupFailure.publicationNeedsHardLinks',
-      'This location must support hard links, and AICloud needs permission to create them.'
+      'This location must support hard links, and imeteo needs permission to create them.'
     ),
     translate(
       'profileState.startupFailure.publicationMoveData',
-      'Close AICloud and orcad before checking folder permissions or moving the complete AICloud data directory to a writable local filesystem that supports hard links, such as APFS, NTFS, or ext4.'
+      'Close imeteo and orcad before checking folder permissions or moving the complete imeteo data directory to a writable local filesystem that supports hard links, such as APFS, NTFS, or ext4.'
     ),
     translate(
       'profileState.startupFailure.publicationKeepFiles',
@@ -246,7 +246,7 @@ export function profileStateWalFailureText(
   return [
     translate(
       'profileState.startupFailure.walSharedMemoryUnavailable',
-      'AICloud could not use SQLite WAL shared memory in {{directory}}.',
+      'imeteo could not use SQLite WAL shared memory in {{directory}}.',
       { directory }
     ),
     translate(
@@ -259,7 +259,7 @@ export function profileStateWalFailureText(
     ),
     translate(
       'profileState.startupFailure.walDirectorySettings',
-      'Set {{cliSetting}} for the AICloud CLI or {{serverSetting}} when starting orcad directly.',
+      'Set {{cliSetting}} for the imeteo CLI or {{serverSetting}} when starting orcad directly.',
       { cliSetting: 'ORCA_USER_DATA_PATH', serverSetting: 'ORCA_USER_DATA' }
     )
   ].join('\n')

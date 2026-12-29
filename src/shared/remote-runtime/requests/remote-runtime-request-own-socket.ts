@@ -120,7 +120,7 @@ export async function sendRemoteRuntimeRequestOnOwnSocket<TResult>(
       function onTimeout(): void {
         failUnanswered(
           'runtime_timeout',
-          'Timed out waiting for the remote AICloud runtime to respond.'
+          'Timed out waiting for the remote imeteo runtime to respond.'
         )
       }
 
@@ -204,7 +204,7 @@ export async function sendRemoteRuntimeRequestOnOwnSocket<TResult>(
               if (request === null) {
                 throw new RemoteRuntimeClientError(
                   'remote_runtime_unavailable',
-                  'Remote AICloud runtime request was released before it could be sent.',
+                  'Remote imeteo runtime request was released before it could be sent.',
                   { pairingStage: router.pairingStage, data: { requestSent: false } }
                 )
               }
@@ -283,7 +283,7 @@ export async function sendRemoteRuntimeRequestOnOwnSocket<TResult>(
 
       function onOpen(): void {
         stopLiveness = startRemoteRuntimeRequestSocketLiveness(ws!, () =>
-          failUnavailable('Remote AICloud runtime stopped responding; the connection was reset.')
+          failUnavailable('Remote imeteo runtime stopped responding; the connection was reset.')
         )
         ws?.send(handshake.helloText())
       }

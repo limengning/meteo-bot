@@ -120,7 +120,7 @@ export function launchOrcaApp(): void {
 
   throw new RuntimeClientError(
     'runtime_open_failed',
-    'Could not determine how to launch AICloud. Start AICloud manually and try again.'
+    'Could not determine how to launch imeteo. Start imeteo manually and try again.'
   )
 }
 

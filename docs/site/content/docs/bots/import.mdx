@@ -6,18 +6,18 @@ keywords: ['bots', 'import bot', 'migrate bot', 'bring over bot']
 
 import { Callout } from '@/components/docs/prose'
 
-If you already have a bot in another app, you can bring over its persona, memory, abilities and schedules. Your new AICloud bot reads the old one, shows you a plan, and sets itself up once you approve. The old bot is only read, never changed.
+If you already have a bot in another app, you can bring over its persona, memory, abilities and schedules. Your new imeteo bot reads the old one, shows you a plan, and sets itself up once you approve. The old bot is only read, never changed.
 
 ## Start an import
 
-In the sidebar's **Bots** section, select **+**, then **New bot** → **Import from another app…**. AICloud looks on this computer for bots in the bot apps it supports and lists what it finds. When it finds some, AICloud may also offer to bring one over on its own.
+In the sidebar's **Bots** section, select **+**, then **New bot** → **Import from another app…**. imeteo looks on this computer for bots in the bot apps it supports and lists what it finds. When it finds some, imeteo may also offer to bring one over on its own.
 
-- **A bot AICloud found:** pick it, name your new bot, and create it.
-- **Another app…:** for a bot AICloud doesn't find on its own. Copy the message AICloud gives you and send it to your old bot; it copies its files into a folder. Add that folder, paste the old bot's reply if it wrote one, then name your new bot and create it.
+- **A bot imeteo found:** pick it, name your new bot, and create it.
+- **Another app…:** for a bot imeteo doesn't find on its own. Copy the message imeteo gives you and send it to your old bot; it copies its files into a folder. Add that folder, paste the old bot's reply if it wrote one, then name your new bot and create it.
 
-## Where AICloud looks
+## Where imeteo looks
 
-For a bot AICloud found, it looks in that app's usual folder on this computer. It reads the old bot's persona or instructions, notes about you, memory, abilities and schedules, and the names of the channels and tools it used. For **Another app…**, it reads the plain files in the folder your old bot made.
+For a bot imeteo found, it looks in that app's usual folder on this computer. It reads the old bot's persona or instructions, notes about you, memory, abilities and schedules, and the names of the channels and tools it used. For **Another app…**, it reads the plain files in the folder your old bot made.
 
 What the old app calls skills come over as the bot's **abilities**. Abilities that shipped with the old app stay behind.
 
@@ -26,16 +26,16 @@ What the old app calls skills come over as the bot's **abilities**. Abilities th
 Before it sets anything up, your new bot shows you a plan of what it found, in groups:
 
 - **Comes over:** its persona becomes the bot's soul, facts about you go into memory, its abilities come in the same format, and its schedules become automations.
-- **Changes:** for example, results it used to post in a chat app AICloud doesn't have now come to the bot's chat in AICloud, many small notes become a few memory topics, and a Discord connection becomes the bot's own Discord channel.
-- **Stays behind:** chat apps AICloud doesn't connect to (such as WhatsApp), chat history, model settings, abilities that came with the old app, routines that only run a script, and keys and logins.
+- **Changes:** for example, results it used to post in a chat app imeteo doesn't have now come to the bot's chat in imeteo, many small notes become a few memory topics, and a Discord connection becomes the bot's own Discord channel.
+- **Stays behind:** chat apps imeteo doesn't connect to (such as WhatsApp), chat history, model settings, abilities that came with the old app, routines that only run a script, and keys and logins.
 
 Answer in the chat: import all of it, or say what to leave out. The bot doesn't set anything up until you do.
 
 <Callout title="Keys and logins stay behind">
-  AICloud's import reader skips key, login and session files, and leaves out lines that look like
+  imeteo's import reader skips key, login and session files, and leaves out lines that look like
   secrets. That check is best effort: it can miss a secret that doesn't look like one. A reply you
   paste from the old bot is saved as you pasted it. Before you import, remove any keys or tokens
-  from that reply and from an exported folder. You reconnect each service in AICloud; see
+  from that reply and from an exported folder. You reconnect each service in imeteo; see
   [Channels](/docs/bots/channels).
 </Callout>
 
@@ -47,7 +47,7 @@ Answer in the chat: import all of it, or say what to leave out. The bot doesn't 
 - If something needs Discord or Google, the bot offers to connect it. Automations started by events wait until that channel is added.
 - Your new bot runs on your own Claude Code or Codex sign-in, or another supported agent, not on the old app's model settings.
 
-For a bot AICloud found on this computer, you can bring over anything new later. Start the import again and pick the same old bot; AICloud offers to **Update** the bot you made. It adds only what is new or changed and keeps the edits you made in AICloud.
+For a bot imeteo found on this computer, you can bring over anything new later. Start the import again and pick the same old bot; imeteo offers to **Update** the bot you made. It adds only what is new or changed and keeps the edits you made in imeteo.
 
 ## Next steps
 

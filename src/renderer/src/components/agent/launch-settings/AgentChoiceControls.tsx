@@ -200,7 +200,7 @@ export function AgentChoiceFields({
         <p data-agent-model-list-fallback className="text-xs text-muted-foreground">
           {t(
             'settings.agents.modelListFallback',
-            'Built-in list. AICloud could not get a model list from this host.'
+            'Built-in list. imeteo could not get a model list from this host.'
           )}
         </p>
       ) : null}

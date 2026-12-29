@@ -82,7 +82,7 @@ export function buildDocJsonLd({
       publisher: ORGANIZATION,
       isPartOf: {
         '@type': 'WebSite',
-        name: 'AICloud Docs',
+        name: 'imeteo Docs',
         url: `${SITE_URL}/docs`
       }
     }
@@ -91,14 +91,14 @@ export function buildDocJsonLd({
   if (isIndexPage) {
     graph.push({
       '@type': 'SoftwareApplication',
-      name: 'AICloud',
+      name: 'imeteo',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'macOS, Windows, Linux',
       url: SITE_URL,
       downloadUrl: `${SITE_URL}/download`,
       license: 'https://github.com/stablyai/orca/blob/main/LICENSE',
       description:
-        'AICloud is the open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other coding agents in parallel across isolated git worktrees.',
+        'imeteo is the open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other coding agents in parallel across isolated git worktrees.',
       offers: {
         '@type': 'Offer',
         price: '0',

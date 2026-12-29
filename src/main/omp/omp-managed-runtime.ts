@@ -65,7 +65,7 @@ export const OMP_MANAGED_CLI: ManagedAgentCli = {
     ...followLatestRelease(fetchLatestPin),
     // OMP reads this beside its bin folder and leaves updates to the named manager instead of replacing itself.
     prepare: (folder) =>
-      writeFile(join(folder, 'manager.json'), JSON.stringify({ name: 'AICloud' })),
+      writeFile(join(folder, 'manager.json'), JSON.stringify({ name: 'imeteo' })),
     validate: (folder, pin, signal) =>
       requireRuntimeAnswersVersion(
         executable(folder),

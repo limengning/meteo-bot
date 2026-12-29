@@ -5,12 +5,12 @@ const RUNTIME_REFUSAL_EXPLANATIONS: ReadonlyMap<string, (subject: string) => str
   [
     'terminal_tab_live',
     (terminal: string) =>
-      `AICloud did not close the tab of terminal ${terminal}: another terminal in it may still be running. To close the whole tab, use the handle of the running terminal and --tab. If none is running, close each terminal without --tab.`
+      `imeteo did not close the tab of terminal ${terminal}: another terminal in it may still be running. To close the whole tab, use the handle of the running terminal and --tab. If none is running, close each terminal without --tab.`
   ],
   [
     'terminal_tab_pinned',
     (terminal: string) =>
-      `Terminal ${terminal} is in a pinned tab, so AICloud did not close it. Unpin the tab in AICloud first.`
+      `Terminal ${terminal} is in a pinned tab, so imeteo did not close it. Unpin the tab in imeteo first.`
   ]
 ])
 

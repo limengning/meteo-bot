@@ -144,7 +144,7 @@ async function resolveAgyCollection(signal?: AbortSignal): Promise<string | null
   }
   if (locked.value.includes('<true>')) {
     throw new Error(
-      'Your Linux keyring is locked, so AICloud cannot read or switch the Antigravity account. Unlock the keyring (for example in Passwords and Keys) and try again.'
+      'Your Linux keyring is locked, so imeteo cannot read or switch the Antigravity account. Unlock the keyring (for example in Passwords and Keys) and try again.'
     )
   }
   if (!locked.value.includes('<false>')) {

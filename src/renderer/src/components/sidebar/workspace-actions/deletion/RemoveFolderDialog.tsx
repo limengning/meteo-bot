@@ -116,11 +116,11 @@ const RemoveFolderDialog = React.memo(function RemoveFolderDialog() {
       ? null
       : t(
           'auto.components.sidebar.RemoveFolderDialog.linkedWorkspaceWarning',
-          '{{count}} workspaces in this project will also be removed from AICloud.',
+          '{{count}} workspaces in this project will also be removed from imeteo.',
           {
             count: linkedWorkspaceCount,
             defaultValue_one:
-              '{{count}} workspace in this project will also be removed from AICloud.'
+              '{{count}} workspace in this project will also be removed from imeteo.'
           }
         )
 
@@ -153,24 +153,24 @@ const RemoveFolderDialog = React.memo(function RemoveFolderDialog() {
   const description = folderWorkspaceId
     ? t(
         'wslMove.leftOut.removeFolderConfirm',
-        'This only removes {{name}} from AICloud on this computer. Its files stay where they are, and its group’s Archive script doesn’t run.',
+        'This only removes {{name}} from imeteo on this computer. Its files stay where they are, and its group’s Archive script doesn’t run.',
         { name: NAME_TOKEN }
       )
     : onRecipeVmServer || isRuntimeOwnedSshTargetId(sshConnectionId)
       ? t(
           'auto.components.sidebar.RemoveFolderDialog.removeDescriptionVmRecipe',
-          'This removes {{name}} from AICloud. Its VM recipe determines whether the environment and its files are permanently deleted.',
+          'This removes {{name}} from imeteo. Its VM recipe determines whether the environment and its files are permanently deleted.',
           { name: NAME_TOKEN }
         )
       : sshHostLabel
         ? t(
             'auto.components.sidebar.RemoveFolderDialog.removeDescriptionSsh',
-            'This only removes {{name}} from AICloud. Its files stay on {{host}} — re-add that SSH host to recover it.',
+            'This only removes {{name}} from imeteo. Its files stay on {{host}} — re-add that SSH host to recover it.',
             { name: NAME_TOKEN, host: sshHostLabel }
           )
         : t(
             'auto.components.sidebar.RemoveFolderDialog.removeDescriptionLocal',
-            'This only removes {{name}} from AICloud. It is still on your disk.',
+            'This only removes {{name}} from imeteo. It is still on your disk.',
             { name: NAME_TOKEN }
           )
   const [descriptionBeforeName, descriptionAfterName] = description.split(NAME_TOKEN)

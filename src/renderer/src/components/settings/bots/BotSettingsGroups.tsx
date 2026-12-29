@@ -104,7 +104,7 @@ export function BotAccountGroup({ account }: { account: BotSettingsAccount }): R
   return (
     <BotHostGroup
       icon={UserRound}
-      title={account.email ?? t('settings.bots.group.noAccount', 'AICloud account')}
+      title={account.email ?? t('settings.bots.group.noAccount', 'imeteo account')}
       detail={
         !account.email
           ? t('settings.bots.group.notSignedIn', 'Not signed in · {{computers}}', { computers })
@@ -247,8 +247,8 @@ function useServerAccountLine(computer: BotSettingsComputer): string | null {
     return account.email ?? null
   }
   return account.state === 'signed-out'
-    ? t('settings.bots.group.signedOut', 'Signed out of AICloud')
-    : t('settings.bots.group.signInChanged', 'AICloud sign-in changed')
+    ? t('settings.bots.group.signedOut', 'Signed out of imeteo')
+    : t('settings.bots.group.signInChanged', 'imeteo sign-in changed')
 }
 
 function ServerGroup({ computer }: { computer: BotSettingsComputer }): React.JSX.Element {

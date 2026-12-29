@@ -1,13 +1,13 @@
 <h1 align="center">
-  <a href="https://orca.dev"><img src="../../resources/build/icon.png" alt="气象智云" width="64" valign="middle" /></a> 气象智云
+  <a href="https://orca.dev"><img src="../../resources/build/icon.png" alt="imeteo" width="64" valign="middle" /></a> imeteo
 </h1>
 
 <p align="center">
   <a href="https://github.com/stablyai/orca"><img src="https://img.shields.io/github/stars/stablyai/orca?style=flat&amp;label=%E2%98%85&amp;color=08C" alt="GitHub Star 数" /></a>
   <a href="https://github.com/stablyai/orca/releases"><img src="../assets/readme-downloads.svg" alt="所有版本的总下载量" /></a>
   <img src="https://img.shields.io/badge/license-MIT-08C?style=flat" alt="许可证: MIT" />
-  <a href="https://discord.gg/fzjDKHxv8Q"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="加入 气象智云 Discord" /></a>
-  <a href="https://x.com/orca_build"><img src="https://img.shields.io/badge/X-000000?logo=x&logoColor=white" alt="在 X 上关注 气象智云" /></a>
+  <a href="https://discord.gg/fzjDKHxv8Q"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="加入 imeteo Discord" /></a>
+  <a href="https://x.com/orca_build"><img src="https://img.shields.io/badge/X-000000?logo=x&logoColor=white" alt="在 X 上关注 imeteo" /></a>
   <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-4493F8?style=flat-square" alt="支持的平台：macOS、Windows 和 Linux" />
 </p>
 
@@ -21,10 +21,10 @@
   开源。一切都用你自己的：你的 Claude Code 或 Codex、你的本地或远程机器、你的工具。从 Slack 或手机发起请求。需要你时，只隔一个标签页。
 </p>
 
-<h3 align="center"><a href="https://orca.dev/download"><ins>下载 气象智云</ins></a> &nbsp;·&nbsp; <a href="https://orca.dev/bots"><ins>探索 Bot →</ins></a></h3>
+<h3 align="center"><a href="https://orca.dev/download"><ins>下载 imeteo</ins></a> &nbsp;·&nbsp; <a href="https://orca.dev/bots"><ins>探索 Bot →</ins></a></h3>
 
 <p align="center">
-  <img src="../assets/readme-hero.jpg" alt="气象智云 桌面应用，显示 Bot、智能体对话、diff 和已更改的文件；前方是 气象智云 移动应用，在 Bot 对话中显示同一个修复" width="960" />
+  <img src="../assets/readme-hero.jpg" alt="imeteo 桌面应用，显示 Bot、智能体对话、diff 和已更改的文件；前方是 imeteo 移动应用，在 Bot 对话中显示同一个修复" width="960" />
 </p>
 
 ## 特性
@@ -33,15 +33,15 @@
 <tr>
 <td width="50%" valign="middle">
 
-### 气象智云 Bots
+### imeteo Bots
 
-在 Slack、Linear 或 GitHub 里让 Bot 修一个 bug，回来时就能看到一个测试过的 PR。它运行在你自己的 Claude Code 或 Codex 上。在 气象智云 中打开它的工作，即可评审或随时介入。
+在 Slack、Linear 或 GitHub 里让 Bot 修一个 bug，回来时就能看到一个测试过的 PR。它运行在你自己的 Claude Code 或 Codex 上。在 imeteo 中打开它的工作，即可评审或随时介入。
 
 [概览](https://orca.dev/bots) · [安全](https://orca.dev/docs/bots/security) · [文档 →](https://orca.dev/docs/bots)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/bots"><picture><source srcset="../assets/readme-features/bots.webp" type="image/webp"><img src="../assets/readme-features/bots.poster.jpg" alt="气象智云 中的一个 Bot：用两个 worker 修复了结账 bug，关联了 PR，正在等待你回答一个问题" width="100%" /></picture></a>
+  <a href="https://orca.dev/bots"><picture><source srcset="../assets/readme-features/bots.webp" type="image/webp"><img src="../assets/readme-features/bots.poster.jpg" alt="imeteo 中的一个 Bot：用两个 worker 修复了结账 bug，关联了 PR，正在等待你回答一个问题" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -55,7 +55,7 @@
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/mobile"><picture><source srcset="../assets/feature-wall/mobile-companion-app-showcase.gif" type="image/gif"><img src="../assets/feature-wall/mobile-companion-app-showcase.jpg" alt="气象智云 桌面端与移动 companion 应用" width="100%" /></picture></a>
+  <a href="https://orca.dev/docs/mobile"><picture><source srcset="../assets/feature-wall/mobile-companion-app-showcase.gif" type="image/gif"><img src="../assets/feature-wall/mobile-companion-app-showcase.jpg" alt="imeteo 桌面端与移动 companion 应用" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -111,7 +111,7 @@ Ghostty 级终端，支持 WebGL 渲染、无限分屏，以及重启后依然�
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/review/linear"><picture><source srcset="../../resources/onboarding/feature-wall/tile-03.webp" type="image/webp"><img src="../../resources/onboarding/feature-wall/tile-03.poster.jpg" alt="气象智云 中的 GitHub 与 Linear 任务工作流" width="100%" /></picture></a>
+  <a href="https://orca.dev/docs/review/linear"><picture><source srcset="../../resources/onboarding/feature-wall/tile-03.webp" type="image/webp"><img src="../../resources/onboarding/feature-wall/tile-03.poster.jpg" alt="imeteo 中的 GitHub 与 Linear 任务工作流" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -133,7 +133,7 @@ Ghostty 级终端，支持 WebGL 渲染、无限分屏，以及重启后依然�
 
 ### 标注 AI Diff
 
-在任意 diff 行上添加评论并发回给智能体 — 评审、编辑、提交，全程无需离开 气象智云。
+在任意 diff 行上添加评论并发回给智能体 — 评审、编辑、提交，全程无需离开 imeteo。
 
 [文档 →](https://orca.dev/docs/review/annotate-ai-diff)
 
@@ -159,15 +159,15 @@ VS Code 的编辑器，处处自动保存 — 把文件或图片直接拖入智�
 <tr>
 <td width="50%" valign="middle">
 
-### 气象智云 CLI
+### imeteo CLI
 
-智能体也能驱动 气象智云 — 用 `orca worktree create`、`snapshot`、`click` 和 `fill` 把每个工作流脚本化。
+智能体也能驱动 imeteo — 用 `orca worktree create`、`snapshot`、`click` 和 `fill` 把每个工作流脚本化。
 
 [文档 →](https://orca.dev/docs/cli/overview)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/cli/overview"><picture><source srcset="../../resources/onboarding/feature-wall/tile-09.webp" type="image/webp"><img src="../../resources/onboarding/feature-wall/tile-09.poster.jpg" alt="从 CLI 脚本化 气象智云" width="100%" /></picture></a>
+  <a href="https://orca.dev/docs/cli/overview"><picture><source srcset="../../resources/onboarding/feature-wall/tile-09.webp" type="image/webp"><img src="../../resources/onboarding/feature-wall/tile-09.poster.jpg" alt="从 CLI 脚本化 imeteo" width="100%" /></picture></a>
 </td>
 </tr>
 </table>
@@ -187,7 +187,7 @@ VS Code 的编辑器，处处自动保存 — 把文件或图片直接拖入智�
 
 ## 支持的智能体
 
-适配**任何 CLI 智能体** — 只要能在终端里运行，就能在 气象智云 里运行。
+适配**任何 CLI 智能体** — 只要能在终端里运行，就能在 imeteo 里运行。
 
 <p>
   <a href="https://docs.anthropic.com/claude/docs/claude-code"><kbd><img src="../assets/claude-logo.svg" alt="Claude Code logo" width="16" valign="middle" /> Claude Code</kbd></a> &nbsp;
@@ -261,9 +261,9 @@ yay -S stably-orca-bin
 
 - **Discord:** 加入 **[Discord](https://discord.gg/fzjDKHxv8Q)** 社区。
 - **Twitter / X:** 关注 **[@orca_build](https://x.com/orca_build)** 获取更新和公告。
-- **微信:** [加入 气象智云 社区微信群](https://orca.dev/wechat)。如果群已满，请在 24 小时后再来看看。
+- **微信:** [加入 imeteo 社区微信群](https://orca.dev/wechat)。如果群已满，请在 24 小时后再来看看。
 - **反馈与想法:** 我们发布很快。缺少什么功能？[提交功能请求](https://github.com/stablyai/orca/issues)。
-- **隐私:** 查看[隐私与遥测文档](https://orca.dev/docs/telemetry)，了解 气象智云 收集哪些匿名使用数据以及如何退出。
+- **隐私:** 查看[隐私与遥测文档](https://orca.dev/docs/telemetry)，了解 imeteo 收集哪些匿名使用数据以及如何退出。
 - **支持我们:** 给这个仓库点 [Star](https://github.com/stablyai/orca)，关注我们的日常发布。
 
 ---
@@ -273,9 +273,9 @@ yay -S stably-orca-bin
 想要贡献代码或在本地运行？请参阅我们的 [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) 指南。
 
 <a href="https://github.com/stablyai/orca/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=stablyai/orca" alt="气象智云 贡献者" />
+  <img src="https://contrib.rocks/image?repo=stablyai/orca" alt="imeteo 贡献者" />
 </a>
 
 ## 许可证
 
-气象智云 是自由且开源的软件，遵循 [MIT 许可证](../../LICENSE)。
+imeteo 是自由且开源的软件，遵循 [MIT 许可证](../../LICENSE)。

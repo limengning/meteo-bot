@@ -137,7 +137,7 @@ async function listProjectsForMemberSelection(client: RuntimeClient): Promise<Pr
     if (error instanceof RuntimeClientError && error.code === 'method_not_found') {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'This AICloud server does not support Multi-Repo Project member selection yet. Update AICloud on the server and try again.'
+        'This imeteo server does not support Multi-Repo Project member selection yet. Update imeteo on the server and try again.'
       )
     }
     throw error

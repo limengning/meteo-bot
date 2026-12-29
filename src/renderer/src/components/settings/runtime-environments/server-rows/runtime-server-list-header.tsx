@@ -47,7 +47,7 @@ export function RuntimeServerListHeader(): React.JSX.Element {
               aria-haspopup="dialog"
               aria-label={t(
                 'auto.components.status.bar.RemoteServerUpdateStatusSegment.updatingTooltip',
-                'Remote AICloud Server updates are in progress'
+                'Remote imeteo Server updates are in progress'
               )}
               onClick={openUpdates}
             >

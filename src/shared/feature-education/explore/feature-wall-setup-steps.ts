@@ -32,10 +32,10 @@ export const FEATURE_WALL_SETUP_STEPS: readonly FeatureWallSetupStep[] = [
   },
   {
     id: 'browser',
-    name: "Use AICloud's browser",
-    subtitle: "Use AICloud's browser",
+    name: "Use imeteo's browser",
+    subtitle: "Use imeteo's browser",
     description:
-      'Browse your web app without leaving AICloud. Grab any element and send its exact source and styles to an agent with one click.'
+      'Browse your web app without leaving imeteo. Grab any element and send its exact source and styles to an agent with one click.'
   },
   {
     id: 'notifications',
@@ -45,10 +45,10 @@ export const FEATURE_WALL_SETUP_STEPS: readonly FeatureWallSetupStep[] = [
   },
   {
     id: 'agent-capabilities',
-    name: 'Give agents AICloud skills',
-    subtitle: 'Give agents AICloud skills',
+    name: 'Give agents imeteo skills',
+    subtitle: 'Give agents imeteo skills',
     description:
-      "Install the skills agents use to drive AICloud's browser, control your computer, and coordinate multi-step work."
+      "Install the skills agents use to drive imeteo's browser, control your computer, and coordinate multi-step work."
   },
   {
     id: 'task-sources',
@@ -68,7 +68,7 @@ export const FEATURE_WALL_SETUP_STEPS: readonly FeatureWallSetupStep[] = [
     name: 'Start work in multiple repos',
     subtitle: 'Start work in multiple repos',
     description:
-      'Bring your key repos into AICloud so you can start agent work without hunting for folders.'
+      'Bring your key repos into imeteo so you can start agent work without hunting for folders.'
   }
 ] as const
 

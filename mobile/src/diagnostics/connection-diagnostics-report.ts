@@ -52,14 +52,14 @@ export function buildConnectionDiagnosticsReport(args: {
     englishReportTranslate
   )
   const lines: string[] = []
-  lines.push('AICloud Mobile connection diagnostics')
+  lines.push('imeteo Mobile connection diagnostics')
   lines.push(`Generated: ${new Date(now).toISOString()}`)
-  lines.push(`App: AICloud Mobile ${args.appVersion} · ${args.platform}`)
+  lines.push(`App: imeteo Mobile ${args.appVersion} · ${args.platform}`)
   lines.push(`Bridge protocol: ${args.bridgeProtocolVersion}`)
   const desktopAppVersion =
     args.state === 'connected' ? normalizeHostAppVersion(args.desktopAppVersion) : null
   lines.push(
-    `Host AICloud version: ${desktopAppVersion ?? (args.state === 'connected' ? 'unknown' : 'unknown (not currently connected)')}`
+    `Host imeteo version: ${desktopAppVersion ?? (args.state === 'connected' ? 'unknown' : 'unknown (not currently connected)')}`
   )
   lines.push(`Host: ${redactConnectionLogText(args.hostName)}`)
   lines.push(

@@ -240,7 +240,7 @@ function mcpAddLineServer(
     throw new Error(
       t(
         'mcpServers.paste.badCommand',
-        'Put the values themselves in the mcp add command: AICloud can’t fill in $VARIABLES or other shell expressions.'
+        'Put the values themselves in the mcp add command: imeteo can’t fill in $VARIABLES or other shell expressions.'
       )
     )
   }
@@ -251,7 +251,7 @@ function mcpAddLineServer(
       throw new Error(
         t(
           'mcpServers.paste.unsupported',
-          'AICloud can’t add this server as written: it uses SSE, its own OAuth client, or a value read from the environment.'
+          'imeteo can’t add this server as written: it uses SSE, its own OAuth client, or a value read from the environment.'
         )
       )
     }
@@ -317,7 +317,7 @@ export function parseMcpServersPaste(
     throw new Error(
       t(
         'mcpServers.paste.none',
-        'AICloud found no server it can add. SSE servers, servers with their own OAuth client or tool filters, and values read from the environment (${VAR}) aren’t supported.'
+        'imeteo found no server it can add. SSE servers, servers with their own OAuth client or tool filters, and values read from the environment (${VAR}) aren’t supported.'
       )
     )
   }

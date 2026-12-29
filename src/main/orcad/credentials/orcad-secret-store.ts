@@ -41,7 +41,7 @@ export function createOrcadSecretStore(
         case 'plaintext':
           return state.reason
         case 'pending':
-          return "AICloud's headless server has not loaded its credential key yet."
+          return "imeteo's headless server has not loaded its credential key yet."
       }
     },
     describeSealing: () => {
@@ -55,7 +55,7 @@ export function createOrcadSecretStore(
         case 'pending':
           return {
             kind: 'none',
-            reason: "AICloud's headless server has not loaded its credential key yet."
+            reason: "imeteo's headless server has not loaded its credential key yet."
           }
       }
     },

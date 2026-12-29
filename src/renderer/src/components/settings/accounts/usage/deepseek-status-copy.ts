@@ -32,7 +32,7 @@ export function deepSeekStatusCopy({
     return {
       help: t(
         'auto.components.settings.DeepSeekAccountsSection.detailsUnavailable',
-        'DeepSeek API key details are only readable on the computer running AICloud.'
+        'DeepSeek API key details are only readable on the computer running imeteo.'
       )
     }
   }
@@ -67,16 +67,16 @@ export function deepSeekStatusCopy({
         host.label === null
           ? t(
               'auto.components.settings.DeepSeekAccountsSection.usingEnvHelp',
-              'AICloud reads DEEPSEEK_API_KEY from this computer’s environment. Save a key below to override it.'
+              'imeteo reads DEEPSEEK_API_KEY from this computer’s environment. Save a key below to override it.'
             )
           : !hostNamed
             ? t(
                 'auto.components.settings.DeepSeekAccountsSection.usingEnvOnHostHelpNoName',
-                'AICloud reads DEEPSEEK_API_KEY from the remote server’s environment. Save a key below to override it.'
+                'imeteo reads DEEPSEEK_API_KEY from the remote server’s environment. Save a key below to override it.'
               )
             : t(
                 'auto.components.settings.DeepSeekAccountsSection.usingEnvOnHostHelp',
-                'AICloud reads DEEPSEEK_API_KEY from {{host}}’s environment. Save a key below to override it.',
+                'imeteo reads DEEPSEEK_API_KEY from {{host}}’s environment. Save a key below to override it.',
                 { host: host.label }
               )
     }

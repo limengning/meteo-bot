@@ -1,10 +1,10 @@
-# AICloud Plugin Authoring
+# imeteo Plugin Authoring
 
-This discovery stub loads the version-matched guide from the AICloud executable used for this session.
+This discovery stub loads the version-matched guide from the imeteo executable used for this session.
 
 <!-- shared: resolver -->
 
-## Load the version-matched guide before running AICloud commands
+## Load the version-matched guide before running imeteo commands
 
 ```text
 ORCA skills get orca-plugin-authoring

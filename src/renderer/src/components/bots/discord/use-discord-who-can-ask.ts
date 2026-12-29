@@ -68,7 +68,7 @@ export function discordCardFace(
   if (!live?.installed || !live.joined) {
     const msg = t(
       'bots.discord.connection.notInstalled',
-      'AICloud is not installed in {{server}}.',
+      'imeteo is not installed in {{server}}.',
       {
         server: name
       }
@@ -157,7 +157,7 @@ export function useDiscordWhoCanAsk(
         }),
         detail: t(
           'bots.discord.whoCanAsk.noMatchDetail',
-          'Discord roles and people AICloud has seen in {{server}} can be added. Anyone else gets a reply to ask you.',
+          'Discord roles and people imeteo has seen in {{server}} can be added. Anyone else gets a reply to ask you.',
           sv
         )
       }),
@@ -175,7 +175,7 @@ export function useDiscordWhoCanAsk(
         : null,
       notYet: t(
         'bots.discord.whoCanAsk.needsSetup',
-        'Finish setup to link Discord and install AICloud in {{server}}, then pick roles or people here.',
+        'Finish setup to link Discord and install imeteo in {{server}}, then pick roles or people here.',
         sv
       ),
       accessRequests: null

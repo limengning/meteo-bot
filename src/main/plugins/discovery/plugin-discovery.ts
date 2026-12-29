@@ -137,7 +137,7 @@ async function readManifestDir(
     return {
       pluginKey,
       rootDir,
-      error: `requires AICloud ${manifest.engines.orca} (this is ${hostVersion})`,
+      error: `requires imeteo ${manifest.engines.orca} (this is ${hostVersion})`,
       isDev
     }
   }

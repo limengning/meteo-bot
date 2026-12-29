@@ -190,7 +190,7 @@ function tellRenameOutcome(
     toast.error(translate('components.tab.bar.chatRename.failed', "Couldn't rename this chat"), {
       description: translate(
         'components.tab.bar.chatRename.hostUnreachable',
-        "AICloud couldn't confirm this chat's host can save names. Try again once it's connected."
+        "imeteo couldn't confirm this chat's host can save names. Try again once it's connected."
       )
     })
   } else if (outcome === 'rename-unsupported' && owner) {
@@ -207,7 +207,7 @@ function tellRenameOutcome(
         {
           description: translate(
             'components.tab.bar.chatRename.windowOnlyUnavailable',
-            "Saving chat names isn't available on this host or the AICloud versions are incompatible, so other windows and devices keep the old name."
+            "Saving chat names isn't available on this host or the imeteo versions are incompatible, so other windows and devices keep the old name."
           )
         }
       )

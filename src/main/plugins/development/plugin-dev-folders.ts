@@ -54,10 +54,10 @@ export function assertPluginSystemEnabled(service: {
   if (!service.options.isPluginSystemEnabled()) {
     throw new PluginCliError(
       PLUGIN_SYSTEM_DISABLED_CODE,
-      'Plugins are turned off on this AICloud host.',
+      'Plugins are turned off on this imeteo host.',
       {
         nextSteps: [
-          'Ask the user to click "Turn on plugins" in AICloud Settings → Plugins (or, on a host with no window such as `orca serve`, to run `orca plugin system on` against it), then run the command again.'
+          'Ask the user to click "Turn on plugins" in imeteo Settings → Plugins (or, on a host with no window such as `orca serve`, to run `orca plugin system on` against it), then run the command again.'
         ]
       }
     )
@@ -73,16 +73,16 @@ export async function resolveHostPluginFolder(path: string): Promise<string> {
   if (!isAbsolute(path)) {
     throw new PluginCliError(
       'invalid_argument',
-      `${path} is not an absolute path on the AICloud host.`,
+      `${path} is not an absolute path on the imeteo host.`,
       {
-        nextSteps: ['Pass the plugin folder as an absolute path on the machine that runs AICloud.']
+        nextSteps: ['Pass the plugin folder as an absolute path on the machine that runs imeteo.']
       }
     )
   }
   const real = await realpath(path).catch(() => null)
   if (!real || !(await stat(real)).isDirectory()) {
-    throw new PluginCliError('invalid_argument', `${path} is not a folder on the AICloud host.`, {
-      nextSteps: ['Check the path; development folders must be on the machine that runs AICloud.']
+    throw new PluginCliError('invalid_argument', `${path} is not a folder on the imeteo host.`, {
+      nextSteps: ['Check the path; development folders must be on the machine that runs imeteo.']
     })
   }
   return real

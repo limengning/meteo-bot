@@ -59,7 +59,7 @@ export class CliCommandInspection {
               supported: true,
               state: 'stale',
               currentTarget: managedTarget,
-              detail: `${commandPath} contains an older AICloud launcher.`
+              detail: `${commandPath} contains an older imeteo launcher.`
             })
           }
         }
@@ -71,7 +71,7 @@ export class CliCommandInspection {
           supported: true,
           state: 'conflict',
           currentTarget: null,
-          detail: `${commandPath} exists but is not an AICloud symlink.`
+          detail: `${commandPath} exists but is not an imeteo symlink.`
         })
       }
 
@@ -110,8 +110,8 @@ export class CliCommandInspection {
         detail: isInstalled
           ? `Registered at ${commandPath}.`
           : isManagedStaleTarget
-            ? `${commandPath} points to an older AICloud launcher.`
-            : `${commandPath} points to a non-AICloud launcher.`
+            ? `${commandPath} points to an older imeteo launcher.`
+            : `${commandPath} points to a non-imeteo launcher.`
       })
     } catch (error) {
       if (isFileMissing(error)) {
@@ -122,7 +122,7 @@ export class CliCommandInspection {
           supported: true,
           state: 'not_installed',
           currentTarget: null,
-          detail: `Register ${commandPath} to use AICloud from the terminal.`
+          detail: `Register ${commandPath} to use imeteo from the terminal.`
         })
       }
       throw error
@@ -197,7 +197,7 @@ export class CliCommandInspection {
           supported: true,
           state: 'conflict',
           currentTarget: null,
-          detail: `${commandPath} exists but is not an AICloud launcher script.`
+          detail: `${commandPath} exists but is not an imeteo launcher script.`
         })
       }
 
@@ -236,7 +236,7 @@ export class CliCommandInspection {
           supported: true,
           state: 'not_installed',
           currentTarget: null,
-          detail: `Register ${commandPath} to use AICloud from Command Prompt or PowerShell.`
+          detail: `Register ${commandPath} to use imeteo from Command Prompt or PowerShell.`
         })
       }
       throw error

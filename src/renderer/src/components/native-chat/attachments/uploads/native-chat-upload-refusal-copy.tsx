@@ -223,7 +223,7 @@ export function buildComposerUploadNotices({
     const host = hostLabel(r.environmentId)
     const text = t(
       'components.native-chat.composer.uploadOldHost',
-      "{{host}} can't receive files. Update AICloud on it.",
+      "{{host}} can't receive files. Update imeteo on it.",
       { host }
     )
     notices.push({

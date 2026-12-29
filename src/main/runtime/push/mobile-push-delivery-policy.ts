@@ -68,10 +68,10 @@ function redactedMobilePushBody(
 ): string {
   if (content.source === 'agent-task-complete') {
     return content.agentState === 'needs-input'
-      ? 'An agent needs your attention. Open AICloud to view.'
-      : 'An agent finished. Open AICloud to view.'
+      ? 'An agent needs your attention. Open imeteo to view.'
+      : 'An agent finished. Open imeteo to view.'
   }
-  return 'New notification. Open AICloud to view.'
+  return 'New notification. Open imeteo to view.'
 }
 
 /** Shapes the outbound push payload according to the host's privacy mode (redacted omits paths/output). */

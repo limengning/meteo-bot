@@ -58,7 +58,7 @@ export function PluginDetailStatusAlert({
         tone="destructive"
         title={t(
           'auto.components.settings.PluginDetailPage.invalidTitle',
-          'AICloud can’t load this plugin'
+          'imeteo can’t load this plugin'
         )}
         body={typeof controls.description === 'string' ? controls.description : ''}
       />
@@ -103,14 +103,14 @@ export function PluginDetailStatusAlert({
         tone="warning"
         title={t(
           'auto.components.settings.PluginDetailPage.needsOrcaTitle',
-          'Needs AICloud {{value0}} or later',
+          'Needs imeteo {{value0}} or later',
           {
             value0: entry.minimumOrca ?? ''
           }
         )}
         body={t(
           'auto.components.settings.PluginDetailPage.needsOrcaBody',
-          'You have AICloud {{value0}}.',
+          'You have imeteo {{value0}}.',
           {
             value0: orcaVersion ?? ''
           }

@@ -34,7 +34,7 @@ function firstLoadApprovalOf(error: unknown): FirstLoadApproval | null {
 
 export function pluginDevWatchApprovalQuestion(approval: FirstLoadApproval): string {
   return [
-    `${approval.name} needs your approval before AICloud runs it. Approving grants:`,
+    `${approval.name} needs your approval before imeteo runs it. Approving grants:`,
     ...formatPluginGrantLines(approval),
     ...(approval.why ? [approval.why] : []),
     'Approve and load? [y/N] '

@@ -96,7 +96,7 @@ export async function prepareEphemeralVmWorkspaceTarget(
       await assertRuntimeEnvironmentCapability(
         environmentId,
         PROJECT_HOST_SETUP_RUNTIME_CAPABILITY,
-        'The recipe-created AICloud server does not support project setup.'
+        'The recipe-created imeteo server does not support project setup.'
       )
       if (checkoutMode === 'provisioned-root') {
         await assertRuntimeEnvironmentCapability(
@@ -104,7 +104,7 @@ export async function prepareEphemeralVmWorkspaceTarget(
           WORKTREE_PROVISIONED_ROOT_RUNTIME_CAPABILITY,
           translate(
             'auto.lib.ephemeralVm.provisionedRootNeedsUpdate',
-            'The AICloud server on this VM cannot adopt a provisioned root. Update AICloud on the VM.'
+            'The imeteo server on this VM cannot adopt a provisioned root. Update imeteo on the VM.'
           )
         )
       }

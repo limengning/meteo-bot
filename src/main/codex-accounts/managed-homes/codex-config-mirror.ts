@@ -121,7 +121,7 @@ export class CodexConfigMirror {
 
     // A custom-provider pin would prevent the new OAuth credentials from being used.
     throw new Error(
-      `AICloud cannot add a Codex OAuth account while ~/.codex/config.toml pins the custom provider ${JSON.stringify(modelProvider)}. Keep using the system-default account for this provider, or remove model_provider (or set it to "openai") before adding an OAuth account. AICloud left your config unchanged.`
+      `imeteo cannot add a Codex OAuth account while ~/.codex/config.toml pins the custom provider ${JSON.stringify(modelProvider)}. Keep using the system-default account for this provider, or remove model_provider (or set it to "openai") before adding an OAuth account. imeteo left your config unchanged.`
     )
   }
 

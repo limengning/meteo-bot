@@ -64,7 +64,7 @@ export const CORE_HANDLERS: Record<string, CommandHandler> = {
     if (!paneKey) {
       throw new RuntimeClientError(
         'invalid_environment',
-        `${resolveInvokedCliCommand()} claude-teams must be run inside an AICloud terminal.`
+        `${resolveInvokedCliCommand()} claude-teams must be run inside an imeteo terminal.`
       )
     }
     const inheritedEnv = envRecord()

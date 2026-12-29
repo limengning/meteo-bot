@@ -133,7 +133,7 @@ export async function collectAutomationRunUsage({
   return unavailable(
     null,
     'provider_unsupported',
-    'This agent does not report usage to AICloud yet.'
+    'This agent does not report usage to imeteo yet.'
   )
 }
 

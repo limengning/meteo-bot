@@ -47,7 +47,7 @@ export async function reviewedStatus(
 ) {
   if (!expectedStatus) {
     throw new Error(
-      'Missing review status. Update your AICloud client and review the repository again.'
+      'Missing review status. Update your imeteo client and review the repository again.'
     )
   }
   await assertMemberIdentity(member)

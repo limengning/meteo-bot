@@ -56,7 +56,7 @@ export function MobileMediaPlayback({
         failWith(
           translate(
             'files.fileMediaPreview.updateRequired',
-            'Update AICloud Mobile to play media in this workspace'
+            'Update imeteo Mobile to play media in this workspace'
           )
         )
       }

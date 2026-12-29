@@ -35,10 +35,10 @@ function computerErrorLabel(blocked: BotCreateHostBlock, updatable: boolean, t: 
       return t('bots.new.validation.computerOffline', 'Offline')
     case 'no-bots':
       return updatable
-        ? t('bots.new.validation.updateOrca', 'Update AICloud')
+        ? t('bots.new.validation.updateOrca', 'Update imeteo')
         : t('bots.new.validation.botsUnavailable', 'Bots unavailable')
     case 'needs-server':
-      return t('bots.new.hostNeedsServer', 'Needs AICloud server')
+      return t('bots.new.hostNeedsServer', 'Needs imeteo server')
   }
 }
 
@@ -97,7 +97,7 @@ export function BotRunsOnPicker({
     (otherAccount
       ? t(
           'bots.new.computerAccountHint',
-          'Where the bot runs, signed in to AICloud as {{account}}.',
+          'Where the bot runs, signed in to imeteo as {{account}}.',
           {
             account: otherAccount
           }

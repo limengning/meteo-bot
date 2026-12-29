@@ -92,7 +92,7 @@ export class OrcaAccountService {
       return null
     }
     if (links.profileId() !== transition.profileId) {
-      return 'The AICloud profile changed during sign-in. Try again.'
+      return 'The imeteo profile changed during sign-in. Try again.'
     }
     return links.refusal(transition.nextUserId, transition.currentUserId)
   }

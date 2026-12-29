@@ -9,12 +9,12 @@ export function pluginBlockCopy(block: PluginBlockNotice, t: Translate, installe
   return installed
     ? t(
         'auto.components.settings.PluginSettingsRow.killListMessage',
-        "AICloud's safety list disabled this plugin: {{value0}}",
+        "imeteo's safety list disabled this plugin: {{value0}}",
         { value0: block.reason }
       )
     : t(
         'auto.components.settings.PluginMarketplaceListingRow.blocked',
-        "Blocked by AICloud's safety list: {{value0}}",
+        "Blocked by imeteo's safety list: {{value0}}",
         { value0: block.reason }
       )
 }

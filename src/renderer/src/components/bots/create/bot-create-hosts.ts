@@ -136,13 +136,13 @@ export function botCreateHostBlockedHint(
   }
   if (host.blocked === 'no-bots') {
     return updatable
-      ? t('bots.new.hostUpdate', 'Update AICloud on {{host}}', { host: host.label })
-      : t('bots.new.hostNoBots', 'AICloud on {{host}} can’t run bots yet', { host: host.label })
+      ? t('bots.new.hostUpdate', 'Update imeteo on {{host}}', { host: host.label })
+      : t('bots.new.hostNoBots', 'imeteo on {{host}} can’t run bots yet', { host: host.label })
   }
   if (host.blocked === 'needs-server') {
     return t(
       'bots.new.hostNeedsServerHint',
-      'Set up an AICloud server on {{host}} in Settings → Remote AICloud Servers to run bots.',
+      'Set up an imeteo server on {{host}} in Settings → Remote imeteo Servers to run bots.',
       {
         host: host.label
       }

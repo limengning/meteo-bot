@@ -37,7 +37,7 @@ async function callWorkspaceCleanup<TResult>(
     if (error instanceof RuntimeClientError && error.code === 'method_not_found') {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'This AICloud host does not support workspace cleanup commands yet. Update AICloud on that host.'
+        'This imeteo host does not support workspace cleanup commands yet. Update imeteo on that host.'
       )
     }
     if (isReplyLost(error) && method === 'workspaceCleanup.runNow') {

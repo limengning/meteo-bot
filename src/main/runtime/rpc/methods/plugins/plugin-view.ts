@@ -15,7 +15,7 @@ export { setPluginViewForRpc }
 async function requirePluginView(): Promise<PluginViewDesktop> {
   const view = await resolvePluginViewForRpc()
   if (!view) {
-    throw new Error('Showing plugin panels is only available in the AICloud desktop app')
+    throw new Error('Showing plugin panels is only available in the imeteo desktop app')
   }
   return view
 }

@@ -38,7 +38,7 @@ type SshTargetListProps = {
 
 function groupTitle(group: SshTargetGroup, t: Translate = translate): React.JSX.Element {
   if (group.id === 'manual') {
-    return <>{t('auto.components.settings.SshTargetList.addedInOrca', 'Added in AICloud')}</>
+    return <>{t('auto.components.settings.SshTargetList.addedInOrca', 'Added in imeteo')}</>
   }
   return <>{t('auto.components.settings.SshTargetList.fromConfig', 'From ~/.ssh/config')}</>
 }
@@ -117,7 +117,7 @@ export function SshTargetList({
                   group.id === 'manual'
                     ? t(
                         'auto.components.settings.SshTargetList.selectManualGroup',
-                        'Select all hosts added in AICloud'
+                        'Select all hosts added in imeteo'
                       )
                     : t(
                         'auto.components.settings.SshTargetList.selectConfigGroup',

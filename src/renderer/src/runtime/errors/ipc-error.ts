@@ -80,10 +80,10 @@ export function unwrapIpcErrorMessage(
         'projectSetup.sourceLinkUnconfirmed',
         'The destination was added, but the source link could not be confirmed. Reconnect the source and retry this setup.'
       )
-    case 'Update AICloud on this host to link folder projects.':
+    case 'Update imeteo on this host to link folder projects.':
       return t(
         'projectSetup.folderLinkUpdateRequired',
-        'Update AICloud on this host to link folder projects.'
+        'Update imeteo on this host to link folder projects.'
       )
     default: {
       const missingFolder = FOLDER_MISSING_REFUSAL.exec(unwrapped)
@@ -115,21 +115,21 @@ export function unwrapIpcErrorMessage(
       if (offline?.driveProject) {
         return t(
           'wslMove.offline.driveProjectRefusal',
-          'This workspace is inside {{distro}}, which AICloud no longer opens from Windows. Remove it from AICloud (its files stay in {{distro}}), or open it from a WSL terminal.',
+          'This workspace is inside {{distro}}, which imeteo no longer opens from Windows. Remove it from imeteo (its files stay in {{distro}}), or open it from a WSL terminal.',
           { distro: offline.distro }
         )
       }
       if (offline?.drive) {
         return t(
           'wslMove.offline.driveRefusal',
-          'Windows-drive projects opened through {{distro}} are offline. Open them at their Windows drive path, or remove them from AICloud.',
+          'Windows-drive projects opened through {{distro}} are offline. Open them at their Windows drive path, or remove them from imeteo.',
           { distro: offline.distro }
         )
       }
       if (offline) {
         return t(
           'wslMove.offline.refusal',
-          'Projects in {{distro}} opened from Windows are offline. Move them to the {{distro}} host, or remove them from AICloud. If {{distro}} uses WSL 1, convert it first: {{command}}',
+          'Projects in {{distro}} opened from Windows are offline. Move them to the {{distro}} host, or remove them from imeteo. If {{distro}} uses WSL 1, convert it first: {{command}}',
           { distro: offline.distro, command: wslSetVersion2Command(offline.distro) }
         )
       }

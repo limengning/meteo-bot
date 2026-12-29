@@ -81,7 +81,7 @@ export function useBranchPicker(options: BranchPickerOptions) {
               err,
               translate(
                 'sourceControl.branchPicker.listFailed',
-                "AICloud couldn't list local branches. Try reopening the picker."
+                "imeteo couldn't list local branches. Try reopening the picker."
               )
             )
           )
@@ -111,7 +111,7 @@ export function useBranchPicker(options: BranchPickerOptions) {
                 err,
                 translate(
                   'sourceControl.branchPicker.discoveryFailed',
-                  "AICloud couldn't find remote branches. You can still switch local branches or create a branch."
+                  "imeteo couldn't find remote branches. You can still switch local branches or create a branch."
                 )
               )
             )
@@ -176,7 +176,7 @@ export function useBranchPicker(options: BranchPickerOptions) {
                 ? failure.message
                 : translate(
                     'sourceControl.branchPicker.switchFailed',
-                    "AICloud couldn't switch branches. Try again."
+                    "imeteo couldn't switch branches. Try again."
                   ),
             // Matches the landed warning so the reason and its recovery stay readable.
             duration: 15000,

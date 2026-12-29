@@ -133,7 +133,7 @@ export function AddRepoHostSelector({
                   <Popover open={addHostOpen} onOpenChange={setAddHostOpen}>
                     <PopoverTrigger asChild>
                       <CommandItem
-                        value="Add remote host SSH host AICloud server"
+                        value="Add remote host SSH host imeteo server"
                         density="flush"
                         onSelect={() => setAddHostOpen(true)}
                       >
@@ -142,11 +142,11 @@ export function AddRepoHostSelector({
                             onAddWslHost
                               ? t(
                                   'auto.components.sidebar.AddRepoHostSelector.addRemoteHostDetailWithWsl',
-                                  'SSH host, AICloud server, or WSL distro'
+                                  'SSH host, imeteo server, or WSL distro'
                                 )
                               : t(
                                   'auto.components.sidebar.AddRepoHostSelector.addRemoteHostDetail',
-                                  'SSH host or AICloud server'
+                                  'SSH host or imeteo server'
                                 )
                           }
                         >
@@ -196,7 +196,7 @@ export function AddRepoHostSelector({
                         <FilePathCursorTooltip
                           path={t(
                             'auto.components.sidebar.AddRepoHostSelector.addRemoteServerDetail',
-                            'AICloud on another computer, no SSH needed.'
+                            'imeteo on another computer, no SSH needed.'
                           )}
                         >
                           <button
@@ -229,7 +229,7 @@ export function AddRepoHostSelector({
                         <FilePathCursorTooltip
                           path={t(
                             'auto.components.sidebar.AddRepoHostSelector.addWslHostDetailNative',
-                            'Run an AICloud server inside a WSL 2 distro.'
+                            'Run an imeteo server inside a WSL 2 distro.'
                           )}
                         >
                           <button

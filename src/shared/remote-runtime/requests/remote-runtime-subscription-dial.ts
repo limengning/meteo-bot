@@ -121,7 +121,7 @@ export function dialRemoteRuntimeSubscription<TResult>({
       fail(
         new RemoteRuntimeClientError(
           'runtime_timeout',
-          'Timed out waiting for the remote AICloud runtime subscription to start.'
+          'Timed out waiting for the remote imeteo runtime subscription to start.'
         )
       )
     }, timeoutMs)
@@ -286,7 +286,7 @@ export function dialRemoteRuntimeSubscription<TResult>({
         fail(
           new RemoteRuntimeClientError(
             'remote_runtime_unavailable',
-            'Remote AICloud runtime stopped responding; the stream connection was reset.'
+            'Remote imeteo runtime stopped responding; the stream connection was reset.'
           )
         )
         try {

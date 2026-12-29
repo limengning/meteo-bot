@@ -99,7 +99,7 @@ function applyTrayImage(): void {
         tray.setToolTip(
           devIndicator
             ? `${baseTooltip()} - ${translateMain('tray.activityWaitingSuffix', 'activity waiting')}`
-            : translateMain('tray.activityWaiting', 'AICloud - activity waiting')
+            : translateMain('tray.activityWaiting', 'imeteo - activity waiting')
         )
         return
       } catch (error) {

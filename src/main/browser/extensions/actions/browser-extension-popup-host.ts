@@ -100,7 +100,7 @@ function popupUrl(extensionId: string, popupPath: string): string {
 export function openBrowserExtensionPopup(options: BrowserExtensionPopupOptions): BrowserWindow {
   const mainWindow = getBrowserExtensionMainWindow()
   if (!mainWindow) {
-    throw new BrowserExtensionApiError('AICloud has no window to show the popup in')
+    throw new BrowserExtensionApiError('imeteo has no window to show the popup in')
   }
   const url = popupUrl(options.extensionId, options.popupPath)
   closeBrowserExtensionPopup()

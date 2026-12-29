@@ -135,7 +135,7 @@ export function CodexSharedServerBanner({
             <>
               {t(
                 'terminal.codexSharedServerBanner.openedBeforeUpdateBody',
-                'This terminal was opened before AICloud started giving each Codex its own server.'
+                'This terminal was opened before imeteo started giving each Codex its own server.'
               )}{' '}
               <PaneBannerLearnMore onClick={() => showDialog('oldTerminal')} />
             </>

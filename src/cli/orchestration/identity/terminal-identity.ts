@@ -149,7 +149,7 @@ function structuredSessionRefusal(flagName: 'from' | 'terminal'): RuntimeClientE
       `and no terminal handle names it — every live handle belongs to a different pane, and passing one ` +
       `would consume that pane's mailbox. To start other work, put its task in --prompt on ` +
       `agent launch or worktree create --agent and follow it with agent read; otherwise tell the ` +
-      `user this chat cannot send AICloud mail.`
+      `user this chat cannot send imeteo mail.`
   )
 }
 
@@ -159,10 +159,10 @@ export function throwNoActiveSenderTerminal(flagName: 'from' | 'terminal' = 'fro
   if (wasForeignTerminalHandleDropped()) {
     throw new RuntimeClientError(
       'no_active_sender_terminal',
-      'This terminal was opened by a different AICloud than the one this command reached (for example, ' +
-        'a WSL shell started from a Windows AICloud pane), so its terminal handle means nothing here. ' +
-        `Run the command from a terminal of the AICloud you want to reach, or pass --${flagName} with ` +
-        "your own terminal's handle on that AICloud."
+      'This terminal was opened by a different imeteo than the one this command reached (for example, ' +
+        'a WSL shell started from a Windows imeteo pane), so its terminal handle means nothing here. ' +
+        `Run the command from a terminal of the imeteo you want to reach, or pass --${flagName} with ` +
+        "your own terminal's handle on that imeteo."
     )
   }
   // Lifecycle sends can refuse before the structured guard; distinguish missing identity from stale handles.
@@ -174,8 +174,8 @@ export function throwNoActiveSenderTerminal(flagName: 'from' | 'terminal' = 'fro
     throw new RuntimeClientError(
       'no_active_sender_terminal',
       'Codex ran this orchestration command without ORCA_TERMINAL_HANDLE. If Codex was started in ' +
-        'an AICloud terminal, its shell_environment_policy removed it, and relaunching the same way ' +
-        'will not restore it. Start Codex by typing `codex` in an AICloud terminal, or set ' +
+        'an imeteo terminal, its shell_environment_policy removed it, and relaunching the same way ' +
+        'will not restore it. Start Codex by typing `codex` in an imeteo terminal, or set ' +
         'inherit = "all" with include_only listing the variables to keep plus "ORCA_*". ' +
         `Pass --${flagName} only with your own terminal's handle — another pane's handle would act on ` +
         'its mailbox.'
@@ -185,6 +185,6 @@ export function throwNoActiveSenderTerminal(flagName: 'from' | 'terminal' = 'fro
     'no_active_sender_terminal',
     'Could not determine the calling terminal for this orchestration command. ' +
       `Pass --${flagName} with your own terminal's handle — another pane's handle would act on its mailbox — ` +
-      'or run the command inside a live AICloud terminal with ORCA_TERMINAL_HANDLE set.'
+      'or run the command inside a live imeteo terminal with ORCA_TERMINAL_HANDLE set.'
   )
 }

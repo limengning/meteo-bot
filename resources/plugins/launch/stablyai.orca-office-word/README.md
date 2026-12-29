@@ -1,6 +1,6 @@
 # stablyai.orca-office-word
 
-气象智云内置插件：让气象智云启动的 agent 通过 MCP 工具编辑本地 Word（.docx）文件。
+imeteo 内置插件：让 imeteo 启动的 agent 通过 MCP 工具编辑本地 Word（.docx）文件。
 采用「草稿 + op 日志 + 保存时引擎重放 + sha256 冲突检测」模型，引擎为 PyInstaller 固化的 python-docx。
 
 ```

@@ -12,9 +12,9 @@ const KNOWN_CLI_DETAILS: {
     fallback: 'Development mode uses a generated launcher for validation only.'
   },
   {
-    test: 'The bundled CLI launcher is missing from this AICloud build.',
+    test: 'The bundled CLI launcher is missing from this imeteo build.',
     key: 'auto.lib.cli.detail.launcherMissing',
-    fallback: 'The bundled CLI launcher is missing from this AICloud build.'
+    fallback: 'The bundled CLI launcher is missing from this imeteo build.'
   },
   {
     test: 'CLI registration is not implemented on this platform.',
@@ -27,9 +27,9 @@ const KNOWN_CLI_DETAILS: {
     fallback: 'CLI registration is unavailable on this build.'
   },
   {
-    test: 'CLI registration is managed on the AICloud server, not in the web browser.',
+    test: 'CLI registration is managed on the imeteo server, not in the web browser.',
     key: 'auto.web.preloadApi.cliManagedOnServer',
-    fallback: 'CLI registration is managed on the AICloud server, not in the web browser.'
+    fallback: 'CLI registration is managed on the imeteo server, not in the web browser.'
   },
   {
     test: 'WSL CLI registration is unavailable.',
@@ -47,9 +47,9 @@ const KNOWN_CLI_DETAILS: {
     fallback: 'No WSL distribution is available.'
   },
   {
-    test: 'The Windows AICloud CLI launcher is missing.',
+    test: 'The Windows imeteo CLI launcher is missing.',
     key: 'auto.lib.cli.detail.windowsLauncherMissing',
-    fallback: 'The Windows AICloud CLI launcher is missing.'
+    fallback: 'The Windows imeteo CLI launcher is missing.'
   },
   {
     test: 'Unable to resolve the WSL home directory.',
@@ -62,14 +62,14 @@ const KNOWN_CLI_DETAILS: {
     fallback: 'Could not reach the WSL distro. Try again.'
   },
   {
-    test: 'WSL Windows interop is unavailable; AICloud cannot launch the Windows CLI from WSL.',
+    test: 'WSL Windows interop is unavailable; imeteo cannot launch the Windows CLI from WSL.',
     key: 'auto.lib.cli.detail.wslInteropUnavailable',
-    fallback: 'WSL Windows interop is unavailable; AICloud cannot launch the Windows CLI from WSL.'
+    fallback: 'WSL Windows interop is unavailable; imeteo cannot launch the Windows CLI from WSL.'
   },
   {
-    test: 'The AICloud launcher exists, but AICloud could not check your Windows user PATH.',
+    test: 'The imeteo launcher exists, but imeteo could not check your Windows user PATH.',
     key: 'auto.lib.cli.detail.windowsPathCheckFailed',
-    fallback: 'The AICloud launcher exists, but AICloud could not check your Windows user PATH.'
+    fallback: 'The imeteo launcher exists, but imeteo could not check your Windows user PATH.'
   },
   {
     test: /WSL command timed out after (\d+)ms\.?/i,
@@ -87,7 +87,7 @@ const KNOWN_CLI_DETAILS: {
     test: /^EACCES:\s*permission denied,\s*readlink\s+['"](.+)['"]$/i,
     key: 'auto.lib.cli.detail.readlinkPermissionDenied',
     fallback:
-      'AICloud does not have permission to inspect {{path}}. Check the path and its parent directory permissions, then try again.',
+      'imeteo does not have permission to inspect {{path}}. Check the path and its parent directory permissions, then try again.',
     vars: (match) => ({ path: match?.[1] ?? 'orca' })
   },
   {
@@ -106,15 +106,15 @@ const KNOWN_CLI_DETAILS: {
     })
   },
   {
-    test: /(.+) exists but is not an (?:Orca|AICloud) launcher script\.?$/,
+    test: /(.+) exists but is not an (?:Orca|imeteo) launcher script\.?$/,
     key: 'auto.lib.cli.detail.notOrcaLauncherScript',
-    fallback: '{{path}} exists but is not an AICloud launcher script.',
+    fallback: '{{path}} exists but is not an imeteo launcher script.',
     vars: (match) => ({ path: match?.[1] ?? '' })
   },
   {
-    test: /(.+) exists but is not an (?:Orca|AICloud) symlink\.?$/,
+    test: /(.+) exists but is not an (?:Orca|imeteo) symlink\.?$/,
     key: 'auto.lib.cli.detail.notOrcaSymlink',
-    fallback: '{{path}} exists but is not an AICloud symlink.',
+    fallback: '{{path}} exists but is not an imeteo symlink.',
     vars: (match) => ({ path: match?.[1] ?? '' })
   },
   {
@@ -124,9 +124,9 @@ const KNOWN_CLI_DETAILS: {
     vars: (match) => ({ path: match?.[1] ?? '' })
   },
   {
-    test: /(.+) contains an older (?:Orca|AICloud) launcher\.?$/,
+    test: /(.+) contains an older (?:Orca|imeteo) launcher\.?$/,
     key: 'auto.lib.cli.detail.olderLauncher',
-    fallback: '{{path}} contains an older AICloud launcher.',
+    fallback: '{{path}} contains an older imeteo launcher.',
     vars: (match) => ({ path: match?.[1] ?? '' })
   },
   {
@@ -136,9 +136,9 @@ const KNOWN_CLI_DETAILS: {
     vars: (match) => ({ path: match?.[1] ?? 'orca' })
   },
   {
-    test: /^(.+) does not point to the current (?:Orca|AICloud) AppImage payload\.?$/,
+    test: /^(.+) does not point to the current (?:Orca|imeteo) AppImage payload\.?$/,
     key: 'auto.lib.cli.detail.appImagePayloadStale',
-    fallback: '{{commandPath}} does not point to the current AICloud AppImage payload.',
+    fallback: '{{commandPath}} does not point to the current imeteo AppImage payload.',
     vars: (match) => ({ commandPath: match?.[1] ?? 'orca' })
   },
   {
@@ -175,31 +175,31 @@ function registerPathToken(raw: string | undefined): string {
 
 /** Map stable English "Register … to use Orca from …" status details. */
 function formatRegisterCliDetail(normalized: string): string | null {
-  const wsl = normalized.match(/^Register\s*(.*?)\s+to use (?:Orca|AICloud) from WSL\.?$/i)
+  const wsl = normalized.match(/^Register\s*(.*?)\s+to use (?:Orca|imeteo) from WSL\.?$/i)
   if (wsl) {
     return translate(
       'auto.lib.cli.detail.registerForWsl',
-      'Register {{path}} to use AICloud from WSL.',
+      'Register {{path}} to use imeteo from WSL.',
       { path: registerPathToken(wsl[1]) }
     )
   }
   const terminal = normalized.match(
-    /^Register\s*(.*?)\s+to use (?:Orca|AICloud) from the terminal\.?$/i
+    /^Register\s*(.*?)\s+to use (?:Orca|imeteo) from the terminal\.?$/i
   )
   if (terminal) {
     return translate(
       'auto.lib.cli.detail.registerForTerminal',
-      'Register {{path}} to use AICloud from the terminal.',
+      'Register {{path}} to use imeteo from the terminal.',
       { path: registerPathToken(terminal[1]) }
     )
   }
   const windowsShell = normalized.match(
-    /^Register\s*(.*?)\s+to use (?:Orca|AICloud) from Command Prompt or PowerShell\.?$/i
+    /^Register\s*(.*?)\s+to use (?:Orca|imeteo) from Command Prompt or PowerShell\.?$/i
   )
   if (windowsShell) {
     return translate(
       'auto.lib.cli.detail.registerForWindowsShell',
-      'Register {{path}} to use AICloud from Command Prompt or PowerShell.',
+      'Register {{path}} to use imeteo from Command Prompt or PowerShell.',
       { path: registerPathToken(windowsShell[1]) }
     )
   }

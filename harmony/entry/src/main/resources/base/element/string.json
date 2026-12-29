@@ -2,15 +2,15 @@
   "string": [
     {
       "name": "module_desc",
-      "value": "AICloud mobile companion"
+      "value": "imeteo mobile companion"
     },
     {
       "name": "EntryAbility_desc",
-      "value": "AICloud mobile companion"
+      "value": "imeteo mobile companion"
     },
     {
       "name": "EntryAbility_label",
-      "value": "AICloud"
+      "value": "imeteo"
     }
   ]
 }

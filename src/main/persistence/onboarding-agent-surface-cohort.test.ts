@@ -128,5 +128,5 @@ it('preserves the original home folder and active workspace through migration an
     await close(store)
   }
   expect(existsSync(join(home, 'orca'))).toBe(false)
-  expect(existsSync(join(home, 'AICloud Home'))).toBe(false)
+  expect(existsSync(join(home, 'imeteo Home'))).toBe(false)
 })

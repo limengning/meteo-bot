@@ -52,19 +52,19 @@ export function ServerOrcaAccountPane({
         })
       : t(
           'components.settings.orcaAccount.server.wslNotConnected',
-          'Connect {{host}} in Settings → Remote AICloud servers to view or sign in its AICloud account.',
+          'Connect {{host}} in Settings → Remote imeteo servers to view or sign in its imeteo account.',
           { host }
         )
     : !account
       ? settled
         ? t(
             'components.settings.orcaAccount.server.unread',
-            'Can’t read {{host}}’s AICloud account. Update or reconnect {{host}}.',
+            'Can’t read {{host}}’s imeteo account. Update or reconnect {{host}}.',
             { host }
           )
         : accountStatusCopy(undefined, undefined, t)
       : cantSave !== null
-        ? t('bots.host.notice.cantSave', '{{host}} can’t save an AICloud sign-in: {{reason}}', {
+        ? t('bots.host.notice.cantSave', '{{host}} can’t save an imeteo sign-in: {{reason}}', {
             host,
             reason: cantSave
           })

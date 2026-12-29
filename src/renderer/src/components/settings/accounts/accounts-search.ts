@@ -141,7 +141,7 @@ export const getAccountsOpencodeSearchEntries = createLocalizedCatalog(() => [
     ),
     description: translate(
       'auto.components.settings.AccountsPane.opencodeGo.apiKey.description',
-      'Optional override. AICloud checks the key saved by /connect first, then OPENCODE_API_KEY.'
+      'Optional override. imeteo checks the key saved by /connect first, then OPENCODE_API_KEY.'
     ),
     keywords: searchKeywords([
       ['auto.components.settings.accounts.search.8dcbef1856', 'opencode', { aliases: ['go'] }],

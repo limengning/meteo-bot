@@ -46,7 +46,7 @@ export function usageCredentialAccessNotice(
   if (access === 'outdated') {
     return t(
       'auto.components.settings.usageCredentialHost.outdated',
-      'Update AICloud on {{host}} to save this key there.',
+      'Update imeteo on {{host}} to save this key there.',
       { host: host.label }
     )
   }
@@ -70,7 +70,7 @@ function unnamedHostAccessNotice(access: UsageCredentialAccess, t: Translate): s
   if (access === 'outdated') {
     return t(
       'auto.components.settings.usageCredentialHost.outdatedNoName',
-      'Update AICloud on the remote server to save this key there.'
+      'Update imeteo on the remote server to save this key there.'
     )
   }
   if (access === 'unreachable') {
@@ -96,22 +96,22 @@ export function usageCredentialUnreadableNotice(
     return unreadable === 'sealed-elsewhere'
       ? t(
           'auto.components.settings.usageCredentialHost.sealedElsewhereForgettableNoName',
-          'Saved by another AICloud app on the remote server, which this one cannot read. Change it in that app, or forget it here.'
+          'Saved by another imeteo app on the remote server, which this one cannot read. Change it in that app, or forget it here.'
         )
       : t(
           'auto.components.settings.usageCredentialHost.unreadableKeyNoName',
-          'AICloud on the remote server cannot read the saved key. Replace it or forget it.'
+          'imeteo on the remote server cannot read the saved key. Replace it or forget it.'
         )
   }
   return unreadable === 'sealed-elsewhere'
     ? t(
         'auto.components.settings.usageCredentialHost.sealedElsewhereForgettable',
-        'Saved by another AICloud app on {{host}}, which this one cannot read. Change it in that app, or forget it here.',
+        'Saved by another imeteo app on {{host}}, which this one cannot read. Change it in that app, or forget it here.',
         { host: host.label }
       )
     : t(
         'auto.components.settings.usageCredentialHost.unreadableKey',
-        'AICloud on {{host}} cannot read the saved key. Replace it or forget it.',
+        'imeteo on {{host}} cannot read the saved key. Replace it or forget it.',
         { host: host.label }
       )
 }

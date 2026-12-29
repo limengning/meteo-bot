@@ -13,7 +13,7 @@ export function AppUpdateCard(props: {
   const t = useMobileTranslation()
   const colors = useMobileColors()
   const styles = useThemedStyles(stylesSheet)
-  const title = t('home.appUpdateCard.title', 'AICloud {{version}} is available', {
+  const title = t('home.appUpdateCard.title', 'imeteo {{version}} is available', {
     version: props.version
   })
   return (
@@ -22,7 +22,7 @@ export function AppUpdateCard(props: {
         accessibilityRole="button"
         accessibilityLabel={t(
           'home.appUpdateCard.updateAccessibilityLabel',
-          'AICloud {{version}} is available, tap to update',
+          'imeteo {{version}} is available, tap to update',
           { version: props.version }
         )}
         style={({ pressed }) => [styles.cardMain, pressed && styles.cardPressed]}
@@ -40,7 +40,7 @@ export function AppUpdateCard(props: {
         accessibilityRole="button"
         accessibilityLabel={t(
           'home.appUpdateCard.dismissAccessibilityLabel',
-          'Dismiss AICloud {{version}} update',
+          'Dismiss imeteo {{version}} update',
           { version: props.version }
         )}
         hitSlop={8}

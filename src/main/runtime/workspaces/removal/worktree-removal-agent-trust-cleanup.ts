@@ -38,7 +38,7 @@ export function dropOrcaCreatedAgentTrustForRemovedWorktree(
   return Promise.all([
     removeOrcaCreatedAntigravityTrustOffMain(worktreePath, guard),
     removeOrcaCreatedProjectTrustEntries(worktreePath, guard).catch((error) => {
-      console.warn('[codex-config] Failed to drop an AICloud-created project trust entry:', error)
+      console.warn('[codex-config] Failed to drop an imeteo-created project trust entry:', error)
     })
   ]).then(() => undefined)
 }

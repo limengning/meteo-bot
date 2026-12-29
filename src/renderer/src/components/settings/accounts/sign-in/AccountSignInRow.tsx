@@ -57,7 +57,7 @@ export function AccountSignInRow({
             <p className="text-xs text-muted-foreground">
               {t(
                 'accounts.directory.approveAccess',
-                'AICloud adds the account after you approve access.'
+                'imeteo adds the account after you approve access.'
               )}
             </p>
           )}

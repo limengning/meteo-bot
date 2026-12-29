@@ -99,7 +99,7 @@ export class WindowsUserPathRegistryReader {
           state: 'unknown',
           detail: translateMain(
             'settings.general.cli.windowsUserPathRegistry.readKeyFailed',
-            'AICloud could not read the Windows user PATH registry key.'
+            'imeteo could not read the Windows user PATH registry key.'
           )
         }
       }
@@ -132,7 +132,7 @@ export class WindowsUserPathRegistryReader {
         state: 'unknown',
         detail: translateMain(
           'settings.general.cli.windowsUserPathRegistry.readValueFailed',
-          'AICloud could not read the Windows user PATH registry value.'
+          'imeteo could not read the Windows user PATH registry value.'
         )
       }
     }

@@ -150,7 +150,7 @@ function settleRemovedClientDevice(
       ? null
       : {
           serverName: device.name,
-          reason: `${device.name} was removed from this AICloud's paired computers.`
+          reason: `${device.name} was removed from this imeteo's paired computers.`
         }
   )
 }

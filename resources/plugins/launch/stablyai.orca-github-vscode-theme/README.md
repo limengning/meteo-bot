@@ -1,4 +1,4 @@
-# GitHub Themes for AICloud
+# GitHub Themes for imeteo
 
 - GitHub Light Default (light)
 - GitHub Light High Contrast (light)

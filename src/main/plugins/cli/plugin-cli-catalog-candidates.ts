@@ -69,7 +69,7 @@ export function matchesCatalogSelector(
 
 function catalogNextSteps(): string[] {
   return [
-    '`orca plugin catalog list` shows the catalogs on this AICloud host.',
+    '`orca plugin catalog list` shows the catalogs on this imeteo host.',
     'Install straight from the repository instead: `orca plugin install <owner>/<repo>`.'
   ]
 }
@@ -86,7 +86,7 @@ async function findListing(
   if (selector && allowed.length === 0) {
     throw new PluginCliError(
       PLUGIN_NOT_FOUND_CODE,
-      `No catalog on this AICloud host matches ${selector}.`,
+      `No catalog on this imeteo host matches ${selector}.`,
       {
         catalog: selector,
         nextSteps: [
@@ -128,7 +128,7 @@ async function findListing(
   if (!listing || !state) {
     throw new PluginCliError(
       PLUGIN_NOT_FOUND_CODE,
-      `No catalog on this AICloud host lists ${pluginKey}.`,
+      `No catalog on this imeteo host lists ${pluginKey}.`,
       { pluginKey, nextSteps: catalogNextSteps() }
     )
   }
@@ -147,7 +147,7 @@ function candidateFromPreview(
       PLUGIN_BLOCKED_CODE,
       preview.blockedByKillList.team
         ? preview.blockedByKillList.reason
-        : `${preview.pluginKey} is blocked by AICloud's safety list: ${preview.blockedByKillList.reason}`,
+        : `${preview.pluginKey} is blocked by imeteo's safety list: ${preview.blockedByKillList.reason}`,
       {
         pluginKey: preview.pluginKey,
         nextSteps: ['Do not try to install this plugin another way.']
@@ -225,11 +225,11 @@ export async function catalogUpdateCandidate(
     if (settleDropped) {
       return {
         status: 'pinned',
-        reason: 'Its catalog was removed from this AICloud host, so it no longer updates.'
+        reason: 'Its catalog was removed from this imeteo host, so it no longer updates.'
       }
     }
     throw installFailed(
-      `${entry.pluginKey} was installed from a catalog that is no longer on this AICloud host.`,
+      `${entry.pluginKey} was installed from a catalog that is no longer on this imeteo host.`,
       { pluginKey: entry.pluginKey }
     )
   }

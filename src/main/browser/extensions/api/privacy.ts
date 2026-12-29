@@ -99,7 +99,7 @@ function changeSetting(
   value: { value: unknown } | null
 ): void {
   if (!(setting in CONTROLLABLE_DEFAULTS)) {
-    throw new BrowserExtensionApiError(`${setting} cannot be changed in AICloud`)
+    throw new BrowserExtensionApiError(`${setting} cannot be changed in imeteo`)
   }
   const before = readProfile(caller)
   getBrowserExtensionProfileStateStore().update(

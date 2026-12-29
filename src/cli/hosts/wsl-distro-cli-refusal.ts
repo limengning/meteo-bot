@@ -27,5 +27,5 @@ export function readableWslDistroCliRefusal(message: string): string {
     return message
   }
   const trailing = lineEnd === -1 ? '' : rest.slice(lineEnd)
-  return `${message.slice(0, start)}AICloud couldn't reach ${path}. The WSL distro ${distro} may be stopped, and AICloud doesn't start a stopped distro for this. Start ${distro} (for example, open a terminal in it), then try again.${trailing}`
+  return `${message.slice(0, start)}imeteo couldn't reach ${path}. The WSL distro ${distro} may be stopped, and imeteo doesn't start a stopped distro for this. Start ${distro} (for example, open a terminal in it), then try again.${trailing}`
 }

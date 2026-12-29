@@ -96,7 +96,7 @@ function createPosixCredentialBackend(
     const slot = await resolveSlot()
     if (slot === 'unreadable') {
       throw new Error(
-        'AICloud cannot tell which Antigravity login agy uses; refresh before retrying.'
+        'imeteo cannot tell which Antigravity login agy uses; refresh before retrying.'
       )
     }
     return slot
@@ -224,7 +224,7 @@ function createPosixCredentialBackend(
       // agy returns to the keyring once the marker expires, so a switch saved now may not hold.
       if (await markerPresent(marker)) {
         throw new Error(
-          'Antigravity has a keyring fallback marker; AICloud cannot verify which credential store agy will use.'
+          'Antigravity has a keyring fallback marker; imeteo cannot verify which credential store agy will use.'
         )
       }
       const writeAccess = await resolveHostWriteSlotAccess(location, slotted, keyrings.legacy.read)

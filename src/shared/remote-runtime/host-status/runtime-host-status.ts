@@ -132,7 +132,7 @@ export function runtimeHostStatusTimeout(
     'runtime_unavailable',
     transport === 'ready'
       ? 'Status request timed out.'
-      : 'Timed out waiting for the remote AICloud runtime.'
+      : 'Timed out waiting for the remote imeteo runtime.'
   )
 }
 

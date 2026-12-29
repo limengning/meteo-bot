@@ -55,9 +55,9 @@ export function offlineGitEnv(
 
 /** Checkpoint commits carry an explicit identity; the value must win over a same-valued host env. */
 export const CHECKPOINT_IDENTITY_GIT_ENV = {
-  GIT_AUTHOR_NAME: 'AICloud',
+  GIT_AUTHOR_NAME: 'imeteo',
   GIT_AUTHOR_EMAIL: 'checkpoints@orca.local',
-  GIT_COMMITTER_NAME: 'AICloud',
+  GIT_COMMITTER_NAME: 'imeteo',
   GIT_COMMITTER_EMAIL: 'checkpoints@orca.local'
 }
 

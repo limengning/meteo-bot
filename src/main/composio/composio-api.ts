@@ -116,7 +116,7 @@ export class ComposioApi {
     }
     const parsed = schema.safeParse(json)
     if (!parsed.success) {
-      throw new ComposioUnavailableError('Composio sent an answer AICloud couldn’t read.')
+      throw new ComposioUnavailableError('Composio sent an answer imeteo couldn’t read.')
     }
     return parsed.data
   }

@@ -38,7 +38,7 @@ function catalogInstallErrorMessage(cause: unknown): string {
   if (detail.includes('safety list')) {
     return translate(
       'auto.components.settings.pluginInstallAction.blocked',
-      'AICloud’s safety list blocks this plugin.'
+      'imeteo’s safety list blocks this plugin.'
     )
   }
   return pluginInstallErrorMessage(cause)

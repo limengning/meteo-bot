@@ -198,7 +198,7 @@ async function fenceOrResume(
     return refuse(
       'live',
       'orcad_migration_already_managed',
-      'AICloud already runs on this SSH host.'
+      'imeteo already runs on this SSH host.'
     )
   }
   // Source fencing rechecks leases after acquisition.

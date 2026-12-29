@@ -58,7 +58,7 @@ export function createNativeDiagnosticsOperations(
       const appEntries = await readHydratedConnectionLog(connectionLogStore, NATIVE_APP_LOG_ID)
       if (!host) {
         return {
-          report: `AICloud Mobile connection diagnostics\nApp: AICloud Mobile ${appVersion} · ${platform}\nNo paired hosts.\n\n${formatConnectionLogHistory(appEntries)}`,
+          report: `imeteo Mobile connection diagnostics\nApp: imeteo Mobile ${appVersion} · ${platform}\nNo paired hosts.\n\n${formatConnectionLogHistory(appEntries)}`,
           appVersion,
           platform,
           incidentId: null

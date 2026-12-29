@@ -114,20 +114,20 @@ export function SkillFreshnessNudge(): null {
       names.size === 1
         ? translate(
             'auto.components.skills.SkillFreshnessNudge.titleOne',
-            'An installed AICloud skill is out of date'
+            'An installed imeteo skill is out of date'
           )
         : translate(
             'auto.components.skills.SkillFreshnessNudge.title',
-            '{{count}} installed AICloud skills are out of date',
+            '{{count}} installed imeteo skills are out of date',
             {
               count: names.size,
-              defaultValue_one: '{{count}} installed AICloud skill is out of date'
+              defaultValue_one: '{{count}} installed imeteo skill is out of date'
             }
           ),
       {
         description: translate(
           'auto.components.skills.SkillFreshnessNudge.description',
-          'Update {{value0}} so agents follow the current instructions for this version of AICloud.',
+          'Update {{value0}} so agents follow the current instructions for this version of imeteo.',
           { value0: outdatedNames }
         ),
         // Keep the nudge until action; quitting records no dismissal, allowing one prompt next launch.

@@ -1,20 +1,20 @@
 ---
-title: AICloud skills registry & Connectors
-description: Install AICloud agent skills with npx skills add. Thin hybrid stubs load version-matched guides via orca skills get, and AICloud updates them without npx.
+title: imeteo skills registry & Connectors
+description: Install imeteo agent skills with npx skills add. Thin hybrid stubs load version-matched guides via orca skills get, and imeteo updates them without npx.
 keywords:
-  - AICloud skills
+  - imeteo skills
   - npx skills add
   - orca-cli skill
   - orchestration skill
-  - AICloud Computer Use skill
+  - imeteo Computer Use skill
   - orca-plugin-authoring skill
 ---
 
-AICloud ships **skills** that agents install into their skill directories. Public install packages are **hybrid discovery stubs**: short `SKILL.md` files that tell the agent _when_ to engage AICloud and how to load the full guide from the running CLI. Command flags live in the binary so they cannot drift from the app version.
+imeteo ships **skills** that agents install into their skill directories. Public install packages are **hybrid discovery stubs**: short `SKILL.md` files that tell the agent _when_ to engage imeteo and how to load the full guide from the running CLI. Command flags live in the binary so they cannot drift from the app version.
 
-## Installable AICloud skills
+## Installable imeteo skills
 
-Use `npx skills add` with the public AICloud repo and the skill name. Default agent setup usually installs `orca-cli`, `orca-computer-use`, and `orchestration`.
+Use `npx skills add` with the public imeteo repo and the skill name. Default agent setup usually installs `orca-cli`, `orca-computer-use`, and `orchestration`.
 
 `npx skills add` requires [Node.js 22.20 or later](https://github.com/vercel-labs/skills#quick-start).
 
@@ -24,7 +24,7 @@ Use `npx skills add` with the public AICloud repo and the skill name. Default ag
 | [`orchestration`](#orchestration)                   | `npx skills add https://github.com/stablyai/orca --skill orchestration --global`          | Multi-agent Runs, tasks, supervised workers, messages, gates. |
 | [`orca-computer-use`](#orca-computer-use)           | `npx skills add https://github.com/stablyai/orca --skill orca-computer-use --global`      | Desktop apps via accessibility trees and safe UI actions.     |
 | [`orca-per-workspace-env`](#orca-per-workspace-env) | `npx skills add https://github.com/stablyai/orca --skill orca-per-workspace-env --global` | Per-workspace environment recipes (`orca.yaml`).              |
-| [`orca-plugin-authoring`](#orca-plugin-authoring)   | `npx skills add https://github.com/stablyai/orca --skill orca-plugin-authoring --global`  | Build, debug and publish AICloud plugins.                     |
+| [`orca-plugin-authoring`](#orca-plugin-authoring)   | `npx skills add https://github.com/stablyai/orca --skill orca-plugin-authoring --global`  | Build, debug and publish imeteo plugins.                      |
 
 ## Hybrid stubs vs the live guide
 
@@ -48,18 +48,18 @@ Add `--json` when a script needs the guide as structured data; agents read the p
 
 ## Keep skills up to date
 
-AICloud updates its own skills itself, with no `npx`, Git, Node or network. A copy counts as AICloud's untouched copy when its folder holds only `SKILL.md` and that file matches a version AICloud has shipped. Only those copies are rewritten, in place (the shared `~/.agents/skills/<name>` or a real folder in an agent's skills folder such as `~/.claude/skills/<name>`). Anything else is left alone and reported: **You've changed this copy**, or **A different skill already uses this name**. AICloud never deletes a folder it did not create.
+imeteo updates its own skills itself, with no `npx`, Git, Node or network. A copy counts as imeteo's untouched copy when its folder holds only `SKILL.md` and that file matches a version imeteo has shipped. Only those copies are rewritten, in place (the shared `~/.agents/skills/<name>` or a real folder in an agent's skills folder such as `~/.claude/skills/<name>`). Anything else is left alone and reported: **You've changed this copy**, or **A different skill already uses this name**. imeteo never deletes a folder it did not create.
 
-When this AICloud build ships a newer version of a skill you installed, the app:
+When this imeteo build ships a newer version of a skill you installed, the app:
 
 - Shows an **update available** nudge and badge. Update only touches locations that already hold the skill; it never adds the skill for another agent.
-- Opens **Update skills**, which lists every location and what Update does there: **No change**, **Will update**, **Will link**, or **Left alone** with the reason. A copy left alone has a **Replace** choice (off by default); Replace first moves that copy to `~/.agents/.orca-skill-backups/`, then puts AICloud's copy in its place.
+- Opens **Update skills**, which lists every location and what Update does there: **No change**, **Will update**, **Will link**, or **Left alone** with the reason. A copy left alone has a **Replace** choice (off by default); Replace first moves that copy to `~/.agents/.orca-skill-backups/`, then puts imeteo's copy in its place.
 - Runs exactly the plan you reviewed: if a folder changed after you opened the dialog, that skill reports **Changed since you reviewed it** and nothing is written there.
 - Shows the result per skill, for example `Updated · 1 left alone: You've changed this copy`, and a status-bar segment while it runs.
 
-This covers skills installed on this computer. The app does not check WSL projects, SSH hosts or paired AICloud servers yet; run `orca skills update` there.
+This covers skills installed on this computer. The app does not check WSL projects, SSH hosts or paired imeteo servers yet; run `orca skills update` there.
 
-On headless hosts (SSH, containers, CI, `orca serve`) use the CLI. It runs the same planner on the machine that runs it and does **not** need a running AICloud app:
+On headless hosts (SSH, containers, CI, `orca serve`) use the CLI. It runs the same planner on the machine that runs it and does **not** need a running imeteo app:
 
 ```bash
 orca skills install                                      # list installable names
@@ -70,25 +70,25 @@ orca skills update --all
 orca skills update --all --force                         # also replace copies left alone (backup kept)
 ```
 
-- Default scope is **global**; pass `--local` for the current project only (AICloud links only into agent folders the project already has).
-- Targets the agents AICloud detects on the host plus the shared `.agents/skills` folder. Use `--agent <name>[,<name>…]` to choose (the skills CLI's keys such as `claude-code` still work), or `--agent universal` for the shared folder alone.
+- Default scope is **global**; pass `--local` for the current project only (imeteo links only into agent folders the project already has).
+- Targets the agents imeteo detects on the host plus the shared `.agents/skills` folder. Use `--agent <name>[,<name>…]` to choose (the skills CLI's keys such as `claude-code` still work), or `--agent universal` for the shared folder alone.
 - `update` only touches locations that already hold the skill; `install` adds it, including for newly detected agents.
 - `--dry-run` prints the plan and its digest without writing. A real run plans again and writes only while the plan still matches.
 - `--json` works for dry runs and real runs. The exit code is 1 when a location failed or changed during the run; folders left alone are warnings.
 
 ## Install and delete from the Skills page
 
-When an in-app install asks for a workspace target, search the picker by workspace name or by kind (**worktree** / **folder**). The agent picker separates directories AICloud always includes from additional agent directories you can select, so you can review the exact installation targets before continuing.
+When an in-app install asks for a workspace target, search the picker by workspace name or by kind (**worktree** / **folder**). The agent picker separates directories imeteo always includes from additional agent directories you can select, so you can review the exact installation targets before continuing.
 
-To remove a scanned skill, open its actions menu and choose **Delete…**. For several skills, open the page's **More actions** menu, choose **Delete skills…**, and select the eligible results. AICloud explains why a copy cannot be deleted—for example because it is bundled, plugin-managed, read-only, or outside a removable skill folder—before you confirm. This is separate from **Manage installs**, which manages copies installed from shared links.
+To remove a scanned skill, open its actions menu and choose **Delete…**. For several skills, open the page's **More actions** menu, choose **Delete skills…**, and select the eligible results. imeteo explains why a copy cannot be deleted—for example because it is bundled, plugin-managed, read-only, or outside a removable skill folder—before you confirm. This is separate from **Manage installs**, which manages copies installed from shared links.
 
 ## Share private skills between hosts
 
-Open **Skills → Share skills** to publish one skill or a bundle behind one unlisted, revocable link. Publishing requires your AICloud account. Review the included files, scripts, executables, digest, and optional release notes before you publish; each published version is immutable, so later local edits do not silently change what recipients install.
+Open **Skills → Share skills** to publish one skill or a bundle behind one unlisted, revocable link. Publishing requires your imeteo account. Review the included files, scripts, executables, digest, and optional release notes before you publish; each published version is immutable, so later local edits do not silently change what recipients install.
 
-Anyone with an active link can inspect and install the shared skills without signing in, so treat the link like a credential. A recipient reviews the exact version, chooses all or a subset of its skills, then selects global or workspace scope on this computer, a paired AICloud runtime, WSL, or an SSH host. Existing modified skills default to **Keep local**. Use **Skills → Manage installs** to update, roll back, or remove copies AICloud installed, and **Settings → Share Skills** to copy or revoke your active links. Revoking a link blocks future access but does not remove copies already installed.
+Anyone with an active link can inspect and install the shared skills without signing in, so treat the link like a credential. A recipient reviews the exact version, chooses all or a subset of its skills, then selects global or workspace scope on this computer, a paired imeteo runtime, WSL, or an SSH host. Existing modified skills default to **Keep local**. Use **Skills → Manage installs** to update, roll back, or remove copies imeteo installed, and **Settings → Share Skills** to copy or revoke your active links. Revoking a link blocks future access but does not remove copies already installed.
 
-Agents can publish an explicitly named set from the CLI after you enable the separate, default-off **Settings → Share Skills → Allow agents and the AICloud CLI to publish skill links** permission:
+Agents can publish an explicitly named set from the CLI after you enable the separate, default-off **Settings → Share Skills → Allow agents and the imeteo CLI to publish skill links** permission:
 
 ```bash
 orca skills installed --json
@@ -103,7 +103,7 @@ orca skills share --skill frontend --skill testing --bundle-name "Team Toolkit" 
 npx skills add https://github.com/stablyai/orca --skill orca-cli --global
 ```
 
-After install, load the version-matched command guide with `orca skills get orca-cli`. See [AICloud CLI](/docs/cli/overview).
+After install, load the version-matched command guide with `orca skills get orca-cli`. See [imeteo CLI](/docs/cli/overview).
 
 ## orchestration
 
@@ -129,7 +129,7 @@ Use this when an agent needs to inspect and operate local desktop app windows. S
 npx skills add https://github.com/stablyai/orca --skill orca-per-workspace-env --global
 ```
 
-Use when setting up or debugging per-workspace environment recipes in `orca.yaml`. See [Ways to run AICloud](/docs/ways-to-run#4-cloud-vms-per-workspace-environments).
+Use when setting up or debugging per-workspace environment recipes in `orca.yaml`. See [Ways to run imeteo](/docs/ways-to-run#4-cloud-vms-per-workspace-environments).
 
 ## orca-plugin-authoring
 
@@ -139,11 +139,11 @@ For a hands-on example, [build a theme and publish it in a custom catalog](/docs
 npx skills add https://github.com/stablyai/orca --skill orca-plugin-authoring --global
 ```
 
-Use when an agent should make, debug, test or publish an AICloud plugin: themes, syntaxes, custom editors, TSX components panels and worker commands. Load it with `orca skills get orca-plugin-authoring`; its references (components, host API, events, manifest fields, CLI) are generated from the running AICloud.
+Use when an agent should make, debug, test or publish an imeteo plugin: themes, syntaxes, custom editors, TSX components panels and worker commands. Load it with `orca skills get orca-plugin-authoring`; its references (components, host API, events, manifest fields, CLI) are generated from the running imeteo.
 
 ## Discovery sources
 
-AICloud's skill UI scans installed skill homes for Claude, Codex, Agent Skills, and **OMP** (`~/.omp/agent/skills`), so skills placed there show up without a manual symlink.
+imeteo's skill UI scans installed skill homes for Claude, Codex, Agent Skills, and **OMP** (`~/.omp/agent/skills`), so skills placed there show up without a manual symlink.
 
 ## Add your own skills
 

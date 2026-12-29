@@ -125,11 +125,11 @@ export function decodeStoredOrcaCloudSession(contents: string): OrcaCloudSession
           parsed.format === 'orcad-host-key-v1'
             ? translate(
                 'orcaProfiles.session.errors.savedByHeadlessServer',
-                "This AICloud account sign-in was saved by AICloud's headless server. Sign in again here."
+                "This imeteo account sign-in was saved by imeteo's headless server. Sign in again here."
               )
             : translate(
                 'orcaProfiles.session.errors.savedByDesktopApp',
-                'This AICloud account sign-in was saved by the AICloud app. Sign in again on this server.'
+                'This imeteo account sign-in was saved by the imeteo app. Sign in again on this server.'
               )
       }
     }

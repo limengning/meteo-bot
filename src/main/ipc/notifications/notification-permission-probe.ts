@@ -38,10 +38,10 @@ export function probeNotificationDelivery(): Promise<NotificationDeliveryProbeRe
   permissionDialogTriggeredThisSession = true
 
   const probe = new Notification({
-    title: translateMain('notifications.test.title', 'AICloud notifications are on'),
+    title: translateMain('notifications.test.title', 'imeteo notifications are on'),
     body: translateMain(
       'notifications.permissionProbe.body',
-      'AICloud will alert you when agents finish or terminals need attention.'
+      'imeteo will alert you when agents finish or terminals need attention.'
     ),
     silent: true
   })

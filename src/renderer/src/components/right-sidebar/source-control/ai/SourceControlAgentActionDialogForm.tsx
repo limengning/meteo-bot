@@ -249,7 +249,7 @@ export function SourceControlAgentActionDialogForm({
               <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
                 {t(
                   'auto.components.right.sidebar.SourceControlAgentActionDialogForm.5c75b24735',
-                  'Customize what the agent receives before AICloud starts it.'
+                  'Customize what the agent receives before imeteo starts it.'
                 )}
               </p>
             </div>
@@ -282,7 +282,7 @@ export function SourceControlAgentActionDialogForm({
               <span>
                 {t(
                   'auto.components.right.sidebar.SourceControlAgentActionDialogForm.23280cbab1',
-                  "This template does not include {basePrompt}, so the agent will not receive AICloud's default prompt."
+                  "This template does not include {basePrompt}, so the agent will not receive imeteo's default prompt."
                 )}
               </span>
             </p>

@@ -2,15 +2,15 @@
   "string": [
     {
       "name": "module_desc",
-      "value": "氣象智雲行動版"
+      "value": "imeteo 行動版"
     },
     {
       "name": "EntryAbility_desc",
-      "value": "氣象智雲行動版"
+      "value": "imeteo 行動版"
     },
     {
       "name": "EntryAbility_label",
-      "value": "氣象智雲"
+      "value": "imeteo"
     }
   ]
 }

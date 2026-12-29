@@ -50,11 +50,11 @@ export function LinkRoutingPreferenceDialogSurface({
             {openLinksInAppDefault
               ? t(
                   'components.link.routing.preference.dialog.keepInOrcaTitle',
-                  'Keep terminal links in AICloud?'
+                  'Keep terminal links in imeteo?'
                 )
               : t(
                   'components.link.routing.preference.dialog.openInOrcaTitle',
-                  'Open terminal links in AICloud?'
+                  'Open terminal links in imeteo?'
                 )}
           </DialogTitle>
           <DialogDescription>
@@ -74,8 +74,8 @@ export function LinkRoutingPreferenceDialogSurface({
           </Button>
           <Button size="sm" autoFocus onClick={() => settle(true)}>
             {openLinksInAppDefault
-              ? t('auto.components.link.routing.preference.dialog.keep.orca.button', 'Keep AICloud')
-              : t('auto.components.link.routing.preference.dialog.orca.button', 'Open in AICloud')}
+              ? t('auto.components.link.routing.preference.dialog.keep.orca.button', 'Keep imeteo')
+              : t('auto.components.link.routing.preference.dialog.orca.button', 'Open in imeteo')}
           </Button>
         </DialogFooter>
       </DialogContent>

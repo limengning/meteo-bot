@@ -40,7 +40,7 @@ export const AGENT_LAUNCH_HANDLERS: Record<string, CommandHandler> = {
       }
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'This AICloud host cannot start agents from the CLI. Update AICloud on the execution host.'
+        'This imeteo host cannot start agents from the CLI. Update imeteo on the execution host.'
       )
     }
     const result = await callAgentLaunch(

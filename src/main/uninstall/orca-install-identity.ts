@@ -89,7 +89,7 @@ async function otherWindowsBuild(
       dir.toLowerCase() !== own?.toLowerCase() &&
       (await input.exists(win32.join(dir, 'Orca.exe')))
     ) {
-      return `AICloud in ${dir}`
+      return `imeteo in ${dir}`
     }
   }
   return null
@@ -107,7 +107,7 @@ async function homebrewCask(input: Required<OrcaInstallIdentityInput>): Promise<
 }
 
 async function hasLinuxPackage(input: Required<OrcaInstallIdentityInput>): Promise<string | null> {
-  return (await input.exists(LINUX_PACKAGE_EXECUTABLE)) ? 'AICloud (system package)' : null
+  return (await input.exists(LINUX_PACKAGE_EXECUTABLE)) ? 'imeteo (system package)' : null
 }
 
 export async function resolveOrcaInstallIdentity(

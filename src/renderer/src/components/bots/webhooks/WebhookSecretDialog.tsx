@@ -170,7 +170,7 @@ function SecretForm({
         <DialogDescription>
           {t(
             'bots.webhooks.secret.note',
-            'AICloud then accepts only calls signed with this secret, so a leaked URL alone can’t start “{{automation}}”.',
+            'imeteo then accepts only calls signed with this secret, so a leaked URL alone can’t start “{{automation}}”.',
             { automation: summary.automationName }
           )}
         </DialogDescription>
@@ -217,7 +217,7 @@ function SecretForm({
             }}
           >
             <ToggleGroupItem role="radio" aria-checked={mode === 'generate'} value="generate">
-              {t('bots.webhooks.secret.modeGenerate', 'AICloud makes one')}
+              {t('bots.webhooks.secret.modeGenerate', 'imeteo makes one')}
             </ToggleGroupItem>
             <ToggleGroupItem role="radio" aria-checked={mode === 'paste'} value="paste">
               {t('bots.webhooks.secret.modePaste', 'Paste the sender’s')}
@@ -228,7 +228,7 @@ function SecretForm({
           <p className="text-xs text-muted-foreground">
             {t(
               'bots.webhooks.secret.generateNote',
-              'AICloud makes this secret. You copy it into {{sender}} next.',
+              'imeteo makes this secret. You copy it into {{sender}} next.',
               { sender }
             )}
           </p>

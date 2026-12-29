@@ -360,7 +360,7 @@ export function PluginAddsSection({
   }
   return (
     <DetailSection
-      title={t('auto.components.settings.PluginDetailSections.adds', 'Adds to AICloud')}
+      title={t('auto.components.settings.PluginDetailSections.adds', 'Adds to imeteo')}
       count={String(total)}
     >
       {rows.map((row) => (

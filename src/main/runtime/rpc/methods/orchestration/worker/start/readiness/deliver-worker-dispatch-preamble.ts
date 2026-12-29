@@ -133,9 +133,9 @@ export async function deliverWorkerDispatchPreamble(args: {
                 verdict: 'unobserved',
                 agentStarting: delivery,
                 reason:
-                  "The worker's agent hasn't finished starting. AICloud holds the task and hands it " +
+                  "The worker's agent hasn't finished starting. imeteo holds the task and hands it " +
                   `over once the agent is up. If the start fails, or the agent isn't up within ${agentStartCeilingText()}, ` +
-                  'AICloud sends an error report.'
+                  'imeteo sends an error report.'
               }
             : {
                 verdict: 'unobserved',

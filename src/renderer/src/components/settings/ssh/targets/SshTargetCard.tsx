@@ -231,7 +231,7 @@ export function SshTargetCard({
           </span>
           {servedByOrcaServer ? (
             <Badge variant="hostContext" className="self-center">
-              {t('auto.components.settings.SshTargetCard.orcaServer', 'AICloud server')}
+              {t('auto.components.settings.SshTargetCard.orcaServer', 'imeteo server')}
             </Badge>
           ) : null}
           {/* Keep the separator outside monospace spans so its width stays compact. */}

@@ -107,7 +107,7 @@ export function resolveOrchestrationCaller(
     if (params.requireStablePane) {
       throw new OrchestrationError(
         'stable_pane_required',
-        'The coordinator terminal has no stable pane identity. Run this command inside a live AICloud terminal.'
+        'The coordinator terminal has no stable pane identity. Run this command inside a live imeteo terminal.'
       )
     }
     return null

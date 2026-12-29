@@ -213,13 +213,13 @@ export function useBotToolSignInAction(
 /** A row's short "Update Orca on <host>". */
 function updateRowLine(t: Translate, host: string | null): string {
   return host
-    ? t('bots.toolApp.updateHostShort', 'Update AICloud on {{host}}', { host })
-    : t('bots.toolApp.updateServerShort', 'Update AICloud on the server')
+    ? t('bots.toolApp.updateHostShort', 'Update imeteo on {{host}}', { host })
+    : t('bots.toolApp.updateServerShort', 'Update imeteo on the server')
 }
 
 /** "Update Orca on <host> to sign in to apps", for a host whose Orca can't sign in for this device. */
 export function updateLine(t: Translate, host: string | null): string {
   return host
-    ? t('bots.toolApp.updateHost', 'Update AICloud on {{host}} to sign in to apps', { host })
-    : t('bots.toolApp.updateServer', 'Update AICloud on the server to sign in to apps')
+    ? t('bots.toolApp.updateHost', 'Update imeteo on {{host}} to sign in to apps', { host })
+    : t('bots.toolApp.updateServer', 'Update imeteo on the server to sign in to apps')
 }

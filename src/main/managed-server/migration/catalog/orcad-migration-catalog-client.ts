@@ -130,7 +130,7 @@ async function request(
         !capabilities.includes(AUTOMATION_LAUNCH_SETUP_RUNTIME_CAPABILITY)
       ) {
         throw new Error(
-          'Update AICloud on the destination host to keep automation agent launch settings.'
+          'Update imeteo on the destination host to keep automation agent launch settings.'
         )
       }
       const unsupported = findUnsupportedMigrationBlobKind(requiredBlobs, capabilities)

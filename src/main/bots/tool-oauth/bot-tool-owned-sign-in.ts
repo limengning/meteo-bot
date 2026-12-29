@@ -119,7 +119,7 @@ export function botToolSignInMessage(failure: BotToolSignInFailed): string {
 }
 
 /** What an Orca from before `bots.tools.signIn.*` is told for a tool Orca signs in to: no CLI sign-in instead. */
-const BOT_TOOL_SIGN_IN_NEEDS_UPDATE = 'Update AICloud on this device to sign in to this app.'
+const BOT_TOOL_SIGN_IN_NEEDS_UPDATE = 'Update imeteo on this device to sign in to this app.'
 
 /**
  * Connect for a tool Orca signs in to, or with `finish` (the address its browser ended on, for a

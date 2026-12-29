@@ -166,7 +166,7 @@ export async function removeWslMoveLeftOutFolder(
           return deleted
         } catch (error) {
           toast.error(
-            translate('wslMove.leftOut.removeFailed', 'Couldn’t remove {{name}} from AICloud', {
+            translate('wslMove.leftOut.removeFailed', 'Couldn’t remove {{name}} from imeteo', {
               name
             }),
             { description: readIpcErrorDetail(error) ?? String(error) }

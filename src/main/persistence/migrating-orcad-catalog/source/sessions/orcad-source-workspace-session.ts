@@ -57,7 +57,7 @@ export type OrcadMigrationSourceWorkspaceSessionInspection = {
   leftBehindItems: string[]
 }
 
-const UNREADABLE_SESSION = 'saved tabs AICloud could not read'
+const UNREADABLE_SESSION = 'saved tabs imeteo could not read'
 
 /** Unrecognized session shapes block the move rather than failing connection. */
 export function collectOrcadMigrationSourceWorkspaceSession(

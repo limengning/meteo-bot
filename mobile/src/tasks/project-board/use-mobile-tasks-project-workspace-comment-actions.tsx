@@ -53,7 +53,7 @@ export function useMobileTasksProjectWorkspaceCommentActions(model: WorkspaceCre
         setError(
           translate(
             'tasks.projectBoard.addRepoBeforeCreateWorkspace',
-            'Add the project item repository to AICloud before creating a workspace.'
+            'Add the project item repository to imeteo before creating a workspace.'
           )
         )
         return

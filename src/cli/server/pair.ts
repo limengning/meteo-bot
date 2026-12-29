@@ -42,10 +42,10 @@ export function formatPairingOffer(offer: PairingCreateOfferResult): string {
     if (offer.qr) {
       lines.push(offer.qr.trimEnd(), '')
     }
-    lines.push('Scan with AICloud Mobile (Pair), or paste this link:', offer.pairingUrl)
+    lines.push('Scan with imeteo Mobile (Pair), or paste this link:', offer.pairingUrl)
   } else {
     lines.push(
-      'Paste this link in AICloud: Settings → Remote AICloud Servers → Add Server.',
+      'Paste this link in imeteo: Settings → Remote imeteo Servers → Add Server.',
       offer.pairingUrl
     )
     if (offer.webClientUrl) {
@@ -55,7 +55,7 @@ export function formatPairingOffer(offer: PairingCreateOfferResult): string {
   if (offer.endpoint) {
     lines.push('', `The client will connect to ${offer.endpoint}.`)
   }
-  lines.push('Treat the link like a password: it grants access to this AICloud.')
+  lines.push('Treat the link like a password: it grants access to this imeteo.')
   return lines.join('\n')
 }
 
@@ -65,8 +65,8 @@ function formatPairingDevices({ devices }: PairingListDevicesResult): string {
   }
   return devices
     .map(({ deviceId, name, scope, pairedAt, lastSeenAt, signedIn }) => {
-      const mobile = signedIn ? 'Mobile, signed in to AICloud' : 'Mobile'
-      const kind = scope === 'mobile' ? mobile : 'Remote AICloud'
+      const mobile = signedIn ? 'Mobile, signed in to imeteo' : 'Mobile'
+      const kind = scope === 'mobile' ? mobile : 'Remote imeteo'
       const label = escapeTerminalControlCharacters(name, true)
       const id = escapeTerminalControlCharacters(deviceId, true)
       const created = new Date(pairedAt).toJSON() ?? 'Unknown'
@@ -80,7 +80,7 @@ function requirePairingOwner(client: RuntimeClient): void {
   if (client.isRemote) {
     throw new RuntimeClientError(
       'forbidden',
-      'Run this command in a shell on the server as the user running AICloud. An SSH shell works. Use --environment local on the server to override a paired selection.'
+      'Run this command in a shell on the server as the user running imeteo. An SSH shell works. Use --environment local on the server to override a paired selection.'
     )
   }
 }
@@ -118,7 +118,7 @@ export const PAIR_HANDLERS: Record<string, CommandHandler> = {
     if (client.isRemote) {
       throw new RuntimeClientError(
         'invalid_argument',
-        'Run `orca pair mobile [target-host]` against your local AICloud desktop (without --environment or --host) so the QR opens on screen.'
+        'Run `orca pair mobile [target-host]` against your local imeteo desktop (without --environment or --host) so the QR opens on screen.'
       )
     }
     const targetHost = getOptionalStringFlag(flags, 'target-host')?.trim() || undefined
@@ -128,8 +128,8 @@ export const PAIR_HANDLERS: Record<string, CommandHandler> = {
     )
     printResult(response, json, ({ opened, host: openedHost }) =>
       opened
-        ? `Opened Settings → Mobile in AICloud desktop for ${escapeTerminalControlCharacters(openedHost, true)}. Scan the QR code shown on screen.`
-        : 'AICloud desktop window is not open. Open AICloud desktop and go to Settings → Mobile.'
+        ? `Opened Settings → Mobile in imeteo desktop for ${escapeTerminalControlCharacters(openedHost, true)}. Scan the QR code shown on screen.`
+        : 'imeteo desktop window is not open. Open imeteo desktop and go to Settings → Mobile.'
     )
     if (!response.result.opened) {
       process.exitCode = 1

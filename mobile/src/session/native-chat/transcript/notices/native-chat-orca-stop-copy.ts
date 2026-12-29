@@ -7,19 +7,19 @@ export function nativeChatOrcaStopSay(t: Translate): NativeChatOrcaStopSay {
       update: () =>
         t(
           'chat.orcaStop.update',
-          'AICloud on {{machine}} restarted for an update while this response was in progress.',
+          'imeteo on {{machine}} restarted for an update while this response was in progress.',
           { machine }
         ),
       quit: () =>
         t(
           'chat.orcaStop.quit',
-          'AICloud on {{machine}} was closed while this response was in progress.',
+          'imeteo on {{machine}} was closed while this response was in progress.',
           { machine }
         ),
       crash: () =>
         t(
           'chat.orcaStop.crash',
-          'AICloud on {{machine}} stopped unexpectedly while this response was in progress.',
+          'imeteo on {{machine}} stopped unexpectedly while this response was in progress.',
           { machine }
         ),
       reboot: () =>
@@ -34,7 +34,7 @@ export function nativeChatOrcaStopSay(t: Translate): NativeChatOrcaStopSay {
       remote: () =>
         t(
           'chat.orcaStop.remote',
-          'AICloud on {{machine}} stopped while this response was in progress.',
+          'imeteo on {{machine}} stopped while this response was in progress.',
           { machine }
         ),
       canContinue: () => t('chat.orcaStop.canContinue', 'You can continue in this conversation.'),

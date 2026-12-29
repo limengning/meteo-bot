@@ -20,15 +20,14 @@ export function connectorAccountErrorMessage(
     case HOST_OFFLINE:
       return t('bots.items.write.offline', '{{host}} is offline.', { host: hostName })
     case 'signed_out':
-      return t(
-        'bots.host.errors.signedOut',
-        'Sign {{host}} in to AICloud to connect {{service}}.',
-        { host: hostName, service }
-      )
+      return t('bots.host.errors.signedOut', 'Sign {{host}} in to imeteo to connect {{service}}.', {
+        host: hostName,
+        service
+      })
     case 'account_changed':
       return t(
         'bots.host.errors.accountChanged',
-        '{{host}}’s AICloud sign-in changed. Start again.',
+        '{{host}}’s imeteo sign-in changed. Start again.',
         {
           host: hostName
         }
@@ -36,19 +35,19 @@ export function connectorAccountErrorMessage(
     case CONNECT_NOT_ROUTED:
       return t(
         'bots.host.errors.notRouted',
-        '{{service}}’s page has to open in AICloud’s browser for {{host}}. Reconnect {{host}}, then start again.',
+        '{{service}}’s page has to open in imeteo’s browser for {{host}}. Reconnect {{host}}, then start again.',
         { service, host: hostName }
       )
     case CONNECT_UPDATE_MOBILE:
       return t(
         'bots.host.errors.updateMobile',
-        'Update AICloud Mobile to connect {{service}} from this phone.',
+        'Update imeteo Mobile to connect {{service}} from this phone.',
         { service }
       )
     case CONNECT_ON_HOST:
       return t(
         'bots.connect.finishOnHost',
-        'Finish connecting {{service}} in AICloud on {{host}}.',
+        'Finish connecting {{service}} in imeteo on {{host}}.',
         {
           service,
           host: hostName
@@ -72,21 +71,21 @@ export function connectorAccountErrorMessage(
       return source === 'linear'
         ? t(
             'bots.linear.errors.wrongAccount',
-            'This sign-in was started from another AICloud account. Connect Linear again from this one.'
+            'This sign-in was started from another imeteo account. Connect Linear again from this one.'
           )
         : t(
             'bots.github.errors.wrongAccount',
-            'This sign-in was started from another AICloud account. Sign in with GitHub again from this one.'
+            'This sign-in was started from another imeteo account. Sign in with GitHub again from this one.'
           )
     case 'already_linked':
       return source === 'linear'
         ? t(
             'bots.linear.errors.alreadyLinked',
-            'This AICloud account is linked to another Linear user in that workspace. Unlink it from ⋯ on the Linear page first.'
+            'This imeteo account is linked to another Linear user in that workspace. Unlink it from ⋯ on the Linear page first.'
           )
         : t(
             'bots.github.errors.alreadyLinked',
-            'This AICloud account is linked to another GitHub user. Unlink it from ⋯ on the GitHub page first.'
+            'This imeteo account is linked to another GitHub user. Unlink it from ⋯ on the GitHub page first.'
           )
     case 'not_a_member':
       return t(
@@ -102,7 +101,7 @@ export function connectorAccountErrorMessage(
     case 'cloud_unreachable':
       return t(
         'bots.slack.errors.unreachable',
-        'AICloud could not be reached. Check your connection and try again.'
+        'imeteo could not be reached. Check your connection and try again.'
       )
     default:
       return t('bots.errors.generic', 'Something went wrong. Try again.')

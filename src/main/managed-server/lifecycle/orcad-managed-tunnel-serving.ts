@@ -21,7 +21,7 @@ export async function checkManagedTunnelServing(input: {
   const active = tunnels.get(environment.id)
   const target = active && input.getTarget(active.targetId)
   if (!active || !target || !input.ensureServing) {
-    return { state: 'unverifiable', detail: 'The tunnel to this host’s AICloud server is not up.' }
+    return { state: 'unverifiable', detail: 'The tunnel to this host’s imeteo server is not up.' }
   }
   const serving = await input.ensureServing({
     environment,

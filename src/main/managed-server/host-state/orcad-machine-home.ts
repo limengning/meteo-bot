@@ -300,9 +300,9 @@ export function orcadMachineOwnershipUnresolvedMessage(
   const why =
     cause === 'stopped-install'
       ? 'that stopped server left no record of its own'
-      : 'the older AICloud server there recorded only a hostname, which does not identify its machine'
+      : 'the older imeteo server there recorded only a hostname, which does not identify its machine'
   return (
-    `AICloud can't tell which machine set up the AICloud server in ~/${RELAY_REMOTE_DIR}: ` +
+    `imeteo can't tell which machine set up the imeteo server in ~/${RELAY_REMOTE_DIR}: ` +
     `this home may be shared by several machines, and ${why}. ` +
     'If another machine set it up, connect to that one and run the command shown there. ' +
     `If ${hostname ?? 'this machine'} set it up, run this on it, then reconnect: ` +

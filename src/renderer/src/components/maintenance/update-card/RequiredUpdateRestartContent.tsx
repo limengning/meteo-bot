@@ -37,8 +37,8 @@ export function RequiredUpdateRestartContent({
   const t = useTranslate()
   const locale = useIntlLocale()
   const title = requiredByOrca
-    ? t('updates.emergencyRequired.title', 'AICloud {{version}} is required', { version })
-    : t('updates.teamRequired.title', 'Your team requires AICloud {{version}}', { version })
+    ? t('updates.emergencyRequired.title', 'imeteo {{version}} is required', { version })
+    : t('updates.teamRequired.title', 'Your team requires imeteo {{version}}', { version })
   const restartNow = t('updates.teamRequired.restartNow', 'Restart now')
   if (restart.phase === 'countdown') {
     return (
@@ -54,7 +54,7 @@ export function RequiredUpdateRestartContent({
             <DialogDescription>
               {t(
                 'updates.teamRequired.countdown',
-                'AICloud will save your sessions and restart after the countdown. Active agents may delay the restart.'
+                'imeteo will save your sessions and restart after the countdown. Active agents may delay the restart.'
               )}
             </DialogDescription>
           </DialogHeader>
@@ -70,9 +70,9 @@ export function RequiredUpdateRestartContent({
   }
   const summary =
     restart.phase === 'waiting-for-agents'
-      ? t('updates.teamRequired.waiting', 'AICloud is waiting for active agents before restarting.')
+      ? t('updates.teamRequired.waiting', 'imeteo is waiting for active agents before restarting.')
       : restart.phase === 'retry-next-launch'
-        ? t('updates.teamRequired.retry', 'AICloud will retry this update the next time it starts.')
+        ? t('updates.teamRequired.retry', 'imeteo will retry this update the next time it starts.')
         : restart.phase === 'manual'
           ? t(
               'updates.teamRequired.manual',
@@ -80,7 +80,7 @@ export function RequiredUpdateRestartContent({
             )
           : t(
               'updates.teamRequired.deadline',
-              'Restart by {{deadline}}. AICloud saves your sessions before restarting.',
+              'Restart by {{deadline}}. imeteo saves your sessions before restarting.',
               {
                 deadline: new Date(restart.deadlineAt).toLocaleString(locale, {
                   dateStyle: 'medium',

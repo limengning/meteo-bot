@@ -154,7 +154,7 @@ export function useMobileQueuedBatch(
         onSendError(
           t(
             'session.writeNotice.outcomeUnknown',
-            "AICloud couldn't confirm what happened. Check the chat."
+            "imeteo couldn't confirm what happened. Check the chat."
           )
         )
       }

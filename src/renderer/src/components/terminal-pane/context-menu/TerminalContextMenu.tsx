@@ -328,19 +328,19 @@ function TerminalContextMenuItems({
             copy={{
               label: t(
                 'components.terminalPane.TerminalContextMenu.copyOrcaSessionId',
-                'Copy AICloud Session ID'
+                'Copy imeteo Session ID'
               ),
               tooltip: t(
                 'components.terminalPane.TerminalContextMenu.orcaSessionIdTooltip',
-                "AICloud's ID for this agent, separate from the agent CLI's own session ID. Agents use it to refer to each other through AICloud."
+                "imeteo's ID for this agent, separate from the agent CLI's own session ID. Agents use it to refer to each other through imeteo."
               ),
               copied: t(
                 'components.terminalPane.TerminalContextMenu.orcaSessionIdCopied',
-                'AICloud session ID copied'
+                'imeteo session ID copied'
               ),
               failed: t(
                 'components.terminalPane.TerminalContextMenu.orcaSessionIdCopyFailed',
-                'Unable to copy AICloud session ID'
+                'Unable to copy imeteo session ID'
               )
             }}
           />

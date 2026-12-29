@@ -151,12 +151,12 @@ export function SlackOrcaStep(props: {
           step.already
             ? t(
                 'bots.slack.orca.already',
-                '{{workspace}} already has AICloud in Slack. Press Allow there to add {{name}}.',
+                '{{workspace}} already has imeteo in Slack. Press Allow there to add {{name}}.',
                 { workspace: step.teamName ?? step.teamId, name }
               )
             : t(
                 'bots.slack.orca.waitingDetail',
-                'Finish in Slack. If an admin has to approve AICloud, come back here once they do.'
+                'Finish in Slack. If an admin has to approve imeteo, come back here once they do.'
               )
         }
       >
@@ -239,7 +239,7 @@ export function SlackUncertainStep(props: {
       <SettingsNote>
         {t(
           'bots.slack.setup.uncertain',
-          'Slack may have created an app named {{name}} that AICloud cannot use. Delete it in Slack app settings if it is there, then set up again.',
+          'Slack may have created an app named {{name}} that imeteo cannot use. Delete it in Slack app settings if it is there, then set up again.',
           { name: props.botName }
         )}
       </SettingsNote>

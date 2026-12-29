@@ -57,13 +57,13 @@ export function withSendDispatchQuestion(
       const warning: SendRecipientWarning = {
         code: 'question_link_failed',
         recipient: `dispatch:${dispatchId}`,
-        message: `Message was sent, but AICloud could not link Dispatch ${dispatchId} to question ${forQuestion}.`
+        message: `Message was sent, but imeteo could not link Dispatch ${dispatchId} to question ${forQuestion}.`
       }
       return withQuestionLink(
         {
           question: forQuestion,
           linked: false,
-          why: `AICloud could not link Dispatch ${dispatchId} to question ${forQuestion}`
+          why: `imeteo could not link Dispatch ${dispatchId} to question ${forQuestion}`
         },
         { ...wrapped, warnings: [...(wrapped.warnings ?? []), warning] }
       )

@@ -75,13 +75,13 @@ export function aiVaultResumeRefusalText(
     case 'agent_session_ownership_unknown':
       return translate(
         'session.aiVaultResumePreparation.ownershipUnknown',
-        'AICloud could not confirm who owns this {{agent}} conversation. Refresh Session History and try again.',
+        'imeteo could not confirm who owns this {{agent}} conversation. Refresh Session History and try again.',
         options
       )
     case 'execution_owner_reconciling':
       return translate(
         'session.aiVaultResumePreparation.preparationRefused',
-        'AICloud could not prepare this {{agent}} conversation. Start a new chat to continue.',
+        'imeteo could not prepare this {{agent}} conversation. Start a new chat to continue.',
         options
       )
     default:

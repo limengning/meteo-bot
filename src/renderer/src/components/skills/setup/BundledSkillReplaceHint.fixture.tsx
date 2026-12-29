@@ -82,7 +82,7 @@ function replaceButtonFixture(host: SkillBackupHost) {
         >
           <Button type="button" variant="outline" size="sm">
             <Download className="size-3.5" />
-            Replace with AICloud’s
+            Replace with imeteo’s
           </Button>
         </BundledSkillReplaceHint>
       </div>

@@ -75,7 +75,7 @@ export const leftoverServerFiles = defineFixture({
         ...props.status,
         state: 'failed',
         detail:
-          'AICloud’s server did not start because AICloud could not prove that no earlier server still owns the server data folder (this server version, probe UNKNOWN) (launch check U:UNKNOWN). Nothing was started or changed.',
+          'imeteo’s server did not start because imeteo could not prove that no earlier server still owns the server data folder (this server version, probe UNKNOWN) (launch check U:UNKNOWN). Nothing was started or changed.',
         leftoverServerFiles: true
       }}
     />

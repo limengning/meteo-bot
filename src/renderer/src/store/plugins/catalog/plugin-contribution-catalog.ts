@@ -175,7 +175,7 @@ export async function loadedPluginList(): Promise<readonly PluginHostListEntry[]
     })
   })
   if (settled.fetchStatus !== 'ready') {
-    throw new Error('AICloud could not read the installed plugins.')
+    throw new Error('imeteo could not read the installed plugins.')
   }
   return settled.plugins
 }

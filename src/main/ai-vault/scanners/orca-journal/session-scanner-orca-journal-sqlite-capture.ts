@@ -79,7 +79,7 @@ function streamVisibleMessages(
     )
   if (rows.length > OPENCODE_CAPTURE_RECORD_LIMIT) {
     throw new Error(
-      `AICloud journal capture exceeded ${OPENCODE_CAPTURE_RECORD_LIMIT} messages; no partial read was published.`
+      `imeteo journal capture exceeded ${OPENCODE_CAPTURE_RECORD_LIMIT} messages; no partial read was published.`
     )
   }
   for (const raw of rows) {
@@ -159,7 +159,7 @@ export function captureOrcaJournalSqliteSession(
   if (!existsSync(args.dbPath)) {
     return { ...EMPTY_OUTCOME, messages: [] }
   }
-  const { result, messages } = captureWithTextBudget('AICloud journal', (sink) =>
+  const { result, messages } = captureWithTextBudget('imeteo journal', (sink) =>
     readOpenCodeDatabase({
       dbPath: args.dbPath,
       read: (db) =>

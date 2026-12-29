@@ -23,7 +23,7 @@ function retainedRun(index: number): AutomationRun {
     workspaceId: 'ws-1',
     terminalSessionId: null,
     startedAt: index,
-    error: 'Cancelled before AICloud saw it finish.'
+    error: 'Cancelled before imeteo saw it finish.'
   } as AutomationRun
 }
 

@@ -119,7 +119,7 @@ export const BROWSER_TAB_HANDLERS: Record<string, CommandHandler> = {
     })
     const closed = result.result.closed !== false
     printResult(result, json, () =>
-      closed ? 'Tab closed' : 'No tab closed: AICloud found no browser tab to close.'
+      closed ? 'Tab closed' : 'No tab closed: imeteo found no browser tab to close.'
     )
     // A headless host reports closed: false when it found no page, so `tab close && next` stops.
     if (!closed) {

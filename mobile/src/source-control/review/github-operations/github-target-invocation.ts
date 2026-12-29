@@ -9,28 +9,28 @@ import { readConnectionStatusProbe } from '../../../transport/connection/runtime
 import { GITHUB_EXACT_WORK_ITEM_TARGET_RUNTIME_CAPABILITY } from '../../../../../src/shared/source-control/runtime/source-control-runtime-capabilities'
 import { GITHUB_EXACT_OPERATION_UNSUPPORTED } from '../../../../../src/shared/github/work-items/work-item-target'
 
-export const GITHUB_CONNECTION_CHANGED = 'The AICloud server connection changed. Try again.'
-export const GITHUB_TARGET_CHECK_TIMED_OUT = 'Timed out confirming the executing AICloud server.'
+export const GITHUB_CONNECTION_CHANGED = 'The imeteo server connection changed. Try again.'
+export const GITHUB_TARGET_CHECK_TIMED_OUT = 'Timed out confirming the executing imeteo server.'
 // The paired desktop relays to the executing server; when only it lacks the check, it is the one to update.
 export const GITHUB_DESKTOP_UPDATE_REQUIRED =
-  'Update AICloud desktop to edit this item or load its repository options.'
+  'Update imeteo desktop to edit this item or load its repository options.'
 
 export function localizeGitHubTargetError(message: string, t: Translate): string | null {
   switch (message) {
     case GITHUB_CONNECTION_CHANGED:
       return t(
         'sourceControl.reviewErrors.connectionChanged',
-        'The AICloud server connection changed. Try again.'
+        'The imeteo server connection changed. Try again.'
       )
     case GITHUB_TARGET_CHECK_TIMED_OUT:
       return t(
         'sourceControl.reviewErrors.targetCheckTimedOut',
-        'Timed out confirming the executing AICloud server.'
+        'Timed out confirming the executing imeteo server.'
       )
     case GITHUB_DESKTOP_UPDATE_REQUIRED:
       return t(
         'sourceControl.reviewErrors.desktopUpdateRequired',
-        'Update AICloud desktop to edit this item or load its repository options.'
+        'Update imeteo desktop to edit this item or load its repository options.'
       )
     default:
       return null

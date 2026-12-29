@@ -160,8 +160,8 @@ export function MobileCrashReportPrompt() {
             <SheetHeader
               title={
                 contained
-                  ? t('crashReport.uiErrorTitle', 'AICloud hit a recoverable UI error')
-                  : t('crashReport.closedTitle', 'AICloud closed unexpectedly')
+                  ? t('crashReport.uiErrorTitle', 'imeteo hit a recoverable UI error')
+                  : t('crashReport.closedTitle', 'imeteo closed unexpectedly')
               }
             />
             <SettingsNote>

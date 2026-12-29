@@ -11,7 +11,7 @@ import {
 } from './plugin-declarative-prop-schemas'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 
-/** Form controls added in catalog 2 (AICloud 1.4.247). Each value control follows the edit protocol. */
+/** Form controls added in catalog 2 (imeteo 1.4.247). Each value control follows the edit protocol. */
 
 const textareaProps = lazyZodSchema(() =>
   z

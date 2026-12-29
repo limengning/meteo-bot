@@ -51,27 +51,27 @@ export function MobileRelayMintFailureNotice({
   const title = visibleBusy
     ? t(
         'auto.components.mobile.MobileRelayMintFailureNotice.retryingTitle',
-        'Retrying AICloud Relay…'
+        'Retrying imeteo Relay…'
       )
     : providerMissing
       ? t(
           'auto.components.mobile.MobileRelayMintFailureNotice.unavailableTitle',
-          'AICloud Relay isn’t available on this desktop.'
+          'imeteo Relay isn’t available on this desktop.'
         )
       : signInPrompt === 'expired'
         ? t(
             'auto.components.mobile.MobileRelayMintFailureNotice.reconnectTitle',
-            'Your AICloud account session expired.'
+            'Your imeteo account session expired.'
           )
         : signInPrompt === 'sign-in'
           ? t(
               'auto.components.mobile.MobileRelayMintFailureNotice.signInTitle',
-              'AICloud Relay needs an AICloud account.'
+              'imeteo Relay needs an imeteo account.'
             )
           : notEntitled
             ? t(
                 'auto.components.mobile.MobileRelayMintFailureNotice.notEntitledTitle',
-                'AICloud Relay isn’t included with this AICloud account.'
+                'imeteo Relay isn’t included with this imeteo account.'
               )
             : t(
                 'auto.components.mobile.MobileRelayMintFailureNotice.title',
@@ -90,12 +90,12 @@ export function MobileRelayMintFailureNotice({
       : signInPrompt === 'expired'
         ? t(
             'auto.components.mobile.MobileRelayMintFailureNotice.reconnectBody',
-            'Sign in again to use AICloud Relay, or use LAN to pair over Tailscale or the same Wi‑Fi.'
+            'Sign in again to use imeteo Relay, or use LAN to pair over Tailscale or the same Wi‑Fi.'
           )
         : signInPrompt === 'sign-in'
           ? t(
               'auto.components.mobile.MobileRelayMintFailureNotice.signInBody',
-              'Sign in under Settings > AICloud Account to use AICloud Relay, or use LAN to pair over Tailscale or the same Wi‑Fi.'
+              'Sign in under Settings > imeteo Account to use imeteo Relay, or use LAN to pair over Tailscale or the same Wi‑Fi.'
             )
           : notEntitled
             ? t(
@@ -105,14 +105,14 @@ export function MobileRelayMintFailureNotice({
             : failure.code === 'relay_rate_limited'
               ? t(
                   'auto.components.mobile.MobileRelayMintFailureNotice.rateLimitedBody',
-                  'AICloud Relay is busy. Wait a minute and retry, or use LAN to pair over Tailscale or the same Wi‑Fi.'
+                  'imeteo Relay is busy. Wait a minute and retry, or use LAN to pair over Tailscale or the same Wi‑Fi.'
                 )
               : failure.code === 'relay_clock_skew' && failure.clockOffsetMs !== undefined
                 ? relayClockSkewMessage(failure.clockOffsetMs, t)
                 : failure.code === 'relay_tls_untrusted'
                   ? t(
                       'auto.components.mobile.MobileRelayMintFailureNotice.certificateBody',
-                      'AICloud couldn’t verify the server’s certificate. Try another network or use LAN to pair over Tailscale or the same Wi‑Fi.'
+                      'imeteo couldn’t verify the server’s certificate. Try another network or use LAN to pair over Tailscale or the same Wi‑Fi.'
                     )
                   : t(
                       'auto.components.mobile.MobileRelayMintFailureNotice.body',

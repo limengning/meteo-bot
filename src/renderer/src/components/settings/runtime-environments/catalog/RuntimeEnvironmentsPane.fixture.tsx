@@ -196,9 +196,9 @@ function Harness({
       <SettingsSection
         id="servers"
         forceVisible
-        title="Remote AICloud servers"
+        title="Remote imeteo servers"
         description={
-          web ? 'Connect to a saved AICloud server.' : 'Work on another machine from here.'
+          web ? 'Connect to a saved imeteo server.' : 'Work on another machine from here.'
         }
         fullWidthDescriptionOnNarrow
       >

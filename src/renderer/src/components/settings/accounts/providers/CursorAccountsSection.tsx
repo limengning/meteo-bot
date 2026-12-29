@@ -133,7 +133,7 @@ export function CursorAccountsSection(): React.JSX.Element {
       }
       description={t(
         'auto.components.settings.CursorAccountsSection.subtitle',
-        'AICloud reads plan usage from your local Cursor login without changing it.'
+        'imeteo reads plan usage from your local Cursor login without changing it.'
       )}
       action={
         <a
@@ -176,16 +176,16 @@ export function CursorAccountsSection(): React.JSX.Element {
                   ? sourceLabel
                     ? t(
                         'auto.components.settings.CursorAccountsSection.signedInFrom',
-                        'Signed in. AICloud reads the session stored in {{source}}.',
+                        'Signed in. imeteo reads the session stored in {{source}}.',
                         { source: sourceLabel }
                       )
                     : t(
                         'auto.components.settings.CursorAccountsSection.signedInGeneric',
-                        'Signed in. AICloud reads the Cursor session stored on this computer.'
+                        'Signed in. imeteo reads the Cursor session stored on this computer.'
                       )
                   : t(
                       'auto.components.settings.CursorAccountsSection.expired',
-                      'Sign-in expired — run cursor-agent login on the computer running AICloud, then click Refresh usage.'
+                      'Sign-in expired — run cursor-agent login on the computer running imeteo, then click Refresh usage.'
                     )}
               </p>
             </>

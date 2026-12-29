@@ -12,7 +12,7 @@ export function relayedWslHostMetadata(
   if (relayed?.needsUpdate) {
     return t(
       'hosts.relayedWsl.needsUpdate',
-      'Update AICloud on {{distro}} to open its projects here',
+      'Update imeteo on {{distro}} to open its projects here',
       { distro: relayed.distro }
     )
   }
@@ -20,7 +20,7 @@ export function relayedWslHostMetadata(
     return t('hosts.relayedWsl.asleep', 'Asleep on {{machine}}', { machine: relayed.pairedName })
   }
   if (relayed?.stopped) {
-    return t('hosts.relayedWsl.stopped', 'Stopped. Start it in AICloud on {{machine}}', {
+    return t('hosts.relayedWsl.stopped', 'Stopped. Start it in imeteo on {{machine}}', {
       machine: relayed.pairedName
     })
   }

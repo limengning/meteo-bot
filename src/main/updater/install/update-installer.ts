@@ -205,7 +205,7 @@ export class UpdateInstaller {
             requiredRestart.sendInstallFailure({
               state: 'error',
               message:
-                'macOS has not finished preparing the update. AICloud keeps serving and installs it once ready; restart the AICloud service if it never does.',
+                'macOS has not finished preparing the update. imeteo keeps serving and installs it once ready; restart the imeteo service if it never does.',
               ...(pendingVersion ? { version: pendingVersion } : {}),
               retryable: false
             })

@@ -158,10 +158,10 @@ export async function reuseSavedCloneTarget(
     return null
   }
   throw new Error(
-    `"${saved.displayName}" is already an AICloud project at ${saved.path}, and AICloud couldn't confirm that folder is a clone of this URL: ${
+    `"${saved.displayName}" is already an imeteo project at ${saved.path}, and imeteo couldn't confirm that folder is a clone of this URL: ${
       storedOrigin
-        ? 'AICloud has that project recorded as a different repository'
-        : 'AICloud has no record of which repository that project holds, so it cannot tell whether the folder is missing or holds something else'
-    }. Clone into a different folder name, or remove the project from AICloud.`
+        ? 'imeteo has that project recorded as a different repository'
+        : 'imeteo has no record of which repository that project holds, so it cannot tell whether the folder is missing or holds something else'
+    }. Clone into a different folder name, or remove the project from imeteo.`
   )
 }

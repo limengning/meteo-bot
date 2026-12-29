@@ -102,7 +102,7 @@ export function botCreateErrorMessage(
     refusedForOlderHostPurposeLimit(error.code, error.message, purpose)
     ? translate(
         'bots.errors.purposeTooLongForHost',
-        "AICloud on {{host}} takes up to 200 characters for what it's for. Shorten it, or update AICloud on {{host}}.",
+        "imeteo on {{host}} takes up to 200 characters for what it's for. Shorten it, or update imeteo on {{host}}.",
         { host }
       )
     : botErrorMessage(error)
@@ -113,7 +113,7 @@ export function botGroupRenameErrorMessage(error: unknown): string {
   return error instanceof RuntimeRpcCallError && error.code === 'method_not_found' && error.target
     ? translate(
         'bots.groups.renameThreadNeedsHostUpdate',
-        'Update AICloud on {{host}} to rename threads.',
+        'Update imeteo on {{host}} to rename threads.',
         { host: structuredAgentSessionTargetPlace(useAppStore.getState(), error.target, translate) }
       )
     : botErrorMessage(error)

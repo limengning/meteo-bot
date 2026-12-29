@@ -1,9 +1,9 @@
-"""Runs one Jupyter kernel for AICloud in the interpreter that launched this script.
+"""Runs one Jupyter kernel for imeteo in the interpreter that launched this script.
 
-Protocol: one JSON object per line. AICloud writes {"op": "execute", "code": ...} and
+Protocol: one JSON object per line. imeteo writes {"op": "execute", "code": ...} and
 {"op": "interrupt"} to stdin; this writes {"type": ...} frames to stdout. Closing
-stdin shuts the kernel down, so the kernel never outlives AICloud. When the kernel
-dies this process exits, so its exit is the one death signal AICloud watches.
+stdin shuts the kernel down, so the kernel never outlives imeteo. When the kernel
+dies this process exits, so its exit is the one death signal imeteo watches.
 """
 
 import json

@@ -145,7 +145,7 @@ function spawnLocalPrecheck(
   startedAt: number,
   env?: Readonly<Record<string, string>>
 ): Promise<AutomationPrecheckResult> {
-  const shutdownError = 'AICloud is shutting down.'
+  const shutdownError = 'imeteo is shutting down.'
   if (process.platform !== 'win32' && isHostShuttingDown()) {
     return Promise.resolve(failedPrecheckResult(precheck, startedAt, shutdownError))
   }
@@ -344,7 +344,7 @@ export async function runAutomationPrecheck(args: {
   if (process.platform !== 'win32' && isHostShuttingDown()) {
     // Leave the interrupted run for restart recovery instead of recording a precheck skip.
     throw new AutomationDispatchCancelledError(
-      'AICloud stopped before this automation could launch.'
+      'imeteo stopped before this automation could launch.'
     )
   }
   return result

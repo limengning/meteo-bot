@@ -56,7 +56,7 @@ export function describeRuntimeCompatBlock(
   if (verdict.reason === 'client-too-old') {
     return t(
       'runtime.compat.clientTooOld',
-      'This AICloud client is too old for the selected server. Update AICloud on this machine. Client protocol {{clientProtocol}}, server requires client protocol {{requiredProtocol}}.',
+      'This imeteo client is too old for the selected server. Update imeteo on this machine. Client protocol {{clientProtocol}}, server requires client protocol {{requiredProtocol}}.',
       {
         clientProtocol: verdict.clientProtocolVersion,
         requiredProtocol: verdict.requiredClientProtocolVersion
@@ -65,7 +65,7 @@ export function describeRuntimeCompatBlock(
   }
   return t(
     'runtime.compat.serverTooOld',
-    'The selected AICloud server is too old for this client. Update AICloud on the server. Server protocol {{serverProtocol}}, client requires server protocol {{requiredProtocol}}.',
+    'The selected imeteo server is too old for this client. Update imeteo on the server. Server protocol {{serverProtocol}}, client requires server protocol {{requiredProtocol}}.',
     {
       serverProtocol: verdict.serverProtocolVersion,
       requiredProtocol: verdict.requiredServerProtocolVersion

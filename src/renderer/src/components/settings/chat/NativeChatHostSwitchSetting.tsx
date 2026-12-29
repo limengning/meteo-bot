@@ -46,7 +46,7 @@ export function NativeChatHostSwitchSetting({
         setting.state === 'unsupported' || readOnly
           ? t(
               'components.settings.nativeChat.usageLimitContinueUnsupported',
-              'Update AICloud on {{host}} to change this setting there.',
+              'Update imeteo on {{host}} to change this setting there.',
               { host: hostLabel }
             )
           : description

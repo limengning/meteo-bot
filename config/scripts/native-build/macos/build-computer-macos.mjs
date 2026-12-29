@@ -16,7 +16,7 @@ const entitlementsPath = path.join(
   'entitlements.computer-use.mac.plist'
 )
 const bundleId = process.env.ORCA_COMPUTER_MACOS_BUNDLE_ID ?? 'com.stablyai.orca.computer-use'
-const displayName = 'AICloud Computer Use'
+const displayName = 'imeteo Computer Use'
 const signingIdentity = resolveSigningIdentity()
 const universalTriples = ['arm64-apple-macosx', 'x86_64-apple-macosx']
 
@@ -152,9 +152,9 @@ function infoPlist() {
   <key>LSUIElement</key>
   <true/>
   <key>NSAccessibilityUsageDescription</key>
-  <string>AICloud Computer Use needs Accessibility permission to read and interact with app interfaces when you ask AICloud to use apps.</string>
+  <string>imeteo Computer Use needs Accessibility permission to read and interact with app interfaces when you ask imeteo to use apps.</string>
   <key>NSScreenCaptureUsageDescription</key>
-  <string>AICloud Computer Use needs Screen Recording permission to capture app windows when you ask AICloud to inspect your screen.</string>
+  <string>imeteo Computer Use needs Screen Recording permission to capture app windows when you ask imeteo to inspect your screen.</string>
 </dict>
 </plist>
 `

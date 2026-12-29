@@ -164,7 +164,7 @@ export function useMobileSessionStartup(
           showToast(
             translate(
               'session.useStartup.wakeAgents',
-              'Open AICloud on the host to wake sleeping agents.'
+              'Open imeteo on the host to wake sleeping agents.'
             ),
             3000
           )

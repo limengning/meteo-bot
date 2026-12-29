@@ -114,7 +114,7 @@ export function startMessageBridge(scope: TerminalDocumentScope) {
 const FONT_READY_TIMEOUT_MS = 2000
 // One glyph per bundled face, so check and load cover both.
 const TERMINAL_FONT_PROBE = [
-  '13px "AICloud Nerd Font Symbols", "AICloud Terminal Symbols"',
+  '13px "imeteo Nerd Font Symbols", "imeteo Terminal Symbols"',
   '\ue0b0\u23f5'
 ] as const
 

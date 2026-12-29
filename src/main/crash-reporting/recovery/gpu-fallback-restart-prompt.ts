@@ -14,15 +14,15 @@ export function gpuFallbackRestartOptions(): MessageBoxOptions {
     cancelId: 1,
     title: translateMain(
       'gpuFallback.restartPrompt.title',
-      'Restart AICloud in Safe Graphics Mode?'
+      'Restart imeteo in Safe Graphics Mode?'
     ),
     message: translateMain(
       'gpuFallback.restartPrompt.message',
-      "AICloud's graphics process has crashed repeatedly."
+      "imeteo's graphics process has crashed repeatedly."
     ),
     detail: translateMain(
       'gpuFallback.restartPrompt.detail',
-      'Safe graphics mode disables hardware acceleration and WebGL for this AICloud version. Terminals and 3D content may render more slowly. Keep Running leaves graphics settings unchanged.'
+      'Safe graphics mode disables hardware acceleration and WebGL for this imeteo version. Terminals and 3D content may render more slowly. Keep Running leaves graphics settings unchanged.'
     )
   }
 }

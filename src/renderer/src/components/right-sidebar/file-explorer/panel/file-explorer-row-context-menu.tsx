@@ -240,7 +240,7 @@ function FileExplorerRowActions({
       {canOpenInOrcaBrowser && (
         <ContextMenuItem onSelect={handleOpenInOrcaBrowser}>
           <Globe />
-          {t('auto.components.right.sidebar.FileExplorerRow.dd112c81d2', 'Open in AICloud Browser')}
+          {t('auto.components.right.sidebar.FileExplorerRow.dd112c81d2', 'Open in imeteo Browser')}
         </ContextMenuItem>
       )}
       {!node.isDirectory && activeWorktreeId && detectLanguage(node.path) === 'markdown' && (

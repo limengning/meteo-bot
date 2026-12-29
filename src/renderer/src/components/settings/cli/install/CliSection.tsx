@@ -191,7 +191,7 @@ export function CliSection({
                       getInstallDescription(currentPlatform, t)
                     : t(
                         'settings.general.cli.description',
-                        'AICloud’s own terminals already have it.'
+                        'imeteo’s own terminals already have it.'
                       )}
               </p>
               {statusRegion}
@@ -311,10 +311,10 @@ export function CliSection({
           <div id={GENERAL_SETTING_ANCHORS.cliSkill}>
             <AgentSkillSetupPanel
               variant="row"
-              title={t('settings.general.cli.skillTitle', 'AICloud skill for agents')}
+              title={t('settings.general.cli.skillTitle', 'imeteo skill for agents')}
               description={t(
                 'auto.components.settings.CliSection.e8012c03a1',
-                'Enables agents to use AICloud workspace, terminal, and progress commands.'
+                'Enables agents to use imeteo workspace, terminal, and progress commands.'
               )}
               skillNames={[ORCA_CLI_SKILL_NAME]}
               target={skillRuntime.bundledSkillTarget}

@@ -69,24 +69,24 @@ const GUIDANCE_BY_ERROR_CLASS: Readonly<
   permission_denied: {
     key: 'runtimeRpc.startupFailure.guidance.permissionDenied',
     fallback:
-      "AICloud couldn't write its runtime file. Check permissions on AICloud's data folder, then restart."
+      "imeteo couldn't write its runtime file. Check permissions on imeteo's data folder, then restart."
   },
   storage_unavailable: {
     key: 'runtimeRpc.startupFailure.guidance.storageUnavailable',
-    fallback: 'Your disk may be full or read-only. Free up space, then restart AICloud.'
+    fallback: 'Your disk may be full or read-only. Free up space, then restart imeteo.'
   },
   invalid_path: {
     key: 'runtimeRpc.startupFailure.guidance.invalidPath',
     fallback:
-      "AICloud's data folder may be missing, moved, or at a path that is too long. Restore it or use a shorter path, then restart AICloud."
+      "imeteo's data folder may be missing, moved, or at a path that is too long. Restore it or use a shorter path, then restart imeteo."
   },
   address_in_use: {
     key: 'runtimeRpc.startupFailure.guidance.addressInUse',
-    fallback: 'Another process may be holding the port. Restart AICloud to try again.'
+    fallback: 'Another process may be holding the port. Restart imeteo to try again.'
   },
   unknown: {
     key: 'runtimeRpc.startupFailure.guidance.unknown',
-    fallback: 'Restart AICloud to try again.'
+    fallback: 'Restart imeteo to try again.'
   }
 }
 
@@ -112,14 +112,14 @@ export function createRuntimeRpcStartupFailureDialogOptions(
     defaultId: 0,
     cancelId: 0,
     noLink: true,
-    title: translateMain('runtimeRpc.startupFailure.title', 'AICloud CLI unavailable'),
+    title: translateMain('runtimeRpc.startupFailure.title', 'imeteo CLI unavailable'),
     message: translateMain(
       'runtimeRpc.startupFailure.message',
-      "AICloud couldn't start its local command transport."
+      "imeteo couldn't start its local command transport."
     ),
     detail: translateMain(
       'runtimeRpc.startupFailure.detail',
-      'AICloud will continue to work, but commands such as orca status, orca terminal, and orchestration are unavailable for this session.\n\n{{guidance}}\n\nCause: {{cause}}',
+      'imeteo will continue to work, but commands such as orca status, orca terminal, and orchestration are unavailable for this session.\n\n{{guidance}}\n\nCause: {{cause}}',
       { cause, guidance: translateMain(key, fallback) }
     )
   }

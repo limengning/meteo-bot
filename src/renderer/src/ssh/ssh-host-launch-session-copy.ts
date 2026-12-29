@@ -8,7 +8,7 @@ export function launchSessionEndedLine(t: Translate = translate): SshHostServerS
     tone: 'warning',
     text: t(
       'auto.components.settings.sshHostServer.launchSessionEnded',
-      'Terminals on this Mac may have lost local network access because the SSH session that started this host’s AICloud server ended. Restart AICloud’s server to restore it.'
+      'Terminals on this Mac may have lost local network access because the SSH session that started this host’s imeteo server ended. Restart imeteo’s server to restore it.'
     )
   }
 }

@@ -65,17 +65,17 @@ export function PageRouteUnavailableScreen({
         // The app's route with no screen on either side: the phone or the computer may be behind.
         <MobileStateView
           icon={CircleAlert}
-          title={t('webShell.pageRouteUnavailable.updateTitle', 'Update AICloud')}
+          title={t('webShell.pageRouteUnavailable.updateTitle', 'Update imeteo')}
           message={
             host
               ? t(
                   'webShell.pageRouteUnavailable.updateMessage',
-                  'This screen needs a newer AICloud on your phone or on {{host}}.',
+                  'This screen needs a newer imeteo on your phone or on {{host}}.',
                   { host }
                 )
               : t(
                   'webShell.pageRouteUnavailable.updateMessageNoHost',
-                  'This screen needs a newer AICloud.'
+                  'This screen needs a newer imeteo.'
                 )
           }
           action={{ label: update.label, onPress: () => openExternalLink(update.url) }}

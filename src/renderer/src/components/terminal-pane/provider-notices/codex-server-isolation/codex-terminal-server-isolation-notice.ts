@@ -32,7 +32,7 @@ function showCodexTerminalServerIsolationNotice(): void {
   toast.info(
     translate(
       'terminal.codexTerminalServerIsolationNotice.title',
-      'AICloud now runs Codex without its shared server'
+      'imeteo now runs Codex without its shared server'
     ),
     {
       // Why a stable id: a late sync that resets the flag can't stack a second toast.

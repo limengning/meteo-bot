@@ -89,7 +89,7 @@ export function pluginEngineFloor(
   return floor ? { version: floor.version, field: formatPluginSchemaPath(floor.path) } : null
 }
 
-/** Why enforced: an older AICloud reports "requires AICloud >=X" only when engines.orca covers every
+/** Why enforced: an older imeteo reports "requires imeteo >=X" only when engines.orca covers every
  *  field the plugin uses, so authors may not under-declare it. */
 export function validatePluginEngineFloor(
   schema: z.core.$ZodType,
@@ -106,7 +106,7 @@ export function validatePluginEngineFloor(
     ctx.addIssue({
       code: 'custom',
       path: ['engines', 'orca'],
-      message: `must be at least >=${floor.version}, because ${floor.field} needs AICloud ${floor.version}`
+      message: `must be at least >=${floor.version}, because ${floor.field} needs imeteo ${floor.version}`
     })
   }
 }

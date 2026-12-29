@@ -144,7 +144,7 @@ export function MobileNativeChatPermissionContext({
         <Text testID="native-chat-approval-needs-newer-orca" style={styles.description}>
           {t(
             'chat.permission.newerVersionRequired',
-            'This request needs a newer version of AICloud.'
+            'This request needs a newer version of imeteo.'
           )}
         </Text>
       ) : null}

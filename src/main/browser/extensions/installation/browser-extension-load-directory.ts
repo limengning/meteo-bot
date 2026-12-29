@@ -201,7 +201,7 @@ export async function refuseOrcaFileCollisions(
     const target = resolveInsideExtensionDirectory(directory, path)
     if (target && (await stat(target).catch(() => null))) {
       throw new Error(
-        `AICloud can't load this extension: its file ${path} uses a name AICloud reserves`
+        `imeteo can't load this extension: its file ${path} uses a name imeteo reserves`
       )
     }
   }

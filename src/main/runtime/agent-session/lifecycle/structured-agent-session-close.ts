@@ -141,10 +141,10 @@ export async function closeStructuredAgentSessionChild(
 }
 
 export const STARTING_AGENT_STOPPED_REASON =
-  'Its agent was still starting; AICloud cancelled the start.'
+  'Its agent was still starting; imeteo cancelled the start.'
 
 export const STARTING_AGENT_STOPPING_REASON =
-  'Its agent was still starting; AICloud will close it as soon as it comes up.'
+  'Its agent was still starting; imeteo will close it as soon as it comes up.'
 
 async function settleCancelledStart(
   host: StructuredAgentSessionHost,

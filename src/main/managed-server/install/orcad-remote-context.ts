@@ -98,8 +98,8 @@ export async function resolveOrcadRemoteContext<Target extends OrcadHostTarget =
   if (!host) {
     throw new OrcadHostUnsupportedError(
       isWslOrcadHostTarget(target)
-        ? 'AICloud’s server doesn’t support this WSL distro’s platform. Use an x64 or arm64 Linux distro.'
-        : 'AICloud’s server doesn’t support this SSH host’s platform.'
+        ? 'imeteo’s server doesn’t support this WSL distro’s platform. Use an x64 or arm64 Linux distro.'
+        : 'imeteo’s server doesn’t support this SSH host’s platform.'
     )
   }
   const tagFailure = (error: unknown): never => {

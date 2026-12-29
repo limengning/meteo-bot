@@ -3,7 +3,7 @@ import { translateMain } from '../i18n/main-i18n'
 export const hooksStillPresentDetail = (): string =>
   translateMain(
     'settings.uninstall.detail.hooksStillPresent',
-    'AICloud hooks are still in this file.'
+    'imeteo hooks are still in this file.'
   )
 
 export const otherBuildUsesHooksDetail = (otherBuild: string): string =>

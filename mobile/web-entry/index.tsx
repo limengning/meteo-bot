@@ -161,7 +161,7 @@ function renderShellTooOldPanel(container: HTMLElement): void {
   title.style.cssText = 'font-weight:600'
   title.textContent = translate(
     'webShell.shellTooOld.title',
-    'Update AICloud to open this workspace'
+    'Update imeteo to open this workspace'
   )
   const body = document.createElement('div')
   body.style.cssText = 'color:#9a9a9a;font-size:14px'

@@ -69,7 +69,7 @@ export function googleSetupBlockerText(blocker: GoogleSetupBlocker): string {
         })
       )
     case 'no-key':
-      return translate('bots.googleSetup.blocker.noKey', 'AICloud needs the app’s key first.')
+      return translate('bots.googleSetup.blocker.noKey', 'imeteo needs the app’s key first.')
     case 'key-gone':
       return translate(
         'bots.googleSetup.blocker.keyGone',
@@ -112,7 +112,7 @@ export function googleSetupBlockerText(blocker: GoogleSetupBlocker): string {
     case 'check-failed':
       return translate(
         'bots.googleSetup.blocker.checkFailed',
-        'AICloud couldn’t check {{services}}.',
+        'imeteo couldn’t check {{services}}.',
         { services: googleSetupServicesList(blocker.services) }
       )
   }

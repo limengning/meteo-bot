@@ -83,7 +83,7 @@ async function runRedeploy(
     deps.publish(target, environmentId, 'settled', note)
     return reason === 'updated'
   } catch (error) {
-    console.warn('[ssh] Could not redeploy a stopped managed AICloud server:', error)
+    console.warn('[ssh] Could not redeploy a stopped managed imeteo server:', error)
     return false
   }
 }

@@ -158,7 +158,7 @@ export class RuntimeLegacyWorkerTerminalRecoveryPersistence {
                 gone: {
                   from: candidate.terminalHandle,
                   reason: 'lost',
-                  cause: 'its terminal was gone when AICloud restarted',
+                  cause: 'its terminal was gone when imeteo restarted',
                   lastOutput
                 },
                 settle: () => settled

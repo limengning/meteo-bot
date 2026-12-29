@@ -42,7 +42,7 @@ export class RuntimeEnvironmentStoreError extends Error {
 /** Another process replaced the registry after this command read it, so it was not written. */
 export class EnvironmentStoreConflictError extends RuntimeEnvironmentStoreError {
   constructor() {
-    super('runtime_error', 'Another AICloud process is changing the saved servers. Try again.')
+    super('runtime_error', 'Another imeteo process is changing the saved servers. Try again.')
   }
 }
 
@@ -134,7 +134,7 @@ export function readEnvironmentStoreRecords(
 function invalidEnvironmentStoreError(path: string): RuntimeEnvironmentStoreError {
   return new RuntimeEnvironmentStoreError(
     'runtime_error',
-    `Could not read AICloud environments at ${path}; the file is invalid.`
+    `Could not read imeteo environments at ${path}; the file is invalid.`
   )
 }
 

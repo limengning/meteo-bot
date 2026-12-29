@@ -118,7 +118,7 @@ async function runStartupPreflightChild(directory: string, identity: string): Pr
   })
   if (result.code !== 0 || result.timedOut || result.outputTruncated) {
     const Failure = result.code === ORCAD_EXIT_CONFIGURATION ? OrcadBundledRuntimeError : Error
-    throw new Failure(`The bundled AICloud runtime failed readiness: ${result.stderr}`)
+    throw new Failure(`The bundled imeteo runtime failed readiness: ${result.stderr}`)
   }
   try {
     parseOrcadProfilePreflight(
@@ -157,12 +157,9 @@ export async function runOrcadProfilePreflight(
     try {
       artifactVersion = await readOrcadArtifactIdentity(directory)
     } catch (cause) {
-      throw new OrcadBundledRuntimeError(
-        'The bundled AICloud artifacts are incomplete or altered',
-        {
-          cause
-        }
-      )
+      throw new OrcadBundledRuntimeError('The bundled imeteo artifacts are incomplete or altered', {
+        cause
+      })
     }
     const result = await preflightProfileStateRuntime()
     if (bundled) {
@@ -242,7 +239,7 @@ async function readInstalledVersion(directory: string): Promise<string> {
     )
   } catch (cause) {
     throw new OrcadBundledRuntimeError(
-      'The installed AICloud artifact version is missing or invalid',
+      'The installed imeteo artifact version is missing or invalid',
       {
         cause
       }

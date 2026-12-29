@@ -119,7 +119,7 @@ export function NewBotTemplateParts({
     }
     const note = t(
       'bots.new.parts.olderHost',
-      '{{host}} needs an AICloud update to add skills and schedules',
+      '{{host}} needs an imeteo update to add skills and schedules',
       { host: hostLabel }
     )
     return (

@@ -2,11 +2,11 @@
 export const USER_COMPOSING = {
   code: 'browser_user_composing',
   message:
-    'The user is typing with an input method in AICloud, so the input was not sent to keep their unfinished text. Retry in a moment.'
+    'The user is typing with an input method in imeteo, so the input was not sent to keep their unfinished text. Retry in a moment.'
 } as const
 
 export const FOCUS_GUARD_UNAVAILABLE = {
   code: 'browser_focus_guard_unavailable',
   message:
-    "AICloud could not protect the user's keyboard focus for this page, so the input was not sent. Retry, or show the page first."
+    "imeteo could not protect the user's keyboard focus for this page, so the input was not sent. Retry, or show the page first."
 } as const

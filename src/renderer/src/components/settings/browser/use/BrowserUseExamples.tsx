@@ -5,9 +5,9 @@ import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 
 const EXAMPLE_PROMPTS: string[] = [
-  'Using AICloud CLI, open https://github.com/notifications and click the first unread pull request.',
-  "Take a screenshot of my open Linear board with the AICloud CLI and tell me what's blocked.",
-  'With AICloud CLI, go to our staging app, log in (my cookies are imported), and verify the checkout flow works.'
+  'Using imeteo CLI, open https://github.com/notifications and click the first unread pull request.',
+  "Take a screenshot of my open Linear board with the imeteo CLI and tell me what's blocked.",
+  'With imeteo CLI, go to our staging app, log in (my cookies are imported), and verify the checkout flow works.'
 ]
 
 function showCopyError(error: unknown): void {

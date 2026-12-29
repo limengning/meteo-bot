@@ -176,14 +176,14 @@ export function RuntimeAccessGrantList({
                     <LegacyEncryptionNotice
                       message={t(
                         'auto.components.settings.RuntimeAccessGrantList.legacyEncryption',
-                        'Last used with older encryption. Update AICloud where this link is used.'
+                        'Last used with older encryption. Update imeteo where this link is used.'
                       )}
                     />
                   ) : grant.olderPairingMethod ? (
                     <div className="text-muted-foreground text-xs">
                       {t(
                         'auto.components.settings.RuntimeAccessGrantList.olderPairingMethod',
-                        'Uses an older pairing method. Update AICloud on the device that uses this link.'
+                        'Uses an older pairing method. Update imeteo on the device that uses this link.'
                       )}
                     </div>
                   ) : null}

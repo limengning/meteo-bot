@@ -29,18 +29,18 @@ export type AutomationRunTerminalObserver = {
 
 export function describeStrandedAutomationRun(run: AutomationRun): string {
   if (run.status === 'pending') {
-    return 'AICloud stopped before this run could launch.'
+    return 'imeteo stopped before this run could launch.'
   }
   if (run.status === 'dispatching') {
-    return 'AICloud stopped before this run reported that its agent started.'
+    return 'imeteo stopped before this run reported that its agent started.'
   }
-  return 'AICloud lost the terminal for this run before it reported completion.'
+  return 'imeteo lost the terminal for this run before it reported completion.'
 }
 
 // Log transport tokens while keeping run history readable.
 function describeObservationError(error: unknown): string {
   console.error('[automations] run completion observation failed:', error)
-  return 'AICloud stopped watching this run before it reported completion.'
+  return 'imeteo stopped watching this run before it reported completion.'
 }
 
 type MarkWatchedDispatchResult = (

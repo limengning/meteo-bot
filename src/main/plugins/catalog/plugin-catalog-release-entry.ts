@@ -198,7 +198,7 @@ async function publisherOwnerWarning(pluginDir: string): Promise<string | undefi
       ? manifest.publisher
       : undefined
   return owner && typeof publisher === 'string' && owner !== publisher.toLowerCase()
-    ? `AICloud lists this plugin under the repository owner "${owner}", and older AICloud refuses it because publisher is "${publisher}"; remove publisher or set it to "${owner}"`
+    ? `imeteo lists this plugin under the repository owner "${owner}", and older imeteo refuses it because publisher is "${publisher}"; remove publisher or set it to "${owner}"`
     : undefined
 }
 

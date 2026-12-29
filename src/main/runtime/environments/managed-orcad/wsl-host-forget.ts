@@ -21,7 +21,7 @@ export async function forgetWslHostEnvironment(
       verdict: 'live',
       code: 'orcad_forget_active_environment',
       reason:
-        'This server is the default host for new projects. Make another host the default in Remote AICloud servers settings before forgetting it.'
+        'This server is the default host for new projects. Make another host the default in Remote imeteo servers settings before forgetting it.'
     }
   }
   assertWslHostReachable(environment)

@@ -53,7 +53,7 @@ export const pluginCommandContributionSchema = z
     }),
     action: pluginCommandIdSchema.optional().meta({
       ...pluginFieldDoc(
-        'Built-in AICloud action this command runs. A command with an action is declarative and never starts the plugin worker; one without needs `main`.',
+        'Built-in imeteo action this command runs. A command with an action is declarative and never starts the plugin worker; one without needs `main`.',
         PLUGIN_SCHEMA_SINCE_V1,
         ['view.tasks']
       ),
@@ -63,7 +63,7 @@ export const pluginCommandContributionSchema = z
     }),
     replaces: pluginCommandIdSchema.optional().meta({
       ...pluginFieldDoc(
-        'Built-in AICloud action this worker command runs in place of, from its shortcut, the palette or a menu. To also run AICloud’s own, the command calls `commands.run` with the action (`workspace:write`); that never reaches a replacement. If the worker fails or takes over 2 s, AICloud runs its own. The person sees it before approving and can turn it off in Settings; when two plugins replace one action, the one installed first does.',
+        'Built-in imeteo action this worker command runs in place of, from its shortcut, the palette or a menu. To also run imeteo’s own, the command calls `commands.run` with the action (`workspace:write`); that never reaches a replacement. If the worker fails or takes over 2 s, imeteo runs its own. The person sees it before approving and can turn it off in Settings; when two plugins replace one action, the one installed first does.',
         PLUGIN_COMMAND_REPLACES_SINCE,
         ['view.tasks']
       ),

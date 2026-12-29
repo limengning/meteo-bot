@@ -7,7 +7,7 @@ import { NO_PLUGIN_LIST_FILTER, type PluginListFilter } from './plugin-list-filt
 function entry(pluginKey: string, categories: string[]): PluginListEntry {
   return pluginListEntryFromListing({
     marketplaceSourceId: 'community',
-    marketplaceName: 'AICloud Community Plugins',
+    marketplaceName: 'imeteo Community Plugins',
     marketplaceOwner: 'stablyai',
     marketplaceCommit: 'c'.repeat(40),
     pluginKey,

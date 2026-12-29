@@ -112,7 +112,7 @@ export function PrivacyPane({ settings }: PrivacyPaneProps): React.JSX.Element {
           <p className="text-xs text-muted-foreground">
             {t(
               'auto.components.settings.PrivacyPane.8bfdd23a88',
-              'Send anonymous feature usage and error counts to help improve AICloud.'
+              'Send anonymous feature usage and error counts to help improve imeteo.'
             )}{' '}
             <button
               type="button"
@@ -126,7 +126,7 @@ export function PrivacyPane({ settings }: PrivacyPaneProps): React.JSX.Element {
             <p className="text-xs text-muted-foreground">
               {t(
                 'components.settings.hostScope.usageDataThisComputer',
-                'This switch covers only this computer. Servers AICloud sets up over WSL or SSH don’t send anonymous usage data themselves. Another computer running the AICloud app has its own switch.'
+                'This switch covers only this computer. Servers imeteo sets up over WSL or SSH don’t send anonymous usage data themselves. Another computer running the imeteo app has its own switch.'
               )}
             </p>
           )}

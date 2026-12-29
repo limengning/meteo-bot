@@ -27,12 +27,9 @@ export type BotRunFields = {
 /** Every send of a run's prompt asks this last: a withdrawn run (it already failed) sends nothing. */
 export function assertBotRunWanted(run: Pick<BotRunFields, 'beforeDelivery'> | undefined): void {
   if (run?.beforeDelivery?.() === false) {
-    throw Object.assign(
-      new Error('This run had already failed to start, so AICloud withdrew it.'),
-      {
-        name: 'AbortError'
-      }
-    )
+    throw Object.assign(new Error('This run had already failed to start, so imeteo withdrew it.'), {
+      name: 'AbortError'
+    })
   }
 }
 

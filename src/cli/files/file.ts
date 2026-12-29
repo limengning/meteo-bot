@@ -135,8 +135,8 @@ function requireOpened(result: RuntimeFileOpenResult, target: string): void {
   if (!result.opened) {
     throw new RuntimeClientError(
       'file_not_opened',
-      `Did not open ${target}: the AICloud app declined this ${result.kind} file.`,
-      { nextSteps: ['Update the AICloud app, which opens every file type the File Explorer does.'] }
+      `Did not open ${target}: the imeteo app declined this ${result.kind} file.`,
+      { nextSteps: ['Update the imeteo app, which opens every file type the File Explorer does.'] }
     )
   }
 }

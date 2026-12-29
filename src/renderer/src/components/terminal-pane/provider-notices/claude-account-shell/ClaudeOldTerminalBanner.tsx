@@ -107,7 +107,7 @@ export function ClaudeOldTerminalBanner({
         <PaneTopWarningBanner
           title={t(
             'terminal.claudeOldTerminalBanner.title',
-            "This terminal was opened before AICloud's Claude account update, so claude here uses System default's login."
+            "This terminal was opened before imeteo's Claude account update, so claude here uses System default's login."
           )}
           body={
             <PaneBannerLearnMore
@@ -143,7 +143,7 @@ export function ClaudeOldTerminalBanner({
         )}
         description={t(
           'terminal.claudeOldTerminalBanner.dialogDescription',
-          'AICloud now keeps each Claude account in its own folder, and claude in a new terminal follows the account you select.'
+          'imeteo now keeps each Claude account in its own folder, and claude in a new terminal follows the account you select.'
         )}
         cause={t(
           'terminal.claudeOldTerminalBanner.dialogCause',

@@ -5,7 +5,7 @@ export function showStopAllFailure(): void {
   toast.error(
     translate(
       'quitAndStopAllSessions.failed',
-      "Couldn't stop every terminal session, so AICloud stayed open."
+      "Couldn't stop every terminal session, so imeteo stayed open."
     ),
     { id: 'stop-all-sessions-failed' }
   )

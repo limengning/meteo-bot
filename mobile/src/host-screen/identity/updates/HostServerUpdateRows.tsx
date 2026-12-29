@@ -299,11 +299,11 @@ function updateAnywayMessage(t: Translate, consent: OrcadManagedPastLiveTerminal
   return consent.uncounted
     ? t(
         'host.updates.updateAnywayUncounted',
-        'AICloud couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals AICloud’s server runs itself will end.'
+        'imeteo couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals imeteo’s server runs itself will end.'
       )
     : t(
         'host.updates.updateAnywayCounted',
-        'Terminals are running on this host. They keep running through the update, and their panes reconnect when AICloud’s server restarts.'
+        'Terminals are running on this host. They keep running through the update, and their panes reconnect when imeteo’s server restarts.'
       )
 }
 

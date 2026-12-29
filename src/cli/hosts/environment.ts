@@ -45,7 +45,7 @@ export const ENVIRONMENT_HANDLERS: Record<string, CommandHandler> = {
       if (current.result.machineName === undefined) {
         throw new RuntimeClientError(
           'incompatible_runtime',
-          'This AICloud runtime does not support machine names. Update AICloud on that host and try again.'
+          'This imeteo runtime does not support machine names. Update imeteo on that host and try again.'
         )
       }
       await client.call('settings.update', { machineName: requestedName })
@@ -144,7 +144,7 @@ export const ENVIRONMENT_HANDLERS: Record<string, CommandHandler> = {
   'host rm': async ({ client, flags, json }) => {
     rejectLocalPairingStoreRetargeting(
       flags,
-      '`orca host rm`. It removes an SSH target from this machine\u2019s own AICloud runtime, the same one `orca host list` reads.',
+      '`orca host rm`. It removes an SSH target from this machine\u2019s own imeteo runtime, the same one `orca host list` reads.',
       'Run `orca host rm` on that machine to remove an SSH target registered there.'
     )
     const targetId = requireSshHostFlag(flags)
@@ -154,7 +154,7 @@ export const ENVIRONMENT_HANDLERS: Record<string, CommandHandler> = {
     if (!target) {
       throw new RuntimeClientError(
         'invalid_argument',
-        `Unknown SSH target in --host ssh:${targetId}: this AICloud host has no SSH target with that id.`,
+        `Unknown SSH target in --host ssh:${targetId}: this imeteo host has no SSH target with that id.`,
         {
           knownSshTargets: targets,
           nextSteps: ['Run `orca host list` to see each SSH target and its --host ssh:<id> flag.']
@@ -280,7 +280,7 @@ function requireSshHostFlag(flags: Map<string, string | boolean>): string {
   const named = host.kind === 'alias' ? host.alias : host.id
   const nextStep =
     host.kind === 'runtime'
-      ? 'A paired AICloud server is removed with `orca environment rm --environment <name>`.'
+      ? 'A paired imeteo server is removed with `orca environment rm --environment <name>`.'
       : host.kind === 'local' || normalizeTypedName(named) === LOCAL_HOST_LIST_NAME
         ? 'This machine is always listed and cannot be removed.'
         : 'Pass the SSH target id as --host ssh:<target-id>; `orca host list` prints it.'

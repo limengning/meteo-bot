@@ -113,7 +113,7 @@ export async function enrollWebRuntimeSubscription({
     })
   ) {
     subscriptions.delete(id)
-    throw new Error('Remote AICloud runtime is not connected.')
+    throw new Error('Remote imeteo runtime is not connected.')
   }
   return {
     unsubscribe: () => {

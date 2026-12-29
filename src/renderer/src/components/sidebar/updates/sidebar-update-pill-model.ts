@@ -98,22 +98,20 @@ export function deriveSidebarUpdatePillView(st: PillState, o: PillOpts = {}) {
     if (s.state === 'error' && s.messageCode === 'teamUpdatePolicy') {
       label = t('settings.about.status.installBlocked', 'Install blocked')
     } else {
-      label = t('sidebarPill.orcaFail', 'AICloud failed')
+      label = t('sidebarPill.orcaFail', 'imeteo failed')
       ak = 'retry'
     }
   } else {
     phase = 'offer'
     if (appKind === 'ready' || appKind === 'ready-man') {
-      label = t('sidebarPill.ready', 'AICloud ready')
-      title = appVer
-        ? t('sidebarPill.readyTitle', 'AICloud v{{v}} ready', { v: appVer })
-        : undefined
+      label = t('sidebarPill.ready', 'imeteo ready')
+      title = appVer ? t('sidebarPill.readyTitle', 'imeteo v{{v}} ready', { v: appVer }) : undefined
       ak = appKind === 'ready' ? 'restart' : null
     } else {
       label =
         appKind === 'wait'
           ? t('updates.installBlock.waitingLabel', 'Update waiting')
-          : t('sidebarPill.avail', 'AICloud update')
+          : t('sidebarPill.avail', 'imeteo update')
       ak = appKind === 'avail' ? 'update' : null
     }
   }

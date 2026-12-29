@@ -536,7 +536,7 @@ async function findReachableMetroUrl(initialUrl) {
 }
 
 async function main() {
-  log(colors.bright + 'Starting AICloud Mobile in Emulator\n' + colors.reset)
+  log(colors.bright + 'Starting imeteo Mobile in Emulator\n' + colors.reset)
   let pairingRuntime = null
 
   try {

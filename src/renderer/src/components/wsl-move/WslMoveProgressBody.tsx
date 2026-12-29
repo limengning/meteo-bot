@@ -89,12 +89,12 @@ export function WslMoveProgressBody({
           cancel === 'too-late'
             ? t(
                 'wslMove.progress.tooLate',
-                'Too late to cancel: the host is already switching over. Keep AICloud open until it finishes.'
+                'Too late to cancel: the host is already switching over. Keep imeteo open until it finishes.'
               )
             : !cancellable
               ? t(
                   'wslMove.progress.switching',
-                  'The switch cannot be cancelled. Keep AICloud open until it finishes.'
+                  'The switch cannot be cancelled. Keep imeteo open until it finishes.'
                 )
               : current > 0
                 ? t(

@@ -55,7 +55,7 @@ export function disposeCodexServerRequest(
       connection.respondWithError(
         request.id,
         -32001,
-        `AICloud could not model ${request.method} as a durable prompt`
+        `imeteo could not model ${request.method} as a durable prompt`
       )
       break
     case CODEX_MCP_ELICITATION_METHOD:
@@ -76,17 +76,17 @@ export function disposeCodexServerRequest(
       connection.respondWithError(
         request.id,
         -32001,
-        'AICloud cannot refresh app-server auth tokens'
+        'imeteo cannot refresh app-server auth tokens'
       )
       break
     case CODEX_ATTESTATION_METHOD:
-      connection.respondWithError(request.id, -32001, 'AICloud did not negotiate attestation')
+      connection.respondWithError(request.id, -32001, 'imeteo did not negotiate attestation')
       break
     default:
       connection.respondWithError(
         request.id,
         -32000,
-        `AICloud rejected unrecognized blocking request ${request.method}`
+        `imeteo rejected unrecognized blocking request ${request.method}`
       )
   }
   return { kind: 'responded', method: request.method }

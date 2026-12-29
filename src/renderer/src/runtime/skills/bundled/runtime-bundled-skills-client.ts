@@ -98,7 +98,7 @@ export async function executeBundledSkillsOnTarget(
   }
   const pairing = captureRuntimeTargetPairing(target)
   if (!(await supportsSelectedNames(target.environmentId, request.names))) {
-    throw new Error('Update AICloud on the server to install renamed AICloud skills.')
+    throw new Error('Update imeteo on the server to install renamed imeteo skills.')
   }
   return callRuntimeRpc(
     pairing.target,

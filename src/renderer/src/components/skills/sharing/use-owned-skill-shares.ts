@@ -124,7 +124,7 @@ export function useOwnedSkillShares(): OwnedSkillShares {
       reportError(
         translate(
           'auto.components.settings.shareSkills.revokeFailed',
-          'AICloud could not revoke this link.'
+          'imeteo could not revoke this link.'
         ),
         false
       )

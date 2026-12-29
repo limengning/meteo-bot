@@ -115,7 +115,7 @@ export function TerminalWindowsAdministratorSection(): React.JSX.Element {
           }
           description={t(
             'settings.terminal.windows.administratorScope',
-            'Permissions for the AICloud app. Existing terminals may differ.'
+            'Permissions for the imeteo app. Existing terminals may differ.'
           )}
           control={
             <DialogTrigger asChild>
@@ -135,7 +135,7 @@ export function TerminalWindowsAdministratorSection(): React.JSX.Element {
               {showConfirmation
                 ? t(
                     'settings.terminal.windows.confirmOrcaAdministratorRestart',
-                    'Restart AICloud as administrator?'
+                    'Restart imeteo as administrator?'
                   )
                 : helpLabel}
             </DialogTitle>
@@ -157,18 +157,18 @@ export function TerminalWindowsAdministratorSection(): React.JSX.Element {
                 <li>
                   {t(
                     'settings.terminal.windows.closeLocalSessions',
-                    'Save your work, close all local terminal sessions, then exit AICloud.'
+                    'Save your work, close all local terminal sessions, then exit imeteo.'
                   )}
                 </li>
                 <li>
                   {administrator
                     ? t(
                         'settings.terminal.windows.launchStandard',
-                        'Open AICloud normally from the Windows Start menu.'
+                        'Open imeteo normally from the Windows Start menu.'
                       )
                     : t(
                         'settings.terminal.windows.launchAdministrator',
-                        'In the Windows Start menu, right-click AICloud and choose Run as administrator. Approve the Windows prompt using your usual account.'
+                        'In the Windows Start menu, right-click imeteo and choose Run as administrator. Approve the Windows prompt using your usual account.'
                       )}
                 </li>
               </ol>
@@ -182,7 +182,7 @@ export function TerminalWindowsAdministratorSection(): React.JSX.Element {
           )}
           {restartError ? (
             <DialogError onRetry={() => void restartAsAdministrator()}>
-              {t('settings.terminal.windows.orcaCouldNotRestart', 'AICloud couldn’t restart.')}
+              {t('settings.terminal.windows.orcaCouldNotRestart', 'imeteo couldn’t restart.')}
             </DialogError>
           ) : null}
           <DialogFooter

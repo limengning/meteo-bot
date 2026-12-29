@@ -36,7 +36,7 @@ export function extractJiraConnection(result: unknown): MobileJiraConnection {
       ...DISCONNECTED,
       unavailableReason: translate(
         'tasks.jiraConnect.updateHost',
-        'Update AICloud on this host to browse Jira on mobile.'
+        'Update imeteo on this host to browse Jira on mobile.'
       )
     }
   }

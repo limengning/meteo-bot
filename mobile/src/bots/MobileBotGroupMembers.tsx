@@ -232,7 +232,7 @@ export function MobileBotGroupMembers({
           <SettingsNote>
             {t(
               'bots.groups.remoteOnComputer',
-              'Add or remove bots from other computers in AICloud on {{host}}.',
+              'Add or remove bots from other computers in imeteo on {{host}}.',
               { host: hostName }
             )}
           </SettingsNote>

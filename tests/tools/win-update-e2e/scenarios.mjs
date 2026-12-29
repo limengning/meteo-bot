@@ -291,7 +291,7 @@ function cleanSlate() {
   rmSync(INSTALL_DIR, { recursive: true, force: true })
   runCommandSync(
     "Get-ChildItem 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall' | " +
-      "Where-Object { $dn = (Get-ItemProperty $_.PSPath).DisplayName; $dn -like 'Orca*' -or $dn -like 'AICloud*' } | Remove-Item -Recurse -Force"
+      "Where-Object { $dn = (Get-ItemProperty $_.PSPath).DisplayName; $dn -like 'Orca*' -or $dn -like 'imeteo*' } | Remove-Item -Recurse -Force"
   )
 }
 

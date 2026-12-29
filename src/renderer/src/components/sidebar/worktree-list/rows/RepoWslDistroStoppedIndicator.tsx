@@ -99,7 +99,7 @@ export function RepoWslDistroStoppedIndicator({
               <div className="text-muted-foreground">
                 {t(
                   'auto.components.sidebar.RepoScanUnavailableIndicator.wslHostStoppedHint',
-                  'AICloud reconnects to this project’s WSL host once the distro runs. Click the icon to start it.'
+                  'imeteo reconnects to this project’s WSL host once the distro runs. Click the icon to start it.'
                 )}
               </div>
             ) : (
@@ -107,7 +107,7 @@ export function RepoWslDistroStoppedIndicator({
                 <div className="text-muted-foreground">
                   {t(
                     'auto.components.sidebar.RepoScanUnavailableIndicator.wslRetained',
-                    'Showing the worktrees AICloud already knew about. They refresh when AICloud sees the distro running.'
+                    'Showing the worktrees imeteo already knew about. They refresh when imeteo sees the distro running.'
                   )}
                 </div>
                 <div className="text-muted-foreground">

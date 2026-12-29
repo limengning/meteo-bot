@@ -71,7 +71,7 @@ async function invoke(request: unknown): Promise<BrowserExtensionInvokeReply> {
     )
     return reply
   } catch {
-    return { ok: false, error: 'AICloud could not handle this extension call' }
+    return { ok: false, error: 'imeteo could not handle this extension call' }
   }
 }
 

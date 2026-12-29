@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Разрешите AICloud использовать камеру для сканирования QR-кодов.",
-    "NSLocalNetworkUsageDescription": "AICloud подключается к настольному приложению в вашей локальной сети.",
-    "NSMicrophoneUsageDescription": "Разрешите AICloud использовать микрофон для голосовой диктовки. Речь распознаётся на этом телефоне или на связанном компьютере.",
-    "NSPhotoLibraryAddUsageDescription": "Разрешите AICloud сохранять изображения из ваших сессий в Фото.",
-    "NSPhotoLibraryUsageDescription": "Разрешите AICloud прикреплять фотографии из медиатеки к сессии терминала на связанном компьютере.",
-    "CFBundleDisplayName": "AICloud"
+    "NSCameraUsageDescription": "Разрешите imeteo использовать камеру для сканирования QR-кодов.",
+    "NSLocalNetworkUsageDescription": "imeteo подключается к настольному приложению в вашей локальной сети.",
+    "NSMicrophoneUsageDescription": "Разрешите imeteo использовать микрофон для голосовой диктовки. Речь распознаётся на этом телефоне или на связанном компьютере.",
+    "NSPhotoLibraryAddUsageDescription": "Разрешите imeteo сохранять изображения из ваших сессий в Фото.",
+    "NSPhotoLibraryUsageDescription": "Разрешите imeteo прикреплять фотографии из медиатеки к сессии терминала на связанном компьютере.",
+    "CFBundleDisplayName": "imeteo"
   }
 }

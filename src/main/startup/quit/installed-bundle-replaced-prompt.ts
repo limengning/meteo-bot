@@ -64,12 +64,12 @@ async function presentInstalledBundleReplacedPrompt(
   const detail = change.installedVersion
     ? translateMain(
         'installedBundleReplaced.detailWithVersions',
-        'Version {{installedVersion}} is now installed, but this window is still running {{runningVersion}}. Until AICloud restarts, some panels and files may fail to open.',
+        'Version {{installedVersion}} is now installed, but this window is still running {{runningVersion}}. Until imeteo restarts, some panels and files may fail to open.',
         { installedVersion: change.installedVersion, runningVersion: change.runningVersion }
       )
     : translateMain(
         'installedBundleReplaced.detail',
-        'The installed files no longer match the build this window is running. Until AICloud restarts, some panels and files may fail to open.'
+        'The installed files no longer match the build this window is running. Until imeteo restarts, some panels and files may fail to open.'
       )
   const { response } = await deps.showMessageBox(installedBundleDialog(detail))
   if (response === 0 && !deps.isQuitting()) {

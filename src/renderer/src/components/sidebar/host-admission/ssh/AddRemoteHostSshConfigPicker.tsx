@@ -72,7 +72,7 @@ export function AddRemoteHostSshConfigPicker({
         <DialogDescription>
           {t(
             'auto.components.sidebar.AddRemoteHostDialog.sshConfigPickerImportDescription',
-            'Pick a host to fill the form, or add every new host to AICloud’s host list.'
+            'Pick a host to fill the form, or add every new host to imeteo’s host list.'
           )}
         </DialogDescription>
       </DialogHeader>
@@ -192,14 +192,14 @@ export function AddRemoteHostSshConfigPicker({
                     <Badge variant="success" className="mt-0.5 shrink-0">
                       {t(
                         'auto.components.sidebar.AddRemoteHostDialog.sshConfigPickerInOrca',
-                        'In AICloud'
+                        'In imeteo'
                       )}
                     </Badge>
                   ) : host.previouslyRemoved ? (
                     <Badge variant="compactMuted" className="mt-0.5 shrink-0">
                       {t(
                         'auto.components.sidebar.AddRemoteHostDialog.sshConfigPickerPreviouslyRemoved',
-                        'Removed from AICloud'
+                        'Removed from imeteo'
                       )}
                     </Badge>
                   ) : null}
@@ -247,7 +247,7 @@ export function AddRemoteHostSshConfigPicker({
                   )
                 : t(
                     'auto.components.sidebar.AddRemoteHostDialog.sshConfigPickerAddAllEmpty',
-                    'Add all to AICloud'
+                    'Add all to imeteo'
                   )}
         </Button>
         <Button

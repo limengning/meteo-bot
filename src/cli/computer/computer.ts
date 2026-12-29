@@ -74,7 +74,7 @@ export const COMPUTER_HANDLERS: Record<string, CommandHandler> = {
           ? `Next: ${value.nextStep}`
           : 'Computer Use permissions are already granted.',
         value.launchedHelper
-          ? 'Use the Allow buttons or drag "AICloud Computer Use" into the macOS permission list.'
+          ? 'Use the Allow buttons or drag "imeteo Computer Use" into the macOS permission list.'
           : null
       ]
         .filter((line) => line !== null)
@@ -112,7 +112,7 @@ export const COMPUTER_HANDLERS: Record<string, CommandHandler> = {
     ) {
       throw new RuntimeClientError(
         'unsupported_capability',
-        'This AICloud runtime cannot read one element subtree; update AICloud, or run get-app-state without --element-index'
+        'This imeteo runtime cannot read one element subtree; update imeteo, or run get-app-state without --element-index'
       )
     }
     if (query !== undefined || maxElements !== undefined) {
@@ -294,9 +294,9 @@ function permissionSetupHeadline(result: {
   launchQueued?: boolean
 }): string {
   if (result.launchQueued) {
-    return 'Queued AICloud Computer Use permission setup; a newer request or a reset may replace it.'
+    return 'Queued imeteo Computer Use permission setup; a newer request or a reset may replace it.'
   }
   return result.launchedHelper
-    ? 'Opened AICloud Computer Use permission setup.'
+    ? 'Opened imeteo Computer Use permission setup.'
     : 'Computer Use permissions checked.'
 }

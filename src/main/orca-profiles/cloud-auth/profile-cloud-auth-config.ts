@@ -60,7 +60,7 @@ export function getOrcaCloudAuthConfig(
   if (!apiBaseUrl || !clientId) {
     return {
       configured: false,
-      setupMessage: 'AICloud sign-in is not configured for this build.'
+      setupMessage: 'imeteo sign-in is not configured for this build.'
     }
   }
 

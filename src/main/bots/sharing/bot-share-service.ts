@@ -113,7 +113,7 @@ export class BotShareService {
     onStep?: (step: BotShareFetchStep) => void
   ): Promise<FetchedSharedBot | BotShareMoved | null> {
     if (!this.deps.download) {
-      throw new Error('Receiving a bot needs the AICloud desktop app.')
+      throw new Error('Receiving a bot needs the imeteo desktop app.')
     }
     return fetchSharedBot(this.deps.client, this.deps.download, shareId, versionId, onStep)
   }

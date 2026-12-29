@@ -12,8 +12,8 @@ import {
 import { findEnclosingGitDir } from '../../source-control/resolve-git-dir'
 import { listWorktreesStrict } from '../catalog/worktree-listing'
 
-const BLOCK_START = '# >>> AICloud shared directory links >>>'
-const BLOCK_END = '# <<< AICloud shared directory links <<<'
+const BLOCK_START = '# >>> imeteo shared directory links >>>'
+const BLOCK_END = '# <<< imeteo shared directory links <<<'
 // Only rule lines may sit between the markers, so a damaged block never swallows the user's own lines.
 const BLOCK = new RegExp(`^${BLOCK_START}\\r?\\n((?:!?/.*\\r?\\n)*)${BLOCK_END}(?:\\r?\\n|$)`, 'm')
 

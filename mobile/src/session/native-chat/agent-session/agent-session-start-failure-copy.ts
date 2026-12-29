@@ -219,7 +219,7 @@ export function startFailureCopy(t: Translate) {
     agentCommandNotRunnable: (values) =>
       t(
         'session.failure.agentCommandNotRunnable',
-        "{{agent}}'s Command in Settings → Agents must be a program path or name AICloud can find, with no arguments or variables. Change it or reset it.",
+        "{{agent}}'s Command in Settings → Agents must be a program path or name imeteo can find, with no arguments or variables. Change it or reset it.",
         values
       ),
     agentCommandFailed: (values) =>
@@ -231,7 +231,7 @@ export function startFailureCopy(t: Translate) {
     runtimeNotInstalled: (values) =>
       t(
         'session.failure.runtimeNotInstalled',
-        "{{agent}} isn't installed on the computer running this chat. Install it from the chat in a current version of AICloud.",
+        "{{agent}} isn't installed on the computer running this chat. Install it from the chat in a current version of imeteo.",
         values
       ),
     autoPermissionUnavailable: (values) =>
@@ -249,7 +249,7 @@ export function startFailureCopy(t: Translate) {
     launchPreparationFailed: (values) =>
       t(
         'session.failure.launchPreparationFailed',
-        "AICloud couldn't prepare {{agent}} to start on the computer running this chat.",
+        "imeteo couldn't prepare {{agent}} to start on the computer running this chat.",
         values
       ),
     wslOffline: ({ distro = '' }) => offlineWslProjectText(distro, t),

@@ -89,7 +89,7 @@ export async function createProfileStateStoreForStartup(
         options.onPersistenceFailure ??
         ((error) =>
           console.error(
-            '[persistence] Saving has stopped. Restart AICloud before continuing.',
+            '[persistence] Saving has stopped. Restart imeteo before continuing.',
             error
           ))
     }

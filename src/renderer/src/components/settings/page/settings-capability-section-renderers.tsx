@@ -124,7 +124,7 @@ export function renderAccountsSettingsSection(
       title={t('auto.components.settings.Settings.4198aae333', 'AI provider accounts')}
       description={t(
         'auto.components.settings.Settings.21f09426ea',
-        'AICloud uses your existing logins. Add accounts here to switch between them.'
+        'imeteo uses your existing logins. Add accounts here to switch between them.'
       )}
       searchEntries={navigation.getSectionSearchEntries('accounts')}
     >
@@ -177,7 +177,7 @@ export function renderOrchestrationSettingsSection(
       title={t('auto.components.settings.Settings.00c3a7950d', 'Orchestration')}
       description={t(
         'auto.components.settings.Settings.475980f53d',
-        'Coordinate multiple coding agents through AICloud.'
+        'Coordinate multiple coding agents through imeteo.'
       )}
       searchEntries={navigation.getSectionSearchEntries('orchestration')}
     >

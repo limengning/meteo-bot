@@ -14,7 +14,7 @@ export function buildMarkdownDiskFallbackDoc(args: {
 }): Extract<MarkdownDocState, { status: 'ready' }> {
   const readOnlyReason = args.tabIsDirty
     ? 'Desktop has unsaved changes. Showing disk content.'
-    : 'Editing needs AICloud desktop running.'
+    : 'Editing needs imeteo desktop running.'
   return {
     status: 'ready',
     content: args.content,

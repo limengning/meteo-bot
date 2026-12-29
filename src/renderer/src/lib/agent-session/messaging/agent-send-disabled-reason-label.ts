@@ -11,10 +11,10 @@ export function agentSendDisabledReasonLabel(reason: string, t: Translate = tran
         'agentSendTargets.disabledReason.approvalUnseen',
         'Agent may be waiting for approval'
       )
-    case 'Update AICloud on this host to send to this agent':
+    case 'Update imeteo on this host to send to this agent':
       return t(
         'agentSendTargets.disabledReason.hostUpdateRequired',
-        'Update AICloud on this host to send to this agent'
+        'Update imeteo on this host to send to this agent'
       )
     case 'Terminal is no longer available':
       return t(

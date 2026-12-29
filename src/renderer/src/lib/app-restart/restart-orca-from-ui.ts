@@ -10,14 +10,14 @@ export function restartOrcaFromUi(
   t: Translate,
   options: { canReport?: () => boolean; onFailed?: () => void } = {}
 ): void {
-  toast.info(t('auto.components.sidebar.SidebarSettingsHelpMenu.5161eef55d', 'Restarting AICloud…'))
+  toast.info(t('auto.components.sidebar.SidebarSettingsHelpMenu.5161eef55d', 'Restarting imeteo…'))
   void window.api.app.restart().catch((error) => {
     if (options.canReport && !options.canReport()) {
       return
     }
     options.onFailed?.()
     toast.error(
-      t('auto.components.sidebar.SidebarSettingsHelpMenu.4e8f5710d3', "Couldn't restart AICloud."),
+      t('auto.components.sidebar.SidebarSettingsHelpMenu.4e8f5710d3', "Couldn't restart imeteo."),
       { description: readIpcErrorDetail(error) }
     )
   })

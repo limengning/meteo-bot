@@ -18,7 +18,7 @@ declare module 'orca/frame' {
   /** `bytes` documents come from editors whose manifest sets `"contentKind": "bytes"`. */
   export type EditorContent = { kind: 'text'; text: string } | { kind: 'bytes'; bytes: ArrayBuffer }
   export type EditorDocument = {
-    /** Rises with each document AICloud sends, not with your own edits. */
+    /** Rises with each document imeteo sends, not with your own edits. */
     readonly version: number
     readonly readOnly: boolean
     readonly content: EditorContent
@@ -37,7 +37,7 @@ declare module 'orca/frame' {
     theme: FrameTheme
     /** Custom editors: a new document; `orca.document.onDidChange` is the usual way to listen. */
     'editor.document': EditorDocument
-    /** Custom editors: post pending edits before a save; AICloud waits for a returned promise. */
+    /** Custom editors: post pending edits before a save; imeteo waits for a returned promise. */
     'editor.flush': undefined
   }
   export type SaveAsOptions = {
@@ -48,21 +48,21 @@ declare module 'orca/frame' {
   export type EditorDocumentApi = {
     /** The latest document, with your accepted edits' content at the same version. */
     get(): Promise<EditorDocument>
-    /** Replays the current document, then each one AICloud sends when the file changes outside. */
+    /** Replays the current document, then each one imeteo sends when the file changes outside. */
     onDidChange(handler: (document: EditorDocument) => void): Disposable
     /** Rejects with `conflict`, `too_large` or `not_permitted` (read-only). */
     applyEdit(edit: EditorEdit): Promise<null>
     /** Document sync in one call; resolves once theme, locale and the first document are in. */
     session<T = string>(options?: EditorSessionOptions<T>): Promise<EditorSession<T>>
     /** What `setViewState` last kept for this tab, or null. A tab's editor reopens (tab switch,
-     *  plugin reload) with it while AICloud runs; it is in once the first document is. Absent on
-     *  older AICloud: check `'getViewState' in orca.document`. */
+     *  plugin reload) with it while imeteo runs; it is in once the first document is. Absent on
+     *  older imeteo: check `'getViewState' in orca.document`. */
     getViewState(): JsonValue
     /** Keeps this tab's view (scroll, zoom; never document content); null forgets it. Throws for
      *  values JSON cannot hold, non-finite numbers included, and for more than 16,384
      *  characters of JSON (string length, not bytes). Call it on every view change, not after a
-     *  debounce: a tab switch unloads the frame at once. AICloud coalesces bursts and always keeps the
-     *  newest view; skip unchanged ones. Absent on older AICloud: check `'setViewState' in orca.document`. */
+     *  debounce: a tab switch unloads the frame at once. imeteo coalesces bursts and always keeps the
+     *  newest view; skip unchanged ones. Absent on older imeteo: check `'setViewState' in orca.document`. */
     setViewState(state: JsonValue): void
   }
   /** `decode`/`encode` default to plain text; a bytes editor passes both. */
@@ -70,14 +70,14 @@ declare module 'orca/frame' {
     decode?: (content: EditorContent) => T
     encode?: (value: T) => EditorContent
     /** On a conflict `base` is the last accepted value; when the file changes on disk under the
-     *  tab's unsaved edits, `base` is the disk content those edits started from and AICloud skips its
-     *  banner. Without it the outside document wins, or AICloud shows its banner. */
+     *  tab's unsaved edits, `base` is the disk content those edits started from and imeteo skips its
+     *  banner. Without it the outside document wins, or imeteo shows its banner. */
     merge?: (base: T, outside: T, mine: T) => T
     /** Wait after the last change before sending it; default 250. */
     debounceMs?: number
   }
   export type EditorSession<T> = {
-    /** The latest value, including changes AICloud has not accepted yet. */
+    /** The latest value, including changes imeteo has not accepted yet. */
     readonly value: T
     readonly readOnly: boolean
     /** Schedules an edit; one is in flight at a time and later changes coalesce. No-op read-only. */
@@ -95,7 +95,7 @@ declare module 'orca/frame' {
       event: E,
       handler: (payload: FrameEvents[E]) => unknown
     ): Disposable
-    /** AICloud's UI language as a BCP-47 tag. */
+    /** imeteo's UI language as a BCP-47 tag. */
     readonly locale: string
     /** Your plugin's own worker: `request` its handlers, hear what it `post`s. */
     readonly plugin: PluginBridgeApi
@@ -107,7 +107,7 @@ declare module 'orca/frame' {
     readonly secrets: SecretsApi
     /** Desktop isolated frames only; needs a click or key press in the frame. */
     readonly shell?: {
-      /** `reason`: the person cancelled, or AICloud's window was hidden so nobody could confirm. */
+      /** `reason`: the person cancelled, or imeteo's window was hidden so nobody could confirm. */
       openExternal(
         url: string
       ): Promise<{ opened: boolean; reason?: 'cancelled' | 'consent-unavailable' }>
@@ -116,12 +116,12 @@ declare module 'orca/frame' {
     readonly files?: {
       saveAs(options: SaveAsOptions): Promise<{ status: 'saved' | 'cancelled' }>
     }
-    /** Custom editors only. AICloud keeps no undo history for them: Cmd/Ctrl+Z reaches the frame. */
+    /** Custom editors only. imeteo keeps no undo history for them: Cmd/Ctrl+Z reaches the frame. */
     readonly document?: EditorDocumentApi
   }
 
   global {
-    /** Defined by AICloud's frame shell before any plugin script runs; also `window.orca`. */
+    /** Defined by imeteo's frame shell before any plugin script runs; also `window.orca`. */
     var orca: OrcaFrameApi
   }
 }

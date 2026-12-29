@@ -109,7 +109,7 @@ export function AutomationBotTargetFields({
                     )
                   : t(
                       'automations.botTarget.resultsToThreadUnsupported',
-                      "The event's thread (AICloud doesn't support this yet)"
+                      "The event's thread (imeteo doesn't support this yet)"
                     )}
             </SelectItem>
             {/* CLI-saved --results-to owner; offered only once saved, with no new desktop picker. */}

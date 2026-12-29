@@ -138,11 +138,11 @@ function DialogHeadline({
         {unsupported === 'connect-host'
           ? t(
               'auto.components.skills.SkillFreshnessUpdateDialog.connectHost',
-              'Connect to this SSH host to check its AICloud skills.'
+              'Connect to this SSH host to check its imeteo skills.'
             )
           : t(
               'auto.components.skills.SkillFreshnessUpdateDialog.updateServer',
-              'Update AICloud on the server to update its AICloud skills.'
+              'Update imeteo on the server to update its imeteo skills.'
             )}
       </p>
     )

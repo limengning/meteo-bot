@@ -8,8 +8,8 @@ export const AI_VAULT_SCAN_ISSUE_COPY = {
     'OpenCode history was skipped because its background scanner could not start; the app remains responsive.',
   openCodeScanIncomplete: 'OpenCode history scan did not complete: {{detail}}',
   orcaJournalScannerUnavailable:
-    'AICloud chat history was skipped because its scanner could not start.',
-  orcaJournalScanIncomplete: 'AICloud chat history scan incomplete: {{detail}}',
+    'imeteo chat history was skipped because its scanner could not start.',
+  orcaJournalScanIncomplete: 'imeteo chat history scan incomplete: {{detail}}',
   openCodeWslReaderPreparing:
     'Preparing the WSL SQLite reader. Refresh Vault after setup finishes.',
   openCodeWslReaderNotPrepared: 'The WSL SQLite reader is not prepared. Refresh Vault to retry.',
@@ -21,11 +21,11 @@ export const AI_VAULT_SCAN_ISSUE_COPY = {
   openCodeWriteAheadLogUnreadable:
     '{{label}} history in {{name}} could not be read. Its write-ahead log cannot be opened read-only on this filesystem. Exit {{label}} cleanly to flush the log.',
   wslTranscriptFsSlow:
-    'WSL transcript files are temporarily unavailable because filesystem access is taking too long. Try again shortly or restart AICloud if the issue continues.',
+    'WSL transcript files are temporarily unavailable because filesystem access is taking too long. Try again shortly or restart imeteo if the issue continues.',
   wslTranscriptFsCapacity:
-    'WSL transcript discovery is temporarily unavailable because too many filesystem requests are already waiting. Try again shortly or restart AICloud if the issue continues.',
+    'WSL transcript discovery is temporarily unavailable because too many filesystem requests are already waiting. Try again shortly or restart imeteo if the issue continues.',
   wslTranscriptFsProcessFailed:
-    'WSL transcript files are temporarily unavailable because the filesystem helper process failed ({{detail}}). Try again shortly or restart AICloud if the issue continues.',
+    'WSL transcript files are temporarily unavailable because the filesystem helper process failed ({{detail}}). Try again shortly or restart imeteo if the issue continues.',
   wslDistroNotRunning:
     "WSL transcript files are unavailable because WSL distro '{{distro}}' is not running. Open a terminal in it to start it.",
   wslDistroUnverifiable:
@@ -40,7 +40,7 @@ export const AI_VAULT_SCAN_ISSUE_COPY = {
   scannerPaused: 'Session scanning paused after repeated failures. Refresh to try again.',
   scannerBusy: 'Too many session scans in flight. Wait a moment, then refresh.',
   scannerMissing:
-    'The session scanner is missing from this AICloud install. Reinstalling AICloud restores it.',
+    'The session scanner is missing from this imeteo install. Reinstalling imeteo restores it.',
   scannerStopped: 'The session scanner stopped unexpectedly. Refresh to try again.'
 } as const
 

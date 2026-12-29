@@ -47,7 +47,7 @@ const copy = {
   refused: () =>
     translate(
       'components.native-chat.rewind.refused',
-      "AICloud couldn't go back to this message. Check the conversation before continuing."
+      "imeteo couldn't go back to this message. Check the conversation before continuing."
     ),
   unavailable: () =>
     translate(
@@ -57,7 +57,7 @@ const copy = {
   'returned-unknown': () =>
     translate(
       'components.native-chat.rewind.outcomeUnknownReturned',
-      "AICloud couldn't confirm whether the conversation went back to this message. Your message is back in the composer, and AICloud checks the conversation before your next message is sent."
+      "imeteo couldn't confirm whether the conversation went back to this message. Your message is back in the composer, and imeteo checks the conversation before your next message is sent."
     ),
   timeout: () =>
     translate(
@@ -77,12 +77,12 @@ const copy = {
   'folder-changed': () =>
     translate(
       'components.native-chat.rewind.folderChanged',
-      "AICloud can't confirm this drive letter still leads to the folder the snapshot was taken in. Nothing was changed."
+      "imeteo can't confirm this drive letter still leads to the folder the snapshot was taken in. Nothing was changed."
     ),
   'folder-unverified': () =>
     translate(
       'components.native-chat.rewind.folderUnverified',
-      "AICloud couldn't check where this drive leads. Nothing was changed. Try again. If this keeps happening, restart or update AICloud."
+      "imeteo couldn't check where this drive leads. Nothing was changed. Try again. If this keeps happening, restart or update imeteo."
     ),
   'workspace-busy': () =>
     translate(
@@ -97,7 +97,7 @@ const copy = {
   'file-restore-failed': () =>
     translate(
       'components.native-chat.rewind.fileRestoreFailed',
-      'AICloud could not restore the workspace files for this message. Nothing was changed.'
+      'imeteo could not restore the workspace files for this message. Nothing was changed.'
     ),
   'files-restore-failed-after-rewind': () =>
     translate(
@@ -136,12 +136,12 @@ export function sayNativeChatRewindCheckpointUnavailable(
     case 'folder-changed':
       return translate(
         'components.native-chat.rewind.unavailableFolderChanged',
-        "AICloud can't confirm this drive letter still leads to the folder the snapshot was taken in."
+        "imeteo can't confirm this drive letter still leads to the folder the snapshot was taken in."
       )
     case 'folder-unverified':
       return translate(
         'components.native-chat.rewind.unavailableFolderUnverified',
-        "AICloud couldn't check where this drive leads. Try again. If this keeps happening, restart or update AICloud."
+        "imeteo couldn't check where this drive leads. Try again. If this keeps happening, restart or update imeteo."
       )
     case 'workspace-busy':
       return translate(

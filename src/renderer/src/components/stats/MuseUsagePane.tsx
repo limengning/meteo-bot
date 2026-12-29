@@ -23,7 +23,7 @@ const SCOPE_OPTIONS: { value: MuseUsageScope; label: string }[] = [
     get label() {
       return translate(
         'auto.components.stats.OpenCodeUsagePane.e04c58327c',
-        'AICloud worktrees only'
+        'imeteo worktrees only'
       )
     }
   },

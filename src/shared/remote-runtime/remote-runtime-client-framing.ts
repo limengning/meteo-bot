@@ -220,8 +220,8 @@ async function latchedHostPredatesV2Token(
 
 function latchedHostRefusalError(error: unknown): Error {
   const message =
-    'This remote AICloud runtime used newer encryption (E2EE v2) before and now refuses it. ' +
-    'Update AICloud on that host. If it is already up to date, something between this computer ' +
+    'This remote imeteo runtime used newer encryption (E2EE v2) before and now refuses it. ' +
+    'Update imeteo on that host. If it is already up to date, something between this computer ' +
     'and the host is interfering with the connection.'
   return error instanceof RemoteRuntimeClientError
     ? new RemoteRuntimeClientError(error.code, message, {

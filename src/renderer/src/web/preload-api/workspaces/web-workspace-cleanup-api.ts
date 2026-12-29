@@ -129,7 +129,7 @@ function scanPairedHost(
       new Error(
         translate(
           'components.workspace.cleanup.scan.pairedServerDisconnected',
-          'The paired AICloud server is disconnected.'
+          'The paired imeteo server is disconnected.'
         )
       )
     )

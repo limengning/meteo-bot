@@ -101,7 +101,7 @@ describe('worktree create CLI timeout budget and idempotent retry', () => {
         dropFirstReply = false
         throw new RuntimeClientError(
           'runtime_timeout',
-          'Timed out waiting for the AICloud runtime to respond.'
+          'Timed out waiting for the imeteo runtime to respond.'
         )
       }
       const result = await serverPromise

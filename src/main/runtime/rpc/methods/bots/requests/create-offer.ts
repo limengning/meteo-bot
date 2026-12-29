@@ -142,18 +142,18 @@ async function readBotOfferDestination(
   if (!status.capabilities?.includes(BOTS_CREATE_RUNTIME_CAPABILITY)) {
     throw new RemoteRuntimeClientError(
       'incompatible_runtime',
-      `${server.name} does not support bot creation. Update AICloud on that server and try again.`
+      `${server.name} does not support bot creation. Update imeteo on that server and try again.`
     )
   }
   const installationId = status.hostDescriptor?.installationId
   if (!installationId) {
-    throw new InvalidArgumentError(`Could not verify the identity of AICloud on ${server.name}.`)
+    throw new InvalidArgumentError(`Could not verify the identity of imeteo on ${server.name}.`)
   }
   const choices = await read('bots.agentChoices', OfferDestinationAgents, { proposedName: name })
   if (!choices.offer) {
     throw new RemoteRuntimeClientError(
       'incompatible_runtime',
-      `Update AICloud on ${server.name} so it can check a remote bot offer.`
+      `Update imeteo on ${server.name} so it can check a remote bot offer.`
     )
   }
   if (!choices.offer.botsEnabled) {
@@ -161,9 +161,7 @@ async function readBotOfferDestination(
   }
   if (!choices.offer.nameTaken) {
     if (!choices.offer.accountReady) {
-      throw new InvalidArgumentError(
-        `Ask your owner to sign in to AICloud on ${server.name} first.`
-      )
+      throw new InvalidArgumentError(`Ask your owner to sign in to imeteo on ${server.name} first.`)
     }
     if (!choices.agents.includes(agent) || choices.unavailable?.[agent]) {
       throw new InvalidArgumentError(
@@ -236,7 +234,7 @@ export const BOT_CREATE_OFFER_METHOD = defineMethod({
     // Null for a session this host doesn't run.
     const chat = await host?.captureAgentStartDestination(callerSessionId)
     if (!host || !chat) {
-      throw new InvalidArgumentError('Run this from your chat in AICloud.')
+      throw new InvalidArgumentError('Run this from your chat in imeteo.')
     }
     const agent = proposal.agent ?? bot.agent
     const model = proposal.launch?.model

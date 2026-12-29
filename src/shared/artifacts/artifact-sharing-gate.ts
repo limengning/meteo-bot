@@ -14,7 +14,7 @@ export function artifactSharingDisabledError(server: string | null): {
       message:
         'Publishing artifacts is off for this device. Nothing running here — agents or the orca CLI — can mint public artifact links until you allow it.',
       nextSteps: [
-        'Open Settings → Artifacts in the AICloud desktop app on this device.',
+        'Open Settings → Artifacts in the imeteo desktop app on this device.',
         'Turn on "Allow publishing public artifact links".',
         'Run the share command again.'
       ]
@@ -23,7 +23,7 @@ export function artifactSharingDisabledError(server: string | null): {
   return {
     message: `Publishing is off for ${server}.`,
     nextSteps: [
-      `In AICloud Settings > Artifacts, select ${server} and turn on "Allow publishing public artifact links".`,
+      `In imeteo Settings > Artifacts, select ${server} and turn on "Allow publishing public artifact links".`,
       'Run the command again.'
     ]
   }

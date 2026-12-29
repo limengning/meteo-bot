@@ -129,7 +129,7 @@ export async function reconcileManagedOrcadSshTargets(
     await restoreFencesFromManagedServers(userDataPath, store)
     markChangedRetainedSources(userDataPath, store, now)
   } catch (error) {
-    console.warn('[ssh] Could not reconcile managed AICloud server hosts:', error)
+    console.warn('[ssh] Could not reconcile managed imeteo server hosts:', error)
   }
 }
 

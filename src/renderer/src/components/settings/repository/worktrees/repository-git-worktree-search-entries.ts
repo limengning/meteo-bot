@@ -13,7 +13,7 @@ function getRepositoryGitWorktreeSearchParts(repo: Repo, t: Translate = translat
       ),
       description: t(
         'auto.components.settings.repository.search.externalWorktreesDescription',
-        'Override whether worktrees created outside AICloud appear for this project.'
+        'Override whether worktrees created outside imeteo appear for this project.'
       ),
       keywords: searchKeywords(
         [
@@ -21,7 +21,7 @@ function getRepositoryGitWorktreeSearchParts(repo: Repo, t: Translate = translat
           [
             'auto.components.settings.repository.search.external',
             'external',
-            { aliases: ['non-AICloud'] }
+            { aliases: ['non-imeteo'] }
           ],
           ['auto.components.settings.repository.search.visibility', 'visibility'],
           ['auto.components.settings.repository.search.sidebar', 'sidebar']

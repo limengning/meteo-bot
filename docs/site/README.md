@@ -1,9 +1,9 @@
 # @orca/docs
 
 This package contains the product documentation and public media intended to
-ship alongside AICloud's source code.
+ship alongside imeteo's source code.
 
-Open-source product documentation for [AICloud](https://orca.dev), served at `/docs` (same URL shape as `https://orca.dev/docs`).
+Open-source product documentation for [imeteo](https://orca.dev), served at `/docs` (same URL shape as `https://orca.dev/docs`).
 
 This package is a **self-contained Next.js app**. It is intentionally **not** a root monorepo workspace member, so installing Electron app dependencies does not pull Next/fumadocs.
 
@@ -168,7 +168,7 @@ remain build-only because GitHub does not expose deployment secrets to fork
 jobs.
 
 Before redeploying an older tag, or cutting a stable release from an older
-branch, check that it contains `public/docs/oauth/client-metadata.json`. AICloud signs in to some MCP servers with
+branch, check that it contains `public/docs/oauth/client-metadata.json`. imeteo signs in to some MCP servers with
 that address as its identity. A deploy from a tag without the file removes it:
 new sign-ins at those servers fail, and existing ones stop renewing until a
 deploy brings it back.

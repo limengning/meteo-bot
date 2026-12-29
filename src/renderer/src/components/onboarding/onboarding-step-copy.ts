@@ -39,7 +39,7 @@ export const stepCopy = {
     get subtitle() {
       return translate(
         'components.onboarding.flow.agentTerminal.subtitle',
-        "AICloud works with every CLI agent. Choose the one you'll reach for most."
+        "imeteo works with every CLI agent. Choose the one you'll reach for most."
       )
     }
   },
@@ -64,7 +64,7 @@ export const stepCopy = {
     get subtitle() {
       return translate(
         'auto.components.onboarding.OnboardingFlow.ff92d15436',
-        'AICloud will notify you when agents are done or need help.'
+        'imeteo will notify you when agents are done or need help.'
       )
     }
   },

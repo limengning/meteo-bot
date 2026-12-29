@@ -29,7 +29,7 @@ export function isRetryableFailure(reason: string): boolean {
 
 export function openFailureDetail(state: ShellState): string | null {
   if (state.sameBuildFailed) {
-    return 'Your computer is still serving the same app build. Update AICloud on your computer or check diagnostics.';
+    return 'Your computer is still serving the same app build. Update imeteo on your computer or check diagnostics.';
   }
   if (state.reason === 'generation-unreadable') {
     return 'The cached app files could not be read.';
@@ -98,8 +98,8 @@ export function wallContent(verdict: ShellVerdict): WallContent {
   const out = new WallContent();
   const remedy = wallRemedy(verdict);
   if (remedy === 'update-desktop') {
-    out.title = 'Update AICloud on your computer';
-    out.body = 'This phone needs a newer AICloud there. On the computer, open AICloud and check for updates.';
+    out.title = 'Update imeteo on your computer';
+    out.body = 'This phone needs a newer imeteo there. On the computer, open imeteo and check for updates.';
     out.recoveryNote =
       'Already updated? Go back to Hosts and refresh the connection. If this message stays, remove this host and pair it again.';
     return out;
@@ -111,11 +111,11 @@ export function wallContent(verdict: ShellVerdict): WallContent {
     out.recoveryNote = 'If this message stays, remove this host and pair it again.';
     return out;
   }
-  out.title = 'Update AICloud Mobile';
+  out.title = 'Update imeteo Mobile';
   if (verdict.reason === 'mobile-too-old') {
-    out.body = 'This host needs a newer AICloud Mobile app. Update AICloud Mobile, then try this host again.';
+    out.body = 'This host needs a newer imeteo Mobile app. Update imeteo Mobile, then try this host again.';
   } else {
-    out.body = "This host's mobile workspace needs a newer AICloud Mobile app. Update AICloud Mobile, then try this host again.";
+    out.body = "This host's mobile workspace needs a newer imeteo Mobile app. Update imeteo Mobile, then try this host again.";
   }
   out.recoveryNote =
     'Already updated? Go back to Hosts and refresh the connection. If this message stays, remove this host and pair it again.';

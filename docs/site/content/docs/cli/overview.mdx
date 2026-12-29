@@ -1,22 +1,22 @@
 ---
-title: AICloud CLI overview
-description: Use the AICloud CLI to script AICloud from a terminal, manage worktrees, control agent terminals, automate the built-in browser, and install agent skills.
+title: imeteo CLI overview
+description: Use the imeteo CLI to script imeteo from a terminal, manage worktrees, control agent terminals, automate the built-in browser, and install agent skills.
 keywords:
   - orca cli
-  - AICloud CLI
+  - imeteo CLI
   - orca command line
-  - AICloud skills
+  - imeteo skills
   - npx skills add
   - agent CLI
 ---
 
 import { Callout, ImagePlaceholder } from '@/components/docs/prose'
 
-The AICloud CLI is the `orca` command-line interface for scripting a running AICloud editor from any shell. Use it to create and inspect worktrees, drive agent terminals, open files and diffs, automate the built-in browser, run scheduled automations, share HTML/Markdown artifacts, and control AICloud-native tools from scripts or AI agents.
+The imeteo CLI is the `orca` command-line interface for scripting a running imeteo editor from any shell. Use it to create and inspect worktrees, drive agent terminals, open files and diffs, automate the built-in browser, run scheduled automations, share HTML/Markdown artifacts, and control imeteo-native tools from scripts or AI agents.
 
-It ships with the desktop app; register it under [Settings → General → AICloud CLI](/docs/settings). On Linux the command is `orca-ide`, because GNOME Orca's screen reader already owns `/usr/bin/orca` — see [Install → Linux](/docs/install#linux). AICloud keeps its own `orca` command first on a terminal's `PATH` even when a shell startup file adds an older global install, so scripts and agents call the CLI that matches the running app.
+It ships with the desktop app; register it under [Settings → General → imeteo CLI](/docs/settings). On Linux the command is `orca-ide`, because GNOME Orca's screen reader already owns `/usr/bin/orca` — see [Install → Linux](/docs/install#linux). imeteo keeps its own `orca` command first on a terminal's `PATH` even when a shell startup file adds an older global install, so scripts and agents call the CLI that matches the running app.
 
-Agents can install the matching AICloud CLI skill with the commands below. The `npx` command requires [Node.js 22.20 or later](/docs/cli/skills#installable-orca-skills).
+Agents can install the matching imeteo CLI skill with the commands below. The `npx` command requires [Node.js 22.20 or later](/docs/cli/skills#installable-orca-skills).
 
 ```bash
 npx skills add https://github.com/stablyai/orca --skill orca-cli
@@ -24,11 +24,11 @@ npx skills add https://github.com/stablyai/orca --skill orca-cli
 orca skills install --skill orca-cli
 ```
 
-See [Skills registry & Connectors](/docs/cli/skills) for every installable AICloud skill, including `orca skills install` / `orca skills update`.
+See [Skills registry & Connectors](/docs/cli/skills) for every installable imeteo skill, including `orca skills install` / `orca skills update`.
 
 <ImagePlaceholder
   src="/docs/videos/orca-cli-demo.mp4"
-  caption="AICloud CLI — drive worktrees, terminals, and the built-in browser from any shell"
+  caption="imeteo CLI — drive worktrees, terminals, and the built-in browser from any shell"
 />
 
 ## Install & verify
@@ -48,7 +48,7 @@ orca worktree set --worktree active --comment "reproduced bug" --json
 orca worktree rm --worktree id:<id> --force --json
 ```
 
-For selectors, setup flags, parent/child worktrees, and the broader command map, see [AICloud CLI reference](/docs/cli/reference).
+For selectors, setup flags, parent/child worktrees, and the broader command map, see [imeteo CLI reference](/docs/cli/reference).
 
 ## Terminal commands
 
@@ -65,7 +65,7 @@ orca terminal split --direction vertical --command "npm run dev" --json
 
 ## File commands
 
-Open files and diffs as tabs in their AICloud worktree from a shell. They open without changing what you are looking at; add `--focus` to be brought to the file:
+Open files and diffs as tabs in their imeteo worktree from a shell. They open without changing what you are looking at; add `--focus` to be brought to the file:
 
 ```
 orca file open src/App.tsx
@@ -81,11 +81,11 @@ Browser profiles isolate tab session state, so a script or agent can test with d
 
 ## Scheduled automations
 
-Use `orca automations` to create, inspect, run, and remove scheduled AICloud tasks from a shell. Start with [Scheduled automations](/docs/cli/automations) when you want a recurring prompt to run against a repo or an existing worktree.
+Use `orca automations` to create, inspect, run, and remove scheduled imeteo tasks from a shell. Start with [Scheduled automations](/docs/cli/automations) when you want a recurring prompt to run against a repo or an existing worktree.
 
 ## Artifacts
 
-Share HTML or Markdown as public view links through the signed-in AICloud account (`orca artifacts share|update|list|delete`). Publishing follows **Settings → Artifacts → Allow publishing public artifact links**: on by default for new profiles, while profiles created before this default keep their previous setting. Command details: [CLI reference → Artifacts](/docs/cli/reference#artifacts).
+Share HTML or Markdown as public view links through the signed-in imeteo account (`orca artifacts share|update|list|delete`). Publishing follows **Settings → Artifacts → Allow publishing public artifact links**: on by default for new profiles, while profiles created before this default keep their previous setting. Command details: [CLI reference → Artifacts](/docs/cli/reference#artifacts).
 
 ## Browser automation
 
@@ -107,7 +107,7 @@ orca browser screenshot --json
 ```
 
 <Callout>
-  For the full command surface including tabs, waits, cookies, and frames, see [AICloud CLI
-  reference](/docs/cli/reference), then install the AICloud CLI skill (see [Skills
+  For the full command surface including tabs, waits, cookies, and frames, see [imeteo CLI
+  reference](/docs/cli/reference), then install the imeteo CLI skill (see [Skills
   registry](/docs/cli/skills)) and point your agent at it.
 </Callout>

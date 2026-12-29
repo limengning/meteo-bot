@@ -93,7 +93,7 @@ export function getWslHostRowDetail(
 export function getWslHostsTurnedOffLabel(t: Translate = translate): string {
   return t(
     'auto.components.sidebar.wslHostRowStatus.turnedOffInServers',
-    'WSL hosts are turned off in Settings → Remote AICloud servers'
+    'WSL hosts are turned off in Settings → Remote imeteo servers'
   )
 }
 
@@ -104,7 +104,7 @@ export function getWslHostsTurnOnLabel(t: Translate = translate): string {
 export function getWslHostRowTurnedOffDetail(t: Translate = translate): string {
   return t(
     'auto.components.sidebar.wslHostRowStatus.turnedOffShortInServers',
-    'Turned off in Settings → Remote AICloud servers'
+    'Turned off in Settings → Remote imeteo servers'
   )
 }
 
@@ -126,7 +126,7 @@ export function getWslHostsPausedShortLabel(t: Translate = translate): string {
 export function getWslHostServerFilesMissingLabel(t: Translate = translate): string {
   return t(
     'auto.components.sidebar.wslHostRowStatus.serverFilesMissing',
-    'This build of AICloud can’t run WSL hosts (server files missing).'
+    'This build of imeteo can’t run WSL hosts (server files missing).'
   )
 }
 

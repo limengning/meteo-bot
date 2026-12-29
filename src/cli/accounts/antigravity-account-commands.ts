@@ -59,7 +59,7 @@ export function antigravityAccounts(ctx: HandlerContext) {
     if (!(await supportsAntigravityAccounts(ctx))) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'Update or restart this AICloud host to manage Antigravity accounts.'
+        'Update or restart this imeteo host to manage Antigravity accounts.'
       )
     }
     return client.call<AntigravityAccountState>('accounts.antigravityList', target)

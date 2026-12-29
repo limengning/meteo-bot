@@ -74,7 +74,7 @@ function authContext(
       !isArtifactShareLifecycleCurrent(active.profile.id, userDataPath, lifecycleGeneration)
     ) {
       throw new Error(
-        'The signed-in AICloud account changed while the artifact request was running.'
+        'The signed-in imeteo account changed while the artifact request was running.'
       )
     }
   }
@@ -92,7 +92,7 @@ function authContext(
       assertCurrent()
       if (sessionEnded()) {
         throw new Error(
-          'The signed-in AICloud account changed while the artifact request was running.'
+          'The signed-in imeteo account changed while the artifact request was running.'
         )
       }
     },
@@ -102,7 +102,7 @@ function authContext(
         assertCurrent()
         if (sessionEnded()) {
           throw new Error(
-            'Signed out of AICloud while waiting to retry the artifact request. Sign in and try again.'
+            'Signed out of imeteo while waiting to retry the artifact request. Sign in and try again.'
           )
         }
       }
@@ -117,7 +117,7 @@ export function storedSessionAuthContext(
   allowance: ArtifactRateLimitAllowance
 ): ArtifactAuthContext {
   if (!active.profile.cloud) {
-    throw new Error('The active AICloud profile is not linked to a cloud account.')
+    throw new Error('The active imeteo profile is not linked to a cloud account.')
   }
   return authContext(
     active,

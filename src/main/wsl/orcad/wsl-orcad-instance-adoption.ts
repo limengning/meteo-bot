@@ -225,7 +225,7 @@ export async function adoptUnrecordedWslOrcad(
     },
     () => {
       throw new WslOrcadUnrecordedInstanceError(
-        'Another AICloud is changing this distro’s server, so an unrecorded orcad cannot be adopted now.'
+        'Another imeteo is changing this distro’s server, so an unrecorded orcad cannot be adopted now.'
       )
     }
   )

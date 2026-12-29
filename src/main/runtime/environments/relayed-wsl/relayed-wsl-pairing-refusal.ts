@@ -14,11 +14,11 @@ export function relayedWslPairingRefusal(
       ? [
           translate(
             'auto.components.status.bar.RuntimeHostStatusRow.server_replaced_summary',
-            'This host now runs a different AICloud server than the one this computer paired with'
+            'This host now runs a different imeteo server than the one this computer paired with'
           ),
           translate(
             'auto.components.status.bar.RuntimeHostStatusRow.server_replaced_explanation',
-            'AICloud connects to the host as a different SSH user, or its server was reinstalled. In Settings › Remote AICloud Servers, open the ⋯ menu on this server and choose Forget…, then connect the SSH host to pair with its current server.'
+            'imeteo connects to the host as a different SSH user, or its server was reinstalled. In Settings › Remote imeteo Servers, open the ⋯ menu on this server and choose Forget…, then connect the SSH host to pair with its current server.'
           )
         ]
       : [

@@ -29,7 +29,7 @@ export function reportPreservedEdits(
         warnAboutEdits(
           translate(
             'auto.components.skills.skillFreshnessAutoUpdate.strandedTitle',
-            "AICloud couldn't back up your edits to {{value0}}",
+            "imeteo couldn't back up your edits to {{value0}}",
             { value0: skill.name }
           ),
           translate(
@@ -52,12 +52,12 @@ export function reportPreservedEdits(
           published
             ? translate(
                 'auto.components.skills.skillFreshnessAutoUpdate.preservedDescription',
-                'AICloud updated the skill and saved your edits to {{value0}}.',
+                'imeteo updated the skill and saved your edits to {{value0}}.',
                 { value0: backupPath }
               )
             : translate(
                 'auto.components.skills.skillFreshnessAutoUpdate.preservedBackupOnly',
-                'AICloud saved your edits to {{value0}}.',
+                'imeteo saved your edits to {{value0}}.',
                 { value0: backupPath }
               ),
           host
@@ -72,13 +72,13 @@ export function reportUncertainOutcome(host: string, homeDirectory: string): voi
   warnAboutEdits(
     translate(
       'auto.components.skills.skillFreshnessAutoUpdate.uncertainTitle',
-      "AICloud couldn't confirm the skill update on {{value0}}",
+      "imeteo couldn't confirm the skill update on {{value0}}",
       { value0: host }
     ),
     // A backup refused across drives leaves the edited copy in the skills folder instead.
     translate(
       'auto.components.skills.skillFreshnessAutoUpdate.uncertainDescriptionKept',
-      "AICloud may have updated skills on {{value0}} but couldn't confirm the result. If you edited a skill during the update, your copy is in {{value1}} or still in the skills folder.",
+      "imeteo may have updated skills on {{value0}} but couldn't confirm the result. If you edited a skill during the update, your copy is in {{value1}} or still in the skills folder.",
       { value0: host, value1: skillBackupDirectory(homeDirectory) }
     )
   )

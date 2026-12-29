@@ -1,13 +1,13 @@
 <h1 align="center">
-  <a href="https://orca.dev"><img src="../../resources/build/icon.png" alt="AICloud" width="64" valign="middle" /></a> AICloud
+  <a href="https://orca.dev"><img src="../../resources/build/icon.png" alt="imeteo" width="64" valign="middle" /></a> imeteo
 </h1>
 
 <p align="center">
   <a href="https://github.com/stablyai/orca"><img src="https://img.shields.io/github/stars/stablyai/orca?style=flat&amp;label=%E2%98%85&amp;color=08C" alt="GitHub スター数" /></a>
   <a href="https://github.com/stablyai/orca/releases"><img src="../assets/readme-downloads.svg" alt="全リリースの合計ダウンロード数" /></a>
   <img src="https://img.shields.io/badge/license-MIT-08C?style=flat" alt="ライセンス: MIT" />
-  <a href="https://discord.gg/fzjDKHxv8Q"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="AICloud の Discord に参加" /></a>
-  <a href="https://x.com/orca_build"><img src="https://img.shields.io/badge/X-000000?logo=x&logoColor=white" alt="X で AICloud をフォロー" /></a>
+  <a href="https://discord.gg/fzjDKHxv8Q"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="imeteo の Discord に参加" /></a>
+  <a href="https://x.com/orca_build"><img src="https://img.shields.io/badge/X-000000?logo=x&logoColor=white" alt="X で imeteo をフォロー" /></a>
   <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-4493F8?style=flat-square" alt="対応プラットフォーム: macOS、Windows、Linux" />
 </p>
 
@@ -21,10 +21,10 @@
   オープンソース。Claude Code や Codex、ローカルやリモートのマシン、使い慣れたツールまで、すべて自分のものを使えます。Slack やスマートフォンから頼めて、あなたが必要になればタブひとつで戻れます。
 </p>
 
-<h3 align="center"><a href="https://orca.dev/download"><ins>AICloud をダウンロード</ins></a> &nbsp;·&nbsp; <a href="https://orca.dev/bots"><ins>Bot を見る →</ins></a></h3>
+<h3 align="center"><a href="https://orca.dev/download"><ins>imeteo をダウンロード</ins></a> &nbsp;·&nbsp; <a href="https://orca.dev/bots"><ins>Bot を見る →</ins></a></h3>
 
 <p align="center">
-  <img src="../assets/readme-hero.jpg" alt="Bot、エージェントのチャット、Diff と変更ファイルを表示した AICloud デスクトップアプリと、同じ修正についての Bot チャットを手前に表示した AICloud モバイルアプリ" width="960" />
+  <img src="../assets/readme-hero.jpg" alt="Bot、エージェントのチャット、Diff と変更ファイルを表示した imeteo デスクトップアプリと、同じ修正についての Bot チャットを手前に表示した imeteo モバイルアプリ" width="960" />
 </p>
 
 ## 機能
@@ -33,15 +33,15 @@
 <tr>
 <td width="50%" valign="middle">
 
-### AICloud Bots
+### imeteo Bots
 
-Slack、Linear、GitHub で Bot にバグ修正を頼めば、戻るころにはテスト済みの PR が用意されています。動くのはあなた自身の Claude Code や Codex です。AICloud で作業を開けば、レビューも、途中から手を入れることもできます。
+Slack、Linear、GitHub で Bot にバグ修正を頼めば、戻るころにはテスト済みの PR が用意されています。動くのはあなた自身の Claude Code や Codex です。imeteo で作業を開けば、レビューも、途中から手を入れることもできます。
 
 [概要](https://orca.dev/bots) · [セキュリティ](https://orca.dev/docs/bots/security) · [ドキュメント →](https://orca.dev/docs/bots)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/bots"><picture><source srcset="../assets/readme-features/bots.webp" type="image/webp"><img src="../assets/readme-features/bots.poster.jpg" alt="2 つのワーカーでチェックアウトのバグを修正し、PR をリンクして、質問へのあなたの回答を待っている AICloud の Bot" width="100%" /></picture></a>
+  <a href="https://orca.dev/bots"><picture><source srcset="../assets/readme-features/bots.webp" type="image/webp"><img src="../assets/readme-features/bots.poster.jpg" alt="2 つのワーカーでチェックアウトのバグを修正し、PR をリンクして、質問へのあなたの回答を待っている imeteo の Bot" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -55,7 +55,7 @@ Slack、Linear、GitHub で Bot にバグ修正を頼めば、戻るころには
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/mobile"><picture><source srcset="../assets/feature-wall/mobile-companion-app-showcase.gif" type="image/gif"><img src="../assets/feature-wall/mobile-companion-app-showcase.jpg" alt="AICloud デスクトップとモバイル companion アプリ" width="100%" /></picture></a>
+  <a href="https://orca.dev/docs/mobile"><picture><source srcset="../assets/feature-wall/mobile-companion-app-showcase.gif" type="image/gif"><img src="../assets/feature-wall/mobile-companion-app-showcase.jpg" alt="imeteo デスクトップとモバイル companion アプリ" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -111,7 +111,7 @@ PR、Issue、プロジェクトボードをアプリ内で閲覧 — 任意の�
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/review/linear"><picture><source srcset="../../resources/onboarding/feature-wall/tile-03.webp" type="image/webp"><img src="../../resources/onboarding/feature-wall/tile-03.poster.jpg" alt="AICloud の GitHub と Linear タスクワークフロー" width="100%" /></picture></a>
+  <a href="https://orca.dev/docs/review/linear"><picture><source srcset="../../resources/onboarding/feature-wall/tile-03.webp" type="image/webp"><img src="../../resources/onboarding/feature-wall/tile-03.poster.jpg" alt="imeteo の GitHub と Linear タスクワークフロー" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -133,7 +133,7 @@ PR、Issue、プロジェクトボードをアプリ内で閲覧 — 任意の�
 
 ### AI Diff に注釈
 
-任意の Diff 行にコメントを付けてエージェントへ送り返せます — AICloud から離れずにレビュー、編集、コミットまで完結します。
+任意の Diff 行にコメントを付けてエージェントへ送り返せます — imeteo から離れずにレビュー、編集、コミットまで完結します。
 
 [ドキュメント →](https://orca.dev/docs/review/annotate-ai-diff)
 
@@ -159,15 +159,15 @@ PR、Issue、プロジェクトボードをアプリ内で閲覧 — 任意の�
 <tr>
 <td width="50%" valign="middle">
 
-### AICloud CLI
+### imeteo CLI
 
-エージェント自身も AICloud を操作できます — `orca worktree create`、`snapshot`、`click`、`fill` であらゆるワークフローをスクリプト化できます。
+エージェント自身も imeteo を操作できます — `orca worktree create`、`snapshot`、`click`、`fill` であらゆるワークフローをスクリプト化できます。
 
 [ドキュメント →](https://orca.dev/docs/cli/overview)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/cli/overview"><picture><source srcset="../../resources/onboarding/feature-wall/tile-09.webp" type="image/webp"><img src="../../resources/onboarding/feature-wall/tile-09.poster.jpg" alt="CLI から AICloud をスクリプト操作" width="100%" /></picture></a>
+  <a href="https://orca.dev/docs/cli/overview"><picture><source srcset="../../resources/onboarding/feature-wall/tile-09.webp" type="image/webp"><img src="../../resources/onboarding/feature-wall/tile-09.poster.jpg" alt="CLI から imeteo をスクリプト操作" width="100%" /></picture></a>
 </td>
 </tr>
 </table>
@@ -187,7 +187,7 @@ PR、Issue、プロジェクトボードをアプリ内で閲覧 — 任意の�
 
 ## 対応するエージェント
 
-**あらゆる CLI エージェント**で動作します — ターミナルで動くものなら、AICloud でも動きます。
+**あらゆる CLI エージェント**で動作します — ターミナルで動くものなら、imeteo でも動きます。
 
 <p>
   <a href="https://docs.anthropic.com/claude/docs/claude-code"><kbd><img src="../assets/claude-logo.svg" alt="Claude Code logo" width="16" valign="middle" /> Claude Code</kbd></a> &nbsp;
@@ -262,7 +262,7 @@ yay -S stably-orca-bin
 - **Discord:** **[Discord](https://discord.gg/fzjDKHxv8Q)** のコミュニティに参加してください。
 - **Twitter / X:** アップデートやお知らせは **[@orca_build](https://x.com/orca_build)** をフォローしてください。
 - **フィードバックとアイデア:** 私たちは高速にリリースしています。足りない機能がありますか？[機能リクエストを送信](https://github.com/stablyai/orca/issues)してください。
-- **プライバシー:** AICloud が収集する匿名の利用データとオプトアウトの方法については、[プライバシーとテレメトリーのドキュメント](https://orca.dev/docs/telemetry)をご覧ください。
+- **プライバシー:** imeteo が収集する匿名の利用データとオプトアウトの方法については、[プライバシーとテレメトリーのドキュメント](https://orca.dev/docs/telemetry)をご覧ください。
 - **応援する:** 毎日のリリースを追うために、このリポジトリに[スター](https://github.com/stablyai/orca)を付けてください。
 
 ---
@@ -272,9 +272,9 @@ yay -S stably-orca-bin
 貢献したい、またはローカルで実行したいですか？ [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) ガイドをご覧ください。
 
 <a href="https://github.com/stablyai/orca/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=stablyai/orca" alt="AICloud のコントリビューター" />
+  <img src="https://contrib.rocks/image?repo=stablyai/orca" alt="imeteo のコントリビューター" />
 </a>
 
 ## ライセンス
 
-AICloud は [MIT License](../../LICENSE) の下で無料かつオープンソースです。
+imeteo は [MIT License](../../LICENSE) の下で無料かつオープンソースです。

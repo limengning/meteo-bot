@@ -66,7 +66,7 @@ async function syncFederatedDispatchPages(
   if (currentServer.peerFingerprint !== federated.peer_fingerprint) {
     throw new OrchestrationError(
       'peer_changed',
-      `Saved environment ${federated.environment_name} now identifies a different AICloud server.`
+      `Saved environment ${federated.environment_name} now identifies a different imeteo server.`
     )
   }
   const ackLease = acquireFederationAckLease(runtime, dispatchId)

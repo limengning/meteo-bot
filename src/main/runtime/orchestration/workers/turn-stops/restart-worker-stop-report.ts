@@ -52,9 +52,9 @@ export type RestartWorkerStopReportDeps = {
 }
 
 const CUT_BY: Record<StructuredAgentSessionRestartCut['cause'], string> = {
-  crash: 'AICloud crashed during its turn',
-  quit: 'AICloud quit during its turn',
-  update: 'AICloud restarted to update during its turn'
+  crash: 'imeteo crashed during its turn',
+  quit: 'imeteo quit during its turn',
+  update: 'imeteo restarted to update during its turn'
 }
 
 export function openDispatchIds(db: OrchestrationDb): string[] {
@@ -254,7 +254,7 @@ export function reportDismissedCutWorkers(
       observeCutWorkerGone(deps, { kind: 'local', dispatch: worker.dispatch }, sessionId, cut, {
         from: worker.from,
         cause: cut.continuationUnconfirmed
-          ? `${CUT_BY[cut.cause]}; AICloud asked its agent to continue but never saw it start, and its restart offer was dismissed`
+          ? `${CUT_BY[cut.cause]}; imeteo asked its agent to continue but never saw it start, and its restart offer was dismissed`
           : `${CUT_BY[cut.cause]}, and its restart offer was dismissed`,
         lastOutput: deps.lastOutput(sessionId)
       })

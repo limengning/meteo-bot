@@ -31,7 +31,7 @@ export function slackPosterNames(
   t: Translate
 ): Record<SlackPostAs, string> {
   return {
-    person: installed.poster?.name || t('bots.slack.postAs.orcaUser', 'AICloud user'),
+    person: installed.poster?.name || t('bots.slack.postAs.orcaUser', 'imeteo user'),
     computer: installed.computerName || hostName
   }
 }
@@ -150,7 +150,7 @@ export function MobileSlackPostAsPage(props: {
         separatorInset={WHO_FACE_INSET}
         footer={t(
           'bots.slack.postAs.linePlain',
-          'When you reply to a Slack thread from AICloud, it posts as {{name}}.',
+          'When you reply to a Slack thread from imeteo, it posts as {{name}}.',
           { name: names[current] }
         )}
       >
@@ -158,7 +158,7 @@ export function MobileSlackPostAsPage(props: {
           <ListRow
             key={choice}
             leading={face(choice)}
-            title={t('bots.slack.postAs.viaOrca', '{{name}} (via AICloud)', {
+            title={t('bots.slack.postAs.viaOrca', '{{name}} (via imeteo)', {
               name: names[choice]
             })}
             subtitle={t('bots.slack.postAs.sample', 'Ship it after that')}

@@ -108,7 +108,7 @@ describe('extension load directories', () => {
     writeFileSync(join(source, 'orca-background.js'), WORKER)
     await expect(
       prepareBrowserExtensionDirectory({ source: 'unpacked', path: source })
-    ).rejects.toThrow('uses a name AICloud reserves')
+    ).rejects.toThrow('uses a name imeteo reserves')
   })
 
   it('never lists the worker token as web-accessible, in any spelling', async () => {

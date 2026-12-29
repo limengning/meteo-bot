@@ -1,19 +1,19 @@
 /** Google sign-in copy a host sends, part of HOST_COPY. */
 export const GOOGLE_HOST_COPY = {
   googleSignInNetwork:
-    'AICloud couldn’t reach Google from this computer. Check your VPN, proxy or HTTPS inspection, then try again.',
+    'imeteo couldn’t reach Google from this computer. Check your VPN, proxy or HTTPS inspection, then try again.',
   googleSignInInvalidClient:
-    'Google rejected this app’s client secret. Download the client file again and import it in AICloud.',
+    'Google rejected this app’s client secret. Download the client file again and import it in imeteo.',
   googleSignInInvalidGrant:
-    'Google says this sign-in was already used or has expired. Start again in AICloud.',
-  googleSignInRefused: 'Google didn’t finish the sign-in. Start again in AICloud.',
+    'Google says this sign-in was already used or has expired. Start again in imeteo.',
+  googleSignInRefused: 'Google didn’t finish the sign-in. Start again in imeteo.',
   googleSignInNoAccount: 'Google didn’t say which account signed in. Try again.',
   googleSignInNoRefreshToken: 'Google didn’t return a lasting sign-in. Try again.',
-  googleSignInSaveFailed: 'AICloud couldn’t save the Google account on this computer. Try again.',
-  googleSignInExpired: 'The Google sign-in expired. Start again in AICloud.',
+  googleSignInSaveFailed: 'imeteo couldn’t save the Google account on this computer. Try again.',
+  googleSignInExpired: 'The Google sign-in expired. Start again in imeteo.',
   googleSignInCancelled: 'The Google sign-in was cancelled.',
-  googleSignInPortUnavailable: "AICloud couldn't open a local port for Google to return to.",
-  googleSignInFailed: 'The Google sign-in failed. Start again in AICloud.',
+  googleSignInPortUnavailable: "imeteo couldn't open a local port for Google to return to.",
+  googleSignInFailed: 'The Google sign-in failed. Start again in imeteo.',
   googleSignInNotStarted: 'The Google sign-in did not start.',
   // `{{page}}` is GOOGLE_CREDENTIALS_PAGE, which every reader fills from its own copy of the constant.
   desktopClientSteps:
@@ -25,7 +25,7 @@ export const GOOGLE_HOST_COPY = {
   googleClientFileServiceAccount:
     "This is a service-account key, which can't sign a person in. Choose a Desktop app client instead. {{steps}}",
   googleClientFileSavedSignIn:
-    "This is a saved Google sign-in, not a client file. Don't share it; AICloud signs you in itself. {{steps}}",
+    "This is a saved Google sign-in, not a client file. Don't share it; imeteo signs you in itself. {{steps}}",
   googleClientFileWebClient: 'This is a Web app client. Choose a Desktop app client. {{steps}}',
   googleClientFileNotOAuth: "This isn't a Google OAuth client file. {{steps}}",
   googleClientFileNoSecret:

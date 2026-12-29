@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "AICloud",
+    "name": "imeteo",
     "slug": "orca-mobile",
     "version": "0.0.85",
     "orientation": "default",
@@ -37,10 +37,10 @@
       "buildNumber": "1",
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
-        "NSLocalNetworkUsageDescription": "AICloud connects to the desktop app on your LAN.",
-        "NSMicrophoneUsageDescription": "Allow AICloud to use your microphone for voice dictation, transcribed on this phone or on your paired computer.",
-        "NSPhotoLibraryUsageDescription": "Allow AICloud to attach photos from your library to a terminal session on your paired desktop.",
-        "NSPhotoLibraryAddUsageDescription": "Allow AICloud to save images from your sessions to Photos.",
+        "NSLocalNetworkUsageDescription": "imeteo connects to the desktop app on your LAN.",
+        "NSMicrophoneUsageDescription": "Allow imeteo to use your microphone for voice dictation, transcribed on this phone or on your paired computer.",
+        "NSPhotoLibraryUsageDescription": "Allow imeteo to attach photos from your library to a terminal session on your paired desktop.",
+        "NSPhotoLibraryAddUsageDescription": "Allow imeteo to save images from your sessions to Photos.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
@@ -134,15 +134,15 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow AICloud to use the camera for QR code scanning.",
-          "microphonePermission": "Allow AICloud to use your microphone for voice dictation sent to your paired desktop for transcription.",
+          "cameraPermission": "Allow imeteo to use the camera for QR code scanning.",
+          "microphonePermission": "Allow imeteo to use your microphone for voice dictation sent to your paired desktop for transcription.",
           "recordAudioAndroid": false
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow AICloud to attach photos from your library to a terminal session on your paired desktop."
+          "photosPermission": "Allow imeteo to attach photos from your library to a terminal session on your paired desktop."
         }
       ],
       [

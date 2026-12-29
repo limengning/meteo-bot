@@ -367,7 +367,7 @@ export function AgentCatalogRow({
                       permissionChoice?.argsSetPermission
                         ? t(
                             'settings.agents.permissionArgsTerminalOnly',
-                            'These arguments may set {{agent}} permissions, so AICloud adds no CLI flag. Chats use Permissions above.',
+                            'These arguments may set {{agent}} permissions, so imeteo adds no CLI flag. Chats use Permissions above.',
                             { agent: label }
                           )
                         : undefined

@@ -40,7 +40,7 @@ export function botLinkUpdateNoticeTitle(
 ): string {
   const known = names.filter((name) => name !== undefined)
   if (known.length > 0 && known.length === names.length) {
-    return t('host.updateNotice.title', 'Update AICloud on {{host}}', {
+    return t('host.updateNotice.title', 'Update imeteo on {{host}}', {
       host: joinHostNames(t, known, intlLocale)
     })
   }
@@ -63,7 +63,7 @@ export function botLinkUnreachableNoticeLine(
     ? botLinkUnreachableLine(t, [], intlLocale)
     : t(
         'bots.link.unreachableUnnamedMany',
-        'Couldn’t reach your computers. Make sure AICloud is running on one, then try again.'
+        'Couldn’t reach your computers. Make sure imeteo is running on one, then try again.'
       )
 }
 

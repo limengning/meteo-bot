@@ -1,19 +1,19 @@
 # Telegram Connector
 
-Connect any AICloud bot to its own Telegram bot using one-tap setup (Telegram Managed Bots). After setup, AICloud connects directly from your computer or paired `orca serve` host to Telegram's official Bot API over outbound HTTPS long polling — chat messages never pass through AICloud Cloud.
+Connect any imeteo bot to its own Telegram bot using one-tap setup (Telegram Managed Bots). After setup, imeteo connects directly from your computer or paired `orca serve` host to Telegram's official Bot API over outbound HTTPS long polling — chat messages never pass through imeteo Cloud.
 
 ## One-Tap Setup
 
-1. Open your bot in AICloud and go to **Connectors → Add → Telegram**.
+1. Open your bot in imeteo and go to **Connectors → Add → Telegram**.
 2. Scan the QR code with your phone or click **Open in Telegram**.
 3. Telegram opens a pre-filled **Create New Bot** sheet with your bot's name and suggested `@username`. Tap **Create Bot**.
-4. AICloud receives the bot token once from the pairing handoff (deleted from the cloud on first read), encrypts it locally in `~/.orca/telegram/bots.enc` (with polling offsets and thread state stored in `~/.orca/telegram/state.json`), and starts listening immediately.
+4. imeteo receives the bot token once from the pairing handoff (deleted from the cloud on first read), encrypts it locally in `~/.orca/telegram/bots.enc` (with polling offsets and thread state stored in `~/.orca/telegram/state.json`), and starts listening immediately.
 5. Verify the **Signed in as** line matches your Telegram account (click **Not you?** to disconnect and restart with another account).
 
 ## Using Your Bot in Telegram
 
 - **Direct messages**: Message `@<bot_username>` directly to start or continue a conversation.
-- **Private chat topics**: If you connected your bot before AICloud v1.4.313, your messages stay in one chat unless the bot owner turned topics on. Reconnecting the same Telegram bot leaves its topic setting unchanged. If you create a new bot, or remove the bot from AICloud and connect it again, AICloud asks Telegram to enable topics. The bot owner can turn topics on or off in `@BotFather`.
+- **Private chat topics**: If you connected your bot before imeteo v1.4.313, your messages stay in one chat unless the bot owner turned topics on. Reconnecting the same Telegram bot leaves its topic setting unchanged. If you create a new bot, or remove the bot from imeteo and connect it again, imeteo asks Telegram to enable topics. The bot owner can turn topics on or off in `@BotFather`.
 - **Groups**: Add `@<bot_username>` to a group and mention it (`@<bot_username> ...`). Reply to any message in that reply chain to continue without mentioning it again.
 - **Albums**: Several pictures or files sent at once are one request. The bot waits about a second for the last one, then attaches the first 4 files and lists the others for the bot to download when needed.
 - **Forum supergroups**: Mention `@<bot_username>` inside a topic to bind that topic to a conversation; subsequent messages from authorized people in that topic continue automatically.
@@ -22,7 +22,7 @@ Connect any AICloud bot to its own Telegram bot using one-tap setup (Telegram Ma
 
 Telegram enables **Group Privacy** on every new bot by default, which hides plain `@<bot_username>` group mentions unless the bot is a group admin.
 
-- **Automatic on connect and startup**: AICloud automatically disables Group Privacy (`setMySettings` with `can_read_all_group_messages: true`) when connecting a bot and on host startup for already-connected bots, so plain `@<bot_username>` mentions work in new groups without extra setup.
+- **Automatic on connect and startup**: imeteo automatically disables Group Privacy (`setMySettings` with `can_read_all_group_messages: true`) when connecting a bot and on host startup for already-connected bots, so plain `@<bot_username>` mentions work in new groups without extra setup.
 - **Existing groups**: Telegram requires removing and re-adding the bot to any group it was already in before Group Privacy was disabled.
 - **Fallback**: If the connector card still shows Group Privacy as on (for example, if Telegram refused the setting update), disable it in `@BotFather` (`/setprivacy` → choose your bot → **Disable**) or make the bot a group admin, remove and re-add the bot to existing groups, and click **Check** on the connector card.
 

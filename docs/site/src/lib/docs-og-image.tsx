@@ -18,7 +18,7 @@ function getSectionLabel(url: string): string {
 }
 
 function getFooterTag(title: string, section: string): string {
-  return `${title} - ${section} - AICloud`
+  return `${title} - ${section} - imeteo`
 }
 
 function getTitleFontSize(title: string): number {

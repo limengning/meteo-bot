@@ -174,7 +174,7 @@ async function bootstrap(raw: unknown, port: BackendNativePort): Promise<void> {
       if (!usage) {
         throw new Error(
           isRuntime
-            ? 'AICloud backend is still starting. Try again shortly.'
+            ? 'imeteo backend is still starting. Try again shortly.'
             : 'Usage is still starting. Try again shortly.'
         )
       }

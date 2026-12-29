@@ -44,7 +44,7 @@ export async function requestServerOwnPairing(args: {
         kind: 'refused',
         message: t(
           'hostScreen.serverOwnPairing.updateDesktop',
-          'Update AICloud on {{desktop}} to keep {{server}} reachable.',
+          'Update imeteo on {{desktop}} to keep {{server}} reachable.',
           { desktop: args.desktopName, server: args.serverName }
         )
       }

@@ -283,7 +283,7 @@ const HANDLERS: Record<PluginHostMethodName, BoundPluginHostMethod> = {
 
 function requireDesktop(services: PluginHostServices): PluginDesktopFrameServices {
   if (!services.desktop) {
-    throw new Error('this method is only available in the AICloud desktop app')
+    throw new Error('this method is only available in the imeteo desktop app')
   }
   return services.desktop
 }

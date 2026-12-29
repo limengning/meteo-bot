@@ -454,8 +454,8 @@ export function repairTranslatedValue({ key, enValue, localeValue, locale }) {
       .replaceAll('シャチ', 'Orca')
   }
 
-  if (/^AICloud\b/.test(enValue)) {
-    const brand = locale === 'zh' ? '气象智云' : locale === 'zh-Hant' ? '氣象智雲' : 'AICloud'
+  if (/^imeteo\b/.test(enValue)) {
+    const brand = 'imeteo'
     result = result
       .replaceAll('虎鲸', brand)
       .replaceAll('逆戟鲸', brand)
@@ -527,22 +527,22 @@ export function repairCatalog(enCatalog, localeCatalog, locale) {
 
   if (localeCatalog.menu) {
     if (locale === 'zh') {
-      if (localeCatalog.menu.exploreOrca !== '探索气象智云') {
-        localeCatalog.menu.exploreOrca = '探索气象智云'
+      if (localeCatalog.menu.exploreOrca !== '探索 imeteo') {
+        localeCatalog.menu.exploreOrca = '探索 imeteo'
         repaired += 1
       }
-      if (localeCatalog.menu.gettingStarted !== '气象智云入门') {
-        localeCatalog.menu.gettingStarted = '气象智云入门'
+      if (localeCatalog.menu.gettingStarted !== 'imeteo 入门') {
+        localeCatalog.menu.gettingStarted = 'imeteo 入门'
         repaired += 1
       }
     }
     if (locale === 'ko') {
-      if (localeCatalog.menu.exploreOrca !== 'AICloud 둘러보기') {
-        localeCatalog.menu.exploreOrca = 'AICloud 둘러보기'
+      if (localeCatalog.menu.exploreOrca !== 'imeteo 둘러보기') {
+        localeCatalog.menu.exploreOrca = 'imeteo 둘러보기'
         repaired += 1
       }
-      if (localeCatalog.menu.gettingStarted !== 'AICloud 시작하기') {
-        localeCatalog.menu.gettingStarted = 'AICloud 시작하기'
+      if (localeCatalog.menu.gettingStarted !== 'imeteo 시작하기') {
+        localeCatalog.menu.gettingStarted = 'imeteo 시작하기'
         repaired += 1
       }
     }

@@ -211,7 +211,7 @@ export const rtlBidi = defineFixture({
           blocks: [
             {
               type: 'text',
-              text: 'افتح ملف `index.html` ثم أعد تشغيل AICloud.'
+              text: 'افتح ملف `index.html` ثم أعد تشغيل imeteo.'
             }
           ]
         }}
@@ -229,7 +229,7 @@ export const rtlBidi = defineFixture({
               type: 'text',
               text: [
                 '### ملخص التغييرات',
-                'افتح ملف `index.html` ثم أعد تشغيل AICloud.',
+                'افتح ملف `index.html` ثم أعد تشغيل imeteo.',
                 'React هو إطار عمل لبناء واجهات المستخدم.',
                 '- تحقق من الإعدادات في `src/app.ts`.\n- أعد تشغيل التطبيق.\n- Run `pnpm test` to verify.',
                 '> ملاحظة مهمة: يجب حفظ الملف قبل إعادة التشغيل.',

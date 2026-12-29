@@ -225,7 +225,7 @@ function AccountList({
         <p className="text-xs text-muted-foreground">
           {t(
             'bots.google.updateToAdd',
-            'Update AICloud on {{host}} to add another Google account.',
+            'Update imeteo on {{host}} to add another Google account.',
             {
               host
             }

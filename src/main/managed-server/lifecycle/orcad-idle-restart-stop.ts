@@ -73,7 +73,7 @@ async function recountThenStop(
       state: 'kept',
       reason: translate(
         'settings.recoverServer.errors.noActivatedServer',
-        'This host has no activated AICloud server.'
+        'This host has no activated imeteo server.'
       )
     }
   }
@@ -105,7 +105,7 @@ async function recountThenStop(
           : target.fencedManagedStop && census.chatSessions !== 0
             ? translate(
                 'settings.recoverServer.errors.unverifiedRunningChats',
-                'AICloud could not verify that the server has no running chats. Retry when the host answers.'
+                'imeteo could not verify that the server has no running chats. Retry when the host answers.'
               )
             : null)
       return otherWork === null ? null : { state: 'kept', reason: otherWork }
@@ -155,7 +155,7 @@ async function stopRetiringIdleDaemon(
         version: request.version,
         reason: translate(
           'settings.recoverServer.errors.daemonKeptRunning',
-          'This host’s AICloud server restarted, but its terminal daemon kept running because a terminal was open at the stop, so terminals may still lack local network access.'
+          'This host’s imeteo server restarted, but its terminal daemon kept running because a terminal was open at the stop, so terminals may still lack local network access.'
         )
       }
     }

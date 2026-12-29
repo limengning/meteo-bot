@@ -75,7 +75,7 @@ export function AppearanceInterfaceAdvancedSettings({
             // Explain the non-obvious platform restriction and keep-running consequence.
             description={t(
               'auto.components.settings.AppearancePane.b707773a0d',
-              'Close the window to keep AICloud running in the tray. On Linux without a detected tray, AICloud minimizes.'
+              'Close the window to keep imeteo running in the tray. On Linux without a detected tray, imeteo minimizes.'
             )}
             checked={settings.minimizeToTrayOnClose === true}
             onChange={() =>
@@ -96,7 +96,7 @@ export function AppearanceInterfaceAdvancedSettings({
             // Hiding the status item preserves Dock activation and close-keeps-running behavior.
             description={t(
               'settings.appearance.menuBarIcon.description',
-              'Access AICloud and check activity from the macOS menu bar.'
+              'Access imeteo and check activity from the macOS menu bar.'
             )}
             checked={settings.showMenuBarIcon !== false}
             onChange={() => updateSettings({ showMenuBarIcon: settings.showMenuBarIcon === false })}

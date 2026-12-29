@@ -183,7 +183,7 @@ export async function resolveReadyWslCliState(args: {
     return {
       status: unsupportedWslCliStatus(
         hostStatus.unsupportedReason ?? 'launcher_missing',
-        hostStatus.detail ?? 'The Windows AICloud CLI launcher is missing.'
+        hostStatus.detail ?? 'The Windows imeteo CLI launcher is missing.'
       )
     }
   }
@@ -212,7 +212,7 @@ export async function resolveReadyWslCliState(args: {
     return {
       status: unsupportedWslCliStatus(
         'launcher_missing',
-        'WSL Windows interop is unavailable; AICloud cannot launch the Windows CLI from WSL.'
+        'WSL Windows interop is unavailable; imeteo cannot launch the Windows CLI from WSL.'
       )
     }
   }

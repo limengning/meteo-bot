@@ -109,7 +109,7 @@ export async function setBrowserIdentityMode(
           code: 'browser_identity_reset_required',
           message:
             current.state === 'future'
-              ? 'Browser identity data was written by a newer AICloud; update AICloud, or reset it explicitly to overwrite it.'
+              ? 'Browser identity data was written by a newer imeteo; update imeteo, or reset it explicitly to overwrite it.'
               : `Browser identity data is ${current.state}; reset it explicitly to overwrite it.`
         },
         identity: current

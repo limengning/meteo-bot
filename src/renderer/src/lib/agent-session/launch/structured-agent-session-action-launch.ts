@@ -140,7 +140,7 @@ export async function openTerminalForDeclinedChat(
       ? declined()
       : translate(
           'components.native-chat.structuredSessionTerminalNotVisible',
-          "AICloud opened {{value0}} in a terminal, but couldn't show it here when the launch finished. Your chat draft was kept.",
+          "imeteo opened {{value0}} in a terminal, but couldn't show it here when the launch finished. Your chat draft was kept.",
           { value0: structuredAgentLabel(args.plan.agent) }
         )
   )

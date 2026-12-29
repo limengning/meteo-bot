@@ -235,7 +235,7 @@ export async function selectAgentAccount(ctx: HandlerContext): Promise<void> {
   if (agent === 'claude' && query === 'system' && getWslAccountTarget(ctx.cwd)) {
     throw new RuntimeClientError(
       'invalid_argument',
-      'Select the Claude system default for a WSL distro in AICloud Settings > AI Provider Accounts.'
+      'Select the Claude system default for a WSL distro in imeteo Settings > AI Provider Accounts.'
     )
   }
   const provider = providerAccounts(ctx, agent)

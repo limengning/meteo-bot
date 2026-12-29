@@ -184,7 +184,7 @@ function taskOutput(stdout: string): string {
 async function runOnPinnedNode(args: WslGuestHelperArgs): Promise<string> {
   const helper = await findBundledHelper(args.helperFilename)
   if (!helper) {
-    throw new Error(`The bundled WSL ${args.helperLabel} helper is missing. Reinstall AICloud.`)
+    throw new Error(`The bundled WSL ${args.helperLabel} helper is missing. Reinstall imeteo.`)
   }
   const requireRunning = args.requireRunning ?? (async () => {})
   const run = async (spec: WslSpec, timeoutMs?: number) => {

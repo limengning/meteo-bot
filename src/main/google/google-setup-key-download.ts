@@ -34,11 +34,11 @@ export type GoogleSetupKeyDownloadDeps = {
 }
 
 /** Where the person is told a claimed key download went, on every kind of page. */
-const GOOGLE_SETUP_DOWNLOAD_LABEL = 'Google setup in AICloud'
+const GOOGLE_SETUP_DOWNLOAD_LABEL = 'Google setup in imeteo'
 
 /** The bot's line when a download from its setup page isn't a key Orca can use. */
 export function googleSetupKeyRefusedLine(reason: string): string {
-  return `The key download didn't reach AICloud: ${reason}`
+  return `The key download didn't reach imeteo: ${reason}`
 }
 
 export type GoogleSetupWithheldPageOptions = {

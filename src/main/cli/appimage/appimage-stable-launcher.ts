@@ -239,7 +239,7 @@ while (( SECONDS <= deadline )); do
   fi
   sleep 0.1
 done
-printf 'AICloud CLI is not ready; reopen AICloud or register the CLI again.\\n' >&2
+printf 'imeteo CLI is not ready; reopen imeteo or register the CLI again.\\n' >&2
 exit 1
 `
 }

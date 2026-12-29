@@ -18,7 +18,7 @@ export const GOOGLE_SETUP_SAVED_KEY_METHODS = [
     params: GoogleSetupImportHostKey,
     handler: async ({ botId, file, runId }, context) => {
       if (isAgentRpcCaller(context.caller)) {
-        throw new InvalidArgumentError('Only your owner imports the key, in AICloud.')
+        throw new InvalidArgumentError('Only your owner imports the key, in imeteo.')
       }
       whose({ botId }, context)
       const expected = await requireGoogleSetupRun(context, botId, runId)

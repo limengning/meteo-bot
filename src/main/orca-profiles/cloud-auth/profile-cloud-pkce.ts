@@ -90,7 +90,7 @@ export function beginOrcaCloudPkceFlow(
       const translate = getRuntimeDesktopSurface().translateNotification ?? englishTranslate
       const invalid = {
         kind: 'stray',
-        message: translate('auth.callback.invalidOrcaResponse', 'Invalid AICloud sign-in response.')
+        message: translate('auth.callback.invalidOrcaResponse', 'Invalid imeteo sign-in response.')
       } as const
       // Stray loopback probes must not cancel the user’s login.
       if (url.searchParams.get('state') !== state) {
@@ -101,10 +101,10 @@ export function beginOrcaCloudPkceFlow(
         return {
           kind: 'reject',
           message: cancelled
-            ? translate('auth.callback.orcaCancelledMessage', 'AICloud sign-in was cancelled.')
+            ? translate('auth.callback.orcaCancelledMessage', 'imeteo sign-in was cancelled.')
             : translate(
                 'auth.callback.orcaFailedTryAgain',
-                'AICloud sign-in failed. Return to AICloud and try again.'
+                'imeteo sign-in failed. Return to imeteo and try again.'
               ),
           error: new Error(cancelled ? 'orca_cloud_auth_denied' : 'orca_cloud_auth_callback_failed')
         }

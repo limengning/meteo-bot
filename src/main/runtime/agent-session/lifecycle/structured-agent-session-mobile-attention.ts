@@ -244,7 +244,7 @@ export function createStructuredAttentionMobileDelivery(
       const { title, body } = questionId
         ? {
             title: translateMainAppName(),
-            body: 'An agent needs your attention. Open AICloud to view.'
+            body: 'An agent needs your attention. Open imeteo to view.'
           }
         : buildNotificationOptions(
             notificationNeedsSlackReplyCheck(request) && deps.repliesInSlack?.(sessionId)

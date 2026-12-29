@@ -137,7 +137,7 @@ export function validateMarketplaceProvenance(
     }
     if (!official) {
       throw new Error(
-        `${entry.id} uses a name reserved for official AICloud plugins; only AICloud's official catalog may list it`
+        `${entry.id} uses a name reserved for official imeteo plugins; only imeteo's official catalog may list it`
       )
     }
     if (!isOfficialOrganizationGitSource(entry.source.url)) {

@@ -48,7 +48,7 @@ const POPULAR_SEARCHES: {
   url: string
 }[] = [
   {
-    breadcrumb: ['Documentation', 'The AICloud Model', 'Worktrees'],
+    breadcrumb: ['Documentation', 'The imeteo Model', 'Worktrees'],
     title: 'Worktrees',
     description:
       "Every feature or bug gets its own on-disk copy of the repo via git worktree — parallel agents never step on each other's files.",
@@ -65,7 +65,7 @@ const POPULAR_SEARCHES: {
     breadcrumb: ['Browser & Design Mode', 'Design Mode'],
     title: 'Design Mode',
     description:
-      'Click any UI element in the AICloud browser — its HTML, computed styles, and screenshot drop straight into the agent chat.',
+      'Click any UI element in the imeteo browser — its HTML, computed styles, and screenshot drop straight into the agent chat.',
     url: '/docs/browser/design-mode'
   },
   {
@@ -86,14 +86,14 @@ const POPULAR_SEARCHES: {
     breadcrumb: ['Working with Agents', 'Agent hooks & memory'],
     title: 'Agent hooks & memory',
     description:
-      "AICloud reads each repo's .claude/ and .codex/ config, runs your hooks on worktree create, and surfaces CLAUDE.md / AGENTS.md inline.",
+      "imeteo reads each repo's .claude/ and .codex/ config, runs your hooks on worktree create, and surfaces CLAUDE.md / AGENTS.md inline.",
     url: '/docs/agents/hooks-memory'
   },
   {
     breadcrumb: ['Recipes', 'Work on a remote machine over SSH'],
     title: 'Work on a remote machine over SSH',
     description:
-      'Point AICloud at any SSH target — a dev box, a GPU host, a cloud sandbox — and open remote repos or just folders. Same editor, same diff view, different compute.',
+      'Point imeteo at any SSH target — a dev box, a GPU host, a cloud sandbox — and open remote repos or just folders. Same editor, same diff view, different compute.',
     url: '/docs/recipes/remote-worktrees'
   }
 ]

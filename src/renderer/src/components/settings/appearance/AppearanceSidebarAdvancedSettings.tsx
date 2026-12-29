@@ -98,22 +98,19 @@ export function AppearanceSidebarAdvancedSettings({
       </SearchableSetting>
 
       <SearchableSetting
-        title={t(
-          'auto.components.settings.AppearancePane.d2b4ddbea0',
-          'Show AICloud Mobile button'
-        )}
+        title={t('auto.components.settings.AppearancePane.d2b4ddbea0', 'Show imeteo Mobile button')}
         description={sidebarEntries[2]?.description}
         keywords={sidebarEntries[2]?.keywords}
       >
         <SettingsSwitchRow
           label={t(
             'auto.components.settings.AppearancePane.d2b4ddbea0',
-            'Show AICloud Mobile button'
+            'Show imeteo Mobile button'
           )}
           // Explain the remaining Toolbox route so hiding the shortcut cannot imply feature removal.
           description={t(
             'auto.components.settings.AppearancePane.61d842eca0',
-            'AICloud Mobile stays in Toolbox when hidden from the sidebar.'
+            'imeteo Mobile stays in Toolbox when hidden from the sidebar.'
           )}
           checked={settings.showMobileButton === true}
           onChange={() => updateSettings({ showMobileButton: settings.showMobileButton !== true })}

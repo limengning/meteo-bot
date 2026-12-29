@@ -42,7 +42,7 @@ export const translateMain = orcaI18n.translate
 export const setMainPluginLanguagePacks = orcaI18n.setPluginLanguagePacks
 
 export function translateMainAppName(): string {
-  return translateMain('auto.App.5096cbbc86', 'AICloud')
+  return translateMain('auto.App.5096cbbc86', 'imeteo')
 }
 
 export function getMainSystemLocale(): string {

@@ -23,7 +23,7 @@ const BOTS = [
     name: 'Perf bot',
     id: 'perf',
     icon: avatar('🐙'),
-    detail: 'Owns AICloud performance audits and fixes'
+    detail: 'Owns imeteo performance audits and fixes'
   },
   {
     name: 'Release bot',

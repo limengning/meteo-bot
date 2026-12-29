@@ -84,7 +84,7 @@ export async function withCliAgentLaunchRecovery<T>(
         ? error.message.trim()
         : ''
     const message =
-      'AICloud could not confirm the launch outcome; the agent may already be running and the prompt may already be submitted.'
+      'imeteo could not confirm the launch outcome; the agent may already be running and the prompt may already be submitted.'
     throw new RuntimeClientError(
       'agent_session_operation_unknown',
       refusal ? `${message} ${refusal}` : message,
@@ -97,7 +97,7 @@ export async function withCliAgentLaunchRecovery<T>(
         nextSteps,
         cause:
           error instanceof Error
-            ? error.message.replace(/\bRestart (?:Orca|AICloud) and try again\./g, '')
+            ? error.message.replace(/\bRestart (?:Orca|imeteo) and try again\./g, '')
             : String(error)
       }
     )

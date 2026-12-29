@@ -91,7 +91,7 @@ export function SkillInstallDialog({
       setError(
         translate(
           'auto.components.skills.install.enterShareLink',
-          'Enter an AICloud skill share link.'
+          'Enter an imeteo skill share link.'
         )
       )
       return
@@ -212,7 +212,7 @@ export function SkillInstallDialog({
           operation.status === 'reconnect-required'
             ? t(
                 'auto.components.skills.install.reconnectBeforeInstalling',
-                'Reconnect your AICloud account before installing.'
+                'Reconnect your imeteo account before installing.'
               )
             : operation.message
         )
@@ -227,7 +227,7 @@ export function SkillInstallDialog({
       setError(
         t(
           'auto.components.skills.install.requestedVersionVerificationFailed',
-          'Installation failed before AICloud could verify the requested version.'
+          'Installation failed before imeteo could verify the requested version.'
         )
       )
     } finally {

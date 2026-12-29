@@ -58,7 +58,7 @@ async function getEnforceableExpectUrl(
   if (!capabilities?.includes(requiredCapability)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This AICloud runtime cannot check --expect-url yet. Update AICloud on it or drop the flag.'
+      'This imeteo runtime cannot check --expect-url yet. Update imeteo on it or drop the flag.'
     )
   }
   return expectUrl

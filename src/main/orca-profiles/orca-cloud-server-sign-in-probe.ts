@@ -28,7 +28,7 @@ export async function probeOrcaServerSignIn(
     if (failure.errorCode) {
       throw new HostCopyError(failure.errorCode, failure.errorParams)
     }
-    throw new Error("Couldn't reach AICloud. Check this server's network and try again.")
+    throw new Error("Couldn't reach imeteo. Check this server's network and try again.")
   }
   await response.body?.cancel().catch(() => {})
   if (response.status === 200) {
@@ -37,5 +37,5 @@ export async function probeOrcaServerSignIn(
   if (response.status === 404) {
     return false
   }
-  throw new Error(`AICloud answered ${response.status}. Try again in a moment.`)
+  throw new Error(`imeteo answered ${response.status}. Try again in a moment.`)
 }

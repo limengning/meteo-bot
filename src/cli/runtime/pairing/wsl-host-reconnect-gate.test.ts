@@ -77,7 +77,7 @@ vi.mock('../profile/metadata', async (load) => ({
   ...(await load<typeof ProfileMetadata>()),
   readMetadata: () => {
     if (!world.desktop) {
-      throw new Error('AICloud is not running')
+      throw new Error('imeteo is not running')
     }
     return { runtimeId: 'desktop' }
   }
@@ -102,7 +102,7 @@ vi.mock('../connection/transport', () => ({
 
 const CONNECT_FAILED = {
   code: 'remote_runtime_unavailable',
-  message: 'Could not connect to the remote AICloud runtime.'
+  message: 'Could not connect to the remote imeteo runtime.'
 }
 let userDataPath: string
 let port: number

@@ -42,7 +42,7 @@ const STATES = {
     reported: 'read-only',
     name: 'Claude Code settings',
     icon: 'settings-2',
-    hint: "AICloud can't show this mode."
+    hint: "imeteo can't show this mode."
   },
   // A saved value this build doesn't recognize.
   unknown: { current: 'legacy-mode', name: 'Permissions', icon: 'settings-2' }

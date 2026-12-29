@@ -164,7 +164,7 @@ export function GeneralUpdateSettingsSection({
         )}
         description={t(
           'auto.components.settings.GeneralUpdateSettingsSection.ceb579abaf',
-          'Check for app updates and install a newer AICloud version.'
+          'Check for app updates and install a newer imeteo version.'
         )}
         keywords={getCheckForUpdatesSearchEntry().keywords}
         forceVisible={showAllRows}

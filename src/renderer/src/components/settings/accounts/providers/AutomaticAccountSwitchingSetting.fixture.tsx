@@ -138,7 +138,7 @@ function AccountsSwitchFixture({ initialEnabled }: { initialEnabled: boolean }):
         <SettingsSection
           id="accounts"
           title="AI provider accounts"
-          description="Optional. AICloud works with your existing provider logins; add accounts only if you want AICloud to help switch between them."
+          description="Optional. imeteo works with your existing provider logins; add accounts only if you want imeteo to help switch between them."
           forceVisible
         >
           <SettingsSectionStack

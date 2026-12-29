@@ -76,7 +76,7 @@ function clientMetadata(redirectUri: string, metadata: AuthorizationServerMetada
       ? 'client_secret_post'
       : undefined
   return {
-    client_name: 'AICloud',
+    client_name: 'imeteo',
     redirect_uris: [redirectUri],
     response_types: ['code'],
     ...(method ? { token_endpoint_auth_method: method } : {})

@@ -2049,8 +2049,8 @@ export class WebShellSession {
   private showUpdateNeededAlert(): void {
     const host = this.runtime.host;
     const name = host === null ? '' : host.name.trim();
-    const body = name.length > 0 ? 'Update AICloud on ' + name + ' to open this link.' :
-      'Update AICloud on your computer to open this link.';
+    const body = name.length > 0 ? 'Update imeteo on ' + name + ' to open this link.' :
+      'Update imeteo on your computer to open this link.';
     this.controller.showAlert('Couldn’t open this link', body);
   }
 

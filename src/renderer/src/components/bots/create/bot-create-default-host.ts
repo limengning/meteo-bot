@@ -100,7 +100,7 @@ export function botCreateDefaultUnavailableHint(
     )
   }
   return host.blocked === 'no-bots'
-    ? t('bots.new.defaultHostNoBots', 'AICloud on your default host {{host}} can’t run bots yet.', {
+    ? t('bots.new.defaultHostNoBots', 'imeteo on your default host {{host}} can’t run bots yet.', {
         host: host.label
       })
     : t(

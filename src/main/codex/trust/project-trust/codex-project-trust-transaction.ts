@@ -102,7 +102,7 @@ function publishEdit(
       return null
     }
   }
-  throw new Error(`${edit.configPath} kept changing while AICloud updated its project trust`)
+  throw new Error(`${edit.configPath} kept changing while imeteo updated its project trust`)
 }
 
 /** Restores the original bytes, or takes out only Orca's table once another writer edited the file. */
@@ -274,5 +274,5 @@ export function removeOrcaCreatedProjectTrust(
       return
     }
   }
-  throw new Error(`${configPath} kept changing while AICloud removed its project trust`)
+  throw new Error(`${configPath} kept changing while imeteo removed its project trust`)
 }

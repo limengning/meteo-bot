@@ -41,7 +41,7 @@ function getExistingFileStatus(
     return hooksJsonErrorStatus(
       'kiro',
       configPath,
-      'Could not parse the AICloud Kiro hooks file',
+      'Could not parse the imeteo Kiro hooks file',
       unparsable
     )
   }
@@ -50,7 +50,7 @@ function getExistingFileStatus(
     return standaloneStatus(
       configPath,
       'error',
-      `Left the Kiro hooks file at AICloud's path untouched: ${conflict}`,
+      `Left the Kiro hooks file at imeteo's path untouched: ${conflict}`,
       readManagedKiroStandaloneTriggers(file).size > 0
     )
   }
@@ -68,7 +68,7 @@ function buildStandaloneHooksStatus(
   if (raw === null) {
     return config
       ? standaloneStatus(configPath, 'not_installed', null)
-      : standaloneStatus(configPath, 'error', 'Could not read the AICloud Kiro hooks file')
+      : standaloneStatus(configPath, 'error', 'Could not read the imeteo Kiro hooks file')
   }
   return getExistingFileStatus(configPath, config, unparsable)
 }

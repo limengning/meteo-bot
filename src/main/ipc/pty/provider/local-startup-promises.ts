@@ -17,7 +17,7 @@ import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execu
 
 export class LocalPtyHostShuttingDownError extends Error {
   constructor() {
-    super('Terminal startup canceled: AICloud is shutting down')
+    super('Terminal startup canceled: imeteo is shutting down')
     this.name = 'LocalPtyHostShuttingDownError'
   }
 }

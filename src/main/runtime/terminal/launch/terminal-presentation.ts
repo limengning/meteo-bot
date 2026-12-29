@@ -7,11 +7,11 @@ export function createTerminalRevealWarning(handle: string, error?: unknown): st
       : ''
   const status =
     error === undefined
-      ? 'no AICloud window was available to focus it.'
-      : `AICloud could not make it discoverable.${reason}`
+      ? 'no imeteo window was available to focus it.'
+      : `imeteo could not make it discoverable.${reason}`
   return [
     `Terminal ${handle} is running, but ${status}`,
-    `Run \`orca terminal switch --terminal ${handle}\` to ask AICloud to show it.`
+    `Run \`orca terminal switch --terminal ${handle}\` to ask imeteo to show it.`
   ].join(' ')
 }
 

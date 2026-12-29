@@ -224,7 +224,7 @@ export async function removeOrcaCreatedProjectTrustEntries(
     }))
     configFiles = listed.configFiles ?? []
   } catch (error) {
-    console.warn('[codex-config] Failed to read AICloud-created project trust ownership:', error)
+    console.warn('[codex-config] Failed to read imeteo-created project trust ownership:', error)
     return
   }
   // Why: one lock at a time; nesting in ledger order could deadlock against installer order.
@@ -238,7 +238,7 @@ export async function removeOrcaCreatedProjectTrustEntries(
         ledgerPath
       }))
     } catch (error) {
-      console.warn('[codex-config] Failed to remove an AICloud-created project trust entry:', error)
+      console.warn('[codex-config] Failed to remove an imeteo-created project trust entry:', error)
     }
   }
 }
@@ -281,7 +281,7 @@ export function removeOrcaCreatedAntigravityTrustOffMain(
           ledgerPath
         )
       } catch (error) {
-        console.warn('[antigravity-trust] Failed to remove an AICloud-created trust entry:', error)
+        console.warn('[antigravity-trust] Failed to remove an imeteo-created trust entry:', error)
       }
     }
   }

@@ -25,7 +25,7 @@ export function WslDistroStoppedCard({
         startFailed
           ? t(
               'components.native-chat.hostOutage.startFailedNext',
-              'Check it in Settings → Remote AICloud Servers.'
+              'Check it in Settings → Remote imeteo Servers.'
             )
           : undefined
       }
@@ -37,7 +37,7 @@ export function WslDistroStoppedCard({
           : unverifiable
             ? t(
                 'components.native-chat.hostOutage.unverifiable',
-                "AICloud couldn't check whether {{distro}} is running",
+                "imeteo couldn't check whether {{distro}} is running",
                 { distro }
               )
             : t('components.native-chat.hostOutage.stopped', '{{distro}} is stopped', {

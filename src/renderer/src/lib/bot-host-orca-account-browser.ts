@@ -95,7 +95,7 @@ export function botHostUpdateRequiredError(hostId: ExecutionHostId): string {
   const host = selectExecutionHostDisplayLabel(useAppStore.getState(), hostId)
   return translate(
     'bots.host.signIn.updateFirst',
-    'Update AICloud on {{host}}, then sign it in from here.',
+    'Update imeteo on {{host}}, then sign it in from here.',
     { host }
   )
 }

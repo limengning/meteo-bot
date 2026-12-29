@@ -250,8 +250,8 @@ export function HostUpdatesSection(props: {
     // phone, or one whose updater hasn't found the version yet, updates from its own window.
     (props.openUpdate && (!automatic || !orcaDue)
       ? support && support.installMode !== 'interactive'
-        ? t('host.edit.updateStepsServer', 'Update AICloud on the server, then restart it.')
-        : t('host.edit.updateStepsDesktop', 'On the computer, open AICloud and check for updates.')
+        ? t('host.edit.updateStepsServer', 'Update imeteo on the server, then restart it.')
+        : t('host.edit.updateStepsDesktop', 'On the computer, open imeteo and check for updates.')
       : null)
   if (listed.length === 0 && !orcaDue && !servers.anyDue) {
     const snapshotStatus = orca.snapshot?.status
@@ -266,7 +266,7 @@ export function HostUpdatesSection(props: {
         >
           <ListRow
             key="version"
-            title={t('host.edit.orcaVersion', 'AICloud version')}
+            title={t('host.edit.orcaVersion', 'imeteo version')}
             value={installed ?? undefined}
           />
         </SettingsSection>
@@ -317,7 +317,7 @@ export function HostUpdatesSection(props: {
         {installed ? (
           <ListRow
             key="orca"
-            title={t('host.updates.orca', 'AICloud')}
+            title={t('host.updates.orca', 'imeteo')}
             leading={<OrcaLogo size={13} />}
             subtitle={
               orcaDue

@@ -16,14 +16,14 @@ class WorktreeRemovalLifetime {
 
   prepare(load: () => Promise<void>, stop: () => void, drain: () => Promise<void>): Promise<void> {
     if (this.closing) {
-      throw new Error('AICloud is stopping. Reconnect or restart AICloud, then retry deletion.')
+      throw new Error('imeteo is stopping. Reconnect or restart imeteo, then retry deletion.')
     }
     this.stop = stop
     this.drain = drain
     this.ready = load().then(() => {
       if (this.closing) {
         throw new Error(
-          'AICloud stopped while preparing workspace deletion. Restart AICloud and retry.'
+          'imeteo stopped while preparing workspace deletion. Restart imeteo and retry.'
         )
       }
     })
@@ -32,7 +32,7 @@ class WorktreeRemovalLifetime {
 
   acquirePreparation(): () => void {
     if (this.closing) {
-      throw new Error('AICloud is stopping. Reconnect or restart AICloud, then retry deletion.')
+      throw new Error('imeteo is stopping. Reconnect or restart imeteo, then retry deletion.')
     }
     let release!: () => void
     const preparation = new Promise<void>((resolve) => {

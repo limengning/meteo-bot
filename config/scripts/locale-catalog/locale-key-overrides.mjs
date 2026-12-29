@@ -14,9 +14,9 @@ const BASE_LOCALE_KEY_OVERRIDES = {
   'auto.components.right.sidebar.FileExplorerRow.0fec99bfd7': { zh: '创建副本', fr: 'Dupliquer' },
   'menu.reportCrash': { ko: '크래시 신고...', zh: '报告崩溃...', ja: 'クラッシュを報告...' },
   'menu.showMobileButton': {
-    ko: 'AICloud 모바일 버튼 표시',
-    zh: '显示气象智云移动端 按钮',
-    ja: 'AICloud Mobile ボタンを表示'
+    ko: 'imeteo 모바일 버튼 표시',
+    zh: '显示 imeteo 移动端 按钮',
+    ja: 'imeteo Mobile ボタンを表示'
   },
   'menu.toggleLeftSidebar': {
     ko: '왼쪽 사이드바 표시/숨기기',
@@ -33,7 +33,7 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '打开工作树面板',
     ja: 'ワークツリーパレットを開く'
   },
-  'menu.exploreOrca': { ko: 'AICloud 둘러보기', zh: '探索气象智云', ja: 'AICloud を探索' },
+  'menu.exploreOrca': { ko: 'imeteo 둘러보기', zh: '探索 imeteo', ja: 'imeteo を探索' },
   'worktreeJumpPalette.matchLabel.issue': { ko: '이슈', zh: '议题', ja: 'Issue' },
   'worktreeJumpPalette.matchLabel.comment': { ko: '댓글', zh: '评论', ja: 'コメント' },
   'auto.hooks.useSettingsNavigationMetadata.13241992bd': {
@@ -179,9 +179,9 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ja: 'Discord'
   },
   'auto.components.sidebar.SidebarSettingsHelpMenu.ad3d3ed7f1': {
-    ko: 'AICloud 다시 시작',
-    zh: '重启气象智云',
-    ja: 'AICloud を再起動'
+    ko: 'imeteo 다시 시작',
+    zh: '重启 imeteo',
+    ja: 'imeteo を再起動'
   },
   'auto.components.sidebar.workspace.status.5f9ca31a84': {
     ko: '대기 중',
@@ -199,9 +199,9 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ja: '終了中…'
   },
   'auto.components.status.bar.ResourceUsageStatusSegment.53dd5560ae': {
-    ko: 'AICloud 축소',
-    zh: '折叠气象智云',
-    ja: 'AICloud を折りたたむ'
+    ko: 'imeteo 축소',
+    zh: '折叠 imeteo',
+    ja: 'imeteo を折りたたむ'
   },
   'auto.components.settings.ManageSessionKillDialog.d3dba51b15': {
     ko: '종료 중…',
@@ -279,9 +279,9 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ja: 'ブロックを検索'
   },
   'auto.web.WebConnect.e3bcd082ac': {
-    ko: 'AICloud에 연결',
-    zh: '连接到气象智云',
-    ja: 'AICloud に接続'
+    ko: 'imeteo에 연결',
+    zh: '连接到 imeteo',
+    ja: 'imeteo に接続'
   },
   'auto.App.caea5b51b9': {
     ko: '지금 다시 시작',

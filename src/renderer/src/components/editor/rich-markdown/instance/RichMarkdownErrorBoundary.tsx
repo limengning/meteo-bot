@@ -74,7 +74,7 @@ export class RichMarkdownErrorBoundary extends React.Component<Props, State> {
           <div>
             {translate(
               'auto.components.editor.RichMarkdownErrorBoundary.dfdf1cacd4',
-              'The rich markdown editor hit an unexpected error and was reset to keep the rest of AICloud responsive.'
+              'The rich markdown editor hit an unexpected error and was reset to keep the rest of imeteo responsive.'
             )}
           </div>
           <div className="text-xs opacity-70">

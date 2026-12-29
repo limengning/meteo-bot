@@ -37,21 +37,21 @@ export function getTerminalOrcaFileOpenHint(showActions = true): string {
     return showActions
       ? translate(
           'auto.components.terminal.pane.linkOpenHints.orcaFileMacActions',
-          'Click for actions or ⌘+click to open in AICloud'
+          'Click for actions or ⌘+click to open in imeteo'
         )
       : translate(
           'auto.components.terminal.pane.linkOpenHints.orcaFileMac',
-          '⌘+click to open in AICloud'
+          '⌘+click to open in imeteo'
         )
   }
   return showActions
     ? translate(
         'auto.components.terminal.pane.linkOpenHints.orcaFileOtherActions',
-        'Click for actions or Ctrl+click to open in AICloud'
+        'Click for actions or Ctrl+click to open in imeteo'
       )
     : translate(
         'auto.components.terminal.pane.linkOpenHints.orcaFileOther',
-        'Ctrl+click to open in AICloud'
+        'Ctrl+click to open in imeteo'
       )
 }
 
@@ -104,21 +104,21 @@ export function getTerminalUrlOpenHint(options: TerminalUrlOpenHintOptions = {})
       return showActions
         ? translate(
             'auto.components.terminal.pane.linkOpenHints.urlInvertOrcaMacActions',
-            'Click for actions, ⌘+click to open, or ⇧⌘+click to open in AICloud'
+            'Click for actions, ⌘+click to open, or ⇧⌘+click to open in imeteo'
           )
         : translate(
             'auto.components.terminal.pane.linkOpenHints.urlInvertOrcaMac',
-            '⌘+click to open, or ⇧⌘+click to open in AICloud'
+            '⌘+click to open, or ⇧⌘+click to open in imeteo'
           )
     }
     return showActions
       ? translate(
           'auto.components.terminal.pane.linkOpenHints.urlInvertOrcaOtherActions',
-          'Click for actions, Ctrl+click to open, or Shift+Ctrl+click to open in AICloud'
+          'Click for actions, Ctrl+click to open, or Shift+Ctrl+click to open in imeteo'
         )
       : translate(
           'auto.components.terminal.pane.linkOpenHints.urlInvertOrcaOther',
-          'Ctrl+click to open, or Shift+Ctrl+click to open in AICloud'
+          'Ctrl+click to open, or Shift+Ctrl+click to open in imeteo'
         )
   }
   if (isMacPlatform()) {

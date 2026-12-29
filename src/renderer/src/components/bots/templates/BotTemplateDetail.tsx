@@ -39,11 +39,11 @@ export function BotTemplateDetail({
               <span>{botTemplateCategoryLabel(template.category, t)}</span>
               <span className="inline-flex items-center gap-1">
                 <span aria-hidden="true">·</span>
-                {t('bots.templates.publisher', 'by AICloud')}
+                {t('bots.templates.publisher', 'by imeteo')}
                 <BadgeCheck
                   className="size-3.5 shrink-0 text-callout-note"
                   role="img"
-                  aria-label={t('bots.templates.official', 'Official AICloud template')}
+                  aria-label={t('bots.templates.official', 'Official imeteo template')}
                 />
               </span>
             </p>

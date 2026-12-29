@@ -125,11 +125,11 @@ function staleTerminalsRestartLine(count: number, restartable: number, busy: num
   if (restartable === 0 && busy > 0) {
     return translate(
       'settings.mcpServers.toast.staleTerminalsAllBusy',
-      '{{count}} running sessions are still working. Restart them when idle to reconnect AICloud’s connectors.',
+      '{{count}} running sessions are still working. Restart them when idle to reconnect imeteo’s connectors.',
       {
         count: busy,
         defaultValue_one:
-          '{{count}} running session is still working. Restart it when idle to reconnect AICloud’s connectors.'
+          '{{count}} running session is still working. Restart it when idle to reconnect imeteo’s connectors.'
       }
     )
   }
@@ -161,15 +161,15 @@ function staleTerminalsRestartLine(count: number, restartable: number, busy: num
   if (restartable >= count) {
     return translate(
       'settings.mcpServers.toast.staleTerminalsRestart',
-      'Restart them to reconnect AICloud’s connectors.',
-      { count, defaultValue_one: 'Restart it to reconnect AICloud’s connectors.' }
+      'Restart them to reconnect imeteo’s connectors.',
+      { count, defaultValue_one: 'Restart it to reconnect imeteo’s connectors.' }
     )
   }
   if (restartable === 0) {
     return translate(
       'settings.mcpServers.toast.staleTerminalsRestartManual',
-      'Restart them yourself to reconnect AICloud’s connectors.',
-      { count, defaultValue_one: 'Restart it yourself to reconnect AICloud’s connectors.' }
+      'Restart them yourself to reconnect imeteo’s connectors.',
+      { count, defaultValue_one: 'Restart it yourself to reconnect imeteo’s connectors.' }
     )
   }
   return translate(

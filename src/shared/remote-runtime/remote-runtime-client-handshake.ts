@@ -38,8 +38,8 @@ export function formatRemoteRuntimeCloseMessage(code: number, reason: Buffer): s
     suffixParts.push(reasonText)
   }
   return suffixParts.length > 0
-    ? `Remote AICloud runtime closed the connection (${suffixParts.join(': ')}).`
-    : 'Remote AICloud runtime closed the connection.'
+    ? `Remote imeteo runtime closed the connection (${suffixParts.join(': ')}).`
+    : 'Remote imeteo runtime closed the connection.'
 }
 
 export function ignoreSettledRemoteRuntimeSocketError(): void {}

@@ -128,7 +128,7 @@ export function settleWslAutomountRoot(
     }
     if (!readSinceStart.has(key)) {
       throw new Error(
-        `AICloud couldn't read where WSL distro ${distro} mounts Windows drives. Try again in a moment.`
+        `imeteo couldn't read where WSL distro ${distro} mounts Windows drives. Try again in a moment.`
       )
     }
   })()

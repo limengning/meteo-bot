@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "AICloud'nın QR kodlarını taramak için kamerayı kullanmasına izin verin.",
-    "NSLocalNetworkUsageDescription": "AICloud, yerel ağınızdaki masaüstü uygulamasına bağlanır.",
-    "NSMicrophoneUsageDescription": "AICloud’nın sesli dikte için mikrofonunuzu kullanmasına izin verin; konuşma bu telefonda veya eşlenmiş bilgisayarınızda yazıya dökülür.",
-    "NSPhotoLibraryAddUsageDescription": "AICloud'nın oturumlarınızdaki görselleri Fotoğraflar'a kaydetmesine izin verin.",
-    "NSPhotoLibraryUsageDescription": "AICloud'nın arşivinizdeki fotoğrafları eşleştirdiğiniz masaüstü bilgisayardaki bir terminal oturumuna eklemesine izin verin.",
-    "CFBundleDisplayName": "AICloud"
+    "NSCameraUsageDescription": "imeteo'nın QR kodlarını taramak için kamerayı kullanmasına izin verin.",
+    "NSLocalNetworkUsageDescription": "imeteo, yerel ağınızdaki masaüstü uygulamasına bağlanır.",
+    "NSMicrophoneUsageDescription": "imeteo’nın sesli dikte için mikrofonunuzu kullanmasına izin verin; konuşma bu telefonda veya eşlenmiş bilgisayarınızda yazıya dökülür.",
+    "NSPhotoLibraryAddUsageDescription": "imeteo'nın oturumlarınızdaki görselleri Fotoğraflar'a kaydetmesine izin verin.",
+    "NSPhotoLibraryUsageDescription": "imeteo'nın arşivinizdeki fotoğrafları eşleştirdiğiniz masaüstü bilgisayardaki bir terminal oturumuna eklemesine izin verin.",
+    "CFBundleDisplayName": "imeteo"
   }
 }

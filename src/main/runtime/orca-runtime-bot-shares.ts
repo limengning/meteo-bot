@@ -52,7 +52,7 @@ export class LazyBotShareServices {
   service(): Promise<BotShareService> {
     const config = this.botShareClient
     if (!config) {
-      return Promise.reject(new Error('Sharing a bot needs the AICloud desktop app.'))
+      return Promise.reject(new Error('Sharing a bot needs the imeteo desktop app.'))
     }
     if (!this.botShareService) {
       const loading = Promise.all([

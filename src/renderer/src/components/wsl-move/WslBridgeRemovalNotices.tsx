@@ -46,7 +46,7 @@ export function WslBridgeRemovalNoticeCard({
     cohort === 'wsl1'
       ? t(
           'wslMove.removalNotice.wsl1',
-          '{{distro}} uses WSL 1, which can’t run an AICloud host. Convert it with {{command}}, then move the projects to its host, or remove them from AICloud.',
+          '{{distro}} uses WSL 1, which can’t run an imeteo host. Convert it with {{command}}, then move the projects to its host, or remove them from imeteo.',
           { distro, command: wslSetVersion2Command(distro) }
         )
       : cohort === 'switch-off'
@@ -57,7 +57,7 @@ export function WslBridgeRemovalNoticeCard({
           )
         : t(
             'wslMove.removalNotice.declined',
-            'Move them to the {{distro}} host to keep using them in AICloud.',
+            'Move them to the {{distro}} host to keep using them in imeteo.',
             { distro }
           )
   const act = (): void => {
@@ -91,7 +91,7 @@ export function WslBridgeRemovalNoticeCard({
         {bridgeOffline
           ? t(
               'wslMove.offline.noLongerOpens',
-              'AICloud no longer opens WSL projects from Windows. Your files stay where they are.'
+              'imeteo no longer opens WSL projects from Windows. Your files stay where they are.'
             )
           : t(
               'wslMove.removalNotice.why',

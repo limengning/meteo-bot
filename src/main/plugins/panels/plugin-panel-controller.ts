@@ -152,7 +152,7 @@ export class PluginPanelController {
       return {
         ok: false,
         code: 'not_permitted',
-        error: 'this method is only available in the AICloud desktop app'
+        error: 'this method is only available in the imeteo desktop app'
       }
     }
     const admissionRefusal = userMethod

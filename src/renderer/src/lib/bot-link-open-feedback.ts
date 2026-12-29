@@ -73,7 +73,7 @@ export function sayNotOpened(
       toast.info(
         translate(
           'bots.deepLink.updateNeeded',
-          'Update AICloud on {{hosts}} to open this bot here.',
+          'Update imeteo on {{hosts}} to open this bot here.',
           {
             hosts: hostNames(resolution.hostIds)
           }

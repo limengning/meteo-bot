@@ -157,7 +157,7 @@ export default function PluginBytesCustomEditorSurface({
       <SurfaceMessage>
         {t(
           'auto.components.editor.PluginBytesCustomEditorSurface.unsupported',
-          "{{value0}} can't read this file from where it is stored. Update the AICloud server that hosts it, or switch to Source.",
+          "{{value0}} can't read this file from where it is stored. Update the imeteo server that hosts it, or switch to Source.",
           { value0: editor.title }
         )}
       </SurfaceMessage>

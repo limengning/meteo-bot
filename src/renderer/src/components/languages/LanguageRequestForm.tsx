@@ -68,7 +68,7 @@ export function LanguageRequestForm({
         <Label htmlFor="language-request">
           {t(
             'onboarding.language.requestPrompt',
-            'Which language would you like AICloud to support?'
+            'Which language would you like imeteo to support?'
           )}
         </Label>
         <Input

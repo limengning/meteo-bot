@@ -199,7 +199,7 @@ export class AcpAgentConnection extends AcpSessionRuntime {
     // A malformed protocol-stream link closes the connection without reporting signed-out status.
     unreadable = () =>
       super.close(
-        new AcpConnectionClosedError('The agent printed a sign-in link AICloud cannot read')
+        new AcpConnectionClosedError('The agent printed a sign-in link imeteo cannot read')
       )
     child.stderr.on('error', (error) => super.close(error))
     managed.onExit((exit) => {

@@ -136,7 +136,7 @@ export class OrcadManagedTunnelManager {
     checks: OrcadTunnelStartChecks = {}
   ): Promise<number> {
     if (!target.generation) {
-      throw new Error('Managed AICloud SSH target has no registration generation.')
+      throw new Error('Managed imeteo SSH target has no registration generation.')
     }
     this.buildTargets.set(environmentId, target.id)
     const managerGeneration = this.managerGeneration
@@ -155,7 +155,7 @@ export class OrcadManagedTunnelManager {
       connection,
       forwards: this.forwards,
       localPort: 0,
-      label: 'AICloud on this host',
+      label: 'imeteo on this host',
       remotePort,
       rereadRemotePort: checks.rereadRemotePort,
       verify: checks.verify,
@@ -287,7 +287,7 @@ export class OrcadManagedTunnelManager {
       connection,
       forwards: this.forwards,
       localPort: deployment.localPort,
-      label: `AICloud on ${environment.name}`,
+      label: `imeteo on ${environment.name}`,
       ...checks,
       stillCurrent: async () => {
         const owned = await stillOwned()

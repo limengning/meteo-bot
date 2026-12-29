@@ -96,8 +96,8 @@ export async function readOnWorkspaceAgentHost(
           throw new OrchestrationError(
             'incompatible_runtime',
             read.method === 'preflight.agentModels'
-              ? 'Update AICloud on the workspace host to list its agent models.'
-              : 'Update AICloud on the workspace host to list its installed agents.'
+              ? 'Update imeteo on the workspace host to list its agent models.'
+              : 'Update imeteo on the workspace host to list its installed agents.'
           )
         }
         if (

@@ -22,7 +22,7 @@ export const getGeneralWorkspaceSearchDescriptors = createLocalizedCatalog(() =>
     title: translate('auto.components.settings.general.search.0e030ce4e3', 'Workspace directory'),
     description: translate(
       'auto.components.settings.general.search.d0bc793689',
-      'Where AICloud creates workspace folders.'
+      'Where imeteo creates workspace folders.'
     ),
     keywords: searchKeywords([
       ['auto.components.settings.general.search.7baf524b04', 'workspace'],
@@ -40,7 +40,7 @@ export const getGeneralWorkspaceSearchDescriptors = createLocalizedCatalog(() =>
     ),
     description: translate(
       'auto.components.settings.general.search.externalWorktreesDescription',
-      'Choose whether worktrees created outside AICloud appear by default.'
+      'Choose whether worktrees created outside imeteo appear by default.'
     ),
     keywords: searchKeywords([
       ['settings.general.search.keywords.source', 'source'],
@@ -50,7 +50,7 @@ export const getGeneralWorkspaceSearchDescriptors = createLocalizedCatalog(() =>
       ['settings.general.search.keywords.claude', 'Claude'],
       ['settings.general.search.keywords.gsd', 'GSD'],
       ['auto.components.settings.general.search.externalKeyword', 'external'],
-      ['settings.general.search.keywords.nonOrca', 'non-AICloud'],
+      ['settings.general.search.keywords.nonOrca', 'non-imeteo'],
       ['auto.components.settings.general.search.visibility', 'visibility'],
       ['auto.components.settings.general.search.sidebar', 'sidebar'],
       ['auto.components.settings.agents.search.87fffe6c20', 'show'],
@@ -148,10 +148,10 @@ export const getGeneralCliSearchEntries = createLocalizedCatalog(() => [
     }),
     description: translate(
       'auto.components.settings.general.search.ca529079bf',
-      'Register or remove the AICloud CLI command.'
+      'Register or remove the imeteo CLI command.'
     ),
     keywords: searchKeywords([
-      translate('auto.components.settings.general.search.327e3fa70d', 'AICloud CLI'),
+      translate('auto.components.settings.general.search.327e3fa70d', 'imeteo CLI'),
       ['settings.general.search.keywords.command_line', 'command line'],
       ['auto.components.settings.general.search.924a660a78', 'cli'],
       ['auto.components.settings.general.search.fb4f338a3d', 'path'],
@@ -169,10 +169,10 @@ export const getGeneralCliSearchEntries = createLocalizedCatalog(() => [
   },
   {
     targetSectionId: GENERAL_SETTING_ANCHORS.cliSkill,
-    title: translate('settings.general.cli.skillTitle', 'AICloud skill for agents'),
+    title: translate('settings.general.cli.skillTitle', 'imeteo skill for agents'),
     description: translate(
       'auto.components.settings.general.search.244e3fb4c8',
-      'Install the AICloud skill so agents know to use the AICloud CLI.'
+      'Install the imeteo skill so agents know to use the imeteo CLI.'
     ),
     keywords: searchKeywords([
       translate('auto.components.settings.general.search.2d9f7b42df', 'Agent skill'),
@@ -259,7 +259,7 @@ export const getGeneralUpdatesTitleSearchEntries = createLocalizedCatalog(() => 
   {
     title: translate('settings.general.about.title', 'Updates'),
     keywords: searchKeywords([
-      ['settings.general.search.keywords.orcaUpdates', 'AICloud Updates'],
+      ['settings.general.search.keywords.orcaUpdates', 'imeteo Updates'],
       ['settings.general.search.keywords.about', 'about'],
       ['settings.general.search.keywords.aboutTitle', 'About'],
       ['settings.general.search.keywords.update', 'update'],

@@ -57,12 +57,12 @@ export function isNewestGoogleSetupCard(
 }
 
 const FALLBACK: Record<GoogleSetupCardKind, string> = {
-  path: 'Google setup: choose how to set it up in AICloud on your computer.',
-  account: 'Google setup: choose the Google account in AICloud on your computer.',
-  services: 'Google setup: choose the Google services in AICloud on your computer.',
-  progress: 'Google setup is in progress. Follow it in AICloud on your computer.',
-  step: 'Google setup needs you. Continue in AICloud on your computer.',
-  connect: 'Google setup: sign in to connect in AICloud on your computer.',
+  path: 'Google setup: choose how to set it up in imeteo on your computer.',
+  account: 'Google setup: choose the Google account in imeteo on your computer.',
+  services: 'Google setup: choose the Google services in imeteo on your computer.',
+  progress: 'Google setup is in progress. Follow it in imeteo on your computer.',
+  step: 'Google setup needs you. Continue in imeteo on your computer.',
+  connect: 'Google setup: sign in to connect in imeteo on your computer.',
   connected: 'Google is connected.'
 }
 

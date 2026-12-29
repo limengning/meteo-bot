@@ -15,19 +15,19 @@ export function agentCliVersionReadNote(
   if (!version) {
     return translate(
       'agentCliUpdate.unreadAfterUpdate',
-      'AICloud could not read the version of {{location}} after the update.',
+      'imeteo could not read the version of {{location}} after the update.',
       { location }
     )
   }
   return !latest
     ? translate(
         'agentCliUpdate.readsVersion',
-        'AICloud reads {{agent}} {{version}} from {{location}}.',
+        'imeteo reads {{agent}} {{version}} from {{location}}.',
         { agent: product, version, location }
       )
     : translate(
         'agentCliUpdate.readsBehindLatest',
-        'AICloud reads {{agent}} {{version}} from {{location}}; the latest release is {{latest}}.',
+        'imeteo reads {{agent}} {{version}} from {{location}}; the latest release is {{latest}}.',
         { agent: product, version, location, latest }
       )
 }
@@ -39,7 +39,7 @@ export function agentCliUnwritableInstallNote(
   const translate = getRuntimeDesktopSurface().translateNotification ?? englishTranslate
   return translate(
     'agentCliUpdate.unwritableInstall',
-    "AICloud can't update {{agent}}: it's installed in {{directory}}, which this account can't write to. Update it with the tool that installed it.",
+    "imeteo can't update {{agent}}: it's installed in {{directory}}, which this account can't write to. Update it with the tool that installed it.",
     { agent: AGENT_CLI_PRODUCT_NAMES[agent], directory }
   )
 }

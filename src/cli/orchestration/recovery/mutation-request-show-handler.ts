@@ -17,7 +17,7 @@ export const ORCHESTRATION_REQUEST_SHOW_HANDLER: Record<string, CommandHandler> 
         if (error instanceof RuntimeClientError && error.code === 'method_not_found') {
           throw new RuntimeClientError(
             'incompatible_runtime',
-            'This AICloud server cannot look up orchestration mutation requests yet. Update AICloud on the server, or inspect the Dispatch directly with orchestration worker-show.'
+            'This imeteo server cannot look up orchestration mutation requests yet. Update imeteo on the server, or inspect the Dispatch directly with orchestration worker-show.'
           )
         }
         throw error

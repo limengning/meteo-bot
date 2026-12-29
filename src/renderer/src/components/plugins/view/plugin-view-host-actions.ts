@@ -102,13 +102,13 @@ export function openFolderWorkspace(
   if (bot) {
     return openBotHome(bot)
       ? { requestId, ok: true }
-      : fail(requestId, 'action_failed', `AICloud cannot open that agent's Home.`)
+      : fail(requestId, 'action_failed', `imeteo cannot open that agent's Home.`)
   }
   // Why: the sidebar's entry point, so the folder joins back/forward history like a click does.
   const outcome = activateAndRevealFolderWorkspaceWithOutcome(folderWorkspaceId)
   if ('refused' in outcome) {
     return outcome.refused.reason === 'path-blocked'
-      ? fail(requestId, 'action_failed', `AICloud cannot open that folder's path.`)
+      ? fail(requestId, 'action_failed', `imeteo cannot open that folder's path.`)
       : fail(requestId, 'workspace_not_found', `This window does not list that folder.`)
   }
   return { requestId, ok: true }

@@ -4,7 +4,7 @@ import { LOCAL_COMMAND_FLAGS } from '../arguments/args'
 export const WINDOW_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['window', 'list'],
-    summary: 'List open AICloud desktop windows',
+    summary: 'List open imeteo desktop windows',
     usage: 'orca window list [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS],
     notes: [
@@ -14,7 +14,7 @@ export const WINDOW_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['window', 'focus'],
-    summary: 'Focus an AICloud desktop window (or reopen the main window)',
+    summary: 'Focus an imeteo desktop window (or reopen the main window)',
     usage: 'orca window focus <window> [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS, 'window'],
     positionalArgs: ['window'],

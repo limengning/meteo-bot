@@ -1,12 +1,12 @@
-# AICloud Orchestration
+# imeteo Orchestration
 
-This discovery stub loads the version-matched guide from the AICloud executable used for this session.
+This discovery stub loads the version-matched guide from the imeteo executable used for this session.
 
-Never substitute a non-AICloud subagent tool when the user asked for AICloud orchestration.
+Never substitute a non-imeteo subagent tool when the user asked for imeteo orchestration.
 
 <!-- shared: resolver -->
 
-## Load the version-matched guide before running AICloud commands
+## Load the version-matched guide before running imeteo commands
 
 ```text
 ORCA skills get orchestration
@@ -23,14 +23,14 @@ recovery, or expanded DAG work, load only the reference that gate names with
 <!-- shared-omit: no-guessing -->
 
 Use the selected executable's `--help` for commands or flags the guide does not cover. A
-`runtime_unavailable` error is usually transient while AICloud is busy or restarting: wait a few
+`runtime_unavailable` error is usually transient while imeteo is busy or restarting: wait a few
 seconds and retry the command. Before retrying a command that changes something, check whether
-it already took effect, and reuse any request ID the error names. `ORCA open` can bring AICloud's
+it already took effect, and reuse any request ID the error names. `ORCA open` can bring imeteo's
 window to the front over the user's work, so never run it to retry a failed command. Run it only
-when the user asks, or when AICloud is really not running: `ORCA status --json` reports
+when the user asks, or when imeteo is really not running: `ORCA status --json` reports
 `result.app.running: false` and no `result.app.restarting`, or every command, `ORCA status` included, still cannot connect
 after about 30 seconds of retries. If a command fails with `runtime_access_denied`, your
 sandbox blocked the connection: re-run it with escalated permissions, and do not run
-`ORCA open` or restart AICloud. If `skills get` is unknown,
-explain that updating AICloud restores the guide; use `--help` for read-only discovery and do not
+`ORCA open` or restart imeteo. If `skills get` is unknown,
+explain that updating imeteo restores the guide; use `--help` for read-only discovery and do not
 guess unsupported commands.

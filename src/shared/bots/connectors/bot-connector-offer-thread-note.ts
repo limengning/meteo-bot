@@ -21,15 +21,15 @@ export function connectorOfferOpenLine(
   kind: ConnectorOfferCardKind = {}
 ): string {
   if (offer.signIn || offer.source === 'webhook') {
-    return 'Open AICloud to sign in to AICloud.'
+    return 'Open imeteo to sign in to imeteo.'
   }
   if (offer.source === 'google' && kind.googleAnotherAccount) {
-    return 'Open AICloud to add another Google account.'
+    return 'Open imeteo to add another Google account.'
   }
   if (offer.addAccess && offer.source !== 'google') {
-    return `Open AICloud to add ${addAccessWhat(offer.source)}.`
+    return `Open imeteo to add ${addAccessWhat(offer.source)}.`
   }
-  return `Open AICloud to connect ${CONNECTOR_OFFER_NAMES[offer.source]}.`
+  return `Open imeteo to connect ${CONNECTOR_OFFER_NAMES[offer.source]}.`
 }
 
 /**
@@ -47,13 +47,13 @@ export function connectorOfferThreadNote(
   if (!link || link.bot?.botId !== botId) {
     return null
   }
-  const shown = `The card shows only in AICloud, not in ${conversationPlaceText(link)}, so don't say it is there. Your final message goes there.`
+  const shown = `The card shows only in imeteo, not in ${conversationPlaceText(link)}, so don't say it is there. Your final message goes there.`
   if (link.source === 'slack') {
-    return `${shown} End it with this line, word for word and in English even if the rest is in another language, and put no table in that message: "${connectorOfferOpenLine(offer, kind)}" AICloud then adds a link to this chat under it, so don't write one yourself.`
+    return `${shown} End it with this line, word for word and in English even if the rest is in another language, and put no table in that message: "${connectorOfferOpenLine(offer, kind)}" imeteo then adds a link to this chat under it, so don't write one yourself.`
   }
   const linear =
     link.source === 'linear'
-      ? " Linear's agent session on the issue shows Open in AICloud, which opens this chat."
+      ? " Linear's agent session on the issue shows Open in imeteo, which opens this chat."
       : ''
-  return `${shown} Say in it that the card is waiting in AICloud.${linear}`
+  return `${shown} Say in it that the card is waiting in imeteo.${linear}`
 }

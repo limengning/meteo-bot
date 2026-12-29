@@ -42,7 +42,7 @@ async function reopen(): Promise<void> {
   })
   const detail = translateMain(
     'installedBundleReplaced.reopen',
-    'Restart AICloud to open a window. If you choose Later, AICloud will keep running without a window.'
+    'Restart imeteo to open a window. If you choose Later, imeteo will keep running without a window.'
   )
   const { response } = await dialog.showMessageBox(installedBundleDialog(detail))
   if (response === 0 && canRestart()) {

@@ -102,7 +102,7 @@ const QUESTIONS: AskPrompt['questions'] = [
     multiSelect: false,
     options: [
       { label: "Post to the owner's DM (Recommended)", description: 'The owner gets the card.' },
-      { label: 'Stay in AICloud only', description: 'No Slack card at all.' }
+      { label: 'Stay in imeteo only', description: 'No Slack card at all.' }
     ]
   },
   {
@@ -117,10 +117,10 @@ const QUESTIONS: AskPrompt['questions'] = [
   },
   {
     header: 'Queued answer',
-    question: 'If the person already answered in AICloud, what does the Slack card show?',
+    question: 'If the person already answered in imeteo, what does the Slack card show?',
     multiSelect: false,
     options: [
-      { label: 'Answered in AICloud', description: 'The card updates in place.' },
+      { label: 'Answered in imeteo', description: 'The card updates in place.' },
       { label: 'Leave it as is', description: 'It keeps its buttons until it expires.' }
     ]
   }

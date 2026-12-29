@@ -552,7 +552,7 @@ struct Index {
 
   private connectionLogText(): string {
     const lines: string[] = [];
-    lines.push('AICloud ' + appVersionLabel());
+    lines.push('imeteo ' + appVersionLabel());
     const platform = platformInfo();
     lines.push('Platform: ' + platform.name + (platform.version.length > 0 ? ' ' + platform.version : ''));
     lines.push('Storage: ' + (isHostStorageReady() ? 'ready' : 'unavailable'));
@@ -630,7 +630,7 @@ struct Index {
     if (tab === 'activity') {
       return this.t('activity.empty.pairComputer', 'Pair a computer to see its activity here.');
     }
-    return this.t('home.emptyState.openSettingsMobile', 'Open AICloud on your computer, then Settings → Mobile.');
+    return this.t('home.emptyState.openSettingsMobile', 'Open imeteo on your computer, then Settings → Mobile.');
   }
 
   private homeTabBarLabel(tab: string): string {
@@ -1129,7 +1129,7 @@ struct Index {
     }
     const parsed = parsePairingCodeDetailed(trimmed);
     if (!parsed.ok || parsed.offer === null) {
-      this.pairError = 'Not a valid AICloud QR code';
+      this.pairError = 'Not a valid imeteo QR code';
       return;
     }
     const offer = parsed.offer;
@@ -1219,7 +1219,7 @@ struct Index {
       return 'This code expired or was already used. Show a new one on your computer.';
     }
     if (err instanceof RuntimeAccessLinkError) {
-      return 'This link is for another AICloud app. Scan the code in Settings → Mobile on your computer, or run orca pair --mobile on your server.';
+      return 'This link is for another imeteo app. Scan the code in Settings → Mobile on your computer, or run orca pair --mobile on your server.';
     }
     let message = '';
     if (err !== null && err !== undefined) {
@@ -1632,7 +1632,7 @@ struct Index {
               .fontColor(this.pal().foreground)
               .textAlign(TextAlign.Center)
               .margin({ top: 4 })
-            Text(this.t('home.emptyState.openSettingsMobile','Open AICloud on your computer, then Settings → Mobile.'))
+            Text(this.t('home.emptyState.openSettingsMobile','Open imeteo on your computer, then Settings → Mobile.'))
               .fontSize(16)
               .lineHeight(21)
               .fontColor(this.pal().textSecondary)
@@ -2874,7 +2874,7 @@ struct Index {
         .width('100%')
         .margin({ top: 16 })
       } else if (this.modal === 'crash-prompt') {
-        Text(this.crashContained ? 'AICloud hit a recoverable UI error' : 'AICloud closed unexpectedly')
+        Text(this.crashContained ? 'imeteo hit a recoverable UI error' : 'imeteo closed unexpectedly')
           .fontSize(17)
           .lineHeight(21)
           .fontWeight(600)

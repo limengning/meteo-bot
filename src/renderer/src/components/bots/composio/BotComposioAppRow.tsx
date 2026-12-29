@@ -89,7 +89,7 @@ export function BotComposioProblemRow({
               )
             : t(
                 'bots.composio.signInsUnreadNote',
-                'AICloud couldn’t ask Composio which apps {{bot}} uses.',
+                'imeteo couldn’t ask Composio which apps {{bot}} uses.',
                 {
                   bot: bot.name
                 }

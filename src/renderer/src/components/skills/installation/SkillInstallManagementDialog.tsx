@@ -84,7 +84,7 @@ export function SkillInstallManagementDialog({
       setError(
         translate(
           'auto.components.skills.install.inspectManagedFailed',
-          'AICloud could not inspect managed installs on this machine.'
+          'imeteo could not inspect managed installs on this machine.'
         )
       )
     } finally {
@@ -118,7 +118,7 @@ export function SkillInstallManagementDialog({
           operation.status === 'reconnect-required'
             ? t(
                 'auto.components.skills.install.reconnectForVersionHistory',
-                'Reconnect your AICloud account to load version history.'
+                'Reconnect your imeteo account to load version history.'
               )
             : operation.message
         )
@@ -202,7 +202,7 @@ export function SkillInstallManagementDialog({
             operation.status === 'reconnect-required'
               ? t(
                   'auto.components.skills.install.reconnectBeforeVersionChange',
-                  'Reconnect your AICloud account before changing versions.'
+                  'Reconnect your imeteo account before changing versions.'
                 )
               : operation.message
           )
@@ -231,7 +231,7 @@ export function SkillInstallManagementDialog({
           operation.status === 'reconnect-required'
             ? t(
                 'auto.components.skills.install.reconnectBeforeVersionChange',
-                'Reconnect your AICloud account before changing versions.'
+                'Reconnect your imeteo account before changing versions.'
               )
             : operation.message
         )
@@ -249,7 +249,7 @@ export function SkillInstallManagementDialog({
       setError(
         t(
           'auto.components.skills.install.versionVerificationFailed',
-          'AICloud could not verify the requested version.'
+          'imeteo could not verify the requested version.'
         )
       )
     } finally {
@@ -318,7 +318,7 @@ export function SkillInstallManagementDialog({
       setError(
         t(
           'auto.components.skills.install.removeFailed',
-          'AICloud could not safely remove this skill.'
+          'imeteo could not safely remove this skill.'
         )
       )
     } finally {

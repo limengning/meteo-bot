@@ -324,7 +324,7 @@ export class SettingsFileService {
         const text = editSettingsFile(current ?? '', settingsFileEdits(edits), renames)
         const parsed = parseSettingsFile(text)
         if (!parsed.ok) {
-          throw new Error('AICloud could not edit settings.json')
+          throw new Error('imeteo could not edit settings.json')
         }
         if (!(await replaceSettingsFile(this.path, text, current))) {
           // Another program wrote the file meanwhile: read its version and patch that instead.
@@ -338,6 +338,6 @@ export class SettingsFileService {
       this.status = { ...this.status, writeError: undefined }
       return
     }
-    throw new Error('settings.json keeps changing while AICloud saves it')
+    throw new Error('settings.json keeps changing while imeteo saves it')
   }
 }

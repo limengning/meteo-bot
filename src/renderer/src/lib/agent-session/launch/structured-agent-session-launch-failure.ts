@@ -67,7 +67,7 @@ export function structuredChatUnavailableText(reason?: string): string {
         : reason === 'workspace-access'
           ? translate(
               'components.native-chat.explicitChatWorkspaceAccess',
-              "AICloud doesn't have permission to open this workspace folder. Check the folder's permissions and try again."
+              "imeteo doesn't have permission to open this workspace folder. Check the folder's permissions and try again."
             )
           : translate(
               'components.native-chat.explicitChatUnavailable',

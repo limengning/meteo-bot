@@ -174,7 +174,7 @@ it('attributes bot openings and preserves human openings and pre-registration ca
       expect(submission?.handedOverAt).toBeUndefined()
     } else {
       expect(await received(clientMessageId)).toContain(
-        bot ? 'AICloud started this background run' : 'hello'
+        bot ? 'imeteo started this background run' : 'hello'
       )
     }
   }

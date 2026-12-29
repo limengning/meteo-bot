@@ -36,13 +36,13 @@ it('writes Muse instructions only to an Orca-managed non-Git bot home', async ()
     for (const gitMarker of [join(cwd, '.git'), join(root, '.git')]) {
       await writeFile(gitMarker, 'gitdir: /example/worktree')
       await expect(deliverMuseBotInstructions(input, botsRoot)).rejects.toThrow(
-        'require an Orca bot home outside Git'
+        'require an imeteo bot home outside Git'
       )
       expect(await readFile(rules, 'utf8')).toBe(untouched)
       await rm(gitMarker)
     }
     await expect(deliverMuseBotInstructions(input, root)).rejects.toThrow(
-      'require an Orca bot home outside Git'
+      'require an imeteo bot home outside Git'
     )
     expect(await readFile(rules, 'utf8')).toBe(untouched)
 

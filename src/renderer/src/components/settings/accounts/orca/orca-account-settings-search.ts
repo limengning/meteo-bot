@@ -4,10 +4,10 @@ import { searchKeywords } from '../../search/settings-search-keywords'
 
 export const getOrcaAccountSettingsSearchEntries = createLocalizedCatalog(() => [
   {
-    title: translate('auto.components.settings.orcaAccount.account', 'AICloud account'),
+    title: translate('auto.components.settings.orcaAccount.account', 'imeteo account'),
     description: translate(
       'auto.components.settings.orcaAccount.searchDescription',
-      'Sign in or out of the account used by Artifacts and AICloud Relay.'
+      'Sign in or out of the account used by Artifacts and imeteo Relay.'
     ),
     keywords: searchKeywords([
       ['auto.components.settings.orcaAccount.keywordAccount', 'account'],

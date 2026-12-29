@@ -129,7 +129,7 @@ export async function installCodexHooksRemote(
           break
         }
         if (attempt === 2) {
-          throw new Error(`${remoteTomlPath} kept changing while AICloud updated it`)
+          throw new Error(`${remoteTomlPath} kept changing while imeteo updated it`)
         }
       }
     } catch (error) {

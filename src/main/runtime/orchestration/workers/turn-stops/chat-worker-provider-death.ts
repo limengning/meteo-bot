@@ -103,7 +103,7 @@ export function reportChatWorkerClosedByUser(
         {
           fence: `${closed.sessionId}:${closed.fence}`,
           from,
-          error: "The worker's chat was closed in AICloud",
+          error: "The worker's chat was closed in imeteo",
           options: { workerProcessExited: true, terminationReason: 'operator_close' },
           // A worker-stop in flight settles its own stop once its close returns.
           processExited: false,

@@ -179,7 +179,7 @@ export function scanChromiumCookieRows(
     return {
       ok: false,
       reason:
-        'This AICloud client cannot report cookies skipped for an unreadable site partition. Update AICloud on this device and try again.'
+        'This imeteo client cannot report cookies skipped for an unreadable site partition. Update imeteo on this device and try again.'
     }
   }
   return null

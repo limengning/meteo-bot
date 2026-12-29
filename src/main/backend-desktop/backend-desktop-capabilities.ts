@@ -148,7 +148,7 @@ export function admitBackendPortRequest(
     entry.window.webContents !== sender ||
     role !== (entry.trust === 'full' ? 'main' : entry.kind === 'space' ? 'space' : 'popout')
   ) {
-    throw new Error('This document cannot connect to AICloud.')
+    throw new Error('This document cannot connect to imeteo.')
   }
   const { webContentsId, windowKey, trust } = entry
   return {

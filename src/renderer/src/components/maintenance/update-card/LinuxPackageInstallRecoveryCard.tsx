@@ -13,7 +13,7 @@ import { useMountedRef } from '@/hooks/useMountedRef'
 function copiedNote(packageFileName: string): string {
   return translate(
     'auto.components.LinuxPackageInstallRecoveryCard.aa57fa4f80',
-    'Command copied. Quit AICloud, run it in a system terminal to install {{value0}}, then reopen AICloud.',
+    'Command copied. Quit imeteo, run it in a system terminal to install {{value0}}, then reopen imeteo.',
     {
       value0: packageFileName
     }
@@ -45,7 +45,7 @@ export function LinuxPackageInstallRecoveryCard({
   )
   const TRUST_NOTE = t(
     'auto.components.LinuxPackageInstallRecoveryCard.b7e7c5bc95',
-    'AICloud checks the downloaded file against the release metadata at the moment it builds this command. The system package itself is not signature-checked, and AICloud cannot vouch for the file after that point.'
+    'imeteo checks the downloaded file against the release metadata at the moment it builds this command. The system package itself is not signature-checked, and imeteo cannot vouch for the file after that point.'
   )
   const CHECKING_LABEL = t(
     'auto.components.LinuxPackageInstallRecoveryCard.checking',
@@ -182,11 +182,11 @@ export function LinuxPackageInstallRecoveryCard({
           : commandUnavailable
             ? t(
                 'auto.components.LinuxPackageInstallRecoveryCard.bodyCommandUnavailable',
-                'Quit AICloud, then install the package.'
+                'Quit imeteo, then install the package.'
               )
             : t(
                 'auto.components.LinuxPackageInstallRecoveryCard.body',
-                'Quit AICloud, then run it in a terminal.'
+                'Quit imeteo, then run it in a terminal.'
               )}
       </p>
       <div className="flex flex-wrap items-center gap-1.5">

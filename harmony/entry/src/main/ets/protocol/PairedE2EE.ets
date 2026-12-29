@@ -14,7 +14,7 @@ import { J } from '../core/Json';
 import { boxBeforenm, boxKeypairFromSecret, secretboxOpen, secretboxSeal } from '../core/Nacl';
 
 export const PAIRED_E2EE_HOST_KEY_MISMATCH_MESSAGE: string =
-  'Remote AICloud runtime identity does not match the pinned host key. If the server was reinitialized or replaced, generate a new pairing code on the server and re-pair this client.';
+  'Remote imeteo runtime identity does not match the pinned host key. If the server was reinitialized or replaced, generate a new pairing code on the server and re-pair this client.';
 export const E2EE_AUTH_REJECTED: string = 'Unauthorized — pairing may be revoked';
 export const FRAMING_V2: string = 'v2';
 export const FRAMING_LEGACY: string = 'legacy';

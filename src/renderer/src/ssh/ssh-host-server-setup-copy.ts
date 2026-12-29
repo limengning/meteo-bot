@@ -6,7 +6,7 @@ import type { Translate } from '@/i18n/use-translate'
 export function sshHostServerReassurance(host: string, t: Translate = translate): string {
   return t(
     'auto.components.settings.sshHostServer.reassurance',
-    'Runs on {{host}}, reached over your own SSH connection. Your code and files stay where they are. Only AICloud’s list of projects, tabs and terminals moves to {{host}}.',
+    'Runs on {{host}}, reached over your own SSH connection. Your code and files stay where they are. Only imeteo’s list of projects, tabs and terminals moves to {{host}}.',
     { host }
   )
 }
@@ -20,7 +20,7 @@ export function settingUpLabel(
     case 'deploying':
       return t(
         'auto.components.settings.sshHostServer.deploying',
-        'Setting up AICloud on {{host}}…',
+        'Setting up imeteo on {{host}}…',
         {
           host
         }
@@ -28,7 +28,7 @@ export function settingUpLabel(
     case 'converting':
       return t(
         'auto.components.settings.sshHostServer.converting',
-        'Moving to AICloud on {{host}}…',
+        'Moving to imeteo on {{host}}…',
         {
           host
         }
@@ -36,15 +36,15 @@ export function settingUpLabel(
     case 'connecting':
       return t(
         'auto.components.settings.sshHostServer.connecting',
-        'Connecting to AICloud on {{host}}…',
+        'Connecting to imeteo on {{host}}…',
         { host }
       )
     case 'updating':
-      return t('auto.components.settings.sshHostServer.updating', 'Updating AICloud on {{host}}…', {
+      return t('auto.components.settings.sshHostServer.updating', 'Updating imeteo on {{host}}…', {
         host
       })
     case 'starting':
-      return t('auto.components.settings.sshHostServer.starting', 'Starting AICloud on {{host}}…', {
+      return t('auto.components.settings.sshHostServer.starting', 'Starting imeteo on {{host}}…', {
         host
       })
   }

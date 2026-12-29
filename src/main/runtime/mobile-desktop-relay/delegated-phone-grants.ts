@@ -83,7 +83,7 @@ export async function syncDelegatedPhoneGrants(
   if (!result.success) {
     throw new RemoteRuntimeClientError(
       'invalid_runtime_response',
-      'Remote AICloud runtime returned an invalid delegated device sync.'
+      'Remote imeteo runtime returned an invalid delegated device sync.'
     )
   }
   return {
@@ -110,8 +110,8 @@ export function relayedGrantOf(
   if (grants.kind === 'update-needed' || (runtimeClient && !grants.runtimeDevices)) {
     throw unavailable(
       runtimeClient
-        ? 'The WSL host needs an AICloud update to open its workspaces from another computer.'
-        : 'The server needs an AICloud update to open its workspaces from a phone.'
+        ? 'The WSL host needs an imeteo update to open its workspaces from another computer.'
+        : 'The server needs an imeteo update to open its workspaces from a phone.'
     )
   }
   const key = relayedPhoneKey(phone)

@@ -203,14 +203,14 @@ export const LOCALE_PHRASE_FIXES = {
     },
     { pattern: /寻找捷径/g, replacement: '搜索快捷键', whenEnIncludes: 'Find shortcuts' },
     {
-      pattern: /连接到 ?AICloud/g,
-      replacement: '连接到气象智云',
-      whenEnIncludes: 'Connect to AICloud'
+      pattern: /连接到 ?imeteo/g,
+      replacement: '连接到 imeteo',
+      whenEnIncludes: 'Connect to imeteo'
     },
     {
-      pattern: /开始使用 ?AICloud/g,
-      replacement: '开始使用气象智云',
-      whenEnIncludes: 'get started with AICloud'
+      pattern: /开始使用 ?imeteo/g,
+      replacement: '开始使用 imeteo',
+      whenEnIncludes: 'get started with imeteo'
     },
     { pattern: /本机桌面/g, replacement: '原生桌面', whenEnIncludes: 'Native desktop' },
     { pattern: /当前的/g, replacement: '当前', whenEnIncludes: 'Current' },

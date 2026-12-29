@@ -60,7 +60,7 @@ export const BOT_SET_HANDLERS: Record<string, CommandHandler> = {
       if (isUnsupportedSetupEditError(error)) {
         throw new RuntimeClientError(
           'incompatible_runtime',
-          'The host running this bot is on an older AICloud build that does not support validated bot setup edits yet. Update AICloud on that host and try again.'
+          'The host running this bot is on an older imeteo build that does not support validated bot setup edits yet. Update imeteo on that host and try again.'
         )
       }
       throw error

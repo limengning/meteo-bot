@@ -67,7 +67,7 @@ function installDeps(
     catalogs: services.catalogs,
     applyConsent: services.applyConsent,
     // Why the hostname: a credential fix must happen on the machine whose Git ran.
-    executionHost: `the AICloud host (${hostname()})`,
+    executionHost: `the imeteo host (${hostname()})`,
     caller: context.caller
   }
 }
@@ -141,7 +141,7 @@ export const PLUGIN_INSTALL_METHODS = [
           {
             pluginKey: params.pluginKey,
             nextSteps: [
-              'Plugins bundled with AICloud cannot be removed; disable them with `orca plugin disable`.',
+              'Plugins bundled with imeteo cannot be removed; disable them with `orca plugin disable`.',
               'Remove a development folder with `orca plugin dev unload`.'
             ]
           }
@@ -188,7 +188,7 @@ export const PLUGIN_INSTALL_METHODS = [
 function catalogDeps(services: ResolvedPluginInstallRpcServices) {
   return {
     catalogs: services.catalogs,
-    host: { executionHost: `the AICloud host (${hostname()})` },
+    host: { executionHost: `the imeteo host (${hostname()})` },
     service: services.pluginService
   }
 }

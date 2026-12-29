@@ -153,6 +153,28 @@ export function chunkMobileTestFiles(files, platform = process.platform) {
     : chunkForCommandLine(files)
 }
 
+function chunkDirectTestSources(sources) {
+  const chunks = []
+  let chunk = []
+  for (const file of sources) {
+    const next = [...chunk, file]
+    const commandLength =
+      importerPattern(next).length +
+      next.reduce((total, source) => total + source.length + 1, 0) +
+      200
+    if (chunk.length > 0 && commandLength > MAX_PATH_ARGUMENT_CHARS) {
+      chunks.push(chunk)
+      chunk = [file]
+    } else {
+      chunk = next
+    }
+  }
+  if (chunk.length > 0) {
+    chunks.push(chunk)
+  }
+  return chunks
+}
+
 // Changed tests plus tests that import a changed module; transitive fan-out stays with CI.
 function selectDirectTests(root, related, mobileOnly) {
   const direct = new Set(related.filter(isUnitTestFile))
@@ -160,42 +182,39 @@ function selectDirectTests(root, related, mobileOnly) {
   if (sources.length === 0) {
     return { files: [...direct], error: null }
   }
-  const grep = spawnSync(
-    'git',
-    [
-      'grep',
-      '-l',
-      '-z',
-      '-E',
-      '-e',
-      importerPattern(sources),
-      '--',
-      ...(mobileOnly
-        ? [':(glob)mobile/**/*.test.*']
-        : [
-            '*.test.ts',
-            '*.test.tsx',
-            '*.test.mts',
-            '*.test.cts',
-            '*.test.js',
-            '*.test.mjs',
-            '*.test.cjs',
-            '*.test.jsx'
-          ])
-    ],
-    { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }
-  )
-  // Why: status 1 means no match; anything else is a grep failure, so fall back to the import graph.
-  if (grep.status !== 0 && grep.status !== 1) {
-    return {
-      files: null,
-      error: (grep.stderr || grep.error?.message || `git grep exited ${grep.status}`).trim()
+  const pathspecPatterns = mobileOnly
+    ? [':(glob)mobile/**/*.test.*']
+    : [
+        '*.test.ts',
+        '*.test.tsx',
+        '*.test.mts',
+        '*.test.cts',
+        '*.test.js',
+        '*.test.mjs',
+        '*.test.cjs',
+        '*.test.jsx'
+      ]
+  const candidates = []
+  for (const chunk of chunkDirectTestSources(sources)) {
+    const grep = spawnSync(
+      'git',
+      ['grep', '-l', '-z', '-E', '-e', importerPattern(chunk), '--', ...pathspecPatterns, ...chunk],
+      { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }
+    )
+    // Why: status 1 means no match; anything else is a grep failure, so fall back to the import graph.
+    if (grep.status !== 0 && grep.status !== 1) {
+      return {
+        files: null,
+        error: (grep.stderr || grep.error?.message || `git grep exited ${grep.status}`).trim()
+      }
     }
+    candidates.push(
+      ...(grep.stdout ?? '')
+        .split('\0')
+        .filter((file) => isUnitTestFile(file))
+        .map((file) => [file, readFileSync(path.join(root, file), 'utf8')])
+    )
   }
-  const candidates = (grep.stdout ?? '')
-    .split('\0')
-    .filter((file) => isUnitTestFile(file))
-    .map((file) => [file, readFileSync(path.join(root, file), 'utf8')])
   for (const file of selectImportingTests(sources, candidates)) {
     direct.add(file)
   }

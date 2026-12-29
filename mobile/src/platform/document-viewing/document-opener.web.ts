@@ -76,7 +76,7 @@ export function useDocumentOpener(kind: DocumentKind): DocumentOpener | null {
             throw new DocumentOpenRefusedError(
               translate(
                 'files.documentPreview.attachmentNeedsUpdate',
-                'Update AICloud Mobile to open chat attachments in another app.'
+                'Update imeteo Mobile to open chat attachments in another app.'
               )
             )
           }

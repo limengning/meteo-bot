@@ -75,7 +75,7 @@ export async function deliverMuseBotInstructions(
     !(await lstat(join(home, 'bot.json')).catch(() => null))?.isFile() ||
     !(await isOutsideGit(home))
   ) {
-    throw new Error('Muse standing instructions require an AICloud bot home outside Git')
+    throw new Error('Muse standing instructions require an imeteo bot home outside Git')
   }
   // Muse loads workspace rules and skills only when this launch trusts its managed bot home.
   return { args: ['--trust-workspace'], aroundSessionOpen: () => placeRules(home, text) }

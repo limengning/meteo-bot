@@ -99,7 +99,7 @@ export function installChromeWebStoreApis(
               last(result.value)
             }
           }),
-        () => withLastError('AICloud could not handle this request', () => last())
+        () => withLastError('imeteo could not handle this request', () => last())
       )
       return undefined
     }

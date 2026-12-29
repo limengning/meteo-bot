@@ -43,22 +43,22 @@ function getBatchDeleteDescription(
   if (scope === 'folder') {
     return t(
       'auto.components.sidebar.DeleteWorktreeDialog.removeBatchFolder',
-      'Remove <target>{{count}} workspaces</target> from AICloud. Project folders on disk will not be deleted.',
+      'Remove <target>{{count}} workspaces</target> from imeteo. Project folders on disk will not be deleted.',
       {
         count,
         defaultValue_one:
-          'Remove <target>{{count}} workspace</target> from AICloud. Project folders on disk will not be deleted.'
+          'Remove <target>{{count}} workspace</target> from imeteo. Project folders on disk will not be deleted.'
       }
     )
   }
   if (scope === 'mixed') {
     return t(
       'auto.components.sidebar.DeleteWorktreeDialog.removeBatchMixed',
-      'Remove <target>{{count}} workspaces</target> from AICloud. Git worktrees will also be removed from git and disk; folder workspaces will only remove the AICloud workspace entry.',
+      'Remove <target>{{count}} workspaces</target> from imeteo. Git worktrees will also be removed from git and disk; folder workspaces will only remove the imeteo workspace entry.',
       {
         count,
         defaultValue_one:
-          'Remove <target>{{count}} workspace</target> from AICloud. Git worktrees will also be removed from git and disk; folder workspaces will only remove the AICloud workspace entry.'
+          'Remove <target>{{count}} workspace</target> from imeteo. Git worktrees will also be removed from git and disk; folder workspaces will only remove the imeteo workspace entry.'
       }
     )
   }
@@ -76,7 +76,7 @@ function taskDeletionDescription(multiple: boolean, t: Translate): string {
   return multiple
     ? t(
         'worktree.delete.taskBatchDescription',
-        'Removes these workspaces from AICloud and deletes their Git worktrees, including ignored files. Original repositories and linked folders are kept.'
+        'Removes these workspaces from imeteo and deletes their Git worktrees, including ignored files. Original repositories and linked folders are kept.'
       )
     : t(
         'worktree.delete.taskDescription',
@@ -113,7 +113,7 @@ export function getDeleteWorktreeDialogCopy(
         : args.isFolderWorkspaceDelete
           ? t(
               'auto.components.sidebar.DeleteWorktreeDialog.removeSingleFolderFromOrca',
-              'Removes it from AICloud. The folder on disk is kept.'
+              'Removes it from imeteo. The folder on disk is kept.'
             )
           : t(
               'auto.components.sidebar.DeleteWorktreeDialog.deleteSingleWorktreeAndBranch',
@@ -163,22 +163,22 @@ export function getDeleteWorktreeLineageDialogDescription(
   if (scope === 'folder') {
     return t(
       'auto.components.sidebar.DeleteWorktreeDialog.removeWithChildrenFolder',
-      'Removes this workspace and {{count}} children from AICloud. Folders on disk are kept.',
+      'Removes this workspace and {{count}} children from imeteo. Folders on disk are kept.',
       {
         count,
         defaultValue_one:
-          'Removes this workspace and {{count}} child from AICloud. Folders on disk are kept.'
+          'Removes this workspace and {{count}} child from imeteo. Folders on disk are kept.'
       }
     )
   }
   if (scope === 'mixed') {
     return t(
       'auto.components.sidebar.DeleteWorktreeDialog.removeWithChildrenMixed',
-      'Removes this workspace and {{count}} children from AICloud. Git worktrees and merged branches are deleted from disk; folder workspaces stay on disk.',
+      'Removes this workspace and {{count}} children from imeteo. Git worktrees and merged branches are deleted from disk; folder workspaces stay on disk.',
       {
         count,
         defaultValue_one:
-          'Removes this workspace and {{count}} child from AICloud. Git worktrees and merged branches are deleted from disk; folder workspaces stay on disk.'
+          'Removes this workspace and {{count}} child from imeteo. Git worktrees and merged branches are deleted from disk; folder workspaces stay on disk.'
       }
     )
   }
@@ -222,7 +222,7 @@ export function getTaskDeletionReview(
     : taskStatuses.includes(null)
       ? t(
           'worktree.delete.taskUnavailable',
-          'AICloud couldn’t check every repository. Restore missing checkouts to their original paths and try again.'
+          'imeteo couldn’t check every repository. Restore missing checkouts to their original paths and try again.'
         )
       : null
   const taskBlocked = taskWarning !== null || taskStatuses.includes(undefined)

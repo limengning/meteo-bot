@@ -80,7 +80,7 @@ export function workspaceCleanupApplyResultCopy(
   }
   const continues = t(
     'workspaceCleanup.setup.continues',
-    'AICloud will keep deleting workspaces that match your cleanup rules.'
+    'imeteo will keep deleting workspaces that match your cleanup rules.'
   )
   if (deleted > 0 || kept > 0) {
     return {

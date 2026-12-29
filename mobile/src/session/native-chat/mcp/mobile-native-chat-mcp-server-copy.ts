@@ -12,7 +12,7 @@ import type { Translate } from '../../../i18n/mobile-i18n'
 export function mobileMcpSourceLabel(source: string, t: Translate): string {
   switch (source) {
     case 'orca':
-      return t('host.updates.orca', 'AICloud')
+      return t('host.updates.orca', 'imeteo')
     case 'claudeai':
       return 'claude.ai'
     case 'project':

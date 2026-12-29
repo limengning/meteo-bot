@@ -85,10 +85,7 @@ export function AntigravityChatApiKeyField({
         setError(
           cause instanceof Error
             ? cause.message
-            : t(
-                'accounts.antigravity.apiKeySaveFailed',
-                "AICloud couldn't save the key. Try again."
-              )
+            : t('accounts.antigravity.apiKeySaveFailed', "imeteo couldn't save the key. Try again.")
         )
       )
       .finally(() => setPending(false))

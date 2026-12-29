@@ -42,8 +42,8 @@ export async function captureChrome(
       code: 'chrome_hidden',
       message:
         region === 'status-bar'
-          ? "AICloud's status bar is hidden; turn on Appearance > Show Status Bar, then shoot again."
-          : "AICloud's window has no area to capture."
+          ? "imeteo's status bar is hidden; turn on Appearance > Show Status Bar, then shoot again."
+          : "imeteo's window has no area to capture."
     }
   }
   const dark = document.documentElement.classList.contains('dark')

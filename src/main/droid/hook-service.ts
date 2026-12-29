@@ -175,7 +175,7 @@ function writeDroidConfigFiles(files: DroidConfigFiles, command: string | null):
 function describeUneditableHooksFile(hooksFile: DroidHooksFile, missing: string[]): string | null {
   return !hooksFile.editable &&
     missing.some((eventName) => Object.hasOwn(hooksFile.events, eventName))
-    ? `${hooksFile.path} has comments; AICloud cannot edit it`
+    ? `${hooksFile.path} has comments; imeteo cannot edit it`
     : null
 }
 
@@ -288,7 +288,7 @@ export class DroidHookService {
             if (attempt === 2) {
               return droidHookError(
                 hooksFile.path,
-                `${hooksFile.path} kept changing while AICloud updated it`
+                `${hooksFile.path} kept changing while imeteo updated it`
               )
             }
             continue
@@ -307,7 +307,7 @@ export class DroidHookService {
             if (attempt === 2) {
               return droidHookError(
                 remoteSettingsPath,
-                `${remoteSettingsPath} kept changing while AICloud updated it`
+                `${remoteSettingsPath} kept changing while imeteo updated it`
               )
             }
             continue

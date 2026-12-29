@@ -36,7 +36,7 @@ export async function listBrowserCookieImportSourceSites(args: {
       reason: hasRuntimeRpcErrorCode(error, 'method_not_found')
         ? translate(
             'browser.cookieImport.errors.serverCantImportSites',
-            'Update AICloud on this server to import chosen sites.'
+            'Update imeteo on this server to import chosen sites.'
           )
         : (readIpcErrorDetail(error) ?? String(error))
     }

@@ -98,8 +98,8 @@ export class WebRuntimeConnectionTransport {
   close(options: { notifySubscriptions?: boolean } = {}): void {
     this.intentionallyClosed = true
     this.clearTimers()
-    this.requestRegistry.rejectAll('Remote AICloud runtime connection closed.')
-    this.connectionWaiters.rejectAll(new Error('Remote AICloud runtime connection closed.'))
+    this.requestRegistry.rejectAll('Remote imeteo runtime connection closed.')
+    this.connectionWaiters.rejectAll(new Error('Remote imeteo runtime connection closed.'))
     this.subscriptionRegistry.close(options.notifySubscriptions ?? true)
     closeWebRuntimeSocket(this)
   }
@@ -180,7 +180,7 @@ export class WebRuntimeConnectionTransport {
     this.requestRegistry.rejectAll(
       createWebRuntimeTransportError(
         'remote_runtime_unavailable',
-        'Remote AICloud runtime connection interrupted.'
+        'Remote imeteo runtime connection interrupted.'
       )
     )
     this.subscriptionRegistry.handleInterrupted()

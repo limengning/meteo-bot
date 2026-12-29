@@ -63,7 +63,7 @@ export const BOT_CONNECT_METHODS = [
     params: ConnectorConnectRedeemParams,
     handler: async ({ source, result }, context) => {
       if (!CONNECTOR_CONNECT_CODE_PATTERN.test(result)) {
-        throw new InvalidArgumentError('That is not an AICloud connect link.')
+        throw new InvalidArgumentError('That is not an imeteo connect link.')
       }
       return withHostCloudClient(context, (client) =>
         redeemConnectorFallback(source, client, result)

@@ -53,13 +53,13 @@ function fallbackText(ref: ComposioSetupCardRef): string {
   const app = ref.app?.name
   switch (ref.card) {
     case 'key':
-      return 'Composio setup: add your Composio key in AICloud on your computer.'
+      return 'Composio setup: add your Composio key in imeteo on your computer.'
     case 'connect':
-      return `Composio setup: connect ${app ?? 'the app'} in AICloud on your computer.`
+      return `Composio setup: connect ${app ?? 'the app'} in imeteo on your computer.`
     case 'ready':
       return app ? `${app} is connected through Composio.` : 'Composio is set up.'
     case 'events':
-      return `Composio events: set up ${ref.trigger?.name ?? 'the trigger'} in AICloud on your computer.`
+      return `Composio events: set up ${ref.trigger?.name ?? 'the trigger'} in imeteo on your computer.`
   }
 }
 

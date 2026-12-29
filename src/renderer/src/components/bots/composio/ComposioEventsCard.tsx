@@ -96,7 +96,7 @@ export function ComposioEventsCardView({
               )
             : t(
                 'bots.composio.events.oneAddressNote',
-                'AICloud turns on {{trigger}} for your sign-in. Your Composio project’s events come to AICloud at one address, and each goes to the bot it’s for.',
+                'imeteo turns on {{trigger}} for your sign-in. Your Composio project’s events come to imeteo at one address, and each goes to the bot it’s for.',
                 { trigger: triggerName }
               )}
         </p>

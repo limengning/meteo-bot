@@ -76,7 +76,7 @@ function getBodyRefusalLabel(belowCurrentPromptCap: boolean, t: Translate = tran
   return belowCurrentPromptCap
     ? t(
         'auto.components.terminal.quick.commands.TerminalQuickCommandDialog.prompt_over_host_limit',
-        'Too long for this host. Update AICloud on the host to save longer prompts.'
+        'Too long for this host. Update imeteo on the host to save longer prompts.'
       )
     : t(
         'auto.components.terminal.quick.commands.TerminalQuickCommandDialog.length_over_limit',

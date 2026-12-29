@@ -47,17 +47,17 @@ export function plainSshOpenFailureText(
     case 'unknown-target':
       return translate(
         'auto.components.plainSshTerminal.unknownTarget',
-        'This SSH host is no longer saved in AICloud.'
+        'This SSH host is no longer saved in imeteo.'
       )
     case 'not-blocked':
       return translate(
         'auto.components.plainSshTerminal.notBlocked',
-        'AICloud can reach this host again, so use its terminals instead. Plain SSH is only for while AICloud can’t set up on the host.'
+        'imeteo can reach this host again, so use its terminals instead. Plain SSH is only for while imeteo can’t set up on the host.'
       )
     case 'already-open':
       return translate(
         'auto.components.plainSshTerminal.alreadyOpen',
-        'Another AICloud window already has a plain SSH terminal open to this host.'
+        'Another imeteo window already has a plain SSH terminal open to this host.'
       )
     case 'cancelled':
       return translate(
@@ -183,7 +183,7 @@ export function PlainSshTerminalView({
         kind: 'failed',
         message: translate(
           'auto.components.plainSshTerminal.terminalUnavailable',
-          'AICloud couldn’t open a terminal here.'
+          'imeteo couldn’t open a terminal here.'
         )
       })
       return

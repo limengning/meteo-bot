@@ -51,19 +51,19 @@ export function wslMoveRefusalMessage(
       if (refusal.detail === 'preview-failed') {
         return t(
           'wslMove.refusal.previewFailed',
-          'AICloud could not check these projects. Try again.'
+          'imeteo could not check these projects. Try again.'
         )
       }
       if (refusal.detail === WSL_MOVE_MAPPED_DRIVE_UNVERIFIABLE_DETAIL) {
         return t(
           'wslMove.refusal.mappedDriveUnverifiable',
-          'AICloud could not check a drive letter some projects are saved on. Make sure the drive is connected, then try again.'
+          'imeteo could not check a drive letter some projects are saved on. Make sure the drive is connected, then try again.'
         )
       }
       if (refusal.detail === 'start-failed') {
         return t(
           'wslMove.refusal.startFailed',
-          'AICloud lost contact with the move. Open this dialog again to see where it stands.'
+          'imeteo lost contact with the move. Open this dialog again to see where it stands.'
         )
       }
       return t(
@@ -86,7 +86,7 @@ export function wslMoveRefusalMessage(
       return context === 'preview'
         ? t(
             'wslMove.refusal.alreadyInFlightPreview',
-            'A move of {{distro}} is still finishing. Starting this move first finishes or undoes it where AICloud can.',
+            'A move of {{distro}} is still finishing. Starting this move first finishes or undoes it where imeteo can.',
             { distro }
           )
         : t(
@@ -149,14 +149,14 @@ export function wslMoveRefusalMessage(
       if (refusal.detail === WSL_MOVE_EARLIER_MOVE_WAITS_DETAIL) {
         return t(
           'wslMove.refusal.earlierMoveWaitsForText',
-          'This move did not start. AICloud is still finishing an earlier move into {{distro}}, which waits for unsaved changes in the files below. Save or undo those changes, then try again. If a file is not open, reopen the changes view where you edited it, such as All Changes. Restarting AICloud also finishes the earlier move, but can discard these changes.',
+          'This move did not start. imeteo is still finishing an earlier move into {{distro}}, which waits for unsaved changes in the files below. Save or undo those changes, then try again. If a file is not open, reopen the changes view where you edited it, such as All Changes. Restarting imeteo also finishes the earlier move, but can discard these changes.',
           { distro }
         )
       }
       if (refusal.detail === 'unsaved-text-not-kept') {
         return t(
           'wslMove.refusal.unsavedTextNotKept',
-          'Nothing was moved, because the move could not keep the unsaved changes in the files below. Save or undo those changes, then try again. If a file is not open, reopen the changes view where you edited it, such as All Changes. Restarting AICloud also lets the move start, but can discard these changes.'
+          'Nothing was moved, because the move could not keep the unsaved changes in the files below. Save or undo those changes, then try again. If a file is not open, reopen the changes view where you edited it, such as All Changes. Restarting imeteo also lets the move start, but can discard these changes.'
         )
       }
       return t(
@@ -173,19 +173,19 @@ export function wslMoveRefusalMessage(
     case 'wsl_move_distro_replaced':
       return t(
         'wslMove.refusal.distroReplaced',
-        '{{distro}} was replaced, restored or imported again since AICloud last used it, so nothing was moved. To go on with it as it is now, choose Move to host on the {{distro}} host in Settings.',
+        '{{distro}} was replaced, restored or imported again since imeteo last used it, so nothing was moved. To go on with it as it is now, choose Move to host on the {{distro}} host in Settings.',
         { distro }
       )
     case 'wsl_move_distro_unverified':
       return t(
         'wslMove.refusal.distroUnverified',
-        "AICloud couldn't check with Windows whether {{distro}} is still the same distro, so nothing was moved. Try again.",
+        "imeteo couldn't check with Windows whether {{distro}} is still the same distro, so nothing was moved. Try again.",
         { distro }
       )
     case 'wsl_move_finished_earlier_move':
       return t(
         'wslMove.refusal.finishedEarlierMove',
-        'AICloud first finished an earlier move into {{distro}}. Reload the window, then start this move again.',
+        'imeteo first finished an earlier move into {{distro}}. Reload the window, then start this move again.',
         { distro }
       )
   }
@@ -215,7 +215,7 @@ export function wslMoveBrowserLoginsNotCopied(reason: string, t: Translate = tra
     case 'destination-environment-missing':
       return t(
         'wslMove.result.browserLoginsHostUnknown',
-        'Browser logins were not copied, because AICloud could not identify the host’s browser profile. Sign in again in the host’s browser tabs.'
+        'Browser logins were not copied, because imeteo could not identify the host’s browser profile. Sign in again in the host’s browser tabs.'
       )
     case 'destination-partition-conflict':
       return t(

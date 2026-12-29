@@ -35,7 +35,7 @@ export const getAdvancedSearchEntry = createLocalizedCatalog(
         ])
       },
       uninstall: {
-        title: translate('settings.uninstall.title', 'Uninstall AICloud'),
+        title: translate('settings.uninstall.title', 'Uninstall imeteo'),
         description: translate(
           'settings.uninstall.searchDescription',
           'Remove agent hooks, the orca command, the orca serve server and hooks on SSH hosts.'
@@ -49,10 +49,10 @@ export const getAdvancedSearchEntry = createLocalizedCatalog(
         ])
       },
       deleteAccount: {
-        title: translate('settings.deleteAccount.title', 'Delete AICloud account'),
+        title: translate('settings.deleteAccount.title', 'Delete imeteo account'),
         description: translate(
           'settings.deleteAccount.description',
-          'Permanently deletes your AICloud account and its cloud data.'
+          'Permanently deletes your imeteo account and its cloud data.'
         ),
         keywords: searchKeywords([
           ['settings.deleteAccount.keywords.deleteAccount', 'delete account'],

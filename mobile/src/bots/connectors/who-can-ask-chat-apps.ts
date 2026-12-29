@@ -34,11 +34,10 @@ export function searchError(code: string, service: string, hostName: string, t: 
     case HOST_OFFLINE:
       return t('bots.items.write.offline', '{{host}} is offline.', { host: hostName })
     case 'signed_out':
-      return t(
-        'bots.host.errors.signedOut',
-        'Sign {{host}} in to AICloud to connect {{service}}.',
-        { host: hostName, service }
-      )
+      return t('bots.host.errors.signedOut', 'Sign {{host}} in to imeteo to connect {{service}}.', {
+        host: hostName,
+        service
+      })
     case 'rate_limited':
       return t('bots.slack.errors.rateLimited', 'Too many tries. Wait a minute, then try again.')
     default:

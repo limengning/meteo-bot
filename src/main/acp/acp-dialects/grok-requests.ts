@@ -144,7 +144,7 @@ function mcpElicitRequest(params: unknown): AcpRequestPresentation {
 }
 
 const PLAN_SHOWN_FEEDBACK =
-  'AICloud showed your plan to the user. Stop here and wait for their feedback or a request to implement it in a later turn.'
+  'imeteo showed your plan to the user. Stop here and wait for their feedback or a request to implement it in a later turn.'
 
 // Show the plan and abandon its approval gate so Grok waits for later user instructions.
 function settlePlanRequest(params: unknown): AcpRequestSettlement {

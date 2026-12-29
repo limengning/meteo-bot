@@ -269,7 +269,7 @@ export function MobileBotWebhookSecret(props: {
           generates && !choosesMode
             ? t(
                 'bots.webhooks.secret.generateNote',
-                'AICloud makes this secret. You copy it into {{sender}} next.',
+                'imeteo makes this secret. You copy it into {{sender}} next.',
                 { sender }
               )
             : undefined
@@ -287,7 +287,7 @@ export function MobileBotWebhookSecret(props: {
           segments={[
             {
               value: 'generate',
-              label: t('bots.webhooks.secret.modeGenerate', 'AICloud makes one')
+              label: t('bots.webhooks.secret.modeGenerate', 'imeteo makes one')
             },
             { value: 'paste', label: t('bots.webhooks.secret.modePaste', 'Paste the sender’s') }
           ]}
@@ -303,7 +303,7 @@ export function MobileBotWebhookSecret(props: {
           <SettingsNote>
             {t(
               'bots.webhooks.secret.generateNote',
-              'AICloud makes this secret. You copy it into {{sender}} next.',
+              'imeteo makes this secret. You copy it into {{sender}} next.',
               { sender }
             )}
           </SettingsNote>

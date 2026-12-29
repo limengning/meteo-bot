@@ -27,7 +27,7 @@ import { reportAfterClosedConnection } from './managed-server-reconnect'
 import { environmentFlag } from './remote-server-selection'
 
 const UNSUPPORTED_MESSAGE =
-  'This AICloud runtime cannot manage servers over SSH. Run this on the computer whose AICloud desktop app deployed the server, after updating AICloud there.'
+  'This imeteo runtime cannot manage servers over SSH. Run this on the computer whose imeteo desktop app deployed the server, after updating imeteo there.'
 
 // Windows promotion and readiness waits can take ten minutes; allow headroom on slow hosts.
 export const MANAGED_SERVER_ACTION_TIMEOUT_MS = 20 * 60_000
@@ -101,7 +101,7 @@ function report<TResult extends Outcome, TSettled extends TResult['outcome']>(
 ): void {
   const result = response.result
   if (!isSettled(result, settled)) {
-    const reason = result.reason ?? `The managed AICloud server action was ${result.outcome}.`
+    const reason = result.reason ?? `The managed imeteo server action was ${result.outcome}.`
     const step = nextStep?.(result)
     throw new RuntimeClientError(
       `managed_server_${result.outcome}`,

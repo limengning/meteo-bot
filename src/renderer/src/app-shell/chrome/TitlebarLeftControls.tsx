@@ -239,10 +239,8 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
         {showSidebar && !hasCustomTitleBar && showAppName && !isSecondaryWindow && (
           <ContextMenu onOpenChange={setAppNameMenuOpen}>
             <ContextMenuTrigger asChild>
-              <div className="titlebar-app-name" aria-label={t('auto.App.5096cbbc86', 'AICloud')}>
-                <span className="titlebar-app-name-main">
-                  {t('auto.App.5096cbbc86', 'AICloud')}
-                </span>
+              <div className="titlebar-app-name" aria-label={t('auto.App.5096cbbc86', 'imeteo')}>
+                <span className="titlebar-app-name-main">{t('auto.App.5096cbbc86', 'imeteo')}</span>
               </div>
             </ContextMenuTrigger>
             {hasOpenedAppNameMenu ? (

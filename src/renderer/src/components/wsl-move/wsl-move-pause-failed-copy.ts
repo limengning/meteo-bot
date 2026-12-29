@@ -19,13 +19,13 @@ export function wslMovePauseFailedMessage(
   if (detail === 'window-not-saved') {
     return t(
       'wslMove.refusal.windowNotSaved',
-      'Nothing was moved, because an AICloud window could not save its unsaved text in time. Try again.'
+      'Nothing was moved, because an imeteo window could not save its unsaved text in time. Try again.'
     )
   }
   if (windowTitle) {
     return t(
       'wslMove.refusal.windowNotPaused',
-      'Nothing was moved, because AICloud could not pause its window “{{window}}”. Try again. If this keeps happening, close that window first.',
+      'Nothing was moved, because imeteo could not pause its window “{{window}}”. Try again. If this keeps happening, close that window first.',
       { window: windowTitle }
     )
   }
@@ -41,30 +41,30 @@ export function wslMovePauseFailedMessage(
     return names
       ? t(
           'wslMove.refusal.unknownTerminalsNamed',
-          'Nothing was moved, because AICloud can’t tell which folder these terminals are in: {{names}}. Close them, then try again.',
+          'Nothing was moved, because imeteo can’t tell which folder these terminals are in: {{names}}. Close them, then try again.',
           { names }
         )
       : t(
           'wslMove.refusal.unknownTerminals',
-          'Nothing was moved, because AICloud can’t tell which folder some open terminals are in. Close any floating, setup and sign-in terminals, then try again.'
+          'Nothing was moved, because imeteo can’t tell which folder some open terminals are in. Close any floating, setup and sign-in terminals, then try again.'
         )
   }
   if (pauseReason === 'exit_outside_daemon') {
     return names
       ? t(
           'wslMove.refusal.outsideTerminalsNamed',
-          'Nothing was moved, because AICloud can’t tell which folder these terminals are in: {{names}}. Close them, or restart AICloud to close them, then try again.',
+          'Nothing was moved, because imeteo can’t tell which folder these terminals are in: {{names}}. Close them, or restart imeteo to close them, then try again.',
           { names }
         )
       : t(
           'wslMove.refusal.outsideTerminals',
-          'Nothing was moved, because AICloud can’t tell which folder some open terminals are in. Restart AICloud to close them, then try again.'
+          'Nothing was moved, because imeteo can’t tell which folder some open terminals are in. Restart imeteo to close them, then try again.'
         )
   }
   if (pauseReason === 'exit_daemon_silent') {
     return t(
       'wslMove.refusal.terminalServiceSilent',
-      'Nothing was moved, because AICloud’s terminal service did not answer. Try again in a minute. If this keeps happening, restart AICloud.'
+      'Nothing was moved, because imeteo’s terminal service did not answer. Try again in a minute. If this keeps happening, restart imeteo.'
     )
   }
   if (pauseReason === 'exit_other_daemon') {
@@ -72,7 +72,7 @@ export function wslMovePauseFailedMessage(
   }
   return t(
     'wslMove.refusal.pauseFailed',
-    'AICloud could not pause the terminals in these projects, so nothing was moved. Paused terminals start again when you open them. Try again.'
+    'imeteo could not pause the terminals in these projects, so nothing was moved. Paused terminals start again when you open them. Try again.'
   )
 }
 
@@ -81,23 +81,23 @@ function otherDaemonMessage(otherDaemon: WslMoveRefusal['otherDaemon'], t: Trans
     case 'newer':
       return t(
         'wslMove.refusal.newerTerminalService',
-        'Nothing was moved, because terminals from a newer version of AICloud are still running. Reopen them from a terminal that says it was opened in a newer version, or update AICloud. Then try again.'
+        'Nothing was moved, because terminals from a newer version of imeteo are still running. Reopen them from a terminal that says it was opened in a newer version, or update imeteo. Then try again.'
       )
     case 'newer-with-chats':
       return t(
         'wslMove.refusal.newerTerminalServiceChats',
-        'Nothing was moved, because a newer version of AICloud is still running terminals and chats. Update AICloud, or end those chats, then try again.'
+        'Nothing was moved, because a newer version of imeteo is still running terminals and chats. Update imeteo, or end those chats, then try again.'
       )
     case 'older':
       return t(
         'wslMove.refusal.olderTerminalService',
-        'Nothing was moved, because terminals from an older version of AICloud are still running. Restart AICloud to reconnect to them, then try again.'
+        'Nothing was moved, because terminals from an older version of imeteo are still running. Restart imeteo to reconnect to them, then try again.'
       )
     case 'unknown':
     case undefined:
       return t(
         'wslMove.refusal.unknownTerminalService',
-        'Nothing was moved, because AICloud can’t tell whether another version of its terminal service is still running. Try again in a minute. If this keeps happening, restart your computer.'
+        'Nothing was moved, because imeteo can’t tell whether another version of its terminal service is still running. Try again in a minute. If this keeps happening, restart your computer.'
       )
   }
 }

@@ -6,8 +6,8 @@ import {
 /** How the text Orca puts ahead of a person's words can open. */
 const ORCA_CONTEXT_OPENINGS = [
   '[Orca: ',
-  '[AICloud rules update: ',
-  '[AICloud sent this ',
+  '[imeteo rules update: ',
+  '[imeteo sent this ',
   '[Your MEMORY.md changed outside this chat',
   '[Your memory/ topic files changed outside this chat',
   '[Your SOUL.md was updated;',

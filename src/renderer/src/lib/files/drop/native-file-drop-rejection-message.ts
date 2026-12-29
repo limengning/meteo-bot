@@ -14,8 +14,8 @@ export function getNativeFileDropRejectionMessage(data: NativeFileDropRejectedPa
       description: describeDropTempCopyFailure(data.commonReason),
       title: translate(
         'auto.hooks.useGlobalFileDrop.nativeDropTempCopyFailed',
-        "AICloud couldn't copy {{count}} dropped files.",
-        { count: data.pathCount, defaultValue_one: "AICloud couldn't copy {{count}} dropped file." }
+        "imeteo couldn't copy {{count}} dropped files.",
+        { count: data.pathCount, defaultValue_one: "imeteo couldn't copy {{count}} dropped file." }
       )
     }
   }
@@ -28,7 +28,7 @@ export function getNativeFileDropRejectionMessage(data: NativeFileDropRejectedPa
       ),
       title: translate(
         'auto.hooks.useGlobalFileDrop.nativeDropUnresolvedPaths',
-        "AICloud couldn't read a path for the dropped files."
+        "imeteo couldn't read a path for the dropped files."
       )
     }
   }

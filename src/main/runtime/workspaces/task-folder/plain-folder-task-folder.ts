@@ -212,11 +212,11 @@ export async function materializePlainFolderTaskFolder(args: {
         failure === 'cross-device'
           ? translate(
               'newWorkspace.looseFilesAcrossDrives',
-              'AICloud couldn’t link some files outside Git across drives. Open them in the project folder or create a workspace on the same drive as the project.'
+              'imeteo couldn’t link some files outside Git across drives. Open them in the project folder or create a workspace on the same drive as the project.'
             )
           : translate(
               'newWorkspace.looseFilesUnavailable',
-              'AICloud couldn’t link some files outside Git to this workspace. Open them in the project folder.'
+              'imeteo couldn’t link some files outside Git to this workspace. Open them in the project folder.'
             )
       )
     }

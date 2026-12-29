@@ -1056,8 +1056,8 @@ export function commonIssues(endpoints: string[]): CommonIssue[] {
     firewall.id = 'firewall-' + port;
     firewall.title = mobileT('diagnostics.troubleshootCommonIssues.firewallIssue', 'Port {{port}} is blocked').replace('{{port}}', port);
     firewall.steps = [
-      mobileT('diagnostics.troubleshootCommonIssues.macosFirewall', 'macOS: System Settings → Network → Firewall — allow AICloud.'),
-      mobileT('diagnostics.troubleshootCommonIssues.windowsFirewall', 'Windows: Defender Firewall → Allow app — enable AICloud for Private networks.'),
+      mobileT('diagnostics.troubleshootCommonIssues.macosFirewall', 'macOS: System Settings → Network → Firewall — allow imeteo.'),
+      mobileT('diagnostics.troubleshootCommonIssues.windowsFirewall', 'Windows: Defender Firewall → Allow app — enable imeteo for Private networks.'),
       mobileT('diagnostics.troubleshootCommonIssues.linuxFirewall', 'Linux: sudo ufw allow {{port}}').replace('{{port}}', port),
       mobileT('diagnostics.troubleshootCommonIssues.restrictedNetwork', 'Corporate/school networks may block P2P — try a personal hotspot.')
     ];
@@ -1065,10 +1065,10 @@ export function commonIssues(endpoints: string[]): CommonIssue[] {
   }
   const desktop = new CommonIssue();
   desktop.id = 'desktop';
-  desktop.title = mobileT('diagnostics.troubleshootCommonIssues.desktopIssue', 'AICloud isn’t running on the computer');
+  desktop.title = mobileT('diagnostics.troubleshootCommonIssues.desktopIssue', 'imeteo isn’t running on the computer');
   desktop.steps = [
-    mobileT('diagnostics.troubleshootCommonIssues.openDesktop', 'AICloud must be open on your desktop to accept connections.'),
-    mobileT('diagnostics.troubleshootCommonIssues.restartDesktop', 'Try restarting AICloud — the companion server starts on launch.'),
+    mobileT('diagnostics.troubleshootCommonIssues.openDesktop', 'imeteo must be open on your desktop to accept connections.'),
+    mobileT('diagnostics.troubleshootCommonIssues.restartDesktop', 'Try restarting imeteo — the companion server starts on launch.'),
     mobileT('diagnostics.troubleshootCommonIssues.pairAfterUpdate', 'After an update, you may need to re-pair via QR code.')
   ];
   out.push(desktop);
@@ -1103,7 +1103,7 @@ export function commonIssues(endpoints: string[]): CommonIssue[] {
   notifications.id = 'notifications';
   notifications.title = mobileT('diagnostics.troubleshootCommonIssues.notificationsIssue', 'Notifications don’t arrive');
   notifications.steps = [
-    mobileT('diagnostics.troubleshootCommonIssues.allowNotifications', 'Check that system settings allow AICloud notifications and that Focus or Do Not Disturb is off.'),
+    mobileT('diagnostics.troubleshootCommonIssues.allowNotifications', 'Check that system settings allow imeteo notifications and that Focus or Do Not Disturb is off.'),
     mobileT('diagnostics.troubleshootCommonIssues.notificationNetwork', 'Try cellular or another Wi-Fi network. If alerts arrive after switching, your network may be delaying delivery.')
   ];
   out.push(notifications);

@@ -17,16 +17,16 @@ export function isRpcMethodAllowedUnderManagedGate(methodName: string): boolean 
 export function managedAuthGateErrorMessage(gate: OrcaManagedAuthGateState): string {
   switch (gate.reason) {
     case 'policy-invalid':
-      return `AICloud is locked because the device's organization policy is invalid (${gate.error ?? 'unknown error'}). Contact your IT administrator.`
+      return `imeteo is locked because the device's organization policy is invalid (${gate.error ?? 'unknown error'}). Contact your IT administrator.`
     case 'org-switch-required':
-      return 'Switch to an organization approved for this device before using AICloud (`orca auth login`).'
+      return 'Switch to an organization approved for this device before using imeteo (`orca auth login`).'
     case 'org-mismatch':
-      return 'AICloud is managed by your organization. Sign in with an account belonging to an approved organization (`orca auth login`).'
+      return 'imeteo is managed by your organization. Sign in with an account belonging to an approved organization (`orca auth login`).'
     case 'offline-grace-expired':
       return 'Your organization session needs to be refreshed online. Reconnect to the internet and sign in again (`orca auth login`).'
     case 'sign-in-required':
     case undefined:
-      return 'Sign in is required by your organization before using AICloud (`orca auth login`).'
+      return 'Sign in is required by your organization before using imeteo (`orca auth login`).'
   }
 }
 

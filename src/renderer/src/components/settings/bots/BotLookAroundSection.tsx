@@ -206,7 +206,7 @@ export function BotLookAroundSection({
                 <br />
                 {t(
                   'settings.bots.lookAround.whileRunning',
-                  'AICloud must be running on this computer.',
+                  'imeteo must be running on this computer.',
                   { name: bot.name }
                 )}
               </>

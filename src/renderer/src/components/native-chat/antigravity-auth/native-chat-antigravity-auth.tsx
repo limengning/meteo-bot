@@ -115,7 +115,7 @@ async function applyAntigravityChatAuthMethod(
         ? cause.message
         : t(
             'components.native-chat.antigravityAuth.switchFailed',
-            "AICloud couldn't change how Antigravity signs in. Try again."
+            "imeteo couldn't change how Antigravity signs in. Try again."
           )
     )
   }

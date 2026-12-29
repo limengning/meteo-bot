@@ -31,11 +31,11 @@ export async function isWebHostUnreachableAtStartup(error: unknown): Promise<boo
 /** Report unreachable host and reload cleanly when its independently reconnecting transport becomes ready. */
 export function announceWebHostUnreachableAtStartup(signal: AbortSignal): void {
   toast.error(
-    translate('auto.startup.webHostUnreachable.title', "Couldn't reach your AICloud host"),
+    translate('auto.startup.webHostUnreachable.title', "Couldn't reach your imeteo host"),
     {
       description: translate(
         'auto.startup.webHostUnreachable.description',
-        "Nothing was lost. AICloud will reload when the host answers, and won't save changes until then."
+        "Nothing was lost. imeteo will reload when the host answers, and won't save changes until then."
       ),
       duration: Infinity,
       dismissible: true,

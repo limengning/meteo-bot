@@ -165,14 +165,14 @@ export function slackMirrorView(
     blocked === 'thread_unavailable'
       ? {
           key: 'components.native-chat.slackMirror.offUnavailable',
-          text: 'Only in AICloud · thread unavailable'
+          text: 'Only in imeteo · thread unavailable'
         }
       : blocked === 'not_in_channel'
         ? {
             key: 'components.native-chat.slackMirror.offNotInChannel',
-            text: 'Only in AICloud · not in channel'
+            text: 'Only in imeteo · not in channel'
           }
-        : { key: 'components.native-chat.slackMirror.off', text: 'Only in AICloud' }
+        : { key: 'components.native-chat.slackMirror.off', text: 'Only in imeteo' }
   const short: SlackMirrorCopy = dm
     ? { key: 'components.native-chat.slackMirror.shortDm', text: 'Slack DM' }
     : channel
@@ -245,7 +245,7 @@ function mirrorDetail(
   if (at.ownDm) {
     return {
       key: 'components.native-chat.slackMirror.detailOwnDm',
-      text: "Your messages and {{bot}}'s replies. Only you see this DM. Tool calls and workers stay in AICloud.",
+      text: "Your messages and {{bot}}'s replies. Only you see this DM. Tool calls and workers stay in imeteo.",
       values
     }
   }
@@ -253,31 +253,31 @@ function mirrorDetail(
     return at.starter
       ? {
           key: 'components.native-chat.slackMirror.detailTheirDm',
-          text: "Your messages and {{bot}}'s replies. {{name}} sees them in their DM. Tool calls and workers stay in AICloud.",
+          text: "Your messages and {{bot}}'s replies. {{name}} sees them in their DM. Tool calls and workers stay in imeteo.",
           values: { ...values, name: at.starter }
         }
       : {
           key: 'components.native-chat.slackMirror.detailSomeonesDm',
-          text: "Your messages and {{bot}}'s replies. The person in this DM sees them. Tool calls and workers stay in AICloud.",
+          text: "Your messages and {{bot}}'s replies. The person in this DM sees them. Tool calls and workers stay in imeteo.",
           values
         }
   }
   if (!at.channel) {
     return {
       key: 'components.native-chat.slackMirror.detailThread',
-      text: "Your messages and {{bot}}'s replies. Everyone in the channel can see them. Tool calls and workers stay in AICloud.",
+      text: "Your messages and {{bot}}'s replies. Everyone in the channel can see them. Tool calls and workers stay in imeteo.",
       values
     }
   }
   return at.facts?.external
     ? {
         key: 'components.native-chat.slackMirror.detailExternal',
-        text: "Your messages and {{bot}}'s replies. Everyone in {{channel}} can see them, including people outside your workspace. Tool calls and workers stay in AICloud.",
+        text: "Your messages and {{bot}}'s replies. Everyone in {{channel}} can see them, including people outside your workspace. Tool calls and workers stay in imeteo.",
         values
       }
     : {
         key: 'components.native-chat.slackMirror.detailChannel',
-        text: "Your messages and {{bot}}'s replies. Everyone in {{channel}} can see them. Tool calls and workers stay in AICloud.",
+        text: "Your messages and {{bot}}'s replies. Everyone in {{channel}} can see them. Tool calls and workers stay in imeteo.",
         values
       }
 }

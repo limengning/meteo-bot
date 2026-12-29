@@ -33,7 +33,7 @@ export function pluginTrustWarnings(trust: PluginTrust, t: Translate = translate
     warnings.push(
       t(
         'auto.components.settings.PluginConsentDialog.fullAccessWarning',
-        'Full access: runs as a normal program and can read your files, use your saved logins and SSH keys, use the network, run other programs and control AICloud, including your terminals and agents.'
+        'Full access: runs as a normal program and can read your files, use your saved logins and SSH keys, use the network, run other programs and control imeteo, including your terminals and agents.'
       )
     )
   }
@@ -54,7 +54,7 @@ export function pluginTrustWarnings(trust: PluginTrust, t: Translate = translate
     warnings.push(
       t(
         'auto.components.settings.PluginConsentDialog.uiWarning',
-        "Runs the publisher's code inside AICloud to draw its view. AICloud shows what it can access and asks before enabling it."
+        "Runs the publisher's code inside imeteo to draw its view. imeteo shows what it can access and asks before enabling it."
       )
     )
   }

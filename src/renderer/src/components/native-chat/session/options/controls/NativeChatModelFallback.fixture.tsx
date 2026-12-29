@@ -10,7 +10,7 @@ const head = JSON.stringify({
   to: { model: 'claude-opus-4-8' }
 })
 const raw = {
-  text: 'Claude sent content AICloud cannot display yet',
+  text: 'Claude sent content imeteo cannot display yet',
   providerFrame: {
     provider: 'claude',
     kind: 'message:assistant:content:fallback',

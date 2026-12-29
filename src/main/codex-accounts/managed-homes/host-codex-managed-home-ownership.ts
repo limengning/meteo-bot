@@ -165,7 +165,7 @@ function* evaluate({
     if (isDefinitiveAbsence(error)) {
       return {
         kind: 'untrusted',
-        reason: 'Managed Codex home is missing AICloud ownership marker.'
+        reason: 'Managed Codex home is missing imeteo ownership marker.'
       }
     }
     return { kind: 'indeterminate', error }

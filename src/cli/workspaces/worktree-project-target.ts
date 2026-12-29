@@ -105,7 +105,7 @@ export async function resolveProjectCreateTarget(
     if (error instanceof RuntimeClientError && error.code === 'method_not_found') {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'This AICloud server does not support project host setup yet. Update AICloud on the server and try again.'
+        'This imeteo server does not support project host setup yet. Update imeteo on the server and try again.'
       )
     }
     throw error
@@ -210,6 +210,6 @@ export async function getCreateRepoTarget(
   }
   throw new RuntimeClientError(
     'invalid_argument',
-    'Missing repo selector. Pass --repo or run from inside an AICloud-managed worktree.'
+    'Missing repo selector. Pass --repo or run from inside an imeteo-managed worktree.'
   )
 }

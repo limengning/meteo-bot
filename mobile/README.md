@@ -1,10 +1,10 @@
-# AICloud Mobile
+# imeteo Mobile
 
-React Native companion app for AICloud. Monitor worktrees, view terminal output, and send commands from your phone.
+React Native companion app for imeteo. Monitor worktrees, view terminal output, and send commands from your phone.
 
 Local development uses two processes:
 
-- AICloud desktop/Electron from the repo root. This hosts the mobile WebSocket RPC server on port `6768`.
+- imeteo desktop/Electron from the repo root. This hosts the mobile WebSocket RPC server on port `6768`.
 - Expo Metro from `mobile/`. This serves the React Native app on port `8081`.
 
 Unless a command says otherwise, run mobile app commands from the `mobile/` directory.
@@ -19,7 +19,7 @@ The Node commands `pnpm rpc:diff` and `pnpm rpc:record` use a development depend
 - Expo Go on your phone, or a development client build when native modules are needed
 - Phone and desktop on the same LAN when testing a physical phone
 
-## Start Desktop AICloud
+## Start Desktop imeteo
 
 From the repository root:
 
@@ -69,9 +69,9 @@ generated from older inputs. Expo caches iOS Simulator builds only, not physical
 `pnpm native fingerprint` prints the current hashes. On pull requests, the `Mobile native fingerprint`
 job reports in its summary whether the PR changes them, which means dev clients need a native rebuild.
 
-## Pair With Desktop AICloud
+## Pair With Desktop imeteo
 
-1. Open AICloud desktop.
+1. Open imeteo desktop.
 2. Go to Settings > Mobile.
 3. Scan the pairing QR code from the mobile app.
 4. Confirm the mobile host endpoint is `ws://<desktop-ip>:6768`.
@@ -275,7 +275,7 @@ To exercise the block screen locally: set `MIN_COMPATIBLE_DESKTOP_VERSION = 999`
 
 ## Mock Server
 
-Develop the mobile app without a running AICloud desktop instance:
+Develop the mobile app without a running imeteo desktop instance:
 
 ```bash
 pnpm mock-server           # starts mock WebSocket server on port 6768
@@ -298,10 +298,10 @@ Read on every request, so behaviour can be flipped mid-session without a restart
 - `MOCK_TERMINAL_LIST_MODE_FILE` (default `orca-mock-terminal-list-mode` in the system temporary directory) — `omit` returns an empty terminal list, `other` returns a list that omits the chat handle, anything else lists it.
 - `MOCK_TERMINAL_STREAM_MODE_FILE` (default `orca-mock-terminal-stream-mode` in the system temporary directory) — `dead` answers a subscribe with `subscribed` then `end` (a gone PTY), which is what exercises the rearm bound and terminal prune; anything else streams normally.
 
-## Connecting to Real AICloud
+## Connecting to Real imeteo
 
-1. Start AICloud desktop
-2. In AICloud, go to Settings > Mobile and scan the QR code with this app
+1. Start imeteo desktop
+2. In imeteo, go to Settings > Mobile and scan the QR code with this app
 3. The QR encodes the connection endpoint, device token, and the desktop's public key for encryption
 
 ## Map Of The Code

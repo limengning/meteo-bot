@@ -5,8 +5,8 @@ export function pluginDisplayNameFromKey(pluginKey: string): string {
     .at(-1)!
     .split(/[-_]+/)
     .map((word) =>
-      ['orca', 'aicloud'].includes(word.toLowerCase())
-        ? 'AICloud'
+      ['orca', 'aicloud', 'imeteo'].includes(word.toLowerCase())
+        ? 'imeteo'
         : `${word[0]?.toUpperCase() ?? ''}${word.slice(1)}`
     )
     .join(' ')

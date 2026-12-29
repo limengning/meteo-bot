@@ -130,7 +130,7 @@ describe('server sign-in requests', () => {
     vi.stubGlobal('fetch', answer(status, json))
 
     await expect(pollServerSignInRequest(CONFIG, CLAIM, signal())).rejects.toThrow(
-      `AICloud answered ${status} while waiting for approval. Start again.`
+      `imeteo answered ${status} while waiting for approval. Start again.`
     )
   })
 

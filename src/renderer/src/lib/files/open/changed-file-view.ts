@@ -23,8 +23,8 @@ export function changedFileOpenLabel(
 ): string {
   if (target === 'orca-browser') {
     return placement === 'side'
-      ? t('files.changedFile.openInOrcaBrowserToSide', 'Open in AICloud Browser to the Side')
-      : t('auto.components.right.sidebar.FileExplorerRow.dd112c81d2', 'Open in AICloud Browser')
+      ? t('files.changedFile.openInOrcaBrowserToSide', 'Open in imeteo Browser to the Side')
+      : t('auto.components.right.sidebar.FileExplorerRow.dd112c81d2', 'Open in imeteo Browser')
   }
   if (target === 'markdown-preview') {
     return placement === 'side'

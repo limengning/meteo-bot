@@ -119,7 +119,7 @@ export function RemoteMobilePairingPane({
               <p className="font-medium text-foreground">
                 {t(
                   'components.settings.mobile.remote.updateRequired',
-                  'Update AICloud on {{host}} to pair a phone from here.',
+                  'Update imeteo on {{host}} to pair a phone from here.',
                   h
                 )}
               </p>
@@ -161,11 +161,11 @@ export function RemoteMobilePairingPane({
                     onSelect={() => remote.changeConnectionMode('automatic')}
                     title={t(
                       'auto.components.settings.MobilePairingConnectionOptions.anywhereTitle',
-                      'AICloud Relay'
+                      'imeteo Relay'
                     )}
                     description={t(
                       'components.settings.mobile.remote.relayDescription',
-                      'Phone can be on cellular or any Wi‑Fi. Uses {{host}}’s AICloud account.',
+                      'Phone can be on cellular or any Wi‑Fi. Uses {{host}}’s imeteo account.',
                       h
                     )}
                   />
@@ -230,7 +230,7 @@ export function RemoteMobilePairingPane({
                   <p className="font-medium">
                     {t(
                       'components.settings.mobile.remote.relaySignedOutTitle',
-                      '{{host}} needs to sign in to AICloud for Relay.',
+                      '{{host}} needs to sign in to imeteo for Relay.',
                       h
                     )}
                   </p>
@@ -266,7 +266,7 @@ export function RemoteMobilePairingPane({
                           ) : null}
                           {t(
                             'components.settings.mobile.remote.signInHost',
-                            'Sign {{host}} in to AICloud',
+                            'Sign {{host}} in to imeteo',
                             h
                           )}
                         </Button>
@@ -285,7 +285,7 @@ export function RemoteMobilePairingPane({
                 <p>
                   {t(
                     'components.settings.mobile.remote.relayNotEntitled',
-                    'AICloud Relay isn’t included with the AICloud account {{host}} is signed in to.',
+                    'imeteo Relay isn’t included with the imeteo account {{host}} is signed in to.',
                     h
                   )}
                 </p>
@@ -325,7 +325,7 @@ export function RemoteMobilePairingPane({
           <p className="text-xs text-muted-foreground" data-testid="remote-mobile-relay-only-note">
             {t(
               'components.settings.mobile.remote.relayOnlyNote',
-              'Relay only: {{host}} only listens on itself, so your phone connects through AICloud Relay.',
+              'Relay only: {{host}} only listens on itself, so your phone connects through imeteo Relay.',
               h
             )}
           </p>

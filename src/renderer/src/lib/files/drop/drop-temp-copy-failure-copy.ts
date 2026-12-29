@@ -12,7 +12,7 @@ export function describeDropTempCopyFailure(
     case 'changed':
       return translate(
         'auto.lib.dropTempCopyFailure.changed',
-        'The file changed while AICloud was copying it. Try the drop again.'
+        'The file changed while imeteo was copying it. Try the drop again.'
       )
     case 'out-of-space':
       return translate(
@@ -22,12 +22,12 @@ export function describeDropTempCopyFailure(
     case 'storage-unavailable':
       return translate(
         'auto.lib.dropTempCopyFailure.storageUnavailable',
-        "AICloud couldn't create storage for dropped files."
+        "imeteo couldn't create storage for dropped files."
       )
     case 'storage-not-private':
       return translate(
         'auto.lib.dropTempCopyFailure.storageNotPrivate',
-        "AICloud's storage for dropped files can be read by other users, so nothing was copied."
+        "imeteo's storage for dropped files can be read by other users, so nothing was copied."
       )
     case 'timed-out':
       return translate(
@@ -42,12 +42,12 @@ export function describeDropTempCopyFailure(
     case 'too-large':
       return translate(
         'auto.lib.dropTempCopyFailure.tooLarge',
-        "Too large to copy, so AICloud couldn't hand it to the agent."
+        "Too large to copy, so imeteo couldn't hand it to the agent."
       )
     case 'storage-full':
       return translate(
         'auto.lib.dropTempCopyFailure.storageFull',
-        "AICloud's storage for dropped files is full, so AICloud couldn't hand it to the agent."
+        "imeteo's storage for dropped files is full, so imeteo couldn't hand it to the agent."
       )
     case 'copy-failed':
     case undefined:

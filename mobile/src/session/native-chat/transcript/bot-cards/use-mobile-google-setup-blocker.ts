@@ -111,13 +111,9 @@ export function useMobileGoogleSetupBlocker(
       copiedFor === blocker.kind
         ? t('chat.botCards.google.copied', 'Copied. Send it to your Google admin.')
         : elsewhere
-          ? t(
-              'chat.botCards.google.action.orOnComputer',
-              '{{action}} in AICloud on your computer',
-              {
-                action: googleSetupActionText(t, locale, elsewhere)
-              }
-            )
+          ? t('chat.botCards.google.action.orOnComputer', '{{action}} in imeteo on your computer', {
+              action: googleSetupActionText(t, locale, elsewhere)
+            })
           : null,
     actions: pressed.flatMap(({ action, press }) =>
       press

@@ -30,7 +30,7 @@ export function MobileRelaySignInPanel({
         <p className="min-w-0 flex-1 text-xs text-muted-foreground">
           {t(
             'auto.components.settings.MobilePairingConnectionOptions.relaySignInDetail',
-            'Signs this desktop in to AICloud and routes the phone through AICloud’s servers. LAN does not need an account.'
+            'Signs this desktop in to imeteo and routes the phone through imeteo’s servers. LAN does not need an account.'
           )}
         </p>
       )}

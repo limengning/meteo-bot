@@ -174,12 +174,12 @@ export function MobileBotGitHubSetup(props: {
                 failed
                   ? undefined
                   : joinSentences([
-                      t('bots.connect.opensOnHost', 'Opens in AICloud’s browser on {{host}}.', {
+                      t('bots.connect.opensOnHost', 'Opens in imeteo’s browser on {{host}}.', {
                         host: hostName
                       }),
                       t(
                         'bots.github.connect.readsOnly',
-                        'AICloud only reads your GitHub username and id.'
+                        'imeteo only reads your GitHub username and id.'
                       )
                     ])
               }
@@ -234,21 +234,21 @@ export function MobileBotGitHubSetup(props: {
             <ListRow
               leading={<ArrowUpRight size={18} color={colors.accentBlue} />}
               accent
-              title={t('bots.github.setup.install', 'Install the AICloud app')}
+              title={t('bots.github.setup.install', 'Install the imeteo app')}
               subtitle={
                 state?.ipAllowListBlocked
                   ? t(
                       'bots.github.connect.ipAllowList',
-                      'Your organization\'s IP allow list blocks AICloud. In your GitHub organization settings, under IP allow list, turn on "Enable IP allow list configuration for installed GitHub Apps".'
+                      'Your organization\'s IP allow list blocks imeteo. In your GitHub organization settings, under IP allow list, turn on "Enable IP allow list configuration for installed GitHub Apps".'
                     )
                   : trip.status === 'linked' && trip.link?.install === 'requested'
                     ? t(
                         'bots.github.connect.requested',
-                        'An owner of the organization has been asked to approve the AICloud app.'
+                        'An owner of the organization has been asked to approve the imeteo app.'
                       )
                     : t(
                         'bots.github.connect.notInstalled',
-                        'The AICloud app is not on any of your repositories yet.'
+                        'The imeteo app is not on any of your repositories yet.'
                       )
               }
               subtitleLines={state?.ipAllowListBlocked ? 0 : 2}

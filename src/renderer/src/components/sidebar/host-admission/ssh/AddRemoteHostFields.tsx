@@ -150,7 +150,7 @@ export function SshHostFields({
           <p className="text-xs text-muted-foreground">
             {t(
               'auto.components.sidebar.AddRemoteHostDialog.identityFileFromConfigHint',
-              'Left empty on purpose: AICloud uses every key ~/.ssh/config resolves for {{value0}}. Type a path to use just that key.',
+              'Left empty on purpose: imeteo uses every key ~/.ssh/config resolves for {{value0}}. Type a path to use just that key.',
               { value0: configIdentityAlias }
             )}
           </p>
@@ -227,7 +227,7 @@ export function RemoteServerFields({
     >
       <div className="space-y-1.5">
         <Label htmlFor="add-server-name">
-          {t('auto.components.sidebar.AddRemoteHostDialog.nameInOrca', 'Name in AICloud')}
+          {t('auto.components.sidebar.AddRemoteHostDialog.nameInOrca', 'Name in imeteo')}
         </Label>
         <Input
           id="add-server-name"
@@ -263,7 +263,7 @@ export function RemoteServerFields({
         <p id="add-server-pairing-code-help" className="text-xs text-muted-foreground">
           {t(
             'auto.components.sidebar.AddRemoteHostDialog.pairingHelpShareComputer',
-            'Create this under Settings → Remote AICloud Servers → Share this computer on the other computer.'
+            'Create this under Settings → Remote imeteo Servers → Share this computer on the other computer.'
           )}
         </p>
         {inputError ? (

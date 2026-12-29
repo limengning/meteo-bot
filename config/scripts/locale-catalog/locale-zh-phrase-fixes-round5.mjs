@@ -1,17 +1,17 @@
 // Chinese phrase fixes from high-visibility UI audit round 5.
 export const ZH_PHRASE_FIXES_ROUND5 = [
-  { pattern: /气象智云集成开发环境/g, replacement: '气象智云 IDE', whenEnIncludes: 'AICloud IDE' },
-  { pattern: /气象智云第一/g, replacement: '气象智云优先', whenEnIncludes: 'AICloud first' },
+  { pattern: /imeteo 集成开发环境/g, replacement: 'imeteo IDE', whenEnIncludes: 'imeteo IDE' },
+  { pattern: /imeteo 第一/g, replacement: 'imeteo 优先', whenEnIncludes: 'imeteo first' },
   {
-    pattern: /气象智云移动(?!端)/g,
-    replacement: '气象智云移动端',
-    whenEnIncludes: 'AICloud Mobile'
+    pattern: /imeteo 移动(?!端)/g,
+    replacement: 'imeteo 移动端',
+    whenEnIncludes: 'imeteo Mobile'
   },
-  { pattern: /认识气象智云/g, replacement: '了解气象智云', whenEnIncludes: 'Get to know AICloud' },
+  { pattern: /认识 imeteo/g, replacement: '了解 imeteo', whenEnIncludes: 'Get to know imeteo' },
   {
-    pattern: /正在重新启动气象智云/g,
-    replacement: '正在重启气象智云',
-    whenEnIncludes: 'Restarting AICloud'
+    pattern: /正在重新启动 imeteo/g,
+    replacement: '正在重启 imeteo',
+    whenEnIncludes: 'Restarting imeteo'
   },
   { pattern: /Linear([\u4e00-\u9fff])/g, replacement: 'Linear $1', whenEnIncludes: 'Linear' },
   { pattern: /Codex([\u4e00-\u9fff])/g, replacement: 'Codex $1', whenEnIncludes: 'Codex' },
@@ -47,8 +47,8 @@ export const ZH_PHRASE_FIXES_ROUND5 = [
     whenEnIncludes: 'actionable issues'
   },
   {
-    pattern: /显示 ?气象智云 ?移动按钮/g,
-    replacement: '显示气象智云移动端按钮',
-    whenEnIncludes: 'Show AICloud Mobile Button'
+    pattern: /显示 ?imeteo ?移动按钮/g,
+    replacement: '显示 imeteo 移动端按钮',
+    whenEnIncludes: 'Show imeteo Mobile Button'
   }
 ]

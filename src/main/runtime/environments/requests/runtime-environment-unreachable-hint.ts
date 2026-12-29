@@ -20,7 +20,7 @@ export function withRuntimeUnreachableHint(
     case 'wsl':
       // WSL is reached locally through wsl.exe; a Tailscale hint cannot help.
       return REMOTE_RUNTIME_UNREACHABLE_RE.test(message)
-        ? `${message} The AICloud server in the WSL distro ${host.deployment.distro} isn’t answering; connect it again in Settings → Remote AICloud Servers → WSL hosts.`
+        ? `${message} The imeteo server in the WSL distro ${host.deployment.distro} isn’t answering; connect it again in Settings → Remote imeteo Servers → WSL hosts.`
         : message
   }
 }

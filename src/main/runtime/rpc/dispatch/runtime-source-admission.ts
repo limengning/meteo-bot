@@ -23,7 +23,7 @@ export function runtimeSourceFence(request: RpcRequest, meta: RpcEnvelopeMeta): 
       request.id,
       meta,
       'runtime_source_unverifiable',
-      'This AICloud does not know which profile it serves, so it cannot confirm it is the AICloud that launched this terminal. Nothing was run.'
+      'This imeteo does not know which profile it serves, so it cannot confirm it is the imeteo that launched this terminal. Nothing was run.'
     )
   }
   if (sourceId !== parsed.data.sourceId || meta.runtimeId !== parsed.data.runtimeId) {
@@ -31,7 +31,7 @@ export function runtimeSourceFence(request: RpcRequest, meta: RpcEnvelopeMeta): 
       request.id,
       meta,
       'runtime_source_mismatch',
-      'This request was meant for another AICloud (another profile or instance). Nothing was run. Open a new terminal from the AICloud you want to control.'
+      'This request was meant for another imeteo (another profile or instance). Nothing was run. Open a new terminal from the imeteo you want to control.'
     )
   }
   return null

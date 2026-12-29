@@ -77,7 +77,7 @@ export function AppRailAccountMenu({
     'orcaProfileAuthStatus',
     (orcaProfileAuthStatus) => orcaProfileAuthStatus?.cloud
   )
-  const fallbackName = t('auto.components.settings.orcaAccount.account', 'AICloud account')
+  const fallbackName = t('auto.components.settings.orcaAccount.account', 'imeteo account')
   const account = useMemo(
     () => (signedIn ? appRailAccount(cloud, fallbackName) : null),
     [signedIn, cloud, fallbackName]

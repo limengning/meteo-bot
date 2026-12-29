@@ -13,7 +13,7 @@ const getSystemTrayEntryCatalog = createLocalizedCatalog((): SettingsSearchEntry
     ),
     description: translate(
       'auto.components.settings.appearance.search.4d5b9427b5',
-      'Close the window to keep AICloud running in the tray. On Linux without a detected tray, AICloud minimizes.'
+      'Close the window to keep imeteo running in the tray. On Linux without a detected tray, imeteo minimizes.'
     ),
     keywords: searchKeywords([
       ['auto.components.settings.appearance.search.tray.tray', 'tray'],
@@ -32,7 +32,7 @@ const getMenuBarIconEntryCatalog = createLocalizedCatalog((): SettingsSearchEntr
     title: translate('settings.appearance.menuBarIcon.026624e2ec', 'Show menu bar icon'),
     description: translate(
       'settings.appearance.menuBarIcon.description',
-      'Access AICloud and check activity from the macOS menu bar.'
+      'Access imeteo and check activity from the macOS menu bar.'
     ),
     keywords: searchKeywords([
       ['settings.appearance.menuBarIcon.keyword.menuBar', 'menu bar', { englishOnly: true }],

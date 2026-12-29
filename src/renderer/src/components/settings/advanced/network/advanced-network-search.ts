@@ -11,7 +11,7 @@ export const getAdvancedNetworkSearchEntries = createLocalizedCatalog((): Settin
     ),
     description: translate(
       'auto.components.settings.AdvancedNetworkSettingsSection.823e0f15b1',
-      'Proxy URL for AICloud network requests and local terminal children.'
+      'Proxy URL for imeteo network requests and local terminal children.'
     ),
     keywords: searchKeywords([
       ['auto.components.settings.general.search.20b711ac9e', 'proxy'],

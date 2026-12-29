@@ -49,7 +49,7 @@ export function nativeChatNotSignedInSentence(
     if (setup?.switchedToSignInAccount) {
       return t(
         'components.native-chat.signInNotice.switchedAccountNotSignedIn',
-        "AICloud switched this chat to {{account}}, which isn't signed in.",
+        "imeteo switched this chat to {{account}}, which isn't signed in.",
         { account }
       )
     }

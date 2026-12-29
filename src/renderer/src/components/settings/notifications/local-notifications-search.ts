@@ -30,7 +30,7 @@ const getLocalNotificationsCatalog = createLocalizedCatalog((): SettingsSearchEn
     ),
     description: translate(
       'auto.components.settings.notifications.search.7247b97a31',
-      'Avoid notifying when AICloud is focused on the active worktree.'
+      'Avoid notifying when imeteo is focused on the active worktree.'
     ),
     keywords: searchKeywords([
       ['auto.components.settings.notifications.search.ca8faa40d7', 'notifications'],

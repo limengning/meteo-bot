@@ -26,13 +26,13 @@ import type { OrcaRuntimeRpcServer } from '../runtime-rpc'
 const DELEGATED_OFFER_TTL_MS = 10 * 60 * 1000
 
 const NO_LAN_ROUTE_GUIDANCE =
-  'This server only listens on itself, so your phone can’t reach it on your network. Pair your phone with AICloud Relay on your computer, or open this server to your network.'
+  'This server only listens on itself, so your phone can’t reach it on your network. Pair your phone with imeteo Relay on your computer, or open this server to your network.'
 
 const DESKTOP_NO_LAN_ROUTE_GUIDANCE =
-  'This host only listens on itself, so your phone can’t reach it on your local network. Use AICloud Relay instead.'
+  'This host only listens on itself, so your phone can’t reach it on your local network. Use imeteo Relay instead.'
 
 const NO_ROUTE_GUIDANCE =
-  'Sign this server in to AICloud so your phone can reach it through AICloud Relay while your computer sleeps.'
+  'Sign this server in to imeteo so your phone can reach it through imeteo Relay while your computer sleeps.'
 
 export type ChainedOfferServer = Pick<
   OrcaRuntimeRpcServer,
@@ -216,9 +216,9 @@ function phoneGuidance(offer: PairingOfferUnavailable): string {
     case 'relay_signed_out':
       return NO_ROUTE_GUIDANCE
     case 'relay_not_entitled':
-      return 'AICloud Relay isn’t included with the AICloud account this server is signed in to.'
+      return 'imeteo Relay isn’t included with the imeteo account this server is signed in to.'
     default:
-      return 'AICloud Relay could not create a pairing invite for this server. Try again.'
+      return 'imeteo Relay could not create a pairing invite for this server. Try again.'
   }
 }
 

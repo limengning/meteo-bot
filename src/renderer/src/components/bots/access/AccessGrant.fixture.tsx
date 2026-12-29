@@ -58,7 +58,7 @@ function setup(): void {
   useAppStore
     .getState()
     .setRuntimeEnvironments([
-      publicRuntimeEnvironment({ id: 'access-example', name: 'AICloud Server', pairingRevision: 1 })
+      publicRuntimeEnvironment({ id: 'access-example', name: 'imeteo Server', pairingRevision: 1 })
     ])
   useAppStore.getState().applyRuntimeHostStatusSnapshot({
     environmentId: 'access-example',

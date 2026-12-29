@@ -194,7 +194,7 @@ export function WorktreeVisibilitySourceAddForm({
         {inputError ??
           t(
             'auto.components.sidebar.WorktreeVisibilitySourceList.rootHelp',
-            'AICloud will recognize worktrees beneath this folder.'
+            'imeteo will recognize worktrees beneath this folder.'
           )}
       </p>
     </form>

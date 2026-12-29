@@ -67,7 +67,7 @@ export async function runCliMain(
   if (argv.length === 1 && (argv[0] === '--version' || argv[0] === '-v')) {
     const version = readOrcaCliVersion()
     if (!version) {
-      process.stderr.write('Could not determine the AICloud version for this build.\n')
+      process.stderr.write('Could not determine the imeteo version for this build.\n')
       process.exitCode = 1
       return
     }
@@ -156,7 +156,7 @@ export async function runCliMain(
     ) {
       throw new RuntimeClientError(
         'invalid_argument',
-        '--on already names the server; drop --environment. Your own AICloud reaches it.'
+        '--on already names the server; drop --environment. Your own imeteo reaches it.'
       )
     }
     const ignoreRemoteSelection = onCallersOrca || localOnly

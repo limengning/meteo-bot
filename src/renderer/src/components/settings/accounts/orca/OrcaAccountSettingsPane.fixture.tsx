@@ -80,8 +80,8 @@ function pane(status: OrcaProfileAuthStatus, width = 720): ReturnType<typeof def
       <div className="settings-view-shell">
         <SettingsSection
           id="orca-account"
-          title="AICloud Account"
-          description="Share work instantly and reach your desktop from AICloud Mobile wherever you are."
+          title="imeteo Account"
+          description="Share work instantly and reach your desktop from imeteo Mobile wherever you are."
           badgeAccessory={<OrcaAccountOptionalBadge />}
           forceVisible
         >

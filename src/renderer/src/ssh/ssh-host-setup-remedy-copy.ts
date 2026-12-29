@@ -11,22 +11,22 @@ export function sshHostSetupRemedyText(
     case 'retry':
       return t(
         'auto.components.settings.sshHostServer.setupRetry',
-        'AICloud couldn’t start its server on this host. Try connecting again.'
+        'imeteo couldn’t start its server on this host. Try connecting again.'
       )
     case 'free-host-space':
       return t(
         'auto.components.settings.sshHostServer.setupFreeHostSpace',
-        'This host doesn’t have enough free disk space for AICloud to keep a backup of its server data while starting it. Free up space on the host, then connect again.'
+        'This host doesn’t have enough free disk space for imeteo to keep a backup of its server data while starting it. Free up space on the host, then connect again.'
       )
     case 'stop-unmanaged-runtime':
       return t(
         'auto.components.settings.sshHostServer.setupStopUnmanagedRuntime',
-        'An AICloud server this app didn’t start still appears to be using this host’s AICloud data. Stop it on the host, then connect again. This host’s Details, in Settings > SSH Hosts, names its process.'
+        'An imeteo server this app didn’t start still appears to be using this host’s imeteo data. Stop it on the host, then connect again. This host’s Details, in Settings > SSH Hosts, names its process.'
       )
     case 'see-details':
       return t(
         'auto.components.settings.sshHostServer.setupSeeDetails',
-        'AICloud couldn’t start its server on this host. The cause is in this host’s Details, in Settings > SSH Hosts.'
+        'imeteo couldn’t start its server on this host. The cause is in this host’s Details, in Settings > SSH Hosts.'
       )
   }
 }
