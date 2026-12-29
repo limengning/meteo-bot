@@ -32036,5 +32036,14 @@
   "resetUndo": {
     "message": "{{setting}} reset to default",
     "undo": "Undo"
+  },
+  "landing": {
+    "bots": {
+      "custom": "Custom",
+      "title": "Bots",
+      "new": "New bot",
+      "empty": "No bots yet. Create your first one from a template.",
+      "newCategory": "New {{category}} bot"
+    }
   }
 }

@@ -113,7 +113,7 @@ export function useSidebarBotCreation({
 
   const openTemplates = (): void => {
     setDialog({ mode: 'templates', folderId })
-    openBotTemplates(undefined, onCreated)
+    openBotTemplates({ onCreated })
   }
 
   return {

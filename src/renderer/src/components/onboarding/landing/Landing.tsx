@@ -22,6 +22,7 @@ import {
   LandingShortcutList,
   type LandingShortcutItem
 } from './landing-layout'
+import { LandingBotsSection } from './landing-bots'
 import { appStoreActions } from '@/store/actions'
 
 function GitHubStarButton(): null {
@@ -183,6 +184,8 @@ export default function Landing(): React.JSX.Element {
               {createActionLabel}
             </button>
           </div>
+
+          <LandingBotsSection />
 
           <LandingShortcutList shortcuts={shortcuts} />
         </div>

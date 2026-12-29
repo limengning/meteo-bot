@@ -56,7 +56,7 @@ export function useBotTemplatePaletteSource({
               order,
               leading: <BotTemplateMascot template={template} className="size-4 rounded" />,
               line: t('bots.templates.paletteLine', 'Bot template'),
-              onSelect: () => openBotTemplates(template.id)
+              onSelect: () => openBotTemplates({ templateId: template.id })
             }
           ]
         : []

@@ -32033,5 +32033,14 @@
   "resetUndo": {
     "message": "{{setting}} 已重置为默认值",
     "undo": "撤销"
+  },
+  "landing": {
+    "bots": {
+      "custom": "自定义",
+      "title": "数字员工",
+      "new": "新建数字员工",
+      "empty": "还没有数字员工，从模板创建第一个吧。",
+      "newCategory": "新建{{category}} bot"
+    }
   }
 }

@@ -17,6 +17,7 @@ import type {
   BotTemplate,
   BotTemplateCategory
 } from '../../../../../shared/bots/create/bot-templates'
+import { BOT_TEMPLATE_CATEGORIES } from '#shared/bots/create/bot-templates'
 import {
   botTemplateGroups,
   botTemplateMatch,
@@ -53,6 +54,10 @@ function BotTemplatesDialogContent({ onClose }: { onClose: () => void }): React.
   const asked = useAppStoreKey('modalData', (modalData) =>
     typeof modalData.templateId === 'string' ? modalData.templateId : null
   )
+  const askedCategory = useAppStoreKey(
+    'modalData',
+    (modalData) => BOT_TEMPLATE_CATEGORIES.find((option) => option === modalData.category) ?? null
+  )
   const onBotMade = useAppStoreKey('modalData', (modalData) =>
     typeof modalData.onCreated === 'function' ? modalData.onCreated : null
   )
@@ -61,7 +66,7 @@ function BotTemplatesDialogContent({ onClose }: { onClose: () => void }): React.
   const botNames = useBots().map((bot) => bot.name)
   const [picked, setPicked] = useState<string | null>(asked ?? lastSelected)
   const [query, setQuery] = useState('')
-  const [category, setCategory] = useState<BotTemplateCategory | null>(null)
+  const [category, setCategory] = useState<BotTemplateCategory | null>(askedCategory)
   const [inPlace, setInPlace] = useState(false)
   const [creating, setCreating] = useState<Creating | null>(null)
   const contentRef = useRef<HTMLDivElement>(null)
