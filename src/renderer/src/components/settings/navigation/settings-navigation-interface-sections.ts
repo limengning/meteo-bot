@@ -17,6 +17,7 @@ import type { Translate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import { BarChart3, Bell, Keyboard, MessageSquare, Palette, TextCursorInput } from 'lucide-react'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 
 export function buildInterfaceSettingsSections(
   {
@@ -29,6 +30,7 @@ export function buildInterfaceSettingsSections(
     mobileEmulatorCreationEnabled,
     showWorkspaceCardLayout,
     showPluginIconTheme,
+    showDeveloperTools,
     worktreeCardStyleInSettings,
     sidebarAppearanceInSettings,
     floatingWorkspaceShortcutsActive,
@@ -54,7 +56,8 @@ export function buildInterfaceSettingsSections(
           showMenuBarIcon: showDesktopOnlySettings && isMac,
           showTilingWindowMode: showDesktopOnlySettings && !isMac && !isWindows,
           showWorkspaceCardLayout,
-          showPluginIconTheme
+          showPluginIconTheme,
+          showDeveloperTools
         }),
         ...(worktreeCardStyleInSettings ? [getWorktreeCardStyleEntry()] : []),
         ...(sidebarAppearanceInSettings ? [getLeftSidebarAppearanceEntry()] : [])
@@ -67,16 +70,19 @@ export function buildInterfaceSettingsSections(
       description: t('settings.chat.description', 'Choose how chats look and behave.'),
       icon: MessageSquare,
       searchEntries: [
-        ...(showDesktopOnlySettings ? getChatLaunchSearchEntries(t) : []),
+        ...(showDesktopOnlySettings && AGENT_SELECTION_UI_VISIBLE
+          ? getChatLaunchSearchEntries(t)
+          : []),
         getChatPermissionSearchEntry(typedChatPermissions),
         ...getChatAppearanceSearchEntries(t),
-        ...getChatTurnActivitySearchEntries(t),
+        ...(showDeveloperTools ? getChatTurnActivitySearchEntries(t) : []),
         ...getChatBehaviorSearchEntries(t).filter(
           (entry) => hostQueuesMessages || entry.targetSectionId !== 'chat-queue-follow-ups'
         ),
-        ...(showDesktopOnlySettings
-          ? [getChatNamingSearchEntry(), getChatInlineVisualsSearchEntry()]
-          : [])
+        ...(showDesktopOnlySettings && AGENT_SELECTION_UI_VISIBLE
+          ? [getChatNamingSearchEntry()]
+          : []),
+        ...(showDesktopOnlySettings ? [getChatInlineVisualsSearchEntry()] : [])
       ],
       group: 'interface'
     },
@@ -121,20 +127,25 @@ export function buildInterfaceSettingsSections(
         includeManagedBrowser: managedBrowserCreationEnabled,
         includeMobileEmulator: mobileEmulatorCreationEnabled,
         includeFloatingWorkspace: floatingWorkspaceShortcutsActive,
-        includeWorkspaceBoard: workspaceBoardAvailable
+        includeWorkspaceBoard: workspaceBoardAvailable,
+        showDeveloperTools
       }),
       group: 'interface'
     },
-    {
-      id: 'stats',
-      title: t('auto.hooks.useSettingsNavigationMetadata.d72a58b5b9', 'Stats & Usage'),
-      description: t(
-        'auto.hooks.useSettingsNavigationMetadata.b351014180',
-        'imeteo stats plus Claude, Codex, OpenCode, Muse token analytics and Grok subscription usage.'
-      ),
-      icon: BarChart3,
-      searchEntries: getStatsPaneSearchEntries(),
-      group: 'interface'
-    }
+    ...(AGENT_SELECTION_UI_VISIBLE
+      ? [
+          {
+            id: 'stats',
+            title: t('auto.hooks.useSettingsNavigationMetadata.d72a58b5b9', 'Stats & Usage'),
+            description: t(
+              'auto.hooks.useSettingsNavigationMetadata.b351014180',
+              'imeteo stats plus Claude, Codex, OpenCode, Muse token analytics and Grok subscription usage.'
+            ),
+            icon: BarChart3,
+            searchEntries: getStatsPaneSearchEntries(),
+            group: 'interface' as const
+          }
+        ]
+      : [])
   ]
 }

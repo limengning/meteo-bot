@@ -73,7 +73,7 @@ describe('replacing a chat carries its unsent queued messages', () => {
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: replace reads only these fields.
     let bot = {
       id: 'bot-1',
-      agent: 'codex',
+      agent: 'pi',
       chatSessionId: HOST_TEST_SESSION,
       folderWorkspaceId: 'home'
     } as Bot

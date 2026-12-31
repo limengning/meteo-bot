@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { onOnboardingReopened } from '../../components/onboarding/show-onboarding-event'
 import { shouldShowOnboarding } from '../../components/onboarding/should-show-onboarding'
 import {
+  botsTipAudience,
   getFeatureTipsAppOpenDecision,
   isCliFeatureTipCompleted
 } from '../../components/feature-tips/feature-tip-startup-gate'
@@ -51,8 +52,7 @@ export function useOnboardingAndFeatureTips() {
   const botsEnabled = useBotsEnabled()
   const needsBotTipCheck =
     onboardingSettled &&
-    botsEnabled &&
-    !isWebClientLocation() &&
+    botsTipAudience(settings, isWebClientLocation(), botsEnabled) &&
     persistedUIReady &&
     onboardingLoaded &&
     !shouldShowOnboarding(onboarding) &&

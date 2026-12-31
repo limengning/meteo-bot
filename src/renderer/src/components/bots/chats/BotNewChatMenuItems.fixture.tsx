@@ -2,16 +2,10 @@ import { defineFixture } from '../../../component-fixtures/component-fixture'
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import type { Bot } from '../../../../../shared/bot-types'
-import type { NewTabAgentMenuRow } from '../../../../../shared/agent-launch/picker/agent-launch-picker-rows'
-import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import { ConfirmationDialogProvider } from '../../dismiss/confirmation/confirmation-dialog'
-import { OpenAgentSettingsMenuItem } from '../../agent/launch-menu/OpenAgentSettingsMenuItem'
-import type { NewTabAgentMenuModel } from '@/lib/agent-session/launch/new-tab/new-tab-agent-menu-model'
-import { botHomeOffers } from '../../../../../shared/bots/settings/bot-agent-choices'
 import { BotNewChatMenuItems } from './BotNewChatMenuItems'
 
 const bot: Bot = {
@@ -33,54 +27,7 @@ const bot: Bot = {
   updatedAt: 0
 }
 
-// The user has three agents on this host, one whose chat this host can't run, and has turned one
-// off in Agent settings (no row); every other agent only offers to install itself first.
-const SETUP_ONLY: TuiAgent[] = [
-  'grok',
-  'omp',
-  'pi',
-  'antigravity',
-  'hermes',
-  'copilot',
-  'opencode2',
-  'kimi',
-  'kiro',
-  'aug',
-  'goose',
-  'kilo',
-  'mimo-code',
-  'droid',
-  'qwen-code',
-  'cline',
-  'devin',
-  'codebuddy'
-]
-const rows: NewTabAgentMenuRow[] = [
-  { kind: 'chat', agent: 'claude' },
-  { kind: 'chat', agent: 'codex' },
-  ...SETUP_ONLY.map((agent) => ({ kind: 'chat' as const, agent, setup: true as const })),
-  { kind: 'chat-unavailable', agent: 'cursor', reason: 'not-on-host' },
-  { kind: 'cli', agent: 'opencode', chat: true }
-]
-const model: NewTabAgentMenuModel = {
-  state: 'settled',
-  rows,
-  detection: {
-    detectedIds: ['claude', 'codex', 'cursor', 'opencode', 'gemini'],
-    isLoading: false,
-    detectionFailed: false,
-    isRefreshing: false,
-    needsServerUpdate: false,
-    refresh: async () => []
-  }
-}
-
-function menuCase(
-  width: number,
-  options: { bot?: Bot; offers?: ReturnType<typeof botHomeOffers> } = {}
-) {
-  const targetBot = options.bot ?? bot
-  const targetOffers = options.offers ?? botHomeOffers(targetBot, model, null)
+function menuCase(width: number, targetBot = bot) {
   return defineFixture({
     width: width + 40,
     render: () => (
@@ -89,9 +36,7 @@ function menuCase(
           <DropdownMenu defaultOpen modal={false}>
             <DropdownMenuTrigger>New</DropdownMenuTrigger>
             <DropdownMenuContent align="start" style={{ width }}>
-              <BotNewChatMenuItems bot={targetBot} offers={targetOffers} />
-              <DropdownMenuSeparator />
-              <OpenAgentSettingsMenuItem variant="create" />
+              <BotNewChatMenuItems bot={targetBot} />
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -107,4 +52,4 @@ const longNameBot: Bot = {
 
 export const narrow = menuCase(260)
 export const wide = menuCase(420)
-export const longNameNarrow = menuCase(236, { bot: longNameBot })
+export const longNameNarrow = menuCase(236, longNameBot)

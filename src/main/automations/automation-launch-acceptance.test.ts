@@ -95,14 +95,17 @@ async function reusedChatService() {
   const runtime = {
     openAgentSessionRecordStore: async () => ({
       readOnly: false,
-      selectWritableRecord: () => ({ kind: 'writable' }),
+      selectWritableRecord: () => ({ kind: 'writable', record: { permissionMode: 'ask' } }),
+      getRecord: () => ({ permissionMode: 'ask' }),
       isSessionUnreadable: () => false,
       getConversation: () => ({
-        provider: 'claude',
+        provider: 'pi',
         location: { workspaceId: 'r1::wt1' },
         currentFence: 1
       })
     }),
+    openedAgentSessionRecordStore: () => null,
+    requireStore: () => ({ getSettings: () => ({}) }),
     ensureStructuredAgentSessionHost: async () => {}
   } as unknown as OrcaRuntimeService
   const service = new AutomationService(store, {

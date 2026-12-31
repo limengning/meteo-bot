@@ -256,33 +256,6 @@
       "codeExpired": "此配對碼已過期或已被使用。請在電腦上顯示新的配對碼。"
     }
   },
-  "appMove": {
-    "play": {
-      "title": "imeteo 現已上架 Google Play",
-      "description": "此 App 仍可繼續使用，但之後的更新將透過 Google Play 提供。切換只需要幾分鐘。",
-      "installTitle": "從 Google Play 安裝 imeteo",
-      "installDescription": "現在就能安裝，無論你在哪裡。",
-      "openGooglePlay": "開啟 Google Play",
-      "cantUseGooglePlay": "我無法使用 Google Play"
-    },
-    "download": {
-      "title": "取得新版 imeteo App",
-      "description": "此 App 仍可繼續使用，但之後的更新與安全性修正將透過新 App 提供。切換只需要幾分鐘。",
-      "installTitle": "下載新 App",
-      "installDescription": "如果手機詢問，請允許瀏覽器安裝 App。",
-      "download": "下載",
-      "keepThisVersion": "保留此版本",
-      "keepThisVersionNote": "你將收不到安全性修正。我們會在一週後再提醒你。"
-    },
-    "pairTitle": "與電腦配對",
-    "pairDescription": "在電腦上的 imeteo 中，前往「設定」→「行動版」，然後掃描 QR Code。",
-    "deleteTitle": "刪除此 App",
-    "deleteDescription": "等新 App 顯示你的代理程式後再刪除。在那之前，請繼續使用此 App。",
-    "dataKept": "你的代理程式、聊天和工作區都儲存在電腦上，因此在新 App 中也能全部看到。",
-    "banner": {
-      "seeHowToSwitch": "查看如何切換"
-    }
-  },
   "browser": {
     "clientHost": {
       "openOnNamed": "正在 {{device}} 上顯示",
@@ -1244,7 +1217,6 @@
         "waiting": "等待回覆"
       },
       "offer": {
-        "unknownAgent": "此 App 不認得 {{bot}} 執行的代理程式。請點選「編輯」來選擇一個。",
         "takesOverOne": "接手 1 個工作區",
         "takesOverMany": "接手 {{count}} 個工作區",
         "created": "已建立",
@@ -2203,22 +2175,15 @@
     },
     "protocolBlockScreen": {
       "backToHosts": "返回主機清單",
+      "openDownloads": "取得 imeteo 手機版",
+      "mobileNeedsUpdate": "這台主機需要新版 imeteo 手機版。請從 imeteo 官網更新後再試一次。",
       "getVersion": "取得 imeteo {{version}}",
-      "mobileTooOldAppStore": "此主機需要較新版本的 imeteo 行動版。請從 App Store 更新 imeteo 行動版，再重新連線至此主機。",
-      "mobileTooOldGooglePlay": "此主機需要較新版本的 imeteo 行動版。請從 Google Play 更新 imeteo 行動版，再重新連線至此主機。",
-      "mobileTooOldGitHubReleases": "此主機需要較新版本的 imeteo 行動版。請從 GitHub Releases 更新 imeteo 行動版，再重新連線至此主機。",
-      "openAppStore": "開啟 App Store",
-      "openGooglePlay": "開啟 Google Play",
-      "openGitHubReleases": "開啟 GitHub Releases",
       "refreshRecoveryNote": "如果仍顯示此訊息，請移除此主機並重新配對。",
       "refreshWorkspaceBody": "此主機的工作區快取版本低於主機要求的版本。請重新連線至此主機，以下載目前版本。",
       "desktopUpdateFeature": "若要在此手機上使用，那台電腦上需要有較新版本的 imeteo。請在電腦上開啟 imeteo 並檢查更新。",
       "refreshWorkspaceTitle": "重新整理行動版工作區",
       "updateMobileTitle": "更新 imeteo 行動版",
-      "updateRecoveryNote": "已經更新了嗎？請返回「主機」並重新整理連線。如果仍顯示此訊息，請移除此主機並重新配對。",
-      "workspaceNeedsUpdateAppStore": "此主機的行動版工作區需要較新版本的 imeteo 行動版。請從 App Store 更新 imeteo 行動版，再重新連線至此主機。",
-      "workspaceNeedsUpdateGooglePlay": "此主機的行動版工作區需要較新版本的 imeteo 行動版。請從 Google Play 更新 imeteo 行動版，再重新連線至此主機。",
-      "workspaceNeedsUpdateGitHubReleases": "此主機的行動版工作區需要較新版本的 imeteo 行動版。請從 GitHub Releases 更新 imeteo 行動版，再重新連線至此主機。"
+      "updateRecoveryNote": "已經更新了嗎？請返回「主機」並重新整理連線。如果仍顯示此訊息，請移除此主機並重新配對。"
     },
     "richMarkdownEditor": {
       "imageUrl": "圖片網址",
@@ -4495,7 +4460,6 @@
       "showFullOutput": "顯示完整輸出"
     },
     "nativeChatRenderData": {
-      "defaultAgentLabel": "代理程式",
       "emptyTitle": "開始與 {{agent}} 聊天",
       "errorTitle": "無法載入對話",
       "errorMessage": "無法讀取對話。終端機檢視仍可使用。",
@@ -4616,9 +4580,7 @@
     "sheets": {
       "browser": "瀏覽器",
       "chat": "聊天",
-      "cli": "CLI",
       "cliOnly": "僅限 CLI",
-      "chatOnly": "僅限聊天",
       "saveChangesTo": "要儲存對 {{name}} 的變更嗎？",
       "saveChangesToNotes": "要儲存對 {{count}} 則筆記的變更嗎？",
       "editsOnPhone": "你的編輯內容只存在這支手機上。",
@@ -4789,7 +4751,6 @@
       "checkHostHint": "請檢查主機連線",
       "copyNotesHint": "改為複製備註",
       "detectingAgents": "正在偵測代理程式",
-      "newSessionHint": "新增代理程式工作階段",
       "noEnabledAgents": "沒有已啟用的代理程式",
       "otherServerAgents": "其他伺服器上的代理程式",
       "pairServerHint": "請直接與該伺服器配對",
@@ -5158,7 +5119,6 @@
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "無法開啟連結，請再試一次。",
-      "socialProfile": "imeteo 的 X 帳號",
       "sourceCode": "imeteo 原始碼",
       "tagline": "助開發者發揮 100 倍效率的開源代理程式 IDE",
       "title": "關於",
@@ -5237,7 +5197,6 @@
       "tuiDescription": "在終端機中操控代理程式。"
     },
     "menuScreen": {
-      "privacyPolicy": "隱私權政策",
       "support": "支援"
     },
     "nativeChatText": {
@@ -6865,7 +6824,6 @@
       "wslBridgeOfflineDrive": "透過 {{distro}} 開啟的 Windows 磁碟機專案已離線。請在電腦上以其 Windows 磁碟機路徑開啟，或從 imeteo 中移除。",
       "allAutomations": "全部自動化",
       "schedule": "排程",
-      "agent": "代理程式",
       "project": "專案",
       "unavailable": "不可用",
       "workspace": "工作區",
@@ -6908,7 +6866,6 @@
       "savedTarget": "已儲存的目標",
       "savedWorkspace": "已儲存的工作區",
       "loadMoreWorkspaces": "載入更多工作區",
-      "installAndEnableAnAgentOnThisHostThenRetry": "請在此主機上安裝並啟用代理程式，然後再試。",
       "loadingAutomations": "正在載入自動化…",
       "recentRuns": "最近執行",
       "outcome": "結果",
@@ -7009,7 +6966,6 @@
       "done": "完成",
       "noMatchingRuns": "沒有符合的執行",
       "needsNewerOrca": "需要更新才能在這裡執行自動化",
-      "agentVerificationNeedsNewerOrca": "檢查此專案的代理程式需要更新的版本。",
       "once": "一次",
       "catchUpHours_one": "{{count}} 小時內",
       "catchUpMinutes_one": "{{count}} 分鐘內"
@@ -7579,9 +7535,6 @@
       "staleNever": "永不",
       "staleDays": "{{days}} 天",
       "paused": "已暫停",
-      "agent": "代理程式",
-      "agentAndModel": "代理程式和模型",
-      "chatDefault": "你的聊天預設設定",
       "computer": "電腦",
       "schedule": "排程",
       "items": "項目",
@@ -7623,7 +7576,6 @@
       "computerDetail": "執行此 bot 的聊天、工具和自動化",
       "copyFailed": "無法複製",
       "deleteDetailNoPath": "它的資料夾會保留在 {{host}} 上，包含靈魂和記憶。",
-      "backToAgent": "返回代理程式和模型",
       "useChatDefaults": "使用聊天預設設定",
       "memoryFiles_one": "{{count}} 個檔案",
       "tidyEveryDayLine": "每天 {{time}} 之後",
@@ -7637,8 +7589,6 @@
       "description": "{{name}} 會保留靈魂和記憶，但不會保留這段對話。",
       "sheetLabel": "主聊天"
     },
-    "sideChatsWith": "與 {{name}} 的旁聊",
-    "newAgentChat": "新的 {{agent}} 聊天",
     "upNext": {
       "title": "建議",
       "looked": "檢視於 {{time}}",
@@ -8546,17 +8496,6 @@
       "slackToo": "也會更改你的 bot 在 Slack 中的圖片。",
       "profile": "Bot 資料"
     },
-    "agentSwitch": {
-      "title": "要將 {{name}} 切換到 {{agent}} 嗎？",
-      "action": "切換到 {{agent}}",
-      "changesHeading": "變更內容",
-      "homeChatContinuesOn": "主聊天將繼續使用 {{agent}}",
-      "newChatsUse": "新聊天和自動化將使用 {{agent}}",
-      "groupsSwitchToo": "群組也會切換",
-      "staysSameHeading": "保持不變",
-      "keptItems": "主聊天紀錄、記憶、技能和工具",
-      "otherChatsKeep": "其他聊天保留各自原有的代理程式"
-    },
     "tools": {
       "add": "新增工具",
       "addButton": "新增",
@@ -8734,8 +8673,7 @@
       "errors": {
         "signedOut": "要連線 {{service}}，請先讓 {{host}} 登入 imeteo。",
         "accountChanged": "{{host}} 的 imeteo 登入已變更。請重新開始。",
-        "notRouted": "{{service}} 的頁面必須在 imeteo 中 {{host}} 的瀏覽器裡開啟。請重新連線 {{host}}，然後重新開始。",
-        "updateMobile": "請更新 imeteo 行動版，以便從這支手機連線 {{service}}。"
+        "notRouted": "{{service}} 的頁面必須在 imeteo 中 {{host}} 的瀏覽器裡開啟。請重新連線 {{host}}，然後重新開始。"
       }
     },
     "slack": {
@@ -9183,8 +9121,6 @@
       "addAnotherWorkspace": "新增其他工作區",
       "backShort": "返回",
       "addGitHubAccess": "新增存放庫或組織",
-      "addBack": "重新新增",
-      "addBackNamed": "重新新增 {{name}}",
       "manageOn": "在 {{host}} 上管理"
     },
     "connector": {
@@ -9529,7 +9465,6 @@
         "signIn": "登入 Linear",
         "pickSubtitle": "選擇 {{name}} 工作的工作區"
       },
-      "address": "linear.app/{{urlKey}}",
       "account": {
         "unlink": "取消連結 Linear 帳戶",
         "reconnect": "重新連線"
@@ -9591,7 +9526,6 @@
         "pickSubtitle": "選擇它可以使用的存放庫",
         "ipAllowList": "你的組織的 IP 允許清單封鎖了 imeteo。請在 GitHub 組織設定的「IP allow list」下，開啟「Enable IP allow list configuration for installed GitHub Apps」。"
       },
-      "allRepositoriesShort": "所有存放庫",
       "ghSignedOut": {
         "line": "{{host}} 上的 gh 未登入。請在該主機上執行 gh auth login。",
         "copy": "複製 {{text}}"
@@ -9729,18 +9663,13 @@
       "runsOn": "執行於",
       "cantReach": "無法連線至 {{host}}。請選擇其他電腦。",
       "otherAccount": "{{host}} 使用自己的 imeteo 帳戶（{{email}}）。其 bots 會以該帳戶的身分發布內容和連線。",
-      "agent": "代理程式",
       "computer": "電腦",
       "computerMessage": "bot 執行的位置。",
-      "agentOn": "在 {{host}} 上。",
-      "noAgent": "無",
       "noChatAgents": "{{host}} 上沒有可用的聊天代理程式。",
       "botsOffOn": "{{host}} 已關閉 Bots 功能",
       "updateDesktopFirst": "請先更新 {{host}} 上的 imeteo",
       "checking": "檢查中…",
       "longerPurposeNeedsNewerOrca": "用途超過 200 個字元。請縮短，或更新以支援更長的內容。",
-      "agentAsked": "{{bot}} 要求使用 {{agent}}。",
-      "agentAskedUnavailableOn": "{{bot}} 要求使用 {{agent}}，但 {{computer}} 無法執行它。",
       "unreachable": "無法連線至 {{host}}。",
       "template": "範本",
       "removeTemplate": "移除範本",
@@ -9759,7 +9688,6 @@
       "backLabel": "Bots",
       "reconnecting": "正在重新連線至 {{owner}} 的電腦…"
     },
-    "newAgentChatUnavailable": "無法使用",
     "discord": {
       "whoCanAsk": {
         "search": "搜尋角色或人員",
@@ -10192,6 +10120,12 @@
   },
   "account": {
     "title": "帳戶",
+    "computers": {
+      "title": "我的裝置",
+      "retry": "無法載入裝置，點一下重試",
+      "openFailed": "無法連線。請確認電腦在線上後再試一次。",
+      "offline": "離線"
+    },
     "signIn": {
       "title": "登入 imeteo",
       "apple": "使用 Apple 帳戶繼續",
@@ -10226,8 +10160,7 @@
     "noComputer": {
       "message": "在電腦上以 {{email}} 登入後，那台電腦就會顯示在這裡。",
       "title": "在電腦上\n開啟 imeteo",
-      "scan": "改為掃描 QR Code",
-      "waiting": "正在等待你的電腦"
+      "scan": "改為掃描 QR Code"
     },
     "signOut": {
       "title": "要登出 imeteo 嗎？",
@@ -10239,7 +10172,7 @@
       "scan": "掃描 QR Code",
       "or": "或",
       "title": "你的代理程式，\n就在你的手機上",
-      "message": "掃描電腦上 imeteo 顯示的 QR Code，或直接登入。"
+      "message": "登入後即可找到同帳戶的主機，也可以掃描配對碼。"
     },
     "workEmail": {
       "placeholder": "電子郵件",

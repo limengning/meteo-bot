@@ -3,8 +3,13 @@ import type React from 'react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { AppFontFamilyControl } from './fonts/AppFontFamilyControl'
-import { SettingsRow } from '../form-controls/SettingsFormControls'
-import { getThemeEntries, getTypographyEntries } from './appearance-search'
+import { SettingsRow, SettingsSwitchRow } from '../form-controls/SettingsFormControls'
+import {
+  DEVELOPER_TOOLS_SETTING_ID,
+  getDeveloperToolsEntry,
+  getThemeEntries,
+  getTypographyEntries
+} from './appearance-search'
 import { SHOW_UI_LANGUAGE_SETTING } from '@/i18n/supported-languages'
 import { useTranslate } from '@/i18n/use-translate'
 import { AppearanceThemeControl } from './themes/AppearanceThemeControl'
@@ -13,6 +18,7 @@ import { AppearanceLanguageSetting } from './AppearanceLanguageSetting'
 import { AppearanceThemeSlotSettings } from './AppearanceThemeSlotSettings'
 import { AppearanceZoomSetting } from './AppearanceZoomSetting'
 import { PluginIconThemeSetting } from './PluginIconThemeSetting'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 
 type AppearanceInterfaceSectionProps = {
   settings: GlobalSettings
@@ -39,9 +45,23 @@ export function AppearanceInterfaceSection({
   const themeEntry = getThemeEntries()[0]
   const themeLabel = t('auto.components.settings.AppearancePane.932ff1fbff', 'Theme')
   const typographyEntry = getTypographyEntries()[0]
+  const developerToolsEntry = getDeveloperToolsEntry(t)
 
   return (
     <>
+      <SearchableSetting
+        id={DEVELOPER_TOOLS_SETTING_ID}
+        {...developerToolsEntry}
+        forceVisible={forceVisiblePrimary}
+      >
+        <SettingsSwitchRow
+          label={developerToolsEntry.title}
+          description={developerToolsEntry.description}
+          checked={showsDeveloperTools(settings)}
+          onChange={(checked) => updateSettings({ showDeveloperTools: checked })}
+        />
+      </SearchableSetting>
+
       <SearchableSetting
         title={themeLabel}
         description={themeEntry?.description}

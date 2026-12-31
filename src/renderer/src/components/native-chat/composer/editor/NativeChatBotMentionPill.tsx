@@ -54,24 +54,32 @@ export function NativeChatBotMentionPill({
   const title = why ? t('bots.chat.mentionStateTitle', '{{name}}: {{why}}', { name, why }) : name
   const spokenLabel =
     state === 'missing'
-      ? t('bots.chat.mentionLabelMissing', 'Mentioned bot: {{name}}, no longer exists', { name })
+      ? t(
+          'bots.chat.mentionLabelMissing',
+          'Mentioned digital employee: {{name}}, no longer exists',
+          { name }
+        )
       : state === 'paused'
-        ? t('bots.chat.mentionLabelPaused', 'Mentioned bot: {{name}}, paused', { name })
+        ? t('bots.chat.mentionLabelPaused', 'Mentioned digital employee: {{name}}, paused', {
+            name
+          })
         : chatId && chatGone
           ? t(
               'bots.chat.mentionLabelChatUnavailable',
-              'Mentioned bot: {{name}}, chat unavailable',
+              'Mentioned digital employee: {{name}}, chat unavailable',
               {
                 name
               }
             )
-          : t('bots.chat.mentionLabel', 'Mentioned bot: {{name}}', { name })
+          : t('bots.chat.mentionLabel', 'Mentioned digital employee: {{name}}', { name })
   const detail = chatId ? (chatGone ? unavailable : picker?.title(id, chatId)) : undefined
   // A chat pill says which chat, as it shows it, so two of one bot's chats read apart.
   const spoken =
     chatId && !chatGone && state === undefined ? (
       <>
-        {t('bots.chat.mentionLabelChat', 'Mentioned bot: {{name}}, chat', { name })}{' '}
+        {t('bots.chat.mentionLabelChat', 'Mentioned digital employee: {{name}}, chat', {
+          name
+        })}{' '}
         {detail ?? botChatIdLabel(chatId)}
       </>
     ) : (

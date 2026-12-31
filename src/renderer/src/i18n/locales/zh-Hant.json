@@ -154,7 +154,7 @@
       "quitDuringMoveConfirm": "仍要結束"
     },
     "loadingActivity": "正在載入活動…",
-    "loadingBots": "正在載入 bots…",
+    "loadingBots": "正在載入數位員工…",
     "createProject": {
       "errors": {
         "nameEmpty": "名稱不可為空白",
@@ -2062,8 +2062,6 @@
       "permissionDefaultTooltipTeamDisabled": "你的團隊已關閉「{{configured}}」，因此 bot 會以「{{mode}}」模式啟動。",
       "fileChangedOnDisk": "{{file}} 已在磁碟上變更。",
       "pictureCurrent": "目前的圖片",
-      "agent": "代理程式",
-      "agentModelDescription": "適用於 bot 聊天與自動化。現有主聊天和群組會在下一則訊息時更新。",
       "permissions": "權限",
       "permissionsDescription": "適用於新聊天與現有的主聊天。",
       "active": "使用中",
@@ -2714,13 +2712,14 @@
         "title": "代理程式",
         "allOff": "全部關閉",
         "allOn": "全部開啟",
-        "all": "所有代理程式",
+        "all": "全部",
         "someOff": "已對 {{count}} 個代理程式停用",
         "none": "未對任何代理程式啟用",
         "some": "{{total}} 個代理程式中的 {{on}} 個",
         "blocked": "已被你所屬組織的 Claude 設定阻止",
         "someOff_other": "{{count}} 個代理程式已關閉",
-        "someOff_one": "{{count}} 個代理程式已關閉"
+        "someOff_one": "{{count}} 個代理程式已關閉",
+        "allKnown": "所有數位員工"
       },
       "stale": "此伺服器已在其他地方變更。目前顯示的是最新狀態。",
       "launch": {
@@ -2764,21 +2763,20 @@
         "removing": "正在移除…"
       },
       "found": {
-        "onlyIn": "{{agents}} · 僅限 {{projects}}",
         "move": "移至 imeteo",
         "actions": "{{name}} 的操作",
         "copy": "複製到 imeteo",
         "open": "開啟",
         "copied": "已將 {{name}} 複製到 imeteo",
         "title": "在你的代理程式中",
-        "summary": "在 {{agents}} 中找到 {{count}} 個伺服器",
+        "summary": "Found {{count}} importable servers",
         "moveAll": "全部移至 imeteo",
         "moved": "已將 {{name}} 移至 imeteo",
         "movedMany_other": "已將 {{count}} 個伺服器移至 imeteo",
         "movedPartial": "發生錯誤前已移動 {{moved}}/{{total}} 個伺服器：{{reason}}",
-        "summary_other": "在 {{agents}} 中找到 {{count}} 個伺服器",
+        "summary_other": "Found {{count}} importable servers",
         "movedMany_one": "已將 {{count}} 個伺服器移至 imeteo",
-        "summary_one": "在 {{agents}} 中找到 {{count}} 個伺服器"
+        "summary_one": "Found {{count}} importable server"
       },
       "signedInToast": "已登入 {{name}}",
       "pasteRefused": "該位址並非來自這次登入。",
@@ -2806,8 +2804,8 @@
       "move": {
         "title": "要將 {{name}} 移至 imeteo 嗎？",
         "allTitle": "要將 {{count}} 個伺服器移至 imeteo 嗎？",
-        "line": "新增或沿用此主機的伺服器項目。imeteo 會嘗試從 {{agents}} 的設定中移除符合條件的副本，並在編輯每個檔案前先備份該檔案。",
-        "allLine": "逐一移動伺服器，失敗時停止。imeteo 會新增或沿用主機上的各個項目，嘗試從 {{agents}} 的設定中移除符合條件的副本，並在編輯每個檔案前先備份該檔案。",
+        "line": "Add or reuse this host’s server entry. imeteo will back up each file before editing it.",
+        "allLine": "Move one server at a time, stopping on failure. imeteo adds or reuses each host entry and backs up each file before editing it.",
         "confirm": "移動",
         "allTitle_other": "要將 {{count}} 個伺服器移至 imeteo 嗎？",
         "allTitle_one": "要將 {{count}} 個伺服器移至 imeteo 嗎？"
@@ -2816,7 +2814,6 @@
       "fromPlugins": "來自外掛",
       "unsupported": "{{host}} 上無法使用 連接器。",
       "title": "連接器",
-      "description": "你的代理程式可使用的伺服器。變更會套用至新的工作階段。",
       "retry": "重試",
       "repo": {
         "on": "已在此存放庫中開啟",
@@ -6519,15 +6516,15 @@
             "server_replaced_explanation": "imeteo 正以其他 SSH 使用者連線至主機，或其伺服器已重新安裝。請在「設定」›「遠端 imeteo 伺服器」中開啟此伺服器的 ⋯ 選單並選擇「忘記…」，然後連線至 SSH 主機以配對目前的伺服器。"
           },
           "NativeChatResumeStatusSegment": {
-            "resumingProgressLabel": "正在恢復代理程式 {{value0}}/{{value1}}",
-            "chatsFailedLabel_other": "{{count}} 個代理程式恢復失敗",
-            "resumedLabelCount_other": "已恢復 {{count}} 個代理程式",
-            "checkLabelCount_other": "{{count}} 個代理程式待檢查",
-            "labelCount_other": "{{count}} 個代理程式待恢復",
-            "chatsFailedLabel_one": "{{count}} 個代理程式恢復失敗",
-            "resumedLabelCount_one": "已恢復 {{count}} 個代理程式",
-            "checkLabelCount_one": "{{count}} 個代理程式待檢查",
-            "labelCount_one": "{{count}} 個代理程式待恢復"
+            "resumingProgressLabel": "正在恢復數位員工 {{value0}}/{{value1}}",
+            "chatsFailedLabel_other": "{{count}} 位數位員工恢復失敗",
+            "resumedLabelCount_other": "已恢復 {{count}} 位數位員工",
+            "checkLabelCount_other": "{{count}} 位數位員工待檢查",
+            "labelCount_other": "{{count}} 位數位員工待恢復",
+            "chatsFailedLabel_one": "{{count}} 位數位員工恢復失敗",
+            "resumedLabelCount_one": "已恢復 {{count}} 位數位員工",
+            "checkLabelCount_one": "{{count}} 位數位員工待檢查",
+            "labelCount_one": "{{count}} 位數位員工待恢復"
           },
           "StatusBarUsageChangeNotices": {
             "compactTitle": "用量顯示現已精簡",
@@ -6803,7 +6800,6 @@
           "rangeAllTime": "全部時間"
         },
         "ShareUsageButton": {
-          "7d6b25323d": "分享到 X",
           "b295c1c75d": "複製影像",
           "bd82c76a70": "已複製",
           "bce08eccb9": "分享用量",
@@ -6994,10 +6990,8 @@
           "search": "搜尋技能",
           "install": "安裝",
           "installing": "正在安裝…",
-          "empty": "沒有找到技能",
           "loadFailed": "載入市場失敗。",
-          "installFailed": "安裝失敗",
-          "installSuccess": "已安裝"
+          "installFailed": "安裝失敗"
         },
         "SkillsPage": {
           "cb142070b4": "重新整理",
@@ -7336,7 +7330,10 @@
         },
         "filter": {
           "allAgents": "所有代理程式",
-          "sharedAgent": "共用（.agents）"
+          "sharedAgent": "共用（.agents）",
+          "builtIn": "內建",
+          "external": "外部",
+          "shared": "共享"
         },
         "SkillsSelectionHeader": {
           "exit": "結束選取",
@@ -7891,9 +7888,7 @@
         "SidebarFeedbackDialog": {
           "8bf619e4cf": "取消",
           "d46ddd66fc": "我們可以改進什麼？",
-          "3460258a54": "追蹤 X",
           "26108d3699": "加入 Discord",
-          "d245c4ef6c": "GitHub 議題",
           "9b33530b3d": "其他聯絡我們的方式",
           "a828fa4aee": "分享什麼是有效的、什麼是有問題的，或者 imeteo 接下來應該做什麼。",
           "0eb643f07f": "傳送回饋",
@@ -7966,7 +7961,6 @@
           "ad3d3ed7f1": "重新啟動 imeteo",
           "29c56f30ee": "檢查更新",
           "eb9884e55b": "Discord",
-          "5687ab246a": "GitHub",
           "5f83d86d92": "變更日誌",
           "cdc87f897e": "文件",
           "e565171a7c": "鍵盤快速鍵",
@@ -7976,8 +7970,7 @@
           "4e8f5710d3": "無法重新啟動 imeteo。",
           "5161eef55d": "正在重新啟動 imeteo…",
           "f8a2c91d4e": "里程碑",
-          "b7e4d2a19c": "入門引導",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "入門引導"
         },
         "SidebarToolbar": {
           "87d0064026": "工作區看板已移到底部列",
@@ -9359,7 +9352,6 @@
         },
         "BrowserHomePageSetting": {
           "d4ddcd0056": "儲存",
-          "37a30c5bfd": "https://google.com",
           "c6cbd1c105": "首頁已儲存。",
           "6a37540f4b": "留空以開啟空白分頁。",
           "9b9df9fe19": "預設首頁"
@@ -16270,7 +16262,6 @@
           "aa97420ba4": "複製安裝連結",
           "ac1eb64952": "Android",
           "711e6f4b47": "iOS",
-          "e75647ace0": "用手機相機掃描此下載 QR 碼。已經安裝 imeteo 行動版？繼續到第 2 步查看配對 QR 碼。",
           "0d9b33299e": "下載 App。",
           "92ddfdfa1f": "第 1 步（共 2 步）",
           "ff48d9d520": "與另一台裝置配對",
@@ -18381,7 +18372,6 @@
           "host": "主機",
           "401f40ae79": "預估花費",
           "a7c312430d": "最後一次執行",
-          "2df8970cd5": "代理程式",
           "e353ab9516": "預檢查",
           "15ea446b93": "工作階段",
           "5405a09b1f": "執行位置",
@@ -19688,8 +19678,8 @@
         "needYou_other": "{{count}} 個需要你",
         "resuming_one": "正在恢復 {{count}} 個代理程式…",
         "needYou_one": "{{count}} 個需要你",
-        "stopped_other": "{{count}} 個代理程式已停止",
-        "stopped_one": "{{count}} 個代理程式已停止",
+        "stopped_other": "{{count}} 位數位員工已停止",
+        "stopped_one": "{{count}} 位數位員工已停止",
         "agentsResumed_other": "已恢復 {{count}} 個代理程式",
         "agentsResumed_one": "已恢復 {{count}} 個代理程式",
         "showAll": "顯示全部 {{total}} 個",
@@ -22815,7 +22805,6 @@
         "markNewMessagesCopy": "返回時標記新訊息的起點。若你原本停在最新訊息，則捲動至標記處。",
         "markNewMessagesSearchUnread": "未讀",
         "inlineVisualsTitle": "內嵌視覺化",
-        "inlineVisualsCopy": "允許代理程式在新聊天中加入圖表、示意圖與原型圖。",
         "inlineVisualsToggleLabel": "切換內嵌視覺化",
         "followUpBehaviorShortcutCopy": "將訊息與圖片保留至回合結束。{{shortcut}} 可反轉單則訊息的行為。輸入框為空時，會立即傳送第一則佇列中的訊息。",
         "sendShortcutTitle": "傳送訊息的快速鍵",
@@ -24128,7 +24117,7 @@
       "groupDocs": "已更新設定文件。",
       "groupAnswer": "已修正重疊問題，請查看：",
       "groupPr": "#1302 新版設定頁面",
-      "groupComposer": "傳訊息給 {{group}}，@ 提及 bot",
+      "groupComposer": "傳訊息給 {{group}}，@ 提及數位員工",
       "items": "項目",
       "inProgress": "進行中",
       "needsYou": "需要你",
@@ -27482,7 +27471,6 @@
       "addWorkspace": "新增工作區",
       "finishInBrowser": "請在瀏覽器中完成",
       "tab": "通道",
-      "emptyNote": "連接 {{name}} 可以使用的 Google、Discord 及其他應用程式。",
       "add": "新增",
       "needYou_other": "{{count}} 個需要你",
       "needYou_one": "{{count}} 個需要你",
@@ -27504,11 +27492,11 @@
       "mentionPaused": "已暫停",
       "mentionUnreachable": "無法聯絡",
       "mentionPlaceholder": "有問題儘管問，@ 或 /",
-      "mentionLabel": "已提及 bot：{{name}}",
+      "mentionLabel": "已提及數位員工：{{name}}",
       "mentionMissing": "這個 bot 已不存在，此訊息不會送達它",
       "mentionStateTitle": "{{name}}：{{why}}",
-      "mentionLabelMissing": "已提及 bot：{{name}}，已不存在",
-      "mentionLabelPaused": "已提及 bot：{{name}}，已暫停",
+      "mentionLabelMissing": "已提及數位員工：{{name}}，已不存在",
+      "mentionLabelPaused": "已提及數位員工：{{name}}，已暫停",
       "mentionChatClosed": "{{name}} 的聊天「{{chat}}」已關閉，因此無法接收訊息。",
       "mentionChatElsewhere": "{{name}} 的聊天「{{chat}}」現在在另一台電腦上執行，因此無法接收此聊天傳來的訊息。",
       "mentionChatNotItsChat": "該聊天不屬於 {{name}}。",
@@ -27521,11 +27509,10 @@
       "mentionChatsUnreadable": "無法檢查 {{name}} 的聊天。",
       "mentionChatUnavailable": "聊天無法使用",
       "mentionChatUnverifiable": "imeteo 無法確認此聊天能否接收訊息。",
-      "mentionLabelChatUnavailable": "已提及 bot：{{name}}，聊天無法使用",
+      "mentionLabelChatUnavailable": "已提及數位員工：{{name}}，聊天無法使用",
       "mentionOwnChats": "你的其他聊天",
-      "mentionLabelChat": "已提及 bot：{{name}}，聊天"
+      "mentionLabelChat": "已提及數位員工：{{name}}，聊天"
     },
-    "newChatWithAgent": "與 {{name}} 的新聊天 · {{agent}}",
     "avatar": {
       "intake": {
         "tooBig": "該圖片超過 10 MB。",
@@ -27736,8 +27723,8 @@
       "paletteLine": "Bot 範本"
     },
     "options": {
-      "title": "Bot 選項",
-      "activeFilters_other": "Bot 選項（已啟用 {{count}} 個篩選條件）",
+      "title": "數位員工選項",
+      "activeFilters_other": "數位員工選項（已啟用 {{count}} 個篩選條件）",
       "sortBy": "排序方式",
       "sortManual": "手動",
       "sortSmart": "代理程式活動",
@@ -27758,7 +27745,6 @@
       "noneMatch": "沒有符合這些篩選條件的 bots。"
     },
     "new": {
-      "agentClaude": "Claude Code",
       "hostUnreachable": "無法連線至 {{host}}",
       "hostUpdate": "更新 {{host}} 上的 imeteo",
       "hostNoBots": "{{host}} 上的 imeteo 尚不支援執行 bots",
@@ -28395,8 +28381,8 @@
       }
     },
     "search": {
-      "open": "搜尋 bots",
-      "label": "搜尋 bots",
+      "open": "搜尋數位員工",
+      "label": "搜尋數位員工",
       "clear": "清除搜尋",
       "noMatches": "沒有符合項目",
       "pausedMatches_other": "{{count}} 個已暫停的 bot 符合搜尋條件",
@@ -28974,7 +28960,6 @@
       "retryFailed": "無法重試。請稍後再試。",
       "failed": "無法完成設定",
       "tryAgain": "重試",
-      "subtitle": "你的新 bot · 執行你的 {{agent}}",
       "reading": "正在瞭解你的環境…",
       "read": "正在瞭解你的環境",
       "notSignedInOnHost": "{{agent}} 尚未在 {{host}} 上登入。",
@@ -29035,8 +29020,8 @@
       "mentionedCount": "已提及 {{count}} 個",
       "correctMention": "更正提及對象",
       "memberRemoved": "已移除成員",
-      "composerPlaceholder": "傳訊息給群組，輸入 @ 可提及 bot",
-      "startAConversationWithThisGroupMentionBots": "開始與此群組對話。使用 @名稱 或 @everyone 提及 bots。",
+      "composerPlaceholder": "傳訊息給群組，輸入 @ 可提及數位員工",
+      "startAConversationWithThisGroupMentionBots": "開始與此群組對話。使用 @名稱 或 @everyone 提及數位員工。",
       "repliesValue": "回覆：{{value0}}",
       "repliesPrefix": "回覆：",
       "whoAnswers": "預設由誰回覆",
@@ -29047,7 +29032,7 @@
       "handoffsPaused": "已在 {{count}} 次移交後暫停。回覆即可繼續。",
       "peerReplyRead": "{{reader}} 已讀取 {{peer}} 的回覆",
       "deleteTitle": "要刪除 {{name}} 嗎？",
-      "deleteDescription": "其中的 bots 不會被刪除。",
+      "deleteDescription": "其中的數位員工不會被刪除。",
       "deleteConfirm": "刪除群組",
       "deleteGroupMenu": "刪除群組…",
       "deleteGroup": "刪除群組",
@@ -29059,12 +29044,12 @@
       "useSuggestion": "使用「{{name}}」",
       "picked": "已選 {{count}} 個",
       "filter": "篩選 bots",
-      "pickTwo": "請選擇 2 個以上的 bot",
+      "pickTwo": "請選擇 2 個以上的數位員工",
       "sameComputer": "群組中的 bots 必須在同一台電腦上。",
       "pairedComputersOnly": "群組只能加入來自已配對電腦的 bots。",
       "relayedWslUnsupported": "另一台電腦的 WSL 主機上的 bots 只能與同一主機上的 bots 組成群組。",
       "needsLocalBot": "此群組至少需要一個在此電腦上執行的 bot。",
-      "pickLocalBot": "選擇這台電腦上的 bot",
+      "pickLocalBot": "選擇這台電腦上的數位員工",
       "thisComputer": "本機",
       "remoteNeedsChat": "請先與 {{name}} 開啟一次聊天，再將它加入群組。",
       "remoteReplied": "已在 {{computer}} 上回覆",
@@ -29085,7 +29070,7 @@
       "suggestMore": "{{a}}、{{b}} 和另外 {{count}} 個",
       "save": "儲存",
       "tabKey": "Tab 鍵",
-      "pickOne": "選擇 bot",
+      "pickOne": "選擇數位員工",
       "newThread": "在 {{name}} 中建立討論串",
       "newThreadHint": "重新開始",
       "newThreadTab": "新討論串",
@@ -29108,12 +29093,12 @@
         "settings": "群組設定…",
         "members": "成員",
         "membersCount": "成員 {{count}}",
-        "noMembers": "此群組中沒有 bots"
+        "noMembers": "此群組中沒有數位員工"
       },
       "deliveryUnconfirmed": "傳送未確認",
       "starting": "正在啟動…",
       "notStarted": "尚未啟動",
-      "noBotAsked": "沒有詢問任何 bot。請用 @名稱 提及 bot，或變更「回覆」設定。",
+      "noBotAsked": "沒有詢問任何數位員工。請用 @名稱 提及數位員工，或變更「回覆」設定。",
       "continuedInNextMessage": "已在你的下一則訊息中繼續",
       "renameThreadNeedsHostUpdate": "請更新 {{host}} 上的 imeteo，才能重新命名討論串。",
       "claimWindowFailed": "無法將此群組加入此視窗。",
@@ -29672,7 +29657,6 @@
       "whoCanAsk": "誰可以提問",
       "name": "Bot 名稱",
       "rename": "重新命名 {{name}}",
-      "agent": "代理程式與模型",
       "computer": "電腦",
       "deleteBot": "刪除 bot…",
       "openAsFile": "以檔案開啟",
@@ -29683,7 +29667,10 @@
       "tidyUpShort": {
         "day": "每天",
         "sevenDays": "每 7 天"
-      }
+      },
+      "chat": "聊天",
+      "chatDefaultModel": "對話預設",
+      "model": "模型"
     },
     "failures": {
       "lookUnfinished": "上次四處檢視沒有完成。",

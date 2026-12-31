@@ -115,7 +115,8 @@ describe('observeRuntimeAutomationChatRun mid-turn restart delivery', () => {
       queuedMessages: {
         get: async () => null,
         pauses: async () => []
-      }
+      },
+      appendItem: async () => null
     }
 
     const host = {
@@ -143,8 +144,14 @@ describe('observeRuntimeAutomationChatRun mid-turn restart delivery', () => {
     setStructuredAgentSessionHost(host as never)
 
     const rawRuntime = {
-      bots: { list: () => [BOT] },
+      bots: {
+        list: () => [BOT],
+        setHome: async () => BOT
+      },
       ensureStructuredAgentSessionHost: async () => {},
+      isWorkspaceNotificationMuted: () => false,
+      chatTabPersonOf: () => 'no-one',
+      dispatchOwnerNotice: () => {},
       openAgentSessionRecordStore: async () => ({
         getOperationRow: () => undefined,
         getConversation: () => ({ provider: 'claude', location: { workspaceId: 'ws-1' } }),
@@ -162,7 +169,8 @@ describe('observeRuntimeAutomationChatRun mid-turn restart delivery', () => {
       requireStore: () => ({
         getRepos: () => [],
         getAllWorktreeMeta: () => ({}),
-        getFolderWorkspaces: () => []
+        getFolderWorkspaces: () => [],
+        getSettings: () => ({})
       })
     }
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: stub implements only the runtime methods used by observeRuntimeAutomationChatRun.
@@ -183,16 +191,7 @@ describe('observeRuntimeAutomationChatRun mid-turn restart delivery', () => {
     const observation = await pending
     expect(observation.status).toBe('completed')
     expect(observation.outputSnapshot?.content).toBe('All systems nominal.')
-    expect(posted).toEqual([
-      {
-        botId: BOT.id,
-        body: {
-          postId: 'run-restart-1',
-          issue: 'ENG-7',
-          text: 'All systems nominal.'
-        }
-      }
-    ])
+    expect(posted).toEqual([])
     expect(released).toEqual(['chat-restart-1'])
   })
 })

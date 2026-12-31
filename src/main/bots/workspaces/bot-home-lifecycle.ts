@@ -2,6 +2,8 @@
 // new one that takes over its queued messages and its Home name.
 import { randomUUID } from 'node:crypto'
 import { isBotAgent, type Bot } from '../../../shared/bot-types'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
+import { botOnWorkbenchAgent } from '#shared/bots/settings/bot-agent-setup'
 import { isBotGroupMemberSession } from '../../../shared/bots/groups/bot-group'
 import {
   botHome,
@@ -73,17 +75,22 @@ export function botHomeLifecycle(
    *  `requestedBy`: the chat whose agent asked, when one did. */
   const replace = async (
     host: BotChatHost,
-    bot: Bot,
+    sourceBot: Bot,
     of: BotHomeOf,
     requestedBy?: string,
     place?: BotHomePlace
   ): Promise<string> => {
+    const bot = botOnWorkbenchAgent(sourceBot)
     // A removed or declined teammate never gets a chat made for them.
     if (!botHomeOpenable(bot, of)) {
       throw new Error('bot_not_shared')
     }
     const replaced = botHome(bot, of)
-    const hadOld = Boolean(replaced && host.deps.store.getConversation(replaced))
+    const oldRecord = replaced ? host.deps.store.getConversation(replaced) : null
+    const hadOld = Boolean(oldRecord)
+    const changingRuntime = Boolean(oldRecord && oldRecord.provider !== WORKBENCH_AGENT)
+    const keepRestricted = changingRuntime && oldRecord?.permissionMode !== 'full-access'
+    const nextBot = keepRestricted ? { ...bot, permissionMode: 'ask' as const } : bot
     // Read before the close, which makes another tab its workspace's active one.
     const wasActive =
       hadOld && replaced !== null && of === 'owner' && deps.isTabActive?.(bot, replaced) === true
@@ -107,12 +114,14 @@ export function botHomeLifecycle(
         }
       }
       try {
-        await deps.createChat(bot, sessionId, of)
+        await deps.createChat(nextBot, sessionId, of)
         // Saved before anything else can fail, so the agent never loses a Home it made.
         saved = await deps.bots.setHome(bot.id, of, {
           sessionId,
           agent: bot.agent,
-          followedMode: followedModeOf(host.deps.store.getConversation(sessionId)?.permissionMode)
+          followedMode: keepRestricted
+            ? 'picked'
+            : followedModeOf(host.deps.store.getConversation(sessionId)?.permissionMode)
         })
       } catch (error) {
         if (hadOld && replaced && of === 'owner') {
@@ -139,7 +148,9 @@ export function botHomeLifecycle(
       }
       // Before the handover, which can take a while; the caller shows it again if this fails.
       await place?.show(saved, sessionId).catch(() => undefined)
-      await deps.handOverRuns?.(saved, of, replaced, sessionId)
+      if (!changingRuntime) {
+        await deps.handOverRuns?.(saved, of, replaced, sessionId)
+      }
     } finally {
       releaseQuestions()
     }
@@ -232,7 +243,7 @@ export function botHomeLifecycle(
     ) {
       return null
     }
-    if (of === 'owner' ? !isBotAgent(nextRecord.provider) : nextRecord.provider !== bot.agent) {
+    if (nextRecord.provider !== WORKBENCH_AGENT) {
       return null
     }
     const oldSessionId =
@@ -256,9 +267,7 @@ export function botHomeLifecycle(
         }
       }
       const nextAgent =
-        of === 'owner' && isBotAgent(nextRecord.provider) && nextRecord.provider !== bot.agent
-          ? nextRecord.provider
-          : undefined
+        of === 'owner' && WORKBENCH_AGENT !== bot.agent ? WORKBENCH_AGENT : undefined
       try {
         saved = await deps.bots.setHome(
           bot.id,
@@ -297,7 +306,6 @@ export function botHomeLifecycle(
     return saved
   }
 
-  /** Existing Home Chats stay open across bot default changes; only a missing record replaces. */
   const open = (host: BotChatHost, bot: Bot, of: BotHomeOf): Promise<string> | string => {
     const home = botHome(bot, of)
     const record = home ? host.deps.store.getConversation(home) : null

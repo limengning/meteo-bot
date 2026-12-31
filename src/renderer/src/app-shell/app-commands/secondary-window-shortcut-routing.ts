@@ -86,6 +86,8 @@ function runWindowShortcutAction(
       return openNewWorkspaceFromShortcut(useAppStore.getState())
     case 'openWorkspaceBoard':
       return openWorkspaceBoardFromShortcut()
+    case 'openTasks':
+      return
     case 'toggleAgentDashboard':
       return toggleAgentDashboardFromWindowShortcut()
     case 'switchRecentTab':

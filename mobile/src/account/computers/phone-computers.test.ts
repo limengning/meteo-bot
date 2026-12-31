@@ -26,7 +26,7 @@ vi.mock('expo-web-browser', () => ({
       ? { type: 'cancel' }
       : {
           type: 'success',
-          url: `orca://auth?code=code&state=${new URL(pageUrl).searchParams.get('state')}`
+          url: `imeteo://auth?code=code&state=${new URL(pageUrl).searchParams.get('state')}`
         }
 }))
 vi.mock('expo-secure-store', () => ({
@@ -168,7 +168,7 @@ async function answer(url: string, init?: RequestInit): Promise<Response> {
   const path = new URL(url).pathname
   const body = JSON.parse(typeof init?.body === 'string' ? init.body : '{}')
   if (path === '/v1/desktop/auth/clients/orca-mobile') {
-    return Response.json({ clientId: 'orca-mobile' })
+    return Response.json({ clientId: 'orca-mobile', methods: ['email', 'google'] })
   }
   if (path === '/v1/desktop/auth/logout') {
     return Response.json({ ok: true })
@@ -228,7 +228,7 @@ async function startApp(
 
 async function signedInApp() {
   const app = await startApp()
-  expect(await app.phoneAccount.signIn({ method: 'google' })).toBe('signed-in')
+  expect(await app.phoneAccount.signIn({ method: 'email' })).toBe('signed-in')
   return app
 }
 
@@ -242,7 +242,6 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.stubGlobal('__DEV__', true)
   vi.stubEnv('EXPO_PUBLIC_ORCA_ACCOUNT_SERVICE', 'https://login.example.com')
-  vi.stubEnv('EXPO_PUBLIC_ORCA_COMPUTERS_SERVICE', 'https://computers.example.com')
   vi.stubGlobal('fetch', answer)
   device.keychain.clear()
   device.storage.clear()

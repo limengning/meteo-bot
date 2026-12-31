@@ -16,6 +16,7 @@ import {
   getUpdateDelaySearchEntry
 } from '../updates/updates-search'
 import { getDefaultWorktreeHostSearchEntry } from './default-worktree-host-search'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 
 export const getGeneralWorkspaceSearchDescriptors = createLocalizedCatalog(() => [
   generalSetting(GENERAL_SETTING_ANCHORS.folder, {
@@ -167,19 +168,23 @@ export const getGeneralCliSearchEntries = createLocalizedCatalog(() => [
     ]),
     targetSectionId: 'cli'
   },
-  {
-    targetSectionId: GENERAL_SETTING_ANCHORS.cliSkill,
-    title: translate('settings.general.cli.skillTitle', 'imeteo skill for agents'),
-    description: translate(
-      'auto.components.settings.general.search.244e3fb4c8',
-      'Install the imeteo skill so agents know to use the imeteo CLI.'
-    ),
-    keywords: searchKeywords([
-      translate('auto.components.settings.general.search.2d9f7b42df', 'Agent skill'),
-      ['auto.components.settings.general.search.bda108e66c', 'skill'],
-      ['auto.components.settings.general.search.baa263d6d8', 'agents']
-    ])
-  }
+  ...(AGENT_SELECTION_UI_VISIBLE
+    ? [
+        {
+          targetSectionId: GENERAL_SETTING_ANCHORS.cliSkill,
+          title: translate('settings.general.cli.skillTitle', 'imeteo skill for agents'),
+          description: translate(
+            'auto.components.settings.general.search.244e3fb4c8',
+            'Install the imeteo skill so agents know to use the imeteo CLI.'
+          ),
+          keywords: searchKeywords([
+            translate('auto.components.settings.general.search.2d9f7b42df', 'Agent skill'),
+            ['auto.components.settings.general.search.bda108e66c', 'skill'],
+            ['auto.components.settings.general.search.baa263d6d8', 'agents']
+          ])
+        }
+      ]
+    : [])
 ])
 
 type GeneralUpdateSearchOptions = {

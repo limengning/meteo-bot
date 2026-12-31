@@ -36,6 +36,7 @@ import type { RuntimeStore } from '../../construction/runtime-store-contract'
 import type { StructuredAgentAccountHomes } from './structured-session-account-home'
 import type { StructuredSessionCliWriterGuard } from './structured-session-cli-writer-guard'
 import type { StructuredSessionLocations } from './structured-session-locations'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
 
 export type StructuredSessionCreatesHost = {
   readonly workspaces: {
@@ -100,6 +101,11 @@ export class StructuredSessionCreates {
   async resolveIntent(
     input: StructuredAgentSessionCreateIntentInput
   ): Promise<AgentSessionAttachParams & { hostLaunchDirectory?: string }> {
+    if (input.agent !== WORKBENCH_AGENT) {
+      throw agentSessionRefusalError('structured_agent_session_unsupported', {
+        reason: 'hostUnsupported'
+      })
+    }
     if (input.resumeFrom) {
       const { providerSessionId } = input.resumeFrom
       try {

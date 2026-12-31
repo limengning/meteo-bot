@@ -70,12 +70,16 @@ export class PhoneSharedAgentStore {
   private entries: PhoneSharedAgent[] = []
   private loaded: Promise<void> | null = null
   private writes: Promise<void> = Promise.resolve()
-
   private isLoaded = false
+  private closed = false
+
+  constructor(private readonly keyPrefix = '') {}
 
   load(): Promise<void> {
     this.loaded ??= this.read().then((entries) => {
-      this.entries = entries
+      if (!this.closed) {
+        this.entries = entries
+      }
       this.isLoaded = true
     })
     return this.loaded
@@ -95,8 +99,13 @@ export class PhoneSharedAgentStore {
   }
 
   put(entry: PhoneSharedAgent): void {
+    if (this.closed) {
+      return
+    }
     this.entries = [...this.entries.filter((other) => other.shareId !== entry.shareId), entry]
-    this.write(() => writePairingKeychainItem(secretsKey(entry.shareId), secretsOf(entry)))
+    this.write(() =>
+      writePairingKeychainItem(this.keyPrefix + secretsKey(entry.shareId), secretsOf(entry))
+    )
   }
 
   remove(shareIds: ReadonlySet<string>): void {
@@ -106,7 +115,7 @@ export class PhoneSharedAgentStore {
     this.entries = this.entries.filter((entry) => !shareIds.has(entry.shareId))
     this.write(async () => {
       for (const shareId of shareIds) {
-        await deletePairingKeychainItem(secretsKey(shareId))
+        await deletePairingKeychainItem(this.keyPrefix + secretsKey(shareId))
       }
     })
   }
@@ -116,13 +125,19 @@ export class PhoneSharedAgentStore {
     return this.writes
   }
 
+  close(): Promise<void> {
+    this.closed = true
+    this.entries = []
+    return this.flushed()
+  }
+
   // The index after the secrets, so a listed entry always has its secrets to read.
   private write(secrets: () => Promise<void>): void {
     // The listing schema drops every key it doesn't name, the secrets among them.
     const index = JSON.stringify(this.entries.map((entry) => PhoneSharedAgentListing.parse(entry)))
     this.writes = this.writes
       .then(secrets)
-      .then(() => AsyncStorage.setItem(INDEX_KEY, index))
+      .then(() => AsyncStorage.setItem(this.keyPrefix + INDEX_KEY, index))
       .catch((error: unknown) =>
         console.warn('[shared-agents] could not keep shared agents', error)
       )
@@ -130,13 +145,15 @@ export class PhoneSharedAgentStore {
 
   // Entry by entry: one this build can't read, or whose secrets are gone, is dropped, never the rest.
   private async read(): Promise<PhoneSharedAgent[]> {
-    const raw = await AsyncStorage.getItem(INDEX_KEY).catch(() => null)
+    const raw = await AsyncStorage.getItem(this.keyPrefix + INDEX_KEY).catch(() => null)
     const listed = z.array(z.unknown()).safeParse(parseJson(raw))
     const entries: PhoneSharedAgent[] = []
     for (const row of listed.data ?? []) {
       const listing = PhoneSharedAgentListing.safeParse(row).data
       const stored = listing
-        ? await readPairingKeychainItem(secretsKey(listing.shareId)).catch(() => null)
+        ? await readPairingKeychainItem(this.keyPrefix + secretsKey(listing.shareId)).catch(
+            () => null
+          )
         : null
       const secrets = PhoneSharedAgentSecrets.safeParse(parseJson(stored)).data
       if (listing && secrets) {

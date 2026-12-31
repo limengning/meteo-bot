@@ -103,7 +103,7 @@ export function useTroubleshootDiagnostics() {
     const internetCheck = startDiagnosticFetchTimeout(5000)
     activeInternetCheckRef.current = internetCheck
     try {
-      const resp = await fetch('https://dns.google/resolve?name=example.com&type=A', {
+      const resp = await fetch('https://dns.alidns.com/resolve?name=example.com&type=A', {
         signal: internetCheck.signal
       })
       if (!isCurrentRun()) {

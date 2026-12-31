@@ -26,6 +26,7 @@ import {
 } from './agent-tab-shortcut-launch'
 import { handleTerminalWorkspaceEditorShortcut } from './terminal-workspace-editor-shortcuts'
 import type { TerminalActivationController } from '../tab-lifecycle/use-terminal-activation-actions'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 
 export function handleTerminalWorkspaceKeyDown(
   event: KeyboardEvent,
@@ -73,7 +74,7 @@ export function handleTerminalWorkspaceKeyDown(
       activeWorktreeId: floatingWorkspaceFocused ? FLOATING_TERMINAL_WORKTREE_ID : activeWorktreeId,
       keybindings,
       matchShortcut: matchTabShortcut,
-      includeTerminal: true
+      includeTerminal: showsDeveloperTools(useAppStore.getState().settings)
     })
     if (agentShortcut.actionId) {
       event.preventDefault()

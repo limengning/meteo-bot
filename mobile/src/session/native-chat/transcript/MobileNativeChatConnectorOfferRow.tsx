@@ -27,6 +27,7 @@ import { usePhoneGitHubAccount } from '../../../bots/connectors/use-phone-connec
 import { ghSignedOut } from '../../../../../src/shared/connector-bot-github-contract'
 import type { Translate } from '../../../i18n/mobile-i18n'
 import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
+import { useLegacyWorkflows } from '../../../tasks/screen-state/use-legacy-workflows'
 
 type ConnectorCardOffer = ConnectorOffer & { source: ConnectorOfferSource }
 
@@ -114,15 +115,30 @@ function connectPage(source: ConnectorOfferSource, bot: PhoneBot | null): Connec
 /** A bot's Connect card. Connect opens the source's setup in the bot's Settings; Not now answers it here.
  *  Once the bot has the connector, it says so, or that it's paused while its host is signed out. With no
  *  panel to open (an older host), the card says to connect on the computer. */
-export function MobileNativeChatConnectorOfferRow({
-  offer,
-  cardId,
-  fontScale
-}: {
+type ConnectorOfferRowProps = {
   offer: ConnectorCardOffer
   cardId: string
   fontScale: number
-}): React.JSX.Element {
+  fallback: string
+}
+
+export function MobileNativeChatConnectorOfferRow(props: ConnectorOfferRowProps) {
+  const legacy = useLegacyWorkflows()
+  const { offer, fallback, fontScale } = props
+  if (!legacy && offer.source !== 'google') {
+    return (
+      <MobileNativeChatNotificationRow
+        leading={<MobileConnectorLogo source={offer.source} size={NOTIFICATION_MARK} />}
+        title={fallback || CONNECTOR_OFFER_NAMES[offer.source]}
+        wraps
+        fontScale={fontScale}
+      />
+    )
+  }
+  return <AvailableConnectorOfferRow {...props} />
+}
+
+function AvailableConnectorOfferRow({ offer, cardId, fontScale }: ConnectorOfferRowProps) {
   const t = useMobileTranslation()
   const bot = useHostBotById(offer.botId)
   const answer = useMobileBotOfferAnswer(offer.botId, cardId)

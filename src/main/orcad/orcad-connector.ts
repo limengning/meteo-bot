@@ -28,6 +28,7 @@ export function installOrcadConnector(
         runtime.getConnectorCloud()?.fence()
         host.stop()
       })
+      host.startPhoneAccess()
       runtime.getConnectorCloud()?.connect()
     }
   }

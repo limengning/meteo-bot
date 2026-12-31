@@ -24,7 +24,7 @@ export const NEW_PROFILE_COHORT_SEEDS = {
   nativeChatContinueInTerminalButton: false,
   floatingWorkspaceInSettings: false,
   workspaceBoardAvailable: false,
-  skillsPageAvailable: false,
+  skillsPageAvailable: true,
   claudeCodeThemeSync: false,
   claudeCodeThemeSyncOffer: 'pending',
   experimentalNewWorktreeCardStyle: DEFAULT_EXPERIMENTAL_SETTINGS.experimentalNewWorktreeCardStyle,
@@ -87,7 +87,6 @@ export function withSidebarSectionsIntro(
 export const EXISTING_PROFILE_ON_COHORT_KEYS = [
   'floatingWorkspaceInSettings',
   'workspaceBoardAvailable',
-  'skillsPageAvailable',
   'worktreeCardStyleInSettings',
   'nativeChatMarkNewMessages',
   'nativeChatQueueFollowUps',

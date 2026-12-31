@@ -59,6 +59,7 @@ type SheetProps = {
 export function HomeMoreSheet({
   visible,
   order,
+  savedOrder,
   active,
   bottomInset,
   badges,
@@ -66,7 +67,11 @@ export function HomeMoreSheet({
   onOpen,
   onClose,
   onAfterClose
-}: SheetProps & { visible: boolean; onAfterClose: () => void }) {
+}: SheetProps & {
+  visible: boolean
+  savedOrder: readonly HomeDestinationId[]
+  onAfterClose: () => void
+}) {
   const styles = useThemedStyles(stylesSheet)
   const t = useMobileTranslation()
   // Keep badge updates and late availability replies from rebuilding gestures mid-drag.
@@ -75,6 +80,10 @@ export function HomeMoreSheet({
   const preview = useCallback((next: readonly HomeDestinationId[] | null) => {
     previewRef.current?.show(next)
   }, [])
+  const save = useCallback(
+    (next: readonly HomeDestinationId[]) => saveOrder(withListedOrder(savedOrder, next)),
+    [savedOrder]
+  )
   return (
     <BottomDrawer
       visible={visible}
@@ -101,7 +110,7 @@ export function HomeMoreSheet({
         <SheetHeader
           title={t('home.tabs.more', 'More')}
           leading={
-            isDefaultHomeTabOrder(order)
+            isDefaultHomeTabOrder(savedOrder)
               ? undefined
               : {
                   label: t('home.more.resetOrder', 'Reset'),
@@ -118,6 +127,7 @@ export function HomeMoreSheet({
           onFreeze={setFrozen}
           onOpen={onOpen}
           onPreview={preview}
+          onSave={save}
         />
       </View>
     </BottomDrawer>
@@ -132,10 +142,12 @@ const DestinationList = memo(function DestinationList({
   showArtifacts,
   onOpen,
   onPreview,
-  onFreeze
+  onFreeze,
+  onSave
 }: Pick<SheetProps, 'order' | 'active' | 'badges' | 'showArtifacts' | 'onOpen'> & {
   onFreeze: (snapshot: Pick<SheetProps, 'badges' | 'showArtifacts'> | null) => void
   onPreview: (order: readonly HomeDestinationId[] | null) => void
+  onSave: (order: readonly HomeDestinationId[]) => void
 }) {
   const styles = useThemedStyles(stylesSheet)
   const colors = useMobileColors()
@@ -220,7 +232,7 @@ const DestinationList = memo(function DestinationList({
           scrollContentHeight={scrollContentHeight}
           onDragActiveChange={onDragActiveChange}
           onDragOrderChange={(keys) => onPreview(orderOf(keys))}
-          onReorder={(keys) => saveOrder(orderOf(keys))}
+          onReorder={(keys) => onSave(orderOf(keys))}
           renderRow={(entry) =>
             entry === IN_MORE ? (
               <View style={styles.split}>

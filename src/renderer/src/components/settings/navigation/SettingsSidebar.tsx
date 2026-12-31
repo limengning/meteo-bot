@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react'
 import { Button } from '../../ui/button'
 import type { ProjectHostSetup } from '../../../../../shared/project/project-types'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 import { cn } from '@/lib/class-names'
 import type { SettingsSetupGuideProgress } from '../setup-guide/settings-setup-guide-progress'
 
@@ -175,9 +176,12 @@ export function SettingsSidebar({
     setSelectedResultKey(results[nextIndex].key)
   }
   const leftSidebarStyle = useMemo(() => resolveLeftSidebarStyleVariables(settings), [settings])
+  const showDeveloperTools = showsDeveloperTools(settings)
   // Hiding the app-sidebar prompt must not remove Settings’ stable checklist entry.
   const showSetupGuide =
-    setupGuideProgress?.ready && setupGuideProgress.doneCount < setupGuideProgress.total
+    showDeveloperTools &&
+    setupGuideProgress?.ready &&
+    setupGuideProgress.doneCount < setupGuideProgress.total
   const resolvedActiveCheckout =
     activeCheckout ?? repoSectionById.get(activeSectionId)?.activeCheckout
   useEffect(() => {
@@ -300,31 +304,33 @@ export function SettingsSidebar({
               {...pageNav}
             />
 
-            <div className="space-y-1">
-              <SettingsSidebarProjectsHeading count={repoSections.length} {...pageNav} />
+            {showDeveloperTools ? (
+              <div className="space-y-1">
+                <SettingsSidebarProjectsHeading count={repoSections.length} {...pageNav} />
 
-              {projectTree.length > 0 ? (
-                <div className="flex flex-col gap-0.5">
-                  <SettingsProjectGroupNav
-                    nodes={projectTree}
-                    collapsedGroupIds={collapsedGroupIds}
-                    onToggleGroup={toggleGroup}
-                    activeSectionId={activeSectionId}
-                    activeCheckout={resolvedActiveCheckout}
-                    projectSuffixes={projectSuffixes}
-                    navItemClassName={navItemClassName}
-                    onSelectSection={onSelectSection}
-                  />
-                </div>
-              ) : (
-                <p className="px-3 text-xs text-muted-foreground">
-                  {t(
-                    'auto.components.settings.SettingsSidebar.df38d612b7',
-                    'No projects added yet.'
-                  )}
-                </p>
-              )}
-            </div>
+                {projectTree.length > 0 ? (
+                  <div className="flex flex-col gap-0.5">
+                    <SettingsProjectGroupNav
+                      nodes={projectTree}
+                      collapsedGroupIds={collapsedGroupIds}
+                      onToggleGroup={toggleGroup}
+                      activeSectionId={activeSectionId}
+                      activeCheckout={resolvedActiveCheckout}
+                      projectSuffixes={projectSuffixes}
+                      navItemClassName={navItemClassName}
+                      onSelectSection={onSelectSection}
+                    />
+                  </div>
+                ) : (
+                  <p className="px-3 text-xs text-muted-foreground">
+                    {t(
+                      'auto.components.settings.SettingsSidebar.df38d612b7',
+                      'No projects added yet.'
+                    )}
+                  </p>
+                )}
+              </div>
+            ) : null}
           </div>
         </div>
       )}

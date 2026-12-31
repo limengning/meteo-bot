@@ -19,10 +19,10 @@ it.skipIf(process.platform === 'win32')(
           env: {
             PATH: `${binDir}:/usr/bin:/bin`,
             ORCA_OMP_STATUS_EXTENSION: '/bin/sh',
-            __CFBundleIdentifier: 'com.stablyai.orca'
+            __CFBundleIdentifier: 'site.imeteo.desktop'
           }
         })
-      ).toBe('UNSET|--extension|/bin/sh|two words|com.stablyai.orca|')
+      ).toBe('UNSET|--extension|/bin/sh|two words|site.imeteo.desktop|')
     } finally {
       rmSync(binDir, { recursive: true, force: true })
     }

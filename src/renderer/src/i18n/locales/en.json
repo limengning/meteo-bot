@@ -165,7 +165,7 @@
       "quitDuringMoveConfirm": "Quit anyway"
     },
     "loadingActivity": "Loading activity…",
-    "loadingBots": "Loading bots…",
+    "loadingBots": "Loading digital employees…",
     "startupWorktreeRefresh": {
       "loading": "Loading workspaces…"
     },
@@ -1163,6 +1163,79 @@
       }
     }
   },
+  "market": {
+    "search": "Search",
+    "loading": "Loading marketplace…",
+    "loadingRelease": "Reading release details…",
+    "releaseFailed": "Could not load this release.",
+    "review": "Review",
+    "reviewItem": "Review {{name}}",
+    "empty": "No results on this page.",
+    "previousPage": "Previous",
+    "nextPage": "Next",
+    "page": "Page {{page}}",
+    "updateHost": "Update the selected host to use the marketplace.",
+    "permissionRequired": "This connection does not have permission for this action.",
+    "noLongerAvailable": "This release is no longer available in the marketplace.",
+    "skillDescription": "Find skills published on the imeteo open platform.",
+    "skillTarget": "Version {{version}} · Install globally on {{host}}",
+    "skillTrust": "Skills can contain instructions and scripts used by agents. Only install skills from publishers you trust.",
+    "skillConflict": "A local skill with this name has changes or is not managed here. It was not replaced.",
+    "waitForHost": "Waiting for the skill host…",
+    "thisComputer": "This computer",
+    "done": "Done",
+    "publish": {
+      "skill": "Publish skill",
+      "connector": "Publish connector",
+      "public": "Your release will be listed in the public imeteo marketplace.",
+      "signInHint": "Sign in with your imeteo website account to publish.",
+      "signIn": "Sign in to imeteo",
+      "account": "Publishing account: {{email}}",
+      "archive": "Skill package (ZIP)",
+      "archiveHint": "Include one SKILL.md with a name in its frontmatter. ZIP limit: {{size}} MiB.",
+      "name": "Connector name",
+      "version": "Version",
+      "notes": "Release notes (optional)",
+      "url": "HTTPS MCP endpoint",
+      "urlHint": "Use a publicly reachable Streamable HTTP endpoint. The address is public; leave out passwords, tokens, and query parameters.",
+      "description": "Public description (optional)",
+      "reading": "Reading the ZIP package…",
+      "waitSkill": "Uploading and waiting for platform review…",
+      "waitConnector": "Submitting the connector to the platform…",
+      "published": "Published {{name}} · Version {{version}}",
+      "viewMarket": "View in marketplace",
+      "cancel": "Cancel",
+      "console": "Open developer console",
+      "errors": {
+        "invalid_form": "Check the publication fields and try again.",
+        "invalid_zip": "Choose a readable ZIP skill package.",
+        "package_too_large": "This ZIP exceeds the upload limit.",
+        "invalid_skill_manifest": "The ZIP must include one valid SKILL.md. Set its name to 1–64 lowercase letters, numbers, or hyphens, starting with a letter or number.",
+        "invalid_name": "Start with a letter or number, then use letters, numbers, periods, hyphens, or underscores.",
+        "invalid_version": "Use a version like 1.0.0: up to 32 letters, numbers, periods, hyphens, underscores, or plus signs, starting with a letter or number.",
+        "invalid_endpoint": "Enter a public HTTPS MCP URL without credentials, query parameters, or a fragment.",
+        "name_taken": "This name is taken. Only the original publisher can update it.",
+        "publish_in_progress": "This item is already being published. Check the developer console for the result.",
+        "too_many_requests": "Too many publication attempts. Try again later.",
+        "market_initializing": "The marketplace is starting up. Try again later.",
+        "publish_unconfirmed": "The publication result is unknown. Check the developer console before submitting again.",
+        "unavailable": "Publishing is not available for this account service or marketplace.",
+        "account_changed": "Your sign-in changed before submission. Confirm the publishing account and try again.",
+        "request_failed": "Could not reach the account service. Try again."
+      }
+    },
+    "connectors": {
+      "title": "Connector marketplace",
+      "description": "Find remote MCP services published on the imeteo open platform.",
+      "search": "Search connectors",
+      "target": "Version {{version}} · Streamable HTTP · Add to {{host}}",
+      "trust": "Only add services you trust. Sign in or configure credentials separately if the service requires them.",
+      "localName": "Name on this host",
+      "alreadyAdded": "This address is already configured on this host.",
+      "invalidName": "Use letters, numbers, hyphens, or underscores, starting with a letter or number.",
+      "adding": "Adding…"
+    }
+  },
   "settings": {
     "sidebarSections": {
       "title": "Sidebar sections",
@@ -1316,6 +1389,10 @@
       }
     },
     "appearance": {
+      "developerTools": {
+        "title": "Show developer tools",
+        "description": "Show project and worktree controls, terminal tools, and Git panels."
+      },
       "language": {
         "title": "Language",
         "description": "Choose the language used by the imeteo interface.",
@@ -1710,10 +1787,7 @@
     },
     "pi": {
       "title": "Built-in agent",
-      "description": "The built-in agent runs on DeepSeek’s OpenAI-compatible API (api.deepseek.com).",
-      "keyDescription": "Saved on this computer and injected into the built-in agent. The same key is edited under Accounts → DeepSeek API.",
       "keyEnvDescription": "Using DEEPSEEK_API_KEY from the environment.",
-      "keyMissingDescription": "Without a key, the built-in agent has no DeepSeek access and new chats cannot answer.",
       "defaultModel": "Default model",
       "defaultModelDescription": "The model a new chat starts with; the model picker and saved choices still override it.",
       "bundledDefault": "default"
@@ -2198,8 +2272,6 @@
     "bots": {
       "fileChangedOnDisk": "{{file}} changed on disk.",
       "pictureCurrent": "Current picture",
-      "agent": "Agent",
-      "agentModelDescription": "Applies to bot chats and automations. Existing Home Chats and groups update on the next message.",
       "permissions": "Permissions",
       "permissionsDescription": "Applies to new chats and existing Home Chats.",
       "active": "Active",
@@ -2914,12 +2986,13 @@
         "allOff": "Turn all off",
         "allOn": "Turn all on",
         "all": "All agents",
-        "someOff": "{{count}} agents off",
-        "none": "No agents",
-        "some": "{{on}} of {{total}} agents",
+        "someOff": "{{count}} digital employees off",
+        "none": "No digital employees",
+        "some": "{{on}} of {{total}} digital employees",
         "blocked": "Blocked by your organization’s Claude settings",
-        "someOff_one": "{{count}} agent off",
-        "someOff_other": "{{count}} agents off"
+        "someOff_one": "{{count}} digital employees off",
+        "someOff_other": "{{count}} digital employees off",
+        "allKnown": "All digital employees"
       },
       "stale": "This server changed elsewhere. Showing it as it is now.",
       "launch": {
@@ -2963,21 +3036,22 @@
         "removing": "Removing…"
       },
       "found": {
-        "onlyIn": "{{agents}} · {{projects}} only",
+        "projectOnly": "Importable · {{projects}} only",
+        "importable": "Importable server",
         "move": "Move to imeteo",
         "actions": "{{name}} actions",
         "copy": "Copy to imeteo",
         "open": "Open",
         "copied": "Copied {{name}} to imeteo",
-        "title": "In your agents",
-        "summary": "Found {{count}} servers in {{agents}}",
+        "title": "Detected connectors",
+        "summary": "Found {{count}} importable servers",
         "moveAll": "Move all to imeteo",
         "moved": "Moved {{name}} to imeteo",
         "movedMany_one": "Moved {{count}} server to imeteo",
         "movedMany_other": "Moved {{count}} servers to imeteo",
         "movedPartial": "Moved {{moved}} of {{total}} servers before an error: {{reason}}",
-        "summary_one": "Found {{count}} server in {{agents}}",
-        "summary_other": "Found {{count}} servers in {{agents}}"
+        "summary_one": "Found {{count}} importable server",
+        "summary_other": "Found {{count}} importable servers"
       },
       "signedInToast": "Signed in to {{name}}",
       "pasteRefused": "That address isn’t from this sign-in.",
@@ -3005,8 +3079,8 @@
       "move": {
         "title": "Move {{name}} to imeteo?",
         "allTitle": "Move {{count}} servers to imeteo?",
-        "line": "Add or reuse this host’s server entry. imeteo tries to remove eligible copies from the settings for {{agents}}. It backs up each file before editing it.",
-        "allLine": "Move one server at a time, stopping on failure. imeteo adds or reuses each host entry and tries to remove eligible copies from the settings for {{agents}}. It backs up each file before editing it.",
+        "line": "Add or reuse this host’s server entry. imeteo will back up each file before editing it.",
+        "allLine": "Move one server at a time, stopping on failure. imeteo adds or reuses each host entry and backs up each file before editing it.",
         "confirm": "Move",
         "allTitle_one": "Move {{count}} server to imeteo?",
         "allTitle_other": "Move {{count}} servers to imeteo?"
@@ -3015,7 +3089,7 @@
       "fromPlugins": "From plugins",
       "unsupported": "Connectors aren’t available on {{host}}.",
       "title": "Connectors",
-      "description": "Servers your agents can use. Changes apply to new sessions.",
+      "description": "Servers your digital employees can use. Changes apply to new sessions.",
       "repo": {
         "on": "On in this repo",
         "add": "Add a server for this repo",
@@ -6543,15 +6617,15 @@
             "server_replaced_explanation": "imeteo connects to the host as a different SSH user, or its server was reinstalled. In Settings › Remote imeteo Servers, open the ⋯ menu on this server and choose Forget…, then connect the SSH host to pair with its current server."
           },
           "NativeChatResumeStatusSegment": {
-            "resumingProgressLabel": "Resuming agents {{value0}}/{{value1}}",
-            "chatsFailedLabel_one": "{{count}} agent failed to resume",
-            "chatsFailedLabel_other": "{{count}} agents failed to resume",
-            "resumedLabelCount_one": "{{count}} agent resumed",
-            "resumedLabelCount_other": "{{count}} agents resumed",
-            "checkLabelCount_one": "{{count}} agent to check",
-            "checkLabelCount_other": "{{count}} agents to check",
-            "labelCount_one": "{{count}} agent to resume",
-            "labelCount_other": "{{count}} agents to resume"
+            "resumingProgressLabel": "Resuming digital employees {{value0}}/{{value1}}",
+            "chatsFailedLabel_one": "{{count}} digital employee failed to resume",
+            "chatsFailedLabel_other": "{{count}} digital employees failed to resume",
+            "resumedLabelCount_one": "{{count}} digital employee resumed",
+            "resumedLabelCount_other": "{{count}} digital employees resumed",
+            "checkLabelCount_one": "{{count}} digital employee to check",
+            "checkLabelCount_other": "{{count}} digital employees to check",
+            "labelCount_one": "{{count}} digital employee to resume",
+            "labelCount_other": "{{count}} digital employees to resume"
           },
           "StatusBarUsageChangeNotices": {
             "compactTitle": "Usage display is now compact",
@@ -6827,7 +6901,6 @@
           "rangeAllTime": "All time"
         },
         "ShareUsageButton": {
-          "7d6b25323d": "Share on X",
           "b295c1c75d": "Copy image",
           "bd82c76a70": "Copied",
           "bce08eccb9": "Share usage",
@@ -7018,10 +7091,8 @@
           "search": "Search skills",
           "install": "Install",
           "installing": "Installing…",
-          "empty": "No skills found",
           "loadFailed": "Failed to load the marketplace.",
-          "installFailed": "Install failed",
-          "installSuccess": "Installed"
+          "installFailed": "Install failed"
         },
         "SkillsPage": {
           "cb142070b4": "Refresh",
@@ -7360,7 +7431,10 @@
         },
         "filter": {
           "allAgents": "All agents",
-          "sharedAgent": "Shared (.agents)"
+          "sharedAgent": "Shared (.agents)",
+          "builtIn": "Built in",
+          "external": "External",
+          "shared": "Shared"
         },
         "SkillsSelectionHeader": {
           "exit": "Exit selection",
@@ -7915,9 +7989,8 @@
         "SidebarFeedbackDialog": {
           "8bf619e4cf": "Cancel",
           "d46ddd66fc": "What could we improve?",
-          "3460258a54": "Follow on X",
-          "26108d3699": "Join Discord",
-          "d245c4ef6c": "GitHub issues",
+          "26108d3699": "Website",
+          "d245c4ef6c": "Support",
           "9b33530b3d": "Other ways to reach us",
           "a828fa4aee": "Share what's working, what's broken, or what imeteo should do next.",
           "0eb643f07f": "Send Feedback",
@@ -7989,8 +8062,8 @@
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Restart imeteo",
           "29c56f30ee": "Check for Updates",
-          "eb9884e55b": "Discord",
-          "5687ab246a": "GitHub",
+          "eb9884e55b": "Website",
+          "5687ab246a": "Support",
           "5f83d86d92": "Changelog",
           "cdc87f897e": "Docs",
           "e565171a7c": "Keyboard Shortcuts",
@@ -8000,8 +8073,7 @@
           "4e8f5710d3": "Couldn't restart imeteo.",
           "5161eef55d": "Restarting imeteo…",
           "f8a2c91d4e": "Milestones",
-          "b7e4d2a19c": "Onboarding",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "Onboarding"
         },
         "SidebarToolbar": {
           "87d0064026": "Workspace board moved to the bottom bar",
@@ -9383,7 +9455,7 @@
         },
         "BrowserHomePageSetting": {
           "d4ddcd0056": "Save",
-          "37a30c5bfd": "https://google.com",
+          "37a30c5bfd": "https://www.baidu.com",
           "c6cbd1c105": "Home page saved.",
           "6a37540f4b": "Leave blank to open an empty tab.",
           "9b9df9fe19": "Default home page"
@@ -13660,7 +13732,7 @@
         },
         "shareSkills": {
           "description": "Share your skills with an unlisted link. Anyone who has it can install them.",
-          "allowAgentPublishing": "Allow agents and the imeteo CLI to publish skill links",
+          "allowAgentPublishing": "Allow the imeteo CLI to publish skill links",
           "allowAgentPublishingDescription": "Let commands publish named skills. Off by default because folders may contain scripts, settings or secrets.",
           "allowAgentPublishingWebDescription": "Desktop only. Open Settings → Share Skills on the host device to change this setting.",
           "selectTitle": "Select one or more skills",
@@ -13680,7 +13752,7 @@
           "signIn": "Sign in to imeteo",
           "howToTitle": "How to share skills",
           "howToDescription": "Publish one skill or a bundle such as a collection of 30 skills behind one link.",
-          "openSkillsDescription": "Publish a bundle, install from a link, or manage installed and shared skills.",
+          "openSkillsDescription": "Browse the skill marketplace, install from a link, or manage your skills.",
           "searchDescription": "Share your skills with an unlisted link. Anyone who has it can install them.",
           "linksReconnect": "Sign in again to manage shared links.",
           "linksUnavailable": "Shared links are unavailable right now.",
@@ -16294,7 +16366,9 @@
           "aa97420ba4": "Copy install link",
           "ac1eb64952": "Android",
           "711e6f4b47": "iOS",
-          "e75647ace0": "Scan this download QR with your phone's camera. Already have imeteo Mobile? Continue to step 2 for the pairing QR.",
+          "downloadAndSignIn": "Download the app and sign in with the same imeteo website account on both devices. Continue only if you want to pair by QR code instead.",
+          "downloadHap": "Download HAP",
+          "harmony": "HarmonyOS",
           "0d9b33299e": "Download the app.",
           "92ddfdfa1f": "Step 1 of 2",
           "ff48d9d520": "Pair another device",
@@ -18405,7 +18479,6 @@
           "host": "Host",
           "401f40ae79": "Est. spend",
           "a7c312430d": "Last run",
-          "2df8970cd5": "Agent",
           "e353ab9516": "Precheck",
           "15ea446b93": "Session",
           "5405a09b1f": "Run location",
@@ -19730,8 +19803,8 @@
         "resumedOne": "Resumed {{name}}",
         "needYou_one": "{{count}} needs you",
         "needYou_other": "{{count}} need you",
-        "stopped_one": "{{count}} agent stopped",
-        "stopped_other": "{{count}} agents stopped",
+        "stopped_one": "{{count}} digital employee stopped",
+        "stopped_other": "{{count}} digital employees stopped",
         "agentsResumed_one": "{{count}} agent resumed",
         "agentsResumed_other": "{{count}} agents resumed",
         "showAll": "Show all {{total}}",
@@ -20213,6 +20286,7 @@
         "attachmentExpired": "This attachment expired.",
         "reattachFile": "Remove it and attach it again.",
         "conversationCleared": "This conversation has been cleared.",
+        "chatReadOnly": "This chat is read-only.",
         "openCurrentConversation": "Open the current conversation to continue.",
         "clearUnfinished": "The last /clear didn't finish.",
         "commandRunning": "A /compact or /clear is still running.",
@@ -22856,7 +22930,6 @@
         "markNewMessagesCopy": "Mark where new messages start when you return. If you were at the latest message, scroll to the marker.",
         "markNewMessagesSearchUnread": "unread",
         "inlineVisualsTitle": "Inline visuals",
-        "inlineVisualsCopy": "Let agents include charts, diagrams and mockups in new chats.",
         "inlineVisualsToggleLabel": "Toggle inline visuals",
         "followUpBehaviorShortcutCopy": "Hold messages and images until the turn ends. {{shortcut}} reverses this for one message. With an empty box, it sends the first queued message now.",
         "sendShortcutTitle": "Send messages with",
@@ -24166,7 +24239,7 @@
       "groupDocs": "Updated the settings docs.",
       "groupAnswer": "Fixed the overlap. Ready for you:",
       "groupPr": "#1302 New settings page",
-      "groupComposer": "Message {{group}}, @ to mention a bot",
+      "groupComposer": "Message {{group}}, @ to mention a digital employee",
       "items": "Items",
       "inProgress": "In progress",
       "needsYou": "Needs you",
@@ -25636,6 +25709,35 @@
     "notesCount": "Edit notes ({{count}})",
     "saveAndSend": "Save & send notes",
     "unavailable": "Unable to play this media file. The file may be unavailable or use an unsupported codec."
+  },
+  "workbench": {
+    "backgroundCompactionDescription": "Prepare summaries to keep long chats manageable. Summaries can use model quota even if the chat ends first.",
+    "chatAssistant": "Assistant",
+    "chatOnly": "Chat only",
+    "chatOnlyDescription": "Replies without running commands or using connectors and tools.",
+    "chatPermissionsDescription": "Choose the default for new chats on this host. You can change permissions in each chat.",
+    "chatPermissionsFromHost": "Default chat permission on {{host}}",
+    "chatPermissionsLink": "Settings → Chat permissions",
+    "chatPermissionsSaveFailed": "Couldn't save chat permissions.",
+    "chatPermissionsUnavailable": "Permission settings are unavailable on this host.",
+    "chatUnavailable": "Built-in chat is unavailable on this host. Update or reinstall imeteo on the host.",
+    "checkingChat": "Checking chat availability…",
+    "composerMarkdownDescription": "Preview formatting without changing your original message.",
+    "historyReadOnly": "This chat is read-only. Start a new chat to continue.",
+    "idleChats": "Pause idle chats after",
+    "idleChatsDescription": "Free up memory when a chat is idle. It resumes when you send another message.",
+    "inlineVisualsDescription": "Let digital employees include charts and diagrams in new chats.",
+    "linkPreviewsDescription": "Hover over links to preview them. The linked site can see imeteo’s request.",
+    "modelKeyMissing": "Add a key to use DeepSeek in chats.",
+    "modelKeySaved": "The API key is saved on the host running the chat.",
+    "modelKeyUnavailable": "The selected host’s API key settings are unavailable.",
+    "modelSettings": "Models",
+    "modelSettingsDescription": "Set up the model and API key used for chats.",
+    "newBotSubtitle": "Your new digital employee",
+    "resumeChats": "Resume chats on restart",
+    "resumeChatsDescription": "Continue interrupted chats when imeteo restarts.",
+    "settingsGroup": "Workbench",
+    "startChat": "Start chat"
   },
   "workspace": {
     "sourceSearch": {
@@ -27540,7 +27642,6 @@
       "permissionNeeded": "Permission needed"
     },
     "new": {
-      "agentClaude": "Claude Code",
       "hostUnreachable": "Can’t reach {{host}}",
       "hostUpdate": "Update imeteo on {{host}}",
       "hostNoBots": "imeteo on {{host}} can’t run bots yet",
@@ -27824,11 +27925,11 @@
       "mentionPaused": "Paused",
       "mentionUnreachable": "Unreachable",
       "mentionPlaceholder": "Ask anything, @ or /",
-      "mentionLabel": "Mentioned bot: {{name}}",
+      "mentionLabel": "Mentioned digital employee: {{name}}",
       "mentionMissing": "This bot no longer exists; this message won't reach it",
       "mentionStateTitle": "{{name}}: {{why}}",
-      "mentionLabelMissing": "Mentioned bot: {{name}}, no longer exists",
-      "mentionLabelPaused": "Mentioned bot: {{name}}, paused",
+      "mentionLabelMissing": "Mentioned digital employee: {{name}}, no longer exists",
+      "mentionLabelPaused": "Mentioned digital employee: {{name}}, paused",
       "mentionChatClosed": "{{name}}'s chat \"{{chat}}\" was closed, so it can't take messages.",
       "mentionChatElsewhere": "{{name}}'s chat \"{{chat}}\" now runs on another computer, so it can't take messages from this chat.",
       "mentionChatNotItsChat": "That chat isn't one of {{name}}'s.",
@@ -27841,11 +27942,10 @@
       "mentionChatsUnreadable": "Can't check {{name}}'s chats.",
       "mentionChatUnavailable": "Chat unavailable",
       "mentionChatUnverifiable": "imeteo can't confirm this chat can take messages.",
-      "mentionLabelChatUnavailable": "Mentioned bot: {{name}}, chat unavailable",
+      "mentionLabelChatUnavailable": "Mentioned digital employee: {{name}}, chat unavailable",
       "mentionOwnChats": "Your other chats",
-      "mentionLabelChat": "Mentioned bot: {{name}}, chat"
+      "mentionLabelChat": "Mentioned digital employee: {{name}}, chat"
     },
-    "newChatWithAgent": "New chat with {{name}} · {{agent}}",
     "avatar": {
       "intake": {
         "tooBig": "That image is over 10 MB.",
@@ -28295,7 +28395,6 @@
       "retryFailed": "Could not try again. Try in a moment.",
       "failed": "Couldn’t finish setting up",
       "tryAgain": "Try again",
-      "subtitle": "Your new bot · runs your {{agent}}",
       "reading": "Getting to know your setup…",
       "read": "Getting to know your setup",
       "copied": "Copied",
@@ -28353,8 +28452,8 @@
       "mentionedCount": "{{count}} mentioned",
       "correctMention": "Correct mention",
       "memberRemoved": "Member removed",
-      "composerPlaceholder": "Message the group, @ to mention a bot",
-      "startAConversationWithThisGroupMentionBots": "Start a conversation with this group. Mention bots with @Name or @everyone.",
+      "composerPlaceholder": "Message the group, @ to mention a digital employee",
+      "startAConversationWithThisGroupMentionBots": "Start a conversation with this group. Mention digital employees with @Name or @everyone.",
       "repliesValue": "Replies: {{value0}}",
       "repliesPrefix": "Replies:",
       "whoAnswers": "Who replies by default",
@@ -28365,7 +28464,7 @@
       "handoffsPaused": "Paused after {{count}} hand-offs. Reply to continue.",
       "peerReplyRead": "{{reader}} read {{peer}}'s reply",
       "deleteTitle": "Delete {{name}}?",
-      "deleteDescription": "Its bots are not deleted.",
+      "deleteDescription": "Its digital employees are not deleted.",
       "deleteConfirm": "Delete group",
       "deleteGroupMenu": "Delete group…",
       "deleteGroup": "Delete group",
@@ -28377,12 +28476,12 @@
       "useSuggestion": "Use “{{name}}”",
       "picked": "{{count}} picked",
       "filter": "Filter bots",
-      "pickTwo": "Pick 2 or more bots",
+      "pickTwo": "Pick 2 or more digital employees",
       "sameComputer": "Bots in a group must be on the same computer.",
       "pairedComputersOnly": "Groups can add bots only from paired computers.",
       "relayedWslUnsupported": "Bots on another computer's WSL host can only be in a group with bots on that same host.",
       "needsLocalBot": "This group needs at least one bot on this computer.",
-      "pickLocalBot": "Pick a bot on this computer",
+      "pickLocalBot": "Pick a digital employee on this computer",
       "thisComputer": "This computer",
       "remoteNeedsChat": "Open a chat with {{name}} once, then add it to the group.",
       "remoteReplied": "Replied on {{computer}}",
@@ -28403,7 +28502,7 @@
       "suggestMore": "{{a}}, {{b}} & {{count}} more",
       "save": "Save",
       "tabKey": "Tab",
-      "pickOne": "Pick a bot",
+      "pickOne": "Pick a digital employee",
       "newThread": "New thread in {{name}}",
       "newThreadHint": "starts fresh",
       "newThreadTab": "New thread",
@@ -28426,12 +28525,12 @@
         "settings": "Group settings…",
         "members": "Members",
         "membersCount": "Members {{count}}",
-        "noMembers": "No bots in this group"
+        "noMembers": "No digital employees in this group"
       },
       "deliveryUnconfirmed": "Delivery unconfirmed",
       "starting": "Starting…",
       "notStarted": "Not started",
-      "noBotAsked": "No bot was asked. Mention one with @Name or change Replies.",
+      "noBotAsked": "No digital employee was asked. Mention one with @Name or change Replies.",
       "continuedInNextMessage": "Continued with your next message",
       "renameThreadNeedsHostUpdate": "Update imeteo on {{host}} to rename threads.",
       "claimWindowFailed": "Could not add this group to this window.",
@@ -29161,9 +29260,9 @@
       }
     },
     "options": {
-      "title": "Bot options",
-      "activeFilters_one": "Bot options ({{count}} filter active)",
-      "activeFilters_other": "Bot options ({{count}} filters active)",
+      "title": "Digital employee options",
+      "activeFilters_one": "Digital employee options ({{count}} filter active)",
+      "activeFilters_other": "Digital employee options ({{count}} filters active)",
       "sortBy": "Sort by",
       "sortManual": "Manual",
       "sortSmart": "Agent Activity",
@@ -29441,7 +29540,9 @@
         "intercom": "Search conversations, contacts and articles",
         "discord": "Channels, threads, and direct messages",
         "telegram": "Groups, topics, and direct messages",
-        "lark": "Groups, threads, and direct messages"
+        "lark": "Groups, threads, and direct messages",
+        "wecom": "MCP actions in WeCom",
+        "dingtalk": "MCP actions in DingTalk"
       },
       "mcp": {
         "adding": "Adding {{app}}…",
@@ -29837,7 +29938,6 @@
       "whoCanAsk": "Who can ask",
       "name": "Bot name",
       "rename": "Rename {{name}}",
-      "agent": "Agent and model",
       "computer": "Computer",
       "deleteBot": "Delete bot…",
       "openAsFile": "Open as file",
@@ -29875,7 +29975,10 @@
       "sharingOn": "On",
       "project": "Project",
       "standaloneBot": "None (standalone)",
-      "secretGrantDetail": "Allow this bot to use this project secret during owner-approved runs."
+      "secretGrantDetail": "Allow this bot to use this project secret during owner-approved runs.",
+      "chat": "Chat",
+      "chatDefaultModel": "Chat default",
+      "model": "Model"
     },
     "items": {
       "activity": {
@@ -30182,8 +30285,8 @@
       }
     },
     "search": {
-      "open": "Search bots",
-      "label": "Search bots",
+      "open": "Search digital employees",
+      "label": "Search digital employees",
       "clear": "Clear search",
       "noMatches": "No matches",
       "pausedMatches_one": "{{count}} paused match",
@@ -30826,6 +30929,7 @@
       }
     },
     "sideChats": "Side chats",
+    "newSideChat": "New side chat",
     "imessage": {
       "description": "Chat through iMessage on a Mac.",
       "name": "iMessage",
@@ -30961,7 +31065,7 @@
       "size_other": "{{count}} bots",
       "options": "Options for {{name}}",
       "newChat": "New group chat",
-      "createMenu": "New bot, group chat or folder",
+      "createMenu": "New digital employee, group chat or folder",
       "saveFailed": "Could not save bot folders on this device.",
       "incomplete": "Some pending decisions could not be loaded.",
       "openFailed": "Could not open this decision.",
@@ -32038,6 +32142,11 @@
     "undo": "Undo"
   },
   "landing": {
+    "weather": {
+      "title": "Weather Desk",
+      "description": "Create virtual employees for forecasting, warning monitoring, and weather services.",
+      "botsUnavailable": "Virtual employees are turned off."
+    },
     "bots": {
       "custom": "Custom",
       "title": "Bots",

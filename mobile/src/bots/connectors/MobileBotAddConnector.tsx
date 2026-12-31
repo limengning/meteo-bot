@@ -2,7 +2,6 @@
 // and the category filter in the bar under the thumb, as Tasks has them. Lists what the phone can add: Orca's
 // connectors, the apps Add to <bot> lists, Composio's apps, then Add by URL. A tap adds; one already on the bot
 // says Added and opens its page.
-import { BOT_CONNECTOR_NAMES } from '../../../../src/shared/bots/create/bot-templates'
 import {
   BOT_APP_CATEGORIES,
   BOT_MCP_APPS,
@@ -11,7 +10,7 @@ import {
 } from '../../../../src/shared/bots/connectors/bot-mcp-apps'
 import { useState, type ReactNode } from 'react'
 import { View } from 'react-native'
-import { Plus, SlidersHorizontal, Webhook } from 'lucide-react-native'
+import { Building2, MessageCircle, Plus, SlidersHorizontal, Webhook } from 'lucide-react-native'
 import { MobileNoMatchState } from '../../components/feedback/MobileStateView'
 import { LIST_LEADING_INSET, ListRow } from '../../components/list/ListGroup'
 import { BottomSearchBar } from '../../components/nav-bar/BottomSearchBar'
@@ -23,7 +22,6 @@ import { SettingsSection } from '../../settings/settings-screen-frame'
 import { radii } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
-import { MobileConnectorLogo } from './MobileConnectorSourceIcon'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { AppLogo } from './MobileBotComposio'
 import { useComposioCatalog } from './use-composio-catalog'
@@ -36,7 +34,7 @@ type Filter = BotAppCategory | 'mine' | null
 
 /** One row; `added` rows open the bot's own page for it, the rest add it. */
 export type AddConnectorOption = {
-  id: 'slack' | 'github' | 'linear' | 'google' | 'webhooks'
+  id: 'webhooks'
   added: boolean
   /** Added and can take another workspace or org here. */
   addAnother?: () => void
@@ -50,16 +48,21 @@ const COMPOSIO_SHOWN = 6
 const ICON = 20
 
 const CATEGORY: Record<AddConnectorOption['id'], BotAppCategory | null> = {
-  github: 'coding',
-  slack: 'chat',
-  linear: 'docs',
-  google: 'mail',
   webhooks: null
 }
 
 /** An app's own logo, its corners rounded so a full-square logo reads as a small app tile. */
 export function AppLogoMark({ slug }: { slug: string }) {
   const styles = useThemedStyles(stylesSheet)
+  const colors = useMobileColors()
+  if (slug === 'wecom' || slug === 'dingtalk') {
+    const Icon = slug === 'wecom' ? Building2 : MessageCircle
+    return (
+      <View style={styles.logo}>
+        <Icon size={ICON} color={colors.textPrimary} />
+      </View>
+    )
+  }
   return (
     <View style={styles.logo}>
       <AppLogo slug={slug} size={ICON} />
@@ -104,26 +107,6 @@ export function MobileBotAddConnector(props: {
     return true
   })
   const copy: Record<AddConnectorOption['id'], { name: string; line: string; icon: ReactNode }> = {
-    slack: {
-      name: BOT_CONNECTOR_NAMES.slack,
-      line: t('bots.apps.line.slack', 'Messages and mentions'),
-      icon: <MobileConnectorLogo source="slack" size={ICON} />
-    },
-    github: {
-      name: BOT_CONNECTOR_NAMES.github,
-      line: t('bots.apps.line.github', 'Mentions and events on issues and PRs'),
-      icon: <MobileConnectorLogo source="github" size={ICON} />
-    },
-    linear: {
-      name: BOT_CONNECTOR_NAMES.linear,
-      line: t('bots.apps.line.linear', 'Assigned issues and mentions'),
-      icon: <MobileConnectorLogo source="linear" size={ICON} />
-    },
-    google: {
-      name: BOT_CONNECTOR_NAMES.google,
-      line: t('bots.apps.line.google', 'Gmail, Calendar and Drive, as you'),
-      icon: <MobileConnectorLogo source="google" size={ICON} />
-    },
     webhooks: {
       name: t('bots.webhooks.name', 'Webhooks'),
       line: t('bots.apps.webhooks.line', 'Events from any tool or script'),

@@ -15,12 +15,38 @@ import { wslHostDistroForTarget } from '@/runtime/provider-accounts/ownership/ws
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { getSettingsHostServerName, type SettingsRenderContext } from './settings-render-context'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 
 export function renderAgentsSettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
 ): React.JSX.Element {
   const { model, navigation, terminal, view } = context
+  if (!AGENT_SELECTION_UI_VISIBLE) {
+    const { target, available } = model.settingsHostScope
+    return (
+      <SettingsSection
+        id="agents"
+        title={t('workbench.modelSettings', 'Models')}
+        description={t(
+          'workbench.modelSettingsDescription',
+          'Set up the model and API key used for chats.'
+        )}
+        searchEntries={navigation.getSectionSearchEntries('agents')}
+      >
+        {!view.isSectionMounted('agents') ? null : !available ? (
+          <SettingsHostScopeUnavailableNotice />
+        ) : (
+          <PiProviderSection
+            key={runtimeTargetEnvironmentId(target) ?? 'local'}
+            settings={model.settings}
+            target={target}
+            showDefaultModel={false}
+          />
+        )}
+      </SettingsSection>
+    )
+  }
   return (
     <SettingsSection
       id="agents"
@@ -82,7 +108,7 @@ export function renderMcpServersSettingsSection(
       }
       description={t(
         'settings.mcpServers.description',
-        'Servers your agents can use. Changes apply to new sessions.'
+        'Servers your digital employees can use. Changes apply to new sessions.'
       )}
       searchEntries={navigation.getSectionSearchEntries('mcp-servers')}
       // A server's page draws its own header: its logo, name and address.
@@ -111,7 +137,10 @@ export function renderMcpServersSettingsSection(
 export function renderAccountsSettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
-): React.JSX.Element {
+): React.JSX.Element | null {
+  if (!AGENT_SELECTION_UI_VISIBLE) {
+    return null
+  }
   const { model, navigation, terminal, view } = context
   const wslHostDistro = wslHostDistroForTarget(
     model.settingsHostScope.target,
@@ -169,7 +198,10 @@ export function renderAccountsSettingsSection(
 export function renderOrchestrationSettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
-): React.JSX.Element {
+): React.JSX.Element | null {
+  if (!AGENT_SELECTION_UI_VISIBLE) {
+    return null
+  }
   const { model, navigation, view } = context
   return (
     <SettingsSection

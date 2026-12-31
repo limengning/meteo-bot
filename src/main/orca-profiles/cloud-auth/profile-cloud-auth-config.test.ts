@@ -26,12 +26,10 @@ describe('Orca cloud auth config read from the installed app environment', () =>
       configured: false,
       setupMessage: 'imeteo sign-in is not configured for this build.'
     })
-    expect(getOrcaPushGatewayUrl({ ORCA_PUSH_GATEWAY_URL: 'http://127.0.0.1:9000' })).toBe(
-      'https://push.onorca.dev'
-    )
-    expect(getOrcaCloudAuthConfig({})).toMatchObject({
+    expect(getOrcaPushGatewayUrl({ ORCA_PUSH_GATEWAY_URL: 'http://127.0.0.1:9000' })).toBeNull()
+    expect(getOrcaCloudAuthConfig({}, true, false)).toMatchObject({
       configured: true,
-      config: { apiBaseUrl: 'https://login.onorca.dev', clientId: 'orca-desktop' }
+      config: { apiBaseUrl: 'https://bot.6980.site', clientId: 'orca-desktop' }
     })
   })
 

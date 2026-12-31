@@ -110,7 +110,7 @@ export function MobileBotEditToolPage(props: {
   const header = (
     <SheetHeader
       title={t('bots.tools.editTitle', 'Edit tool')}
-      subtitle={`${botAgentLabel(bot.agent)} · ${props.hostName}`}
+      subtitle={`${botAgentLabel(bot.agent, t)} · ${props.hostName}`}
       leading={{ label: t('common.cancel', 'Cancel'), onPress: props.onCancel, disabled: saving }}
       trailing={{
         label: t('bots.tools.save', 'Save'),

@@ -1,4 +1,5 @@
 import React from 'react'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 import { RailPageFilterButton } from '@/components/rail-page/RailPageToolbar'
 import { RailPageFilterPill } from '@/components/rail-page/RailPageFilterPill'
 import { Input } from '@/components/ui/input'
@@ -108,7 +109,7 @@ export function AutomationListFilterPills({
           onClear={() => onChange({ ...filter, lastRun: 'all' })}
         />
       ) : null}
-      {agentValueLabel ? (
+      {AGENT_SELECTION_UI_VISIBLE && agentValueLabel ? (
         <RailPageFilterPill
           label={t('auto.components.automations.AutomationListFilterMenu.agent', 'Agent')}
           value={agentValueLabel}
@@ -277,61 +278,65 @@ export function AutomationListFilterMenu({
             </DropdownMenuRadioGroup>
           </DropdownMenuSubContent>
         </DropdownMenuSub>
-        <DropdownMenuSeparator />
-        <DropdownMenuSub>
-          <DropdownMenuSubTrigger>{agentLabel}</DropdownMenuSubTrigger>
-          <DropdownMenuSubContent className="max-h-80 overflow-y-auto scrollbar-sleek">
-            <div className="p-1">
-              <Input
-                value={agentQuery}
-                onChange={(event) => setAgentQuery(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key !== 'Escape' && event.key !== 'Tab') {
-                    event.stopPropagation()
-                  }
-                }}
-                onPointerDown={(event) => event.stopPropagation()}
-                placeholder={t(
-                  'auto.components.automations.AutomationListFilterMenu.926e785e4d',
-                  'Search agents...'
-                )}
-                aria-label={t(
-                  'auto.components.automations.AutomationListFilterMenu.926e785e4d',
-                  'Search agents...'
-                )}
-                className="h-7 px-2 text-xs"
-              />
-            </div>
-            <DropdownMenuCheckboxItem
-              checked={selectedAgentIds.length === 0}
-              onCheckedChange={() => onChange({ ...filter, agentIds: [] })}
-              onSelect={(event) => event.preventDefault()}
-            >
-              {t('auto.components.automations.AutomationListFilterMenu.all', 'All')}
-            </DropdownMenuCheckboxItem>
-            {filteredAgents.map((agent) => (
-              <DropdownMenuCheckboxItem
-                key={agent.id}
-                checked={selectedAgentIds.includes(agent.id)}
-                onCheckedChange={() => toggleAgent(agent.id)}
-                onSelect={(event) => event.preventDefault()}
-              >
-                <span className="inline-flex size-3.5 shrink-0 items-center justify-center [&_img]:size-3.5 [&_svg]:size-3.5!">
-                  <AgentIcon agent={agent.id} size={14} />
-                </span>
-                {agent.label}
-              </DropdownMenuCheckboxItem>
-            ))}
-            {filteredAgents.length === 0 ? (
-              <div className="px-2 py-1.5 text-xs text-muted-foreground">
-                {t(
-                  'auto.components.automations.AutomationListFilterMenu.491043ee45',
-                  'No agents match your search.'
-                )}
-              </div>
-            ) : null}
-          </DropdownMenuSubContent>
-        </DropdownMenuSub>
+        {AGENT_SELECTION_UI_VISIBLE ? (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger>{agentLabel}</DropdownMenuSubTrigger>
+              <DropdownMenuSubContent className="max-h-80 overflow-y-auto scrollbar-sleek">
+                <div className="p-1">
+                  <Input
+                    value={agentQuery}
+                    onChange={(event) => setAgentQuery(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key !== 'Escape' && event.key !== 'Tab') {
+                        event.stopPropagation()
+                      }
+                    }}
+                    onPointerDown={(event) => event.stopPropagation()}
+                    placeholder={t(
+                      'auto.components.automations.AutomationListFilterMenu.926e785e4d',
+                      'Search agents...'
+                    )}
+                    aria-label={t(
+                      'auto.components.automations.AutomationListFilterMenu.926e785e4d',
+                      'Search agents...'
+                    )}
+                    className="h-7 px-2 text-xs"
+                  />
+                </div>
+                <DropdownMenuCheckboxItem
+                  checked={selectedAgentIds.length === 0}
+                  onCheckedChange={() => onChange({ ...filter, agentIds: [] })}
+                  onSelect={(event) => event.preventDefault()}
+                >
+                  {t('auto.components.automations.AutomationListFilterMenu.all', 'All')}
+                </DropdownMenuCheckboxItem>
+                {filteredAgents.map((agent) => (
+                  <DropdownMenuCheckboxItem
+                    key={agent.id}
+                    checked={selectedAgentIds.includes(agent.id)}
+                    onCheckedChange={() => toggleAgent(agent.id)}
+                    onSelect={(event) => event.preventDefault()}
+                  >
+                    <span className="inline-flex size-3.5 shrink-0 items-center justify-center [&_img]:size-3.5 [&_svg]:size-3.5!">
+                      <AgentIcon agent={agent.id} size={14} />
+                    </span>
+                    {agent.label}
+                  </DropdownMenuCheckboxItem>
+                ))}
+                {filteredAgents.length === 0 ? (
+                  <div className="px-2 py-1.5 text-xs text-muted-foreground">
+                    {t(
+                      'auto.components.automations.AutomationListFilterMenu.491043ee45',
+                      'No agents match your search.'
+                    )}
+                  </div>
+                ) : null}
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+          </>
+        ) : null}
         {activeCount > 0 ? (
           <>
             <DropdownMenuSeparator />

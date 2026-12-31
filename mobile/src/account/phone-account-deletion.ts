@@ -11,14 +11,7 @@ import type { SignInService } from './sign-in-service'
 
 type Deletion = Pick<PhoneAccount, 'previewDeletion' | 'startDeletion'>
 
-const OFF = 'unconfigured'
 const NO_ANSWER = 'no_answer'
-
-/** While signing in is off. */
-export const noAccountDeletion: Deletion = {
-  previewDeletion: async () => ({ status: OFF }),
-  startDeletion: async () => ({ status: 'failed', error: OFF, errorCode: OFF })
-}
 
 // A reason or role from a newer service still counts as one that stops the deletion.
 const Preview = lazyZodSchema(() =>

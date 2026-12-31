@@ -136,7 +136,7 @@ export const BotsTipGroupVisual = memo(function BotsTipGroupVisual({
                 <div className="bt-composer-ph">
                   {t(
                     'featureTips.botsTeammate.groupComposer',
-                    'Message {{group}}, @ to mention a bot',
+                    'Message {{group}}, @ to mention a digital employee',
                     { group }
                   )}
                 </div>

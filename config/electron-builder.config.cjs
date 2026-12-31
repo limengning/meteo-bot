@@ -194,6 +194,7 @@ const rootPackageVersion = JSON.parse(
   readFileSync(join(__dirname, '..', 'package.json'), 'utf8')
 ).version
 const isWindowsBuild = isWindowsElectronBuilderTarget()
+const windowsWebsiteRelease = isWindowsBuild && process.env.IMETEO_WINDOWS_WEBSITE_RELEASE === '1'
 const extraMetadata = buildElectronBuilderExtraMetadata({
   versionOverride: devChannelBuildVersion ?? localBuildVersion,
   packageVersion: rootPackageVersion,
@@ -202,7 +203,7 @@ const extraMetadata = buildElectronBuilderExtraMetadata({
 })
 // Separate dev-channel repos: 24 hourly tags/day would evict stable/RC from the ten-entry release feed; isolate adhoc from hourly subscribers too.
 const devChannelRepo = isHourlyChannel ? 'orca-hourly' : isAdhocChannel ? 'orca-adhoc' : null
-const appId = 'com.stablyai.orca'
+const appId = 'site.imeteo.desktop'
 const featureWallResources = {
   from: 'resources/onboarding/feature-wall',
   to: 'onboarding/feature-wall'
@@ -376,7 +377,9 @@ const ORCA_MAC_TEAM_ID = '6CX3WHS9HZ'
 /** @type {import('electron-builder').Configuration} */
 module.exports = {
   appId,
-  productName: 'Orca',
+  // Distinct install identity: /Applications/imeteo.app, %LOCALAPPDATA%\Programs\imeteo, imeteo.exe.
+  // Must never be 'Orca' or installs overwrite the upstream Orca app.
+  productName: 'imeteo',
   protocols: [{ name: 'imeteo', schemes: ['orca'] }],
   releaseInfo: createUpdateManifestReleaseInfo(),
   toolsets: { appimage: '1.0.3' },
@@ -403,17 +406,20 @@ module.exports = {
     // Why: the pinned Node a local orcad build references (~120 MB) and its download cache.
     '!out/runtimes{,/**/*}',
     '!out/node-runtime-cache{,/**/*}',
+    '!out/pi-runtime-cache{,/**/*}',
     '!config{,/**/*}',
     // Cloud services deploy separately; their sources are not desktop runtime resources.
     '!cloud{,/**/*}',
     // Release archives and other build staging are not runtime resources.
     '!.build{,/**/*}',
+    '!dist{,/**/*}',
     // Worktree-local build, typecheck, test, and lint caches are development inputs.
     '!.cache{,/**/*}',
     '!.tmp{,/**/*}',
     '!.mcp.json',
     '!docs{,/**/*}',
     '!mobile{,/**/*}',
+    '!harmony{,/**/*}',
     '!native{,/**/*}',
     '!skills{,/**/*}',
     '!tests{,/**/*}',
@@ -452,6 +458,7 @@ module.exports = {
     '!resources/onboarding/feature-wall/**',
     '!resources/skills/**',
     '!resources/pi{,/**/*}',
+    '!resources/office-engine{,/**/*}',
     '!resources/native-chat-visuals/**',
     // extraResources already ships plugin bytes; exclude source duplicates.
     '!resources/plugins/launch/**',
@@ -673,6 +680,16 @@ module.exports = {
         : join(context.appOutDir, 'resources')
     if (!existsSync(resourcesDir)) {
       throw new Error(`Missing packaged resources directory: ${resourcesDir}`)
+    }
+    if (windowsWebsiteRelease && context.electronPlatformName === 'win32') {
+      writeFileSync(
+        join(resourcesDir, 'packaged-env.json'),
+        JSON.stringify({
+          ...require('../resources/packaged-env.json'),
+          ORCA_IMETEO_MANUAL_WINDOWS_UPDATES: '1',
+          ORCA_WINDOWS_BRIDGE_ONEHOP: '0'
+        })
+      )
     }
     // FpmTarget replaces this with deb/rpm while building those artifacts from the shared app tree.
     if (context.electronPlatformName === 'linux') {
@@ -1217,7 +1234,7 @@ module.exports = {
     artifactName: isLinuxArm64Release ? 'orca-linux-arm64.${ext}' : 'orca-linux.${ext}'
   },
   deb: {
-    packageName: 'orca-ide',
+    packageName: 'imeteo-ide',
     artifactName: 'orca-ide_${version}_${arch}.${ext}',
     // Headless Chromium still needs display service; orca serve starts packaged Xvfb when available (ensure-virtual-display.ts).
     depends: [
@@ -1237,7 +1254,7 @@ module.exports = {
     fpm: [...appImageNodeRuntimeFpmArgs, ...appImageServeLauncherFpmArgs]
   },
   rpm: {
-    packageName: 'orca-ide',
+    packageName: 'imeteo-ide',
     artifactName: 'orca-ide-${version}.${arch}.${ext}',
     // Why: see deb depends. RPM distros ship Xvfb as xorg-x11-server-Xvfb (there
     // is no `xvfb` package), so the name differs from the deb here.
@@ -1265,14 +1282,16 @@ module.exports = {
   // Dual-arch builds need target node-pty rebuilds or Intel Macs get arm64 binaries and posix_spawnp failure.
   // beforeBuild performs targeted rebuild then returns false to skip optional cpu-features.
   npmRebuild: true,
-  publish: {
-    provider: 'github',
-    owner: 'stablyai',
-    repo: devChannelRepo ?? 'orca',
-    // Keep main-repo releases draft until release-cut verifies all assets; early --publish always would expose missing Windows installers.
-    releaseType: devChannelRepo ? 'prerelease' : 'draft',
-    ...getWindowsUpdateChannelPublishOptions()
-  }
+  publish: windowsWebsiteRelease
+    ? null
+    : {
+        provider: 'github',
+        owner: 'stablyai',
+        repo: devChannelRepo ?? 'orca',
+        // Keep main-repo releases draft until release-cut verifies all assets; early --publish always would expose missing Windows installers.
+        releaseType: devChannelRepo ? 'prerelease' : 'draft',
+        ...getWindowsUpdateChannelPublishOptions()
+      }
 }
 
 // Stamp the effective channel version where node-mode CLI code can read it.

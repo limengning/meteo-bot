@@ -92,14 +92,17 @@ export const piLaunchKey = (l: PiRpcResolvedLaunch, managedExt = false): string 
     botTools?.servers,
     managedExt,
     Boolean(l.backgroundCompactionExtension),
+    ...(l.systemPrompt ? [l.systemPrompt] : []),
     ...(l.rosterExtension ? ['roster'] : [])
   ])
   return createHash('sha256').update(raw).digest('hex').slice(0, 24)
 }
-const launchNote = (key: string, folder: string | null): string =>
-  folder && PROBE_RE.test(folder) && key.length + folder.length + 5 <= 128
-    ? `k=${key} p=${folder}`
-    : `k=${key}`
+const launchNote = (key: string, folder: string | null, runtime: string): string => {
+  const identity = `k=${key}${runtime}`
+  return folder && PROBE_RE.test(folder) && identity.length + folder.length + 3 <= 128
+    ? `${identity} p=${folder}`
+    : identity
+}
 export function parsePiLaunchNote(note: string | undefined) {
   const words = note?.split(' ') ?? []
   const k = words.find((w) => w.startsWith('k=') && w.length > 2)?.slice(2) ?? null
@@ -155,9 +158,12 @@ export async function launchRelayedPiAgent(
     throw new AgentSessionPreSpawnError(error)
   }
   const launchKey = piLaunchKey(launch, input.managedExtensionsEnabled === true)
+  const runtimeNote = launch.bundledRuntime
+    ? ` w=${launch.bundledRuntime}:${launch.tools ?? 'full'}`
+    : ''
   const bgDir = launch.backgroundWork?.directory ?? null
   let probeDir = bgDir
-  const note = launchNote(launchKey, bgDir ? basename(bgDir) : null)
+  const note = launchNote(launchKey, bgDir ? basename(bgDir) : null, runtimeNote)
   const keep: ProviderRelayKeepSpec = { answers: [], lines: [...KEEP_LINES], outstanding: [], note }
   let replyPrefix: string | null = null
   const relay: ProviderRelayLaunch = {
@@ -179,7 +185,7 @@ export async function launchRelayedPiAgent(
         return spec
       }
       probeDir = join(dirname(bgDir), folder)
-      keep.note = launchNote(launchKey, folder)
+      keep.note = launchNote(launchKey, folder, runtimeNote)
       return { ...spec, env: { ...spec.env, [PI_BACKGROUND_WORK_DIR_ENV]: probeDir } }
     }
   }
@@ -202,6 +208,15 @@ export async function launchRelayedPiAgent(
   const probes = bgDir ? dirname(bgDir) : piBackgroundWorkProbesDir()
   const dir = probes && probeFolder ? join(probes, probeFolder) : null
   const probeDirectory = relayed.reattached ? dir : probeDir
+  if (
+    relayed.reattached &&
+    !agentExited &&
+    runtimeNote &&
+    !relayed.child.attachResult?.launchNote?.split(' ').includes(runtimeNote.trim())
+  ) {
+    await releaseUnusedPiRelay(relayed, probeDirectory)
+    return refuse(new Error('The chat runtime or permissions changed. Send again to continue.'))
+  }
   if (input.abandoned()) {
     await releaseUnusedPiRelay(relayed, probeDirectory)
     throw new AgentSessionPreSpawnError(new Error('Pi closed while starting'))

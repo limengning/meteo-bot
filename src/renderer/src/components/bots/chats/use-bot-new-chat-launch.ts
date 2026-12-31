@@ -1,6 +1,7 @@
 import { toast } from 'sonner'
 import { activateAiVaultStructuredSession } from '@/lib/agent-session/open/activate-ai-vault-structured-session'
-import type { Bot, BotAgent } from '../../../../../shared/bot-types'
+import type { Bot } from '../../../../../shared/bot-types'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
 import { botErrorMessage } from '../core/bot-presentation'
 import { startAndOpenBotChat } from './bot-session-open'
 import {
@@ -10,8 +11,7 @@ import {
 } from '../work/workspace-agent-target'
 
 export type BotNewChatLaunch = {
-  /** A side chat with the agent on `agent`. */
-  startSideChat: (agent: BotAgent) => void
+  startSideChat: () => void
 }
 
 /** Starts side chats from a workspace's + menu, whether picked from the list or the search. */
@@ -34,10 +34,15 @@ export function useBotNewChatLaunch(bot: Bot, workspaceId?: string): BotNewChatL
       .catch(onError)
   }
   return {
-    startSideChat: (agent) => {
+    startSideChat: () => {
       const resolved = resolveWorkspaceAction(bot, workspaceId)
       opened(
-        () => startWorkspaceAgentSession(resolved.agent, { agent }, resolved.workspaceId),
+        () =>
+          startWorkspaceAgentSession(
+            resolved.agent,
+            { agent: WORKBENCH_AGENT },
+            resolved.workspaceId
+          ),
         resolved
       )
     }

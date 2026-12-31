@@ -64,7 +64,7 @@ export function MobileBotAddToolPage(props: {
     <>
       <SheetHeader
         title={t('bots.tools.add', 'Add a tool')}
-        subtitle={`${botAgentLabel(props.bot.agent)} · ${props.hostName}`}
+        subtitle={`${botAgentLabel(props.bot.agent, t)} · ${props.hostName}`}
         leading={{ label: t('common.cancel', 'Cancel'), onPress: props.onCancel, disabled: saving }}
         trailing={{
           label: t('bots.tools.addButton', 'Add'),

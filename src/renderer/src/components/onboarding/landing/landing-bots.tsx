@@ -81,7 +81,7 @@ export function LandingBotsSection(): React.JSX.Element | null {
             <span className="text-xs font-normal text-muted-foreground">{bots.length}</span>
           ) : null}
         </span>
-        <Button variant="outline" size="xs" onClick={() => openBotTemplates()}>
+        <Button size="xs" onClick={() => openBotTemplates()}>
           <Plus aria-hidden />
           {t('landing.bots.new', 'New bot')}
         </Button>

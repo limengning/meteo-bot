@@ -5,6 +5,7 @@ import time
 import base64
 import sqlite3
 import os
+import re
 from pathlib import Path
 
 import jwt
@@ -21,6 +22,8 @@ SCRYPT_R = 8
 SCRYPT_P = 1
 
 LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "[::1]"}
+PUBLIC_KEY_B64 = re.compile(r"[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=")
+PKCE_VALUE = re.compile(r"[A-Za-z0-9_-]{43}")
 
 
 def sha256(value: str) -> str:
@@ -52,16 +55,18 @@ def verify_password(password: str, stored: str) -> bool:
         return False
 
 
-def issue_access_token(user: dict) -> str:
+def issue_access_token(user: dict, phone_session: str | None = None, expires_at: int | None = None) -> str:
     now = int(time.time())
     payload = {
         "sub": user["id"],
         "pid": cloud_profile_id(user),
         "email": user["email"],
         "iat": now,
-        "exp": now + config.access_token_ttl_s,
+        "exp": expires_at if expires_at is not None else now + config.access_token_ttl_s,
         "jti": secrets.token_hex(8),
     }
+    if phone_session is not None:
+        payload["sid"] = phone_session
     return jwt.encode(payload, config.secret, algorithm=JWT_ALGORITHM)
 
 
@@ -77,7 +82,15 @@ def new_refresh_token() -> tuple[str, str, int]:
     return token, sha256(token), int(time.time()) + config.refresh_token_ttl_s
 
 
+def next_phone_refresh_token(token: str) -> str:
+    message = f"imeteo:phone-refresh:v1:{token}".encode("ascii")
+    digest = hmac.digest(config.secret.encode(), message, "sha256")
+    return base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii")
+
+
 def verify_s256(verifier: str, challenge: str) -> bool:
+    if not re.fullmatch(r"[A-Za-z0-9._~-]{43,128}", verifier):
+        return False
     digest = hashlib.sha256(verifier.encode("ascii")).digest()
     computed = base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii")
     return hmac.compare_digest(computed, challenge)
@@ -231,6 +244,26 @@ def relay_jwks() -> dict:
             }
         ]
     }
+
+
+def issue_phone_pass(session) -> dict:
+    key = _load_relay_key()
+    if key is None:
+        raise RuntimeError("phone sign-in signing key not configured")
+    now = int(time.time())
+    expires_at = min(now + 75 * 60, session["expires_at"])
+    payload = {
+        "iss": config.base_url,
+        "aud": "orca-phone-pass",
+        "purpose": "phone-pass",
+        "sub": session["user_id"],
+        "sid": session["id"],
+        "phoneKey": session["phone_key"],
+        "iat": now,
+        "exp": expires_at,
+    }
+    token = jwt.encode(payload, key, algorithm=RELAY_JWT_ALGORITHM, headers={"kid": relay_key_id(key)})
+    return {"token": token, "expiresAt": expires_at * 1000}
 
 
 def derive_relay_host_id(public_key: bytes) -> str:

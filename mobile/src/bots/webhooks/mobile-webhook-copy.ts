@@ -1,6 +1,5 @@
 // The desktop's words for a hook (webhook-copy.ts, webhook-call-copy.ts, webhook-filter-text.tsx), under the phone's keys.
 import { botResultsPlace } from '../../../../src/shared/automation-bot-target'
-import type { AutomationBotResultsTo } from '../../../../src/shared/automation-bot-target'
 import {
   webhookAdapterGeneratesSecret,
   webhookAdapterName
@@ -32,7 +31,14 @@ export function webhookAgo(at: number, now: number, t: Translate): string {
   return commentRelativeTime(new Date(at).toISOString(), now, t)
 }
 
-export function webhookResultsTo(resultsTo: AutomationBotResultsTo, t: Translate): string {
+function webhookResultPlace(resultsTo: PhoneWebhook['resultsTo']): string {
+  if (typeof resultsTo === 'string') {
+    return botResultsPlace(resultsTo)
+  }
+  return resultsTo.label || ('channel' in resultsTo ? resultsTo.channel : resultsTo.linearIssue)
+}
+
+export function webhookResultsTo(resultsTo: PhoneWebhook['resultsTo'], t: Translate): string {
   if (resultsTo === 'chat') {
     return t('bots.webhooks.resultsToChat', 'results to Chat')
   }
@@ -43,7 +49,7 @@ export function webhookResultsTo(resultsTo: AutomationBotResultsTo, t: Translate
     return t('bots.webhooks.resultsNowhere', 'results not sent')
   }
   return t('bots.webhooks.resultsToPlace', 'results to {{place}}', {
-    place: botResultsPlace(resultsTo)
+    place: webhookResultPlace(resultsTo)
   })
 }
 
@@ -141,7 +147,7 @@ export function webhookErrorMessage(
 
 function runLine(
   runNumber: number | undefined,
-  resultsTo: AutomationBotResultsTo,
+  resultsTo: PhoneWebhook['resultsTo'],
   t: Translate
 ): string | null {
   if (runNumber === undefined) {
@@ -151,7 +157,7 @@ function runLine(
     return t('bots.webhooks.calls.run', 'run #{{number}}', { number: runNumber })
   }
   const place =
-    resultsTo === 'chat' ? t('bots.webhooks.calls.chat', 'Chat') : botResultsPlace(resultsTo)
+    resultsTo === 'chat' ? t('bots.webhooks.calls.chat', 'Chat') : webhookResultPlace(resultsTo)
   return t('bots.webhooks.calls.runIn', 'run #{{number}} in {{place}}', {
     number: runNumber,
     place
@@ -162,7 +168,7 @@ function runLine(
 export function webhookCallLine(
   row: PhoneWebhookCall,
   botName: string,
-  resultsTo: AutomationBotResultsTo,
+  resultsTo: PhoneWebhook['resultsTo'],
   t: Translate
 ): { label: string; detail: string } {
   if (row.kind !== 'call') {

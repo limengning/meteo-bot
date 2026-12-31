@@ -68,6 +68,7 @@ import {
   type CoreHandlerLifecycleOptions
 } from './core-handler-lifecycle'
 import { registerLazyRareIpcHandlers } from './lazy-rare-ipc-handlers'
+import { registerLazyIpcHandleGroup } from '../lazy-ipc-handle-group'
 import { registerLazyAccountAndDiagnosticIpcHandlers } from './lazy-account-and-diagnostic-ipc-handlers'
 import { registerLazySecondaryIpcHandlers } from './lazy-secondary-ipc-handlers'
 import { registerLazySetupIpcHandlers } from './lazy-setup-ipc-handlers'
@@ -138,6 +139,10 @@ export async function registerCoreHandlers(
     registerDesktopReceipts(runtime)
     registerLazySkillsHandlers(store, runtime)
     registerLazySkillDeleteIpcHandlers(store, runtime)
+    registerLazyIpcHandleGroup(['market:publish'], async (ipc) => {
+      const { registerMarketPublicationHandler } = await import('../market/market-publication-ipc')
+      registerMarketPublicationHandler(ipc)
+    })
     if (automations) {
       registerLazyAutomationHandlers(store, automations)
     }

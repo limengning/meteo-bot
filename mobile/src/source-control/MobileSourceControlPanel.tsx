@@ -48,6 +48,7 @@ import {
 import { openExternalLink as openMobilePrUrl } from '../platform/external-links/external-link'
 import { useThemedStyles } from '../theme/themed-styles'
 import { useMobileColorScheme } from '../theme/use-mobile-color-scheme'
+import { useLegacyWorkflows } from '../tasks/screen-state/use-legacy-workflows'
 
 export type MobileSourceControlPanelProps = {
   hostId: string
@@ -73,12 +74,14 @@ export function MobileSourceControlPanel({
   const hubStyles = useThemedStyles(hubStylesSheet)
   const t = useMobileTranslation()
   const colorScheme = useMobileColorScheme()
+  const hostedReviews = useLegacyWorkflows()
   const {
     screens: hubScreens,
-    activeTab,
+    activeTab: selectedTab,
     visitedTabs,
     selectTab
-  } = useSourceControlHubNavigation(initialTab)
+  } = useSourceControlHubNavigation(!hostedReviews && initialTab === 'pr' ? 'changes' : initialTab)
+  const activeTab = hostedReviews ? selectedTab : 'changes'
   const [barHeight, setBarHeight] = useState(0)
   const openHubScreen = hubScreens.open
   const openCommitsScreen = useCallback(() => {
@@ -94,6 +97,7 @@ export function MobileSourceControlPanel({
     hostId,
     worktreeId,
     name,
+    hostedReviews,
     onOpenHistory: openCommitsScreen,
     onCreatePr: openCreatePr
   })
@@ -233,7 +237,7 @@ export function MobileSourceControlPanel({
   const { prTab, prMenuGroups, branchCompare } = useMobileSourceControlPrTab({
     state,
     activeTab,
-    hubPage: hubScreens.page,
+    hubPage: hostedReviews ? hubScreens.page : null,
     hostId,
     worktreeId,
     prController,
@@ -285,18 +289,20 @@ export function MobileSourceControlPanel({
       onOpenPrWeb={prWebUrl ? () => openMobilePrUrl(prWebUrl) : undefined}
       prNumber={prWebNumber}
       accessory={
-        <MobileSegmentedControl
-          segments={SOURCE_CONTROL_HUB_TABS.map((tab) => ({
-            value: tab,
-            label: sourceControlHubTabLabel(tab, t, prController.prSidebarProvider)
-          }))}
-          selected={activeTab}
-          onSelect={selectTab}
-          fill
-          tabs
-          onSheet={switchOnGrey}
-          style={[hubStyles.segments, switchOnGrey && hubStyles.segmentsOnGrey]}
-        />
+        hostedReviews ? (
+          <MobileSegmentedControl
+            segments={SOURCE_CONTROL_HUB_TABS.map((tab) => ({
+              value: tab,
+              label: sourceControlHubTabLabel(tab, t, prController.prSidebarProvider)
+            }))}
+            selected={activeTab}
+            onSelect={selectTab}
+            fill
+            tabs
+            onSheet={switchOnGrey}
+            style={[hubStyles.segments, switchOnGrey && hubStyles.segmentsOnGrey]}
+          />
+        ) : null
       }
     />
   )
@@ -397,7 +403,7 @@ export function MobileSourceControlPanel({
               statusHead={statusHead}
               onBack={hubScreens.close}
             />
-          ) : hubScreens.page ? (
+          ) : hostedReviews && hubScreens.page ? (
             <PrTabScreenView
               screen={hubScreens.page}
               tab={prTab}
@@ -412,7 +418,7 @@ export function MobileSourceControlPanel({
       />
       <MobileSourceControlModals state={state} />
       {abortConfirm}
-      <MobilePrTabSheets tab={prTab} />
+      {hostedReviews ? <MobilePrTabSheets tab={prTab} /> : null}
     </View>
   )
 }

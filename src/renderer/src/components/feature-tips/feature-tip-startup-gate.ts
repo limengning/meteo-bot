@@ -7,6 +7,7 @@ import {
 } from '../../../../shared/feature-education/feature-tips'
 import { resolveAiVaultSearchSettings } from '../../../../shared/ai-vault/search/ai-vault-search-settings'
 import { isBotsEnabled } from '../../../../shared/bots-switch'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 import type { CliInstallStatus } from '../../../../shared/cli/cli-install-types'
 import type { FeatureInteractionState } from '../../../../shared/feature-education/interactions/feature-interactions'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
@@ -48,7 +49,11 @@ export function botsTipAudience(
   webClient: boolean,
   botsEnabled?: boolean
 ): boolean {
-  return !webClient && (botsEnabled ?? isBotsEnabled(settings))
+  return AGENT_SELECTION_UI_VISIBLE && !webClient && (botsEnabled ?? isBotsEnabled(settings))
+}
+
+export function featureTipVisibleInWorkbench(tipId: FeatureTipId): boolean {
+  return AGENT_SELECTION_UI_VISIBLE || tipId === 'voice-dictation'
 }
 
 /** Unseen tips whose feature the user has not already set up, in display order. */
@@ -79,7 +84,7 @@ export function getPendingFeatureTips(args: {
         !botsTipAudience(args.settings, args.webClient, args.botsEnabled) || args.hasBot !== false,
       featureInteractions: args.featureInteractions
     })
-  })
+  }).filter((tip) => featureTipVisibleInWorkbench(tip.id))
 }
 
 export function getFeatureTipsAppOpenDecision(args: {

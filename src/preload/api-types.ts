@@ -12,6 +12,7 @@ import type {
 } from './api/agent-accounts/agent-account-api'
 import type { HooksApi } from './api/agent-hooks/agent-hook-api'
 import type { SkillsApi } from './api/skills/agent-skill-api'
+import type { MarketPublicationApi } from '#shared/market/market-publication'
 import type { AgentAwakeApi, AgentStatusApi } from './api/agent-status/agent-status-api'
 import type {
   ClaudeUsageApi,
@@ -98,6 +99,7 @@ type Merged<T> = { [K in keyof T]: T[K] }
 
 export type PreloadApi = {
   app: AppApi
+  market?: MarketPublicationApi | null
   orcaProfiles: OrcaProfileApi
   platform: PlatformApi
   e2e: E2EApi

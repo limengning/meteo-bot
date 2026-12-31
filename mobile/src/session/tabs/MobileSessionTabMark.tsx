@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Image } from 'react-native'
-import { File, FileText, Globe, SquareTerminal } from 'lucide-react-native'
+import { File, FileText, Globe, MessageSquare, SquareTerminal } from 'lucide-react-native'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../src/shared/agent-launch/agent-selection-visibility'
 import { MobileBotAvatar } from '../../bots/avatars/MobileBotAvatar'
 import { MobileAgentIcon } from '../../components/icons/MobileAgentIcon'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
@@ -14,11 +15,16 @@ export function MobileSessionTabMark({
   row: Pick<MobileSessionTabRow, 'tab' | 'agentId' | 'botAvatar'>
   size: number
 }) {
+  const colors = useMobileColors()
   if (row.botAvatar) {
     return <MobileBotAvatar avatar={row.botAvatar} size={size} />
   }
   if (row.agentId) {
-    return <MobileAgentIcon agentId={row.agentId} size={size} />
+    return AGENT_SELECTION_UI_VISIBLE ? (
+      <MobileAgentIcon agentId={row.agentId} size={size} />
+    ) : (
+      <MessageSquare size={size} color={colors.textSecondary} strokeWidth={2.1} />
+    )
   }
   if (row.tab.type === 'browser' && row.tab.faviconUrl) {
     // Keyed so a new icon gets a fresh load instead of the last one's failure.

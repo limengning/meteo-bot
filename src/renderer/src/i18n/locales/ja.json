@@ -1307,8 +1307,6 @@
       "permissionDefaultTooltipTeamDisabled": "チームが「{{configured}}」を無効にしているため、ボットは「{{mode}}」モードで起動します。",
       "fileChangedOnDisk": "{{file}} がディスク上で変更されました。",
       "pictureCurrent": "現在の画像",
-      "agent": "Agent",
-      "agentModelDescription": "ボットのチャットとオートメーションに適用します。既存のホームチャットとグループは次のメッセージで更新されます。",
       "permissions": "権限",
       "permissionsDescription": "新しいチャットと既存のホームチャットに適用されます。",
       "active": "アクティブ",
@@ -1789,12 +1787,13 @@
         "title": "Agent",
         "allOff": "すべてオフにする",
         "allOn": "すべてオンにする",
-        "all": "すべての Agent",
+        "all": "All agents",
         "someOff": "{{count}} 個の Agent がオフ",
         "none": "Agent なし",
         "some": "{{total}} 個中 {{on}} 個の Agent",
         "someOff_one": "{{count}} 個の Agent がオフ",
-        "someOff_other": "{{count}} 個の Agent がオフ"
+        "someOff_other": "{{count}} 個の Agent がオフ",
+        "allKnown": "All digital employees"
       },
       "stale": "このサーバーは別の場所で変更されました。現在の状態を表示しています。",
       "launch": {
@@ -1838,21 +1837,20 @@
         "removing": "削除中…"
       },
       "found": {
-        "onlyIn": "{{agents}} · {{projects}} のみ",
         "move": "imeteo に移動",
         "actions": "{{name}} の操作",
         "copy": "imeteo にコピー",
         "open": "オープン",
         "copied": "{{name}} を imeteo にコピーしました",
         "title": "Agent 内のサーバー",
-        "summary": "{{agents}} で {{count}} 個のサーバーが見つかりました",
+        "summary": "Found {{count}} importable servers",
         "moveAll": "すべて imeteo に移動",
         "moved": "{{name}} を imeteo に移動しました",
         "movedMany_one": "{{count}} 個のサーバーを imeteo に移動しました",
         "movedMany_other": "{{count}} 個のサーバーを imeteo に移動しました",
         "movedPartial": "エラー発生までに {{total}} 個中 {{moved}} 個のサーバーを移動しました：{{reason}}",
-        "summary_one": "{{agents}} で {{count}} 個のサーバーが見つかりました",
-        "summary_other": "{{agents}} で {{count}} 個のサーバーが見つかりました"
+        "summary_one": "Found {{count}} importable server",
+        "summary_other": "Found {{count}} importable servers"
       },
       "signedInToast": "{{name}} にサインインしました",
       "pasteRefused": "そのアドレスはこのサインインのものではありません。",
@@ -1880,8 +1878,8 @@
       "move": {
         "title": "{{name}} を imeteo に移動しますか？",
         "allTitle": "{{count}} 個のサーバーを imeteo に移動しますか？",
-        "line": "このホストのサーバー項目を追加または再利用します。imeteo は {{agents}} の設定から対象のコピーの削除を試みます。各ファイルを編集する前に、そのファイルをバックアップします。",
-        "allLine": "サーバーを 1 つずつ移動し、失敗したら停止します。imeteo はホストの各項目を追加または再利用し、{{agents}} の設定から対象のコピーの削除を試みます。各ファイルを編集する前に、そのファイルをバックアップします。",
+        "line": "Add or reuse this host’s server entry. imeteo will back up each file before editing it.",
+        "allLine": "Move one server at a time, stopping on failure. imeteo adds or reuses each host entry and backs up each file before editing it.",
         "confirm": "移動",
         "allTitle_one": "{{count}} 個のサーバーを imeteo に移動しますか？",
         "allTitle_other": "{{count}} 個のサーバーを imeteo に移動しますか？"
@@ -1890,7 +1888,7 @@
       "fromPlugins": "プラグインから",
       "unsupported": "{{host}} では コネクタを利用できません。",
       "title": "コネクタ",
-      "description": "Agent が使用できるサーバーです。変更は新規セッションに適用されます。",
+      "description": "Servers your digital employees can use. Changes apply to new sessions.",
       "retry": "再試行",
       "repo": {
         "on": "このリポジトリでオン",
@@ -5653,7 +5651,6 @@
           "rangeAllTime": "全期間"
         },
         "ShareUsageButton": {
-          "7d6b25323d": "X で共有",
           "b295c1c75d": "画像をコピー",
           "bd82c76a70": "コピーしました",
           "bce08eccb9": "使用状況を共有",
@@ -5843,10 +5840,8 @@
           "search": "Search skills",
           "install": "Install",
           "installing": "Installing…",
-          "empty": "No skills found",
           "loadFailed": "Failed to load the marketplace.",
-          "installFailed": "Install failed",
-          "installSuccess": "Installed"
+          "installFailed": "Install failed"
         },
         "SkillsPage": {
           "cb142070b4": "更新",
@@ -5941,7 +5936,10 @@
         },
         "filter": {
           "allAgents": "すべての Agent",
-          "sharedAgent": "共有 (.agents)"
+          "sharedAgent": "共有 (.agents)",
+          "builtIn": "Built in",
+          "external": "External",
+          "shared": "Shared"
         },
         "SkillsSelectionHeader": {
           "exit": "選択を終了",
@@ -6705,9 +6703,8 @@
         "SidebarFeedbackDialog": {
           "8bf619e4cf": "キャンセル",
           "d46ddd66fc": "何を改善できるでしょうか?",
-          "3460258a54": "X をフォロー",
           "26108d3699": "Discord に参加",
-          "d245c4ef6c": "GitHub Issue",
+          "d245c4ef6c": "Support",
           "9b33530b3d": "その他の連絡方法",
           "a828fa4aee": "うまく動作している点、不具合のある点、今後 imeteo に期待することをお知らせください。",
           "0eb643f07f": "フィードバックを送信",
@@ -6780,7 +6777,7 @@
           "ad3d3ed7f1": "imeteo を再起動",
           "29c56f30ee": "アップデートを確認",
           "eb9884e55b": "Discord",
-          "5687ab246a": "GitHub",
+          "5687ab246a": "Support",
           "5f83d86d92": "変更履歴",
           "cdc87f897e": "ドキュメント",
           "e565171a7c": "キーボードショートカット",
@@ -6790,8 +6787,7 @@
           "4e8f5710d3": "imeteo を再起動できませんでした。",
           "5161eef55d": "imeteo を再起動しています…",
           "f8a2c91d4e": "マイルストーン",
-          "b7e4d2a19c": "オンボーディング",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "オンボーディング"
         },
         "SidebarToolbar": {
           "87d0064026": "ワークスペースボードは下部バーに移動しました",
@@ -8191,7 +8187,7 @@
         },
         "BrowserHomePageSetting": {
           "d4ddcd0056": "保存",
-          "37a30c5bfd": "https://google.com",
+          "37a30c5bfd": "https://www.baidu.com",
           "c6cbd1c105": "ホームページが保存されました。",
           "6a37540f4b": "空のタブを開くには空欄にします。",
           "9b9df9fe19": "デフォルトのホームページ"
@@ -15113,7 +15109,6 @@
           "aa97420ba4": "インストールリンクをコピー",
           "ac1eb64952": "Android",
           "711e6f4b47": "iOS",
-          "e75647ace0": "スマートフォンのカメラでこのダウンロード用QRコードをスキャンしてください。すでにimeteo Mobileをお持ちですか？ステップ2に進むとペアリング用QRコードが表示されます。",
           "0d9b33299e": "アプリをダウンロード。",
           "92ddfdfa1f": "ステップ 1/2",
           "ff48d9d520": "別のデバイスをペアリングする",
@@ -17248,7 +17243,6 @@
           "host": "ホスト",
           "401f40ae79": "推定費用",
           "a7c312430d": "前回の実行",
-          "2df8970cd5": "Agent",
           "e353ab9516": "事前チェック",
           "15ea446b93": "セッション",
           "5405a09b1f": "実行場所",
@@ -21661,7 +21655,6 @@
         "sendShortcutSearchShortcut": "キーボードショートカット",
         "followUpBehaviorCopy": "ターンの終了までメッセージと画像を待機させます。Cmd/Ctrl+Enter で 1 件だけ逆の動作にします。入力欄が空の場合は、最初の待機メッセージをすぐに送信します。",
         "inlineVisualsTitle": "インライン表示",
-        "inlineVisualsCopy": "新規チャットで、Agent がグラフ、図、モックアップを含められるようにします。",
         "inlineVisualsToggleLabel": "インライン表示を切り替え",
         "behaviorTitle": "動作",
         "resumeSearchUpdate": "更新",
@@ -23584,7 +23577,7 @@
       "quitDuringMoveConfirm": "終了する"
     },
     "loadingActivity": "アクティビティを読み込み中…",
-    "loadingBots": "Bots を読み込み中…",
+    "loadingBots": "デジタル社員を読み込み中…",
     "startupWorktreeRefresh": {
       "loading": "ワークスペースを読み込み中…"
     },
@@ -27574,7 +27567,7 @@
       "addWorkspace": "ワークスペースを追加",
       "finishInBrowser": "ブラウザで完了してください",
       "tab": "チャネル",
-      "emptyNote": "Google、Discord など、{{name}} が使うアプリを接続してください。",
+      "emptyNote": "Connect Google, Discord and other apps {{name}} can use.",
       "add": "追加",
       "needYou_other": "要対応 {{count}} 件",
       "needYou_one": "{{count}} 件が要確認",
@@ -27617,7 +27610,6 @@
       "mentionOwnChats": "自分のほかのチャット",
       "mentionLabelChat": "メンションされたボット: {{name}}、チャット"
     },
-    "newChatWithAgent": "{{name}} との新規チャット · {{agent}}",
     "avatar": {
       "intake": {
         "tooBig": "この画像は 10 MB を超えています。",
@@ -27850,7 +27842,6 @@
       "hidePoppedOut": "別ウィンドウのボットを非表示"
     },
     "new": {
-      "agentClaude": "Claude Code",
       "hostUnreachable": "{{host}} に接続できません",
       "hostUpdate": "{{host}} の imeteo を更新",
       "hostNoBots": "{{host}} の imeteo はまだボットを実行できません",
@@ -29204,7 +29195,6 @@
       "retryFailed": "再試行できませんでした。少し待ってからお試しください。",
       "failed": "設定を完了できませんでした",
       "tryAgain": "再試行",
-      "subtitle": "新規ボット · {{agent}} で動作",
       "reading": "環境を把握しています…",
       "read": "環境の把握",
       "notSignedInOnHost": "{{host}} で {{agent}} にサインインしていません。",
@@ -29277,7 +29267,7 @@
       "handoffsPaused": "{{count}} 回の引き継ぎ後に一時停止しました。続けるには返信してください。",
       "peerReplyRead": "{{reader}} が {{peer}} の返信を読みました",
       "deleteTitle": "{{name}} を削除しますか？",
-      "deleteDescription": "グループ内のボットは削除されません。",
+      "deleteDescription": "グループ内のデジタル社員は削除されません。",
       "deleteConfirm": "グループを削除",
       "deleteGroupMenu": "グループを削除…",
       "deleteGroup": "グループを削除",
@@ -29289,12 +29279,12 @@
       "useSuggestion": "「{{name}}」を使用",
       "picked": "{{count}} 件選択",
       "filter": "ボットを絞り込む",
-      "pickTwo": "ボットを 2 つ以上選択してください",
+      "pickTwo": "デジタル社員を 2 つ以上選択してください",
       "sameComputer": "グループ内のボットは同じコンピュータ上にある必要があります。",
       "pairedComputersOnly": "グループに追加できるのは、ペアリングされたコンピュータのボットのみです。",
       "relayedWslUnsupported": "別のコンピュータの WSL ホスト上のボットは、同じホスト上のボットとだけグループにできます。",
       "needsLocalBot": "このグループには、このコンピュータ上のボットが少なくとも 1 件必要です。",
-      "pickLocalBot": "このコンピュータ上のボットを選択",
+      "pickLocalBot": "このコンピュータ上のデジタル社員を選択",
       "thisComputer": "このコンピュータ",
       "remoteNeedsChat": "{{name}} とのチャットを一度開いてから、グループに追加してください。",
       "remoteReplied": "{{computer}} 上で返信済み",
@@ -29315,7 +29305,7 @@
       "suggestMore": "{{a}}、{{b}} ほか {{count}} 件",
       "save": "保存",
       "tabKey": "Tab",
-      "pickOne": "ボットを選択してください",
+      "pickOne": "デジタル社員を選択してください",
       "newThread": "{{name}} の新規スレッド",
       "newThreadHint": "新しく始まります",
       "newThreadTab": "新規スレッド",
@@ -29773,7 +29763,6 @@
       "whoCanAsk": "質問できる人",
       "name": "ボット名",
       "rename": "{{name}} の名前を変更",
-      "agent": "Agent とモデル",
       "computer": "コンピュータ",
       "deleteBot": "ボットを削除…",
       "openAsFile": "ファイルとして開く",
@@ -29808,7 +29797,10 @@
       "tidyUpShort": {
         "day": "毎日",
         "sevenDays": "7 日ごと"
-      }
+      },
+      "chat": "Chat",
+      "chatDefaultModel": "Chat default",
+      "model": "Model"
     },
     "failures": {
       "lookUnfinished": "前回の見回りは完了しませんでした。",

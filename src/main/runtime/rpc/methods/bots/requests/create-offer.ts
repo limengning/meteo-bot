@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import type { AgentJournalPlainStatusItem } from '../../../../../../shared/agent-session/journal/agent-session-journal-types'
 import { AGENT_SESSION_TURN_NOTICE_PRESENTATION } from '../../../../../../shared/agent-session/journal/agent-session-turn-notice'
-import { tuiAgentDisplayName } from '../../../../../../shared/agent-launch/catalog/tui-agent-display-names'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
 import { piModelOptionIdRefusal } from '../../../../../../shared/agent-session/options/catalog-providers/agent-session-option-catalog-pi'
 import { parseBotAvatar, randomMascotAvatar } from '../../../../../../shared/bot-avatar'
 import { BOTS_CREATE_RUNTIME_CAPABILITY } from '../../../../../../shared/bot-runtime-capabilities'
@@ -14,6 +14,7 @@ import {
   botCreateOfferBody,
   botCreateOfferRunText,
   botCreateOfferText,
+  botProposalOnWorkbenchAgent,
   type BotCreateOfferRecord,
   type BotOfferDestination
 } from '../../../../../../shared/bots/create/bot-proposal'
@@ -165,7 +166,7 @@ async function readBotOfferDestination(
     }
     if (!choices.agents.includes(agent) || choices.unavailable?.[agent]) {
       throw new InvalidArgumentError(
-        `${server.name} cannot run ${tuiAgentDisplayName(agent) ?? agent}. Choose an agent available there with --agent.`
+        `Built-in chat is unavailable on ${server.name}. Update or reinstall imeteo there.`
       )
     }
   }
@@ -209,7 +210,7 @@ export const BOT_CREATE_OFFER_METHOD = defineMethod({
   share: 'not-shared',
   callers: { phone: 'refused', teammate: 'refused' },
   params: BotCreateOfferRequest,
-  handler: async ({ callerSessionId, on, ...proposal }, { runtime, pairedDeviceId }) => {
+  handler: async ({ callerSessionId, on, ...submittedProposal }, { runtime, pairedDeviceId }) => {
     runtime.bots.assertEnabled()
     // A session id names a chat only on its own host.
     const bot = pairedDeviceId === undefined ? botOfSession(runtime.bots, callerSessionId) : null
@@ -219,6 +220,7 @@ export const BOT_CREATE_OFFER_METHOD = defineMethod({
     if (runtime.lookAround.botOfLook(callerSessionId)) {
       throw new InvalidArgumentError(LOOK_AROUND_REFUSAL)
     }
+    const proposal = botProposalOnWorkbenchAgent(submittedProposal, WORKBENCH_AGENT)
     const wanted = proposal.name.toLowerCase()
     if (
       on === undefined &&
@@ -236,9 +238,9 @@ export const BOT_CREATE_OFFER_METHOD = defineMethod({
     if (!host || !chat) {
       throw new InvalidArgumentError('Run this from your chat in imeteo.')
     }
-    const agent = proposal.agent ?? bot.agent
+    const { agent } = proposal
     const model = proposal.launch?.model
-    const refusal = agent === 'pi' && model ? piModelOptionIdRefusal(model) : undefined
+    const refusal = model ? piModelOptionIdRefusal(model) : undefined
     if (refusal) {
       throw new InvalidArgumentError(refusal)
     }
@@ -258,7 +260,7 @@ export const BOT_CREATE_OFFER_METHOD = defineMethod({
       offerId,
       proposal: {
         ...proposal,
-        ...(proposal.launch ? { agent } : {}),
+        agent: submittedProposal.agent || proposal.launch || remote ? agent : undefined,
         ...(mascot?.kind === 'mascot' ? { mascot: mascot.id } : {})
       },
       offeredAt

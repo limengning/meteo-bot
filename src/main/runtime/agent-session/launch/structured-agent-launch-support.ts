@@ -35,6 +35,7 @@ import { structuredChatUnavailableOnPlatform } from '../../../../shared/agent-se
 import type { AgentCliInstallationProblem } from '../../../../shared/agent-launch/catalog/agent-cli-installation-problem'
 import { isTuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent-config'
 import { agentSessionInstallCommand } from '../../../../shared/agent-session/lifecycle/launch/agent-session-setup-commands'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
 
 export type LaunchEnvironmentSettings = Pick<
   GlobalSettings,
@@ -141,8 +142,9 @@ export async function structuredAgentLaunchAdmission(
     // resume then falls back to `opencode`.
     const offersInstall =
       release?.status === 'missing' &&
-      admitMissingCli &&
-      agentSessionInstallCommand(agent, process.platform) !== null
+      (agent === WORKBENCH_AGENT
+        ? structuredAgentRuntimeMetadata(agent)?.chatProgram?.installable?.() === true
+        : admitMissingCli && agentSessionInstallCommand(agent, process.platform) !== null)
     return {
       supported: release === null || launchableRelease(release) || offersInstall,
       ...(release?.status === 'ready' ? { installedVersion: release.version } : {})

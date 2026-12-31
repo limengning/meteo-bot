@@ -170,7 +170,7 @@ export function MobileBotToolPage(props: {
     const signInAction =
       botToolSignInActionLabel(face, t) ??
       (face === 'signed-in' ? t('bots.tools.face.signInAgain', 'Sign in again') : null)
-    const agent = botAgentLabel(bot.agent)
+    const agent = botAgentLabel(bot.agent, t)
     const app = BOT_MCP_APPS.find((entry) => entry.id === tool.name)
     const signInDetail = tool.signIn
       ? null

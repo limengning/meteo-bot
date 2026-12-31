@@ -19,6 +19,8 @@ import {
 } from '../../../shared/agent-session/requests/structured-agent-session-send-mutation'
 import { automationRunAcceptedTarget } from './automation-agent-run-result'
 import { publishChatTabInBackground } from '../../runtime/session-tabs/chat/background-chat-tab-publication'
+import { allowedAgentPermission } from '#shared/agent-launch/permissions/agent-full-access-policy'
+import { automationCanonicalLaunchSetup } from '#shared/automations/launch/automation-canonical-launch-setup'
 
 export async function reuseAutomationChat(
   runtime: OrcaRuntimeService,
@@ -35,6 +37,10 @@ export async function reuseAutomationChat(
     preparationError = { error }
   }
   const host = getStructuredAgentSessionHost()
+  const permissionMode =
+    automationCanonicalLaunchSetup(automation).launchPreferences?.permissionMode
+  const canReusePermissions = (saved: string | undefined): boolean =>
+    (allowedAgentPermission(permissionMode) === 'full-access') === (saved === 'full-access')
   const seen = new Set<string>()
   for (const previous of runs
     .filter((entry) => entry.automationId === automation.id && entry.id !== run.id)
@@ -72,6 +78,7 @@ export async function reuseAutomationChat(
       }
       if (
         current.provider !== automation.agentId ||
+        !canReusePermissions(selected.record.permissionMode) ||
         // Either drive-separator spelling names the same workspace.
         !automation.workspaceId ||
         windowsDriveSeparatorKey(current.location.workspaceId) !==
@@ -97,7 +104,12 @@ export async function reuseAutomationChat(
           }),
           // Asked again once a mutation queued ahead of it lets the send run, and as it commits.
           beforeRun: gate.check,
-          admitting: gate.check,
+          admitting: () => {
+            gate.check()
+            if (!canReusePermissions(store.getRecord(id)?.permissionMode)) {
+              throw new Error('Chat permissions changed before this run could start.')
+            }
+          },
           admitted: () => gate.accept({ ...target })
         }
       )

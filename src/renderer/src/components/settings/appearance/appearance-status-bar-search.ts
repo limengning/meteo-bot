@@ -1,11 +1,12 @@
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 import { translate } from '@/i18n/i18n'
+import { isStatusBarItemVisibleInMode } from '#shared/settings/developer-tools-visibility'
 import { searchKeywords } from '../search/settings-search-keywords'
 import { getPlanUsageStatusBarToggles } from './appearance-status-bar-plan-usage-search'
 import { getTokenUsageStatusBarToggles } from './appearance-status-bar-token-usage-search'
 import type { StatusBarToggleEntry } from './status-bar-toggle-entry'
 
-export const getStatusBarToggles = createLocalizedCatalog((): readonly StatusBarToggleEntry[] => [
+const getAllStatusBarToggles = createLocalizedCatalog((): readonly StatusBarToggleEntry[] => [
   ...getTokenUsageStatusBarToggles(),
   ...getPlanUsageStatusBarToggles(),
   {
@@ -87,3 +88,9 @@ export const getStatusBarToggles = createLocalizedCatalog((): readonly StatusBar
     )
   }
 ])
+
+export function getStatusBarToggles(showDeveloperTools: boolean): readonly StatusBarToggleEntry[] {
+  return getAllStatusBarToggles().filter(({ id }) =>
+    isStatusBarItemVisibleInMode(id, showDeveloperTools)
+  )
+}

@@ -7,7 +7,6 @@ import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { AutomationService } from './automation-service'
 import { botChatSessions, type BotChatHost } from '../bots/chats/bot-chat-session'
-import { launchAutomationTerminalAgent } from './launch/automation-terminal-launch'
 import { STRUCTURED_AGENT_SESSION_START_WAIT_MS } from '../native-chat/agent-session-wire/delivery/structured-agent-session-send-settlement'
 import { TERMINAL_AGENT_START_LIMIT_MS } from './dispatch/automation-launch-steps'
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
@@ -134,7 +133,11 @@ describe('a launch step that timed out is withdrawn', () => {
   })
 
   it("never starts a new workspace's agent, its setup tabs or its prompt once the workspace finishes late", async () => {
-    const { store, automation } = await storeWith({ workspaceMode: 'new_per_run' })
+    const { store, automation } = await storeWith({
+      workspaceMode: 'new_per_run',
+      agentId: 'codex',
+      launchSetupPatch: { surface: 'terminal' }
+    })
     const created = hold(undefined)
     const createSignals: (AbortSignal | undefined)[] = []
     const terminalSignals: (AbortSignal | undefined)[] = []
@@ -187,6 +190,8 @@ describe('a launch step that timed out is withdrawn', () => {
       terminals.portsFor(args, () => {}) as unknown as TerminalPorts
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a new-workspace launch reads only createManagedWorktree here
     const runtime = {
+      requireStore: () => ({ getSettings: () => ({}) }),
+      openedAgentSessionRecordStore: () => null,
       parts: {
         workspaceCreation: {
           createManagedWorktree: async (args: { signal?: AbortSignal }) => {
@@ -194,7 +199,7 @@ describe('a launch step that timed out is withdrawn', () => {
             await created.held
             const ports = portsFor(args)
             await ports.createTerminal('id:r1::wt2', {})
-            ports.sendFollowup('terminal-1', { agent: 'claude', prompt: 'Check' }, {})
+            ports.sendFollowup('terminal-1', { agent: 'pi', prompt: 'Check' }, {})
             await ports.provision({ worktreeSelector: 'id:r1::wt2' })
             return new Promise(() => {})
           }
@@ -203,7 +208,17 @@ describe('a launch step that timed out is withdrawn', () => {
     } as unknown as OrcaRuntimeService
     const service = new AutomationService(store, {
       terminalLauncher: {
-        launch: (request) => launchAutomationTerminalAgent(runtime, { ...request, runs: [] }),
+        launch: async (request) => {
+          await runtime.parts.workspaceCreation.createManagedWorktree({
+            repoSelector: 'repo:r1',
+            name: 'run-workspace',
+            signal: request.gate.signal
+          })
+          return {
+            workspaceId: 'r1::wt2',
+            terminalSessionId: null
+          }
+        },
         available: () => true
       }
     })

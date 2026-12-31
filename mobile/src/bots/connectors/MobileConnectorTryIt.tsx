@@ -1,7 +1,7 @@
 // A connector setup's last page, the desktop's ConnectorTryIt: how to ask the bot, ready to copy, then Done.
 import type { ReactNode } from 'react'
 import { Check, Copy } from 'lucide-react-native'
-import { BOT_CONNECTOR_NAMES } from '../../../../src/shared/bots/create/bot-templates'
+import { CONNECTOR_SOURCE_NAMES } from '../../../../src/shared/connectors/external-conversation-link'
 import { ListRow } from '../../components/list/ListGroup'
 import { SheetHeader } from '../../components/nav-bar/SheetHeader'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
@@ -36,7 +36,7 @@ export function MobileConnectorTryIt(props: {
     <>
       {copyAnnouncement}
       <SheetHeader
-        title={BOT_CONNECTOR_NAMES[props.connector]}
+        title={CONNECTOR_SOURCE_NAMES[props.connector]}
         subtitle={props.subtitle}
         trailing={{ label: t('common.done', 'Done'), onPress: props.onDone }}
       />

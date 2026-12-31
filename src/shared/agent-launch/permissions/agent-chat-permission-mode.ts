@@ -8,6 +8,7 @@ import {
 } from './tui-agent-permission-choice'
 import { isTuiAgent } from '../catalog/tui-agent-config'
 import type { TuiAgent } from '../catalog/tui-agent'
+import { WORKBENCH_AGENT } from '../workbench-agent'
 
 import {
   isAgentChatPermissionMode,
@@ -88,9 +89,13 @@ function resolveConfiguredPermission(
     return null
   }
   const configured =
-    isTuiAgent(agent) && hasTypedAgentPermission(settings)
-      ? resolveAgentPermission(agent, settings).choice
-      : settings?.nativeChatPermissionMode
+    agent === WORKBENCH_AGENT
+      ? settings?.agentPermissionOverrides?.[WORKBENCH_AGENT] === 'full-access'
+        ? 'full-access'
+        : 'ask'
+      : isTuiAgent(agent) && hasTypedAgentPermission(settings)
+        ? resolveAgentPermission(agent, settings).choice
+        : settings?.nativeChatPermissionMode
   const choice = savedChatPermissionMode(support, configured)
   const fellBackFrom =
     isAgentChatPermissionMode(configured) && choice !== configured ? configured : null
@@ -128,6 +133,9 @@ export function preModeChatGetsFullAccess(
     >,
   platform: NodeJS.Platform
 ): boolean {
+  if (agent === WORKBENCH_AGENT) {
+    return false
+  }
   return agent in YOLO_TUI_AGENT_ARGS
     ? resolvedTuiAgentArgsBypassPermissions(agent, settings, platform)
     : settings.nativeChatPermissionMode === 'full-access'

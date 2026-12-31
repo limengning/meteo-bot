@@ -5,7 +5,7 @@ import type { Translate } from '../../i18n/mobile-i18n'
 // Lucide has no brand icons; provider modes use TaskProviderLogo SVGs.
 export type SmartModeIcon =
   | { type: 'lucide'; name: 'sparkles' | 'git-branch' | 'case-sensitive' }
-  | { type: 'provider'; provider: 'github' | 'gitlab' | 'linear' | 'jira' }
+  | { type: 'provider'; provider: 'github' | 'gitlab' }
 
 export type SmartModeOption = {
   id: SmartNameMode
@@ -20,8 +20,6 @@ export const SMART_MODE_OPTIONS: readonly SmartModeOption[] = [
     icon: { type: 'lucide', name: 'sparkles' }
   },
   { id: 'github', label: () => 'GitHub', icon: { type: 'provider', provider: 'github' } },
-  { id: 'linear', label: () => 'Linear', icon: { type: 'provider', provider: 'linear' } },
-  { id: 'jira', label: () => 'Jira', icon: { type: 'provider', provider: 'jira' } },
   { id: 'gitlab', label: () => 'GitLab', icon: { type: 'provider', provider: 'gitlab' } },
   {
     id: 'branches',
@@ -41,8 +39,6 @@ export type SmartModeAvailabilityInput = {
   hasRepo: boolean
   githubAvailable: boolean
   gitlabAvailable: boolean
-  linearAvailable: boolean
-  jiraAvailable: boolean
 }
 
 export function resolveAvailableSmartModes(input: SmartModeAvailabilityInput): SmartNameMode[] {
@@ -57,11 +53,6 @@ export function resolveAvailableSmartModes(input: SmartModeAvailabilityInput): S
         return input.tasksSupported && input.hasRepo && input.githubAvailable
       case 'gitlab':
         return input.tasksSupported && input.hasRepo && input.gitlabAvailable
-      case 'linear':
-        return input.tasksSupported && input.linearAvailable
-      case 'jira':
-        // Jira is not repo-scoped; it needs no selected repo.
-        return input.tasksSupported && input.jiraAvailable
       case 'branches':
         return input.hasRepo
       case 'text':

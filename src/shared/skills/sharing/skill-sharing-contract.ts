@@ -91,22 +91,6 @@ export type SkillPackageVersionInstallInput = Omit<SkillShareInstallInput, 'shar
   versionId: string
 }
 
-export type MarketSkillItem = {
-  name: string
-  description: string | null
-  downloads: number
-  onlineCnt: number
-}
-
-export type MarketSkillInstallInput = {
-  skillName: string
-  destination: SkillInstallDestination
-  providers?: string[]
-  environmentId?: string
-  operationId?: string
-  conflictResolution?: 'replace-unmodified' | 'replace-and-discard-local' | 'cancel'
-}
-
 export type SkillShareInstallOperation =
   | { status: 'ok'; value: SkillInstallResult }
   | { status: 'unconfigured'; message: string }

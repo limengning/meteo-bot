@@ -41,6 +41,7 @@ export type MobileSourceControlStateParams = {
   hostId: string
   worktreeId: string
   name: string
+  hostedReviews: boolean
   onOpenHistory?: () => void
   onCreatePr?: () => void
 }
@@ -222,7 +223,7 @@ export function useMobileSourceControlState(params: MobileSourceControlStatePara
     ]
   )
   const createPrAction = useMobileSourceControlCreatePrAction({
-    client,
+    client: params.hostedReviews ? client : null,
     connState,
     hostId,
     worktreeId,

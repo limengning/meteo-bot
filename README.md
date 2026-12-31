@@ -15,10 +15,10 @@
   <sub><a href="docs/readme/README.zh-CN.md">中文</a> · <a href="docs/readme/README.ja.md">日本語</a> · <a href="docs/readme/README.ko.md">한국어</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.pt.md">Português</a> · <a href="docs/readme/README.tr.md">Türkçe</a> · <a href="docs/readme/README.ru.md">Русский</a> · <a href="docs/readme/README.uk.md">Українська</a></sub>
 </p>
 
-<h2 align="center">Bots inside of your ADE</h2>
+<h2 align="center">Digital employees for weather operations</h2>
 
 <p align="center">
-  Open source. Bring your own everything: your Claude Code or Codex, your local or remote machines, your tools. Ask from Telegram, Lark, Discord, iMessage, or your phone. When it needs you, it's one tab away.
+  An open-source workbench for forecasting, warning monitoring, and weather services. Work from your desktop or paired device, with models, connectors, and skills you configure.
 </p>
 
 <h3 align="center"><a href="https://orca.dev/download"><ins>Download imeteo</ins></a> &nbsp;·&nbsp; <a href="https://orca.dev/bots"><ins>Explore bots →</ins></a></h3>
@@ -26,6 +26,10 @@
 <p align="center">
   <img src="docs/assets/readme-hero.jpg" alt="imeteo desktop app with bots, an agent chat, a diff and its changed files, and the imeteo mobile app in front showing the same fix in a bot chat" width="960" />
 </p>
+
+## Weather Desk
+
+imeteo opens with virtual employee templates for forecasting, warning monitoring, and weather services. The chat runtime is bundled: choose a model in **Settings → Models** and set permissions without installing a separate CLI. Opening an employee’s main chat creates a new chat if the old one used a different runtime. The old history remains read-only, and queued messages are not replayed there or moved to the new chat. **Chat only** replies without calling tools or connectors. To bring back the project, terminal, and Git entry points in the desktop or web client, turn on **Settings → Appearance → Show developer tools**.
 
 ## Features
 
@@ -35,7 +39,7 @@
 
 ### imeteo Bots
 
-Hand a bot a task from Telegram, Lark, Discord, iMessage, or a webhook, and it runs on your own Claude Code or Codex. Open its work in imeteo to review it or step in.
+Give a digital employee a task from chat, a connector, or a scheduled automation. Open the conversation in imeteo to review its work or step in.
 
 [Overview](https://orca.dev/bots) · [Security](https://orca.dev/docs/bots/security) · [Docs →](https://orca.dev/docs/bots)
 
@@ -47,9 +51,9 @@ Hand a bot a task from Telegram, Lark, Discord, iMessage, or a webhook, and it r
 <tr>
 <td width="50%" valign="middle">
 
-### Chat or Terminal
+### Main and side chats
 
-Run any agent in Chat UI or as the raw CLI, and move a conversation between the two without losing context.
+Keep ongoing work in the main chat. Open a side chat from the `+` menu for a separate question, with its own model and permissions.
 
 [Docs →](https://orca.dev/docs/agents/native-chat)
 
@@ -91,13 +95,13 @@ Pair a Remote imeteo Server, work on any SSH host, or give a worktree its own cl
 
 ### Mobile App
 
-Pair imeteo with the mobile app to get pinged when an agent needs you, reply in chat, and keep work moving on any of your machines when you are away from your desk.
+Sign in on your phone and computer with the same imeteo account to find your hosts and open existing sessions without scanning a QR code.
 
-[iOS App Store](https://apps.apple.com/us/app/orca-ide/id6766130217) · [Google Play](https://play.google.com/store/apps/details?id=dev.orca.app) · [Android APK 0.0.84](https://github.com/stablyai/orca/releases/download/android-v0.0.84/app-release.apk) · [Docs →](https://orca.dev/docs/mobile)
+[iOS](https://bot.6980.site/v1/mobile/downloads/ios) · [Android](https://bot.6980.site/v1/mobile/downloads/android) · [HarmonyOS](https://bot.6980.site/v1/mobile/downloads/harmony) · [Docs →](mobile/README.md)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/mobile"><picture><source srcset="docs/assets/readme-features/mobile-companion.webp" type="image/webp"><img src="docs/assets/readme-features/mobile-companion.poster.jpg" alt="The imeteo mobile app getting a notification that an agent needs input, opening the session, and replying so the agent continues its work" width="100%" /></picture></a>
+  <a href="mobile/README.md"><picture><source srcset="docs/assets/readme-features/mobile-companion.webp" type="image/webp"><img src="docs/assets/readme-features/mobile-companion.poster.jpg" alt="Opening and replying to an agent session from a phone" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -283,12 +287,13 @@ brew install --cask stablyai/orca/orca@rc
 yay -S stably-orca-bin
 ```
 
-### Mobile App — iOS, Android
+### Mobile App — iOS, Android, HarmonyOS
 
-Pair with your desktop app to monitor and steer your agents from your phone.
+Use your website account to connect to a desktop or remote host. QR pairing remains available as a fallback.
 
-- **iOS:** [Download on the App Store](https://apps.apple.com/us/app/orca-ide/id6766130217)
-- **Android:** [Google Play](https://play.google.com/store/apps/details?id=dev.orca.app) · [Download APK 0.0.84](https://github.com/stablyai/orca/releases/download/android-v0.0.84/app-release.apk) · [Install guide](https://orca.dev/docs/android-apk)
+- **iOS:** [App Store](https://bot.6980.site/v1/mobile/downloads/ios)
+- **Android:** [Google Play](https://bot.6980.site/v1/mobile/downloads/android?channel=play) · [APK](https://bot.6980.site/v1/mobile/downloads/android)
+- **HarmonyOS:** [HAP](https://bot.6980.site/v1/mobile/downloads/harmony) · [Build instructions](mobile/README.md#harmonyos)
 
 ---
 

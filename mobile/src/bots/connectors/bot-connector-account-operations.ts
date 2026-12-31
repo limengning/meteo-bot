@@ -67,9 +67,6 @@ export const connectWait = operation(
 
 export const connectCancel = operation('bots.connect.cancel', z.unknown())
 
-/** Hands "Open Orca"'s result to the host whose trip it ended, which redeems it as its own account. */
-export const connectRedeem = operation('bots.connect.redeem', result(ConnectLink))
-
 // The host's success carries no value, which JSON drops.
 export const linearSetDefaultBot = operation(
   'bots.linear.setDefaultBot',

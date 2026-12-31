@@ -48,6 +48,7 @@ export const AGENT_SESSION_REFUSAL_REASONS = {
     'attachmentExpired',
     // The conversation's state
     'conversationCleared',
+    'chatReadOnly',
     /** Older hosts only: a /clear that never committed; its replacement may not exist. */
     'clearUnconfirmed',
     /** Older hosts only: a command blocked behind that /clear. */

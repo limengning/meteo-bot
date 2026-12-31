@@ -165,6 +165,7 @@ function createWebPreloadApi(): Omit<Partial<PreloadApi>, 'settings' | 'plugins'
     updater: createUpdaterApi(),
     shell: createShellApi(),
     skills: createSkillsApi(),
+    market: null,
     pty: createPtyApi(),
     ssh: createSshApi(),
     wsl: {

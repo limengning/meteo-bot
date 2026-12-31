@@ -9,7 +9,6 @@ import {
   type SmartWorkspaceGitLabUrlIntent
 } from './smart-workspace-url-source-results'
 import { buildJiraTextMatchJql } from '../jira/jira-search-input-jql'
-import { parseJiraIssueUrl } from '../jira/jira-issue-url'
 import { isSmartWorkspaceSourceQueryWithinLimit } from './smart-workspace-source-query'
 
 export { isSmartWorkspaceSourceQueryWithinLimit } from './smart-workspace-source-query'
@@ -221,10 +220,6 @@ export function buildSmartWorkspaceSourceRows({
     }
   }
   return nextRows.slice(0, resultLimit + 1)
-}
-
-export function isBlockingJiraUrlIntent(mode: SmartNameMode, value: string): boolean {
-  return mode === 'smart' && parseJiraIssueUrl(value) !== null
 }
 
 export function getJiraIssueSearchQuery(query: string): string | null {

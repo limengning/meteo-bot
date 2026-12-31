@@ -28,7 +28,7 @@ class NacosError(Exception):
         self.code = code
 
 
-def _http(method: str, url: str, *, params=None, data=None, headers=None, timeout=REQUEST_TIMEOUT_S) -> tuple[int, bytes]:
+def _http(method: str, url: str, *, params=None, data=None, headers=None, timeout=REQUEST_TIMEOUT_S, max_bytes=None) -> tuple[int, bytes]:
     if params:
         url = url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
     body = None
@@ -39,7 +39,10 @@ def _http(method: str, url: str, *, params=None, data=None, headers=None, timeou
         request.add_header(key, value)
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
-            return response.status, response.read()
+            raw = response.read() if max_bytes is None else response.read(max_bytes + 1)
+            if max_bytes is not None and len(raw) > max_bytes:
+                raise NacosError("skill package exceeds download limit", status=413)
+            return response.status, raw
     except urllib.error.HTTPError as error:
         return error.code, error.read()
     except urllib.error.URLError as exc:
@@ -110,8 +113,10 @@ def _request_json(method: str, url: str, *, params=None, form=None, timeout=REQU
     body = _json_body(raw, status)
     code = body.get("code")
     if status != 200 or code != 0:
+        if status == 409 and body.get("data") == "MCP standard lifecycle APIs are unavailable before LIFECYCLE_MANAGED cutover":
+            raise NacosError("连接器目录正在初始化，请稍后再试", status=503, code=code)
         message = str(body.get("message") or body.get("data") or f"nacos error {status}")
-        mapped = 404 if code in (20004, 404) else 400 if code in (20002, 20005) else 502
+        mapped = 404 if status == 404 or code in (20004, 404) else 400 if code in (20002, 20005) else 502
         raise NacosError(message, status=mapped, code=code)
     return body
 
@@ -271,19 +276,31 @@ def mcp_detail(name: str) -> dict:
     return body.get("data") or {}
 
 
-def mcp_create_draft(name: str, version: str, description: str, endpoint_address: str, endpoint_port: str) -> str:
-    """直接以标准生命周期创建 MCP 连接器（跳过 legacy create）。
+def mcp_version(name: str, version: str) -> dict:
+    body = console_request(
+        "GET", "/v3/console/ai/mcp/version",
+        params={"namespaceId": config.nacos_namespace, "mcpName": name, "version": version},
+    )
+    return body.get("data") or {}
 
-    中文等非 ASCII 必须经 ensure_ascii=True 转成 uXXXX 转义（ensure_ascii）——Nacos 表单解码层
-    会拒绝原始多字节（实测 400）。endpoint 走 DIRECT（address+port 必填）。
-    """
+
+def mcp_serving_detail(name: str, version: str | None = None) -> dict:
+    params = {"namespaceId": config.nacos_namespace, "mcpName": name}
+    if version is not None:
+        params["version"] = version
+    body = _request_json("GET", f"{config.nacos_server_url}/nacos/v3/client/ai/mcp", params=params)
+    return body.get("data") or {}
+
+
+def mcp_create_draft(name: str, version: str, description: str, endpoint: urllib.parse.SplitResult) -> str:
     server_spec = json.dumps({
-        "name": name, "protocol": "mcp-sse",
+        "name": name, "protocol": "mcp-streamable",
         "description": description, "version": version,
+        "remoteServerConfig": {"exportPath": endpoint.path or "/"},
     }, ensure_ascii=True)
     endpoint_spec = json.dumps({
         "type": "DIRECT",
-        "data": {"address": endpoint_address, "port": str(endpoint_port)},
+        "data": {"address": endpoint.hostname, "port": str(endpoint.port or 443), "transportProtocol": "https"},
     }, ensure_ascii=True)
     body = console_request(
         "POST", "/v3/console/ai/mcp/draft",
@@ -317,28 +334,19 @@ def mcp_set_scope_public(name: str) -> None:
     )
 
 
-def mcp_publish_flow(name: str, version: str, description: str, endpoint_address: str, endpoint_port: str) -> None:
+def mcp_publish_flow(name: str, version: str, description: str, endpoint: urllib.parse.SplitResult) -> None:
     """控制台一键发布连接器：draft（新建或已有草稿）→ submit → publish → 公开。"""
-    try:
-        mcp_create_draft(name, version, description, endpoint_address, endpoint_port)
-    except NacosError as exc:
-        # 已有 working draft（20005）时直接走 submit
-        if "working version" not in exc.message and exc.code not in (20005,):
-            raise
+    mcp_create_draft(name, version, description, endpoint)
+    mcp_submit(name, version)
     last_error: NacosError | None = None
-    for attempt in range(4):
+    for _ in range(4):
         try:
-            if attempt == 0:
-                mcp_submit(name, version)
             time.sleep(2)
             mcp_publish(name, version)
             mcp_set_scope_public(name)
             return
         except NacosError as exc:
             last_error = exc
-            if exc.status == 404:
-                continue  # 版本索引尚未就绪，稍后重试 submit+publish
-            time.sleep(3)
     raise last_error or NacosError("mcp publish failed")
 
 
@@ -354,6 +362,7 @@ def download_skill_zip(name: str, version: str | None = None) -> bytes:
         return _http(
             "GET", f"{config.nacos_server_url}/nacos/v3/client/ai/skills",
             params=params, headers={"accessToken": token}, timeout=DOWNLOAD_TIMEOUT_S,
+            max_bytes=config.market_max_package_bytes,
         )
 
     status, raw = call(get_token())

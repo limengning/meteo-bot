@@ -1,10 +1,7 @@
-// The editor's Where: the project, a new or existing workspace, and the agent, each a picker row.
-import { MobileAgentIcon } from '../components/icons/MobileAgentIcon'
+import { WORKBENCH_AGENT } from '../../../src/shared/agent-launch/workbench-agent'
 import { ListGroup, ListRow } from '../components/list/ListGroup'
 import type { PickerOption } from '../components/sheets/PickerModal'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
-import { mobileTuiAgentLabel } from '../agents/mobile-tui-agents'
-import type { MobileNewTabAgentOption } from '../session/agent-launch/mobile-new-tab-agent-options'
 import type { MobileAutomation } from './automation-reply-schema'
 import { automationSetupKey, type AutomationTargets } from './automation-target-inventory'
 import type { AutomationDraft } from './automation-draft'
@@ -19,27 +16,13 @@ export function AutomationWhereRows(props: {
   targets: AutomationTargets | null
   setup: AutomationTargets['setups'][number] | undefined
   workspaces: AutomationTargets['workspaces']
-  agents: MobileNewTabAgentOption[]
-  agentsLoading: boolean
   disabled: boolean
   present: PresentAutomationSheet
-  change: (patch: Partial<AutomationDraft>) => void
   changeTarget: (patch: Partial<AutomationDraft>) => void
   onLoadMore: () => void
 }) {
   const t = useMobileTranslation()
-  const {
-    draft,
-    targets,
-    setup,
-    workspaces,
-    agents,
-    agentsLoading,
-    disabled,
-    present,
-    change,
-    changeTarget
-  } = props
+  const { draft, targets, setup, workspaces, disabled, present, changeTarget } = props
   const loading = t('automations.mobile.loading', 'Loading…')
   const projectOptions: PickerOption[] = [
     ...(targets?.setups
@@ -89,18 +72,6 @@ export function AutomationWhereRows(props: {
         ]
       : [])
   ]
-  const agentOptions: PickerOption[] = agents.map((option) => ({
-    value: option.agent,
-    label: option.label,
-    renderIcon: () => <MobileAgentIcon agentId={option.agent} size={17} />
-  }))
-  if (draft.agentId && !agentOptions.some((option) => option.value === draft.agentId)) {
-    agentOptions.unshift({
-      value: draft.agentId,
-      label: mobileTuiAgentLabel(draft.agentId),
-      renderIcon: () => <MobileAgentIcon agentId={draft.agentId ?? ''} size={17} />
-    })
-  }
   const pick = (
     title: string,
     options: PickerOption[],
@@ -131,7 +102,7 @@ export function AutomationWhereRows(props: {
                 workspaceId: '',
                 workspaceMode: target?.kind === 'folder' ? 'existing' : draft.workspaceMode,
                 reuseSession: false,
-                agentId: null
+                agentId: props.current?.agentId ?? WORKBENCH_AGENT
               })
             }
           )
@@ -166,34 +137,9 @@ export function AutomationWhereRows(props: {
                 if (draft.workspaceMode !== 'existing') {
                   changeTarget({ workspaceMode: 'existing', reuseSession: false })
                 }
-                changeTarget({ workspaceId: value, agentId: props.current?.agentId ?? null })
+                changeTarget({ workspaceId: value })
               }
             }
-          )
-        }
-      />
-      <ListRow
-        title={t('automations.mobile.agent', 'Agent')}
-        value={
-          agentsLoading || !targets
-            ? loading
-            : draft.agentId
-              ? mobileTuiAgentLabel(draft.agentId)
-              : t('automations.mobile.notSet', 'Not set')
-        }
-        valueIcon={
-          draft.agentId && !agentsLoading ? (
-            <MobileAgentIcon agentId={draft.agentId} size={13} />
-          ) : undefined
-        }
-        picker
-        disabled={disabled || agentsLoading || agentOptions.length === 0}
-        onPress={() =>
-          pick(
-            t('automations.mobile.agent', 'Agent'),
-            agentOptions,
-            draft.agentId ?? '',
-            (agentId) => change({ agentId })
           )
         }
       />

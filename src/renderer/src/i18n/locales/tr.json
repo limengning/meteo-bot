@@ -146,7 +146,7 @@
       "quitDuringMoveConfirm": "Yine de çık"
     },
     "loadingActivity": "Etkinlik yükleniyor…",
-    "loadingBots": "Bots yükleniyor…",
+    "loadingBots": "Dijital çalışanlar yükleniyor…",
     "createProject": {
       "errors": {
         "nameEmpty": "Ad boş olamaz",
@@ -2453,8 +2453,6 @@
       },
       "fileChangedOnDisk": "{{file}} diskte değişti.",
       "pictureCurrent": "Mevcut görsel",
-      "agent": "Ajan",
-      "agentModelDescription": "Bot sohbetleri ve otomasyonlar için geçerlidir. Mevcut Ana sohbetler ve gruplar bir sonraki mesajda güncellenir.",
       "permissions": "İzinler",
       "permissionsDescription": "Yeni sohbetlere ve mevcut Ana sohbetlere uygulanır.",
       "active": "Etkin",
@@ -2863,13 +2861,14 @@
         "title": "Ajanlar",
         "allOff": "Tümünü kapat",
         "allOn": "Tümünü aç",
-        "all": "Tüm ajanlar",
+        "all": "All agents",
         "someOff": "{{count}} ajan kapalı",
         "none": "Ajan yok",
         "some": "{{total}} ajandan {{on}} tanesi",
         "blocked": "Kuruluşunuzun Claude ayarları tarafından engellendi",
         "someOff_one": "{{count}} ajan kapalı",
-        "someOff_other": "{{count}} ajan kapalı"
+        "someOff_other": "{{count}} ajan kapalı",
+        "allKnown": "All digital employees"
       },
       "stale": "Bu sunucu başka bir yerde değiştirildi. Şu anki hâli gösteriliyor.",
       "launch": {
@@ -2913,21 +2912,20 @@
         "removing": "Kaldırılıyor…"
       },
       "found": {
-        "onlyIn": "{{agents}} · yalnızca {{projects}}",
         "move": "imeteo'ya taşı",
         "actions": "{{name}} işlemleri",
         "copy": "imeteo'ya kopyala",
         "open": "Aç",
         "copied": "{{name}} imeteo'ya kopyalandı",
         "title": "Ajanlarınızda",
-        "summary": "{{agents}} içinde {{count}} sunucu bulundu",
+        "summary": "Found {{count}} importable servers",
         "moveAll": "Tümünü imeteo'ya taşı",
         "moved": "{{name}} imeteo'ya taşındı",
         "movedMany_one": "{{count}} sunucu imeteo'ya taşındı",
         "movedMany_other": "{{count}} sunucu imeteo'ya taşındı",
         "movedPartial": "Hata oluşmadan önce {{total}} sunucudan {{moved}} tanesi taşındı: {{reason}}",
-        "summary_one": "{{agents}} içinde {{count}} sunucu bulundu",
-        "summary_other": "{{agents}} içinde {{count}} sunucu bulundu"
+        "summary_one": "Found {{count}} importable server",
+        "summary_other": "Found {{count}} importable servers"
       },
       "signedInToast": "{{name}} için oturum açıldı",
       "pasteRefused": "Bu adres bu oturum açma işlemine ait değil.",
@@ -2955,8 +2953,8 @@
       "move": {
         "title": "{{name}} imeteo'ya taşınsın mı?",
         "allTitle": "{{count}} sunucu imeteo'ya taşınsın mı?",
-        "line": "Bu ana makinenin sunucu girdisini ekleyin veya mevcut girdiyi kullanın. imeteo, {{agents}} ayarlarından uygun kopyaları kaldırmayı dener. Her ayar dosyasını değiştirmeden önce o dosyayı yedekler.",
-        "allLine": "Sunucuları tek tek taşıyın; hata durumunda durun. imeteo, her ana makine girdisini ekler veya mevcut girdiyi kullanır ve {{agents}} ayarlarından uygun kopyaları kaldırmayı dener. Her ayar dosyasını değiştirmeden önce o dosyayı yedekler.",
+        "line": "Add or reuse this host’s server entry. imeteo will back up each file before editing it.",
+        "allLine": "Move one server at a time, stopping on failure. imeteo adds or reuses each host entry and backs up each file before editing it.",
         "confirm": "Taşı",
         "allTitle_one": "{{count}} sunucu imeteo'ya taşınsın mı?",
         "allTitle_other": "{{count}} sunucu imeteo'ya taşınsın mı?"
@@ -2965,7 +2963,7 @@
       "fromPlugins": "Eklentilerden",
       "unsupported": "Konnektörler {{host}} üzerinde kullanılamıyor.",
       "title": "Konnektörler",
-      "description": "Ajanlarınızın kullanabileceği sunucular. Değişiklikler yeni oturumlarda geçerli olur.",
+      "description": "Servers your digital employees can use. Changes apply to new sessions.",
       "retry": "Yeniden dene",
       "repo": {
         "on": "Bu repoda açık",
@@ -6727,7 +6725,6 @@
           "rangeAllTime": "Tüm zamanlar"
         },
         "ShareUsageButton": {
-          "7d6b25323d": "X'te paylaş",
           "b295c1c75d": "Görseli kopyala",
           "bd82c76a70": "Kopyalandı",
           "bce08eccb9": "Kullanımı paylaş",
@@ -6917,10 +6914,8 @@
           "search": "Search skills",
           "install": "Install",
           "installing": "Installing…",
-          "empty": "No skills found",
           "loadFailed": "Failed to load the marketplace.",
-          "installFailed": "Install failed",
-          "installSuccess": "Installed"
+          "installFailed": "Install failed"
         },
         "SkillsPage": {
           "cb142070b4": "Yenile",
@@ -7259,7 +7254,10 @@
         },
         "filter": {
           "allAgents": "Tüm ajanlar",
-          "sharedAgent": "Paylaşılan (.agents)"
+          "sharedAgent": "Paylaşılan (.agents)",
+          "builtIn": "Built in",
+          "external": "External",
+          "shared": "Shared"
         },
         "SkillsSelectionHeader": {
           "exit": "Seçimden çık",
@@ -7807,9 +7805,8 @@
         "SidebarFeedbackDialog": {
           "8bf619e4cf": "İptal",
           "d46ddd66fc": "Neyi geliştirebiliriz?",
-          "3460258a54": "X'te takip edin",
           "26108d3699": "Discord'a katılın",
-          "d245c4ef6c": "GitHub issue'ları",
+          "d245c4ef6c": "Support",
           "9b33530b3d": "Bize ulaşmanın diğer yolları",
           "a828fa4aee": "Neyin işe yaradığını, neyin bozuk olduğunu veya imeteo'nın bundan sonra ne yapması gerektiğini paylaşın.",
           "0eb643f07f": "Geri Bildirim Gönder",
@@ -7882,7 +7879,7 @@
           "ad3d3ed7f1": "imeteo'yı Yeniden Başlat",
           "29c56f30ee": "Güncellemeleri Kontrol Et",
           "eb9884e55b": "Discord",
-          "5687ab246a": "GitHub",
+          "5687ab246a": "Support",
           "5f83d86d92": "Değişiklik Günlüğü",
           "cdc87f897e": "Belgeler",
           "e565171a7c": "Klavye Kısayolları",
@@ -7892,8 +7889,7 @@
           "4e8f5710d3": "imeteo yeniden başlatılamadı.",
           "5161eef55d": "imeteo yeniden başlatılıyor…",
           "f8a2c91d4e": "Dönüm noktaları",
-          "b7e4d2a19c": "Başlangıç",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "Başlangıç"
         },
         "SidebarToolbar": {
           "87d0064026": "Çalışma alanı panosu alt çubuğa taşındı",
@@ -9273,7 +9269,7 @@
         },
         "BrowserHomePageSetting": {
           "d4ddcd0056": "Kaydet",
-          "37a30c5bfd": "https://google.com",
+          "37a30c5bfd": "https://www.baidu.com",
           "c6cbd1c105": "Ana sayfa kaydedildi.",
           "6a37540f4b": "Boş bir sekme açmak için boş bırakın.",
           "9b9df9fe19": "Varsayılan Ana Sayfa"
@@ -16176,7 +16172,6 @@
           "aa97420ba4": "Kurulum bağlantısını kopyala",
           "ac1eb64952": "Android",
           "711e6f4b47": "iOS",
-          "e75647ace0": "Bu indirme QR kodunu telefonunuzun kamerasıyla tarayın. imeteo Mobile zaten yüklü mü? Eşleştirme QR kodu için 2. adıma geçin.",
           "0d9b33299e": "Uygulamayı indirin.",
           "92ddfdfa1f": "Adım 1/2",
           "ff48d9d520": "Başka bir cihaz eşleştir",
@@ -18283,7 +18278,6 @@
           "host": "Sunucu",
           "401f40ae79": "Tah. harcama",
           "a7c312430d": "Son çalıştırma",
-          "2df8970cd5": "Ajan",
           "e353ab9516": "Ön kontrol",
           "15ea446b93": "Oturum",
           "5405a09b1f": "Çalıştırma konumu",
@@ -22654,7 +22648,6 @@
         "markNewMessagesCopy": "Döndüğünüzde yeni mesajların başlangıcını işaretleyin. En son mesajdaysanız işarete kaydırın.",
         "markNewMessagesSearchUnread": "okunmamış",
         "inlineVisualsTitle": "Yanıtlarda görseller",
-        "inlineVisualsCopy": "Ajanların yeni sohbetlere grafik, diyagram ve taslak eklemesine izin verin.",
         "inlineVisualsToggleLabel": "Yanıtlardaki görselleri aç/kapat",
         "followUpBehaviorShortcutCopy": "Mesajları ve görselleri tur bitene kadar bekletin. {{shortcut}}, tek mesaj için bu davranışı tersine çevirir. Kutu boşsa sıradaki ilk mesajı hemen gönderir.",
         "sendShortcutTitle": "Mesaj gönderme tuşu",
@@ -27038,7 +27031,7 @@
       "google": "Botun Gmail, Takvim ve Drive'ınızda çalışmasını sağlayın ve yeni e-postalarda otomasyon başlatın.",
       "addWorkspace": "Çalışma alanı ekle",
       "finishInBrowser": "İşlemi tarayıcınızda tamamlayın",
-      "emptyNote": "Google, Discord ve {{name}} botunun kullanabileceği diğer uygulamaları bağlayın.",
+      "emptyNote": "Connect Google, Discord and other apps {{name}} can use.",
       "add": "Ekle",
       "addAnotherServer": "Başka bir sunucu ekle",
       "telegram": "Telegram gruplarından, forum konularından ve doğrudan mesajlardan botla sohbet edin.",
@@ -27157,7 +27150,6 @@
         "pictureLoading": "Görsel yükleniyor…",
         "updateOrca": "imeteo’yı güncelleyin"
       },
-      "agentClaude": "Claude Code",
       "hostUnreachable": "{{host}} adresine ulaşılamıyor",
       "hostUpdate": "{{host}} üzerindeki imeteo'yı güncelle",
       "hostNoBots": "{{host}} üzerindeki imeteo henüz bot çalıştıramıyor",
@@ -28172,7 +28164,7 @@
     "groups": {
       "handoffsPaused": "{{count}} devirden sonra duraklatıldı. Devam etmek için yanıtlayın.",
       "needsLocalBot": "Bu grubun bu bilgisayarda en az bir botu olmalı.",
-      "pickLocalBot": "Bu bilgisayardaki bir botu seçin",
+      "pickLocalBot": "Bu bilgisayardaki bir dijital çalışan seçin",
       "newGroup": "Yeni grup",
       "pairedComputersOnly": "Gruplara yalnızca eşlenmiş bilgisayarlardan bot eklenebilir.",
       "relayedWslUnsupported": "Başka bir bilgisayarın WSL ana bilgisayarındaki botlar yalnızca aynı ana bilgisayardaki botlarla bir grupta olabilir.",
@@ -28232,7 +28224,7 @@
       "peerReadItems": "{{bot}}, öğeleriyle ilgili bir güncellemeyi okudu",
       "peerReplyRead": "{{reader}}, {{peer}} tarafından verilen yanıtı okudu",
       "deleteTitle": "{{name}} silinsin mi?",
-      "deleteDescription": "Gruptaki botlar silinmez.",
+      "deleteDescription": "Gruptaki dijital çalışanlar silinmez.",
       "deleteConfirm": "Grubu sil",
       "deleteGroupMenu": "Grubu sil…",
       "deleteGroup": "Grubu sil",
@@ -28244,7 +28236,7 @@
       "useSuggestion": "“{{name}}” adını kullan",
       "picked": "{{count}} seçildi",
       "filter": "Botları filtrele",
-      "pickTwo": "En az 2 bot seçin",
+      "pickTwo": "En az 2 dijital çalışan seçin",
       "sameComputer": "Bir gruptaki botların aynı bilgisayarda olması gerekir.",
       "homeUnavailable": "{{host}} üzerinde “{{name}}” için tanımlanan ana çalışma alanına erişilemiyor.",
       "createdNotOpened": "“{{name}}” oluşturuldu ancak açılamadı.",
@@ -28255,7 +28247,7 @@
       "suggestMore": "{{a}}, {{b}} ve {{count}} tane daha",
       "save": "Kaydet",
       "tabKey": "Sekme",
-      "pickOne": "Bir bot seçin",
+      "pickOne": "Bir dijital çalışan seçin",
       "newThread": "{{name}} içinde yeni ileti dizisi",
       "newThreadHint": "sıfırdan başlar",
       "newThreadTab": "Yeni ileti dizisi",
@@ -28418,7 +28410,6 @@
       "whoCanAsk": "Kimler sorabilir",
       "name": "Bot adı",
       "rename": "{{name}} adını değiştir",
-      "agent": "Ajan ve model",
       "computer": "Bilgisayar",
       "deleteBot": "Botu sil…",
       "openAsFile": "Dosya olarak aç",
@@ -28434,7 +28425,10 @@
       "tidyUpShort": {
         "day": "Her gün",
         "sevenDays": "Her 7 günde bir"
-      }
+      },
+      "chat": "Chat",
+      "chatDefaultModel": "Chat default",
+      "model": "Model"
     },
     "share": {
       "cancelSignIn": "Oturum açmayı iptal et",
@@ -29237,7 +29231,6 @@
       "mentionOwnChats": "Diğer sohbetleriniz",
       "mentionLabelChat": "Bahsedilen bot: {{name}} · Sohbet"
     },
-    "newChatWithAgent": "{{name}} ile yeni sohbet · {{agent}}",
     "avatar": {
       "intake": {
         "tooBig": "Bu görsel 10 MB'den büyük.",
@@ -29361,7 +29354,6 @@
       "retryFailed": "Yeniden denenemedi. Birazdan deneyin.",
       "failed": "Kurulum tamamlanamadı",
       "tryAgain": "Yeniden deneyin",
-      "subtitle": "Yeni botunuz · {{agent}} ile çalışır",
       "reading": "Kurulumunuz tanınıyor…",
       "read": "Kurulumunuz tanınıyor",
       "notSignedInOnHost": "{{agent}}, {{host}} üzerinde oturum açmamış.",

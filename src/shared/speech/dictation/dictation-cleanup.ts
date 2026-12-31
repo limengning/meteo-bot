@@ -13,6 +13,7 @@ import { CUSTOM_AGENT_ID } from '../../source-control/ai/generation/commit-messa
 import type { VoiceSettings } from '../speech-types'
 import type { DictationTextSettings } from './dictation-text-pipeline'
 import type { TextGenerationFailureFields } from '../../text-generation/text-generation-failure-copy'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../agent-launch/agent-selection-visibility'
 
 export const DEFAULT_DICTATION_CORRECTION_WORD = 'scratch that'
 
@@ -67,6 +68,9 @@ export function dictationCleanupUsesCustomCommand(settings: SourceControlAiSetti
 export function isDictationCleanupOn(
   settings: SourceControlAiSettingsInput & { voice?: CleanupVoice }
 ): boolean {
+  if (!AGENT_SELECTION_UI_VISIBLE) {
+    return false
+  }
   const consent = settings.voice?.aiCleanup ? settings.voice.aiCleanupConsentAgent : undefined
   return consent !== undefined && consent === resolveDictationCleanupAgent(settings)
 }

@@ -356,9 +356,9 @@ check("catalog lists published skill", skill_name.encode() in raw, f"{raw[:120]}
 status, _, raw = http("GET", BASE + f"/v1/market/skills/{skill_name}")
 check("market detail 200", status == 200 and b'"latest"' in raw, f"{status} {raw[:120]}")
 
-status, headers, raw = http("GET", BASE + f"/v1/market/skills/{skill_name}/download")
+status, headers, raw = http("GET", BASE + f"/v1/market/skills/{skill_name}/download?version=1.0.0")
 sha_header = headers.get("x-market-archive-sha256", "")
-check("market download zip + sha", status == 200 and raw[:2] == b"PK" and len(sha_header) == 64, f"{status} {raw[:40]}")
+check("market download zip + version + sha", status == 200 and raw[:2] == b"PK" and len(sha_header) == 64 and headers.get("x-market-version") == "1.0.0", f"{status} {raw[:40]}")
 
 status, _, raw = http("GET", BASE + f"/open/p/{skill_name}")
 check("portal detail renders", status == 200 and "契约测试".encode() in raw, f"{status} {raw[:80]}")
@@ -376,17 +376,19 @@ status, _, raw = http(
         "name": conn_name,
         "version": "1.0.0",
         "description": "contract connector",
-        "address": "contract.example.com",
-        "port": "443",
+        "url": "https://contract.example.com/mcp/v1",
     },
     headers={"Cookie": console_cookie},
     timeout=90,
 )
-# 303 即已受理；成功与否由后续 catalog/detail/console 三项实质校验判定
-check("connector publish 303", status == 303, f"{status} {raw[:120]}")
+check("connector publish redirects ok", status == 303 and "ok=" in headers.get("location", ""), f"{status} {headers.get('location', '')}")
 
 status, _, raw = http("GET", BASE + "/v1/market/catalog?type=connector")
 check("connector catalog lists it", conn_name.encode() in raw, f"{raw[:150]}")
+
+status, _, raw = http("GET", BASE + f"/v1/market/connectors/{conn_name}")
+detail = json.loads(raw).get("package", {}) if status == 200 else {}
+check("connector install detail preserves address and transport", detail.get("url") == "https://contract.example.com/mcp/v1" and detail.get("transport") == "streamable-http", f"{status} {raw[:150]}")
 
 status, _, raw = http("GET", BASE + f"/open/connector/{conn_name}")
 check("connector portal detail 200", status == 200 and b"contract connector" in raw, f"{status} {raw[:80]}")

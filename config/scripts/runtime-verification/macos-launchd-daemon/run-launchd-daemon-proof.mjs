@@ -1,5 +1,5 @@
 // Proves the macOS launchd daemon on both runtimes with real launchd, codesign and TCC.
-// Builds a self-signed Orca.app stand-in from the real packaging code, so it needs no Apple identity.
+// Builds a self-signed imeteo.app stand-in from the real packaging code, so it needs no Apple identity.
 // CI only: it edits the runner's keychain and privacy database.
 import { execFileSync } from 'node:child_process'
 import {
@@ -38,7 +38,7 @@ const {
   giveMacExecutableUniqueUuid
 } = require('../../desktop-distribution/macos/macos-executable-uuid.cjs')
 
-const APP_ID = 'com.stablyai.orca'
+const APP_ID = 'site.imeteo.desktop'
 const APP_VERSION = '1.0.0'
 const { arch } = process
 const run = (program, args, options = {}) =>
@@ -189,7 +189,7 @@ function reportHelperSizes(nodeHelper, jitHelper, jitAsset) {
 
 /** Both versions ship only the Node helper; the JIT one is a separate download. */
 async function assembleApp(scratch, identity, entitlementsPath, name) {
-  const appPath = join(scratch, name, 'Orca.app')
+  const appPath = join(scratch, name, 'imeteo.app')
   const contents = join(appPath, 'Contents')
   const macos = join(contents, 'MacOS')
   const resources = join(contents, 'Resources')
@@ -197,14 +197,14 @@ async function assembleApp(scratch, identity, entitlementsPath, name) {
   for (const dir of [macos, out, join(resources, 'bin'), join(resources, 'node_modules')]) {
     mkdirSync(dir, { recursive: true })
   }
-  const executable = join(macos, 'Orca')
+  const executable = join(macos, 'imeteo')
   cpSync(realpathSync(process.execPath), executable)
   chmodSync(executable, 0o755)
   const infoPlist = join(contents, 'Info.plist')
   terminalHost.writePlist(infoPlist, {
     CFBundleIdentifier: APP_ID,
-    CFBundleName: 'Orca',
-    CFBundleExecutable: 'Orca',
+    CFBundleName: 'imeteo',
+    CFBundleExecutable: 'imeteo',
     CFBundlePackageType: 'APPL',
     CFBundleInfoDictionaryVersion: '6.0',
     CFBundleShortVersionString: APP_VERSION,
@@ -296,7 +296,7 @@ await build({
   logLevel: 'error'
 })
 const runPhase = (phase) =>
-  run(join(appPath, 'Contents', 'MacOS', 'Orca'), [
+  run(join(appPath, 'Contents', 'MacOS', 'imeteo'), [
     proof,
     appPath,
     phase,

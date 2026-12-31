@@ -38,6 +38,7 @@ import { isFilePathCodeSpan } from '../../../components/markdown/links/markdown-
 import { bindDeferredRpcOperation, defineRpcOperation } from '../../../transport/rpc/rpc-operation'
 import { rpcResultVariant } from '../../../transport/rpc/rpc-operation-result-reader'
 import type { ConnectionState } from '../../../transport/connection/connection-state'
+import { useLegacyWorkflows } from '../../../tasks/screen-state/use-legacy-workflows'
 import { fetchGithubRepoSlug } from '../../../source-control/review/github-operations/github-pr-rpc'
 import { githubPrRepoSlugSchema } from '../../../source-control/review/github-operations/github-pr-read-reply-schema'
 import { nativeChatRepoListRead } from '../../agent-launch/mobile-runtime-repo-operations'
@@ -262,6 +263,7 @@ export function useMobileNativeChatMarkdownLinks({
   linksBareGitHubReferences: boolean
 }): MobileMarkdownLinks {
   const connected = connState === 'connected'
+  const legacy = useLegacyWorkflows()
   const fileLinks = useMemo(
     () =>
       client && worktreePath
@@ -289,6 +291,7 @@ export function useMobileNativeChatMarkdownLinks({
     repo: GitHubRepoReference
   } | null>(null)
   const githubRepo =
+    legacy &&
     github?.client === client &&
     github.worktreeId === worktreeId &&
     github.worktreeHostId === worktreeHostId
@@ -296,7 +299,7 @@ export function useMobileNativeChatMarkdownLinks({
       : null
   // Folder workspaces have no repo; their bare `#123` stays text, as on desktop.
   const asksGithub =
-    enabled && connected && githubRepo === null && !worktreeId.startsWith('folder:')
+    legacy && enabled && connected && githubRepo === null && !worktreeId.startsWith('folder:')
   useEffect(() => {
     if (!client || !asksGithub) {
       return

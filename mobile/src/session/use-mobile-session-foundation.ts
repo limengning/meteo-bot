@@ -29,6 +29,7 @@ import {
   readCreatedWorkspaceWarning
 } from '../host-new-worktree-session-route'
 import { useHostProtocolGates } from '../components/host-connection/host-protocol-gates-context'
+import { useLegacyWorkflows } from '../tasks/screen-state/use-legacy-workflows'
 
 export function useMobileSessionFoundation() {
   const {
@@ -117,16 +118,16 @@ export function useMobileSessionFoundation() {
   if (!canDockPanel && activePanel !== null) {
     setActivePanel(null)
   }
+  const hostedReviews = useLegacyWorkflows() && !isFolderWorkspaceRoute && !isFloatingWorkspaceRoute
   // Gate hosted reviews on repo provider without paying for unused branch identity reads.
   const { isSupportedRepo: prIsGithubRepo, repoLoaded: prRepoContextLoaded } =
     useMobilePrBranchContext({
-      // Synthetic floating workspaces have no repo; a null client prevents the probe.
-      client: isFloatingWorkspaceRoute ? null : client,
+      client: hostedReviews ? client : null,
       connState,
       worktreeId,
       includeBranchIdentity: false
     })
-  if (prRepoContextLoaded && !prIsGithubRepo && activePanel === 'pr') {
+  if ((!hostedReviews || (prRepoContextLoaded && !prIsGithubRepo)) && activePanel === 'pr') {
     setActivePanel(null)
   }
   const initialCreateWarning = readCreatedWorkspaceWarning({
@@ -167,7 +168,7 @@ export function useMobileSessionFoundation() {
       worktreeBranch,
       worktreeRepo,
       worktreeResolution,
-      prIsGithubRepo,
+      prIsGithubRepo: hostedReviews && prIsGithubRepo,
       prRepoContextLoaded
     },
     screenLayout: {

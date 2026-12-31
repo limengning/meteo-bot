@@ -123,7 +123,6 @@ let connectAsked = false
 
 function connectWhenProxyReady(): void {
   void state.initialProxyApplicationReady.then(() => {
-    // First: it needs no poll, so a connector that can't start doesn't stop it.
     host?.startPhoneAccess()
     mainProcessConnectorCloud()?.connect()
   })

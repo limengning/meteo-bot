@@ -37,6 +37,7 @@ export type TabCreateMenuOptionsContext = {
   hasNewMarkdown: boolean
   hasOpenMarkdown: boolean
   terminalOnly: boolean
+  showTerminal?: boolean
   windowsShellEntries?: readonly { label: string; shell: BuiltInWindowsTerminalShell }[]
 }
 
@@ -84,7 +85,7 @@ export function buildTabCreateMenuOptions(
 
   const options: TabCreateMenuOption[] = []
 
-  if (context.windowsShellEntries && context.windowsShellEntries.length > 0) {
+  if (context.showTerminal !== false && context.windowsShellEntries?.length) {
     for (const entry of context.windowsShellEntries) {
       const label = `${t('auto.components.tab.bar.TabBar.7c1313d237', 'New Terminal:')} ${entry.label}`
       options.push({
@@ -102,7 +103,7 @@ export function buildTabCreateMenuOptions(
         ]
       })
     }
-  } else {
+  } else if (context.showTerminal !== false) {
     const label = t('auto.components.tab.bar.TabBar.d364f3c8d4', 'New Terminal')
     options.push({
       id: 'new-terminal',

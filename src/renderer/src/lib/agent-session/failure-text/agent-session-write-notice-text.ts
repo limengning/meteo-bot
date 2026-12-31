@@ -99,6 +99,8 @@ const SENTENCES: Record<AgentSessionWriteNoticeSentence, () => string> = {
     translate('components.native-chat.writeNotice.reattachFiles', COPY.reattachFiles),
   conversationCleared: () =>
     translate('components.native-chat.writeNotice.conversationCleared', COPY.conversationCleared),
+  chatReadOnly: () =>
+    translate('components.native-chat.writeNotice.chatReadOnly', COPY.chatReadOnly),
   openCurrentConversation: () =>
     translate(
       'components.native-chat.writeNotice.openCurrentConversation',

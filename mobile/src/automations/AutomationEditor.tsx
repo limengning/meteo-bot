@@ -2,6 +2,8 @@
 // with Advanced one page down. A detail row opens it on just its own section.
 import { useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../src/shared/agent-launch/agent-selection-visibility'
+import { WORKBENCH_AGENT } from '../../../src/shared/agent-launch/workbench-agent'
 import { AUTOMATION_EXTRA_AGENT_ARGS_RUNTIME_CAPABILITY } from '../../../src/shared/automations/automation-runtime-capabilities'
 import { BottomDrawer, OptionPager, useOptionPager } from '../components/bottom-drawer/BottomDrawer'
 import { MessageBox } from '../components/composer-input/MessageBox'
@@ -165,11 +167,7 @@ export function AutomationEditor(props: {
         if (!active || generation !== props.client.getGeneration?.()) {
           return
         }
-        setAgents(options)
-        const agentId = options[0]?.agent ?? null
-        // The default agent is part of the untouched form, not an edit to ask about.
-        original.current.agentId ??= agentId
-        setDraft((current) => (current.agentId ? current : { ...current, agentId }))
+        setAgents(options.filter((option) => option.agent === WORKBENCH_AGENT))
       })
       .catch((failure: unknown) => {
         if (active && generation === props.client.getGeneration?.()) {
@@ -226,11 +224,8 @@ export function AutomationEditor(props: {
       targets={targets}
       setup={setup}
       workspaces={workspaces}
-      agents={agents}
-      agentsLoading={agentsLoading}
       disabled={disabled}
       present={present}
-      change={change}
       changeTarget={changeTarget}
       onLoadMore={() =>
         setInventoryLimit(Math.max(inventoryLimit + 200, targets?.coverage.totalCount ?? 0))
@@ -276,8 +271,8 @@ export function AutomationEditor(props: {
             <HostUpdateNotice
               variant="row"
               feature={t(
-                'automations.mobile.agentVerificationNeedsNewerOrca',
-                'Checking this project’s agents needs a newer version.'
+                'workbench.automationHostUpdate',
+                'Scheduled chats need a newer version of imeteo.'
               )}
             />
           </ListGroup>
@@ -333,8 +328,8 @@ export function AutomationEditor(props: {
             {noAgents ? (
               <SettingsNote>
                 {t(
-                  'automations.mobile.installAndEnableAnAgentOnThisHostThenRetry',
-                  'Install and enable an agent on this host, then retry.'
+                  'workbench.automationChatUnavailable',
+                  'Built-in chat is unavailable. Update or reinstall imeteo on this host.'
                 )}
               </SettingsNote>
             ) : null}
@@ -392,7 +387,10 @@ export function AutomationEditor(props: {
           change={change}
           present={present}
           disabled={disabled}
-          extraArgs={props.capabilities.includes(AUTOMATION_EXTRA_AGENT_ARGS_RUNTIME_CAPABILITY)}
+          extraArgs={
+            AGENT_SELECTION_UI_VISIBLE &&
+            props.capabilities.includes(AUTOMATION_EXTRA_AGENT_ARGS_RUNTIME_CAPABILITY)
+          }
         />
       </View>
     ) : null

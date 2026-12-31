@@ -8,10 +8,8 @@ import { useMemo, useState } from 'react'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { MobileSwitch } from '../components/controls/MobileSwitch'
 import { MobileNoMatchState, MobileStateView } from '../components/feedback/MobileStateView'
-import { MobileAgentIcon } from '../components/icons/MobileAgentIcon'
 import { BottomSearchBar } from '../components/nav-bar/BottomSearchBar'
 import { ListGroup, ListRow } from '../components/list/ListGroup'
-import { mobileTuiAgentLabel } from '../agents/mobile-tui-agents'
 import { BoldMatches } from '../bots/MobileBotPreviewMatches'
 import { buildAutomationSearchIndex, searchAutomations } from './automation-list-search'
 import { automationScheduleText } from './automation-schedule-label'
@@ -37,7 +35,7 @@ export function AutomationList(props: {
       buildAutomationSearchIndex(rows, (row) => ({
         name: row.automation.name,
         subtitle: automationRowSubtitle(row, projectName(row.automation), t, intlLocale).subtitle,
-        agent: mobileTuiAgentLabel(row.automation.agentId),
+        agent: '',
         prompt: row.automation.prompt
       })),
     [rows, projectName, t, intlLocale]
@@ -96,11 +94,6 @@ export function AutomationList(props: {
             }
             subtitleLines={1}
             subtitleColor={orphan && !snippet ? colors.statusRed : undefined}
-            subtitleIcon={
-              orphan || snippet ? undefined : (
-                <MobileAgentIcon agentId={automation.agentId} size={12} />
-              )
-            }
             accessibilityLabel={`${automation.name}, ${line}`}
             onPress={() => props.onOpen(row)}
             accessory={

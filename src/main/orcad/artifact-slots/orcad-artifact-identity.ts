@@ -16,6 +16,7 @@ import {
   SERVER_TARGETS
 } from '../../../shared/node-runtime/node-runtime-pin'
 import { orcadAgentBrowserNativeName } from '../../../shared/remote-runtime/orcad-distribution/orcad-agent-browser-name'
+import { piBundledServerArchive } from '#shared/pi/pi-bundled-runtime'
 
 /** Hash installed bytes in the build's order; a version marker is not proof of delivery. */
 export async function readOrcadArtifactIdentity(directory: string): Promise<string> {
@@ -35,6 +36,12 @@ export async function listOrcadArtifactFilenames(directory: string): Promise<str
       () => true,
       () => false
     )
+  const compatibleFilenames = async (target: string, filenames: string[]) => {
+    const chatArchive = piBundledServerArchive(target)
+    return chatArchive && !(await pathExists(chatArchive))
+      ? filenames.filter((filename) => filename !== chatArchive)
+      : filenames
+  }
   const standaloneBin = (await pathExists('orcad.exe'))
     ? 'orcad.exe'
     : (await pathExists('orcad'))
@@ -64,7 +71,7 @@ export async function listOrcadArtifactFilenames(directory: string): Promise<str
       if (await pathExists(browser)) {
         filenames.push(browser)
       }
-      return filenames
+      return compatibleFilenames(target, filenames)
     }
     const exeSuffix = standaloneBin.endsWith('.exe') ? '.exe' : ''
     const candidates = [
@@ -95,5 +102,5 @@ export async function listOrcadArtifactFilenames(directory: string): Promise<str
   if (await pathExists(browser)) {
     filenames.push(browser)
   }
-  return filenames
+  return compatibleFilenames(target, filenames)
 }

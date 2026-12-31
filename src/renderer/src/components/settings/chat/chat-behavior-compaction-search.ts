@@ -1,4 +1,5 @@
 import { translate } from '@/i18n/i18n'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 import { searchKeywords } from '../search/settings-search-keywords'
 
 export function getChatBehaviorCompactionEntries() {
@@ -25,10 +26,15 @@ export function getChatBehaviorCompactionEntries() {
         'components.settings.nativeChat.backgroundCompactionTitle',
         'Background compaction'
       ),
-      description: translate(
-        'components.settings.nativeChat.backgroundCompactionCopy',
-        'Prepare context summaries while the agent works in Codex, Claude, Pi, and OpenCode 2.3.1+. Precomputed summaries count toward usage even if the chat ends before compacting.'
-      ),
+      description: AGENT_SELECTION_UI_VISIBLE
+        ? translate(
+            'components.settings.nativeChat.backgroundCompactionCopy',
+            'Prepare context summaries while the agent works in Codex, Claude, Pi, and OpenCode 2.3.1+. Precomputed summaries count toward usage even if the chat ends before compacting.'
+          )
+        : translate(
+            'workbench.backgroundCompactionDescription',
+            'Prepare summaries to keep long chats manageable. Summaries can use model quota even if the chat ends first.'
+          ),
       keywords: searchKeywords([
         ['components.settings.nativeChat.backgroundCompactionSearchCompact', 'compact'],
         ['components.settings.nativeChat.backgroundCompactionSearchBackground', 'background'],

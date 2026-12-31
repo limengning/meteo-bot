@@ -3,6 +3,7 @@ import type { ListedComputer } from '../../../../src/shared/connector-computer-c
 import { dropSharedHostListLoad } from '../../host-catalog/host-list-load-sharing'
 import { isLeftover, loadStoredHostProfiles } from '../../host-catalog/host-metadata-store'
 import { loadHostCatalog } from '../../host-catalog/host-store'
+import { resolveMobileDeviceLabel } from '../../host-credentials/mobile-device-label'
 import { startPreProfilePairing } from '../../pairing/pre-profile-pairing-coordinator'
 import { isScanRunning, subscribeRunningScans } from '../../pairing/running-scans'
 import { phoneAccount, type PhoneAccount } from '../phone-account'
@@ -34,14 +35,6 @@ export type PhoneComputers = {
 }
 
 const UNKNOWN: PhoneComputersState = { computers: [], list: 'unknown' }
-
-const OFF: PhoneComputers = {
-  getState: () => UNKNOWN,
-  subscribe: () => () => {},
-  refresh: async () => {},
-  open: async () => ({ status: 'failed' }),
-  start: () => () => {}
-}
 
 export function createPhoneComputers(account: PhoneAccount, serviceUrl: string): PhoneComputers {
   const listeners = createListenerSet()
@@ -95,16 +88,25 @@ export function createPhoneComputers(account: PhoneAccount, serviceUrl: string):
 
   function refresh(): Promise<void> {
     const askedBy = signIn
-    refreshing ??= listComputers(serviceUrl, account)
+    if (!askedBy) {
+      return Promise.resolve()
+    }
+    if (refreshing) {
+      return refreshing
+    }
+    const request = listComputers(serviceUrl, account)
       .then((computers) => {
-        if (askedBy && askedBy === signIn) {
+        if (askedBy === signIn) {
           show(computers ? { computers, list: 'listed' } : { ...state, list: 'unreachable' })
         }
       })
       .finally(() => {
-        refreshing = null
+        if (refreshing === request) {
+          refreshing = null
+        }
       })
-    return refreshing
+    refreshing = request
+    return request
   }
 
   async function kept(publicKey: string): Promise<OpenResult | null> {
@@ -121,7 +123,13 @@ export function createPhoneComputers(account: PhoneAccount, serviceUrl: string):
     if (before) {
       return before
     }
-    const offer = await askForCode(serviceUrl, account, computerId, signal)
+    const offer = await askForCode(
+      serviceUrl,
+      account,
+      computerId,
+      signal,
+      resolveMobileDeviceLabel()
+    )
     if (typeof offer === 'string') {
       return { status: offer }
     }
@@ -175,6 +183,4 @@ export function createPhoneComputers(account: PhoneAccount, serviceUrl: string):
   }
 }
 
-export const phoneComputers = computersServiceUrl
-  ? createPhoneComputers(phoneAccount, computersServiceUrl)
-  : OFF
+export const phoneComputers = createPhoneComputers(phoneAccount, computersServiceUrl)

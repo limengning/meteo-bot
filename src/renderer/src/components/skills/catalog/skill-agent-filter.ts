@@ -14,6 +14,15 @@ export function skillAgentLabel(agentId: string): string {
   if (agentId === SHARED_SKILL_AGENT) {
     return translate('auto.components.skills.filter.sharedAgent', 'Shared (.agents)')
   }
+  const neutralLabels: Record<string, string> = {
+    codex: translate('auto.components.skills.filter.builtIn', 'Built in'),
+    claude: translate('auto.components.skills.filter.shared', 'Shared'),
+    pi: translate('auto.components.skills.filter.builtIn', 'Built in'),
+    opencode: translate('auto.components.skills.filter.external', 'External')
+  }
+  if (neutralLabels[agentId]) {
+    return neutralLabels[agentId]
+  }
   return (AI_VAULT_AGENT_LABELS as Record<string, string>)[agentId] ?? agentId
 }
 

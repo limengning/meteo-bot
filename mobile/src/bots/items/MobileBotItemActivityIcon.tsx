@@ -11,6 +11,7 @@ import {
   Plus
 } from 'lucide-react-native'
 import { MobileAgentIcon } from '../../components/icons/MobileAgentIcon'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../src/shared/agent-launch/agent-selection-visibility'
 import { agentTypeToIconAgent } from '../../../../src/shared/agent-status/presentation/agent-type-icon-agent'
 import { formatAgentTypeLabel } from '../../../../src/shared/agent-status/presentation/agent-type-label'
 import type { BotItemActivityEntry } from '../../../../src/shared/bots/items/bot-item-activity'
@@ -24,7 +25,7 @@ export function MobileBotItemActivityIcon({ entry, size }: { entry: LineEntry; s
   const colors = useMobileColors()
   if (entry.kind === 'worker') {
     if (entry.phase === 'started') {
-      const agent = agentTypeToIconAgent(entry.link.agent)
+      const agent = AGENT_SELECTION_UI_VISIBLE ? agentTypeToIconAgent(entry.link.agent) : null
       return agent ? (
         <View accessible accessibilityRole="image" accessibilityLabel={formatAgentTypeLabel(agent)}>
           <MobileAgentIcon agentId={agent} size={size} />

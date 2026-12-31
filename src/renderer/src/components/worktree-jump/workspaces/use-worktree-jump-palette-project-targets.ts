@@ -12,7 +12,10 @@ import {
   buildCmdJActionResults,
   buildCmdJSettingsResults
 } from '@/components/cmd-j/palette-results'
-import { getCmdJQuickActions } from '@/components/cmd-j/quick-actions'
+import {
+  CREATE_WORKSPACE_QUICK_ACTION_ID,
+  getCmdJQuickActions
+} from '@/components/cmd-j/quick-actions'
 import { filterPaletteSettingsResults } from '@/components/cmd-j/palette-filter'
 import {
   buildPluginNewFileQuickActions,
@@ -23,6 +26,14 @@ import type { WorktreeJumpPaletteFilter } from '../results/use-worktree-jump-pal
 import type { WorktreeJumpPaletteLocalState } from '../state/use-worktree-jump-palette-local-state'
 import type { WorktreeJumpPaletteStoreState } from '../state/use-worktree-jump-palette-store-state'
 import type { WorktreeJumpPaletteWorktrees } from './use-worktree-jump-palette-worktrees'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
+
+const DEVELOPER_QUICK_ACTIONS = new Set([
+  CREATE_WORKSPACE_QUICK_ACTION_ID,
+  'add-quick-command',
+  'git-graph',
+  'new-terminal-tab'
+])
 
 type WorktreeJumpPaletteProjectTargetsInput = WorktreeJumpPaletteStoreState &
   WorktreeJumpPaletteFilter &
@@ -51,6 +62,7 @@ export function useWorktreeJumpPaletteProjectTargets({
   defaultHostId
 }: WorktreeJumpPaletteProjectTargetsInput) {
   const floatingWorkspaceShortcutsActive = useAppStore(selectFloatingWorkspaceShortcutsActive)
+  const developerToolsShown = useAppStoreKey('settings', showsDeveloperTools)
   const groupingSettings = useAppStoreKey('settings', (settings) =>
     getProjectGroupingSettings(settings)
   )
@@ -65,11 +77,13 @@ export function useWorktreeJumpPaletteProjectTargets({
   const actionResults = useMemo(
     () =>
       buildCmdJActionResults([
-        ...getCmdJQuickActions(),
+        ...getCmdJQuickActions().filter(
+          (action) => developerToolsShown || !DEVELOPER_QUICK_ACTIONS.has(action.id)
+        ),
         ...buildPluginNewFileQuickActions(pluginNewFiles),
         ...buildPluginQuickActions(pluginCommands, floatingWorkspaceShortcutsActive)
       ]),
-    [floatingWorkspaceShortcutsActive, pluginCommands, pluginNewFiles]
+    [developerToolsShown, floatingWorkspaceShortcutsActive, pluginCommands, pluginNewFiles]
   )
   const renderableProjectRepoIds = useMemo(() => {
     const ids = new Set<string>()

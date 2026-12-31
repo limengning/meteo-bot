@@ -40,7 +40,7 @@ export function BotSidebarNewMenu({
     ? t('bots.folders.newChat', 'New group chat')
     : t('bots.groups.newGroup', 'New group')
   const newLabel = onNewFolder
-    ? t('bots.folders.createMenu', 'New bot, group chat or folder')
+    ? t('bots.folders.createMenu', 'New digital employee, group chat or folder')
     : t('bots.section.new', 'New bot or group')
   return (
     <DropdownMenu open={open} onOpenChange={onOpenChange}>

@@ -1,4 +1,5 @@
 import { formatAgentTypeLabel } from '../../../../../src/shared/agent-status/presentation/agent-type-label'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../src/shared/agent-launch/agent-selection-visibility'
 import type { StructuredSessionOpenFailure } from '../../../../../src/shared/agent-session/view/open-structured-agent-session'
 import { translate } from '../../../i18n/mobile-i18n'
 
@@ -34,7 +35,7 @@ export function mobileStructuredSessionOpenMessage(
         )
       : translate('session.structuredOpen.worktreeDeleted', 'The worktree was deleted.')
   }
-  if (!displayLabel || displayLabel === 'unknown') {
+  if (!AGENT_SELECTION_UI_VISIBLE || !displayLabel || displayLabel === 'unknown') {
     switch (reason) {
       case 'gone':
         return translate(

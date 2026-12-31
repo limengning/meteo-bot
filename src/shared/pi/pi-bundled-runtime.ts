@@ -89,3 +89,9 @@ export function piBundledRuntimeAsset(
     bytes: entry.bytes
   }
 }
+
+export function piBundledServerArchive(target: string): string | null {
+  const [platform, arch, libc] = target.split('-')
+  const asset = platform && arch && libc !== 'musl' ? piBundledRuntimeAsset(platform, arch) : null
+  return asset ? `${PI_BUNDLED_RUNTIME_DIR}/${asset.asset}` : null
+}

@@ -24,6 +24,7 @@ import { AgentIcon } from '../agent/icons/AgentIcon'
 import { StateIndicatorTooltip } from '../agent/status/StateIndicatorTooltip'
 import { chatUnavailableLabel } from '../agent/launch-menu/agent-menu-row-presentation'
 import { useBotOfferAgentCheck } from '../bots/requests/use-bot-offer-agent-check'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 
 const LazyNewBotDialog = lazy(() =>
   import('../bots/create/NewBotDialog').then((module) => ({ default: module.NewBotDialog }))
@@ -31,6 +32,7 @@ const LazyNewBotDialog = lazy(() =>
 import type { Bot } from '../../../../shared/bot-types'
 import {
   botCreateOfferState,
+  botProposalOnWorkbenchAgent,
   type BotCreateOfferRecord,
   type BotProposal
 } from '../../../../shared/bots/create/bot-proposal'
@@ -136,7 +138,9 @@ function OfferCard({
           kind: 'unavailable',
           reason:
             availability.reason === 'off'
-              ? t('components.native-chat.botCreateOffer.agentOff', 'Off in Agent settings')
+              ? AGENT_SELECTION_UI_VISIBLE
+                ? t('components.native-chat.botCreateOffer.agentOff', 'Off in Agent settings')
+                : chatUnavailableLabel('not-on-host', t)
               : chatUnavailableLabel(availability.reason, t)
         }
   const shown = { ...offer, proposal: { ...proposal, worktrees: card.worktrees } }
@@ -157,6 +161,12 @@ function OfferCard({
           created,
           sayNativeChatSessionOptionTranslated
         )
+      : null
+  const displayedAgent = AGENT_SELECTION_UI_VISIBLE ? agent : null
+  const setupWarning = AGENT_SELECTION_UI_VISIBLE
+    ? agent?.warning
+    : check.kind === 'unavailable'
+      ? check.reason
       : null
   const editLabel = say('edit')
   const createDisabled =
@@ -279,7 +289,7 @@ function OfferCard({
           )
         }
       >
-        {host || agent ? (
+        {host || displayedAgent ? (
           <div className="mb-1 overflow-hidden text-xs text-muted-foreground">
             {/* Clip the separator of whichever group starts a line. */}
             <div className="-ml-3.5 flex flex-wrap items-baseline *:flex *:min-w-0 *:max-w-full">
@@ -291,21 +301,21 @@ function OfferCard({
                   <NativeChatBotOfferHost host={host} problem={card.blockedHint} />
                 </span>
               ) : null}
-              {agent ? (
+              {displayedAgent ? (
                 <span>
                   <span className="w-3.5 shrink-0 text-center" aria-hidden>
                     ·
                   </span>
-                  <StateIndicatorTooltip label={agent.label}>
+                  <StateIndicatorTooltip label={displayedAgent.label}>
                     <span
                       role="img"
-                      aria-label={agent.label}
+                      aria-label={displayedAgent.label}
                       className="inline-flex min-w-0 items-center gap-1"
                     >
                       <span className="flex shrink-0" aria-hidden>
-                        <AgentIcon agent={agent.agent} size={12} />
+                        <AgentIcon agent={displayedAgent.agent} size={12} />
                       </span>
-                      <span className="[overflow-wrap:anywhere]">{agent.text}</span>
+                      <span className="[overflow-wrap:anywhere]">{displayedAgent.text}</span>
                     </span>
                   </StateIndicatorTooltip>
                 </span>
@@ -341,8 +351,8 @@ function OfferCard({
             />
           </Button>
         ) : null}
-        {agent?.warning ? (
-          <p className="mt-1 text-xs text-status-warning-text">{agent.warning}</p>
+        {setupWarning ? (
+          <p className="mt-1 text-xs text-status-warning-text">{setupWarning}</p>
         ) : null}
         {hasDetails ? (
           <NativeChatExpandable open={open}>
@@ -366,7 +376,7 @@ function OfferCard({
             proposal={proposal}
             offerAcceptance={card.dialog}
             initialSetup={agent ? { agent: agent.agent, launch: proposal.launch } : undefined}
-            agentAskedBy={proposal.agent ? proposer.name : undefined}
+            agentAskedBy={AGENT_SELECTION_UI_VISIBLE && proposal.agent ? proposer.name : undefined}
             origin={botCreateOfferOrigin(proposal, proposer.name, say, (text) =>
               botTemplateText(text, t)
             )}
@@ -398,7 +408,7 @@ export function NativeChatBotCreateOfferCard({
   return (
     <OfferCard
       key={`${proposer.hostId}:${offer.offerId}`}
-      offer={offer}
+      offer={{ ...offer, proposal: botProposalOnWorkbenchAgent(offer.proposal) }}
       proposer={proposer}
       bots={bots}
       messageId={messageId}

@@ -1,4 +1,5 @@
 import { MessageSquarePlus } from 'lucide-react'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -125,7 +126,8 @@ export function NativeChatPaneHeader({
             </TooltipContent>
           </Tooltip>
         ) : null}
-        {continueInTerminalShown &&
+        {AGENT_SELECTION_UI_VISIBLE &&
+        continueInTerminalShown &&
         !onBotPage &&
         nativeChat.agent &&
         agentForksConversations(nativeChat.agent) ? (

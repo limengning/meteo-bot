@@ -1,10 +1,9 @@
 import * as z from 'zod'
 import { lazyZodSchema } from '../../../src/shared/schema/lazy-zod-schema'
-import { resolveMobileDeviceLabel } from '../host-credentials/mobile-device-label'
 import { encodeBase64Bytes } from '../transport/encryption/base64-byte-codec'
 import { generateKeyPair } from '../transport/encryption/e2ee'
 import type { PhoneSession, SignInAttempt } from './phone-account-store'
-import { askService, type ServiceAnswer } from './service-request'
+import { askService, type ServiceAnswer, type ServiceRequest } from './service-request'
 import { PHONE_PROFILE_ID, SIGN_IN_RETURN_ADDRESS } from './sign-in-page'
 
 // A new phone shows an empty page until this answers.
@@ -21,7 +20,13 @@ const SessionAnswer = lazyZodSchema(() =>
     phonePass: z.object({ token: z.string(), expiresAt: z.number() }).optional()
   })
 )
-const Open = lazyZodSchema(() => z.object({ clientId: z.literal('orca-mobile') }))
+const Open = lazyZodSchema(() =>
+  z.object({
+    clientId: z.literal('orca-mobile'),
+    methods: z.array(z.enum(['apple', 'google', 'github', 'email', 'company'])).default(['email']),
+    accountDeletion: z.boolean().default(false)
+  })
+)
 const Ended = lazyZodSchema(() => z.object({ error: z.literal('invalid_refresh_token') }))
 
 function readSession(
@@ -48,20 +53,24 @@ function readSession(
 }
 
 /** The sign-in service's routes for a phone. Nothing here logs: every body and address holds a secret. */
-export function signInService(serviceUrl: string) {
+export function signInService(
+  serviceUrl: string,
+  deviceName: () => string,
+  request: ServiceRequest = askService
+) {
   const call = (
     path: string,
     body?: object,
     options?: { timeoutMs?: number; accessToken?: string }
-  ) => askService(`${serviceUrl}/v1/desktop/${path}`, { body, ...options })
+  ) => request(`${serviceUrl}/v1/desktop/${path}`, { body, ...options })
 
   return {
     /** Whether the service takes phone sign-ins at all; null when it can't be asked. */
-    async isOpen(): Promise<boolean | null> {
+    async client(): Promise<z.infer<typeof Open> | false | null> {
       const { status, body } = await call('auth/clients/orca-mobile', undefined, {
         timeoutMs: OPEN_TIMEOUT_MS
       })
-      return status === 200 && Open.safeParse(body).success ? true : status === 404 ? false : null
+      return status === 200 ? (Open.safeParse(body).data ?? null) : status === 404 ? false : null
     },
 
     async signIn(
@@ -81,7 +90,7 @@ export function signInService(serviceUrl: string) {
         redirectUri: SIGN_IN_RETURN_ADDRESS,
         localProfileId: PHONE_PROFILE_ID,
         phoneKey: phoneKey.publicKeyB64,
-        deviceName: resolveMobileDeviceLabel()
+        deviceName: deviceName()
       })
       return readSession(answer, phoneKey) ?? (answer.status === null ? 'unreachable' : 'failed')
     },

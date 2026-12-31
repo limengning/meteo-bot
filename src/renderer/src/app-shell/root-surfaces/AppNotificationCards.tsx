@@ -1,4 +1,5 @@
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 import {
   effectiveAgentCliUpdateMode,
   agentCliPolicy,
@@ -69,7 +70,11 @@ function agentCliUpdateRunning({ agentCliUpdates }: Pick<AppState, 'agentCliUpda
 
 /** Whether the default-on card is due, and whether it has had its pause. */
 function useAgentCliAutoUpdateCard(onboardingClosed: boolean) {
-  const available = isMainWindow() && !isPairedWebClientWindow() && !!window.api?.agentCliAutoUpdate
+  const available =
+    AGENT_SELECTION_UI_VISIBLE &&
+    isMainWindow() &&
+    !isPairedWebClientWindow() &&
+    !!window.api?.agentCliAutoUpdate
   const firstDay = useAppStoreKey(
     'settings',
     (settings) => available && pendingAgentCliAutoUpdateDefault(settings) !== undefined
@@ -121,7 +126,7 @@ export function AppNotificationCards({
   const statusBarVisible = useAppStoreKey('statusBarVisible')
   // Keep the lazy card chunk unloaded until the main window has CLI update state.
   const mountCliCard = useAppStoreFieldsWhen(
-    mainWindow && !statusBarVisible,
+    AGENT_SELECTION_UI_VISIBLE && mainWindow && !statusBarVisible,
     ['agentCliUpdates', 'settings', 'orcaProfileAuthStatus'],
     (s) =>
       agentCliUpdatesOffered(s) &&

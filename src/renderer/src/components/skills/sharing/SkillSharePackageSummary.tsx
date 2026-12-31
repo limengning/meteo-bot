@@ -5,6 +5,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import type { SkillSharePreview } from '../../../../../shared/skills/sharing/skill-sharing-contract'
 import { formatBytesOneDecimal } from '../../../../../shared/text/format-bytes'
 import { fileCountLabel, skillCountLabel } from '../presentation/skill-display-labels'
+import { skillDisplayText } from '@/lib/skills/skill-display-text'
 import { sensitiveShareFiles, summarizeShareRisk } from './skill-share-preview-summary'
 import { SkillDescriptionDisclosure } from './SkillDescriptionDisclosure'
 import { SkillDisclosureTrigger } from './SkillDisclosureTrigger'
@@ -36,8 +37,8 @@ function BundleSkillList({ preview }: { preview: SkillSharePreview }): React.JSX
       {(preview.skills ?? []).map((skill) => (
         <div key={skill.id} className="flex items-start justify-between gap-3 text-xs">
           <div className="min-w-0">
-            <p className="truncate font-medium">{skill.name}</p>
-            <p className="truncate text-muted-foreground">{skill.description}</p>
+            <p className="truncate font-medium">{skillDisplayText(skill.name) ?? skill.name}</p>
+            <p className="truncate text-muted-foreground">{skillDisplayText(skill.description)}</p>
           </div>
           <span className="shrink-0 text-[11px] text-muted-foreground">
             {fileCountLabel(skill.fileCount, t)} · {formatBytesOneDecimal(skill.totalBytes)}
@@ -62,7 +63,9 @@ export function SkillSharePackageSummary({
       <div className="min-w-0">
         {/* Bundle names are synthesized; use the member count as the heading and name members below. */}
         <h3 className="truncate text-sm font-semibold">
-          {bundle ? skillCountLabel(skillCount, t) : preview.name}
+          {bundle
+            ? skillCountLabel(skillCount, t)
+            : (skillDisplayText(preview.name) ?? preview.name)}
         </h3>
         {bundle ? null : <SkillDescriptionDisclosure description={preview.description} />}
         <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">

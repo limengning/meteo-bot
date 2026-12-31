@@ -17,7 +17,7 @@ import {
   type DiscoveredMcpServer
 } from '../../../../../shared/mcp-servers/mcp-servers'
 import type { McpRowStatus } from './mcp-server-words'
-import { mcpAgentLabel, mcpServerTitle } from './mcp-server-words'
+import { mcpServerTitle } from './mcp-server-words'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 
 // The settings shell pads every row 9px; 42px inside makes the 60px row of a tool list.
@@ -224,15 +224,12 @@ export function McpDiscoveredRow({
   const t = useTranslate()
   const title = mcpServerTitle(server.name)
   const moves = mcpMoveRemovesFrom(server).length > 0
-  // A row lists them ("Claude Code, Codex"); the group's summary says them as a sentence.
-  const agents = server.agents.map(mcpAgentLabel).join(', ')
   const line =
     server.projectNames.length > 0
-      ? t('settings.mcpServers.found.onlyIn', '{{agents}} · {{projects}} only', {
-          agents,
+      ? t('settings.mcpServers.found.projectOnly', 'Importable · {{projects}} only', {
           projects: server.projectNames.join(', ')
         })
-      : agents
+      : t('settings.mcpServers.found.importable', 'Importable server')
   return (
     <div data-settings-row="">
       <div className={ROW_BODY}>

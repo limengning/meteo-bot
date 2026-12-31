@@ -17,6 +17,7 @@ import {
   type ShortcutRowsByGroup
 } from './ShortcutFilterRail'
 import type { Translate } from '../../../i18n/use-translate'
+import { isDeveloperToolKeybindingAction } from '#shared/keybindings/keybinding-feature-gates'
 
 export function buildShortcutRowVisibility(
   options: {
@@ -29,6 +30,7 @@ export function buildShortcutRowVisibility(
     managedBrowserCreationEnabled: boolean
     mobileEmulatorCreationEnabled: boolean
     agentDashboardEnabled: boolean
+    showDeveloperTools?: boolean
     settingsSearchQuery: string
     shortcutQuery: string
     shortcutFilter: ShortcutFilter
@@ -48,6 +50,7 @@ export function buildShortcutRowVisibility(
           (options.managedBrowserCreationEnabled ||
             (item.id !== 'tab.newBrowser' && item.id !== 'tab.newBrowserSplitRight')) &&
           (options.mobileEmulatorCreationEnabled || item.id !== 'tab.newSimulator') &&
+          (options.showDeveloperTools !== false || !isDeveloperToolKeybindingAction(item.id)) &&
           // Binding an experimental action while disabled would silently do nothing; a saved
           // chord still reserves its keys, so keep that row to let the user clear it.
           (options.agentDashboardEnabled ||

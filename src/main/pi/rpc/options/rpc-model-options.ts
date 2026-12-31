@@ -13,6 +13,20 @@ export type PiRpcRequester = {
   ): Promise<unknown>
 }
 
+export function visiblePiRpcModelOptions(
+  models: AgentSessionOptionsResult['models'],
+  currentModel?: string
+): AgentSessionOptionsResult['models'] {
+  const routingGroups = models.filter((model) => model.id.includes('/group/'))
+  if (routingGroups.length === 0) {
+    return models
+  }
+  const current = models.find(
+    (model) => model.id === currentModel && !routingGroups.some((row) => row.id === model.id)
+  )
+  return current ? [...routingGroups, current] : routingGroups
+}
+
 export const modelSchema = lazyZodSchema(() =>
   piRpcModelSchema.safeExtend({
     provider: z.string().min(1),

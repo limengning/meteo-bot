@@ -8,6 +8,7 @@ import {
   type AgentChatPermissionMode
 } from '../../../../../shared/agent-launch/permissions/agent-chat-permission-mode'
 import { isAgentFullAccessBlocked } from '../../../../../shared/agent-launch/permissions/agent-full-access-policy'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
 import type { AgentPickerKeptDefaultPermission } from '../../../../../shared/agent-launch/picker/agent-launch-picker'
 import type { BotAgent } from '../../../../../shared/bot-types'
 import { botAgentLabel } from '../core/bot-presentation'
@@ -17,10 +18,14 @@ export function botDefaultPermissionBadgeLabel(t: Translate): string {
   return t('settings.bots.permissionDefaultShort', 'Default')
 }
 
-export function botDefaultPermissionLabel(choice: AgentChatPermissionChoice, t: Translate): string {
+export function botDefaultPermissionLabel(
+  choice: AgentChatPermissionChoice,
+  t: Translate,
+  agent?: BotAgent
+): string {
   return choice === 'own'
     ? t('settings.agents.permissionOwnShort', 'Own settings')
-    : nativeChatPermissionModeLabel(choice, t)
+    : nativeChatPermissionModeLabel(choice, t, agent)
 }
 
 export function botDefaultPermissionTooltip({
@@ -58,6 +63,13 @@ export function botDefaultPermissionTooltip({
           'From Settings → Agents. {{agent}} has no {{configured}}, so it starts in {{mode}}.',
           { agent: agentName, configured, mode: resolvedLabel }
         )
+  }
+  if (agent === WORKBENCH_AGENT) {
+    return hostLabel
+      ? t('workbench.chatPermissionsFromHost', 'Default chat permission on {{host}}', {
+          host: hostLabel
+        })
+      : t('workbench.chatPermissionsLink', 'Settings → Chat permissions')
   }
   return hostLabel
     ? t('settings.bots.permissionDefaultTooltipOnHost', 'From Settings → Agents on {{host}}', {
@@ -99,7 +111,7 @@ export function botKeptDefaultPermission({
   if (hostPermission.status === 'ready') {
     const resolved = resolveNewChatPermissionForSettings(agent, hostPermission.settings)
     if (resolved) {
-      const resolvedLabel = botDefaultPermissionLabel(resolved.choice, t)
+      const resolvedLabel = botDefaultPermissionLabel(resolved.choice, t, agent)
       return {
         status: 'ready',
         choice: resolved.choice,

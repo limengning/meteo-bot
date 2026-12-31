@@ -1,10 +1,13 @@
 import type { Translate } from '../i18n/mobile-i18n'
+import { IMETEO_WEBSITE_ORIGIN } from '../../../src/shared/network/imeteo-service-origins'
 
 function isOrcaInstallUrl(data: string): boolean {
   try {
     const url = new URL(data.trim())
     const path = url.pathname.replace(/\/$/, '')
     switch (url.origin) {
+      case IMETEO_WEBSITE_ORIGIN:
+        return /^\/v1\/mobile\/downloads\/(android|harmony|ios)$/.test(path)
       case 'https://apps.apple.com':
         return /^\/(?:[a-z]{2}\/)?app\/(?:[^/]+\/)?id6766130217$/.test(path)
       // onorca.dev: desktops released before the move to orca.dev show the old host.

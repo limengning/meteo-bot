@@ -158,6 +158,18 @@ export class ManagedRuntimeInstallation {
     return this.autoUpdater.updateIfBehind(() => runtimeReleaseMayBePublished(this.root))
   }
 
+  async ensureInstalled(): Promise<void> {
+    if ((await this.status()).installedCurrent) {
+      return
+    }
+    this.install()
+    await this.mutation
+    const { installedCurrent, operation } = await this.status()
+    if (!installedCurrent) {
+      throw new Error(operation?.error ?? unavailableText(this.runtime.label))
+    }
+  }
+
   /** Whether Orca installs this runtime automatically when absent. */
   get installsByDefault(): boolean {
     return this.runtime.installsByDefault === true

@@ -1,7 +1,7 @@
 {
   app: {
-    bundleName: 'dev.orca.harmony',
-    vendor: 'orca',
+    bundleName: 'site.imeteo.mobile',
+    vendor: 'imeteo',
     versionCode: 1000000,
     versionName: '1.0.0',
     buildVersion: '1',

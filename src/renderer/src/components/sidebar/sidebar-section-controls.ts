@@ -5,6 +5,7 @@ import { selectBotsEnabled } from '@/lib/bots-enabled'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 import { SIDEBAR_SECTIONS_ID, sidebarSectionVisibility } from './sidebar-section-visibility'
 
 export function openSidebarSectionsSettings(): void {
@@ -31,7 +32,7 @@ export function useSidebarSectionControls(
       badge: undefined,
       description: undefined,
       checked: projects,
-      disabled: !bots && !threads,
+      disabled: !showsDeveloperTools(settings) || (!bots && !threads),
       onChange: (checked: boolean) => update({ showProjectsSection: checked })
     },
     bots: {

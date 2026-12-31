@@ -60,7 +60,7 @@ export function settingsMountAdapters(
       let state: ReturnType<typeof useContext>
       let visible = true
       const hook = hookMount(() => {
-        state = useContext(client, visible, 'host-1')
+        state = useContext(client, visible, 'host-1', undefined, true)
       })
       return {
         action(name) {

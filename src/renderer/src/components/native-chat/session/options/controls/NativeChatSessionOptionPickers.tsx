@@ -147,7 +147,8 @@ function SessionOptionPopover(props: {
   const pendingSwitch = harnessSwitch?.pendingSwitch ?? null
   const queuedSwitch = harnessSwitch?.queuedSwitch ?? null
   const shownAgent = harnessSwitch?.selectedAgent
-  const fallbackAgent = model.valueSource === 'unknown' ? (props.agent ?? null) : null
+  const fallbackAgent =
+    model.valueSource === 'unknown' && harnessSwitch ? (props.agent ?? null) : null
   const shownAgentLabel = shownAgent
     ? structuredAgentLabel(shownAgent)
     : fallbackAgent && formatAgentTypeLabel(fallbackAgent)
@@ -220,7 +221,7 @@ function SessionOptionPopover(props: {
     <Popover open={open} onOpenChange={(next) => setOpen(next && canOpen)}>
       <NativeChatSessionOptionPickerTrigger
         agentIcon={shownAgent}
-        compactAgentIcon={shownAgent ?? props.agent}
+        compactAgentIcon={shownAgent}
         modelLabel={modelLabel}
         optionsLabel={optionsLabel}
         tooltipLabel={tooltipLabel}

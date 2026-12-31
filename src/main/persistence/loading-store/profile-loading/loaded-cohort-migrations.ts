@@ -40,6 +40,10 @@ export class LoadedCohortMigrationOperations {
   migrateCohortSeeds(state: PersistedState, fileExistedOnLoad: boolean): PersistedState {
     const existingProfile = fileExistedOnLoad && !isTelemetryOnlyProfile(state)
     state = withSidebarSectionsIntro(state, existingProfile, this.runtime)
+    if (state.settings?.skillsPageAvailable !== true) {
+      this.runtime.load.requestSave()
+      state = { ...state, settings: { ...state.settings, skillsPageAvailable: true } }
+    }
     for (const key of [
       'tabSwitchKeybindingSeed',
       'searchKeybindingSeed',

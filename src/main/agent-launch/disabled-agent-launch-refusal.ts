@@ -8,9 +8,6 @@ export function assertTuiAgentLaunchEnabled(
   disabledTuiAgents: Iterable<unknown> | null | undefined
 ): void {
   if (!isTuiAgentEnabled(agent, disabledTuiAgents)) {
-    throw new OrchestrationError(
-      'agent_unconfigured',
-      `Agent ${agent} is disabled. Choose an enabled agent.`
-    )
+    throw new OrchestrationError('agent_unconfigured', 'Only built-in chat can start in imeteo.')
   }
 }

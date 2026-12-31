@@ -2,6 +2,7 @@ import type { MobileSessionGroups } from './mobile-session-groups'
 import { memo } from 'react'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { getRepoIdFromWorktreeId } from '../../../src/shared/worktree/id'
+import { WORKBENCH_AGENT } from '../../../src/shared/agent-launch/workbench-agent'
 import { useClipboardWriter } from '../platform/clipboard/clipboard'
 import { Copy } from 'lucide-react-native'
 import {
@@ -100,8 +101,7 @@ export const MobileSessionSheets = memo(function MobileSessionSheets({
   const { handleCreateTerminal, launchQuickCommand } = controller.terminalCreate
   const { handleCreateMarkdownNote, handleCreateBrowser } = controller.contentCreate
   const { bulkCloseConfirm } = controller.bulkClose
-  const { createTabAgentStatusRow, sendDiffNotesAgentActions } = controller.panelRoutes
-  const { createTabAgentOptions, createTabAgentSurfaceChoice } = controller.attachments
+  const { sendDiffNotesAgentActions } = controller.panelRoutes
   const clipboard = useClipboardWriter()
   const onPairedHost = useWorkspaceOnPairedHost()
   // The host owns which shells it would start here, as desktop's menu does for its own projects.
@@ -143,9 +143,6 @@ export const MobileSessionSheets = memo(function MobileSessionSheets({
       <MobileNewTabSheet
         visible={showCreateTabDrawer}
         workspaceName={worktreeName}
-        agentOptions={createTabAgentOptions}
-        surfaceChoice={createTabAgentSurfaceChoice}
-        agentStatusRow={createTabAgentStatusRow}
         bot={controller.bot.botNewTabActions}
         canCreateBrowser={canCreateBrowser}
         browserProfileLabel={browserProfile.newTabLabel}
@@ -153,16 +150,10 @@ export const MobileSessionSheets = memo(function MobileSessionSheets({
         // Why: files.createFile resolves a real worktree on the host; the floating sentinel has none.
         canCreateMarkdownNote={!isFloatingWorkspaceRoute && onPairedHost}
         onClose={() => setShowCreateTabDrawer(false)}
-        onCreateAgent={(option) =>
-          void handleCreateTerminal(
-            option.agent,
-            option.chatOnly
-              ? { chatOnly: true }
-              : option.terminalView
-                ? { terminalView: true }
-                : undefined,
-            option.nativeChatDefault
-          )
+        onCreateChat={
+          isFloatingWorkspaceRoute
+            ? undefined
+            : () => void handleCreateTerminal(WORKBENCH_AGENT, { chatOnly: true }, true)
         }
         terminalShells={terminalShells}
         onCreateTerminal={(shell) =>
@@ -177,7 +168,7 @@ export const MobileSessionSheets = memo(function MobileSessionSheets({
         visible={pendingDiffNotesDelivery !== null}
         centeredTitle
         title={t('session.sheets.sendReviewNotes', 'Send review notes')}
-        message={t('session.sheets.notesHint', 'Choose an agent session for the current notes.')}
+        message={t('session.sheets.notesHint', 'Start a new chat with these notes, or copy them.')}
         actions={[
           ...sendDiffNotesAgentActions,
           {

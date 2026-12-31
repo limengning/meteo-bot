@@ -4,6 +4,7 @@ import { useAppStore } from '@/store/index'
 import { AdvancedPane } from '../advanced/AdvancedPane'
 import { ExperimentalPane } from '../advanced/ExperimentalPane'
 import { PluginsSettingsSection } from '../../plugins/list/PluginsSettingsSection'
+import { PLUGIN_MARKET_UI_VISIBLE } from '../../../../../shared/plugins/plugin-market-visibility'
 import { SettingsSection } from '../section-layout/SettingsSection'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
@@ -106,7 +107,7 @@ export function renderPluginsSettingsSection(
   context: SettingsRenderContext
 ): React.JSX.Element | null {
   const { model, view } = context
-  return model.showDesktopOnlySettings ? (
+  return model.showDesktopOnlySettings && PLUGIN_MARKET_UI_VISIBLE ? (
     <PluginsSettingsSection
       mounted={view.isSectionMounted('plugins')}
       settings={model.settings}

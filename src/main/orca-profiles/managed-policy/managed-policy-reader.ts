@@ -204,20 +204,20 @@ export async function readWindowsManagedPolicy(
     }
     if (!result.timedOut && !result.outputTruncated) {
       // Locale-independent absence check: verify HKLM\SOFTWARE\Policies is readable and neither
-      // StablyAI nor StablyAI\Orca exists as a subkey (restricted ACL on an existing key fails closed).
+      // iMeteo nor iMeteo\imeteo exists as a subkey (restricted ACL on an existing key fails closed).
       const policiesRoot = await queryKey('HKLM\\SOFTWARE\\Policies')
       if (policiesRoot.code === 0 && !policiesRoot.timedOut && !policiesRoot.outputTruncated) {
-        if (!hasWindowsSubkey(policiesRoot.stdout, 'StablyAI', 'HKLM\\SOFTWARE\\Policies')) {
+        if (!hasWindowsSubkey(policiesRoot.stdout, 'iMeteo', 'HKLM\\SOFTWARE\\Policies')) {
           return { status: 'none' }
         }
-        const vendorKey = await queryKey('HKLM\\SOFTWARE\\Policies\\StablyAI')
+        const vendorKey = await queryKey('HKLM\\SOFTWARE\\Policies\\iMeteo')
         if (!vendorKey.outputTruncated) {
           if (vendorKey.code !== 0 || vendorKey.timedOut) {
             return invalidWindowsPolicy(
-              'Windows StablyAI managed policy key exists but could not be read.'
+              'Windows iMeteo managed policy key exists but could not be read.'
             )
           }
-          if (!hasWindowsSubkey(vendorKey.stdout, 'Orca', 'HKLM\\SOFTWARE\\Policies\\StablyAI')) {
+          if (!hasWindowsSubkey(vendorKey.stdout, 'imeteo', 'HKLM\\SOFTWARE\\Policies\\iMeteo')) {
             return { status: 'none' }
           }
           return invalidWindowsPolicy(

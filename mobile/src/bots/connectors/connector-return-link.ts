@@ -8,8 +8,6 @@ import {
 
 // Held outside React: the link arrives through the app's link router, not the trip's screen.
 const waiting = new Map<ConnectorLinkSource, (token: string) => void>()
-// Off until a shell forwards the link: it lands in the native app, never in the session page that waits on it.
-let reachesWaitingTrip = false
 let redeeming = 0
 let publishClaim: ((sources: readonly ConnectorLinkSource[]) => void) | null = null
 let notifyWaitStart: (() => void) | null = null
@@ -19,8 +17,8 @@ function notifyClaimChanged(): void {
 }
 
 /** Set by a shell that hands "Open Orca"'s link to the page whose trip waits on it. */
-export function publishConnectorReturnReach(reaches: boolean): void {
-  reachesWaitingTrip = reaches
+export function publishConnectorReturnReach(_reaches: boolean): void {
+  return
 }
 
 /** Registers the page-to-shell claim publisher so the native app routes links only to this waiting document. */
@@ -48,40 +46,8 @@ export function publishConnectorReturnWaitStart(notify: (() => void) | null): ()
   }
 }
 
-/** Whether a trip waiting here can receive its link at all; without it, a sign-in can't move here. */
-export const connectorReturnReachesTrip = (): boolean => reachesWaitingTrip
-
 /** Whether any phone-browser trip on this page is waiting for its "Open Orca" return link or redeeming it. */
 export const hasWaitingConnectorReturn = (): boolean => waiting.size > 0 || redeeming > 0
-
-/** Holds swap-safety protection for an in-flight redeem even if the return-link timer expires mid-request. */
-export function beginConnectorReturnRedeem(): () => void {
-  redeeming += 1
-  notifyWaitStart?.()
-  let done = false
-  return () => {
-    if (!done) {
-      done = true
-      redeeming -= 1
-    }
-  }
-}
-
-/** The newest trip per source takes incoming links until its returned stop runs (which leaves a newer one be). */
-export function awaitConnectorReturn(
-  source: ConnectorLinkSource,
-  take: (token: string) => void
-): () => void {
-  waiting.set(source, take)
-  notifyWaitStart?.()
-  notifyClaimChanged()
-  return () => {
-    if (waiting.get(source) === take) {
-      waiting.delete(source)
-      notifyClaimChanged()
-    }
-  }
-}
 
 /** Hands one parsed connector return link to the waiting trip for its source; true if one took it. */
 export function deliverConnectorReturn(link: ConnectorLinkDeepLink): boolean {

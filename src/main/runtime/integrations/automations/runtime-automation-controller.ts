@@ -139,7 +139,7 @@ export class RuntimeAutomationController {
       input,
       pendingOfferBotId
     )
-    const launch = await defaultAutomationLaunchSetup(store, target, input, this.resolvers)
+    const launch = defaultAutomationLaunchSetup(input)
     beforeWrite?.()
     const { on: rules, bot: botTarget } = await botAutomationCreateRules(this, bot, input)
     const chosen = destination ?? input.destination
@@ -151,7 +151,7 @@ export class RuntimeAutomationController {
           name: input.name,
           prompt: input.prompt,
           precheck: input.precheck,
-          agentId: bot ? botAutomationAgent(botTarget, bot) : input.agentId,
+          agentId: bot ? botAutomationAgent(botTarget, bot) : launch.agentId,
           extraAgentArgs: launch.extraAgentArgs,
           launchSetupPatch: launch.launchSetupPatch,
           runContext: input.runContext,

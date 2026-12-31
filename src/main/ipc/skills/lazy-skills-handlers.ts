@@ -15,8 +15,6 @@ const SKILL_CLOUD_IPC_CHANNELS = [
   'skills:releaseShare',
   'skills:resolveShare',
   'skills:installShare',
-  'skills:marketList',
-  'skills:marketInstall',
   'skills:installBundleShare',
   'skills:installPackageVersion',
   'skills:installBundlePackageVersion',

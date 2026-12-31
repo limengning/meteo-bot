@@ -4,7 +4,7 @@ import { dirname, join, win32 } from 'node:path'
 import { isPositiveSafeInteger } from '../../validation/positive-safe-integer'
 
 /** launchd label prefix `orca serve service install` writes; only those supervisors register. */
-export const SERVE_LAUNCHD_LABEL_PREFIX = 'com.stablyai.orca.serve'
+export const SERVE_LAUNCHD_LABEL_PREFIX = 'site.imeteo.desktop.serve'
 export const SERVE_COORDINATION_PROTOCOL = 1
 /** orcad restarts its own browser helper; under the serve prefix so older installers park it too. */
 export const ORCAD_BROWSER_PARK_LABEL = `${SERVE_LAUNCHD_LABEL_PREFIX}.orcad-browser`
@@ -182,7 +182,7 @@ export function formatBundleIdentity(stat: { size: number; mtimeMs: number } | n
   return stat ? `${stat.size}:${Math.trunc(stat.mtimeMs)}` : 'missing'
 }
 
-/** Match NSIS's current-user `$LOCALAPPDATA\Orca\install.lock` (config/nsis/orca-process-check.nsh). */
+/** Match NSIS's current-user `$LOCALAPPDATA\imeteo\install.lock` (config/nsis/orca-process-check.nsh). */
 export function windowsLocalAppDataRoot(
   homeDir: string,
   env: NodeJS.ProcessEnv = process.env
@@ -192,7 +192,7 @@ export function windowsLocalAppDataRoot(
 }
 
 export function windowsInstallLockPath(localAppDataRoot: string): string {
-  return join(localAppDataRoot, 'Orca', 'install.lock')
+  return join(localAppDataRoot, 'imeteo', 'install.lock')
 }
 
 /** Pure ASCII PID written by NSIS; reject empty or malformed contents so stale bytes never hold. */

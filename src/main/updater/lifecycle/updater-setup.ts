@@ -1,5 +1,6 @@
-import { app } from 'electron'
+import { app, shell } from 'electron'
 import type { BrowserWindow } from 'electron'
+import { IMETEO_WEBSITE_ORIGIN } from '../../../shared/network/imeteo-service-origins'
 import type { ReleaseBuild, ReleaseChannel } from '../../../shared/updater/release-channel'
 import { updaterCodedMessage } from '../../../shared/updater/updater-failure-copy'
 import type { ReleaseBuildListOptions } from '../releases/updater-release-build-cache'
@@ -53,6 +54,14 @@ export type UpdaterSetupOptions = UpdateNudgeStore &
     teamRestart?: TeamRestartOptions
   }
 
+function usesWebsiteInstaller(): boolean {
+  return (
+    app.isPackaged &&
+    process.platform === 'win32' &&
+    process.env.ORCA_IMETEO_MANUAL_WINDOWS_UPDATES === '1'
+  )
+}
+
 /** The app updater: connects its parts to the app and electron-updater, and answers the app's calls. */
 export class UpdaterSetup {
   private isInitialized = false
@@ -67,18 +76,31 @@ export class UpdaterSetup {
   })
 
   checkForUpdates(): void {
-    this.updater.checks.checkInBackground()
+    if (!usesWebsiteInstaller()) {
+      this.updater.checks.checkInBackground()
+    }
   }
 
   checkForUpdatesFromMenu(options?: UpdateCheckOptions): void {
+    if (usesWebsiteInstaller()) {
+      if (this.updater.settings.installMode === 'interactive') {
+        void shell.openExternal(`${IMETEO_WEBSITE_ORIGIN}/#download`).catch(console.warn)
+      }
+      return
+    }
     this.updater.checks.checkFromMenu(options)
   }
 
   downloadUpdate(automatic = false): void {
-    this.updater.downloads.download(automatic)
+    if (!usesWebsiteInstaller()) {
+      this.updater.downloads.download(automatic)
+    }
   }
 
   applyAutomaticUpdatesSetting(): void {
+    if (usesWebsiteInstaller()) {
+      return
+    }
     const { settings, status, schedule, results, monitors, downloads } = this.updater
     if (!settings.areBackgroundChecksEnabled()) {
       schedule.clear()
@@ -173,7 +195,7 @@ export class UpdaterSetup {
     channel: ReleaseChannel,
     options?: ReleaseBuildListOptions
   ): Promise<ReleaseBuild[]> {
-    return this.updater.chosenBuilds.list(channel, options)
+    return usesWebsiteInstaller() ? [] : this.updater.chosenBuilds.list(channel, options)
   }
 
   dismissNudge(): void {
@@ -220,7 +242,7 @@ export class UpdaterSetup {
       })
     }
 
-    if (!app.isPackaged) {
+    if (!app.isPackaged || usesWebsiteInstaller()) {
       return
     }
 

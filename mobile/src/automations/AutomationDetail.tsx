@@ -14,7 +14,6 @@ import {
   type AutomationTargets
 } from './automation-target-inventory'
 import { MobileSwitch } from '../components/controls/MobileSwitch'
-import { MobileAgentIcon } from '../components/icons/MobileAgentIcon'
 import { ListRow } from '../components/list/ListGroup'
 import type { AutomationHeaderBar } from './AutomationControls'
 import { automationNextRunShortLabel } from './automation-next-run-label'
@@ -25,7 +24,6 @@ import { ConfirmModal } from '../components/sheets/ConfirmModal'
 import { useMobilePendingControl } from '../components/controls/use-mobile-pending-control'
 import { SettingsNote, SettingsSection } from '../settings/settings-screen-frame'
 import { automationScheduleText } from './automation-schedule-label'
-import { mobileTuiAgentLabel } from '../agents/mobile-tui-agents'
 import type { MobileAutomationRow } from './automation-reply-schema'
 import type { AutomationEditorSection } from './AutomationEditor'
 import { automationStylesSheet } from './automation-styles'
@@ -156,12 +154,6 @@ export function AutomationDetail(props: {
           title={t('automations.mobile.repeats', 'Repeats')}
           value={automationScheduleText(automation, t, intlLocale)}
           {...drill('when')}
-        />
-        <ListRow
-          title={t('automations.mobile.agent', 'Agent')}
-          value={mobileTuiAgentLabel(automation.agentId)}
-          valueIcon={<MobileAgentIcon agentId={automation.agentId} size={13} />}
-          {...drill('where')}
         />
         <ListRow
           title={t('automations.mobile.project', 'Project')}

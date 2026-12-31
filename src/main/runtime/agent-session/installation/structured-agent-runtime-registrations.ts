@@ -174,10 +174,8 @@ function createClaudeAdapter(
       )
     ),
     ...optionalBackgroundCompaction(deps.nativeChatBackgroundCompaction),
-    ...(deps.resolveClaudeCommand ? { resolveClaudeCommand: deps.resolveClaudeCommand } : {}),
     ...(deps.claudeCliFlags ? { claudeCliFlags: deps.claudeCliFlags } : {}),
     ...(overlay ? { resolveClaudeLaunchEnv: overlay } : {}),
-    resolveClaudeInheritedEnv: context.environment.resolveBaseEnvironment,
     atRestCommandProbe: createClaudeCommandCatalogProbe(claudeListingDeps(context)),
     atRestDiscovery: claudeAtRestDiscovery(deps),
     onLifecycleEvent: context.deliverLifecycle,

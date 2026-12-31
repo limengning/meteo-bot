@@ -123,7 +123,7 @@ export function MobileBotFirstScreen({
     return null
   }
   const { botId } = identity
-  const agent = botAgentLabel(bot.agent)
+  const agent = botAgentLabel(bot.agent, t)
   const { start, reply } = botSetupSteps({
     turn: firstScreen.turn,
     ended: failed,

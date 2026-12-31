@@ -84,7 +84,7 @@ async function answer(url: string, init?: RequestInit): Promise<Response> {
   }
   const body = JSON.parse(typeof init?.body === 'string' ? init.body : '{}')
   if (path === 'clients/orca-mobile') {
-    return Response.json({ clientId: 'orca-mobile' })
+    return Response.json({ clientId: 'orca-mobile', methods: ['email', 'google', 'github'] })
   }
   if (path === 'session') {
     const code = service.codes.get(body.code)
@@ -120,14 +120,14 @@ const stateOf = (pageUrl: string) => new URL(pageUrl).searchParams.get('state') 
 function returnFor(pageUrl: string): string {
   const code = `code-${service.codes.size + 1}`
   service.codes.set(code, { state: stateOf(pageUrl) })
-  return `orca://auth?code=${code}&state=${stateOf(pageUrl)}`
+  return `imeteo://auth?code=${code}&state=${stateOf(pageUrl)}`
 }
 
 /** What a start of the app gives: only what is stored survives. */
 async function startApp() {
   vi.resetModules()
-  const { createServicePhoneAccount } = await import('./service-phone-account')
-  const account = createServicePhoneAccount('https://login.example.com')
+  const { createNativePhoneAccount } = await import('./native-phone-account')
+  const account = createNativePhoneAccount('https://login.example.com')
   account.start()
   return account
 }
@@ -146,7 +146,7 @@ const settled = (account: Account) =>
 async function signedInApp(): Promise<Account> {
   const account = await startApp()
   device.sheet = async (pageUrl) => ({ type: 'success', url: returnFor(pageUrl) })
-  expect(await account.signIn({ method: 'google' })).toBe('signed-in')
+  expect(await account.signIn({ method: 'email' })).toBe('signed-in')
   return account
 }
 
@@ -216,8 +216,8 @@ it('takes only the return with the state it made, and takes it once', async () =
 
   // Another app opens our address with a code of its own.
   service.codes.set('theirs', { state: 'theirs' })
-  await account.takeReturn('orca://auth?code=theirs&state=theirs')
-  await account.takeReturn('orca://auth?code=theirs')
+  await account.takeReturn('imeteo://auth?code=theirs&state=theirs')
+  await account.takeReturn('imeteo://auth?code=theirs')
   expect(requests).not.toContain('session')
 
   const url = returnFor(page)

@@ -35,8 +35,7 @@
     "noComputer": {
       "message": "Connectez-vous-y en tant que {{email}} et votre ordinateur apparaîtra ici.",
       "title": "Ouvrez imeteo sur\nvotre ordinateur",
-      "scan": "Scanner plutôt un QR code",
-      "waiting": "En attente de votre ordinateur"
+      "scan": "Scanner plutôt un QR code"
     },
     "signOut": {
       "title": "Se déconnecter d’imeteo ?",
@@ -318,33 +317,6 @@
     "pairing": {
       "connectTimedOut": "Votre ordinateur n’a pas répondu en {{seconds}} secondes.",
       "codeExpired": "Ce code a expiré ou a déjà été utilisé. Affichez-en un nouveau sur votre ordinateur."
-    }
-  },
-  "appMove": {
-    "play": {
-      "title": "imeteo est maintenant sur Google Play",
-      "description": "Cette app fonctionne toujours, mais les mises à jour arrivent désormais par Google Play. Le changement ne prend que quelques minutes.",
-      "installTitle": "Installez imeteo depuis Google Play",
-      "installDescription": "Vous pouvez le faire dès maintenant, où que vous soyez.",
-      "openGooglePlay": "Ouvrir Google Play",
-      "cantUseGooglePlay": "Je ne peux pas utiliser Google Play"
-    },
-    "download": {
-      "title": "Installez la nouvelle app imeteo",
-      "description": "Cette app fonctionne toujours, mais les mises à jour et correctifs de sécurité arrivent désormais par la nouvelle app. Le changement ne prend que quelques minutes.",
-      "installTitle": "Téléchargez la nouvelle app",
-      "installDescription": "Si votre téléphone le demande, autorisez votre navigateur à installer des apps.",
-      "download": "Télécharger",
-      "keepThisVersion": "Garder cette version",
-      "keepThisVersionNote": "Vous ne recevrez plus les correctifs de sécurité. Nous vous le rappellerons dans une semaine."
-    },
-    "pairTitle": "Appairez-la avec votre ordinateur",
-    "pairDescription": "Dans imeteo sur votre ordinateur, allez dans Paramètres → Mobile et scannez le code.",
-    "deleteTitle": "Supprimez cette app",
-    "deleteDescription": "Une fois que la nouvelle app affiche vos agents. D'ici là, continuez d'utiliser celle-ci.",
-    "dataKept": "Vos agents, discussions et espaces de travail sont enregistrés sur votre ordinateur : vous les retrouverez tous dans la nouvelle app.",
-    "banner": {
-      "seeHowToSwitch": "Voir comment changer"
     }
   },
   "browser": {
@@ -1292,7 +1264,6 @@
         "waiting": "En attente de réponse"
       },
       "offer": {
-        "unknownAgent": "{{bot}} utilise un agent que cette app ne connaît pas. Touchez « Modifier » pour en choisir un.",
         "takesOverOne": "Reprend 1 espace de travail",
         "takesOverMany": "Reprend {{count}} espaces de travail",
         "created": "Créé",
@@ -2324,21 +2295,12 @@
     "protocolBlockScreen": {
       "backToHosts": "Retour aux hôtes",
       "getVersion": "Obtenir imeteo {{version}}",
-      "mobileTooOldAppStore": "Cet hôte nécessite une version plus récente d'imeteo Mobile. Mettez imeteo Mobile à jour depuis l'App Store, puis réessayez de vous connecter à cet hôte.",
-      "mobileTooOldGooglePlay": "Cet hôte nécessite une version plus récente d'imeteo Mobile. Mettez imeteo Mobile à jour depuis Google Play, puis réessayez de vous connecter à cet hôte.",
-      "mobileTooOldGitHubReleases": "Cet hôte nécessite une version plus récente d'imeteo Mobile. Mettez imeteo Mobile à jour depuis GitHub Releases, puis réessayez de vous connecter à cet hôte.",
-      "openAppStore": "Ouvrir l'App Store",
-      "openGooglePlay": "Ouvrir Google Play",
-      "openGitHubReleases": "Ouvrir GitHub Releases",
       "refreshRecoveryNote": "Si ce message persiste, supprimez cet hôte et appairez-le à nouveau.",
       "refreshWorkspaceBody": "La version de l'espace de travail en cache pour cet hôte est antérieure à celle attendue par l'hôte. Reconnectez-vous à cet hôte pour télécharger la version actuelle.",
       "desktopUpdateFeature": "Ce téléphone nécessite une version plus récente d’imeteo sur l’ordinateur. Ouvrez-y imeteo et recherchez des mises à jour.",
       "refreshWorkspaceTitle": "Actualiser l'espace de travail mobile",
       "updateMobileTitle": "Mettre à jour imeteo Mobile",
-      "updateRecoveryNote": "Déjà à jour ? Revenez à l'écran Hôtes et actualisez la connexion. Si ce message persiste, supprimez cet hôte et appairez-le à nouveau.",
-      "workspaceNeedsUpdateAppStore": "L'espace de travail mobile de cet hôte nécessite une version plus récente d'imeteo Mobile. Mettez imeteo Mobile à jour depuis l'App Store, puis réessayez de vous connecter à cet hôte.",
-      "workspaceNeedsUpdateGooglePlay": "L'espace de travail mobile de cet hôte nécessite une version plus récente d'imeteo Mobile. Mettez imeteo Mobile à jour depuis Google Play, puis réessayez de vous connecter à cet hôte.",
-      "workspaceNeedsUpdateGitHubReleases": "L'espace de travail mobile de cet hôte nécessite une version plus récente d'imeteo Mobile. Mettez imeteo Mobile à jour depuis GitHub Releases, puis réessayez de vous connecter à cet hôte."
+      "updateRecoveryNote": "Déjà à jour ? Revenez à l'écran Hôtes et actualisez la connexion. Si ce message persiste, supprimez cet hôte et appairez-le à nouveau."
     },
     "richMarkdownEditor": {
       "imageUrl": "URL de l'image",
@@ -4672,7 +4634,6 @@
       "showFullOutput": "Afficher la sortie complète"
     },
     "nativeChatRenderData": {
-      "defaultAgentLabel": "l'agent",
       "emptyTitle": "Démarrez un chat avec {{agent}}",
       "errorTitle": "Impossible de charger la conversation",
       "errorMessage": "La conversation n’a pas pu être lue. La vue terminal fonctionne toujours.",
@@ -4794,9 +4755,7 @@
     "sheets": {
       "browser": "Navigateur",
       "chat": "Chat",
-      "cli": "CLI",
       "cliOnly": "CLI uniquement",
-      "chatOnly": "Chat uniquement",
       "saveChangesTo": "Enregistrer les modifications de {{name}} ?",
       "saveChangesToNotes": "Enregistrer les modifications de {{count}} notes ?",
       "editsOnPhone": "Vos modifications ne sont que sur ce téléphone.",
@@ -4967,7 +4926,6 @@
       "checkHostHint": "Vérifiez la connexion à l'hôte",
       "copyNotesHint": "Copiez plutôt les notes",
       "detectingAgents": "Détection des agents",
-      "newSessionHint": "Nouvelle session d'agent",
       "noEnabledAgents": "Aucun agent activé",
       "otherServerAgents": "Agents sur un autre serveur",
       "pairServerHint": "Appairez directement ce serveur",
@@ -5340,7 +5298,6 @@
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "Impossible d'ouvrir le lien. Réessayez.",
-      "socialProfile": "imeteo sur X",
       "sourceCode": "Code source d'imeteo",
       "tagline": "IDE open source avec agents pour les développeurs 100x",
       "title": "À propos",
@@ -5422,7 +5379,6 @@
       "tuiDescription": "Pilotez l’agent dans le terminal."
     },
     "menuScreen": {
-      "privacyPolicy": "Politique de confidentialité",
       "support": "Assistance"
     },
     "nativeChatText": {
@@ -7121,7 +7077,6 @@
       "reuseAgentSession": "Réutiliser la session de l’agent",
       "runOnSchedule": "Exécuter {{name}} selon le calendrier",
       "noNextScheduledRun": "Aucune prochaine exécution planifiée",
-      "agent": "Agent",
       "instructions": "Instructions",
       "runNow": "Exécuter maintenant",
       "chooseAProjectSetUpOnThisHost": "Choisissez un projet configuré sur cet hôte.",
@@ -7129,7 +7084,6 @@
       "savedTarget": "Cible enregistrée",
       "savedWorkspace": "Espace de travail enregistré",
       "loadMoreWorkspaces": "Charger plus d’espaces de travail",
-      "installAndEnableAnAgentOnThisHostThenRetry": "Installez et activez un agent sur cet hôte, puis réessayez.",
       "loadingAutomations": "Chargement des automatisations…",
       "recentRuns": "Exécutions récentes",
       "outcome": "Résultat",
@@ -7235,7 +7189,6 @@
       "done": "Terminé",
       "noMatchingRuns": "Aucune exécution correspondante",
       "needsNewerOrca": "Nécessaire pour exécuter des automatisations ici",
-      "agentVerificationNeedsNewerOrca": "La vérification des agents de ce projet nécessite une version plus récente.",
       "once": "Une fois"
     },
     "orphanIssues": {
@@ -7804,9 +7757,6 @@
       "staleNever": "Jamais",
       "staleDays": "{{days}} jours",
       "paused": "En pause",
-      "agent": "Agent",
-      "agentAndModel": "Agent et modèle",
-      "chatDefault": "votre réglage par défaut du chat",
       "computer": "Ordinateur",
       "schedule": "Planification",
       "items": "Éléments",
@@ -7850,7 +7800,6 @@
       "computerDetail": "Exécute les chats, outils et automatisations de ce bot",
       "copyFailed": "Impossible de copier",
       "deleteDetailNoPath": "Son dossier reste sur {{host}}, avec son âme et sa mémoire.",
-      "backToAgent": "Retour à « Agent et modèle »",
       "useChatDefaults": "Utiliser les réglages par défaut du chat",
       "requests_many": "{{count}} demandes",
       "tidyEveryDayLine": "Tous les jours après {{time}}",
@@ -7864,8 +7813,6 @@
       "description": "{{name}} garde son âme et sa mémoire, mais pas cette conversation.",
       "sheetLabel": "Chat principal"
     },
-    "sideChatsWith": "Chats annexes avec {{name}}",
-    "newAgentChat": "Nouveau chat {{agent}}",
     "upNext": {
       "title": "Suggestions",
       "looked": "Dernier tour : {{time}}",
@@ -8744,17 +8691,6 @@
       "slackToo": "Modifie aussi l’image de votre bot dans Slack.",
       "profile": "Profil du bot"
     },
-    "agentSwitch": {
-      "title": "Passer {{name}} à {{agent}} ?",
-      "action": "Passer à {{agent}}",
-      "changesHeading": "Changements",
-      "homeChatContinuesOn": "Le chat principal continue sur {{agent}}",
-      "newChatsUse": "Les nouveaux chats et automatisations utilisent {{agent}}",
-      "groupsSwitchToo": "Les groupes changent aussi",
-      "staysSameHeading": "Inchangé",
-      "keptItems": "Historique du chat principal, mémoire, compétences et outils",
-      "otherChatsKeep": "Les autres chats conservent leur agent"
-    },
     "tools": {
       "add": "Ajouter un outil",
       "addButton": "Ajouter",
@@ -9477,18 +9413,13 @@
       "runsOn": "S’exécute sur",
       "cantReach": "Impossible de joindre {{host}}. Choisissez un autre ordinateur.",
       "otherAccount": "{{host}} utilise son propre compte imeteo ({{email}}). Ses bots publient et se connectent avec ce compte.",
-      "agent": "Agent",
       "computer": "Ordinateur",
       "computerMessage": "Où le bot s’exécute.",
-      "agentOn": "Sur {{host}}.",
-      "noAgent": "Aucun",
       "noChatAgents": "Aucun agent de chat disponible sur {{host}}.",
       "botsOffOn": "Les bots sont désactivés sur {{host}}",
       "updateDesktopFirst": "Mettre d’abord à jour imeteo sur {{host}}",
       "checking": "Vérification…",
       "longerPurposeNeedsNewerOrca": "Son rôle dépasse 200 caractères. Raccourcissez-le, ou mettez à jour pour des textes plus longs.",
-      "agentAsked": "{{bot}} a demandé {{agent}}.",
-      "agentAskedUnavailableOn": "{{bot}} a demandé {{agent}}, que {{computer}} ne peut pas exécuter.",
       "unreachable": "Impossible de joindre {{host}}.",
       "template": "Modèle",
       "removeTemplate": "Retirer le modèle",
@@ -9513,8 +9444,7 @@
       "errors": {
         "signedOut": "Connectez {{host}} à imeteo pour connecter {{service}}.",
         "accountChanged": "La connexion imeteo de {{host}} a changé. Recommencez.",
-        "notRouted": "La page de {{service}} doit s’ouvrir dans le navigateur d’imeteo pour {{host}}. Reconnectez {{host}}, puis recommencez.",
-        "updateMobile": "Mettez imeteo Mobile à jour pour connecter {{service}} depuis ce téléphone."
+        "notRouted": "La page de {{service}} doit s’ouvrir dans le navigateur d’imeteo pour {{host}}. Reconnectez {{host}}, puis recommencez."
       }
     },
     "slack": {
@@ -9639,8 +9569,6 @@
       "addAnotherWorkspace": "Ajouter un autre espace de travail",
       "backShort": "Retour",
       "addGitHubAccess": "Ajouter des dépôts ou des organisations",
-      "addBack": "Rajouter",
-      "addBackNamed": "Rajouter {{name}}",
       "manageOn": "Gérer sur {{host}}"
     },
     "connector": {
@@ -9788,7 +9716,6 @@
         "signIn": "Se connecter à Linear",
         "pickSubtitle": "Choisissez l’espace de travail dans lequel {{name}} travaille"
       },
-      "address": "linear.app/{{urlKey}}",
       "account": {
         "unlink": "Dissocier le compte Linear",
         "reconnect": "Reconnecter"
@@ -9850,7 +9777,6 @@
         "pickSubtitle": "Choisissez les dépôts dans lesquels il peut travailler",
         "ipAllowList": "La liste d’adresses IP autorisées de votre organisation bloque imeteo. Dans les paramètres de votre organisation GitHub, sous IP allow list, activez « Enable IP allow list configuration for installed GitHub Apps »."
       },
-      "allRepositoriesShort": "tous les dépôts",
       "ghSignedOut": {
         "line": "gh est déconnecté sur {{host}}. Exécutez-y gh auth login.",
         "copy": "Copier {{text}}"
@@ -10016,7 +9942,6 @@
       "backLabel": "Bots",
       "reconnecting": "Reconnexion à l’ordinateur de {{owner}}…"
     },
-    "newAgentChatUnavailable": "Indisponible",
     "sharedAgents": {
       "ownerOffline": "L'ordinateur de {{ownerName}} est hors ligne",
       "unshared": "Cet agent n'est plus partagé.",

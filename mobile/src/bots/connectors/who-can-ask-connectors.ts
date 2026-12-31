@@ -11,7 +11,6 @@ import {
   slackMembersOf,
   type BotMember
 } from '../../../../src/shared/bot-types'
-import { BOT_CONNECTOR_NAMES } from '../../../../src/shared/bots/create/bot-templates'
 import type { BotPeopleFound } from '../../../../src/shared/bots/access/bot-people-found'
 import { chatAppConnectors, searchError, type ChatAppReads } from './who-can-ask-chat-apps'
 import type { BotAccessConnector } from '../../../../src/shared/bots/access/bot-access-reach'
@@ -82,6 +81,7 @@ export function whoCanAskConnectors({
   bot,
   hostName,
   t,
+  legacy = false,
   slack,
   linear: linearRead,
   github: githubRead,
@@ -91,13 +91,14 @@ export function whoCanAskConnectors({
   bot: PhoneBot
   hostName: string
   t: Translate
+  legacy?: boolean
   slack: { view: PhoneSlackView }
   linear: LinkRead<ConnectorLinearState>
   github: LinkRead<ConnectorGitHubState>
   chatApps: ChatAppReads
 }): WhoCanAskConnector[] {
-  const slackApps = botSlackApps(bot)
-  const linearLinks = botLinearWorkspaces(bot)
+  const slackApps = legacy ? botSlackApps(bot) : []
+  const linearLinks = legacy ? botLinearWorkspaces(bot) : []
   const linear = linearRead.value
   const github = githubRead.value
   const separator = t('bots.connector.titleSeparator', ' · ')
@@ -131,11 +132,11 @@ export function whoCanAskConnectors({
     const team = slack.view.status === 'ready' ? slackTeamState(slack.view.slack, app.teamId) : null
     const installed = team?.state === 'installed' ? team : null
     const workspace = installed ? (installed.teamName ?? installed.teamId) : null
-    const place = workspace ?? BOT_CONNECTOR_NAMES.slack
+    const place = workspace ?? CONNECTOR_SOURCE_NAMES.slack
     lists.slack.push({
       key: `slack:${app.teamId}`,
       kind: 'slack',
-      title: titled(BOT_CONNECTOR_NAMES.slack, workspace),
+      title: titled(CONNECTOR_SOURCE_NAMES.slack, workspace),
       workspace,
       listed: slackMembersOf(bot, app.teamId),
       stamp: { source: 'slack', workspaceId: app.teamId },
@@ -170,8 +171,8 @@ export function whoCanAskConnectors({
   }
   // People added in Slack stay listed after its app is removed, so they can be removed too.
   const slackLeft = botMembersFrom(bot.members, 'slack')
-  if (slackApps.length === 0 && slackLeft.length > 0) {
-    lists.slack.push(unreachable('slack', BOT_CONNECTOR_NAMES.slack, slackLeft, slackNotYet))
+  if (legacy && slackApps.length === 0 && slackLeft.length > 0) {
+    lists.slack.push(unreachable('slack', CONNECTOR_SOURCE_NAMES.slack, slackLeft, slackNotYet))
   }
 
   for (const link of linearLinks) {
@@ -184,7 +185,7 @@ export function whoCanAskConnectors({
     lists.linear.push({
       key: `linear:${workspaceId}`,
       kind: 'linear',
-      title: titled(BOT_CONNECTOR_NAMES.linear, link.workspaceName || null),
+      title: titled(CONNECTOR_SOURCE_NAMES.linear, link.workspaceName || null),
       workspace,
       listed: linearMembersOf(bot.members, workspaceId),
       stamp: { source: 'linear', workspaceId },
@@ -203,7 +204,7 @@ export function whoCanAskConnectors({
         'Finish setup to link your Linear account in {{workspace}}, then pick people here.',
         { workspace }
       ),
-      errorMessage: (code) => searchError(code, BOT_CONNECTOR_NAMES.linear, hostName, t),
+      errorMessage: (code) => searchError(code, CONNECTOR_SOURCE_NAMES.linear, hostName, t),
       ...inWorkspace(place),
       noMatch: (query) => ({
         title: noOneNamed(query, place),
@@ -217,7 +218,7 @@ export function whoCanAskConnectors({
     })
   }
 
-  if (bot.github) {
+  if (legacy && bot.github) {
     const removed = bot.github.removedInstallationIds ?? []
     const orgs =
       github?.account && github.installations.length > 0
@@ -236,7 +237,7 @@ export function whoCanAskConnectors({
       lists.github.push({
         key: `github:${org.installationId}`,
         kind: 'github',
-        title: titled(BOT_CONNECTOR_NAMES.github, org.accountLogin),
+        title: titled(CONNECTOR_SOURCE_NAMES.github, org.accountLogin),
         workspace: null,
         listed: gitHubMembersOf(bot.members, org.installationId),
         stamp: { source: 'github', workspaceId: org.installationId },
@@ -250,7 +251,7 @@ export function whoCanAskConnectors({
           : null,
         checking: false,
         notYet,
-        errorMessage: (code) => searchError(code, BOT_CONNECTOR_NAMES.github, hostName, t),
+        errorMessage: (code) => searchError(code, CONNECTOR_SOURCE_NAMES.github, hostName, t),
         searchPlaceholder: t('bots.github.whoCanAsk.search', 'Search by GitHub username'),
         peopleHeading: t('bots.github.whoCanAsk.found', 'People on GitHub'),
         noMatch: (query) => ({
@@ -267,7 +268,7 @@ export function whoCanAskConnectors({
     const people = botMembersFrom(bot.members, 'github')
     if (orgs.length === 0) {
       lists.github.push({
-        ...unreachable('github', BOT_CONNECTOR_NAMES.github, people, notYet),
+        ...unreachable('github', CONNECTOR_SOURCE_NAMES.github, people, notYet),
         checking: githubRead.checking
       })
     }

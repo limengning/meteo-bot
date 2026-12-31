@@ -45,7 +45,6 @@
       "tagline": "Open-source agent IDE for 100x builders",
       "website": "imeteo website",
       "sourceCode": "imeteo source code",
-      "socialProfile": "imeteo on X",
       "openLinkFailed": "Could not open the link. Try again."
     },
     "appUpdateSettingsRows": {
@@ -164,7 +163,6 @@
       "retryCleanup": "Retry clearing pairing credentials"
     },
     "menuScreen": {
-      "privacyPolicy": "Privacy policy",
       "support": "Support"
     },
     "uiLanguageSettingsSection": {
@@ -508,33 +506,6 @@
     "pairing": {
       "connectTimedOut": "Your computer didn’t answer in {{seconds}} seconds.",
       "codeExpired": "This code expired or was already used. Show a new one on your computer."
-    }
-  },
-  "appMove": {
-    "play": {
-      "title": "imeteo is now on Google Play",
-      "description": "This app still works, but updates now come from Google Play. Switching takes a few minutes.",
-      "installTitle": "Install imeteo from Google Play",
-      "installDescription": "You can do this now, wherever you are.",
-      "openGooglePlay": "Open Google Play",
-      "cantUseGooglePlay": "I can't use Google Play"
-    },
-    "download": {
-      "title": "Get the new imeteo app",
-      "description": "This app still works, but updates and security fixes now come through the new app. Switching takes a few minutes.",
-      "installTitle": "Download the new app",
-      "installDescription": "If your phone asks, allow your browser to install apps.",
-      "download": "Download",
-      "keepThisVersion": "Keep this version",
-      "keepThisVersionNote": "You'll miss security fixes. We'll remind you in a week."
-    },
-    "pairTitle": "Pair it with your computer",
-    "pairDescription": "In imeteo on your computer, go to Settings → Mobile and scan the code.",
-    "deleteTitle": "Delete this app",
-    "deleteDescription": "Once the new app shows your agents. Until then, keep using this one.",
-    "dataKept": "Your agents, chats and workspaces are saved on your computer, so you'll see them all in the new app.",
-    "banner": {
-      "seeHowToSwitch": "See how to switch"
     }
   },
   "accounts": {
@@ -1824,19 +1795,12 @@
       "refreshWorkspaceTitle": "Refresh the mobile workspace",
       "refreshWorkspaceBody": "The workspace cached for this host is older than the host expects. Reconnect to this host to download the current one.",
       "desktopUpdateFeature": "This phone needs a newer imeteo there. On the computer, open imeteo and check for updates.",
-      "mobileTooOldAppStore": "This host needs a newer imeteo Mobile app. Update imeteo Mobile from the App Store, then try this host again.",
-      "mobileTooOldGooglePlay": "This host needs a newer imeteo Mobile app. Update imeteo Mobile from Google Play, then try this host again.",
-      "mobileTooOldGitHubReleases": "This host needs a newer imeteo Mobile app. Update imeteo Mobile from GitHub Releases, then try this host again.",
-      "workspaceNeedsUpdateAppStore": "This host's mobile workspace needs a newer imeteo Mobile app. Update imeteo Mobile from the App Store, then try this host again.",
-      "workspaceNeedsUpdateGooglePlay": "This host's mobile workspace needs a newer imeteo Mobile app. Update imeteo Mobile from Google Play, then try this host again.",
-      "workspaceNeedsUpdateGitHubReleases": "This host's mobile workspace needs a newer imeteo Mobile app. Update imeteo Mobile from GitHub Releases, then try this host again.",
-      "openAppStore": "Open App Store",
-      "openGooglePlay": "Open Google Play",
-      "openGitHubReleases": "Open GitHub Releases",
       "getVersion": "Get imeteo {{version}}",
       "refreshRecoveryNote": "If this message stays, remove this host and pair it again.",
       "updateRecoveryNote": "Already updated? Go back to Hosts and refresh the connection. If this message stays, remove this host and pair it again.",
-      "backToHosts": "Back to hosts"
+      "backToHosts": "Back to hosts",
+      "openDownloads": "Get imeteo Mobile",
+      "mobileNeedsUpdate": "This host needs a newer imeteo Mobile app. Update it from the imeteo website and try again."
     },
     "setupHookTrustDrawer": {
       "scriptChangedTitle": "{{repoName}}'s setup script changed",
@@ -2685,6 +2649,15 @@
       "linkButton": "Link merge request"
     }
   },
+  "workbench": {
+    "chatAssistant": "Assistant",
+    "chatDefaults": "Chat defaults",
+    "chatOnly": "Chat only",
+    "chatOnlyDescription": "Replies without running commands or using connectors and tools.",
+    "historyReadOnly": "This chat is read-only. Start a new chat to continue.",
+    "automationHostUpdate": "Scheduled chats need a newer version of imeteo.",
+    "automationChatUnavailable": "Built-in chat is unavailable. Update or reinstall imeteo on this host."
+  },
   "workspace": {
     "branchChoice": {
       "title": "Branch for this worktree",
@@ -3166,15 +3139,14 @@
       "browser": "Browser",
       "markdownNote": "Markdown note",
       "sendReviewNotes": "Send review notes",
-      "notesHint": "Choose an agent session for the current notes.",
+      "notesHint": "Start a new chat with these notes, or copy them.",
+      "newChat": "New chat",
       "copyNotes": "Copy notes",
       "notesCopied": "Notes copied",
       "copyNotesFailed": "Couldn't copy notes",
       "copyPath": "Copy path",
       "chat": "Chat",
-      "cli": "CLI",
       "cliOnly": "CLI only",
-      "chatOnly": "Chat only",
       "saveChangesTo": "Save changes to {{name}}?",
       "saveChangesToNotes": "Save changes to {{count}} notes?",
       "editsOnPhone": "Your edits are only on this phone.",
@@ -3367,8 +3339,7 @@
       "notFoundMessage": "Send a message to start one.",
       "emptyTitle": "Start a chat with {{agent}}",
       "errorTitle": "Could not load conversation",
-      "errorMessage": "The conversation couldn’t be read. The terminal view still works.",
-      "defaultAgentLabel": "the agent"
+      "errorMessage": "The conversation couldn’t be read. The terminal view still works."
     },
     "nativeChatToggleAction": {
       "switchToTerminalView": "Switch to terminal",
@@ -3554,7 +3525,6 @@
       "noEnabledAgents": "No Enabled Agents",
       "presetsUnavailable": "Agent Presets Unavailable",
       "checkHostHint": "Check the host connection",
-      "newSessionHint": "New agent session",
       "copyNotesHint": "Copy notes instead"
     },
     "useStartup": {
@@ -3783,6 +3753,7 @@
       "reattachFile": "Remove it and attach it again.",
       "reattachFiles": "Remove them and attach them again.",
       "conversationCleared": "This conversation has been cleared.",
+      "chatReadOnly": "This chat is read-only.",
       "openCurrentConversation": "Open the current conversation to continue.",
       "clearUnfinished": "The last /clear didn't finish.",
       "commandRunning": "A /compact or /clear is still running.",
@@ -4913,7 +4884,6 @@
         "waiting": "Waiting for an answer"
       },
       "offer": {
-        "unknownAgent": "{{bot}} runs an agent this app doesn’t know. Edit to pick one.",
         "takesOverOne": "Takes over 1 workspace",
         "takesOverMany": "Takes over {{count}} workspaces",
         "created": "Created",
@@ -6639,7 +6609,8 @@
       "topLevelComment": "Top-level comment"
     },
     "listState": {
-      "loading": "Loading tasks…"
+      "loading": "Loading tasks…",
+      "unavailable": "Tasks unavailable"
     },
     "connectionPresentation": {
       "connectToHost": "Connect to a host to load tasks",
@@ -6858,6 +6829,7 @@
     }
   },
   "bots": {
+    "newSideChat": "New side chat",
     "sharedAgents": {
       "ownerOffline": "{{ownerName}}’s computer is offline",
       "unshared": "This agent is no longer shared.",
@@ -6940,9 +6912,6 @@
       "staleDays": "{{days}} days",
       "paused": "Paused",
       "editIdentity": "Edit {{name}}’s name and picture",
-      "agent": "Agent",
-      "agentAndModel": "Agent and model",
-      "chatDefault": "your chat default",
       "computer": "Computer",
       "schedule": "Schedule",
       "items": "Items",
@@ -6964,7 +6933,7 @@
       "deleteDetailNoPath": "Its folder stays on {{host}}, with its soul and memory.",
       "model": "Model",
       "effort": "Effort",
-      "backToAgent": "Back to Agent and model",
+      "backToModel": "Back to Model",
       "useChatDefaults": "Use chat defaults",
       "modelDefault": "Default",
       "signInChanged": "imeteo sign-in changed",
@@ -7034,8 +7003,6 @@
       "title": "Start a new Home Chat?",
       "description": "{{name}} keeps its soul and memory, but not this conversation."
     },
-    "sideChatsWith": "Side chats with {{name}}",
-    "newAgentChat": "New {{agent}} Chat",
     "upNext": {
       "title": "Suggestions",
       "looked": "Looked {{time}}",
@@ -7084,18 +7051,13 @@
       "runsOn": "Runs on",
       "cantReach": "Can’t reach {{host}}. Pick another computer.",
       "otherAccount": "{{host}} uses its own imeteo account ({{email}}). Its bots post and connect as that account.",
-      "agent": "Agent",
       "computer": "Computer",
       "computerMessage": "Where the bot runs.",
-      "agentOn": "On {{host}}.",
-      "noAgent": "None",
       "noChatAgents": "No chat agents available on {{host}}.",
       "botsOffOn": "Bots are off on {{host}}",
       "updateDesktopFirst": "Update imeteo on {{host}} first",
       "checking": "Checking…",
       "longerPurposeNeedsNewerOrca": "What it’s for is over 200 characters. Shorten it, or update for longer ones.",
-      "agentAsked": "{{bot}} asked for {{agent}}.",
-      "agentAskedUnavailableOn": "{{bot}} asked for {{agent}}, which {{computer}} can’t run.",
       "unreachable": "Can’t reach {{host}}.",
       "template": "Template",
       "removeTemplate": "Remove template",
@@ -8260,17 +8222,6 @@
       "color": "Color",
       "profile": "Bot profile"
     },
-    "agentSwitch": {
-      "title": "Switch {{name}} to {{agent}}?",
-      "action": "Switch to {{agent}}",
-      "changesHeading": "Changes",
-      "homeChatContinuesOn": "Home Chat continues on {{agent}}",
-      "newChatsUse": "New chats and automations use {{agent}}",
-      "groupsSwitchToo": "Groups switch too",
-      "staysSameHeading": "Stays the same",
-      "keptItems": "Home Chat history, memory, skills and tools",
-      "otherChatsKeep": "Other chats keep their agent"
-    },
     "tools": {
       "add": "Add a tool",
       "addButton": "Add",
@@ -8448,8 +8399,7 @@
       "errors": {
         "signedOut": "Sign {{host}} in to imeteo to connect {{service}}.",
         "accountChanged": "{{host}}’s imeteo sign-in changed. Start again.",
-        "notRouted": "{{service}}’s page has to open in imeteo’s browser for {{host}}. Reconnect {{host}}, then start again.",
-        "updateMobile": "Update imeteo Mobile to connect {{service}} from this phone."
+        "notRouted": "{{service}}’s page has to open in imeteo’s browser for {{host}}. Reconnect {{host}}, then start again."
       }
     },
     "slack": {
@@ -8591,7 +8541,9 @@
         "todoist": "Add, sort and complete tasks",
         "zapier": "Run actions in the apps you set up in Zapier",
         "granola": "Search meeting notes and transcripts",
-        "intercom": "Search conversations, contacts and articles"
+        "intercom": "Search conversations, contacts and articles",
+        "wecom": "MCP actions in WeCom",
+        "dingtalk": "MCP actions in DingTalk"
       },
       "webhooks": {
         "line": "Events from any tool or script"
@@ -8660,8 +8612,6 @@
       "addAnotherWorkspace": "Add another workspace",
       "backShort": "Back",
       "addGitHubAccess": "Add repositories or organizations",
-      "addBack": "Add back",
-      "addBackNamed": "Add {{name}} back",
       "manageOn": "Manage on {{host}}"
     },
     "connector": {
@@ -9006,7 +8956,6 @@
         "signIn": "Sign in to Linear",
         "pickSubtitle": "Pick the workspace {{name}} works in"
       },
-      "address": "linear.app/{{urlKey}}",
       "account": {
         "unlink": "Unlink Linear account",
         "reconnect": "Reconnect"
@@ -9068,7 +9017,6 @@
         "pickSubtitle": "Choose the repositories it can work in",
         "ipAllowList": "Your organization's IP allow list blocks imeteo. In your GitHub organization settings, under IP allow list, turn on \"Enable IP allow list configuration for installed GitHub Apps\"."
       },
-      "allRepositoriesShort": "All repositories",
       "ghSignedOut": {
         "line": "gh is signed out on {{host}}. Run gh auth login there.",
         "copy": "Copy {{text}}"
@@ -9303,7 +9251,6 @@
     "memoryHistory": {
       "tidyUp": "Tidy-up"
     },
-    "newAgentChatUnavailable": "Unavailable",
     "discord": {
       "whoCanAsk": {
         "emptyHint": "Ask them to mention @Orca in {{server}} first.",
@@ -9356,7 +9303,6 @@
       "runOnSchedule": "Run {{name}} on schedule",
       "schedule": "Schedule",
       "noNextScheduledRun": "No next scheduled run",
-      "agent": "Agent",
       "project": "Project",
       "unavailable": "Unavailable",
       "workspace": "Workspace",
@@ -9372,7 +9318,6 @@
       "savedTarget": "Saved target",
       "savedWorkspace": "Saved workspace",
       "loadMoreWorkspaces": "Load more workspaces",
-      "installAndEnableAnAgentOnThisHostThenRetry": "Install and enable an agent on this host, then retry.",
       "back": "Back",
       "loadingAutomations": "Loading automations…",
       "automations": "Automations",
@@ -9499,8 +9444,7 @@
       "reset": "Reset",
       "done": "Done",
       "noMatchingRuns": "No matching runs",
-      "needsNewerOrca": "Needed to run automations here",
-      "agentVerificationNeedsNewerOrca": "Checking this project’s agents needs a newer version."
+      "needsNewerOrca": "Needed to run automations here"
     },
     "orphanIssues": {
       "hostReselection": "Edit this automation and reselect its host before running it.",
@@ -10397,6 +10341,12 @@
   },
   "account": {
     "title": "Account",
+    "computers": {
+      "title": "My devices",
+      "retry": "Could not load devices. Retry",
+      "openFailed": "Could not connect. Check that your computer is online and try again.",
+      "offline": "Offline"
+    },
     "signIn": {
       "title": "Sign in to imeteo",
       "apple": "Continue with Apple",
@@ -10431,8 +10381,7 @@
     "noComputer": {
       "message": "Sign in there as {{email}} and it shows up here.",
       "title": "Open imeteo on\nyour computer",
-      "scan": "Scan QR code instead",
-      "waiting": "Waiting for your computer"
+      "scan": "Scan QR code instead"
     },
     "signOut": {
       "title": "Sign out of imeteo?",
@@ -10444,7 +10393,7 @@
       "scan": "Scan QR code",
       "or": "or",
       "title": "Your agents,\non your phone",
-      "message": "Scan the code in imeteo on your computer, or sign in."
+      "message": "Sign in to find computers on your account, or scan a pairing code."
     },
     "workEmail": {
       "placeholder": "Email",

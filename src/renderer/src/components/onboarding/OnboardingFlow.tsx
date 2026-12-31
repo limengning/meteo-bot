@@ -55,7 +55,7 @@ export default function OnboardingFlow({
   const shouldShowFooterBusy = Boolean(busyLabel)
   const footerPrimaryLabel =
     busyLabel ??
-    (currentStep.id === 'notifications' && !flow.hasSelectedWorkspace
+    (currentStep.id === 'notifications' && flow.developerToolsShown && !flow.hasSelectedWorkspace
       ? t('components.onboarding.flow.actions.addFirstProject', 'Add your first project')
       : t('components.onboarding.flow.actions.continue', 'Continue'))
   const languageOffer = useOnboardingLanguageOffer(onboarding.lastCompletedStep)
@@ -187,7 +187,7 @@ export default function OnboardingFlow({
             </div>
 
             <div className="mt-8 shrink-0 [@media(max-height:620px)]:mt-3">
-              {stepIndex === 0 && (
+              {flow.progressStepIndex === 0 && (
                 <div className="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
                   {t('auto.components.onboarding.OnboardingFlow.1b5e182e9f', 'Welcome to imeteo')}
                 </div>
@@ -259,7 +259,7 @@ export default function OnboardingFlow({
               shouldShowSetUpLater={shouldShowSetUpLater}
               busyLabel={busyLabel}
               onSetUpLater={() => void flow.setUpLater()}
-              stepIndex={stepIndex}
+              stepIndex={flow.progressStepIndex}
               onBack={flow.back}
               showPrimary
               primaryBusy={shouldShowFooterBusy}

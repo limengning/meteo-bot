@@ -5,7 +5,7 @@ import { Loader2, RefreshCw } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useConfirmationDialog } from '@/lib/confirmation/confirmation-dialog-context'
-import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
+import { useTranslate } from '@/i18n/use-translate'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { botToolErrorMessage } from '@/components/bots/tools/bot-tools-client'
 import type { BotToolInput } from '../../../../../shared/bot-tools'
@@ -28,7 +28,6 @@ import { useMcpServerAgents } from './mcp-server-agents'
 import { useMcpHostWorkspaces } from './use-mcp-host-workspaces'
 import { summarizeMcpWorkspaces } from './mcp-server-workspace-choice'
 import {
-  mcpAgentNames,
   mcpAgentsSummary,
   mcpServerKeyMissing,
   mcpServerLine,
@@ -45,6 +44,7 @@ import { showMcpServerChangeToast } from './mcp-server-change-toast'
 import { useMountedRef } from '@/hooks/useMountedRef'
 
 const LOCAL: RuntimeClientTarget = { kind: 'local' }
+const SHOW_IMPORTED_CONNECTORS = false
 
 /** The server as another host adds it: the same address or command, without its saved values. */
 function withoutSecrets({ server }: McpServerDetails): BotToolInput {
@@ -66,7 +66,6 @@ export function McpServersPane({
   onOpenServer: (id: string, title: string, intent?: { enterKey: true }) => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const locale = useIntlLocale()
   const confirm = useConfirmationDialog()
   const target = useStableMcpTarget(given)
   const mountedRef = useMountedRef()
@@ -229,10 +228,6 @@ export function McpServersPane({
   }
   const move = async (servers: readonly DiscoveredMcpServer[]): Promise<void> => {
     const one = servers.length === 1 ? servers[0] : undefined
-    const agentNames = mcpAgentNames(
-      [...new Set(servers.flatMap((server) => mcpMoveRemovesFrom(server)))],
-      locale
-    )
     const ok = await confirm({
       title: one
         ? t('settings.mcpServers.move.title', 'Move {{name}} to imeteo?', {
@@ -245,13 +240,11 @@ export function McpServersPane({
       description: one
         ? t(
             'settings.mcpServers.move.line',
-            'Add or reuse this host’s server entry. imeteo tries to remove eligible copies from the settings for {{agents}}. It backs up each file before editing it.',
-            { agents: agentNames }
+            'Add or reuse this host’s server entry. imeteo will back up each file before editing it.'
           )
         : t(
             'settings.mcpServers.move.allLine',
-            'Move one server at a time, stopping on failure. imeteo adds or reuses each host entry and tries to remove eligible copies from the settings for {{agents}}. It backs up each file before editing it.',
-            { agents: agentNames }
+            'Move one server at a time, stopping on failure. imeteo adds or reuses each host entry and backs up each file before editing it.'
           ),
       confirmLabel: t('settings.mcpServers.move.confirm', 'Move')
     })
@@ -263,10 +256,6 @@ export function McpServersPane({
   const movable = discovered.filter(
     (server) => server.movable && mcpMoveRemovesFrom(server).length > 0
   )
-  const foundAgents = mcpAgentNames(
-    [...new Set(discovered.flatMap((server) => server.agents))],
-    locale
-  )
   const canOpenLocalFile = target.kind === 'local' && !isPairedWebClientWindow()
   const firstRun = own.length === 0 && discovered.length > 0
   const isBusyRefreshing = refreshing || checkingProblems
@@ -276,17 +265,16 @@ export function McpServersPane({
       {t('settings.mcpServers.refresh', 'Refresh')}
     </Button>
   )
-  const foundTitle = t('settings.mcpServers.found.title', 'In your agents')
+  const foundTitle = t('settings.mcpServers.found.title', 'Detected connectors')
   const foundGroup =
-    discovered.length > 0 ? (
+    SHOW_IMPORTED_CONNECTORS && discovered.length > 0 ? (
       <SettingsGroup
         title={foundTitle}
         description={
           firstRun
-            ? t('settings.mcpServers.found.summary', 'Found {{count}} servers in {{agents}}', {
+            ? t('settings.mcpServers.found.summary', 'Found {{count}} importable servers', {
                 count: discovered.length,
-                agents: foundAgents,
-                defaultValue_one: 'Found {{count}} server in {{agents}}'
+                defaultValue_one: 'Found {{count}} importable server'
               })
             : undefined
         }
@@ -322,7 +310,7 @@ export function McpServersPane({
         </SettingsGroupScrollRows>
       </SettingsGroup>
     ) : null
-  const empty = own.length === 0 && fromPlugins.length === 0 && discovered.length === 0
+  const empty = own.length === 0 && fromPlugins.length === 0
   const yoursTitle = t('settings.mcpServers.yours', 'Yours')
   const fromPluginsTitle = t('settings.mcpServers.fromPlugins', 'From plugins')
 

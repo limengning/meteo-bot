@@ -8,6 +8,7 @@ import Animated, {
   type LayoutAnimationsValues
 } from 'react-native-reanimated'
 import { rowWorks } from '../../agents/agent-list-rows'
+import { AccountComputersList } from '../../account/computers/AccountComputersList'
 import { NavBarButton } from '../../components/nav-bar/NavBarButton'
 import { useReduceMotion } from '../../platform/accessibility/use-reduced-motion'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
@@ -19,7 +20,6 @@ import type { HostCatalogEntry } from '../../host-catalog/host-profile'
 import { MobileHomeAppUpdateCard } from '../MobileHomeAppUpdateCard'
 import { MobileHomeEmptyState } from '../MobileHomeEmptyState'
 import { MobileHomeHostList } from '../MobileHomeHostList'
-import { MobileHomeAppMoveBanner } from '../MobileHomeAppMoveBanner'
 import { FeedSkeletonRows } from './FeedSkeletonRows'
 import { FEED_WORKING_SHOWN, MobileHomeFeedAgents } from '../MobileHomeFeedAgents'
 import { MobileHomeBotStrip } from '../bots/MobileHomeBotStrip'
@@ -164,9 +164,6 @@ export function MobileHomeFeedTab(
           }
         >
           <FeedMotionContext value={animate}>
-            <FeedSection>
-              <MobileHomeAppMoveBanner />
-            </FeedSection>
             <FeedSection hold={!botsDone} bleed>
               <MobileHomeBotStrip
                 rows={faces}
@@ -232,6 +229,9 @@ export function MobileHomeFeedTab(
                 now={data.agentList.now}
                 onPairDesktop={props.onPairDesktop}
               />
+            </FeedSection>
+            <FeedSection bleed>
+              <AccountComputersList hosts={data.hostCatalog} />
             </FeedSection>
             <FeedSection>
               <MobileHomeAppUpdateCard />

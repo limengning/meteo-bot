@@ -1,5 +1,7 @@
 /** Build, hash and install probe share this manifest; order determines the hash. Keep erasable-only TypeScript:
  * Node build scripts import via type stripping, which rejects enums, namespaces and parameter properties. */
+import { piBundledServerArchive } from '../../pi/pi-bundled-runtime.ts'
+
 // Bun-era slots only: kept so a client can still launch one for rollback.
 export const ORCAD_BUN_RUNTIME_FILENAME = 'bun-runtime'
 export const ORCAD_WINDOWS_BUN_RUNTIME_FILENAME = 'bun-runtime.exe'
@@ -366,11 +368,13 @@ export function orcadArtifactFilenames(
         ...(orcadTargetShipsTerminalHost(target) ? [ORCAD_TERMINAL_HOST_FILENAME] : []),
         ...(orcadTargetShipsWorktreeCowClone(target) ? [ORCAD_WORKTREE_COW_CLONE_FILENAME] : [])
       ]
+  const chatArchive = piBundledServerArchive(target)
   return [
     ...ORCAD_ARTIFACTS.filter((artifact) => !artifact.optional).map((a) => a.filename),
     ...orcadNodePtyNativeArtifacts(target),
     orcadRipgrepArtifact(target),
     ...platformFiles,
+    ...(chatArchive ? [chatArchive] : []),
     ...mobileWebAssets
   ]
 }

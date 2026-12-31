@@ -7,6 +7,7 @@ import { RuntimeRpcCallError } from '@/runtime/rpc/calls/runtime-rpc-result'
 import { antigravityHostCopyText } from '@/lib/host-copy/antigravity-host-copy-text'
 import { orcaAccountRefusalText } from '@/lib/host-copy/orca-account-refusal-copy'
 import { googleHostCopyText } from '../../../../shared/host-copy/google-host-copy-text'
+import { skillDisplayText } from '@/lib/skills/skill-display-text'
 
 /** A host's fixed sentence in the UI language; any other text is shown as the host sent it. */
 export function hostCopyMessageText(message: string, t: Translate = translate): string {
@@ -128,7 +129,7 @@ export function skillSourceLabelsByEnglish(
   const labels = new Map<string, string>()
   for (const source of sources ?? []) {
     if (source.labelCode) {
-      labels.set(source.label, skillSourceLabelText(source, t))
+      labels.set(source.label, skillDisplayText(skillSourceLabelText(source, t)) ?? source.label)
     }
   }
   return labels

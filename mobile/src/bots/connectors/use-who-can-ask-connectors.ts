@@ -11,6 +11,7 @@ import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { useReadsAtMostEveryMinute } from './phone-connector-reads'
 import { usePhoneBotSlack } from './use-phone-bot-slack'
 import { useRouteCapability } from '../../worktree/execution-hosts/use-route-capability'
+import { useLegacyWorkflows } from '../../tasks/screen-state/use-legacy-workflows'
 import {
   usePhoneDiscordAccount,
   usePhoneGitHubAccount,
@@ -33,11 +34,23 @@ export function useWhoCanAskConnectors(
   t: Translate
 ): WhoCanAskConnector[] {
   const { reads, hostKey } = route
+  const legacy = useLegacyWorkflows()
   // The owner's links are an Orca Cloud call each: read as the page opens, then at most once a minute.
   const again = useReadsAtMostEveryMinute(reads)
-  const slack = usePhoneBotSlack(client, hostKey, bot.id, reads, botSlackApps(bot).length > 0)
-  const linear = usePhoneLinearAccount(client, hostKey, botLinearWorkspaces(bot).length > 0, again)
-  const github = usePhoneGitHubAccount(client, hostKey, bot.github !== null, again)
+  const slack = usePhoneBotSlack(
+    client,
+    hostKey,
+    bot.id,
+    reads,
+    legacy && botSlackApps(bot).length > 0
+  )
+  const linear = usePhoneLinearAccount(
+    client,
+    hostKey,
+    legacy && botLinearWorkspaces(bot).length > 0,
+    again
+  )
+  const github = usePhoneGitHubAccount(client, hostKey, legacy && bot.github !== null, again)
   const canFind = useRouteCapability(BOTS_CHAT_APP_PEOPLE_RUNTIME_CAPABILITY)
   const discord = usePhoneDiscordAccount(
     client,
@@ -52,6 +65,7 @@ export function useWhoCanAskConnectors(
     bot,
     hostName,
     t,
+    legacy,
     slack,
     linear: linkRead(linear.view),
     github: linkRead(github.view),

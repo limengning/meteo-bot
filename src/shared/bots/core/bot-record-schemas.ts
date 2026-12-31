@@ -21,6 +21,7 @@ import { DISCORD_SNOWFLAKE_PATTERN } from '../../connector-bot-discord-contract'
 import { BOT_AGENTS } from './bot-agents'
 import { TELEGRAM_NUMERIC_ID_PATTERN } from '../../connector-bot-telegram-contract'
 import { LarkRegionSchema } from '../../connector-bot-lark-contract'
+import { DOMESTIC_MESSAGE_CHANNEL_IDS } from '../../connectors/domestic-message-channels'
 
 export { BOT_AGENTS, BOT_HELD_BACK_AGENTS } from './bot-agents'
 
@@ -142,6 +143,9 @@ const BotDiscordLinkSchema = lazyZodSchema(() =>
 )
 const BotTelegramLinkSchema = lazyZodSchema(() => BotTelegramBotSchema.extend(createBotLinkOwner()))
 const BotLarkLinkSchema = lazyZodSchema(() => BotLarkAppSchema.extend(createBotLinkOwner()))
+const BotMessageChannelLinkSchema = lazyZodSchema(() =>
+  z.object({ channelId: z.enum(DOMESTIC_MESSAGE_CHANNEL_IDS) }).extend(createBotLinkOwner())
+)
 
 /** Its choices in order, as Settings offers them. */
 export const BOT_ITEMS_STALE_CHOICES = [3, 5, 7, 14, 'never'] as const
@@ -216,6 +220,12 @@ export const BotSchema = lazyZodSchema(() =>
     /** Connected local Feishu/Lark apps; absent on older records, dropped cleanly if malformed. */
     larkApps: z
       .array(BotLarkLinkSchema)
+      .max(BOT_MAX_CONNECTOR_WORKSPACES)
+      .optional()
+      .catch(undefined),
+    /** Connected native domestic message channels; secrets live on the execution host only. */
+    domesticMessageChannels: z
+      .array(BotMessageChannelLinkSchema)
       .max(BOT_MAX_CONNECTOR_WORKSPACES)
       .optional()
       .catch(undefined),

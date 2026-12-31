@@ -27,6 +27,7 @@ export function useTabBarCreateMenuController({
   resolvedGroupId,
   newTabMenuOpen,
   terminalOnly,
+  showTerminal,
   showAgentLaunchItems = true,
   includeChatOnlyInstalled = false,
   managedBrowserCreationEnabled,
@@ -49,6 +50,7 @@ export function useTabBarCreateMenuController({
   resolvedGroupId: string
   newTabMenuOpen: boolean
   terminalOnly: boolean
+  showTerminal: boolean
   showAgentLaunchItems?: boolean
   includeChatOnlyInstalled?: boolean
   managedBrowserCreationEnabled: boolean
@@ -103,6 +105,9 @@ export function useTabBarCreateMenuController({
     'chat'
   )
   const windowsShellEntries = useMemo(() => {
+    if (!showTerminal) {
+      return undefined
+    }
     if (hostShells) {
       return onNewTerminalWithShell ? windowsShellMenuEntriesFor(hostShells) : undefined
     }
@@ -119,6 +124,7 @@ export function useTabBarCreateMenuController({
     hostShells,
     onNewTerminalWithShell,
     projectRuntimeShellMenuMode,
+    showTerminal,
     showWindowsShellMenu,
     windowsTerminalCapabilities.gitBashAvailable,
     windowsTerminalCapabilities.wslAvailable
@@ -127,12 +133,20 @@ export function useTabBarCreateMenuController({
     () =>
       buildTabCreateMenuOptions({
         terminalOnly,
+        showTerminal,
         windowsShellEntries,
         hasNewBrowser: !terminalOnly && managedBrowserCreationEnabled,
         hasNewMarkdown: !terminalOnly && Boolean(onNewFileTab),
         hasOpenMarkdown: !terminalOnly && Boolean(onOpenFileTab)
       }),
-    [managedBrowserCreationEnabled, onNewFileTab, onOpenFileTab, terminalOnly, windowsShellEntries]
+    [
+      managedBrowserCreationEnabled,
+      onNewFileTab,
+      onOpenFileTab,
+      showTerminal,
+      terminalOnly,
+      windowsShellEntries
+    ]
   )
   // Why: menu models shell categories not executables; preserve the user's chosen PowerShell 7+ over
   // inbox powershell.exe. The host's own shells go as categories: it applies its owner's choice at spawn.

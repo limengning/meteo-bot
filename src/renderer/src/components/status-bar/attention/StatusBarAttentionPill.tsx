@@ -50,16 +50,16 @@ function headlineAria(headline: AttentionHeadline, t: Translate): string {
     case 'resume':
       return t(
         'auto.components.status.bar.NativeChatResumeStatusSegment.labelCount',
-        '{{count}} agents to resume',
+        '{{count}} digital employees to resume',
         {
           count: headline.count,
-          defaultValue_one: '{{count}} agent to resume'
+          defaultValue_one: '{{count}} digital employee to resume'
         }
       )
     case 'resuming':
       return t(
         'auto.components.status.bar.NativeChatResumeStatusSegment.resumingProgressLabel',
-        'Resuming agents {{value0}}/{{value1}}',
+        'Resuming digital employees {{value0}}/{{value1}}',
         { value0: headline.done, value1: headline.total }
       )
     case 'failed':
@@ -67,25 +67,25 @@ function headlineAria(headline: AttentionHeadline, t: Translate): string {
       return headline.unconfirmed
         ? t(
             'auto.components.status.bar.NativeChatResumeStatusSegment.checkLabelCount',
-            '{{count}} agents to check',
+            '{{count}} digital employees to check',
             {
               count: headline.count,
-              defaultValue_one: '{{count}} agent to check'
+              defaultValue_one: '{{count}} digital employee to check'
             }
           )
         : t(
             'auto.components.status.bar.NativeChatResumeStatusSegment.chatsFailedLabel',
-            '{{count}} agents failed to resume',
+            '{{count}} digital employees failed to resume',
             {
               count: headline.count,
-              defaultValue_one: '{{count}} agent failed to resume'
+              defaultValue_one: '{{count}} digital employee failed to resume'
             }
           )
     case 'resumed':
       return t(
         'auto.components.status.bar.NativeChatResumeStatusSegment.resumedLabelCount',
-        '{{count}} agents resumed',
-        { count: headline.count, defaultValue_one: '{{count}} agent resumed' }
+        '{{count}} digital employees resumed',
+        { count: headline.count, defaultValue_one: '{{count}} digital employee resumed' }
       )
     case 'updates':
       return updatesAria(headline.count, headline.attention, t)

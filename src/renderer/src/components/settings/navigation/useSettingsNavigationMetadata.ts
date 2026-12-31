@@ -60,6 +60,7 @@ import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/h
 import { useTranslate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import { buildSettingsNavigationMetadata } from './build-settings-navigation-metadata'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 
 const NO_SETTINGS_NAV_SECTIONS: SettingsNavSection[] = []
 
@@ -80,6 +81,7 @@ export function useSettingsNavigationMetadata(
   const bots = useBots(botsEnabled)
   const projectHostSetupProjection = useProjectHostSetupProjection()
   const settings = useAppStoreKey('settings')
+  const showDeveloperTools = showsDeveloperTools(settings)
   const optInOnlyExperiments = optInOnlyExperimentRows ?? getOptInOnlyExperimentVisibility(settings)
   const [managedBrowserCreationEnabled, mobileEmulatorCreationEnabled] =
     useAppStoreWithHostStatuses((state, statuses) => {
@@ -208,6 +210,7 @@ export function useSettingsNavigationMetadata(
               mobileEmulatorCreationEnabled,
               showWorkspaceCardLayout,
               showPluginIconTheme,
+              showDeveloperTools,
               worktreeCardStyleInSettings,
               sidebarAppearanceInSettings,
               floatingWorkspaceInSettings,
@@ -252,6 +255,7 @@ export function useSettingsNavigationMetadata(
       mobileEmulatorCreationEnabled,
       showWorkspaceCardLayout,
       showPluginIconTheme,
+      showDeveloperTools,
       worktreeCardStyleInSettings,
       sidebarAppearanceInSettings,
       floatingWorkspaceInSettings,

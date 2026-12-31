@@ -1,8 +1,12 @@
-import { AppState } from 'react-native'
 import { createListenerSet } from '../../../src/shared/collections/listener-set'
 import type { PhoneAccount, PhoneAccountState, PhoneToken, SignInResult } from './phone-account'
 import { phoneAccountDeletion } from './phone-account-deletion'
-import { PhoneAccountStore, type PhoneSession, type SignInAttempt } from './phone-account-store'
+import {
+  PhoneAccountStore,
+  type PhoneAccountStorage,
+  type PhoneSession,
+  type SignInAttempt
+} from './phone-account-store'
 import {
   answersAttempt,
   isLive,
@@ -13,8 +17,8 @@ import {
   type SignInReturn
 } from './sign-in-page'
 import { signInService } from './sign-in-service'
+import type { ServiceRequest } from './service-request'
 
-const METHODS = ['apple', 'google', 'github', 'email', 'company'] as const
 const REFRESH_EARLY_MS = 5 * 60_000
 // A caller that keeps being refused must not spend a refresh each time.
 const REFUSED_TOKEN_MIN_AGE_MS = 60_000
@@ -27,15 +31,24 @@ const RETURNED_ERRORS: Record<string, SignInResult | undefined> = {
 }
 
 type Returned = { state: string; result: Promise<SignInResult> }
+export type PhoneAccountPlatform = {
+  storage: PhoneAccountStorage
+  deviceName: () => string
+  request?: ServiceRequest
+  openSignIn: (pageUrl: string, returnUrl: string) => Promise<{ type: string; url?: string }>
+  onForeground: (wake: () => void) => () => void
+}
 
 /** The account at the sign-in service. One per app, as it alone may refresh the stored sign-in. */
-export function createServicePhoneAccount(serviceUrl: string): PhoneAccount {
-  const service = signInService(serviceUrl)
-  const store = new PhoneAccountStore()
+export function createServicePhoneAccount(
+  serviceUrl: string,
+  platform: PhoneAccountPlatform
+): PhoneAccount {
+  const service = signInService(serviceUrl, platform.deviceName, platform.request)
+  const store = new PhoneAccountStore(platform.storage)
   const listeners = createListenerSet()
   let state: PhoneAccountState = 'unknown'
-  /** Whether the service takes phone sign-ins: undefined until first asked, null when it couldn't say. */
-  let open: boolean | null | undefined
+  let client: Awaited<ReturnType<typeof service.client>> | undefined
   let signingIn = false
   let returned: Returned | null = null
   /** The return whose outcome `takeReturn` has already given, as a root remount asks again. */
@@ -46,14 +59,15 @@ export function createServicePhoneAccount(serviceUrl: string): PhoneAccount {
   function show(lastProblem: SignInResult | null = null): void {
     const { session } = store.current
     const account = session && { email: session.email }
-    if (account || open) {
+    if (account || (client !== false && client !== undefined)) {
       state = {
-        methods: METHODS,
+        methods: client ? client.methods : ['email'],
+        accountDeletion: client ? client.accountDeletion : false,
         account,
         lastProblem: lastProblem && signInProblemOf(lastProblem)
       }
     } else {
-      state = open === undefined ? 'unknown' : 'off'
+      state = client === undefined ? 'unknown' : 'off'
     }
     listeners.notify()
   }
@@ -67,9 +81,11 @@ export function createServicePhoneAccount(serviceUrl: string): PhoneAccount {
   /** At start and on each return to the app: whatever an earlier try could not finish. */
   async function catchUp(): Promise<void> {
     if (!(await store.load())) {
-      // Not signed out, only unreadable: the app is as it was before sign-in until a later try.
-      open = null
-      return show()
+      if (state === 'unknown') {
+        state = 'off'
+        listeners.notify()
+      }
+      return
     }
     const { attempt } = store.current
     if (attempt && !isLive(attempt)) {
@@ -77,16 +93,10 @@ export function createServicePhoneAccount(serviceUrl: string): PhoneAccount {
     }
     await store.settle().catch(() => {})
     void reportEnded()
-    if (store.current.session) {
-      return show()
+    if (client === undefined || client === null) {
+      client = await service.client()
     }
-    if (open === undefined || open === null) {
-      const answer = await service.isOpen()
-      // After a cold start from the sign-in page, its outcome is the first thing to show.
-      const result = await returned?.result
-      open = returned ? true : answer
-      show(result)
-    }
+    show(await returned?.result)
   }
 
   async function reportEnded(): Promise<void> {
@@ -115,9 +125,7 @@ export function createServicePhoneAccount(serviceUrl: string): PhoneAccount {
     returned = { state: answer.state, result }
     const ended = await result
     // The first question to the service is still out after a cold start; `wake` shows both.
-    if (ended === 'signed-in' || (open !== undefined && !signingIn)) {
-      // The page did open, so its outcome shows even if the service can't be reached now.
-      open = true
+    if (ended === 'signed-in' || (client !== undefined && !signingIn)) {
       show(ended)
     }
     return ended
@@ -174,7 +182,6 @@ export function createServicePhoneAccount(serviceUrl: string): PhoneAccount {
     }
     await store.change({ session: after === 'ended' ? null : after }).catch(() => {})
     if (after === 'ended') {
-      open = true
       show()
     }
   }
@@ -214,7 +221,6 @@ export function createServicePhoneAccount(serviceUrl: string): PhoneAccount {
   async function signOut(gone = false): Promise<void> {
     const { session } = store.current
     if (session) {
-      open = true
       const written = endSession(session, gone)
       show()
       await written
@@ -226,12 +232,7 @@ export function createServicePhoneAccount(serviceUrl: string): PhoneAccount {
     subscribe: listeners.subscribe,
     start: () => {
       wake()
-      const subscription = AppState.addEventListener('change', (next) => {
-        if (next === 'active') {
-          wake()
-        }
-      })
-      return () => subscription.remove()
+      return platform.onForeground(wake)
     },
     signIn: async (request) => {
       if (signingIn) {
@@ -239,19 +240,18 @@ export function createServicePhoneAccount(serviceUrl: string): PhoneAccount {
       }
       signingIn = true
       try {
-        const [loaded, answer] = await Promise.all([store.load(), service.isOpen()])
-        if (!loaded || answer !== true) {
-          open = answer ?? open
+        const [loaded, answer] = await Promise.all([store.load(), service.client()])
+        client = answer ?? client ?? null
+        if (!loaded || !answer || !answer.methods.includes(request.method)) {
           show()
           return answer === null ? 'unreachable' : 'failed'
         }
-        const { openAuthSessionAsync } = await import('./sign-in-sheet')
         const { attempt, pageUrl } = newSignIn(serviceUrl, request)
         // Before the page opens: the system may close the app under it.
         await store.change({ attempt })
         show()
-        const closed = await openAuthSessionAsync(pageUrl, SIGN_IN_RETURN_ADDRESS)
-        if (closed.type === 'success') {
+        const closed = await platform.openSignIn(pageUrl, SIGN_IN_RETURN_ADDRESS)
+        if (closed.type === 'success' && closed.url) {
           return (await finishReturn(closed.url)) ?? 'failed'
         }
         // Android can report the sheet closed just before the link that closed it.

@@ -88,6 +88,7 @@ const REASON_WORDS = {
       'goElsewhere',
       'openCurrentConversation'
     ),
+    chatReadOnly: causeWords('chatReadOnly', 'goElsewhere', 'startNewChat'),
     // Only an older host sends this, and it keeps refusing the chat, so only a new chat continues.
     clearUnconfirmed: causeWords('clearUnfinished', 'goElsewhere', 'startNewChat'),
     // Only an older host sends this, for a /clear it never settled; only that host resolves it.

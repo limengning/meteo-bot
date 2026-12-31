@@ -53,6 +53,7 @@ import { setWorkspaceListRegionPresent } from '@/components/app-rail/workspace-l
 import { isWorkspaceBoardAvailable } from '../../../../shared/settings/workspace-board-availability'
 import { appStoreActions } from '@/store/actions'
 import { sidebarSectionOrder } from '../../../../shared/sidebar-section-order'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 
 type SidebarProps = {
   worktreeScrollOffsetRef: React.MutableRefObject<number>
@@ -74,6 +75,7 @@ function Sidebar({
   const repoCount = useAppStoreKey('repos', (s) => s.length)
   const startupWorktreeRefreshCompleted = useAppStoreKey('startupWorktreeRefreshCompleted')
   const settings = useAppStoreKey('settings')
+  const developerToolsShown = showsDeveloperTools(settings)
   const projectScoped = isProjectWindow()
   const projectClaim = useCurrentWindowProjectClaim()
   const secondarySidebar = isSecondarySidebarWindow()
@@ -156,10 +158,10 @@ function Sidebar({
   const sidebarRef = React.useCallback(
     (node: HTMLDivElement | null) => {
       containerRef.current = node
-      dropOwnerRef(!setScoped && sidebarOpen ? node : null)
+      dropOwnerRef(!setScoped && sidebarOpen && developerToolsShown ? node : null)
       setWorkspaceListRegionPresent(node !== null)
     },
-    [containerRef, dropOwnerRef, setScoped, sidebarOpen]
+    [containerRef, developerToolsShown, dropOwnerRef, setScoped, sidebarOpen]
   )
 
   const botsSection =
@@ -294,7 +296,7 @@ function Sidebar({
           // Hidden rows stay mounted but out of the tab order, pointer and accessibility tree.
           inert={hiddenByRailPage || undefined}
           aria-hidden={hiddenByRailPage || undefined}
-          {...(setScoped ? {} : dropHandlers)}
+          {...(!setScoped && developerToolsShown ? dropHandlers : {})}
         >
           {/* Keep one history owner across sidebar toggles, including clients without IndexedDB. */}
           {(rowsMounted || threadsEnabled) && (
@@ -360,7 +362,7 @@ function Sidebar({
               {/* Popped-out windows omit setup prompts, update pills, and the bottom settings/footer bar. */}
               {!rowsMounted || setScoped ? null : (
                 <div className="relative mt-auto shrink-0">
-                  <LazySetupScriptPromptCard />
+                  {developerToolsShown ? <LazySetupScriptPromptCard /> : null}
                   <SidebarUpdatePillGate />
 
                   <SidebarToolbar

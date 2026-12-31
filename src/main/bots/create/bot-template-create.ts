@@ -30,7 +30,7 @@ export function templatePackage(
     files: template.skills
       .filter((skill) => kept.has(skill))
       .map((skill) => ({
-        to: `${BOT_OWN_SKILLS_FOLDER}/${skill}/SKILL.md`,
+        to: `${BOT_OWN_SKILLS_FOLDER}/${String(skill)}/SKILL.md`,
         text: BOT_TEMPLATE_SKILL_TEXT[skill]
       })),
     tools: [],

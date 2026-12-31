@@ -1,4 +1,5 @@
 import type { NativeChatMessage } from '../../../../../../shared/native-chat/native-chat-types'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
 import { useMemo } from 'react'
 import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { selectNativeChatForkSourceOpenable } from './native-chat-fork-source-openable'
@@ -39,6 +40,7 @@ export function NativeChatRowActionsProvider({
 }): React.JSX.Element {
   const worktreeId = useNativeChatTabOwnerWorktreeId(pane.tabId)
   const { agent, target } = pane
+  const writable = agent === WORKBENCH_AGENT
   // An unreachable host cannot open the source, so its divider shows plain words until it returns.
   const sourceOpenable = useAppStoreWithHostStatuses(
     (state, statuses) =>
@@ -61,9 +63,11 @@ export function NativeChatRowActionsProvider({
     [agent, target, worktreeId, sourceOpenable]
   )
   return (
-    <NativeChatRewindContext.Provider value={chat.rewind.surface}>
-      <NativeChatForkContext.Provider value={forks.fork}>
-        <NativeChatSideChatForkPointContext.Provider value={forks.sideChat?.reportForkPoint}>
+    <NativeChatRewindContext.Provider value={writable ? chat.rewind.surface : undefined}>
+      <NativeChatForkContext.Provider value={writable ? forks.fork : undefined}>
+        <NativeChatSideChatForkPointContext.Provider
+          value={writable ? forks.sideChat?.reportForkPoint : undefined}
+        >
           <NativeChatForkedFromContext.Provider value={openSource}>
             <NativeChatWaitingAgentMailContext.Provider value={chat.waitingAgentMail}>
               <NativeChatWaitingAgentMailRowsContext.Provider value={chat.waitingAgentRows}>

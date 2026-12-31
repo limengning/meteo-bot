@@ -15,10 +15,10 @@
   <sub><a href="../../README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt.md">Português</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ru.md">Русский</a></sub>
 </p>
 
-<h2 align="center">Bot，就在你的 ADE 里</h2>
+<h2 align="center">面向气象业务的数字员工</h2>
 
 <p align="center">
-  开源。一切都用你自己的：你的 Claude Code 或 Codex、你的本地或远程机器、你的工具。从 Slack 或手机发起请求。需要你时，只隔一个标签页。
+  面向预报、预警监测和气象服务的开源工作台。可在桌面端或配对设备上使用，并配置自己的模型、连接器和技能。
 </p>
 
 <h3 align="center"><a href="https://orca.dev/download"><ins>下载 imeteo</ins></a> &nbsp;·&nbsp; <a href="https://orca.dev/bots"><ins>探索 Bot →</ins></a></h3>
@@ -26,6 +26,10 @@
 <p align="center">
   <img src="../assets/readme-hero.jpg" alt="imeteo 桌面应用，显示 Bot、智能体对话、diff 和已更改的文件；前方是 imeteo 移动应用，在 Bot 对话中显示同一个修复" width="960" />
 </p>
+
+## 气象工作台
+
+imeteo 提供预报、预警监测和气象服务等数字员工。聊天功能已内置，无需另装命令行工具；在 **设置 → 模型** 配置模型即可。打开员工的主聊天时，若原聊天使用旧运行时，工作台会创建新的主聊天。旧记录仍可只读查看，旧队列不会重放或转到新聊天。**仅聊天**模式不会调用工具或连接器。如需恢复项目、终端与 Git 入口，在桌面端或网页端打开 **设置 → 外观 → 显示开发工具**。
 
 ## 特性
 
@@ -35,7 +39,7 @@
 
 ### imeteo Bots
 
-在 Slack、Linear 或 GitHub 里让 Bot 修一个 bug，回来时就能看到一个测试过的 PR。它运行在你自己的 Claude Code 或 Codex 上。在 imeteo 中打开它的工作，即可评审或随时介入。
+通过聊天、连接器或定时自动化向数字员工布置任务。在 imeteo 中打开对话即可查看进展或介入。
 
 [概览](https://orca.dev/bots) · [安全](https://orca.dev/docs/bots/security) · [文档 →](https://orca.dev/docs/bots)
 
@@ -47,15 +51,15 @@
 <tr>
 <td width="50%" valign="middle">
 
-### 移动 Companion 应用
+### 移动端
 
-用手机监控并指挥你的智能体 — 智能体完成时收到通知，随时随地发送后续指令。
+手机和电脑登录同一 imeteo 官网账号后，即可发现主机并打开已有会话，无需扫码。
 
-[iOS App Store](https://apps.apple.com/us/app/orca-ide/id6766130217) · [Android APK](https://orca.dev/download/android) · [文档 →](https://orca.dev/docs/mobile)
+[iOS](https://bot.6980.site/v1/mobile/downloads/ios) · [Android](https://bot.6980.site/v1/mobile/downloads/android) · [鸿蒙](https://bot.6980.site/v1/mobile/downloads/harmony) · [文档 →](../../mobile/README.md)
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/mobile"><picture><source srcset="../assets/feature-wall/mobile-companion-app-showcase.gif" type="image/gif"><img src="../assets/feature-wall/mobile-companion-app-showcase.jpg" alt="imeteo 桌面端与移动 companion 应用" width="100%" /></picture></a>
+  <a href="../../mobile/README.md"><picture><source srcset="../assets/feature-wall/mobile-companion-app-showcase.gif" type="image/gif"><img src="../assets/feature-wall/mobile-companion-app-showcase.jpg" alt="用手机打开并回复主机上的会话" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -248,12 +252,13 @@ brew upgrade --cask stablyai/orca/orca
 yay -S stably-orca-bin
 ```
 
-### 移动 Companion 应用 — iOS、Android
+### 移动端 — iOS、Android、鸿蒙
 
-与桌面应用配对，用手机监控并指挥你的智能体。
+登录官网账号即可连接桌面或远程主机。扫码配对仍可作为备用方式。
 
-- **iOS:** [从 App Store 下载](https://apps.apple.com/us/app/orca-ide/id6766130217)
-- **Android:** [下载 APK](https://orca.dev/download/android)
+- **iOS：** [App Store](https://bot.6980.site/v1/mobile/downloads/ios)
+- **Android：** [Google Play](https://bot.6980.site/v1/mobile/downloads/android?channel=play) · [下载 APK](https://bot.6980.site/v1/mobile/downloads/android)
+- **鸿蒙：** [下载 HAP](https://bot.6980.site/v1/mobile/downloads/harmony) · [构建说明](../../mobile/README.md#harmonyos)
 
 ---
 

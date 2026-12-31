@@ -21,6 +21,7 @@ import {
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
 import { useBots } from '@/lib/bot-catalog'
 import { publishCreatedBotGroup } from '@/lib/bot-group-catalog-snapshot'
 import { refreshBotGroups } from '@/lib/bot-group-list'
@@ -54,6 +55,7 @@ import {
   botGroupPickOrder,
   botGroupUnchanged
 } from '../../../../../shared/bots/groups/bot-group-pick'
+import { BOT_GROUP_WORKFLOW_MAX_LENGTH } from '../../../../../shared/bots/groups/bot-group-record-schema'
 import { useBotGroupDelete } from './use-bot-group-delete'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 
@@ -88,6 +90,7 @@ export function BotGroupMembersDialog({
   const savedKeys = useMemo(() => (group ? groupMemberKeys(group) : []), [group])
   const nameRef = useBotDialogNameRef(Boolean(dismissRef))
   const [name, setName] = useState(group?.name ?? '')
+  const [workflow, setWorkflow] = useState('')
   // In pick order, by host-qualified key: the picture and the suggested name follow it.
   const [selected, setSelected] = useState<string[]>(savedKeys)
   const filterRef = useRef<HTMLInputElement>(null)
@@ -115,7 +118,7 @@ export function BotGroupMembersDialog({
   const missing = needsLocal
     ? group
       ? t('bots.groups.needsLocalBot', 'This group needs at least one bot on this computer.')
-      : t('bots.groups.pickLocalBot', 'Pick a bot on this computer')
+      : t('bots.groups.pickLocalBot', 'Pick a digital employee on this computer')
     : missingText(botGroupMissing(order.length, name, group !== undefined))
   // Editing saves only a real change: a new name, or other members or order.
   const unchanged =
@@ -190,6 +193,7 @@ export function BotGroupMembersDialog({
       const roster = {
         name: name.trim(),
         botIds: local.map((bot) => bot.id),
+        ...(group ? {} : { workflow }),
         // Sent only where a room spans computers, so a same-computer room's call is as before.
         ...(spans && remoteBots ? { remoteBots } : {})
       }
@@ -283,6 +287,26 @@ export function BotGroupMembersDialog({
         </div>
         <BotNameSuggestion suggestion={suggestion} onTake={setName} compact={!group} />
       </div>
+      {!group ? (
+        <div className="-mt-1 shrink-0">
+          <Label htmlFor="bot-group-create-workflow" className="sr-only">
+            {t('bots.groups.workflow.title', 'Workflow')}
+          </Label>
+          <Textarea
+            id="bot-group-create-workflow"
+            value={workflow}
+            rows={3}
+            maxLength={BOT_GROUP_WORKFLOW_MAX_LENGTH}
+            spellCheck={false}
+            placeholder={t(
+              'bots.groups.workflow.placeholder',
+              'How the members divide the work, hand off and reply…'
+            )}
+            onChange={(event) => setWorkflow(event.target.value)}
+            className="min-h-20"
+          />
+        </div>
+      ) : null}
       {/* Size the picker in the dialog grid so a wrapped error still leaves room to scroll it. */}
       <div className={group ? undefined : 'contents'}>
         <div className={group ? undefined : '-mb-2 grid gap-1.5'}>

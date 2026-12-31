@@ -81,7 +81,10 @@ export function NativeChatPermissionModeItems({
           disabled={disabled}
           onSelect={() => onSelect(mode)}
         >
-          <NativeChatPermissionModeName mode={mode} />
+          <NativeChatPermissionModeName
+            mode={mode}
+            label={nativeChatPermissionModeLabel(mode, t, agent)}
+          />
         </PermissionChoiceRadioItem>
       ))}
     </>
@@ -135,7 +138,7 @@ function NativeChatPermissionModePickerInner({
     }
   )
   const selectedLabel = isAgentChatPermissionMode(shown)
-    ? nativeChatPermissionModeLabel(shown, t)
+    ? nativeChatPermissionModeLabel(shown, t, agent)
     : ownPlan
       ? t('components.native-chat.composer.planMode', 'Plan')
       : own
@@ -143,7 +146,7 @@ function NativeChatPermissionModePickerInner({
         : (currentLabel ?? inherit?.label ?? title)
   const Icon = ownPlan ? PencilRuler : Settings2
   const activeLabel = isAgentChatPermissionMode(activeValue)
-    ? nativeChatPermissionModeLabel(activeValue, t)
+    ? nativeChatPermissionModeLabel(activeValue, t, agent)
     : activeValue === 'own'
       ? ownSettings
       : null

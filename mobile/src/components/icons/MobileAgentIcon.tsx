@@ -69,7 +69,7 @@ function BundledIcon({ source, size = 16 }: { source: ImageSourcePropType; size?
 function FaviconIcon({ domain, size = 16 }: { domain: string; size?: number }) {
   return (
     <Image
-      source={{ uri: `https://www.google.com/s2/favicons?domain=${domain}&sz=64` }}
+      source={{ uri: `https://${domain}/favicon.ico` }}
       style={{ width: size, height: size, borderRadius: radii.mark }}
     />
   )
@@ -124,7 +124,7 @@ export function MobileAgentIcon({ agentId, size = 16 }: { agentId: string; size?
     return <Terminal size={size} color={colors.textMuted} />
   }
 
-  // Use bundled favicon instead of Google service for offline/regional availability (#8451).
+  // Use bundled favicon for offline use before contacting the public site.
   const iconAgentId = agentId === 'dsb' || agentId === 'deepseek' ? 'dsh' : agentId
   const bundledIcon = iconAssets[iconAgentId]
   if (bundledIcon) {

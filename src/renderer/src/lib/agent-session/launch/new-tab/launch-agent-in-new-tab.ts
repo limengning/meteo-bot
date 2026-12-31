@@ -51,6 +51,8 @@ import { launchStructuredAgentFromNewTab } from '@/lib/agent-session/launch/new-
 import { workspaceKindForWorktreeId } from '../../../../../../shared/agent-launch/contracts/workspace-launch-kind'
 import { launchOnceHostAnswered, routeNewTabLaunch } from './launch-agent-in-new-tab-host-agents'
 import type { AgentTabLaunchOutcome } from './launch-agent-in-new-tab-host-agents'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
 
 /**
  * Create a new terminal tab and queue the agent's launch command, optionally
@@ -100,6 +102,16 @@ function openAgentInNewTab(
     activate
   } = args
   const store = agentTabLaunchStore(useAppStore.getState(), args)
+  const unavailable = () =>
+    translate(
+      'workbench.chatUnavailable',
+      'Built-in chat is unavailable on this host. Update or reinstall imeteo on the host.'
+    )
+  const refuseWorkbenchChat = () =>
+    refuseAgentTabLaunch(args, unavailable(), () => toast.error(unavailable()), notifyFailure)
+  if (!AGENT_SELECTION_UI_VISIBLE && agent !== WORKBENCH_AGENT) {
+    return refuseWorkbenchChat()
+  }
   const trimmedPrompt = prompt?.trim() ?? ''
   const hasPrompt = trimmedPrompt.length > 0
   const isFollowupPath = TUI_AGENT_CONFIG[agent].promptInjectionMode === 'stdin-after-start'
@@ -161,6 +173,10 @@ function openAgentInNewTab(
       return null
     }
     return structured
+  }
+
+  if (!AGENT_SELECTION_UI_VISIBLE) {
+    return refuseWorkbenchChat()
   }
 
   const executionContext = resolveAgentLaunchExecutionContext(store, {

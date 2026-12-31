@@ -193,6 +193,10 @@ export function createUiViewActions(set: AppStoreSet, get: AppStoreGet): Partial
         activeView: state.previousViewBeforeMobile
       })),
     openPluginsPage: () => {
+      if (!PLUGIN_MARKET_UI_VISIBLE) {
+        return
+      }
+
       if (!isMainWindow()) {
         routeAppViewToMainWindow({ view: 'plugins' })
         return
@@ -211,3 +215,4 @@ export function createUiViewActions(set: AppStoreSet, get: AppStoreGet): Partial
     clearNewWorkspaceDraft: () => set({ newWorkspaceDraft: null })
   }
 }
+import { PLUGIN_MARKET_UI_VISIBLE } from '../../../../../shared/plugins/plugin-market-visibility'

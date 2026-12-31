@@ -3,9 +3,8 @@ import type {
   AccountDeletionPreviewResult,
   AccountDeletionStartResult
 } from '../../../src/shared/orca-profiles/account-deletion'
-import { noAccountDeletion } from './phone-account-deletion'
 import type { PhoneSession } from './phone-account-store'
-import { createServicePhoneAccount } from './service-phone-account'
+import { createNativePhoneAccount } from './native-phone-account'
 import { signInServiceUrl } from './sign-in-service-url'
 
 export type SignInMethod = 'apple' | 'google' | 'github' | 'email' | 'company'
@@ -29,6 +28,7 @@ export type SignInProblem = Exclude<SignInResult, 'signed-in' | 'cancelled'>
 export type PhoneAccountOn = {
   /** The methods the service has on, so a broken one hides without an app release. */
   methods: readonly SignInMethod[]
+  accountDeletion?: boolean
   account: { email: string } | null
   /** Why the last sign-in failed, for one that ended after the system closed the app; the next `signIn` clears it. */
   lastProblem: SignInProblem | null
@@ -79,21 +79,7 @@ export type PhoneAccount = {
   start: () => () => void
 }
 
-const OFF: PhoneAccount = {
-  getState: () => 'off',
-  subscribe: () => () => {},
-  signIn: async () => 'failed',
-  signOut: async () => {},
-  ...noAccountDeletion,
-  freshToken: async () => ({ status: 'unavailable' }),
-  heldSession: () => null,
-  takeReturn: async () => null,
-  signInKey: () => undefined,
-  load: async () => false,
-  start: () => () => {}
-}
-
-export const phoneAccount = signInServiceUrl ? createServicePhoneAccount(signInServiceUrl) : OFF
+export const phoneAccount = createNativePhoneAccount(signInServiceUrl)
 
 export function usePhoneAccountState(): PhoneAccountState {
   return useSyncExternalStore(phoneAccount.subscribe, phoneAccount.getState)

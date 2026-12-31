@@ -256,33 +256,6 @@
       "codeExpired": "此配对码已过期或已被使用，请在电脑上显示新的配对码"
     }
   },
-  "appMove": {
-    "play": {
-      "title": "imeteo 现已上架 Google Play",
-      "description": "此应用仍可继续使用，但今后的更新将通过 Google Play 提供。切换只需几分钟",
-      "installTitle": "从 Google Play 安装 imeteo",
-      "installDescription": "现在就可以安装，随时随地",
-      "openGooglePlay": "打开 Google Play",
-      "cantUseGooglePlay": "我无法使用 Google Play"
-    },
-    "download": {
-      "title": "获取新版 imeteo 应用",
-      "description": "此应用仍可继续使用，但今后的更新和安全修复将通过新应用提供。切换只需几分钟",
-      "installTitle": "下载新应用",
-      "installDescription": "如果手机询问，请允许浏览器安装应用",
-      "download": "下载",
-      "keepThisVersion": "保留此版本",
-      "keepThisVersionNote": "你将收不到安全修复。我们会在一周后再提醒你"
-    },
-    "pairTitle": "与电脑配对",
-    "pairDescription": "在电脑上的 imeteo 中，前往“设置” → “移动端”，然后扫描二维码",
-    "deleteTitle": "删除此应用",
-    "deleteDescription": "等新应用显示出你的智能体后再删除。在此之前，请继续使用此应用",
-    "dataKept": "你的智能体、聊天和工作区都保存在电脑上，因此在新应用中也能全部看到",
-    "banner": {
-      "seeHowToSwitch": "查看如何切换"
-    }
-  },
   "browser": {
     "clientHost": {
       "openOnNamed": "正在 {{device}} 上显示",
@@ -1288,7 +1261,6 @@
         "waiting": "正在等待回复"
       },
       "offer": {
-        "unknownAgent": "{{bot}} 使用的智能体此应用无法识别。请编辑并选择一个智能体",
         "takesOverOne": "将接管 1 个工作区",
         "takesOverMany": "将接管 {{count}} 个工作区",
         "created": "已创建",
@@ -2203,22 +2175,15 @@
     },
     "protocolBlockScreen": {
       "backToHosts": "返回主机列表",
+      "openDownloads": "获取 imeteo 手机端",
+      "mobileNeedsUpdate": "此主机需要新版 imeteo 手机端。请从 imeteo 官网更新后重试。",
       "getVersion": "获取 imeteo {{version}}",
-      "mobileTooOldAppStore": "此主机需要更新版本的 imeteo 移动端。请从 App Store 更新 imeteo 移动端，然后重新连接此主机",
-      "mobileTooOldGooglePlay": "此主机需要更新版本的 imeteo 移动端。请从 Google Play 更新 imeteo 移动端，然后重新连接此主机",
-      "mobileTooOldGitHubReleases": "此主机需要更新版本的 imeteo 移动端。请从 GitHub Releases 更新 imeteo 移动端，然后重新连接此主机",
-      "openAppStore": "打开 App Store",
-      "openGooglePlay": "打开 Google Play",
-      "openGitHubReleases": "打开 GitHub Releases",
       "refreshRecoveryNote": "如果仍显示此消息，请移除此主机并重新配对",
       "refreshWorkspaceBody": "此主机的工作区缓存版本低于主机要求。请重新连接此主机，下载当前版本",
       "desktopUpdateFeature": "此手机需要那台电脑上有较新版本的 imeteo。请在电脑上打开 imeteo 并检查更新。",
       "refreshWorkspaceTitle": "刷新移动端工作区",
       "updateMobileTitle": "更新 imeteo 移动端",
-      "updateRecoveryNote": "已经更新？请返回“主机”并刷新连接。如果仍显示此消息，请移除此主机并重新配对",
-      "workspaceNeedsUpdateAppStore": "此主机的移动端工作区需要更新版本的 imeteo 移动端。请从 App Store 更新 imeteo 移动端，然后重新连接此主机",
-      "workspaceNeedsUpdateGooglePlay": "此主机的移动端工作区需要更新版本的 imeteo 移动端。请从 Google Play 更新 imeteo 移动端，然后重新连接此主机",
-      "workspaceNeedsUpdateGitHubReleases": "此主机的移动端工作区需要更新版本的 imeteo 移动端。请从 GitHub Releases 更新 imeteo 移动端，然后重新连接此主机"
+      "updateRecoveryNote": "已经更新？请返回“主机”并刷新连接。如果仍显示此消息，请移除此主机并重新配对"
     },
     "richMarkdownEditor": {
       "imageUrl": "图像 URL",
@@ -4495,7 +4460,6 @@
       "showFullOutput": "显示完整输出"
     },
     "nativeChatRenderData": {
-      "defaultAgentLabel": "智能体",
       "emptyTitle": "与 {{agent}} 开始聊天",
       "errorTitle": "无法加载对话",
       "errorMessage": "无法读取此对话，终端视图仍可正常使用",
@@ -4616,9 +4580,7 @@
     "sheets": {
       "browser": "浏览器",
       "chat": "聊天",
-      "cli": "CLI",
       "cliOnly": "仅限 CLI",
-      "chatOnly": "仅限聊天",
       "saveChangesTo": "要保存对 {{name}} 的更改吗？",
       "saveChangesToNotes": "要保存对 {{count}} 份笔记的更改吗？",
       "editsOnPhone": "你的编辑仅保存在此手机上",
@@ -4633,7 +4595,8 @@
       "markdownNote": "Markdown 笔记",
       "newTab": "新标签页",
       "notesCopied": "注释已复制",
-      "notesHint": "选择接收当前注释的智能体会话",
+      "notesHint": "用这些笔记开始新聊天，或复制笔记。",
+      "newChat": "新建聊天",
       "removeShortcutMessage": "移除此自定义快捷键？",
       "renameTerminal": "重命名终端",
       "sendReviewNotes": "发送评审备注",
@@ -4789,7 +4752,6 @@
       "checkHostHint": "检查主机连接",
       "copyNotesHint": "改为复制笔记",
       "detectingAgents": "正在检测智能体",
-      "newSessionHint": "新建智能体会话",
       "noEnabledAgents": "无已启用的智能体",
       "otherServerAgents": "其他服务器上的智能体",
       "pairServerHint": "直接与该服务器配对",
@@ -4862,6 +4824,7 @@
       "compactAfterSending": "你之前的消息仍在发送中。发送完成后再运行 /compact",
       "continuationSuperseded": "此聊天已有后续进展。请查看最新消息后再继续",
       "conversationCleared": "此对话已被清除",
+      "chatReadOnly": "此聊天仅供查看。",
       "goalsUnsupported": "此智能体不支持目标",
       "goalsDisabled": "此智能体的配置中已关闭目标功能，因此目标未更改。",
       "historyUnavailable": "imeteo 目前无法打开此聊天的历史记录",
@@ -5158,7 +5121,6 @@
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "无法打开链接。请重试",
-      "socialProfile": "imeteo 的 X 主页",
       "sourceCode": "imeteo 源代码",
       "tagline": "助力开发者百倍提效的开源智能体 IDE",
       "title": "关于",
@@ -5237,7 +5199,6 @@
       "tuiDescription": "在终端中操控智能体。"
     },
     "menuScreen": {
-      "privacyPolicy": "隐私政策",
       "support": "支持"
     },
     "nativeChatText": {
@@ -6263,7 +6224,8 @@
       "topLevelComment": "顶层评论"
     },
     "listState": {
-      "loading": "正在加载任务…"
+      "loading": "正在加载任务…",
+      "unavailable": "任务不可用"
     },
     "connectionPresentation": {
       "connectToHost": "连接主机后即可加载任务",
@@ -6769,6 +6731,15 @@
       "body": "此版本的应用无法打开它下载的工作区。"
     }
   },
+  "workbench": {
+    "chatAssistant": "助理",
+    "chatDefaults": "聊天默认设置",
+    "chatOnly": "仅聊天",
+    "chatOnlyDescription": "只回复消息，不运行命令，也不使用连接器或工具。",
+    "historyReadOnly": "此聊天仅供查看。新建聊天即可继续。",
+    "automationHostUpdate": "请更新 imeteo 后使用定时聊天。",
+    "automationChatUnavailable": "此主机的内置聊天不可用。请更新或重新安装 imeteo。"
+  },
   "workspace": {
     "branchChoice": {
       "automaticName": "自动命名",
@@ -6865,7 +6836,6 @@
       "wslBridgeOfflineDrive": "通过 {{distro}} 打开的 Windows 驱动器项目已离线。请在电脑上以其 Windows 驱动器路径打开，或从 imeteo 中移除。",
       "allAutomations": "全部自动化",
       "schedule": "日程",
-      "agent": "智能体",
       "project": "项目",
       "unavailable": "不可用",
       "workspace": "工作区",
@@ -6907,7 +6877,6 @@
       "savedTarget": "已保存的目标",
       "savedWorkspace": "已保存的工作区",
       "loadMoreWorkspaces": "加载更多工作区",
-      "installAndEnableAnAgentOnThisHostThenRetry": "请在此主机上安装并启用智能体，然后重试",
       "loadingAutomations": "正在加载自动化…",
       "recentRuns": "最近运行",
       "outcome": "结果",
@@ -7010,7 +6979,6 @@
       "done": "完成",
       "noMatchingRuns": "没有匹配的运行记录",
       "needsNewerOrca": "在这里运行自动化需要此更新",
-      "agentVerificationNeedsNewerOrca": "检查此项目的智能体需要更新的版本。",
       "outputTruncated": "输出已被主机截断",
       "once": "一次"
     },
@@ -7435,6 +7403,7 @@
     }
   },
   "bots": {
+    "newSideChat": "新建支线聊天",
     "link": {
       "updateOrca": "更新 imeteo",
       "openRequestFailed": "无法打开请求",
@@ -7502,9 +7471,6 @@
       "staleNever": "从不",
       "staleDays": "{{days}} 天",
       "paused": "已暂停",
-      "agent": "智能体",
-      "agentAndModel": "智能体和模型",
-      "chatDefault": "你的聊天默认设置",
       "computer": "电脑",
       "schedule": "计划",
       "items": "事项",
@@ -7548,7 +7514,7 @@
       "computerDetail": "运行此 bot 的聊天、工具和自动化",
       "copyFailed": "无法复制",
       "deleteDetailNoPath": "它的文件夹会保留在 {{host}} 上，连同其灵魂与记忆",
-      "backToAgent": "返回智能体和模型",
+      "backToModel": "返回模型",
       "tidyEveryDayLine": "每天 {{time}} 之后",
       "tidyEveryWeekLine": "每 7 天 {{time}} 之后",
       "backToChat": "返回对话"
@@ -7560,8 +7526,6 @@
       "description": "{{name}} 会保留其灵魂与记忆，但不会保留此对话",
       "sheetLabel": "主聊天"
     },
-    "sideChatsWith": "与 {{name}} 的支线聊天",
-    "newAgentChat": "新的 {{agent}} 聊天",
     "upNext": {
       "title": "建议",
       "looked": "巡视于 {{time}}",
@@ -7610,18 +7574,13 @@
       "runsOn": "运行于",
       "cantReach": "无法连接到 {{host}}。请选择其他电脑",
       "otherAccount": "{{host}} 使用自己的 imeteo 账户（{{email}}）。它的 bots 会以该账户发帖和连接",
-      "agent": "智能体",
       "computer": "电脑",
       "computerMessage": "bot 运行的位置",
-      "agentOn": "位于 {{host}}",
-      "noAgent": "无",
       "noChatAgents": "{{host}} 上没有可用的聊天智能体",
       "botsOffOn": "{{host}} 上的 Bots 已关闭",
       "updateDesktopFirst": "请先更新 {{host}} 上的 imeteo",
       "checking": "检查中…",
       "longerPurposeNeedsNewerOrca": "用途超过 200 个字符。请缩短，或更新以支持更长的内容。",
-      "agentAsked": "{{bot}} 要求使用 {{agent}}。",
-      "agentAskedUnavailableOn": "{{bot}} 要求使用 {{agent}}，但 {{computer}} 无法运行它。",
       "unreachable": "无法连接到 {{host}}。",
       "template": "模板",
       "removeTemplate": "移除模板",
@@ -8705,17 +8664,6 @@
       "slackToo": "也会更改你的 bot 在 Slack 中的头像",
       "profile": "Bot 资料"
     },
-    "agentSwitch": {
-      "title": "将 {{name}} 切换到 {{agent}}？",
-      "action": "切换到 {{agent}}",
-      "changesHeading": "变更内容",
-      "homeChatContinuesOn": "主聊天将继续使用 {{agent}}",
-      "newChatsUse": "新聊天和自动化将使用 {{agent}}",
-      "groupsSwitchToo": "群组也会切换",
-      "staysSameHeading": "保持不变",
-      "keptItems": "主聊天记录、记忆、技能和工具",
-      "otherChatsKeep": "其他聊天保留各自原有的智能体"
-    },
     "tools": {
       "add": "添加工具",
       "addButton": "添加",
@@ -8893,8 +8841,7 @@
       "errors": {
         "signedOut": "要连接 {{service}}，请先让 {{host}} 登录 imeteo",
         "accountChanged": "{{host}} 的 imeteo 登录已变更。请重新开始",
-        "notRouted": "{{service}} 的页面必须在 imeteo 中 {{host}} 的浏览器里打开。请重新连接 {{host}}，然后重新开始",
-        "updateMobile": "请更新 imeteo 移动端以从此手机连接 {{service}}。"
+        "notRouted": "{{service}} 的页面必须在 imeteo 中 {{host}} 的浏览器里打开。请重新连接 {{host}}，然后重新开始"
       }
     },
     "slack": {
@@ -9036,7 +8983,9 @@
         "todoist": "添加、整理和完成任务",
         "zapier": "在你于 Zapier 中设置的应用里执行操作",
         "granola": "搜索会议笔记和转录",
-        "intercom": "搜索对话、联系人和文章"
+        "intercom": "搜索对话、联系人和文章",
+        "wecom": "调用企业微信 MCP 操作",
+        "dingtalk": "调用钉钉 MCP 操作"
       },
       "webhooks": {
         "line": "来自任意工具或脚本的事件"
@@ -9105,8 +9054,6 @@
       "addAnotherWorkspace": "添加其他工作区",
       "backShort": "返回",
       "addGitHubAccess": "添加仓库或组织",
-      "addBack": "重新添加",
-      "addBackNamed": "重新添加 {{name}}",
       "manageOn": "在 {{host}} 上管理"
     },
     "connector": {
@@ -9549,7 +9496,6 @@
         "signIn": "登录 Linear",
         "pickSubtitle": "选择 {{name}} 工作的工作区"
       },
-      "address": "linear.app/{{urlKey}}",
       "account": {
         "unlink": "取消关联 Linear 账户",
         "reconnect": "重新连接"
@@ -9611,7 +9557,6 @@
         "pickSubtitle": "选择它可以使用的仓库",
         "ipAllowList": "你所在组织的 IP 允许列表阻止了 imeteo。请在 GitHub 组织设置的“IP 允许列表”下开启“Enable IP allow list configuration for installed GitHub Apps”。"
       },
-      "allRepositoriesShort": "所有仓库",
       "ghSignedOut": {
         "line": "gh 已退出登录（{{host}}），请在该电脑上运行 gh auth login",
         "copy": "复制 {{text}}"
@@ -9875,7 +9820,6 @@
       "backLabel": "Bots",
       "reconnecting": "正在重新连接到 {{owner}} 的电脑…"
     },
-    "newAgentChatUnavailable": "不可用",
     "sharedAgents": {
       "ownerOffline": "{{ownerName}} 的电脑处于离线状态",
       "unshared": "此智能体已停止共享。",
@@ -10397,6 +10341,12 @@
   },
   "account": {
     "title": "账户",
+    "computers": {
+      "title": "我的设备",
+      "retry": "无法加载设备，点击重试",
+      "openFailed": "无法连接。请确认电脑在线后重试。",
+      "offline": "离线"
+    },
     "signIn": {
       "title": "登录 imeteo",
       "apple": "使用 Apple 继续",
@@ -10431,8 +10381,7 @@
     "noComputer": {
       "message": "在电脑上以 {{email}} 登录后，它就会显示在这里",
       "title": "在你的电脑上\n打开 imeteo",
-      "scan": "改为扫描二维码",
-      "waiting": "正在等待你的电脑"
+      "scan": "改为扫描二维码"
     },
     "signOut": {
       "title": "退出 imeteo 登录？",
@@ -10444,7 +10393,7 @@
       "scan": "扫描二维码",
       "or": "或",
       "title": "你的智能体，\n就在手机上",
-      "message": "扫描电脑上 imeteo 中的二维码，或直接登录"
+      "message": "登录后即可发现同账号下的主机，也可以扫描配对码。"
     },
     "workEmail": {
       "placeholder": "邮箱",

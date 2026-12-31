@@ -54,6 +54,9 @@ function applyMainWindowViewRequest(
       return
     case 'app-update':
       store.setUpdateCardCollapsed(false)
+      break
+    case 'tasks':
+      break
   }
 }
 

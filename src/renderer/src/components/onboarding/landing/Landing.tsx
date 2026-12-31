@@ -24,6 +24,8 @@ import {
 } from './landing-layout'
 import { LandingBotsSection } from './landing-bots'
 import { appStoreActions } from '@/store/actions'
+import { useBotsEnabled } from '@/lib/bot-catalog'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 
 function GitHubStarButton(): null {
   // The GitHub star nag is gone with the GitHub integration.
@@ -106,6 +108,32 @@ function PreflightBanner({
 }
 
 export default function Landing(): React.JSX.Element {
+  const developerToolsShown = useAppStoreKey('settings', showsDeveloperTools)
+  return developerToolsShown ? <DevelopmentLanding /> : <WeatherLanding />
+}
+
+function WeatherLanding(): React.JSX.Element {
+  const t = useTranslate()
+  const botsEnabled = useBotsEnabled()
+  return (
+    <div className="absolute inset-0 @container grid grid-cols-1 grid-rows-[1fr_auto_1fr] justify-items-center scrollbar-sleek overflow-auto bg-background wrap-anywhere">
+      <div className="row-start-2 flex w-full min-w-0 max-w-lg flex-col items-center gap-4 px-6 py-8 @max-xs:gap-3 @max-xs:px-4 @max-xs:py-4">
+        <LandingBrand title={t('landing.weather.title', 'Weather Desk')} />
+        <p className="text-center text-sm text-muted-foreground">
+          {botsEnabled
+            ? t(
+                'landing.weather.description',
+                'Create virtual employees for forecasting, warning monitoring, and weather services.'
+              )
+            : t('landing.weather.botsUnavailable', 'Virtual employees are turned off.')}
+        </p>
+        <LandingBotsSection />
+      </div>
+    </div>
+  )
+}
+
+function DevelopmentLanding(): React.JSX.Element {
   const t = useTranslate()
   const repos = useAppStoreKey('repos')
   const openModal = appStoreActions.openModal

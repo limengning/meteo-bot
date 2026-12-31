@@ -104,7 +104,7 @@ export function BotSidebarOptionsMenu({
     }) + Number(hostFiltered)
   // Only while team sharing is offered and something is shared with this account (or on to undo).
   const showHideShared = sharingOffered && (anyShared || view.hideSharedBots)
-  const title = t('bots.options.title', 'Bot options')
+  const title = t('bots.options.title', 'Digital employee options')
   const choices = BOT_SIDEBAR_SORT_CHOICES.map(({ id }) => ({
     id,
     label: BOT_SORT_LABELS[id](t),
@@ -114,9 +114,9 @@ export function BotSidebarOptionsMenu({
     <SidebarOptionsPopover
       ariaLabel={
         activeFilterCount > 0
-          ? t('bots.options.activeFilters', 'Bot options ({{count}} filters active)', {
+          ? t('bots.options.activeFilters', 'Digital employee options ({{count}} filters active)', {
               count: activeFilterCount,
-              defaultValue_one: 'Bot options ({{count}} filter active)'
+              defaultValue_one: 'Digital employee options ({{count}} filter active)'
             })
           : title
       }

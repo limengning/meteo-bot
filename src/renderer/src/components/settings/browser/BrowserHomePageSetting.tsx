@@ -66,7 +66,7 @@ export function BrowserHomePageSetting({
           }}
           placeholder={t(
             'auto.components.settings.BrowserHomePageSetting.37a30c5bfd',
-            'https://google.com'
+            'https://www.baidu.com'
           )}
           spellCheck={false}
           autoCapitalize="none"

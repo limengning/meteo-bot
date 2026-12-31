@@ -35,8 +35,7 @@
     "noComputer": {
       "message": "컴퓨터에서 {{email}}(으)로 로그인하면 여기에 표시됩니다.",
       "title": "컴퓨터에서\nimeteo를 여세요",
-      "scan": "대신 QR 코드 스캔",
-      "waiting": "컴퓨터를 기다리는 중"
+      "scan": "대신 QR 코드 스캔"
     },
     "signOut": {
       "title": "imeteo에서 로그아웃할까요?",
@@ -313,33 +312,6 @@
       "codeExpired": "이 코드는 만료되었거나 이미 사용되었습니다. 컴퓨터에 새 코드를 표시하세요."
     }
   },
-  "appMove": {
-    "play": {
-      "title": "imeteo가 이제 Google Play에 있습니다",
-      "description": "이 앱은 계속 사용할 수 있지만, 앞으로 업데이트는 Google Play를 통해 제공됩니다. 전환은 몇 분이면 끝납니다.",
-      "installTitle": "Google Play에서 imeteo 설치",
-      "installDescription": "지금 어디서든 설치할 수 있습니다.",
-      "openGooglePlay": "Google Play 열기",
-      "cantUseGooglePlay": "Google Play를 사용할 수 없습니다"
-    },
-    "download": {
-      "title": "새 imeteo 앱 받기",
-      "description": "이 앱은 계속 사용할 수 있지만, 앞으로 업데이트와 보안 패치는 새 앱을 통해 제공됩니다. 전환은 몇 분이면 끝납니다.",
-      "installTitle": "새 앱 다운로드",
-      "installDescription": "휴대폰에서 요청하면 브라우저가 앱을 설치하도록 허용하세요.",
-      "download": "다운로드",
-      "keepThisVersion": "이 버전 유지",
-      "keepThisVersionNote": "보안 패치를 받을 수 없습니다. 일주일 후에 다시 알려 드리겠습니다."
-    },
-    "pairTitle": "컴퓨터와 페어링",
-    "pairDescription": "컴퓨터의 imeteo에서 설정 → 모바일로 이동해 코드를 스캔하세요.",
-    "deleteTitle": "이 앱 삭제",
-    "deleteDescription": "새 앱에 에이전트가 표시되면 삭제하세요. 그때까지는 이 앱을 계속 사용하세요.",
-    "dataKept": "에이전트, 채팅, 워크스페이스는 컴퓨터에 저장되어 있으므로 새 앱에서도 모두 볼 수 있습니다.",
-    "banner": {
-      "seeHowToSwitch": "전환 방법 보기"
-    }
-  },
   "browser": {
     "clientHost": {
       "openOnNamed": "{{device}}에서 표시 중",
@@ -519,7 +491,6 @@
         "waiting": "답변 대기 중"
       },
       "offer": {
-        "unknownAgent": "{{bot}}의 에이전트를 인식할 수 없습니다. “편집”에서 선택하세요.",
         "takesOverOne": "워크스페이스 1개 인수 예정",
         "takesOverMany": "워크스페이스 {{count}}개 인수 예정",
         "created": "생성됨",
@@ -2250,21 +2221,12 @@
     "protocolBlockScreen": {
       "backToHosts": "호스트로 돌아가기",
       "getVersion": "imeteo {{version}} 받기",
-      "mobileTooOldAppStore": "이 호스트에는 더 최신 버전의 imeteo 모바일 앱이 필요합니다. App Store에서 imeteo 모바일을 업데이트한 후 이 호스트에 다시 연결하세요.",
-      "mobileTooOldGooglePlay": "이 호스트에는 더 최신 버전의 imeteo 모바일 앱이 필요합니다. Google Play에서 imeteo 모바일을 업데이트한 후 이 호스트에 다시 연결하세요.",
-      "mobileTooOldGitHubReleases": "이 호스트에는 더 최신 버전의 imeteo 모바일 앱이 필요합니다. GitHub Releases에서 imeteo 모바일을 업데이트한 후 이 호스트에 다시 연결하세요.",
-      "openAppStore": "App Store 열기",
-      "openGooglePlay": "Google Play 열기",
-      "openGitHubReleases": "GitHub Releases 열기",
       "refreshRecoveryNote": "이 메시지가 계속 표시되면 이 호스트를 제거한 후 다시 페어링하세요.",
       "refreshWorkspaceBody": "이 호스트용으로 캐시된 워크스페이스가 호스트에서 요구하는 버전보다 오래되었습니다. 이 호스트에 다시 연결하여 최신 버전을 다운로드하세요.",
       "desktopUpdateFeature": "이 휴대폰을 사용하려면 컴퓨터에 더 최신 버전의 imeteo가 필요합니다. 컴퓨터에서 imeteo를 열고 업데이트를 확인하세요.",
       "refreshWorkspaceTitle": "모바일 워크스페이스 새로고침",
       "updateMobileTitle": "imeteo 모바일 업데이트",
-      "updateRecoveryNote": "이미 업데이트하셨습니까? 호스트 화면으로 돌아가 연결을 새로고침하세요. 이 메시지가 계속 표시되면 이 호스트를 제거한 후 다시 페어링하세요.",
-      "workspaceNeedsUpdateAppStore": "이 호스트의 모바일 워크스페이스에는 더 최신 버전의 imeteo 모바일 앱이 필요합니다. App Store에서 imeteo 모바일을 업데이트한 후 이 호스트에 다시 연결하세요.",
-      "workspaceNeedsUpdateGooglePlay": "이 호스트의 모바일 워크스페이스에는 더 최신 버전의 imeteo 모바일 앱이 필요합니다. Google Play에서 imeteo 모바일을 업데이트한 후 이 호스트에 다시 연결하세요.",
-      "workspaceNeedsUpdateGitHubReleases": "이 호스트의 모바일 워크스페이스에는 더 최신 버전의 imeteo 모바일 앱이 필요합니다. GitHub Releases에서 imeteo 모바일을 업데이트한 후 이 호스트에 다시 연결하세요."
+      "updateRecoveryNote": "이미 업데이트하셨습니까? 호스트 화면으로 돌아가 연결을 새로고침하세요. 이 메시지가 계속 표시되면 이 호스트를 제거한 후 다시 페어링하세요."
     },
     "richMarkdownEditor": {
       "imageUrl": "이미지 URL",
@@ -4551,7 +4513,6 @@
       "showFullOutput": "전체 출력 보기"
     },
     "nativeChatRenderData": {
-      "defaultAgentLabel": "에이전트",
       "emptyTitle": "{{agent}}과(와) 채팅 시작",
       "errorTitle": "대화를 로드할 수 없습니다.",
       "errorMessage": "대화를 읽지 못했습니다. 터미널 보기는 계속 사용할 수 있습니다.",
@@ -4673,9 +4634,7 @@
       "more": "더 보기",
       "browser": "브라우저",
       "chat": "채팅",
-      "cli": "CLI",
       "cliOnly": "CLI 전용",
-      "chatOnly": "채팅 전용",
       "saveChangesTo": "{{name}}의 변경 사항을 저장할까요?",
       "saveChangesToNotes": "노트 {{count}}개의 변경 사항을 저장할까요?",
       "editsOnPhone": "편집한 내용은 이 휴대폰에만 있습니다.",
@@ -4845,7 +4804,6 @@
       "checkHostHint": "호스트 연결을 확인하세요.",
       "copyNotesHint": "대신 메모를 복사하세요.",
       "detectingAgents": "에이전트 감지 중",
-      "newSessionHint": "새 에이전트 세션",
       "noEnabledAgents": "활성화된 에이전트 없음",
       "otherServerAgents": "다른 서버의 에이전트",
       "pairServerHint": "해당 서버와 직접 페어링하세요.",
@@ -5214,7 +5172,6 @@
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "링크를 열지 못했습니다. 다시 시도하세요.",
-      "socialProfile": "imeteo X 프로필",
       "sourceCode": "imeteo 소스 코드",
       "tagline": "100배의 성과를 내는 개발자를 위한 오픈 소스 에이전트 IDE",
       "title": "정보",
@@ -5293,7 +5250,6 @@
       "tuiDescription": "터미널에서 에이전트를 제어합니다."
     },
     "menuScreen": {
-      "privacyPolicy": "개인정보 처리방침",
       "support": "지원"
     },
     "nativeChatText": {
@@ -6921,7 +6877,6 @@
       "wslBridgeOfflineDrive": "{{distro}}을(를) 통해 연 Windows 드라이브 프로젝트는 오프라인입니다. 컴퓨터에서 Windows 드라이브 경로로 열거나 imeteo에서 제거하세요.",
       "allAutomations": "모든 자동화",
       "schedule": "일정",
-      "agent": "에이전트",
       "project": "프로젝트",
       "unavailable": "사용할 수 없음",
       "workspace": "워크스페이스",
@@ -6964,7 +6919,6 @@
       "savedTarget": "저장된 대상",
       "savedWorkspace": "저장된 워크스페이스",
       "loadMoreWorkspaces": "워크스페이스 더 불러오기",
-      "installAndEnableAnAgentOnThisHostThenRetry": "이 호스트에 에이전트를 설치하고 활성화한 후 다시 시도하세요.",
       "loadingAutomations": "자동화 불러오는 중…",
       "recentRuns": "최근 실행",
       "outcome": "결과",
@@ -7067,7 +7021,6 @@
       "done": "완료",
       "noMatchingRuns": "일치하는 실행이 없습니다",
       "needsNewerOrca": "여기에서 자동화를 실행하려면 필요합니다",
-      "agentVerificationNeedsNewerOrca": "이 프로젝트의 에이전트를 확인하려면 더 최신 버전이 필요합니다.",
       "once": "한 번"
     },
     "orphanIssues": {
@@ -7619,8 +7572,7 @@
       "errors": {
         "signedOut": "{{service}}을(를) 연결하려면 {{host}}에서 imeteo에 로그인하세요.",
         "accountChanged": "{{host}}의 imeteo 로그인이 변경되었습니다. 다시 시작하세요.",
-        "notRouted": "{{host}}에서는 {{service}} 페이지를 imeteo 브라우저에서 열어야 합니다. {{host}}을(를) 다시 연결한 다음 다시 시작하세요.",
-        "updateMobile": "이 휴대폰에서 {{service}}을(를) 연결하려면 imeteo 모바일을 업데이트하세요."
+        "notRouted": "{{host}}에서는 {{service}} 페이지를 imeteo 브라우저에서 열어야 합니다. {{host}}을(를) 다시 연결한 다음 다시 시작하세요."
       }
     },
     "cloudSignIn": {
@@ -7845,8 +7797,6 @@
       "addAnotherWorkspace": "다른 워크스페이스 추가",
       "backShort": "뒤로",
       "addGitHubAccess": "저장소 또는 조직 추가",
-      "addBack": "다시 추가",
-      "addBackNamed": "{{name}} 다시 추가",
       "manageOn": "{{host}}에서 관리"
     },
     "connector": {
@@ -7931,7 +7881,6 @@
         "signIn": "Linear에 로그인",
         "pickSubtitle": "{{name}}이(가) 작업할 워크스페이스를 선택하세요"
       },
-      "address": "linear.app/{{urlKey}}",
       "account": {
         "unlink": "Linear 계정 연결 해제",
         "reconnect": "다시 연결"
@@ -7993,7 +7942,6 @@
         "pickSubtitle": "작업할 수 있는 저장소를 선택하세요",
         "ipAllowList": "조직의 IP 허용 목록이 imeteo를 차단하고 있습니다. GitHub 조직 설정의 IP 허용 목록에서 \"Enable IP allow list configuration for installed GitHub Apps\"를 켜세요."
       },
-      "allRepositoriesShort": "모든 저장소",
       "ghSignedOut": {
         "line": "{{host}}에서 gh에 로그인되어 있지 않습니다. 해당 컴퓨터에서 gh auth login을 실행하세요.",
         "copy": "{{text}} 복사"
@@ -8126,9 +8074,6 @@
       "staleNever": "없음",
       "staleDays": "{{days}}일",
       "paused": "일시 중지됨",
-      "agent": "에이전트",
-      "agentAndModel": "에이전트 및 모델",
-      "chatDefault": "채팅 기본값",
       "computer": "컴퓨터",
       "schedule": "일정",
       "items": "항목",
@@ -8171,7 +8116,6 @@
       "computerDetail": "이 봇의 채팅, 도구, 자동화를 실행",
       "copyFailed": "복사하지 못함",
       "deleteDetailNoPath": "소울과 메모리가 있는 폴더는 {{host}}에 남습니다.",
-      "backToAgent": "에이전트 및 모델로 돌아가기",
       "useChatDefaults": "채팅 기본값 사용",
       "tidyEveryDayLine": "매일 {{time}} 이후",
       "tidyEveryWeekLine": "7일마다 {{time}} 이후",
@@ -8184,8 +8128,6 @@
       "description": "{{name}}은(는) 소울과 메모리는 유지하지만 이 대화는 유지하지 않습니다.",
       "sheetLabel": "홈 채팅"
     },
-    "sideChatsWith": "{{name}}과(와) 사이드 채팅",
-    "newAgentChat": "새 {{agent}} 채팅",
     "upNext": {
       "title": "제안",
       "looked": "{{time}}에 둘러봄",
@@ -9050,17 +8992,6 @@
       "color": "색상",
       "profile": "봇 프로필"
     },
-    "agentSwitch": {
-      "title": "{{name}}을(를) {{agent}}(으)로 전환할까요?",
-      "action": "{{agent}}(으)로 전환",
-      "changesHeading": "변경되는 항목",
-      "homeChatContinuesOn": "홈 채팅은 {{agent}}에서 계속됩니다",
-      "newChatsUse": "새 채팅 및 자동화는 {{agent}}을(를) 사용합니다",
-      "groupsSwitchToo": "그룹도 함께 전환됩니다",
-      "staysSameHeading": "유지되는 항목",
-      "keptItems": "홈 채팅 기록, 메모리, 스킬 및 도구",
-      "otherChatsKeep": "다른 채팅은 기존 에이전트를 유지합니다"
-    },
     "tools": {
       "add": "도구 추가",
       "addButton": "추가",
@@ -9777,18 +9708,13 @@
       "runsOn": "실행 위치",
       "cantReach": "{{host}}에 연결할 수 없습니다. 다른 컴퓨터를 선택하세요.",
       "otherAccount": "{{host}}은(는) 자체 imeteo 계정({{email}})을 사용합니다. 해당 컴퓨터의 봇은 그 계정으로 게시하고 연결합니다.",
-      "agent": "에이전트",
       "computer": "컴퓨터",
       "computerMessage": "봇이 실행되는 위치입니다.",
-      "agentOn": "{{host}}에서 실행됩니다.",
-      "noAgent": "없음",
       "noChatAgents": "{{host}}에서 사용할 수 있는 채팅 에이전트가 없습니다.",
       "botsOffOn": "{{host}}에서 봇이 꺼져 있음",
       "updateDesktopFirst": "먼저 {{host}}의 imeteo를 업데이트하세요",
       "checking": "확인 중…",
       "longerPurposeNeedsNewerOrca": "용도가 200자를 넘습니다. 줄이거나 업데이트하면 더 길게 쓸 수 있습니다.",
-      "agentAsked": "{{bot}}에서 {{agent}} 사용을 요청했습니다.",
-      "agentAskedUnavailableOn": "{{bot}}에서 {{agent}} 사용을 요청했지만 {{computer}}에서는 실행할 수 없습니다.",
       "unreachable": "{{host}}에 연결할 수 없습니다.",
       "template": "템플릿",
       "removeTemplate": "템플릿 제거",
@@ -9807,7 +9733,6 @@
       "backLabel": "봇",
       "reconnecting": "{{owner}}의 컴퓨터에 다시 연결 중…"
     },
-    "newAgentChatUnavailable": "사용할 수 없음",
     "sharedAgents": {
       "ownerOffline": "{{ownerName}}님의 컴퓨터가 오프라인입니다",
       "unshared": "이 에이전트는 더 이상 공유되지 않습니다.",

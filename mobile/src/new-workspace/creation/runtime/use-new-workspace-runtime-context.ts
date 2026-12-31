@@ -1,24 +1,9 @@
 import { optionalSettingsRead } from '../../../settings/mobile-settings-read-operations'
 import { useCallback, useEffect, useState } from 'react'
 import type { PersistedTrustedOrcaHooks } from '../../../../../src/shared/workspace-setup/orca-yaml-hook-types'
-import type { RpcAcceptedResult } from '../../../transport/rpc/rpc-accepted-result'
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
-import type { RpcResponse } from '../../../transport/rpc/rpc-wire-types'
-import {
-  taskLinearStatusRead,
-  taskPreflightRead
-} from '../../../tasks/screen-state/mobile-task-runtime-operations'
-import {
-  filterAvailableTaskProviders,
-  normalizeVisibleTaskProviders,
-  type TaskProvider
-} from '../../../../../src/shared/work-items/task-providers'
-import {
-  readJiraConnectionProbeReply,
-  type MobileJiraConnection
-} from '../../../tasks/providers/jira/jira-mobile-connection'
-import { jiraConnectionStatusProbe } from '../../../tasks/providers/jira/mobile-jira-operations'
-import { useMobileJiraConnectionState } from '../../../tasks/providers/jira/use-mobile-jira-connection-state'
+import { taskPreflightRead } from '../../../tasks/screen-state/mobile-task-runtime-operations'
+import { normalizeVisibleTaskProviders } from '../../../../../src/shared/work-items/task-providers'
 import type { NewWorktreeRuntimeSettings } from './new-worktree-agent-selection'
 import { newWorkspaceUiStateRead } from './new-workspace-operations'
 import {
@@ -26,20 +11,7 @@ import {
   writeCachedDefaultWorktreeHost
 } from './use-desktop-default-worktree-host'
 
-function readProbeMember(payload: unknown, key: string): unknown {
-  return payload == null ? undefined : Object(payload)[key]
-}
-
-function settledValue(
-  entry: PromiseSettledResult<RpcResponse>,
-  interpret: (reply: RpcResponse) => RpcAcceptedResult<unknown>
-): unknown {
-  if (entry.status !== 'fulfilled') {
-    return undefined
-  }
-  const verdict = interpret(entry.value)
-  return verdict.accepted ? verdict.value : undefined
-}
+type WorkspaceSourceProvider = 'github' | 'gitlab'
 
 type OwnedRuntimeContext = {
   owner: { hostId: string | undefined; serverId: string | undefined }
@@ -47,14 +19,15 @@ type OwnedRuntimeContext = {
   defaultWorktreeHostId: NewWorktreeRuntimeSettings['defaultWorktreeHostId']
   defaultWorktreeHostAccepted: boolean
   trustedOrcaHooks: PersistedTrustedOrcaHooks
-  availableProviders: TaskProvider[]
+  availableProviders: WorkspaceSourceProvider[]
 }
 
 export function useNewWorkspaceRuntimeContext(
   client: RpcClient | null,
   visible: boolean,
-  hostId?: string,
-  serverId?: string
+  hostId: string | undefined,
+  serverId: string | undefined,
+  tasksSupported: boolean
 ): {
   runtimeSettings: NewWorktreeRuntimeSettings | null
   defaultWorktreeHostId: NewWorktreeRuntimeSettings['defaultWorktreeHostId']
@@ -62,8 +35,7 @@ export function useNewWorkspaceRuntimeContext(
   setRuntimeSettings: (settings: NewWorktreeRuntimeSettings) => void
   trustedOrcaHooks: PersistedTrustedOrcaHooks
   setTrustedOrcaHooks: (trust: PersistedTrustedOrcaHooks) => void
-  availableProviders: TaskProvider[]
-  jiraConnection: MobileJiraConnection
+  availableProviders: WorkspaceSourceProvider[]
 } {
   // Owned by the selected host, not the client object, which is rebuilt when any server's relay
   // changes. A fresh owner per selection keeps A -> B -> A from reviving the first A's callbacks.
@@ -91,7 +63,7 @@ export function useNewWorkspaceRuntimeContext(
   const defaultWorktreeHostId = matchesOwner ? context.defaultWorktreeHostId : null
   const defaultWorktreeHostAccepted = matchesOwner ? context.defaultWorktreeHostAccepted : false
   const trustedOrcaHooks = matchesOwner ? context.trustedOrcaHooks : {}
-  const availableProviders = matchesOwner ? context.availableProviders : []
+  const availableProviders = matchesOwner && tasksSupported ? context.availableProviders : []
   const publish = useCallback(
     (patch: Partial<Omit<OwnedRuntimeContext, 'owner'>>) => {
       setContext((current) => (current.owner === owner ? { ...current, ...patch } : current))
@@ -106,23 +78,18 @@ export function useNewWorkspaceRuntimeContext(
     (trust: PersistedTrustedOrcaHooks) => publish({ trustedOrcaHooks: trust }),
     [publish]
   )
-  // Tasks can offer Jira setup; the composer requires a connected site.
-  const [jiraConnection, setJiraConnection] = useMobileJiraConnectionState(
-    client,
-    visible ? `visible:${hostId ?? ''}` : 'hidden'
-  )
-
   useEffect(() => {
     if (!visible || !client) {
       return
     }
     let stale = false
     void (async () => {
-      const probes = Promise.allSettled([
-        taskPreflightRead.request(client),
-        taskLinearStatusRead.request(client)
-      ])
-      const jiraProbe = Promise.allSettled([jiraConnectionStatusProbe.request(client)])
+      const preflight = tasksSupported
+        ? taskPreflightRead
+            .request(client)
+            .then(taskPreflightRead.interpret)
+            .catch(() => null)
+        : null
       const defaultHostReadToken =
         !serverId && hostId ? beginDefaultWorktreeHostRead(hostId) : undefined
       // Publish an accepted defaultWorktreeHostId as soon as settings settles while keeping runtimeSettings batched with UI state.
@@ -173,35 +140,31 @@ export function useNewWorkspaceRuntimeContext(
         }
       }
 
-      const [preflightRes, linearRes] = await probes
+      const probe = await preflight
       if (stale) {
         return
       }
-      const glabInstalled =
-        readProbeMember(
-          readProbeMember(settledValue(preflightRes, taskPreflightRead.interpret), 'glab'),
-          'installed'
-        ) === true
-      const linearConnected =
-        readProbeMember(settledValue(linearRes, taskLinearStatusRead.interpret), 'connected') ===
-        true
+      const glabInstalled = probe?.accepted && probe.value.glab?.installed === true
       const visibleProviders = normalizeVisibleTaskProviders(settingsValue?.visibleTaskProviders)
-      const availableProviders = filterAvailableTaskProviders(visibleProviders, {
-        gitlabInstalled: glabInstalled,
-        linearConnected
-      }).filter((provider) => visibleProviders.includes(provider))
+      const availableProviders = visibleProviders.filter(
+        (provider): provider is WorkspaceSourceProvider =>
+          provider === 'github' || (provider === 'gitlab' && glabInstalled === true)
+      )
       publish({ availableProviders })
-      const [jiraRes] = await jiraProbe
-      if (!stale) {
-        setJiraConnection(
-          readJiraConnectionProbeReply(jiraRes.status === 'fulfilled' ? jiraRes.value : null)
-        )
-      }
     })()
     return () => {
       stale = true
     }
-  }, [visible, client, hostId, serverId, publish, setRuntimeSettings, setTrustedOrcaHooks])
+  }, [
+    visible,
+    client,
+    hostId,
+    serverId,
+    tasksSupported,
+    publish,
+    setRuntimeSettings,
+    setTrustedOrcaHooks
+  ])
 
   return {
     runtimeSettings,
@@ -210,7 +173,6 @@ export function useNewWorkspaceRuntimeContext(
     setRuntimeSettings,
     trustedOrcaHooks,
     setTrustedOrcaHooks,
-    availableProviders,
-    jiraConnection
+    availableProviders
   }
 }

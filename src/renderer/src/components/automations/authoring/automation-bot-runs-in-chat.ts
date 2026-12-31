@@ -1,4 +1,5 @@
 import { translate } from '@/i18n/i18n'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 import { botAgentLabel } from '@/components/bots/core/bot-presentation'
 import { getAgentLabel } from './automation-draft-model'
 import type {
@@ -18,6 +19,9 @@ export function runsOnChatAgent(automation: Pick<Automation, 'bot'>): boolean {
 
 /** The agent an automation's runs start on, by name. */
 export function automationAgentLabel(automation: Pick<Automation, 'bot' | 'agentId'>): string {
+  if (!AGENT_SELECTION_UI_VISIBLE) {
+    return translate('workbench.chatAssistant', 'Assistant')
+  }
   if (runsOnChatAgent(automation)) {
     return translate('automations.botTarget.agentInChat', "This chat's agent")
   }

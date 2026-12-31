@@ -1,162 +1,238 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Download, Loader2, Store } from 'lucide-react'
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
+import type { RuntimeClientTarget } from '#shared/remote-runtime/host-catalog/runtime-client-target'
+import { createNonSecureContextUuid } from '#shared/identifiers/non-secure-context-uuid'
+import { MarketCatalog } from '@/components/market/MarketCatalog'
+import {
+  useMarketErrorMessage,
+  useMarketPreview,
+  type MarketSelection
+} from '@/components/market/use-market-preview'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogTitle
+} from '@/components/ui/dialog'
+import { INSTALLED_AGENT_SKILLS_CHANGED_EVENT } from '@/hooks/skills/discovery/installed-agent-skills-change-event'
 import { useTranslate } from '@/i18n/use-translate'
-import { SKILL_INSTALL_UPDATE_REQUIRED_MESSAGE } from '../../../../../shared/skills/capabilities/skill-install-capability'
-import { createNonSecureContextUuid } from '../../../../../shared/identifiers/non-secure-context-uuid'
-import type { MarketSkillItem } from '../../../../../shared/skills/sharing/skill-sharing-contract'
+import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
+import { skillInstallResultLabel } from '../installation/skill-install-result-label'
+import { skillDisplayText } from '@/lib/skills/skill-display-text'
+
+function SkillMarketView({
+  target,
+  hostLabel,
+  preselectName,
+  installing,
+  setInstalling,
+  onClose
+}: {
+  target: RuntimeClientTarget
+  hostLabel: string
+  preselectName: string | null
+  installing: boolean
+  setInstalling: (busy: boolean) => void
+  onClose: () => void
+}): React.JSX.Element {
+  const t = useTranslate()
+  const errorMessage = useMarketErrorMessage()
+  const [selection, setSelection] = useState<MarketSelection | null>(null)
+  const [outcome, setOutcome] = useState<{
+    selection: MarketSelection
+    complete: boolean
+    message: string
+  } | null>(null)
+  const selected = selection?.target === target ? selection : null
+  const preview = useMarketPreview('skill', selected)
+  const detail = preview.status === 'ready' ? preview.release : null
+  const result = outcome?.selection === selected ? outcome : null
+
+  const install = async (): Promise<void> => {
+    if (!selected || !detail || installing || result?.complete) {
+      return
+    }
+    setInstalling(true)
+    setOutcome(null)
+    void callRuntimeRpc(
+      selected.target,
+      'market.installSkill',
+      {
+        name: detail.name,
+        version: detail.version,
+        operationId: createNonSecureContextUuid()
+      },
+      { timeoutMs: 5 * 60_000, wake: true }
+    )
+      .then((installed) => {
+        const changed =
+          installed.status === 'installed' ||
+          installed.status === 'updated' ||
+          installed.status === 'partial'
+        if (changed) {
+          window.dispatchEvent(new Event(INSTALLED_AGENT_SKILLS_CHANGED_EVENT))
+        }
+        setOutcome({
+          selection: selected,
+          complete: changed || installed.status === 'unchanged',
+          message:
+            installed.status === 'conflict'
+              ? t(
+                  'market.skillConflict',
+                  'A local skill with this name has changes or is not managed here. It was not replaced.'
+                )
+              : skillInstallResultLabel(installed, t)
+        })
+      })
+      .catch((error: unknown) => {
+        setOutcome({
+          selection: selected,
+          complete: false,
+          message: errorMessage(
+            error,
+            t('auto.components.skills.market.installFailed', 'Install failed')
+          )
+        })
+      })
+      .finally(() => {
+        setInstalling(false)
+      })
+  }
+
+  return (
+    <>
+      <div className={selected ? 'hidden' : 'flex min-h-0 flex-1 flex-col'}>
+        <MarketCatalog
+          kind="skill"
+          target={target}
+          initialQuery={preselectName ?? ''}
+          onSelect={(item) => setSelection({ target, item })}
+        />
+      </div>
+      {selected ? (
+        <>
+          <section className="scrollbar-sleek min-h-0 flex-1 space-y-3 overflow-y-auto">
+            <h3 className="text-sm font-medium wrap-anywhere">
+              {skillDisplayText(selected.item.name) ?? selected.item.name}
+            </h3>
+            {preview.status === 'loading' ? (
+              <p role="status" className="text-sm text-muted-foreground">
+                {t('market.loadingRelease', 'Reading release details…')}
+              </p>
+            ) : preview.status === 'failed' ? (
+              <p role="alert" className="text-sm text-destructive">
+                {errorMessage(
+                  preview.error,
+                  t('market.releaseFailed', 'Could not load this release.')
+                )}
+              </p>
+            ) : (
+              <>
+                {preview.release.description ? (
+                  <p className="text-sm break-words">
+                    {skillDisplayText(preview.release.description)}
+                  </p>
+                ) : null}
+                <p className="text-sm text-muted-foreground">
+                  {t('market.skillTarget', 'Version {{version}} · Install globally on {{host}}', {
+                    version: preview.release.version,
+                    host: hostLabel
+                  })}
+                </p>
+                <p className="rounded-md border border-border p-3 text-sm">
+                  {t(
+                    'market.skillTrust',
+                    'Skills can contain instructions and scripts used by agents. Only install skills from publishers you trust.'
+                  )}
+                </p>
+              </>
+            )}
+            {result ? (
+              <p
+                role={result.complete ? 'status' : 'alert'}
+                className={result.complete ? 'text-sm' : 'text-sm text-destructive'}
+              >
+                {result.message}
+              </p>
+            ) : null}
+          </section>
+          <DialogFooter>
+            <Button variant="ghost" disabled={installing} onClick={() => setSelection(null)}>
+              {t('bots.apps.back', 'Back')}
+            </Button>
+            {result?.complete ? (
+              <Button onClick={onClose}>{t('market.done', 'Done')}</Button>
+            ) : (
+              <Button disabled={!detail || installing} onClick={() => void install()}>
+                {installing ? (
+                  <Loader2 className="animate-spin motion-reduce:animate-none" />
+                ) : (
+                  <Download />
+                )}
+                {installing
+                  ? t('auto.components.skills.market.installing', 'Installing…')
+                  : t('auto.components.skills.market.install', 'Install')}
+              </Button>
+            )}
+          </DialogFooter>
+        </>
+      ) : null}
+    </>
+  )
+}
 
 export function SkillMarketDialog({
   open,
+  target,
+  hostLabel,
   preselectName,
   onOpenChange
 }: {
   open: boolean
+  target: RuntimeClientTarget | null
+  hostLabel: string | null
   preselectName: string | null
   onOpenChange: (open: boolean) => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const [query, setQuery] = useState('')
-  const [items, setItems] = useState<MarketSkillItem[]>([])
-  const [loading, setLoading] = useState(false)
-  const [loadFailed, setLoadFailed] = useState(false)
-  const [installing, setInstalling] = useState<string | null>(null)
-  const [outcome, setOutcome] = useState<{ name: string; ok: boolean; message: string } | null>(
-    null
-  )
-
-  const load = useCallback((keyword: string): void => {
-    setLoading(true)
-    setLoadFailed(false)
-    window.api.skills
-      .marketList(keyword)
-      .then((result) => setItems(result.packages))
-      .catch(() => setLoadFailed(true))
-      .finally(() => setLoading(false))
-  }, [])
-
-  useEffect(() => {
-    if (!open) {
-      return
-    }
-    setQuery(preselectName ?? '')
-    load(preselectName ?? '')
-  }, [load, open, preselectName])
-
-  const install = (name: string): void => {
-    setInstalling(name)
-    setOutcome(null)
-    void window.api.skills
-      .marketInstall({
-        skillName: name,
-        destination: { scope: 'global' },
-        operationId: createNonSecureContextUuid()
-      })
-      .then((operation) => {
-        if (operation.status === 'unsupported') {
-          setOutcome({ name, ok: false, message: SKILL_INSTALL_UPDATE_REQUIRED_MESSAGE })
-          return
-        }
-        if (operation.status === 'ok') {
-          setOutcome({
-            name,
-            ok: true,
-            message: t('auto.components.skills.market.installSuccess', 'Installed')
-          })
-          load(query)
-          return
-        }
-        setOutcome({
-          name,
-          ok: false,
-          message: t('auto.components.skills.market.installFailed', 'Install failed')
-        })
-      })
-      .catch(() => {
-        setInstalling(null)
-        setOutcome({
-          name,
-          ok: false,
-          message: t('auto.components.skills.market.installFailed', 'Install failed')
-        })
-      })
-      .finally(() => setInstalling(null))
-  }
-
+  const [installing, setInstalling] = useState(false)
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-[560px] flex-col gap-3 sm:max-w-2xl">
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!installing) {
+          onOpenChange(next)
+        }
+      }}
+    >
+      <DialogContent
+        surface="security"
+        showCloseButton={!installing}
+        className="flex h-140 max-h-[calc(100dvh-2rem)] flex-col sm:max-w-xl"
+      >
         <DialogTitle className="flex items-center gap-2">
           <Store className="size-4" />
           {t('auto.components.skills.market.title', 'Skill marketplace')}
         </DialogTitle>
-        <form
-          className="flex gap-2"
-          onSubmit={(event) => {
-            event.preventDefault()
-            load(query)
-          }}
-        >
-          <Input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={t('auto.components.skills.market.search', 'Search skills')}
+        <DialogDescription>
+          {t('market.skillDescription', 'Find skills published on the imeteo open platform.')}
+        </DialogDescription>
+        {open && target ? (
+          <SkillMarketView
+            target={target}
+            hostLabel={hostLabel ?? t('market.thisComputer', 'This computer')}
+            preselectName={preselectName}
+            installing={installing}
+            setInstalling={setInstalling}
+            onClose={() => onOpenChange(false)}
           />
-          <Button type="submit" variant="outline" size="sm">
-            {t('auto.components.skills.SkillsPage.cb142070b4', 'Refresh')}
-          </Button>
-        </form>
-        {loadFailed ? (
-          <div className="py-8 text-center text-sm text-muted-foreground">
-            {t('auto.components.skills.market.loadFailed', 'Failed to load the marketplace.')}
-          </div>
-        ) : loading ? (
-          <div className="flex flex-1 items-center justify-center">
-            <Loader2 className="size-5 animate-spin text-muted-foreground" />
-          </div>
-        ) : items.length === 0 ? (
-          <div className="py-8 text-center text-sm text-muted-foreground">
-            {t('auto.components.skills.market.empty', 'No skills found')}
-          </div>
         ) : (
-          <div className="scrollbar-sleek -mx-1 min-h-0 flex-1 overflow-y-auto px-1">
-            {items.map((item) => (
-              <div
-                key={item.name}
-                className="flex items-center gap-3 rounded-lg border border-transparent p-3 hover:bg-muted/60"
-              >
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-medium">{item.name}</div>
-                  {item.description ? (
-                    <div className="truncate text-xs text-muted-foreground">{item.description}</div>
-                  ) : null}
-                </div>
-                <Button size="sm" disabled={installing !== null} onClick={() => install(item.name)}>
-                  {installing === item.name ? (
-                    <>
-                      <Loader2 className="size-3.5 animate-spin" />
-                      {t('auto.components.skills.market.installing', 'Installing…')}
-                    </>
-                  ) : (
-                    <>
-                      <Download className="size-3.5" />
-                      {t('auto.components.skills.market.install', 'Install')}
-                    </>
-                  )}
-                </Button>
-              </div>
-            ))}
-          </div>
+          <p role="status" className="text-sm text-muted-foreground">
+            {t('market.waitForHost', 'Waiting for the skill host…')}
+          </p>
         )}
-        {outcome ? (
-          <div
-            className={`text-center text-xs ${outcome.ok ? 'text-emerald-600' : 'text-destructive'}`}
-          >
-            {outcome.name}: {outcome.message}
-          </div>
-        ) : null}
       </DialogContent>
     </Dialog>
   )

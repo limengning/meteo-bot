@@ -1654,6 +1654,10 @@ export const DECLARED_RPC_CALLERS: Readonly<Record<string, RpcMethodCallers>> = 
     phone: 'execution-host',
     teammate: { class: 'scoped', hostWindow: 'none', homeTabs: 'ownWorkspace' }
   },
+  'market.catalog': { phone: 'refused', teammate: 'refused' },
+  'market.connector': { phone: 'refused', teammate: 'refused' },
+  'market.installSkill': { phone: 'refused', teammate: 'refused' },
+  'market.skill': { phone: 'refused', teammate: 'refused' },
   'mcpServers.add': { phone: 'execution-host', teammate: 'refused' },
   'mcpServers.agentFiles.allow': { phone: 'execution-host', teammate: 'refused' },
   'mcpServers.cancelProblems': { phone: 'execution-host', teammate: 'refused' },

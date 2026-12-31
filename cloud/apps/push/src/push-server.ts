@@ -42,6 +42,7 @@ import { PushObservability } from './push-observability.js'
 import { reserveRequestConnection } from './database/push-background-database.js'
 import { createPushReadiness } from './http/push-readiness.js'
 import { PushRequestDrain } from './http/push-request-drain.js'
+import { HarmonyPushClient } from './providers/harmony/harmony-push-client.js'
 
 export type PushServerOptions = {
   now?: () => number
@@ -81,8 +82,10 @@ export function createPushServer(
     reserveRequestConnection(database, config.databasePoolMax)
   )
   const apnsTransport = options.apnsTransport ?? (config.apns ? createApnsHttp2Transport() : null)
+  const harmony = config.harmony && new HarmonyPushClient(config.harmony, fetch, now)
   const dispatcher = new PushDispatcher({
     devices,
+    ...(harmony && { harmony }),
     ...(config.apns && apnsTransport
       ? {
           apns: new ApnsClient({
@@ -228,6 +231,9 @@ export function createPushServer(
       await context.req.json().catch(() => null)
     )
     if (!body.success) return context.json({ error: 'invalid_request' }, 400)
+    if (body.data.platform === 'harmony' && !harmony) {
+      return context.json({ error: 'harmony_not_configured' }, 503)
+    }
     const registered = await devices.upsert({
       hostFingerprint: context.get('hostFingerprint'),
       deviceId: body.data.deviceId,

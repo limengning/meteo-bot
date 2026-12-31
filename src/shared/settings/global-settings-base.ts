@@ -162,7 +162,8 @@ export type GlobalSettingsBase = AntigravityChatAuthSettings &
     nativeChatClaudeArtifactTool?: boolean
     /** Main-owned: which settings settings.json decides and which changes it still lacks. */
     settingsFileState?: SettingsFileState
-    /** Main sidebar only. Projects and Bots default on, Threads defaults off. */
+    showDeveloperTools?: boolean
+    /** Main sidebar only. Projects are available with developer tools; Threads default off. */
     showProjectsSection?: boolean
     showBotsSection?: boolean
     showThreadsSection?: boolean

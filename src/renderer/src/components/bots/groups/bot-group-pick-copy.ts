@@ -3,9 +3,9 @@ import type { botGroupMissing } from '../../../../../shared/bots/groups/bot-grou
 
 export function missingText(missing: ReturnType<typeof botGroupMissing>): string | null {
   return missing === 'pickTwo'
-    ? translate('bots.groups.pickTwo', 'Pick 2 or more bots')
+    ? translate('bots.groups.pickTwo', 'Pick 2 or more digital employees')
     : missing === 'pickOne'
-      ? translate('bots.groups.pickOne', 'Pick a bot')
+      ? translate('bots.groups.pickOne', 'Pick a digital employee')
       : missing === 'nameIt'
         ? translate('bots.groups.nameIt', 'Name the group')
         : null

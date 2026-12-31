@@ -1,6 +1,7 @@
 import sqlite3
 import threading
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 from .config import config
@@ -30,6 +31,16 @@ CREATE TABLE IF NOT EXISTS oauth_codes (
     expires_at INTEGER NOT NULL,
     used INTEGER NOT NULL DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS server_sign_in_requests (
+    id TEXT PRIMARY KEY,
+    claim_hash TEXT NOT NULL,
+    user_code TEXT NOT NULL,
+    machine_label TEXT NOT NULL,
+    oauth_params TEXT NOT NULL,
+    expires_at INTEGER NOT NULL,
+    code TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_server_sign_in_expiry ON server_sign_in_requests(expires_at);
 CREATE TABLE IF NOT EXISTS refresh_tokens (
     token_hash TEXT PRIMARY KEY,
     user_id TEXT NOT NULL,
@@ -37,6 +48,43 @@ CREATE TABLE IF NOT EXISTS refresh_tokens (
     revoked INTEGER NOT NULL DEFAULT 0,
     created_at INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS phone_sessions (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    phone_key TEXT NOT NULL,
+    expires_at INTEGER NOT NULL,
+    revoked_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_phone_sessions_user ON phone_sessions(user_id, revoked_at);
+CREATE TABLE IF NOT EXISTS phone_refresh_tokens (
+    token_hash TEXT PRIMARY KEY,
+    session_id TEXT NOT NULL,
+    used_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_phone_refresh_session ON phone_refresh_tokens(session_id);
+CREATE TABLE IF NOT EXISTS account_computers (
+    user_id TEXT NOT NULL,
+    computer_id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    platform TEXT NOT NULL,
+    public_key TEXT NOT NULL,
+    unavailable TEXT,
+    last_active_at INTEGER NOT NULL,
+    PRIMARY KEY (user_id, computer_id)
+);
+CREATE TABLE IF NOT EXISTS computer_opens (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    computer_id TEXT NOT NULL,
+    session_id TEXT NOT NULL,
+    device_name TEXT,
+    phone_pass TEXT NOT NULL,
+    expires_at INTEGER NOT NULL,
+    state TEXT NOT NULL DEFAULT 'waiting',
+    result TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_computer_opens_host ON computer_opens(user_id, computer_id, expires_at);
+CREATE INDEX IF NOT EXISTS idx_computer_opens_expiry ON computer_opens(expires_at);
 CREATE TABLE IF NOT EXISTS artifacts (
     slug TEXT PRIMARY KEY,
     user_id TEXT NOT NULL,
@@ -95,9 +143,23 @@ def query_one(sql: str, params: tuple = ()) -> sqlite3.Row | None:
 
 
 def execute(sql: str, params: tuple = ()) -> None:
+    change(sql, params)
+
+
+def change(sql: str, params: tuple = ()) -> int:
     with _lock:
-        get_db().execute(sql, params)
-        get_db().commit()
+        conn = get_db()
+        with conn:
+            return conn.execute(sql, params).rowcount
+
+
+@contextmanager
+def transaction():
+    with _lock:
+        conn = get_db()
+        with conn:
+            conn.execute("BEGIN IMMEDIATE")
+            yield conn
 
 
 def rotate_refresh_token(old_hash: str, new_hash: str, user_id: str, expires_at: int) -> bool:

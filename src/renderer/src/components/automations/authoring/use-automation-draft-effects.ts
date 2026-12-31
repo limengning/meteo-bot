@@ -1,7 +1,6 @@
 import { useCallback, useEffect } from 'react'
 import type { AutomationTemplate } from './automation-templates'
 import { getDefaultWorktree } from './automation-draft-model'
-import { hasModernAutomationLaunchSetup } from '../../../../../shared/automations/launch/automation-launch-setup'
 import type { AutomationsPageDestinationState } from './use-automations-page-destination-state'
 import type { AutomationsPageDestinationFormState } from './use-automations-page-destination-form'
 import type { AutomationsPageLocalState } from '../use-automations-page-local-state'
@@ -138,20 +137,6 @@ export function useAutomationDraftEffects({
         time: template.time ?? current.time,
         dayOfWeek: template.dayOfWeek ?? current.dayOfWeek,
         customSchedule: '',
-        // A bot runs with its own agent.
-        agentId: current.bot ? current.agentId : (template.agentId ?? current.agentId),
-        ...(!current.bot && template.agentId && template.agentId !== current.agentId
-          ? {
-              launchPreferences: undefined,
-              agentArgs: undefined,
-              launchSetupPatch:
-                hasModernAutomationLaunchSetup(current) || current.launchSetupPatch?.copy
-                  ? { copy: { surface: current.surface } }
-                  : { arguments: { kind: 'legacy-extras' as const, value: '' } },
-              launchArgumentsInput: undefined,
-              extraAgentArgs: ''
-            }
-          : {}),
         missedRunGraceMinutes: template.missedRunGraceMinutes ?? current.missedRunGraceMinutes,
         scheduleWarning: null
       }))

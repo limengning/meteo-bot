@@ -9,6 +9,7 @@ import {
 } from '@/runtime/native-chat/host-capabilities/structured-agent-session-host-capability'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { ChatPermissionSetting } from './ChatPermissionSetting'
+import { WorkbenchChatPermissionSetting } from './WorkbenchChatPermissionSetting'
 import { NativeChatShellEnvironmentSetting } from './NativeChatShellEnvironmentSetting'
 import { NativeChatIdleStopSetting } from './NativeChatIdleStopSetting'
 import { NativeChatSendShortcutSetting } from './NativeChatSendShortcutSetting'
@@ -25,9 +26,14 @@ import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import type { SettingsHostScope } from '@/runtime/hosts/selection/settings-host-scope'
 import { NativeChatHostSwitchSetting } from './NativeChatHostSwitchSetting'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
-import { getChatBehaviorEntriesByKey, getChatBehaviorTitle } from './chat-behavior-search'
+import {
+  getChatBehaviorEntriesByKey,
+  getChatBehaviorSearchEntries,
+  getChatBehaviorTitle
+} from './chat-behavior-search'
 import { getChatPermissionSearchEntry } from './chat-permission-search'
 import { matchesSettingsSearch } from '../search/settings-search'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 
 // Edit this machine’s runtime; older paired hosts ignore queueing and send follow-ups immediately.
 const STRUCTURED_CHAT_HOST: RuntimeClientTarget = { kind: 'local' }
@@ -53,7 +59,7 @@ export function ChatBehaviorSetting({
   const hostQueuesMessages = useStructuredAgentSessionHostQueuesMessages(STRUCTURED_CHAT_HOST)
   const hostContinuesUsageLimits =
     useStructuredAgentSessionHostCapabilityState(
-      hostScope.target,
+      AGENT_SELECTION_UI_VISIBLE ? hostScope.target : null,
       AGENT_SESSION_USAGE_LIMIT_AUTO_CONTINUE_RUNTIME_CAPABILITY
     ) === 'supported'
   // Only force-on locally; older remote hosts may still treat switching and auto-continue separately.
@@ -61,27 +67,15 @@ export function ChatBehaviorSetting({
     hostScope.target.kind === 'local' && settings.automaticAccountSwitching === true
   const entries = getChatBehaviorEntriesByKey()
   const rows = [
-    ...(settings.nativeChatPermissionMode !== undefined
+    ...(!AGENT_SELECTION_UI_VISIBLE || settings.nativeChatPermissionMode !== undefined
       ? [getChatPermissionSearchEntry(typedPermissions)]
       : []),
-    entries.resumeOnRestart,
-    entries.idleStop,
-    ...(hostContinuesUsageLimits ? [entries.autoContinueAfterUsageLimit] : []),
-    entries.idleCompaction,
-    entries.backgroundCompaction,
-    entries.claudeArtifactTool,
-    entries.sendShortcut,
-    ...(hostQueuesMessages ? [entries.queueFollowUps] : []),
-    entries.scrollToLatestOnSend,
-    entries.markNewMessages,
-    entries.linkPreviews,
-    entries.bareGitHubReferences,
-    entries.composerSpellcheck,
-    entries.composerMarkdown,
-    entries.composerDetails,
-    entries.continueInTerminalButton,
-    entries.promptSuggestions,
-    entries.shellEnvironment
+    ...getChatBehaviorSearchEntries(t).filter(
+      (entry) =>
+        (hostQueuesMessages || entry.targetSectionId !== entries.queueFollowUps.targetSectionId) &&
+        (hostContinuesUsageLimits ||
+          entry.targetSectionId !== entries.autoContinueAfterUsageLimit.targetSectionId)
+    )
   ]
   if (!forceVisible && !matchesSettingsSearch(query, rows)) {
     return null
@@ -98,11 +92,20 @@ export function ChatBehaviorSetting({
   const continueInTerminalButtonShown = settings.nativeChatContinueInTerminalButton !== false
   return (
     <SettingsGroup id="chat-behavior" title={getChatBehaviorTitle(t)}>
-      <ChatPermissionSetting
-        settings={settings}
-        updateSettings={updateSettings}
-        forceVisible={forceVisible}
-      />
+      {AGENT_SELECTION_UI_VISIBLE ? (
+        <ChatPermissionSetting
+          settings={settings}
+          updateSettings={updateSettings}
+          forceVisible={forceVisible}
+        />
+      ) : (
+        <WorkbenchChatPermissionSetting
+          key={hostScope.target.kind === 'environment' ? hostScope.target.environmentId : 'local'}
+          settings={settings}
+          hostScope={hostScope}
+          forceVisible={forceVisible}
+        />
+      )}
       <SearchableSetting
         {...entries.resumeOnRestart}
         id={entries.resumeOnRestart.targetSectionId}
@@ -169,24 +172,26 @@ export function ChatBehaviorSetting({
           )}
         </SearchableSetting>
       ) : null}
-      <SearchableSetting
-        {...entries.idleCompaction}
-        id={entries.idleCompaction.targetSectionId}
-        forceVisible={forceVisible}
-        className="max-w-none"
-      >
-        <NativeChatHostSwitchSetting
-          settings={settings}
-          hostScope={hostScope}
-          settingKey="nativeChatIdleCompaction"
-          label={entries.idleCompaction.title}
-          description={entries.idleCompaction.description}
-          ariaLabel={t(
-            'components.settings.nativeChat.idleCompactionToggleLabel',
-            'Toggle compacting idle Claude chats'
-          )}
-        />
-      </SearchableSetting>
+      {AGENT_SELECTION_UI_VISIBLE ? (
+        <SearchableSetting
+          {...entries.idleCompaction}
+          id={entries.idleCompaction.targetSectionId}
+          forceVisible={forceVisible}
+          className="max-w-none"
+        >
+          <NativeChatHostSwitchSetting
+            settings={settings}
+            hostScope={hostScope}
+            settingKey="nativeChatIdleCompaction"
+            label={entries.idleCompaction.title}
+            description={entries.idleCompaction.description}
+            ariaLabel={t(
+              'components.settings.nativeChat.idleCompactionToggleLabel',
+              'Toggle compacting idle Claude chats'
+            )}
+          />
+        </SearchableSetting>
+      ) : null}
       <SearchableSetting
         {...entries.backgroundCompaction}
         id={entries.backgroundCompaction.targetSectionId}
@@ -205,21 +210,23 @@ export function ChatBehaviorSetting({
           )}
         />
       </SearchableSetting>
-      <SearchableSetting
-        {...entries.claudeArtifactTool}
-        id={entries.claudeArtifactTool.targetSectionId}
-        forceVisible={forceVisible}
-        className="max-w-none"
-      >
-        <NativeChatHostSwitchSetting
-          settings={settings}
-          hostScope={hostScope}
-          settingKey="nativeChatClaudeArtifactTool"
-          label={entries.claudeArtifactTool.title}
-          description={entries.claudeArtifactTool.description}
-          ariaLabel={entries.claudeArtifactTool.title}
-        />
-      </SearchableSetting>
+      {AGENT_SELECTION_UI_VISIBLE ? (
+        <SearchableSetting
+          {...entries.claudeArtifactTool}
+          id={entries.claudeArtifactTool.targetSectionId}
+          forceVisible={forceVisible}
+          className="max-w-none"
+        >
+          <NativeChatHostSwitchSetting
+            settings={settings}
+            hostScope={hostScope}
+            settingKey="nativeChatClaudeArtifactTool"
+            label={entries.claudeArtifactTool.title}
+            description={entries.claudeArtifactTool.description}
+            ariaLabel={entries.claudeArtifactTool.title}
+          />
+        </SearchableSetting>
+      ) : null}
       <SearchableSetting
         {...entries.sendShortcut}
         id={entries.sendShortcut.targetSectionId}
@@ -302,22 +309,24 @@ export function ChatBehaviorSetting({
           onChange={() => updateSettings({ nativeChatLinkPreviews: !linkPreviewsEnabled })}
         />
       </SearchableSetting>
-      <SearchableSetting
-        {...entries.bareGitHubReferences}
-        id={entries.bareGitHubReferences.targetSectionId}
-        forceVisible={forceVisible}
-        className="max-w-none"
-      >
-        <SettingsSwitchRow
-          label={entries.bareGitHubReferences.title}
-          description={entries.bareGitHubReferences.description}
-          checked={linksBareGitHubReferences}
-          ariaLabel={entries.bareGitHubReferences.title}
-          onChange={() =>
-            updateSettings({ nativeChatLinkBareGitHubReferences: !linksBareGitHubReferences })
-          }
-        />
-      </SearchableSetting>
+      {AGENT_SELECTION_UI_VISIBLE ? (
+        <SearchableSetting
+          {...entries.bareGitHubReferences}
+          id={entries.bareGitHubReferences.targetSectionId}
+          forceVisible={forceVisible}
+          className="max-w-none"
+        >
+          <SettingsSwitchRow
+            label={entries.bareGitHubReferences.title}
+            description={entries.bareGitHubReferences.description}
+            checked={linksBareGitHubReferences}
+            ariaLabel={entries.bareGitHubReferences.title}
+            onChange={() =>
+              updateSettings({ nativeChatLinkBareGitHubReferences: !linksBareGitHubReferences })
+            }
+          />
+        </SearchableSetting>
+      ) : null}
       <SearchableSetting
         {...entries.composerSpellcheck}
         id={entries.composerSpellcheck.targetSectionId}
@@ -348,58 +357,64 @@ export function ChatBehaviorSetting({
           onChange={() => updateSettings({ nativeChatComposerMarkdown: !composerMarkdownEnabled })}
         />
       </SearchableSetting>
-      <SearchableSetting
-        {...entries.composerDetails}
-        id={entries.composerDetails.targetSectionId}
-        forceVisible={forceVisible}
-        className="max-w-none"
-      >
-        <SettingsSwitchRow
-          label={entries.composerDetails.title}
-          checked={composerDetailsShown}
-          onChange={() => updateSettings({ nativeChatComposerDetails: !composerDetailsShown })}
-        />
-      </SearchableSetting>
-      <SearchableSetting
-        {...entries.continueInTerminalButton}
-        id={entries.continueInTerminalButton.targetSectionId}
-        forceVisible={forceVisible}
-        className="max-w-none"
-      >
-        <SettingsSwitchRow
-          label={entries.continueInTerminalButton.title}
-          checked={continueInTerminalButtonShown}
-          onChange={() =>
-            updateSettings({ nativeChatContinueInTerminalButton: !continueInTerminalButtonShown })
-          }
-        />
-      </SearchableSetting>
-      <SearchableSetting
-        {...entries.promptSuggestions}
-        id={entries.promptSuggestions.targetSectionId}
-        forceVisible={forceVisible}
-        className="max-w-none"
-      >
-        <ChatPromptSuggestionsSetting
-          settings={settings}
-          updateSettings={updateSettings}
-          hostScope={hostScope}
-          title={entries.promptSuggestions.title}
-          description={entries.promptSuggestions.description}
-        />
-      </SearchableSetting>
-      <SearchableSetting
-        {...entries.shellEnvironment}
-        id={entries.shellEnvironment.targetSectionId}
-        forceVisible={forceVisible}
-        className="max-w-none"
-      >
-        <NativeChatShellEnvironmentSetting
-          settings={settings}
-          updateSettings={updateSettings}
-          hostScope={hostScope}
-        />
-      </SearchableSetting>
+      {AGENT_SELECTION_UI_VISIBLE ? (
+        <>
+          <SearchableSetting
+            {...entries.composerDetails}
+            id={entries.composerDetails.targetSectionId}
+            forceVisible={forceVisible}
+            className="max-w-none"
+          >
+            <SettingsSwitchRow
+              label={entries.composerDetails.title}
+              checked={composerDetailsShown}
+              onChange={() => updateSettings({ nativeChatComposerDetails: !composerDetailsShown })}
+            />
+          </SearchableSetting>
+          <SearchableSetting
+            {...entries.continueInTerminalButton}
+            id={entries.continueInTerminalButton.targetSectionId}
+            forceVisible={forceVisible}
+            className="max-w-none"
+          >
+            <SettingsSwitchRow
+              label={entries.continueInTerminalButton.title}
+              checked={continueInTerminalButtonShown}
+              onChange={() =>
+                updateSettings({
+                  nativeChatContinueInTerminalButton: !continueInTerminalButtonShown
+                })
+              }
+            />
+          </SearchableSetting>
+          <SearchableSetting
+            {...entries.promptSuggestions}
+            id={entries.promptSuggestions.targetSectionId}
+            forceVisible={forceVisible}
+            className="max-w-none"
+          >
+            <ChatPromptSuggestionsSetting
+              settings={settings}
+              updateSettings={updateSettings}
+              hostScope={hostScope}
+              title={entries.promptSuggestions.title}
+              description={entries.promptSuggestions.description}
+            />
+          </SearchableSetting>
+          <SearchableSetting
+            {...entries.shellEnvironment}
+            id={entries.shellEnvironment.targetSectionId}
+            forceVisible={forceVisible}
+            className="max-w-none"
+          >
+            <NativeChatShellEnvironmentSetting
+              settings={settings}
+              updateSettings={updateSettings}
+              hostScope={hostScope}
+            />
+          </SearchableSetting>
+        </>
+      ) : null}
     </SettingsGroup>
   )
 }

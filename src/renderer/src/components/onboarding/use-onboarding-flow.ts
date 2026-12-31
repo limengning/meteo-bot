@@ -30,12 +30,14 @@ import { useOnboardingIntegrationsAutoAdvance } from './use-onboarding-integrati
 import { useOnboardingFlowActions } from './use-onboarding-flow-actions'
 import { useOnboardingFlowTelemetry } from './use-onboarding-flow-telemetry'
 import { appStoreActions } from '@/store/actions'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 
 export function useOnboardingFlow(
   onboarding: OnboardingState,
   onOnboardingChange: (state: OnboardingState) => void
 ) {
   const settings = useAppStoreKey('settings')
+  const developerToolsShown = showsDeveloperTools(settings)
   const { waitingForSettings, canNavigate } = useOnboardingSettingsGate(settings)
   const updateSettingsOrThrow = appStoreActions.updateSettingsOrThrow
   const detectedAgentIds = useAppStoreKey('detectedAgentIds')
@@ -55,18 +57,17 @@ export function useOnboardingFlow(
   const effectivePreflightStatus = preflightStatus ?? useAppStore.getState().preflightStatus
 
   const skipIntegrations = shouldSkipIntegrationsStep(effectivePreflightStatus)
-  const skipWindowsTerminal = shouldSkipWindowsTerminalStep(isWindowsUserAgent())
+  const skipWindowsTerminal =
+    !developerToolsShown || shouldSkipWindowsTerminalStep(isWindowsUserAgent())
   const skipOptions = useMemo(
-    () => ({ skipIntegrations, skipWindowsTerminal }),
-    [skipIntegrations, skipWindowsTerminal]
+    () => ({ skipIntegrations, skipWindowsTerminal, skipAgentSetup: !developerToolsShown }),
+    [developerToolsShown, skipIntegrations, skipWindowsTerminal]
   )
   const remappedLastCompletedStep = remapOpenOnboardingLastCompletedStep(onboarding)
-  const initialStep = resolveStepIndex(
-    stepIndexAfterCompletedStep(remappedLastCompletedStep),
-    skipOptions,
-    'forward'
+  const [savedStepIndex, setStepIndex] = useState(() =>
+    stepIndexAfterCompletedStep(remappedLastCompletedStep)
   )
-  const [stepIndex, setStepIndex] = useState(initialStep)
+  const stepIndex = resolveStepIndex(savedStepIndex, skipOptions, 'forward')
   const [selectedAgent, setSelectedAgent] = useState<TuiAgent | null>(
     settings?.defaultTuiAgent && settings.defaultTuiAgent !== 'blank'
       ? settings.defaultTuiAgent
@@ -159,11 +160,9 @@ export function useOnboardingFlow(
       ),
     [skipOptions]
   )
-  // Resolve skipped resume targets forward before calculating visible progress.
-  const displayedStepIndex = resolveStepIndex(stepIndex, skipOptions, 'forward')
   const progressStepIndex = Math.max(
     0,
-    progressSteps.findIndex(({ index }) => index === displayedStepIndex)
+    progressSteps.findIndex(({ index }) => index === stepIndex)
   )
   const [initialStartTime] = useState(() => Date.now())
   const startTimeRef = useRef<number>(initialStartTime)
@@ -190,8 +189,10 @@ export function useOnboardingFlow(
   }, [previewTheme])
 
   useEffect(() => {
-    void refreshPreflightStatus()
-  }, [refreshPreflightStatus])
+    if (developerToolsShown) {
+      void refreshPreflightStatus()
+    }
+  }, [developerToolsShown, refreshPreflightStatus])
 
   const getNextStepIndex = useCallback(
     (idx: number): number => resolveStepIndex(idx + 1, skipOptions, 'forward'),
@@ -228,7 +229,7 @@ export function useOnboardingFlow(
   // Why: auto-pick only on first mount; otherwise re-running would clobber/race the user's own agent selection.
   const didAutoSelectRef = useRef(false)
   useEffect(() => {
-    if (didAutoSelectRef.current) {
+    if (!developerToolsShown || didAutoSelectRef.current) {
       return
     }
     didAutoSelectRef.current = true
@@ -241,7 +242,7 @@ export function useOnboardingFlow(
       const preferred = getAgentCatalog().find((agent) => ids.includes(agent.id))?.id ?? null
       setSelectedAgent(preferred)
     })
-  }, [refreshDetectedAgents])
+  }, [developerToolsShown, refreshDetectedAgents])
 
   const closeWith = useCloseWith({
     onOnboardingChange,
@@ -292,6 +293,7 @@ export function useOnboardingFlow(
 
   return {
     settings,
+    developerToolsShown,
     waitingForSettings,
     canNavigate,
     updateSettings: appStoreActions.updateSettings,

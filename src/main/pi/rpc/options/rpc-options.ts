@@ -3,6 +3,7 @@ import {
   piModelOptionId,
   parsePiModelOptionId,
   readPiRpcModelOptions,
+  visiblePiRpcModelOptions,
   type PiRpcRequester
 } from './rpc-model-options'
 
@@ -38,9 +39,10 @@ export async function readPiRpcSessionOptions(
   const listed = await readPiRpcModelOptions(rpc)
   beforeStateRead?.()
   const state = stateSchema.parse(await rpc.request('get_state'))
+  const current = piRpcStateOptions(state)
   return {
-    models: listed,
-    current: piRpcStateOptions(state)
+    models: visiblePiRpcModelOptions(listed, current.model),
+    current
   }
 }
 

@@ -2,12 +2,8 @@
 import { useContext } from 'react'
 import { Check, Settings } from 'lucide-react'
 import { PermissionDefaultBadge } from '@/components/agent/launch-settings/AgentPermissionChoiceItems'
-import { useConfirmBotHomeAgentSwitch } from '@/components/bots/home-chat/bot-home-agent-switch-confirm'
-import { useBotAgentMenu } from '@/components/bots/settings-view/use-bot-agent-choices'
-import {
-  BotAgentLaunchPicker,
-  type BotAgentSetup
-} from '@/components/bots/chats/BotAgentLaunchPicker'
+import { AgentChoiceControls } from '@/components/agent/launch-settings/AgentChoiceControls'
+import { useAgentSettingsModelCatalog } from '@/components/agent/launch-settings/use-agent-settings-model-catalog'
 import {
   botDefaultPermissionBadgeLabel,
   botDefaultPermissionLabel,
@@ -28,7 +24,7 @@ import {
   SettingsControlsOffContext,
   SettingsInsetGroup
 } from '@/components/bots/settings-view/BotSettingsRows'
-import { openAgentSettingsAction } from '@/components/settings/navigation/open-agent-settings'
+import { appStoreActions } from '@/store/actions'
 import { useTranslate } from '@/i18n/use-translate'
 import { useBotHostOffline } from '@/lib/bot-host-views'
 import { botTarget } from '@/lib/bot-hosts'
@@ -44,65 +40,34 @@ import {
 } from '../../../../../shared/agent-launch/permissions/agent-chat-permission-support'
 import type { Bot } from '../../../../../shared/bot-types'
 import type { BotUpdateParams } from '../../../../../shared/rpc-contract/bots-params'
-import { folderWorkspaceKey } from '../../../../../shared/workspace/identity/workspace-scope'
-import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../shared/agent-launch/agent-selection-visibility'
-import { useBotSettingsModel } from './use-bot-settings-model'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
+import { botLaunchFromChoices } from '#shared/bots/chats/bot-launch'
 
 type Update = (updates: BotUpdateParams['updates']) => Promise<Bot | null>
 
-/** Agent and model: the picker, under its label at any width; switching agents asks first. */
-export function BotAgentSettings({
-  bot,
-  update
-}: {
-  bot: Bot
-  update: Update
-}): React.JSX.Element | null {
+export function BotAgentSettings({ bot, update }: { bot: Bot; update: Update }): React.JSX.Element {
   const t = useTranslate()
-  const menu = useBotAgentMenu(bot.hostId, true, bot.agent)
-  const worktreeId = folderWorkspaceKey(bot.folderWorkspaceId)
-  const defaultModelHint = useBotSettingsModel(bot, worktreeId)
-  const confirmAgentSwitch = useConfirmBotHomeAgentSwitch()
-  // The permission has its own subpage; the picker sets the agent and what it runs on.
-  const setAgentSetup = async (
-    { agent, launch }: BotAgentSetup,
-    modelLabel?: string
-  ): Promise<void> => {
-    if (agent === bot.agent) {
-      if (JSON.stringify(launch) !== JSON.stringify(bot.launch)) {
-        await update({ launch: launch ?? null })
-      }
-      return
-    }
-    if (await confirmAgentSwitch(bot.name, agent, modelLabel)) {
-      await update({ agent, launch: launch ?? null })
-    }
-  }
-  if (!AGENT_SELECTION_UI_VISIBLE) {
-    return null
-  }
+  const controlsOff = useContext(SettingsControlsOffContext)
+  const launch = bot.agent === WORKBENCH_AGENT ? bot.launch : undefined
+  const { catalog, usesSeedModels } = useAgentSettingsModelCatalog(
+    WORKBENCH_AGENT,
+    botTarget(bot),
+    launch?.model
+  )
   return (
     <SettingsInsetGroup>
       <div className="flex flex-col gap-2 px-3 py-2.5">
-        <div className="min-w-0 text-[13px]">
-          <div className="font-medium leading-[18px]">{t('settings.bots.agent', 'Agent')}</div>
-          <p className="text-xs leading-4 text-muted-foreground">
-            {t(
-              'settings.bots.agentModelDescription',
-              'Applies to bot chats and automations. Existing Home Chats and groups update on the next message.'
-            )}
-          </p>
-        </div>
-        <BotAgentLaunchPicker
-          model={menu.model}
-          choices={menu.choices}
-          value={{ agent: bot.agent, launch: bot.launch, permissionMode: bot.permissionMode }}
-          worktreeId={worktreeId}
-          defaultModelHint={defaultModelHint}
-          withPermission={false}
-          variant="switcher"
-          browseOnTab
-          onChange={(setup, _permissionPicked, modelLabel) => void setAgentSetup(setup, modelLabel)}
+        <AgentChoiceControls
+          agent={WORKBENCH_AGENT}
+          value={launch}
+          liveCatalog={catalog}
+          usesSeedModels={usesSeedModels}
+          optionIds={['effort']}
+          defaultLabels={{ model: t('bots.settingsView.chatDefaultModel', 'Chat default') }}
+          disabled={controlsOff}
+          onChange={(choices) =>
+            void update({ launch: botLaunchFromChoices(choices ?? {}) ?? null })
+          }
         />
       </div>
     </SettingsInsetGroup>
@@ -140,7 +105,7 @@ export function useBotPermissionRowValue(bot: Bot, computer: string): React.Reac
       ? savedChatPermissionMode(support, bot.permissionMode)
       : bot.permissionMode
   if (pinned) {
-    return nativeChatPermissionModeLabel(pinned, t)
+    return nativeChatPermissionModeLabel(pinned, t, bot.agent)
   }
   if (offline) {
     return botDefaultPermissionOfflineLabel(hostName, t)
@@ -148,7 +113,7 @@ export function useBotPermissionRowValue(bot: Bot, computer: string): React.Reac
   if (defaultPermission.status !== 'ready') {
     return botDefaultPermissionUnknownLabel(t)
   }
-  const label = botDefaultPermissionLabel(defaultPermission.choice, t)
+  const label = botDefaultPermissionLabel(defaultPermission.choice, t, bot.agent)
   return (
     <span className="inline-flex items-center gap-1.5 align-top">
       <PermissionDefaultBadge label={botDefaultPermissionBadgeLabel(t)} size="sm" />
@@ -174,7 +139,15 @@ export function BotPermissionSettings({
   const fallbackComputer = useBotComputerName(bot)
   const computer = computerLabel ?? fallbackComputer
   const defaultPermission = useBotDefaultPermission(bot, { readWhenPinned: true })
-  const openAgents = openAgentSettingsAction(botTarget(bot), t).onClick
+  const openChatPermissions = () => {
+    appStoreActions.openSettingsTarget({
+      pane: 'chat',
+      repoId: null,
+      hostScope: botTarget(bot),
+      sectionId: 'chat-permissions'
+    })
+    appStoreActions.openSettingsPage()
+  }
   const support = agentChatPermissionModes(bot.agent)
   const asksNoApprovals = chatAsksNoApprovals(bot.agent)
   const saved =
@@ -202,18 +175,17 @@ export function BotPermissionSettings({
       hostLabel,
       t
     })
-  const agentsLink =
+  const permissionsLinkLabel = t('workbench.chatPermissionsLink', 'Settings → Chat permissions')
+  const permissionsLink =
     controlsOff || offline ? (
-      <span className="whitespace-nowrap">
-        {t('settings.chat.permissionsAgentsLink', 'Settings → Agents')}
-      </span>
+      <span className="whitespace-nowrap">{permissionsLinkLabel}</span>
     ) : (
       <button
         type="button"
-        onClick={openAgents}
+        onClick={openChatPermissions}
         className="whitespace-nowrap text-foreground underline decoration-ring underline-offset-2 hover:decoration-foreground"
       >
-        {t('settings.chat.permissionsAgentsLink', 'Settings → Agents')}
+        {permissionsLinkLabel}
       </button>
     )
 
@@ -253,7 +225,7 @@ export function BotPermissionSettings({
         : pinned
           ? pinned === mode
           : isDefault
-      const title = nativeChatPermissionModeLabel(mode, t)
+      const title = nativeChatPermissionModeLabel(mode, t, bot.agent)
       return {
         key: mode,
         on: checked,
@@ -302,7 +274,7 @@ export function BotPermissionSettings({
     <div className="flex min-w-0 flex-col gap-1.5">
       {!asksNoApprovals && !defaultKnown ? (
         <p className="px-3 text-xs leading-[17px] text-muted-foreground">
-          {renderWithLink(unreadableText, agentsLink)}
+          {renderWithLink(unreadableText, permissionsLink)}
         </p>
       ) : null}
       <div role="radiogroup" aria-label={t('settings.bots.permissions', 'Permissions')}>
@@ -343,7 +315,7 @@ export function BotPermissionSettings({
                   tooltip={item.tooltip}
                   size="md"
                   disabled={rowDisabled}
-                  onClick={openAgents}
+                  onClick={openChatPermissions}
                 />
               ) : null}
               <span className="flex w-4 shrink-0 justify-center">
@@ -358,7 +330,7 @@ export function BotPermissionSettings({
           <span>
             {t('settings.bots.permissionPinned', '{{name}} always starts in {{mode}}', {
               name: bot.name,
-              mode: nativeChatPermissionModeLabel(pinned, t)
+              mode: nativeChatPermissionModeLabel(pinned, t, bot.agent)
             })}
           </span>
           <span aria-hidden>·</span>

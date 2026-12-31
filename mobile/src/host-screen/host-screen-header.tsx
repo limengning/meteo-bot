@@ -35,6 +35,7 @@ import { HostSharedLinksSheet } from './host-shared-links-sheet'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../src/shared/execution-host/execution-host'
 import { MCP_SERVERS_RUNTIME_CAPABILITY } from '../../../src/shared/mcp-servers/mcp-servers'
 import { useRouteCapability } from '../worktree/execution-hosts/use-route-capability'
+import { useLegacyWorkflows } from '../tasks/screen-state/use-legacy-workflows'
 
 function isErrorVerdict(v: ConnectionVerdict): boolean {
   return isConnectionOutage(v) || v.kind === 'auth-failed'
@@ -153,17 +154,22 @@ export function HostScreenHeader({ controller }: { controller: HostScreenControl
   const disconnected = connState !== 'connected'
   // Only on a host that serves MCP servers; a host that hasn't answered yet lists nothing.
   const mcpServers = useRouteCapability(MCP_SERVERS_RUNTIME_CAPABILITY)
+  const legacy = useLegacyWorkflows()
   const hostPath = `/h/${encodeURIComponent(hostId)}`
 
   const navigationGroup: ActionSheetAction[] = [
-    {
-      id: 'tasks',
-      label: t('hostScreen.hostScreenHeader.tasks', 'Tasks'),
-      icon: List,
-      disabled: disconnected,
-      closeBeforePress: true,
-      onPress: () => actions.navigateFromHostList(`${hostPath}/tasks`)
-    },
+    ...(legacy
+      ? [
+          {
+            id: 'tasks',
+            label: t('hostScreen.hostScreenHeader.tasks', 'Tasks'),
+            icon: List,
+            disabled: disconnected,
+            closeBeforePress: true,
+            onPress: () => actions.navigateFromHostList(`${hostPath}/tasks`)
+          }
+        ]
+      : []),
     {
       id: 'automations',
       label: t('hostScreen.hostScreenHeader.automations', 'Automations'),

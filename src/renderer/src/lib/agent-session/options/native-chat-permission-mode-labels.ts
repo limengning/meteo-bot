@@ -4,6 +4,7 @@ import type { LucideIcon } from 'lucide-react'
 import { FilePenLine, Hand, ShieldAlert, ShieldCheck } from 'lucide-react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
 import {
   AGENT_CHAT_PERMISSION_MODE_ICON_NAMES,
   type AgentChatPermissionMode,
@@ -26,11 +27,14 @@ export const NATIVE_CHAT_PERMISSION_MODE_ICONS = {
 
 export function nativeChatPermissionModeLabel(
   mode: AgentChatPermissionMode,
-  t: Translate = translate
+  t: Translate = translate,
+  agent?: string | null
 ): string {
   switch (mode) {
     case 'ask':
-      return t('components.native-chat.composer.permissionAsk', 'Ask for approval')
+      return agent === WORKBENCH_AGENT
+        ? t('workbench.chatOnly', 'Chat only')
+        : t('components.native-chat.composer.permissionAsk', 'Ask for approval')
     case 'accept-edits':
       return t('components.native-chat.composer.permissionAcceptEdits', 'Accept edits')
     case 'auto':
@@ -48,6 +52,12 @@ export function nativeChatPermissionModeDescription(
 ): string {
   switch (mode) {
     case 'ask':
+      if (agent === WORKBENCH_AGENT) {
+        return t(
+          'workbench.chatOnlyDescription',
+          'Replies without running commands or using connectors and tools.'
+        )
+      }
       if (agent !== 'claude') {
         return t(
           'components.native-chat.composer.permissionAskSharedDescription',

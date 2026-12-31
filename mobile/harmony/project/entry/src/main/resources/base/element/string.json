@@ -1,0 +1,8 @@
+{
+  "string": [
+    {
+      "name": "microphone_permission_reason",
+      "value": "Allow imeteo to use the microphone so spoken dictation can be sent to your connected computer."
+    }
+  ]
+}

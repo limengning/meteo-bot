@@ -22,6 +22,7 @@
     "../src/cli/bot-orchestration-eval/**"
   ],
   "compilerOptions": {
+    "rewriteRelativeImportExtensions": true,
     "noImplicitAny": true,
     // The CLI runs on Node 24; Node20 models synchronous ESM imports from CommonJS.
     "module": "Node20",

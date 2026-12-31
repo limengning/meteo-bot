@@ -19,6 +19,8 @@ import { ChatAgentLaunchSettings } from './ChatAgentLaunchSettings'
 import { getChatLaunchEntriesByKey } from './chat-launch-search'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import type { SettingsHostScope } from '@/runtime/hosts/selection/settings-host-scope'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 
 export function ChatSettingsSection({
   settings,
@@ -66,7 +68,7 @@ export function ChatSettingsSection({
     >
       {isMounted ? (
         <>
-          {showDesktopOnlySettings ? (
+          {showDesktopOnlySettings && AGENT_SELECTION_UI_VISIBLE ? (
             <>
               <SearchableSetting
                 {...launchEntries.default}
@@ -100,14 +102,16 @@ export function ChatSettingsSection({
               />
             </SettingsGroup>
           ) : null}
-          <ChatTurnActivitySetting
-            settings={settings}
-            updateSettings={updateSettings}
-            forceVisible={matchesSettingsSearch(query, [
-              { title },
-              { title: getChatTurnActivityTitle(t) }
-            ])}
-          />
+          {showsDeveloperTools(settings) ? (
+            <ChatTurnActivitySetting
+              settings={settings}
+              updateSettings={updateSettings}
+              forceVisible={matchesSettingsSearch(query, [
+                { title },
+                { title: getChatTurnActivityTitle(t) }
+              ])}
+            />
+          ) : null}
           {showDesktopOnlySettings ? (
             <NativeChatInlineVisualsSetting
               settings={settings}
@@ -121,7 +125,7 @@ export function ChatSettingsSection({
             hostScope={hostScope}
             forceVisible={showAllBehavior}
           />
-          {showDesktopOnlySettings ? (
+          {showDesktopOnlySettings && AGENT_SELECTION_UI_VISIBLE ? (
             <ChatNamingSetting
               key={chatPromptDiscardSignal}
               settings={settings}

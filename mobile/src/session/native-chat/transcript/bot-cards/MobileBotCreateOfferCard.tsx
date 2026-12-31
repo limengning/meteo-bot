@@ -7,6 +7,7 @@ import { Text, View } from 'react-native'
 import { Bot } from 'lucide-react-native'
 import { isBotMascotId } from '../../../../../../src/shared/bot-avatar'
 import { botInitial } from '../../../../../../src/shared/bots/avatars/bot-avatar-fallback'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../../src/shared/agent-launch/agent-selection-visibility'
 import {
   type BotOfferAgentCheck,
   botCreateOfferAgent,
@@ -18,6 +19,7 @@ import {
 import { botTemplateText } from '../../../../../../src/shared/bots/create/bot-template-text'
 import {
   botCreateOfferState,
+  botProposalOnWorkbenchAgent,
   proposalCreateParams,
   type BotCreateOfferRecord
 } from '../../../../../../src/shared/bots/create/bot-proposal'
@@ -87,7 +89,7 @@ function offerAgentCheck(
   const reason =
     choices.failed || said === 'check-failed'
       ? t('chat.botCards.offer.checkFailed', 'Couldn’t check {{computer}}', { computer })
-      : said === 'off'
+      : AGENT_SELECTION_UI_VISIBLE && said === 'off'
         ? t('chat.botCards.offer.agentOff', 'Off in Agent settings on {{computer}}', { computer })
         : said === undefined || said === 'not-installed' || said === 'not-on-host'
           ? t('chat.botCards.offer.notOnComputer', 'Not on {{computer}}', { computer })
@@ -134,16 +136,18 @@ function useTakenOver(
 type OfferCardProps = Parameters<typeof MobileSameHostBotOfferCard>[0]
 
 export function MobileBotCreateOfferCard(props: OfferCardProps): React.JSX.Element {
-  const proposer = useHostBotById(props.offer.botId)
-  const destination = props.offer.proposal.destination
+  const { offer } = props
+  const proposer = useHostBotById(offer.botId)
+  const proposal = botProposalOnWorkbenchAgent(offer.proposal)
+  const destination = proposal.destination
   return destination && proposer?.shareViewer === undefined ? (
     <MobileRemoteBotOfferCard
-      proposal={props.offer.proposal}
+      proposal={proposal}
       destination={destination}
       fontScale={props.fontScale}
     />
   ) : (
-    <MobileSameHostBotOfferCard {...props} />
+    <MobileSameHostBotOfferCard {...props} offer={{ ...offer, proposal }} />
   )
 }
 
@@ -215,16 +219,16 @@ function MobileSameHostBotOfferCard({
     botTemplateText(text, t)
   )
   const fromOffer = { botId: proposer.id, offerId: offer.offerId }
-  // The agent the card asks for, never swapped for another, else its proposer's. A proposer's agent
-  // this build doesn't know isn't made directly; Edit picks one.
+  const check =
+    view.open && !teammate
+      ? offerAgentCheck(asked, choices, t, host.hostLabel)
+      : ({ kind: 'ready' } as const)
   const runs =
     view.open || (view.createdBotId && asked)
       ? botCreateOfferAgent(
           proposal,
           proposer,
-          view.open && !teammate
-            ? offerAgentCheck(asked, choices, t, host.hostLabel)
-            : { kind: 'ready' },
+          check,
           botAgentLabel,
           say,
           created,
@@ -236,7 +240,7 @@ function MobileSameHostBotOfferCard({
     host.editOffer({
       proposal,
       ...(runs ? { agent: runs.agent } : {}),
-      ...(asked ? { askedBy: proposer.name } : {}),
+      ...(AGENT_SELECTION_UI_VISIBLE && asked ? { askedBy: proposer.name } : {}),
       fromOffer,
       origin: botCreateOfferOrigin(proposal, proposer.name, say, (text) =>
         botTemplateText(text, t)
@@ -266,15 +270,11 @@ function MobileSameHostBotOfferCard({
 
   const remote = host.executionHost && host.executionHost !== LOCAL_EXECUTION_HOST_ID
   const shownError = error ?? answer.error
-  const warning =
-    runs?.warning ??
-    (!teammate && view.open && view.open.actions !== 'rename' && !runs
-      ? t(
-          'chat.botCards.offer.unknownAgent',
-          '{{bot}} runs an agent this app doesn’t know. Edit to pick one.',
-          { bot: proposer.name }
-        )
-      : null)
+  const warning = AGENT_SELECTION_UI_VISIBLE
+    ? runs?.warning
+    : check.kind === 'unavailable'
+      ? check.reason
+      : null
   const testID = `bot-create-offer-card:${cardId}`
   const face = (size: number) => (
     <MobileBotAvatar

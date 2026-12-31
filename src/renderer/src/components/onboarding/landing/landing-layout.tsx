@@ -12,7 +12,7 @@ export type LandingShortcutItem = {
 export const LANDING_ACTION_BUTTON_CLASS =
   'inline-flex max-w-full items-center justify-center gap-1.5 @max-xs:w-full @max-xs:px-2 bg-secondary/70 border border-border/80 text-foreground font-medium text-sm px-4 py-2 rounded-md cursor-pointer hover:bg-accent transition-colors'
 
-export function LandingBrand(): React.JSX.Element {
+export function LandingBrand({ title }: { title?: string }): React.JSX.Element {
   const t = useTranslate()
   return (
     <>
@@ -27,7 +27,7 @@ export function LandingBrand(): React.JSX.Element {
         />
       </div>
       <h1 className="text-4xl @max-xs:text-xl font-bold text-foreground tracking-tight">
-        {t('auto.components.Landing.6ca6ff404e', 'imeteo')}
+        {title ?? t('auto.components.Landing.6ca6ff404e', 'imeteo')}
       </h1>
     </>
   )

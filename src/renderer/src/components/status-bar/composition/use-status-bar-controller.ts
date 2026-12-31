@@ -34,6 +34,11 @@ import { usageAreaSurface } from '../../../../../shared/agent-usage/display/usag
 import { sortUsageRosterProviders } from '../usage/usage-headline-sections'
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
+import {
+  isStatusBarItemVisibleInMode,
+  showsDeveloperTools
+} from '#shared/settings/developer-tools-visibility'
 
 export function useStatusBarController(floatingTerminalOpen: boolean) {
   const t = useTranslate()
@@ -45,6 +50,7 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
   const { rateLimits, remoteOwner, refreshRemote } = ownerUsage
   const remoteOwned = remoteOwner !== null
   const settings = useAppStoreKey('settings')
+  const showDeveloperTools = showsDeveloperTools(settings)
   const refreshRateLimits = appStoreActions.refreshRateLimits
   const refreshProviderUsage = appStoreActions.refreshProviderUsage
   const openSettingsTarget = appStoreActions.openSettingsTarget
@@ -90,7 +96,9 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
     return () => window.removeEventListener(CLOSE_ALL_CONTEXT_MENUS_EVENT, closeMenu)
   }, [menuOpen])
   useEffect(() => {
-    void ensureDetectedAgents()
+    if (AGENT_SELECTION_UI_VISIBLE) {
+      void ensureDetectedAgents()
+    }
   }, [ensureDetectedAgents])
 
   const hostScope = getUsageOwnerHostScope(remoteOwner)
@@ -159,8 +167,11 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
     statusBarItems.includes(id) ? getVisibleUsageProvider(id, limits, usageSettings) : null
   const showSsh = statusBarItems.includes('ssh')
   const showResourceUsage = statusBarItems.includes('resource-usage')
-  const showPorts = statusBarItems.includes('ports')
-  const showGitBlame = statusBarItems.includes('git-blame')
+  const showPorts =
+    isStatusBarItemVisibleInMode('ports', showDeveloperTools) && statusBarItems.includes('ports')
+  const showGitBlame =
+    isStatusBarItemVisibleInMode('git-blame', showDeveloperTools) &&
+    statusBarItems.includes('git-blame')
   const showFloatingTerminalToggle =
     floatingTerminalEnabled && floatingTerminalTriggerLocation === 'status-bar'
   // Respect per-item visibility and match the Usage popover's order so non-readings clip first.
@@ -285,6 +296,7 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
     rosterProviders,
     setMenuOpen,
     setMenuPoint,
+    showDeveloperTools,
     showEmptyUsageCta,
     showFloatingTerminalToggle,
     showFloatingWorkspaceAttentionDot,

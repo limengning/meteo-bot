@@ -2,7 +2,7 @@
 // only typing under it. The setup reopens once the sign-in ends.
 import type { ComponentProps } from 'react'
 import { View } from 'react-native'
-import { BOT_CONNECTOR_NAMES } from '../../../../src/shared/bots/create/bot-templates'
+import { CONNECTOR_OFFER_NAMES } from '../../../../src/shared/bots/connectors/bot-connector-offer'
 import { MobileBrowserTabBody } from '../../browser/MobileBrowserTabBody'
 import { BottomDrawer } from '../../components/bottom-drawer/BottomDrawer'
 import { TransientToast, useTransientToast } from '../../components/feedback/TransientToast'
@@ -47,7 +47,7 @@ export function MobileConnectSignInSheet(
         <View style={styles.root}>
           <SheetHeader
             title={t('bots.connect.signInTo', 'Sign in to {{app}}', {
-              app: BOT_CONNECTOR_NAMES[source]
+              app: CONNECTOR_OFFER_NAMES[source]
             })}
             subtitle={pageHost(tab.url)}
             leading={{ label: t('common.cancel', 'Cancel'), onPress: onCancel }}

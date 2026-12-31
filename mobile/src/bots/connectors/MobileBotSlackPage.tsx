@@ -1,6 +1,6 @@
 // One Slack workspace's page in Connectors: the desktop's BotSlackCard and BotSlackSection. How to ask, its
 // waiting requests and people, who replies post as, and the card's menu and Remove.
-import { BOT_CONNECTOR_NAMES } from '../../../../src/shared/bots/create/bot-templates'
+import { CONNECTOR_SOURCE_NAMES } from '../../../../src/shared/connectors/external-conversation-link'
 import {
   BOTS_SLACK_POST_AS_RUNTIME_CAPABILITY,
   BOTS_SLACK_SCOPED_REMOVE_RUNTIME_CAPABILITY
@@ -72,7 +72,7 @@ export function MobileBotSlackPage(props: {
   const installed = team?.state === 'installed' ? team : null
   const postAs = installed?.postAs
   const removable = teamId !== undefined && (scopedRemove || (team !== null && 'teamId' in team))
-  const place = face.workspace ?? teamId ?? BOT_CONNECTOR_NAMES.slack
+  const place = face.workspace ?? teamId ?? CONNECTOR_SOURCE_NAMES.slack
   const people = useConnectorPeople({
     bot,
     accessBot: props.accessBot,
@@ -204,7 +204,7 @@ export function MobileBotSlackPage(props: {
   return (
     <>
       <SheetHeader
-        title={BOT_CONNECTOR_NAMES.slack}
+        title={CONNECTOR_SOURCE_NAMES.slack}
         subtitle={face.workspace ?? undefined}
         onBack={{ label: t('bots.connectors.back', 'Back to Channels'), onPress: props.onBack }}
         trailingButtons={
@@ -213,7 +213,7 @@ export function MobileBotSlackPage(props: {
               ref={menuAnchor}
               icon={Ellipsis}
               accessibilityLabel={t('bots.connector.actions', '{{name}} actions', {
-                name: BOT_CONNECTOR_NAMES.slack
+                name: CONNECTOR_SOURCE_NAMES.slack
               })}
               onPress={() => setMenuOpen(true)}
             />
@@ -263,7 +263,7 @@ export function MobileBotSlackPage(props: {
         <SettingsSection>
           <ListRow
             title={t('bots.connector.removeFrom', 'Remove from {{place}}…', {
-              place: face.workspace ?? BOT_CONNECTOR_NAMES.slack
+              place: face.workspace ?? CONNECTOR_SOURCE_NAMES.slack
             })}
             destructive
             disabled={!props.online || busy}

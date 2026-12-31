@@ -15,6 +15,7 @@ import {
 } from '../../pty/environment/windows-app-path'
 import { resolveSourceControlAgentProgram } from './source-control-agent-launch'
 import type { LocalGenerationTarget } from '../source-control-text-generation-types'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
 
 /** The user's own resolved executable, else Orca's installed copy; null keeps the planned command.
  *  `useCwdForNative` must match the spawn's flag: a spawn that ignores the workspace cwd resolves
@@ -66,6 +67,13 @@ export async function resolveGenerationBinary(input: {
   signal?: AbortSignal
 }): Promise<string | null> {
   const { agentId, plan, target, useCwdForNative, signal } = input
+  if (agentId === WORKBENCH_AGENT) {
+    if (wslDistroForCommand(target.cwd, target.wslDistro)) {
+      return null
+    }
+    const { resolvePiRpcCommandAsync } = await import('../../pi/rpc/launch/rpc-launch-resolution')
+    return (await resolvePiRpcCommandAsync({}).catch(() => null))?.command ?? null
+  }
   const managed = input.agentCommandOverride?.trim()
     ? null
     : await managedGenerationBinary(agentId, plan, target, useCwdForNative, signal)

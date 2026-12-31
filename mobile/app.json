@@ -6,7 +6,7 @@
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "scheme": "orca",
+    "scheme": ["imeteo", "orca"],
     "newArchEnabled": true,
     "experiments": {
       "reactCompiler": true
@@ -33,7 +33,7 @@
       "icon": "../resources/icon-source/icon.icon",
       "deploymentTarget": "16.4",
       "supportsTablet": true,
-      "bundleIdentifier": "com.stably.orca.mobile",
+      "bundleIdentifier": "site.imeteo.mobile",
       "buildNumber": "1",
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
@@ -91,9 +91,8 @@
         "android.permission.USE_BIOMETRIC",
         "android.permission.USE_FINGERPRINT"
       ],
-      "package": "dev.orca.app",
-      "versionCode": 49,
-      "googleServicesFile": "./google-services.json"
+      "package": "site.imeteo.mobile",
+      "versionCode": 49
     },
     "plugins": [
       "expo-router",
@@ -120,7 +119,6 @@
       "./plugins/android-dependency-constraints.js",
       "./plugins/android-navigation-bar-theme.js",
       "./plugins/android-device-transfer-rules.js",
-      "./plugins/android-retired-app-name.js",
       "./plugins/ios-pod-deployment-target-floor.js",
       "./plugins/ios-scene-lifecycle.js",
       "./plugins/ios-bundle-phase-quoted-script-path.js",

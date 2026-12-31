@@ -15,6 +15,7 @@ import {
 } from './disabled-plugin-reconciliation'
 import {
   hasActiveTeamPluginPolicy,
+  isPluginSystemEffectivelyEnabled,
   isPluginSystemBlockedByTeamPolicy,
   listIdlePluginsWhileDisabled
 } from './idle-plugin-inventory'
@@ -22,7 +23,7 @@ import {
 function shouldInitializePluginsAtStartup(store: Store): boolean {
   const settings = store.getSettings()
   return (
-    settings.pluginSystemEnabled === true ||
+    isPluginSystemEffectivelyEnabled(settings) ||
     (Array.isArray(settings.devPluginPaths) && settings.devPluginPaths.length > 0) ||
     hasActiveTeamPluginPolicy()
   )
@@ -41,7 +42,7 @@ export async function setupMainProcessPlugins(core: DesktopCore, store: Store): 
   let pendingRuntimeActivation = false
   let pendingTeamPolicyWake = false
   let systemToggleRevision = 0
-  let lastKnownPluginSystemEnabled = store.getSettings().pluginSystemEnabled === true
+  let lastKnownPluginSystemEnabled = isPluginSystemEffectivelyEnabled(store.getSettings())
   let activeColdEnableRollback: { priorEnabled: boolean; revision: number } | null = null
   // Track every pluginSystemEnabled change (RPC or desktop UI) so concurrent/superseded cold enables share rollback ownership.
   const unsubscribeToggleRevision = store.onSettingsChanged((updates) => {
@@ -78,7 +79,7 @@ export async function setupMainProcessPlugins(core: DesktopCore, store: Store): 
       disposed ||
       core.pluginService ||
       inFlight ||
-      store.getSettings().pluginSystemEnabled === true
+      isPluginSystemEffectivelyEnabled(store.getSettings())
     ) {
       return
     }

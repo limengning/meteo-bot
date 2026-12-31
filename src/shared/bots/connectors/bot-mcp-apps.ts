@@ -28,6 +28,8 @@ export type BotMcpApp = {
   category: BotAppCategory
   /** The same app's slugs in Composio's catalog, so the Add dialog lists it once. */
   composio?: readonly string[]
+  /** The owner pastes the MCP endpoint issued by the vendor before adding it. */
+  endpointGuide?: true
 }
 
 /**

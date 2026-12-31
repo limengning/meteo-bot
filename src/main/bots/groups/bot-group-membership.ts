@@ -63,6 +63,7 @@ export async function createBotGroup(
       members,
       ...(remoteMembers.length > 0 ? { remoteMembers } : {}),
       replyMode: { kind: 'bot', botId: bots[0].id },
+      ...(input.workflow?.trim() ? { workflow: input.workflow.trim() } : {}),
       createdAt: Date.now()
     }
     groups.store.put(group)

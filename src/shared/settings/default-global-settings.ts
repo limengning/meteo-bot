@@ -12,6 +12,7 @@ import { DEFAULT_APP_ICON_ID } from '../app-lifecycle/identity/app-icon'
 import { DEFAULT_OPEN_IN_APPLICATIONS } from '../editor/launch/open-in-applications'
 import { DEFAULT_BROWSER_MEMORY_SAVER_HOURS } from '../browser/guest-lifecycle/browser-memory-saver'
 import { DEFAULT_DISABLED_TUI_AGENTS } from '../agent-launch/catalog/tui-agent-selection'
+import { WORKBENCH_AGENT } from '../agent-launch/workbench-agent'
 import { UI_LANGUAGE_SYSTEM } from '../i18n/ui-language'
 import {
   DEFAULT_LEFT_SIDEBAR_TINT_COLOR,
@@ -163,6 +164,7 @@ export function buildDefaultSettings(args: {
     sourceControlCompareAgainstUpstream: false,
     prAutoRefresh: 'default',
     showTitlebarAppName: true,
+    showDeveloperTools: false,
     linuxTilingWindowMode: false,
     showTasksButton: true,
     showAutomationsButton: true,
@@ -175,7 +177,7 @@ export function buildDefaultSettings(args: {
     orchestrationWorkerAutoReleaseEnabled: true,
     orchestrationCoordinatorApprovalsEnabled: false,
     showArtifactsButton: false,
-    showSkillsButton: false,
+    showSkillsButton: true,
     showPluginsButton: false,
     // New profiles only; saved profiles without a choice keep it shown (keepMobileButtonForExistingProfiles).
     showMobileButton: true,
@@ -221,7 +223,7 @@ export function buildDefaultSettings(args: {
     terminalHiddenDeliveryGate: true,
     terminalModelQueryAuthority: true,
     terminalHiddenOutputTailReplay: true,
-    defaultTuiAgent: null,
+    defaultTuiAgent: WORKBENCH_AGENT,
     piDefaultModel: null,
     disabledTuiAgents: [...DEFAULT_DISABLED_TUI_AGENTS],
     pluginSystemEnabled: true,

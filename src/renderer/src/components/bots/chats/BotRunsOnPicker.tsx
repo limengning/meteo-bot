@@ -238,7 +238,7 @@ export function BotRunsOnPicker({
     <div className={cn('space-y-2', stackWhenNarrow && '@container/import-host')}>
       <div
         className={cn(
-          'grid grid-cols-2 gap-2',
+          AGENT_SELECTION_UI_VISIBLE ? 'grid grid-cols-2 gap-2' : 'grid gap-2',
           stackWhenNarrow && '@max-[22rem]/import-host:grid-cols-1'
         )}
       >
@@ -254,7 +254,17 @@ export function BotRunsOnPicker({
           computerRef.current?.querySelector<HTMLElement>('[role="combobox"]')?.click()
         }}
       />
-      {wslNoAgent && wslDistro && host.environmentId ? (
+      {!AGENT_SELECTION_UI_VISIBLE && (agentInvalid || findingAgents) ? (
+        <p role={agentInvalid ? 'alert' : 'status'} className="text-2xs text-muted-foreground">
+          {agentInvalid
+            ? t(
+                'workbench.chatUnavailable',
+                'Built-in chat is unavailable on this host. Update or reinstall imeteo on the host.'
+              )
+            : t('workbench.checkingChat', 'Checking chat availability…')}
+        </p>
+      ) : null}
+      {AGENT_SELECTION_UI_VISIBLE && wslNoAgent && wslDistro && host.environmentId ? (
         <BotWslNoAgentHint distro={wslDistro} environmentId={host.environmentId} />
       ) : null}
     </div>

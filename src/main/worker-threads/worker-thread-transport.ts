@@ -1,4 +1,4 @@
-import type { TransferListItem, Worker } from 'node:worker_threads'
+import type { Worker } from 'node:worker_threads'
 
 export type WorkerRequestTransport = Pick<Worker, 'unref' | 'postMessage' | 'terminate'> & {
   on(...args: Parameters<Worker['on']>): unknown
@@ -27,7 +27,7 @@ export type WorkerThreadRequestQueueOptions<TRequest> = {
   /** A queued request may have been superseded while another request ran. */
   stillWanted?: (request: TRequest) => boolean
   /** Optional transfer list passed to `worker.postMessage` to move buffers zero-copy. */
-  getTransferList?: (request: TRequest) => readonly TransferListItem[]
+  getTransferList?: (request: TRequest) => NonNullable<Parameters<Worker['postMessage']>[1]>
   /** When true, `timeoutMs` bounds queued wait plus active run time. */
   deadlineIncludesQueue?: boolean
   /** Refuse new work until the terminated worker exits; native calls can delay its exit. */

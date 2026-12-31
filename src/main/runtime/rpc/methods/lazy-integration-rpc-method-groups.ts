@@ -84,6 +84,7 @@ export const LAZY_INTEGRATION_RPC_METHOD_GROUPS = [
     async () => (await import('./artifacts/artifacts')).ARTIFACT_METHODS
   ),
   prefixRpcMethodGroup(['skills.'], async () => (await import('./skills/skills')).SKILL_METHODS),
+  prefixRpcMethodGroup(['market.'], async () => (await import('./market/market')).MARKET_METHODS),
   prefixRpcMethodGroup(
     ['linkPreview.'],
     async () => (await import('./link-preview/link-preview')).LINK_PREVIEW_METHODS

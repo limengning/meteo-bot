@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native'
 import { Server } from 'lucide-react-native'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../../src/shared/agent-launch/agent-selection-visibility'
 import {
   botCreateOfferAgent,
   type BotCreateOfferAgent
@@ -36,12 +37,13 @@ export function MobileBotOfferRunMetadata({
   const styles = useThemedStyles(stylesSheet)
   const colors = useMobileColors()
   const text = [styles.runText, chatMetaType(fontScale)]
+  const displayedRuns = AGENT_SELECTION_UI_VISIBLE ? runs : null
   const separator = (
     <Text aria-hidden style={[text, styles.separator]}>
       ·
     </Text>
   )
-  return host || runs ? (
+  return host || displayedRuns ? (
     <View style={styles.clip}>
       <View style={styles.runMetadata}>
         {host ? (
@@ -51,11 +53,11 @@ export function MobileBotOfferRunMetadata({
             <Text style={text}>{host}</Text>
           </View>
         ) : null}
-        {runs ? (
-          <View accessible accessibilityLabel={runs.label} style={styles.runPart}>
+        {displayedRuns ? (
+          <View accessible accessibilityLabel={displayedRuns.label} style={styles.runPart}>
             {separator}
-            <MobileAgentIcon agentId={runs.agent} size={14} />
-            <Text style={text}>{runs.text}</Text>
+            <MobileAgentIcon agentId={displayedRuns.agent} size={14} />
+            <Text style={text}>{displayedRuns.text}</Text>
           </View>
         ) : null}
       </View>

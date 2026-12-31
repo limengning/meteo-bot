@@ -51,6 +51,7 @@ import { findOrcadNativeHelper } from './orcad-native-helper-lookup.mjs'
 import { assertSafeOrcadBunOutDir } from './orcad-bun-out-dir-guard.mjs'
 import { stageOrcadMacosSqlite, verifyOrcadSqlite } from './orcad-bundled-sqlite.mjs'
 import { stageOrcadMobileWebBundle } from './orcad-mobile-web-bundle.mjs'
+import { stageBundledPiForServer } from '../../../bundled-pi-runtime.cjs'
 import { stageOrcadWindowsCliLauncher } from './orcad-windows-cli-launcher.mjs'
 import { stageOrcadWindowsProcessTree } from './orcad-windows-process-tree.mjs'
 import { stageOrcadWindowsSecurity } from './orcad-windows-security.mjs'
@@ -424,6 +425,8 @@ if (process.env.ORCAD_OMIT_AGENT_BROWSER === '0') {
 if (existsSync(join(ROOT, 'out', 'mobile-web', 'manifest.json'))) {
   stageOrcadMobileWebBundle(outDir)
 }
+
+await stageBundledPiForServer(outDir, serverTarget)
 
 // Compute `.version` after all staged assets are in place (covers CLI, workers, addons, and assets
 // even when `out/mobile-web/manifest.json` is absent).

@@ -3,6 +3,7 @@ import { MobileWebShellScreen } from '../../../src/mobile-web-shell/MobileWebShe
 import { shellScreenRoute } from '../../../src/mobile-web-shell/routing/shell-screen-route'
 import { PageRouteUnavailableScreen } from '../../../src/mobile-web-shell/presentation/PageRouteUnavailableScreen'
 import { firstParam } from '../../../src/navigation/route-param-reader'
+import { MobileTasksCapabilityGate } from '../../../src/tasks/MobileTasksCapabilityGate'
 
 // Pass native pathname and taskSource via init.route.params; page restores its URL before first render.
 export default function MobileTasksRoute() {
@@ -25,11 +26,13 @@ export default function MobileTasksRoute() {
     return <PageRouteUnavailableScreen hostId={hostId} />
   }
   return (
-    <MobileWebShellScreen
-      // Remount on host change to discard the old session’s grants.
-      key={hostId}
-      hostId={hostId}
-      route={route}
-    />
+    <MobileTasksCapabilityGate hostId={hostId}>
+      <MobileWebShellScreen
+        // Remount on host change to discard the old session’s grants.
+        key={hostId}
+        hostId={hostId}
+        route={route}
+      />
+    </MobileTasksCapabilityGate>
   )
 }

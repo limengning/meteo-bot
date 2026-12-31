@@ -29,10 +29,14 @@ function headline(view: ResumeToastView, t: Translate, onlyName: string | undefi
   const { phase, counts } = view
   const name = { name: onlyName }
   if (phase === 'offer') {
-    return t('auto.components.NativeChatResumeToast.stopped', '{{count}} agents stopped', {
-      count: counts.total,
-      defaultValue_one: '{{count}} agent stopped'
-    })
+    return t(
+      'auto.components.NativeChatResumeToast.stopped',
+      '{{count}} digital employees stopped',
+      {
+        count: counts.total,
+        defaultValue_one: '{{count}} digital employee stopped'
+      }
+    )
   }
   if (phase === 'resuming') {
     return onlyName !== undefined

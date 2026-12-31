@@ -1,6 +1,6 @@
 # imeteo Mobile
 
-React Native companion app for imeteo. Monitor worktrees, view terminal output, and send commands from your phone.
+imeteo's Android, iOS and HarmonyOS companion apps. Open the same workspaces, terminals and agent sessions that are already running on a computer or server.
 
 Local development uses two processes:
 
@@ -17,7 +17,8 @@ The Node commands `pnpm rpc:diff` and `pnpm rpc:record` use a development depend
 - pnpm
 - Xcode and/or Android Studio tooling for simulator or device builds
 - Expo Go on your phone, or a development client build when native modules are needed
-- Phone and desktop on the same LAN when testing a physical phone
+- A native build for testing the browser sign-in callback (`imeteo://auth`)
+- DevEco Studio with the HarmonyOS SDK for HarmonyOS builds
 
 ## Start Desktop imeteo
 
@@ -69,14 +70,21 @@ generated from older inputs. Expo caches iOS Simulator builds only, not physical
 `pnpm native fingerprint` prints the current hashes. On pull requests, the `Mobile native fingerprint`
 job reports in its summary whether the PR changes them, which means dev clients need a native rebuild.
 
-## Pair With Desktop imeteo
+## Connect With An imeteo Account
+
+1. Start a current imeteo desktop build and sign in with your [website account](https://bot.6980.site). For a headless host, start `orca serve`, run `orca auth login` on that host, and approve the link and code in your browser.
+2. In the phone app, sign in with the same account in the system browser. Return to the app and select the computer in the account's computer list. No QR code is needed; the computer registers when it signs in.
+3. Open a running workspace, terminal or agent session. Signing in on a second phone lets it open the same session on the same host. The host remains responsible for the session and must stay online.
+
+The website handles account login, device discovery and mobile update manifests. The phones use a direct connection where available or the [imeteo relay](../cloud/apps/botcloud/deploy/README.md#6-手机中继relay私有部署) off the LAN. For a staging Android or iOS development build, set `EXPO_PUBLIC_ORCA_ACCOUNT_SERVICE` to the staging website origin; configure the host and relay to use the same deployment. Use trusted HTTPS on devices. HarmonyOS uses the production website origin in both the web shell and `Website.ets`.
+
+### QR Code Fallback
 
 1. Open imeteo desktop.
 2. Go to Settings > Mobile.
 3. Scan the pairing QR code from the mobile app.
-4. Confirm the mobile host endpoint is `ws://<desktop-ip>:6768`.
 
-For the Android emulator, use `ws://10.0.2.2:6768`. For a physical phone, use the desktop LAN IP, for example `ws://192.168.0.179:6768`.
+For a local-only test, use `ws://10.0.2.2:6768` from the Android emulator. A physical phone on the same LAN can use the desktop LAN IP, for example `ws://192.168.0.179:6768`.
 
 If the phone has a stale host entry, remove it from the app and pair again.
 
@@ -93,6 +101,28 @@ If the phone has a stale host entry, remove it from the app and pair again.
 
 1. Install Xcode from the App Store
 2. Run `pnpm start --ios` to open in iOS Simulator
+
+### HarmonyOS
+
+`mobile/harmony/project/` is the port of Orca's ArkWeb app. Sign in with an imeteo account to find computers signed in to the same account without scanning. The app can also keep multiple QR pairings. Signing out clears account connections, drafts and cached pages without removing QR pairings.
+
+The workspace supports native file preview and sharing, image actions, video saving, and local drafts and caching. Shared-agent access requires a compatible host and connector service. Notifications are opt-in per computer and require the signed imeteo app, Huawei Push Kit, and [the self-hosted push gateway](../cloud/README.md#mobile-push-gateway).
+
+Build the web resources after installing dependencies in the repository root and `mobile/`:
+
+```bash
+node mobile/harmony/prepare.mjs
+```
+
+Open `mobile/harmony/project/` in DevEco Studio, select the `default` product, and build `entry@default`. On Windows with the DevEco toolchain set up, run from the project directory:
+
+```powershell
+hvigorw.bat --no-daemon --max-workers 2 --mode module -p product=default -p module=entry@default -p buildMode=debug assembleHap
+```
+
+The debug artifact is `entry/build/default/outputs/default/entry-default-unsigned.hap` when no signing configuration is installed. Configure imeteo's HarmonyOS signing in DevEco before installing on a device or publishing. Use `AppScope/app.json5` for HarmonyOS versioning. Orca's earlier emulator results are recorded in [TESTING.md](harmony/project/TESTING.md).
+
+Before publishing, check an upgrade from the previous imeteo build: existing pairings should survive, the last computer should reconnect, and removing one computer must leave the others intact. On a signed build, verify the browser's `imeteo://auth` return, account discovery, file handoff and a Huawei notification tap. The [Bot Cloud release manifest](../cloud/apps/botcloud/deploy/README.md#7-手机更新和验收) must point to a signed HAP to offer an update.
 
 ## Physical Phone Debugging
 
@@ -191,9 +221,9 @@ other catalogs may lag and fall back to English. `pnpm verify:mobile-localizatio
 `ORCA_ANDROID_KEY_ALIAS` and `ORCA_ANDROID_KEY_PASSWORD` at build time; nothing is written into the
 project. Without them, local release builds keep Expo's debug key.
 
-The keystore in these secrets is the Play **upload key**. Google re-signs every upload with its own
-Play app signing key (SHA-256 `A0:A6:67:69:…:DA:07`), which no one outside Google holds. The
-workflow fails before building if any of these is missing:
+The keystore in these secrets is the imeteo Play **upload key**. Google re-signs uploads with the
+imeteo Play app signing key. Set the repository variable `IMETEO_PLAY_APP_SIGNING_CERT_SHA256` to
+its SHA-256 fingerprint before publishing a universal APK. The workflow needs these credentials:
 
 | Name                             | Kind   | Value                                                   |
 | -------------------------------- | ------ | ------------------------------------------------------- |
@@ -205,7 +235,7 @@ workflow fails before building if any of these is missing:
 
 ## Android Release
 
-Android ships as `dev.orca.app` (iOS keeps `com.stably.orca.mobile`). Pushing an `android-v<version>`
+Android, iOS and HarmonyOS use `site.imeteo.mobile`. Pushing an `android-v<version>`
 tag, or running `.github/workflows/mobile-android-release.yml` by hand, does this:
 
 - builds the AAB with the upload key and uploads it to Play's internal testing track
@@ -223,13 +253,18 @@ AAB and validates it with Play (`validate_only`); nothing is released.
 Play rejects a versionCode it has seen, so bump `expo.android.versionCode` for every release. The
 upload fails before anything is published when the bump is missing.
 
-The app checks who installed it at runtime (`modules/orca-play-store-presence`). Installed by the
-Play Store, it shows no GitHub update card and no "Check for updates" row. Otherwise it checks
-GitHub for `android-v` releases. The retired `com.stably.orca.mobile` app checks `mobile-android-v`.
+The apps check `GET /v1/mobile/updates/<platform>` on the imeteo website. Android Play installs use
+`?channel=play` and open Google Play; other Android installs use the website APK. iOS opens the
+configured App Store listing and HarmonyOS opens the configured website download. After signing and
+publishing the binaries, update the website's [release configuration](../cloud/apps/botcloud/deploy/README.md#7-手机更新和验收).
+
+iOS releases require imeteo's App Store Connect app, team and distribution credentials. Supply
+`IMETEO_ANDROID_GOOGLE_SERVICES_JSON` with imeteo's Firebase configuration only if Android push is
+enabled. A self-hosted push gateway and imeteo's APNs credentials are needed for production iOS push.
 
 ## Crash Reports
 
-The app saves a report when its JS dies (`src/diagnostics/crash`), when a screen's error boundary or a desktop-served page faults, and when native code crashes (`modules/orca-crash-capture`). The user is asked about each crash, once for one that repeats on the same build; **Send report** posts the text to `orca.dev/v1/feedback` as a `crash`, which lands in the crashes Slack channel.
+The app saves a report when its JS dies (`src/diagnostics/crash`), when a screen's error boundary or a desktop-served page faults, and when native code crashes (`modules/orca-crash-capture`). Reports stay local unless the build enables the imeteo feedback endpoint and the user chooses to send one.
 
 Frames in a report name minified scripts. To read them, run from the repository root (the script lives in the root package, not `mobile/`):
 
@@ -269,7 +304,7 @@ Do **not** bump for additive changes:
 
 Set `MIN_COMPATIBLE_RUNTIME_CLIENT_VERSION` (kill-switch) when desktop ships a change that requires a minimum mobile version to function safely. Same for `MIN_COMPATIBLE_DESKTOP_VERSION` from the mobile side.
 
-When a verdict is `blocked`, `mobile/src/components/host-connection/ProtocolBlockScreen.tsx` renders a screen pointing the user at the update that clears it. When mobile is too old it opens the newest release if the installed app's update check knows one, otherwise the App Store (iOS), Google Play (Play installs) or GitHub Releases (other Android installs). When desktop is too old it opens GitHub Releases.
+When a verdict is `blocked`, `mobile/src/components/host-connection/ProtocolBlockScreen.tsx` directs the user to the imeteo website for a compatible mobile or desktop update.
 
 To exercise the block screen locally: set `MIN_COMPATIBLE_DESKTOP_VERSION = 999` in `mobile/src/transport/connection/protocol-version.ts`, rebuild, pair to any desktop. Revert before merging.
 
@@ -297,12 +332,6 @@ Read on every request, so behaviour can be flipped mid-session without a restart
 - `MOCK_SEND_MODE_FILE` (default `orca-mock-send-mode` in the system temporary directory) — `accept` (default) accepts the send, `error` fails it with `mobile_input_floor_unavailable`, anything else reports the send as rejected.
 - `MOCK_TERMINAL_LIST_MODE_FILE` (default `orca-mock-terminal-list-mode` in the system temporary directory) — `omit` returns an empty terminal list, `other` returns a list that omits the chat handle, anything else lists it.
 - `MOCK_TERMINAL_STREAM_MODE_FILE` (default `orca-mock-terminal-stream-mode` in the system temporary directory) — `dead` answers a subscribe with `subscribed` then `end` (a gone PTY), which is what exercises the rearm bound and terminal prune; anything else streams normally.
-
-## Connecting to Real imeteo
-
-1. Start imeteo desktop
-2. In imeteo, go to Settings > Mobile and scan the QR code with this app
-3. The QR encodes the connection endpoint, device token, and the desktop's public key for encryption
 
 ## Map Of The Code
 

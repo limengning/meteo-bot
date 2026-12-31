@@ -1,9 +1,11 @@
 import * as z from 'zod'
+import { IMETEO_WEBSITE_ORIGIN } from '../../shared/network/imeteo-service-origins'
 import type { ConnectorRuntimeKind } from '../connector-cloud/connector-machine'
 import { displayText } from '../connector-cloud/connector-places'
 import { requestWithSignIn, type SignInCall } from '../connector-cloud/connector-invite-wake'
 import { mainSessionFetch } from '../network/main-session-fetch'
 import type { getOrcaCloudAuthConfig } from '../orca-profiles/cloud-auth/profile-cloud-auth-config'
+import { isDeviceManaged } from '../orca-profiles/managed-policy/managed-policy-state'
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
 import { AccountPhonesStore } from './account-phones-store'
 import { phoneSignOutUrl } from './leave-account'
@@ -60,16 +62,19 @@ export function createPhoneAccountAccess(
   linkedAccount: () => string | null
 ): PhoneAccountAccess | null {
   const cloud = runtime.getConnectorCloud()
-  if (!cloud || !authConfig.configured) {
+  if (!cloud || !authConfig.configured || (kind === 'serve' && isDeviceManaged())) {
     return null
   }
-  const origin = authConfig.config.apiBaseUrl
+  const origin = new URL(authConfig.config.apiBaseUrl).origin
   const asThisSignIn: SignInCall = async (operation) =>
     (await runtime.botCloudAuth?.((token) => operation(token))) ?? { status: 'reconnect-required' }
-  const passes = new PhonePassVerifier({ origin, fetchImpl: mainSessionFetch })
+  const passes = new PhonePassVerifier({
+    origin,
+    jwksPath: origin === IMETEO_WEBSITE_ORIGIN ? '/v1/desktop/auth/jwks.json' : undefined,
+    fetchImpl: mainSessionFetch
+  })
   return new PhoneAccountAccess({
     cloud,
-    kind,
     computer: () => {
       const publicKey = runtime.botShareDevices?.getE2EEPublicKey()
       const name = displayText(runtime.readMachineName())

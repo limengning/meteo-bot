@@ -183,7 +183,7 @@ function setup() {
       store: {
         getConversation: (id: string) =>
           sessions.has(id)
-            ? { sessionId: id, provider: bot.agent, location: { workspaceId: 'folder:home' } }
+            ? { sessionId: id, provider: 'pi', location: { workspaceId: 'folder:home' } }
             : null,
         listConversations: () => [],
         lineageRevision: () => 0,

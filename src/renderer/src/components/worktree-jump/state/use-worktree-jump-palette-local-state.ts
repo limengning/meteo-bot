@@ -4,11 +4,12 @@ import type { PaletteSettingsState } from './palette-settings-load'
 import type { WorktreePaletteRequestGuard } from '@/lib/workspace/search/worktrees/worktree-palette-create-action'
 import { prepareCmdJMiddleQuery } from '@/components/cmd-j/palette-results'
 import { EMPTY_PALETTE_FILTER, type PaletteFilterState } from '@/components/cmd-j/palette-filter'
-import { useAppStoreFields } from '@/store/use-app-store-keys'
+import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { parseCmdJTaskSourceUrl } from '@/lib/workspace/search/worktrees/worktree-palette-task-url-match'
 import { getWorktreePaletteCreateActionState } from '@/lib/workspace/search/worktrees/worktree-palette-create-action'
 import type { CmdJActiveGroupSnapshot } from '@/components/cmd-j/quick-action-context'
 import type { WorkspaceVisibleTabType } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 
 export function useWorktreeJumpPaletteLocalState({
   createLookupGuard
@@ -18,6 +19,7 @@ export function useWorktreeJumpPaletteLocalState({
   const openSession = useAppStoreFields(['activeModal', 'modalData'], (state) =>
     state.activeModal === 'worktree-palette' ? state.modalData : null
   )
+  const developerToolsShown = useAppStoreKey('settings', showsDeveloperTools)
   const seededQuery = typeof openSession?.query === 'string' ? openSession.query : ''
   const [query, setQuery] = useState(seededQuery)
   const [settingsState, setSettingsState] = useState<PaletteSettingsState>('loading')
@@ -32,8 +34,8 @@ export function useWorktreeJumpPaletteLocalState({
   liveQueryRef.current = query
   // Showing only bots, a link is searched as a bot name; the recovery row hands it back.
   const taskSourceUrl = useMemo(
-    () => (scoped ? null : parseCmdJTaskSourceUrl(query)),
-    [query, scoped]
+    () => (scoped || !developerToolsShown ? null : parseCmdJTaskSourceUrl(query)),
+    [developerToolsShown, query, scoped]
   )
   const includesSettings = useMemo(
     () => !scoped && !taskSourceUrl && prepareCmdJMiddleQuery(query) !== null,
@@ -58,7 +60,9 @@ export function useWorktreeJumpPaletteLocalState({
   )
   const createWorktreeName = taskSourceUrl ? query.trim() : deferredCreateAction.createWorktreeName
   const showCreateAction =
-    !scoped && (deferredCreateAction.showCreateAction || taskSourceUrl !== null)
+    developerToolsShown &&
+    !scoped &&
+    (deferredCreateAction.showCreateAction || taskSourceUrl !== null)
   const [selectedItemId, setSelectedItemId] = useState('')
   const latestQueryRef = useRef('')
   const autoSelectedItemIdRef = useRef<string | null>(null)

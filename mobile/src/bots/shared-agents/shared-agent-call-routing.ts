@@ -126,8 +126,11 @@ export function routeSharedAgentCalls(
 
 /** What a computer's page bridge takes for the phone's shared agents: its client with their calls
  *  taken off it, and which frames those are, which the computer's verdict doesn't hold. */
-export function sharedAgentBridgeRoutes(client: RpcClient, pairedHostId: string) {
-  const agents = phoneSharedAgents()
+export function sharedAgentBridgeRoutes(
+  client: RpcClient,
+  pairedHostId: string,
+  agents = phoneSharedAgents()
+) {
   return {
     client: routeSharedAgentCalls(client, pairedHostId, agents),
     bypassesVerdict: (message: { method: string; envelope?: RpcEnvelopeFields }) =>

@@ -1,11 +1,7 @@
 import { useCallback } from 'react'
-import {
-  filterEnabledTuiAgents,
-  isTuiAgentEnabled
-} from '../../../../shared/agent-launch/catalog/tui-agent-selection'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import type { Worktree } from '../../../../shared/worktree/types'
-import { getAgentCatalog } from '@/lib/agent-catalog/agent-catalog'
 import { useRuntimeStatusByEnvironmentId } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -22,8 +18,6 @@ import {
   selectWorktreesByRepo
 } from '@/store/workspaces/catalog/workspace-record-fields'
 import { appStoreActions } from '@/store/actions'
-
-const AGENTS = getAgentCatalog().map((agent) => agent.id)
 
 /** Store-backed values shared by the page's state and action hooks. */
 export function useAutomationsPageStoreState() {
@@ -67,14 +61,6 @@ export function useAutomationsPageStoreState() {
       }) ?? automationWorktreeForRow(row, worktreesByRepo, repo, repos, workspaceId),
     [folderWorkspaces, projectGroups, repos, worktreesByRepo]
   )
-  const enabledAgents = filterEnabledTuiAgents(AGENTS, settings?.disabledTuiAgents)
-  const defaultAgent =
-    settings?.defaultTuiAgent &&
-    settings.defaultTuiAgent !== 'blank' &&
-    isTuiAgentEnabled(settings.defaultTuiAgent, settings.disabledTuiAgents)
-      ? settings.defaultTuiAgent
-      : (enabledAgents[0] ?? AGENTS[0])
-
   return {
     repos,
     projectGroups,
@@ -101,7 +87,7 @@ export function useAutomationsPageStoreState() {
     worktreeMap,
     repoForRow,
     worktreeForRow,
-    defaultAgent
+    defaultAgent: WORKBENCH_AGENT
   }
 }
 

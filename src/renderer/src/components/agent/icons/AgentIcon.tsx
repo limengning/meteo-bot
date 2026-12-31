@@ -62,7 +62,7 @@ export function AgentIcon({
     return <OpenCodeIcon size={size} className={className} />
   }
   const catalogEntry = getAgentCatalog().find((a) => a.id === agent)
-  // Prefer bundled favicons for offline use and regions where Google’s service is unreachable (#8451).
+  // Prefer bundled favicons for offline use before contacting the public site.
   const iconAgent = agent === 'dsb' ? 'dsh' : agent
   const bundledFaviconUrl = AGENT_FAVICON_ASSETS[iconAgent]
   // Resolve src once so empty iconUrl cannot pass a truthy fallback guard yet render src="".
@@ -81,10 +81,9 @@ export function AgentIcon({
     )
   }
   if (catalogEntry?.faviconDomain) {
-    // Use Google’s favicon service only when no SVG or bundled favicon exists, as in the README badges.
     return (
       <img
-        src={`https://www.google.com/s2/favicons?domain=${catalogEntry.faviconDomain}&sz=64`}
+        src={`https://${catalogEntry.faviconDomain}/favicon.ico`}
         width={size}
         height={size}
         className={mutedClass}

@@ -55,7 +55,10 @@ vi.mock('./AccountDeleteSheet', () => ({
   AccountDeleteSheet: (props: SheetProps) => ((shown.sheet = props), null)
 }))
 vi.mock('../phone-account', () => {
-  const state = () => ({ account: account.email ? { email: account.email } : null })
+  const state = () => ({
+    accountDeletion: true,
+    account: account.email ? { email: account.email } : null
+  })
   return {
     accountOn: (on: unknown) => on,
     usePhoneAccountState: state,

@@ -3,7 +3,6 @@ import { useContext, useState } from 'react'
 import {
   Activity,
   BookOpen,
-  Bot as BotIcon,
   Brain,
   Eye,
   Laptop,
@@ -12,6 +11,7 @@ import {
   Server,
   Share2,
   Shield,
+  SlidersHorizontal,
   Smile,
   Trash2,
   Users,
@@ -45,7 +45,6 @@ import { useBotPictureSetting } from '../../settings/bots/use-bot-picture-settin
 import { BotNameInlineEdit } from './BotNameInlineEdit'
 import { BotPictureButton } from '../avatars/BotPictureButton'
 import { ACCOUNT_CONNECTORS, useBotConnectorState } from '../connectors/bot-connectors'
-import { botAgentLabel } from '../core/bot-presentation'
 import {
   countValue,
   lookAroundValue,
@@ -289,7 +288,6 @@ export function BotSettingsRoot({
 }): React.JSX.Element {
   const t = useTranslate()
   const computer = useBotComputerName(bot)
-  const agent = botAgentLabel(bot.agent)
   const model = bot.launch?.model && unlistedModelLabel(bot.agent, bot.launch.model)
   const permissionValue = useBotPermissionRowValue(bot, computer)
   const deleteBot = useDeleteBot(bot)
@@ -343,11 +341,11 @@ export function BotSettingsRoot({
           </div>
         </div>
       </div>
-      <SettingsInsetGroup title={t('settings.bots.agent', 'Agent')}>
+      <SettingsInsetGroup title={t('bots.settingsView.chat', 'Chat')}>
         <SettingsInsetRow
-          icon={<BotIcon />}
-          title={t('bots.settingsView.agent', 'Agent and model')}
-          value={model ? `${agent} · ${model}` : agent}
+          icon={<SlidersHorizontal />}
+          title={t('bots.settingsView.model', 'Model')}
+          value={model || t('bots.settingsView.chatDefaultModel', 'Chat default')}
           page="agent"
           onOpen={() => open('agent')}
         />

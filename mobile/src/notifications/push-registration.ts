@@ -168,7 +168,10 @@ async function reconcileHost(hostId: string): Promise<void> {
       timer = setTimeout(() => resolve(null), TOKEN_TIMEOUT_MS)
     })
   ]).finally(() => clearTimeout(timer))
-  const filter = notificationPreferencesFilter(await loadNotificationDeliveryPreferences())
+  const filter = notificationPreferencesFilter(
+    await loadNotificationDeliveryPreferences(),
+    Platform.OS === 'ios'
+  )
   if (
     !token ||
     !isCurrent() ||

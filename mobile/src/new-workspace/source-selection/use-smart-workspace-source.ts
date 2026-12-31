@@ -4,14 +4,11 @@ import type { GitLabWorkItem } from '../../../../src/shared/gitlab/gitlab-types'
 import {
   buildSmartWorkspaceSourceRows,
   getSmartWorkspaceEmptyHint,
-  isBlockingJiraUrlIntent,
   type SmartNameMode,
   type SmartWorkspaceSourceRow
 } from '../../../../src/shared/new-workspace/smart-workspace-source-results'
-import type { JiraIssue, JiraSite, JiraSiteSelection } from '../../../../src/shared/jira/jira-types'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { fanOutSmartSearch, type SmartFanOutResult } from './smart-source-fan-out'
-import { lookupJiraIssueByUrl } from '../../tasks/providers/jira/jira-mobile-url-lookup'
 import type { MrStateFilter } from './mobile-composer-source-types'
 import {
   findRepoMatchingSlugForPaste,
@@ -43,20 +40,13 @@ export type UseSmartWorkspaceSourceArgs = {
   repoId: string | null
   githubAvailable: boolean
   gitlabAvailable: boolean
-  linearAvailable: boolean
-  jiraAvailable: boolean
   mrStateFilter: MrStateFilter
-  linearWorkspaceId?: string | null
-  jiraSiteId?: JiraSiteSelection | null
-  jiraSites: readonly JiraSite[]
   repos: readonly PasteRepoCandidate[]
 }
 
 const EMPTY_FAN: SmartFanOutResult = {
   githubItems: [],
   gitlabItems: [],
-  linearIssues: [],
-  jiraIssues: [],
   branches: [],
   needsGitHubRemote: false,
   error: ''
@@ -65,10 +55,9 @@ const EMPTY_FAN: SmartFanOutResult = {
 type PasteResolved = {
   github: GitHubWorkItem | null
   gitlab: GitLabWorkItem | null
-  jira: JiraIssue | null
 }
 
-const EMPTY_PASTE: PasteResolved = { github: null, gitlab: null, jira: null }
+const EMPTY_PASTE: PasteResolved = { github: null, gitlab: null }
 
 type SearchResult = PasteLookup & {
   client: RpcClient
@@ -87,12 +76,7 @@ export function useSmartWorkspaceSource(args: UseSmartWorkspaceSourceArgs) {
     repoId,
     githubAvailable,
     gitlabAvailable,
-    linearAvailable,
-    jiraAvailable,
     mrStateFilter,
-    linearWorkspaceId,
-    jiraSiteId,
-    jiraSites,
     repos
   } = args
   const [result, setResult] = useState<SearchResult | null>(null)
@@ -128,12 +112,7 @@ export function useSmartWorkspaceSource(args: UseSmartWorkspaceSourceArgs) {
         repoId,
         githubAvailable,
         gitlabAvailable,
-        linearAvailable,
-        jiraAvailable,
         mrStateFilter,
-        linearWorkspaceId,
-        jiraSiteId,
-        jiraSites,
         repos,
         dismissedPasteRef,
         repoSlugCache: repoSlugCacheRef.current
@@ -164,12 +143,7 @@ export function useSmartWorkspaceSource(args: UseSmartWorkspaceSourceArgs) {
     repoId,
     githubAvailable,
     gitlabAvailable,
-    linearAvailable,
-    jiraAvailable,
     mrStateFilter,
-    linearWorkspaceId,
-    jiraSiteId,
-    jiraSites,
     repos
   ])
 
@@ -177,23 +151,17 @@ export function useSmartWorkspaceSource(args: UseSmartWorkspaceSourceArgs) {
     () =>
       buildSmartWorkspaceSourceRows({
         branches: fan.branches,
-        githubItems: paste.github ? [paste.github] : fan.githubItems,
+        githubItems: githubAvailable ? (paste.github ? [paste.github] : fan.githubItems) : [],
         // Exact GitHub and GitLab lookups follow transfers and renames, so only held search rows are filtered by URL.
         githubUrlIntent: !paste.github && intent?.kind === 'github-link' ? intent.link : null,
         gitlabAvailable,
         gitlabItems: paste.gitlab ? [paste.gitlab] : fan.gitlabItems,
         gitlabUrlIntent: !paste.gitlab && intent?.kind === 'gitlab-link' ? intent.link : null,
-        jiraIntent: isBlockingJiraUrlIntent(mode, query),
-        jiraIssue: paste.jira,
-        jiraIssues: fan.jiraIssues,
-        linearAvailable,
-        linearIssues: fan.linearIssues,
-        linearUrlIntentOwnsResults: true,
         mode,
         resultLimit: RESULT_LIMIT,
         value: query
       }),
-    [fan, gitlabAvailable, intent, linearAvailable, mode, paste, query]
+    [fan, githubAvailable, gitlabAvailable, intent, mode, paste, query]
   )
 
   const dismissCrossRepoPrompt = useCallback(() => {
@@ -205,9 +173,9 @@ export function useSmartWorkspaceSource(args: UseSmartWorkspaceSourceArgs) {
     rows,
     loading,
     error: fan.error,
-    needsGitHubRemote: fan.needsGitHubRemote,
+    needsGitHubRemote: githubAvailable && fan.needsGitHubRemote,
     emptyHint: getSmartWorkspaceEmptyHint(mode),
-    crossRepoPrompt: queryResult?.crossRepoPrompt ?? null,
+    crossRepoPrompt: githubAvailable ? (queryResult?.crossRepoPrompt ?? null) : null,
     dismissCrossRepoPrompt
   }
 }
@@ -278,12 +246,7 @@ async function runSmartSearch(args: {
   repoId: string | null
   githubAvailable: boolean
   gitlabAvailable: boolean
-  linearAvailable: boolean
-  jiraAvailable: boolean
   mrStateFilter: MrStateFilter
-  linearWorkspaceId: string | null | undefined
-  jiraSiteId: JiraSiteSelection | null | undefined
-  jiraSites: readonly JiraSite[]
   repos: readonly PasteRepoCandidate[]
   dismissedPasteRef: { current: string }
   repoSlugCache: Map<string, { owner: string; repo: string; host?: string } | null>
@@ -293,24 +256,16 @@ async function runSmartSearch(args: {
   crossRepoPrompt: SmartCrossRepoPrompt | null
 }> {
   const { client, mode, query, repoId, repos, dismissedPasteRef, repoSlugCache } = args
-  const paste: PasteResolved = { ...EMPTY_PASTE }
-
-  // Exact Jira URL lookup needs no fan-out; other provider results would be discarded.
-  if (args.jiraAvailable && isBlockingJiraUrlIntent(mode, query)) {
-    try {
-      paste.jira = await lookupJiraIssueByUrl(client, query, args.jiraSites)
-    } catch {
-      // Unresolvable links may show the empty state.
-    }
-    return { fan: EMPTY_FAN, paste, crossRepoPrompt: null }
-  }
-
-  const intent =
-    mode === 'branches' || dismissedPasteRef.current === query.trim() ? null : args.intent
+  const intent = dismissedPasteRef.current === query.trim() ? null : args.intent
+  const lookup =
+    intent &&
+    (intent.kind === 'gitlab-link'
+      ? args.gitlabAvailable && (mode === 'smart' || mode === 'gitlab')
+      : args.githubAvailable && (mode === 'smart' || mode === 'github'))
   // Exact paste lookup and provider search use independent endpoints; run together to avoid a second round-trip delay.
   const [fan, pasteLookup] = await Promise.all([
     fanOutSmartSearch(args),
-    intent && repoId
+    intent && lookup && repoId
       ? resolvePastedItem({ client, intent, repoId, repos, repoSlugCache }).catch(
           // Failed exact lookup can still use provider fan-out results.
           () => EMPTY_PASTE_LOOKUP

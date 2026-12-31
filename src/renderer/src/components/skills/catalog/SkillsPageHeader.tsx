@@ -48,6 +48,7 @@ export function SkillsPageHeader({
 }): React.JSX.Element {
   const t = useTranslate()
   const installLabel = t('auto.components.skills.SkillsPage.aee7b99cc6', 'Install from link')
+  const marketLabel = t('auto.components.skills.market.title', 'Skill marketplace')
   const shareLabel = t(
     'auto.components.skills.SkillShareSelectionControls.01c5a15e02',
     'Share skills'
@@ -87,9 +88,9 @@ export function SkillsPageHeader({
             onClick={onStartShare}
           />
           <RailPageMoreMenu>
-            <DropdownMenuItem onSelect={onOpenMarket}>
-              <Store />
-              {t('auto.components.skills.market.title', 'Skill marketplace')}
+            <DropdownMenuItem onSelect={onInstallFromLink}>
+              <Download />
+              {installLabel}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={onManageInstalls}>
               <History />
@@ -120,10 +121,10 @@ export function SkillsPageHeader({
             </Tooltip>
           </RailPageMoreMenu>
           <RailPagePrimaryButton
-            icon={<Download className="size-3.5" />}
-            label={installLabel}
-            aria-label={installLabel}
-            onClick={onInstallFromLink}
+            icon={<Store className="size-3.5" />}
+            label={marketLabel}
+            aria-label={marketLabel}
+            onClick={onOpenMarket}
           />
         </>
       }

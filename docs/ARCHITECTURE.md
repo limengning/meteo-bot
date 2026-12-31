@@ -12,7 +12,7 @@ flowchart TB
     renderer[Renderer<br/>React UI]
     preload[Preload<br/>window.api]
     cli[CLI<br/>orca]
-    mobile[Mobile app<br/>React Native]
+    mobile[Mobile apps<br/>Android, iOS, HarmonyOS]
   end
 
   subgraph desktop[Desktop machine]
@@ -59,7 +59,7 @@ flowchart TB
 | Preload                        | The typed `window.api` bridge. No product logic.                                                                                                                                                                                                           | [`src/preload/index.ts`](../src/preload/index.ts)                                                                                                     |
 | Renderer                       | The React UI and its store. The web client is the same UI with `window.api` [reimplemented over the runtime connection](../src/renderer/src/web/web-preload-api.ts).                                                                                       | [`src/renderer/src/main.tsx`](../src/renderer/src/main.tsx)                                                                                           |
 | CLI                            | Parses arguments, calls the runtime, prints the result.                                                                                                                                                                                                    | [`src/cli/index.ts`](../src/cli/index.ts)                                                                                                             |
-| Mobile                         | The iOS and Android app. It pairs with a runtime and connects directly or through the relay.                                                                                                                                                               | [`mobile/`](../mobile/README.md)                                                                                                                      |
+| Mobile                         | Android, iOS and HarmonyOS apps. They discover runtimes signed in to the same imeteo account or pair by QR code, then connect directly or through the relay.                                                                                               | [`mobile/`](../mobile/README.md)                                                                                                                      |
 | Relay and other cloud services | Pairs a phone's outbound socket with a host's and passes frames between them. `cloud/` also holds the push gateway and the wire contracts; it is its own pnpm workspace.                                                                                   | [`cloud/`](../cloud/README.md)                                                                                                                        |
 | WSL guest scripts              | Small Node programs that run inside a distro, for example to forward agent hooks to Windows. The full in-distro server is `orcad`, not this.                                                                                                               | [`src/wsl-guest/`](../src/wsl-guest)                                                                                                                  |
 | Native helpers                 | File watching (`orca-sidecar`), computer use, the Wayland clipboard and similar. Some are child processes, others are addons loaded into the app.                                                                                                          | [`native/`](../native)                                                                                                                                |
@@ -121,6 +121,8 @@ A test that replaces a method must do it on the part (`runtime.parts.mail`), bec
 5. Run `pnpm generate:rpc-params-catalog`, which gives clients the method's name and parameter types, and gives admission its `callers`. `pnpm tc:node` fails until a new method is in it; CI fails while any of it is out of date.
 
 An older host answers `method_not_found`, so decide what its clients show. The UI calls the method with [`callRuntimeRpc`](../src/renderer/src/runtime/rpc/calls/runtime-rpc-call.ts); list its reply in [`rpc-result-by-method.ts`](../src/shared/rpc-contract/rpc-result-by-method.ts) to have callers' types checked against the handler.
+
+For retired work-item and connector methods used with older paired hosts, keep sender types in the [mobile compatibility map](../mobile/src/transport/rpc/legacy-paired-host-rpc-params.ts), not in the host catalog. Only offer these workflows when the route advertises `mobile.tasks.v1`; current imeteo hosts do not advertise it.
 
 #### Phone and teammate access to an RPC method
 

@@ -1,4 +1,5 @@
 import { isAgentFullAccessBlocked } from './agent-full-access-policy'
+import { WORKBENCH_AGENT } from '../workbench-agent'
 import type {
   AgentChatPermissionChoice,
   AgentChatPermissionMode
@@ -80,8 +81,7 @@ const AGENT_CHAT_PERMISSION_MODES_BY_AGENT: Record<
   kiro: ACP_CHAT_PERMISSION_MODES,
   goose: ASK_WHEN_NEEDED_CHAT_PERMISSION_MODES,
   droid: ASK_WHEN_NEEDED_CHAT_PERMISSION_MODES,
-  // Pi asks no approvals, so its chats run with every tool it has, as its terminal does.
-  pi: null,
+  [WORKBENCH_AGENT]: { modes: ['ask', 'full-access'] },
   // AGY offers native Accept edits and Auto modes; full access is a launch flag.
   antigravity: CLAUDE_CHAT_PERMISSION_MODES,
   hermes: EDIT_ACCEPTING_CHAT_PERMISSION_MODES,

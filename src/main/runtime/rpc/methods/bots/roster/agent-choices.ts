@@ -8,6 +8,7 @@ import {
   type HostChatAnswer
 } from '../../../../../../shared/agent-launch/picker/agent-launch-picker-rows'
 import { isTuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent-config'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
 import {
   botAgentChoices,
   hostNewChatAgents,
@@ -72,9 +73,11 @@ export async function hostBotAgentChoices(
 ): Promise<HostBotAgentChoices> {
   const settings = runtime.requireStore().getSettings()
   const [detected, roster] = await Promise.all([
-    detectAgentsOnHost(HOST_DEFAULT_AGENT_DETECTION, hostDetectionOptions(runtime)).catch(
-      () => null
-    ),
+    detectAgentsOnHost(HOST_DEFAULT_AGENT_DETECTION, {
+      ...hostDetectionOptions(runtime),
+      onlyTuiAgent: WORKBENCH_AGENT,
+      agentCmdOverrides: null
+    }).catch(() => null),
     availabilitySnapshot(runtime)
   ])
   const detectedIds = detected?.filter(isTuiAgent) ?? null
@@ -139,7 +142,7 @@ export async function hostBotAgentChoices(
 }
 
 /** Whether this host's + menu offers a new chat on `agent` that can start: the one list a teammate's
- *  pick is held to. */
+ * pick is held to. */
 export async function hostOffersNewChatAgent(
   runtime: OrcaRuntimeService,
   agent: BotAgent

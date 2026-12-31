@@ -2,7 +2,6 @@ import React from 'react'
 import {
   BookOpen,
   ExternalLink,
-  Github,
   Keyboard,
   Loader2,
   MessageSquareText,
@@ -12,7 +11,7 @@ import {
   ScrollText
 } from 'lucide-react'
 import logo from '../../../../../../resources/logo.svg'
-import { DiscordIcon } from '../../icons/DiscordIcon'
+import { DOMESTIC_OFFICIAL_URL, DOMESTIC_OPEN_PLATFORM_URL } from '../../market/domestic-links'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
@@ -29,22 +28,11 @@ import { appStoreActions } from '@/store/actions'
 
 const DOCS_URL = 'https://orca.dev/docs'
 const CHANGELOG_URL = 'https://orca.dev/changelog'
-const GITHUB_URL = 'https://github.com/stablyai/orca'
-const DISCORD_URL = 'https://discord.gg/fzjDKHxv8Q'
-const X_URL = 'https://x.com/orca_build'
 const NO_UPDATE_CHECK_MODIFIERS = {
   altKey: false,
   ctrlKey: false,
   metaKey: false,
   shiftKey: false
-}
-
-function XIcon(): React.JSX.Element {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-3.5 fill-current">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  )
 }
 
 function ExternalMenuItem({
@@ -86,19 +74,14 @@ export function HelpExternalMenuItems({
       />
       {showInnerSeparator ? <DropdownMenuSeparator /> : null}
       <ExternalMenuItem
-        label={t('auto.components.sidebar.SidebarSettingsHelpMenu.5687ab246a', 'GitHub')}
-        url={GITHUB_URL}
-        icon={<Github className="size-3.5" />}
+        label={t('auto.components.sidebar.SidebarSettingsHelpMenu.5687ab246a', 'Support')}
+        url={DOMESTIC_OPEN_PLATFORM_URL}
+        icon={<MessageSquareText className="size-3.5" />}
       />
       <ExternalMenuItem
-        label={t('auto.components.sidebar.SidebarSettingsHelpMenu.eb9884e55b', 'Discord')}
-        url={DISCORD_URL}
-        icon={<DiscordIcon className="size-3.5" />}
-      />
-      <ExternalMenuItem
-        label={t('auto.components.sidebar.SidebarSettingsHelpMenu.c4f8e1b72a', 'X')}
-        url={X_URL}
-        icon={<XIcon />}
+        label={t('auto.components.sidebar.SidebarSettingsHelpMenu.eb9884e55b', 'Website')}
+        url={DOMESTIC_OFFICIAL_URL}
+        icon={<ExternalLink className="size-3.5" />}
       />
     </>
   )

@@ -22,7 +22,6 @@ import { SettingsNote, SettingsSection as Section } from '../../settings/setting
 import type { SheetBot } from '../core/bot-sheet-operations'
 import type { ConnectorPage } from '../connectors/connector-pages'
 import type { MobileBotAvatarSource } from '../host-bot-row-facts'
-import { botAgentLabel } from '../core/mobile-bot-sheet-copy'
 import { MobileBotAvatar } from '../avatars/MobileBotAvatar'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 
@@ -126,7 +125,6 @@ export function MobileBotSettingsRoot(props: {
   const styles = useThemedStyles(stylesSheet)
   const t = useMobileTranslation()
   const { bot } = props
-  const agent = botAgentLabel(bot.agent)
   const state = bot.paused
     ? t('bots.settings.paused', 'Paused')
     : t('bots.settings.active', 'Active')
@@ -159,7 +157,7 @@ export function MobileBotSettingsRoot(props: {
             leading={<MobileBotAvatar avatar={props.avatar} size={40} />}
             title={bot.name}
             strong
-            subtitle={[agent, state, props.hostName].join(' · ')}
+            subtitle={[state, props.hostName].join(' · ')}
             subtitleLines={1}
             navigates
             onPress={() => props.open('identity')}
@@ -173,10 +171,10 @@ export function MobileBotSettingsRoot(props: {
           />
           {rowsIn('identity')}
         </Section>
-        <Section title={t('bots.settings.agent', 'Agent')}>
+        <Section title={t('session.sheets.chat', 'Chat')}>
           <DrillRow
-            label={t('bots.settings.agentAndModel', 'Agent and model')}
-            value={`${agent} · ${bot.launch?.model ?? t('bots.settings.chatDefault', 'your chat default')}`}
+            label={t('bots.settings.model', 'Model')}
+            value={bot.launch?.model ?? t('bots.settings.modelDefault', 'Default')}
             detail
             onPress={() => props.open('agent')}
           />

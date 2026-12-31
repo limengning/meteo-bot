@@ -33,6 +33,7 @@ def capabilities() -> dict:
     flags: dict = {}
     if relay_signing_available():
         flags["relay.use"] = True
+        flags["mobile.signInWithPass"] = True
     return {"flags": flags, "refreshedAt": now_ms()}
 
 

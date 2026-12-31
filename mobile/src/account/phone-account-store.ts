@@ -1,15 +1,5 @@
-import AsyncStorage from '@react-native-async-storage/async-storage'
 import * as z from 'zod'
 import { lazyZodSchema } from '../../../src/shared/schema/lazy-zod-schema'
-import {
-  deletePairingKeychainItem,
-  readPairingKeychainItem,
-  writePairingKeychainItem
-} from '../host-credentials/pairing-keychain'
-
-const KEYCHAIN_KEY = 'orca.phone-account'
-// Without it the keychain is not read. iOS keeps the keychain after the app is deleted; a new install starts signed out.
-const IN_USE_KEY = 'orca:phone-account-in-use'
 
 /** A sign-in whose page is open. Stored, as the system may close the app under that page. */
 const SignInAttempt = lazyZodSchema(() =>
@@ -54,12 +44,17 @@ const EMPTY: PhoneAccountRecord = { session: null, attempt: null, ended: [] }
 
 const LOST: PhoneAccountRecord = { ...EMPTY, lost: true }
 
-async function read(): Promise<PhoneAccountRecord> {
-  if ((await AsyncStorage.getItem(IN_USE_KEY)) === null) {
+export type PhoneAccountStorage = {
+  read(): Promise<string | null | undefined>
+  write(raw: string | null): Promise<void>
+}
+
+async function read(storage: PhoneAccountStorage): Promise<PhoneAccountRecord> {
+  const raw = await storage.read()
+  if (raw === null) {
     return EMPTY
   }
-  const raw = await readPairingKeychainItem(KEYCHAIN_KEY)
-  if (raw === null) {
+  if (raw === undefined) {
     return LOST
   }
   try {
@@ -70,23 +65,14 @@ async function read(): Promise<PhoneAccountRecord> {
   }
 }
 
-async function write(record: PhoneAccountRecord): Promise<void> {
-  if (record.session || record.attempt || record.ended.length > 0 || record.lost) {
-    await writePairingKeychainItem(KEYCHAIN_KEY, JSON.stringify(record))
-    // Last: set before a write that fails, it would bring back what an earlier install left there.
-    await AsyncStorage.setItem(IN_USE_KEY, '1')
-    return
-  }
-  await deletePairingKeychainItem(KEYCHAIN_KEY)
-  await AsyncStorage.removeItem(IN_USE_KEY)
-}
-
 /** The phone's account as one keychain item, so a sign-in or a sign-out is stored whole or not at all. */
 export class PhoneAccountStore {
   private record: PhoneAccountRecord | null = null
   private reading: Promise<boolean> | null = null
   private writes: Promise<void> = Promise.resolve()
   private stored: PhoneAccountRecord | null = null
+
+  constructor(private readonly storage: PhoneAccountStorage) {}
 
   /** Empty until `load` has answered true. */
   get current(): PhoneAccountRecord {
@@ -103,7 +89,7 @@ export class PhoneAccountStore {
     if (this.record) {
       return Promise.resolve(true)
     }
-    this.reading ??= read()
+    this.reading ??= read(this.storage)
       .then(
         (record) => {
           this.record = record
@@ -124,7 +110,8 @@ export class PhoneAccountStore {
     const next = { ...this.current, ...change, ...('session' in change && { lost: undefined }) }
     this.record = next
     const written = this.writes.then(async () => {
-      await write(next)
+      const kept = next.session || next.attempt || next.ended.length || next.lost
+      await this.storage.write(kept ? JSON.stringify(next) : null)
       this.stored = next
     })
     this.writes = written.catch(() => {})

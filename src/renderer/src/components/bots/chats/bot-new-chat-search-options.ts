@@ -1,41 +1,30 @@
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { Bot } from '../../../../../shared/bot-types'
-import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
-import type { BotNewChatAgent } from '../../../../../shared/bots/settings/bot-agent-choices'
-import { chatUnavailableLabel } from '../../agent/launch-menu/agent-menu-row-presentation'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
 import {
   BOT_CHAT_OPTION_ID_PREFIX,
-  buildTabAgentLaunchOptions,
   type TabAgentLaunchOption
 } from '../../tab-bar/create-entry/tab-agent-launch-options'
-import { botAgentLabel } from '../core/bot-presentation'
 
 function searchAliases(label: string): string[] {
   const normalized = label.trim().toLowerCase()
   return [normalized, normalized.replace(/[\s_-]+/g, '')]
 }
 
-/** A bot home's side chats as + menu search results, so typing an agent's name finds the side chat
- *  on it as typing it finds the agent in any other workspace. */
 export function buildBotNewChatSearchOptions(
   bot: Bot,
-  agents: readonly BotNewChatAgent[],
-  commandOverrides: Partial<Record<TuiAgent, string>> = {},
   t: Translate = translate
 ): TabAgentLaunchOption[] {
+  const label = t('bots.newSideChat', 'New side chat')
   const sideChatAliases = searchAliases(t('bots.sideChats', 'Side chats'))
-  return agents.map(({ agent, unavailable }): TabAgentLaunchOption => {
-    const label = botAgentLabel(agent)
-    // The agent's own names and command, as in other workspaces, plus the section's words.
-    const agentAliases = buildTabAgentLaunchOptions([agent], commandOverrides)[0]?.aliases ?? []
-    return {
-      agent,
-      id: `${BOT_CHAT_OPTION_ID_PREFIX}${agent}`,
+  return [
+    {
+      agent: WORKBENCH_AGENT,
+      id: `${BOT_CHAT_OPTION_ID_PREFIX}new`,
       label,
-      aliases: [...new Set([...agentAliases, ...searchAliases(label), ...sideChatAliases])],
-      ...(unavailable ? { disabled: true, reason: chatUnavailableLabel(unavailable, t) } : {}),
-      botChat: { bot, agent }
+      aliases: [...searchAliases(label), ...sideChatAliases],
+      botChat: { bot, agent: WORKBENCH_AGENT }
     }
-  })
+  ]
 }

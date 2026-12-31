@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { MessageSquare } from 'lucide-react'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 import { cn } from '@/lib/class-names'
 import { AgentStateDot, type AgentDotState } from '@/components/agent/status/AgentStateDot'
 import StatusIndicator from '@/components/sidebar/workspace-card/surface/StatusIndicator'
@@ -151,7 +153,11 @@ export function WorkerActivityRow(props: WorkerActivityRowProps): React.JSX.Elem
                   badge={badge}
                   badgeClassName="bg-background group-hover/worker:bg-accent group-has-[[data-state=open]]/worker:bg-accent"
                 >
-                  <AgentTypeIcon agentType={worker?.agent ?? null} size={14} />
+                  {AGENT_SELECTION_UI_VISIBLE ? (
+                    <AgentTypeIcon agentType={worker?.agent ?? null} size={14} />
+                  ) : (
+                    <MessageSquare className="size-3.5" aria-hidden />
+                  )}
                 </NativeChatEventIcon>
               ) : look && !(worker?.state === 'working' && look.group === 'working') ? (
                 <StatusIndicator status={look.status} />
@@ -277,7 +283,8 @@ export function WorkerActivityDetails({
   const branch = useAppStore((state) =>
     workspaceId ? worktreeBranchById(state, workspaceId) : null
   )
-  const agent = agentId && isTuiAgent(agentId) ? getAgentLabel(agentId) : null
+  const agent =
+    AGENT_SELECTION_UI_VISIBLE && agentId && isTuiAgent(agentId) ? getAgentLabel(agentId) : null
   return (
     <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1">
       {title ? <dd className="col-span-2 break-words font-medium">{title}</dd> : null}

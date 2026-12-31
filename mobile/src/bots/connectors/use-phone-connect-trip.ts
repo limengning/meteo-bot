@@ -2,8 +2,7 @@
 // server: the host runs the trip (Linear and GitHub as its own Orca account), its page opens in Orca's browser
 // on the host (in the bot's workspace, so the 127.0.0.1 return reaches the host), and the phone waits there.
 // The trip lives with the bot's workspace screen, so it keeps waiting while the panel closes to show that page.
-// Where nothing can show it (a host with no browser of its own, and no paired computer showing it here), the page
-// opens in this phone's browser instead: Linear's and GitHub's come back through "Open Orca", Google's by paste.
+// Google's page can instead open in this phone's browser and finish by pasting its return address.
 import {
   createContext,
   useCallback,
@@ -15,8 +14,8 @@ import {
   type RefObject
 } from 'react'
 import { sessionBrowserTabCreate } from '../../browser/tab-navigation/mobile-session-browser-operations'
-import { openConnectorLink } from './connector-link'
-import { signInHere } from './connect-in-phone-browser'
+import { GOOGLE_LINK_HOSTS, openConnectorLink } from './connector-link'
+import { openGoogleSignInOnPhone } from './connect-in-phone-browser'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { connectCancel } from './bot-connector-account-operations'
 import {
@@ -155,7 +154,7 @@ export function usePhoneConnectTrips(
         if (!current()) {
           return
         }
-        let host = started.trip
+        const host = started.trip
         running.current = host
         const { url } = host
         const opened = await sessionBrowserTabCreate
@@ -171,19 +170,13 @@ export function usePhoneConnectTrips(
           if (!current()) {
             return
           }
-          const here = await signInHere(client, ask, host, current)
-          if (!current()) {
-            return
-          }
-          if (!here?.ok) {
+          if (source !== 'google' || !openGoogleSignInOnPhone(client, url)) {
             host.cancel()
-            end({ status: 'failed', error: here ? here.error : CONNECT_NOT_ROUTED })
+            end({ status: 'failed', error: CONNECT_NOT_ROUTED })
             return
           }
-          host = here.trip
-          running.current = host
-          setFinish(() => here.trip.finish ?? null)
-          setCurrent({ source, trip: { status: 'waiting', since, page: null, here: host.url } })
+          setFinish(() => host.finish ?? null)
+          setCurrent({ source, trip: { status: 'waiting', since, page: null, here: url } })
         } else if (current()) {
           const page = { url, browserPageId: opened.browserPageId ?? null }
           setCurrent({ source, trip: { status: 'waiting', since, page } })
@@ -264,7 +257,7 @@ export function usePhoneConnectTrips(
   const shownFinish = here ? finish : null
   return useMemo(() => {
     const showSignIn = here
-      ? () => void openConnectorLink(here)
+      ? () => void openConnectorLink(here, GOOGLE_LINK_HOSTS)
       : canShow && page
         ? (back: ConnectorPage) => {
             away.current = back

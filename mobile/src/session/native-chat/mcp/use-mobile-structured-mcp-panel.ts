@@ -4,6 +4,7 @@ import type {
   AgentSessionMcpResult
 } from '../../../../../src/shared/agent-session/options/protocol/agent-session-mcp'
 import { tuiAgentDisplayName } from '../../../../../src/shared/agent-launch/catalog/tui-agent-display-names'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../src/shared/agent-launch/agent-selection-visibility'
 import { AGENT_SESSION_MCP_RUNTIME_CAPABILITY } from '../../../../../src/shared/agent-session/capabilities/agent-session-runtime-capabilities'
 import { MCP_SERVERS_RUNTIME_CAPABILITY } from '../../../../../src/shared/mcp-servers/mcp-servers'
 import type { StructuredAgentSessionComposerOptions } from '../../../../../src/shared/agent-session/view/structured-agent-session-composer'
@@ -19,6 +20,7 @@ import { callAgentSession } from '../agent-session/mobile-structured-agent-sessi
 import { useMobileRegisteredAgent } from '../agent-session/use-mobile-registered-agent'
 import { useMobileStructuredSessionHostExecutionPhase } from '../agent-session/use-mobile-structured-session-host-execution'
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
+import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
 
 // A cold Codex read or a Claude sign-in finish (exchange, reconnect, re-read) can run long.
 const MCP_TIMEOUT_MS = 90_000
@@ -49,6 +51,7 @@ export function useMobileStructuredMcpPanel<TCommands extends object>(
   sessionKey: string,
   commands: TCommands
 ): { mcpPanel: MobileStructuredMcpPanel | null; commands: TCommands & McpCommands } {
+  const t = useMobileTranslation()
   const { client, sessionId, agent } = session
   const relayed = useRouteRelaysCapability(AGENT_SESSION_MCP_RUNTIME_CAPABILITY)
   const mcpServersRelayed = useRouteRelaysCapability(MCP_SERVERS_RUNTIME_CAPABILITY)
@@ -121,7 +124,10 @@ export function useMobileStructuredMcpPanel<TCommands extends object>(
   )
   const refreshKey = `${opens}:${phase}`
   const canManage = hostListsServers && !!hostId
-  const agentLabel = agent ? (tuiAgentDisplayName(agent) ?? agent) : ''
+  const agentLabel =
+    AGENT_SELECTION_UI_VISIBLE && agent
+      ? (tuiAgentDisplayName(agent) ?? agent)
+      : t('workbench.chatAssistant', 'Assistant')
   const online = session.connected
   const orca = useMemo(
     () => (canManage && client && agent ? { client, agent, hostId: hostId ?? '', online } : null),

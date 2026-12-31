@@ -15,6 +15,7 @@ import {
   sanitizeGeneratedConversationName
 } from '../../../../shared/source-control/ai/generation/conversation-name-generation'
 import { chatAgentNamingPath } from '../../../../shared/source-control/ai/generation/chat-agent-naming-path'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
 import { chatNamingAgentTarget } from './structured-chat-naming-agent-launch'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { AgentLaunchProfileSettings } from '../../../../shared/agent-launch/choices/tui-agent-launch-defaults'
@@ -102,7 +103,8 @@ export function structuredChatNamingDeps(
     },
     generate: async (record, firstPrompt, shouldExecute) => {
       // Unsupported execution contexts keep the seed regardless of native naming settings.
-      if (record.location.wslDistro !== null) {
+      const provider = record.provider
+      if (provider !== WORKBENCH_AGENT || record.location.wslDistro !== null) {
         return null
       }
       const workspace = await runtime.resolveWorkspace(record.location.workspaceId)
@@ -119,6 +121,9 @@ export function structuredChatNamingDeps(
         actionId: 'conversationName'
       })
       const useChatAgent = usesChatAgentForNaming(recipe)
+      if (!useChatAgent && recipe.agentId !== WORKBENCH_AGENT) {
+        return null
+      }
       const log = { scope: 'conversation-name', sessionId: record.sessionId }
       if (useChatAgent && !canChatAgentGenerateName(record.provider, current)) {
         return null

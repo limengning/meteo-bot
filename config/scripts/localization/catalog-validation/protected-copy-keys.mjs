@@ -69,7 +69,9 @@ export const PINNED_PROTECTED_COPY = [
       'components.native-chat.composer.permissionFullAccessSharedDescription',
       'components.native-chat.composer.permissions',
       'components.native-chat.composer.pillAccessibleName',
-      'components.native-chat.composer.planMode'
+      'components.native-chat.composer.planMode',
+      'workbench.chatOnly',
+      'workbench.chatOnlyDescription'
     ]
   }
 ]

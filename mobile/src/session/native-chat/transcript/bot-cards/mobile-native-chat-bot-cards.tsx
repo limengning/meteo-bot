@@ -40,9 +40,14 @@ const MOBILE_BOT_CARDS: NativeChatPhoneBotCardRenderers<
     <MobileBotMemoryUpdatedRow note={note} cardId={cardId} fontScale={fontScale} />
   ),
   // A sign-in or webhook offer is the host's line on the phone.
-  connectorOffer: (offer, { cardId, fontScale }) =>
+  connectorOffer: (offer, { cardId, fallback, fontScale }) =>
     isConnectorCardOffer(offer) ? (
-      <MobileNativeChatConnectorOfferRow offer={offer} cardId={cardId} fontScale={fontScale} />
+      <MobileNativeChatConnectorOfferRow
+        offer={offer}
+        cardId={cardId}
+        fallback={fallback}
+        fontScale={fontScale}
+      />
     ) : null,
   importPlan: (plan, { cardId, fontScale }) => (
     <MobileBotImportPlanCard plan={plan} cardId={cardId} fontScale={fontScale} />

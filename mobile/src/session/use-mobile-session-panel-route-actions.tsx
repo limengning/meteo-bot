@@ -1,7 +1,8 @@
 import type { MobileSessionGroups } from './mobile-session-groups'
 import { useCallback } from 'react'
 import type { LayoutChangeEvent } from 'react-native'
-import { Bot } from 'lucide-react-native'
+import { MessageSquarePlus } from 'lucide-react-native'
+import { WORKBENCH_AGENT } from '../../../src/shared/agent-launch/workbench-agent'
 import { ITEM_ONLY_PARAM } from '../navigation/host-stack-navigation'
 import { BRIDGE_OPEN_INTENT_ROUTE_PARAM } from '../mobile-web-shell/bridge/page-lifecycle/bridge-route-update'
 import { noteUserOpen } from '../query/user-open-intent'
@@ -72,26 +73,32 @@ export function useMobileSessionPanelRouteActions(
       ? []
       : sendDiffNotesStatusRow
         ? [sendDiffNotesStatusRow]
-        : createTabAgentOptions.map((option) => ({
-            id: `agent:${option.agent}`,
-            label: option.label,
-            hint: t('session.usePanelRouteActions.newSessionHint', 'New agent session'),
-            icon: Bot,
-            onPress: () => {
-              const delivery = pendingDiffNotesDelivery
-              setPendingDiffNotesDelivery(null)
-              if (!delivery) {
-                return
-              }
-              void sendDiffNotesToNewAgent(delivery, async () => {
-                await handleCreateTerminal(option.agent, {
-                  chatOnly: option.chatOnly,
-                  initialPrompt: delivery.prompt,
-                  onPromptSent: () => void clearDeliveredDiffComments(delivery.comments)
+        : createTabAgentOptions
+            .filter((option) => option.agent === WORKBENCH_AGENT)
+            .slice(0, 1)
+            .map(() => ({
+              id: 'newChat',
+              label: t('session.sheets.newChat', 'New chat'),
+              icon: MessageSquarePlus,
+              onPress: () => {
+                const delivery = pendingDiffNotesDelivery
+                setPendingDiffNotesDelivery(null)
+                if (!delivery) {
+                  return
+                }
+                void sendDiffNotesToNewAgent(delivery, async () => {
+                  await handleCreateTerminal(
+                    WORKBENCH_AGENT,
+                    {
+                      chatOnly: true,
+                      initialPrompt: delivery.prompt,
+                      onPromptSent: () => void clearDeliveredDiffComments(delivery.comments)
+                    },
+                    true
+                  )
                 })
-              })
-            }
-          }))
+              }
+            }))
 
   const handleSessionContentRowLayout = useCallback((event: LayoutChangeEvent) => {
     const width = Math.round(event.nativeEvent.layout.width)

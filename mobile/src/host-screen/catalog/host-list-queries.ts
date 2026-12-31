@@ -102,7 +102,6 @@ export const hostWorktreeCatalogQuery = defineHostQuery<
       'reposChanged',
       'worktreeRowsChanged',
       'agentListChanged',
-      'pullRequestChanged',
       'worktreeTerminalSleepState',
       'workspaceMetadataSet'
     ],

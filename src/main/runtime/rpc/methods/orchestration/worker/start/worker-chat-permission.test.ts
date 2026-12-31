@@ -48,7 +48,7 @@ type Case = {
   global: 'ask' | 'full-access'
   expected: AgentChatPermissionChoice | undefined
   coordinator?: 'claude' | 'unsupported'
-  worker?: 'claude' | 'codex' | 'pi'
+  worker?: 'claude' | 'codex' | 'pi' | 'aug'
   caller?: 'terminal' | 'missing-record' | 'peer' | 'peer-lineage' | 'peer-retry' | 'peer-follow-up'
   switchAfterStart?: boolean
   followUp?: boolean
@@ -285,7 +285,7 @@ it.each<Case>([
   {
     name: 'a worker with no permission modes',
     saved: 'ask',
-    worker: 'pi',
+    worker: 'aug',
     global: 'full-access',
     expected: undefined
   }

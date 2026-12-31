@@ -51,6 +51,7 @@ import {
   type BotSessionTabHost
 } from './bot-session-tab-show'
 import { supportedStructuredSeedOptions } from '../../runtime/agent-session/installation/structured-agent-runtime-metadata'
+import { botOnWorkbenchAgent } from '#shared/bots/settings/bot-agent-setup'
 
 export type BotChatHost = StructuredAgentTurnHost &
   BotHomeHost &
@@ -254,9 +255,10 @@ export function botChatSessions(deps: BotChatDependencies) {
  *  tab; it waits in the bot's Activity. Nor does one a teammate started (`opensHostTab`). */
 export async function startBotSession(
   runtime: OrcaRuntimeService,
-  bot: Bot,
+  sourceBot: Bot,
   input: BotSessionStart
 ): Promise<string> {
+  const bot = botOnWorkbenchAgent(sourceBot)
   const sessionId = input.sessionId ?? randomUUID()
   if (input.actsFor) {
     const { botConversationActsFor } = runtime.getOrchestrationDb()

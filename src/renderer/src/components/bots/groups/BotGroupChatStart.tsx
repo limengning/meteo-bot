@@ -45,7 +45,7 @@ export function BotGroupStart({
         <p className="text-pretty text-chat-foreground-faint [overflow-wrap:anywhere] @max-[21em]/group-start:text-xs">
           {t(
             'bots.groups.startAConversationWithThisGroupMentionBots',
-            'Start a conversation with this group. Mention bots with @Name or @everyone.'
+            'Start a conversation with this group. Mention digital employees with @Name or @everyone.'
           )}
         </p>
         {choices.length ? (

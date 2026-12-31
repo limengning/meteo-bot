@@ -311,7 +311,7 @@ export function MobileBotPanel(props: {
     <View style={styles.root}>
       <MobileBotPanelHeader
         name={bot.name}
-        sub={`${botAgentLabel(bot.agent)} · ${props.hostName}`}
+        sub={`${botAgentLabel(bot.agent, t)} · ${props.hostName}`}
         docked={props.docked}
         onBack={props.onClose}
         tab={tab}

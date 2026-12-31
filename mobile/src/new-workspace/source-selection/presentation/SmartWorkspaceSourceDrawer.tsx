@@ -8,11 +8,9 @@ import {
   type TextInputInstance
 } from 'react-native'
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
-import type { JiraSite, JiraSiteSelection } from '../../../../../src/shared/jira/jira-types'
-import {
-  isBlockingJiraUrlIntent,
-  type SmartWorkspaceSourceRow as SourceRow,
-  type SmartNameMode
+import type {
+  SmartWorkspaceSourceRow as SourceRow,
+  SmartNameMode
 } from '../../../../../src/shared/new-workspace/smart-workspace-source-results'
 import {
   MR_STATE_FILTER_OPTIONS,
@@ -48,15 +46,10 @@ type Props = {
   availability: SmartModeAvailabilityInput
   repoId: string | null
   repos: readonly PasteRepoCandidate[]
-  linearWorkspaceId?: string | null
-  jiraSiteId?: JiraSiteSelection | null
-  jiraSites?: readonly JiraSite[]
   sshReady: boolean
   onRepoChange: (repoId: string) => void
   onClose: () => void
 }
-
-const NO_JIRA_SITES: readonly JiraSite[] = []
 
 export function SmartWorkspaceSourceDrawer({
   visible,
@@ -65,9 +58,6 @@ export function SmartWorkspaceSourceDrawer({
   availability,
   repoId,
   repos,
-  linearWorkspaceId,
-  jiraSiteId,
-  jiraSites = NO_JIRA_SITES,
   sshReady,
   onRepoChange,
   onClose
@@ -109,12 +99,7 @@ export function SmartWorkspaceSourceDrawer({
 
   const effectiveMode = availableModes.includes(mode) ? mode : (availableModes[0] ?? 'text')
 
-  // Keep pasted Jira URLs reachable in Smart mode without repo connection; resolving one issue does not touch repo.
-  const jiraUrlIntent =
-    availability.jiraAvailable && isBlockingJiraUrlIntent(effectiveMode, composer.name)
-  // Only Linear/Jira search works without repo; other provider/branch searches need connected repo-backed target.
-  const searchEnabled =
-    visible && (effectiveMode === 'linear' || effectiveMode === 'jira' || jiraUrlIntent || sshReady)
+  const searchEnabled = visible && sshReady
 
   const {
     rows,
@@ -132,12 +117,7 @@ export function SmartWorkspaceSourceDrawer({
     repoId,
     githubAvailable: availability.githubAvailable,
     gitlabAvailable: availability.gitlabAvailable,
-    linearAvailable: availability.linearAvailable,
-    jiraAvailable: availability.jiraAvailable,
     mrStateFilter,
-    linearWorkspaceId,
-    jiraSiteId,
-    jiraSites,
     repos
   })
 
@@ -157,12 +137,6 @@ export function SmartWorkspaceSourceDrawer({
         break
       case 'branch':
         composer.handleSmartBranchSelect(row.refName, row.localBranchName)
-        break
-      case 'linear':
-        composer.handleSmartLinearIssueSelect(row.issue)
-        break
-      case 'jira':
-        composer.handleSmartJiraIssueSelect(row.issue)
         break
     }
     onClose()
@@ -270,11 +244,7 @@ export function SmartWorkspaceSourceDrawer({
             </View>
           ) : null}
 
-          {!sshReady &&
-          effectiveMode !== 'text' &&
-          effectiveMode !== 'linear' &&
-          effectiveMode !== 'jira' &&
-          !jiraUrlIntent ? (
+          {!sshReady && effectiveMode !== 'text' ? (
             <Text style={styles.notice}>
               {t(
                 'components.smartWorkspaceSourceDrawer.connectRepository',

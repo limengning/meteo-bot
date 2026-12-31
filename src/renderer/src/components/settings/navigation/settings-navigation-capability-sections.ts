@@ -10,6 +10,7 @@ import { OrcaLogoSettingsIcon } from '@/components/settings/page/orca-logo-setti
 import { getOrchestrationPaneSearchEntries } from '@/components/settings/orchestration/orchestration-search'
 import { getVoicePaneSearchEntries } from '@/components/settings/voice/voice-pane-search'
 import { getWorkspaceCleanupSettingsSearchEntries } from '@/components/settings/workspace-cleanup/workspace-cleanup-settings-search'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
@@ -18,6 +19,7 @@ import {
   BrushCleaning,
   CircleUserRound,
   Mic,
+  Layers,
   MousePointerClick,
   Network,
   Plug,
@@ -37,24 +39,35 @@ export function buildCapabilitySettingsSections(
   t: Translate = translate
 ): SettingsNavSection[] {
   const showDesktopOnlySettings = !isWebClient
-  return [
+  const modelTitle = t('workbench.modelSettings', 'Models')
+  const modelDescription = t(
+    'workbench.modelSettingsDescription',
+    'Set up the model and API key used for chats.'
+  )
+  const sections: SettingsNavSection[] = [
     {
       id: 'agents',
-      title: t('auto.hooks.useSettingsNavigationMetadata.b49abbd2f7', 'Agents'),
-      description: t(
-        'auto.hooks.useSettingsNavigationMetadata.4121f7a0a2',
-        'Manage AI agents, set a default, and customize commands.'
-      ),
-      icon: Bot,
-      searchEntries: getAgentsPaneSearchEntries({
-        includeAgentAwake: !isWebClient,
-        includeAgentChatChoice: !isWebClient,
-        includeAgentRuntime: isLocalWindowsHost,
-        includeAgentWorkspaceTrust: !isWebClient,
-        includeDeleteAgentHistory: !isWebClient,
-        includeCodexTerminalServerIsolation: !isWebClient,
-        includeAgentCacheTimerDuration: promptCacheTimerEnabled
-      }),
+      title: AGENT_SELECTION_UI_VISIBLE
+        ? t('auto.hooks.useSettingsNavigationMetadata.b49abbd2f7', 'Agents')
+        : modelTitle,
+      description: AGENT_SELECTION_UI_VISIBLE
+        ? t(
+            'auto.hooks.useSettingsNavigationMetadata.4121f7a0a2',
+            'Manage AI agents, set a default, and customize commands.'
+          )
+        : modelDescription,
+      icon: AGENT_SELECTION_UI_VISIBLE ? Bot : Layers,
+      searchEntries: AGENT_SELECTION_UI_VISIBLE
+        ? getAgentsPaneSearchEntries({
+            includeAgentAwake: !isWebClient,
+            includeAgentChatChoice: !isWebClient,
+            includeAgentRuntime: isLocalWindowsHost,
+            includeAgentWorkspaceTrust: !isWebClient,
+            includeDeleteAgentHistory: !isWebClient,
+            includeCodexTerminalServerIsolation: !isWebClient,
+            includeAgentCacheTimerDuration: promptCacheTimerEnabled
+          })
+        : [{ title: modelTitle, description: modelDescription, keywords: [] }],
       group: 'capabilities'
     },
     ...(mcpServersAvailable
@@ -64,7 +77,7 @@ export function buildCapabilitySettingsSections(
             title: t('settings.mcpServers.title', 'Connectors'),
             description: t(
               'settings.mcpServers.description',
-              'Servers your agents can use. Changes apply to new sessions.'
+              'Servers your digital employees can use. Changes apply to new sessions.'
             ),
             icon: Plug,
             searchEntries: getMcpServersPaneSearchEntries(t),
@@ -123,6 +136,10 @@ export function buildCapabilitySettingsSections(
         ]
       : [])
   ]
+  return sections.filter(
+    (section) =>
+      AGENT_SELECTION_UI_VISIBLE || (section.id !== 'accounts' && section.id !== 'orchestration')
+  )
 }
 
 export function buildSetupSettingsSections(

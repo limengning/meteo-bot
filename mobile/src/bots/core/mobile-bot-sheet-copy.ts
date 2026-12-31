@@ -1,5 +1,6 @@
 // The desktop bot panels' English wording, for the phone's bot header and sheet.
 import { isHostNotConnectedError } from '../../query/host-query-errors'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../src/shared/agent-launch/agent-selection-visibility'
 import type { AgentType } from '../../../../src/shared/agent-status/contracts/agent-status-types'
 import { formatAgentTypeLabel } from '../../../../src/shared/agent-status/presentation/agent-type-label'
 import { formatAutomationSchedule } from '../../../../src/shared/automations/scheduling/automation-schedules'
@@ -19,7 +20,10 @@ import { formatList } from '../../i18n/list-format'
 import type { AgentDotState } from '../../worktree/agent-lineage/agent-row-display'
 import type { BotAutomationView } from '../../../../src/shared/bots/work/bot-activity-schema'
 
-export function botAgentLabel(agent: AgentType): string {
+export function botAgentLabel(agent: AgentType, t: Translate = translate): string {
+  if (!AGENT_SELECTION_UI_VISIBLE) {
+    return t('workbench.chatAssistant', 'Assistant')
+  }
   return agent === 'claude' ? 'Claude Code' : formatAgentTypeLabel(agent)
 }
 
@@ -71,7 +75,7 @@ const SOURCE_EVENT_FALLBACKS: Partial<Record<string, (t: Translate) => string>> 
 export function botSkillsListedNote(agent: AgentType, botName: string, t: Translate): string {
   return joinSentences([
     t('bots.skills.listedTitle', '{{agent}} can’t load these skills directly.', {
-      agent: botAgentLabel(agent)
+      agent: botAgentLabel(agent, t)
     }),
     t(
       'bots.skills.listedBody',

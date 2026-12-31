@@ -1,6 +1,7 @@
 // Which installed agents can make pictures, kept app-wide so a picture picker knows at its first
 // render whether it has a Generate face. Fetched after startup settles and again on each open.
 import { useEffect, useSyncExternalStore } from 'react'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useAppStore } from '@/store'
 import { scheduleAfterInputQuiet } from '@/lib/window-activity/input-quiet-scheduler'
@@ -23,7 +24,9 @@ const listeners = createListenerSet()
 
 export function avatarGenerationApi(): AvatarGenerationApi | null {
   // Desktop only: a paired web or phone client has no local agents to run.
-  return isWebClientLocation() ? null : (window.api?.avatarGeneration ?? null)
+  return !AGENT_SELECTION_UI_VISIBLE || isWebClientLocation()
+    ? null
+    : (window.api?.avatarGeneration ?? null)
 }
 
 function sameAgents(

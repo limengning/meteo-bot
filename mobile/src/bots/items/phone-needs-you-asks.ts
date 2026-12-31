@@ -311,7 +311,7 @@ export function usePhonePanelNeedsYouAsks({
   staleDays: number | null
   now: number
 }): { asks: readonly PhoneAsk[]; count: number } {
-  const { routeBot, hostName } = panel
+  const { routeBot } = panel
   const others = routeBot.othersWork
   const read = items.read?.items
   const unanswered = useNeedsYouUnanswered(read ?? NO_ITEMS, needsYouItemKey)
@@ -321,7 +321,7 @@ export function usePhonePanelNeedsYouAsks({
     workers: routeBot.activity?.workers,
     items: read,
     access: panel.accessRequests,
-    connectors: usePhoneConnectorNeeds({ client, hostName, ...routeBot }),
+    connectors: usePhoneConnectorNeeds({ client, ...routeBot }),
     ...(others ? { others } : {}),
     pairedAsks: useMobilePairedServerAsks({
       client,

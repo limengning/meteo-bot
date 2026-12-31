@@ -222,6 +222,7 @@ export function installPluginMcpServerSync(
     }
   })
   const stopRemovals = onPluginRemoved(() => void sync())
+  void sync()
   return () => {
     if (retry) {
       clearTimeout(retry)

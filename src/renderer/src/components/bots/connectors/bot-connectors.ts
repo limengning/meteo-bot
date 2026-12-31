@@ -25,6 +25,7 @@ import {
   type Bot
 } from '../../../../../shared/bot-types'
 import { localConnectorStartupError } from './bot-connector-status'
+import { DOMESTIC_BOT_CONNECTOR_IDS } from '../../../../../shared/connectors/domestic-bot-connectors'
 import { DiscordIcon } from '../../icons/DiscordIcon'
 import { GoogleIcon } from '../../icons/GoogleIcon'
 import { LarkIcon } from '../../icons/LarkIcon'
@@ -76,6 +77,8 @@ export const BOT_CONNECTORS: readonly BotConnector[] = [
 
 /** The connectors that link an account, for lists of linked accounts across bots. */
 export const ACCOUNT_CONNECTORS = BOT_CONNECTORS.filter((connector) => connector.add === 'link')
+
+const ADDABLE_CONNECTOR_IDS = new Set<string>(DOMESTIC_BOT_CONNECTOR_IDS)
 
 /** Whether an account connector can be added now on the host: Discord also waits for its cloud. */
 export function useBotConnectorAvailable(
@@ -157,6 +160,7 @@ export function useBotConnectorState(bot: Bot): {
     catalog: catalog.filter(
       (connector) =>
         (connector.id !== 'webhooks' || webhooks !== null) &&
+        (connector.add !== 'link' || ADDABLE_CONNECTOR_IDS.has(connector.id)) &&
         (connector.id !== 'telegram' || accountAvailable(connector)) &&
         (connector.id !== 'lark' || accountAvailable(connector))
     ),

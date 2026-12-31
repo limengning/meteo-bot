@@ -11,6 +11,7 @@ import { SHOW_UI_LANGUAGE_SETTING } from '@/i18n/supported-languages'
 import { getStatusBarToggles } from './appearance-status-bar-search'
 import { getUsagePercentageDisplayEntry } from './appearance-usage-percentage-search'
 import { getStatusBarUsageFormatEntry } from './appearance-status-bar-usage-format-search'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 import { getMenuBarIconEntries, getSystemTrayEntries } from './appearance-system-presence-search'
 import { getReduceVisualEffectsEntries } from './appearance-reduce-visual-effects-search'
 import { getAppIconEntries } from './appearance-app-icon-search'
@@ -23,6 +24,18 @@ import {
 export { getThemeEntries }
 
 export const APPEARANCE_EDITOR_THEME_SETTING_ID = 'appearance-editor-theme'
+export const DEVELOPER_TOOLS_SETTING_ID = 'appearance-developer-tools'
+
+export function getDeveloperToolsEntry(t: Translate = translate): SettingsSearchEntry {
+  return {
+    targetSectionId: DEVELOPER_TOOLS_SETTING_ID,
+    title: t('settings.appearance.developerTools.title', 'Show developer tools'),
+    description: t(
+      'settings.appearance.developerTools.description',
+      'Show project and worktree controls, terminal tools, and Git panels.'
+    )
+  }
+}
 
 export const getCodeEditorThemeEntries = createLocalizedCatalog((): SettingsSearchEntry[] => [
   {
@@ -208,22 +221,22 @@ export function getTilingWindowModeEntry(t: Translate = translate): SettingsSear
 }
 
 /** Search entries for every Status Bar control, including the per-provider toggles. */
-export const getStatusBarEntries = createLocalizedCatalog((): SettingsSearchEntry[] => [
-  getUsagePercentageDisplayEntry(),
-  getStatusBarUsageFormatEntry(),
-  ...getStatusBarToggles().map(({ title, description, keywords }) => ({
-    title,
-    description,
-    keywords
-  }))
-])
+export function getStatusBarEntries(showDeveloperTools: boolean): SettingsSearchEntry[] {
+  return [
+    ...(AGENT_SELECTION_UI_VISIBLE
+      ? [getUsagePercentageDisplayEntry(), getStatusBarUsageFormatEntry()]
+      : []),
+    ...getStatusBarToggles(showDeveloperTools).map(({ title, description, keywords }) => ({
+      title,
+      description,
+      keywords
+    }))
+  ]
+}
 
 const getAppearanceSectionEntries = createLocalizedCatalog((): SettingsSearchEntry[] => [
   {
     title: translate('auto.components.settings.AppearancePane.interfaceTitle', 'Interface')
-  },
-  {
-    title: translate('auto.components.settings.AppearancePane.terminalTitle', 'Terminal')
   },
   {
     title: translate('auto.components.settings.AppearancePane.e90c5d745a', 'Window & sidebar'),
@@ -241,6 +254,7 @@ type AppearancePaneSearchOptions = {
   showTilingWindowMode?: boolean
   showWorkspaceCardLayout?: boolean
   showPluginIconTheme?: boolean
+  showDeveloperTools?: boolean
 }
 
 export function getAppearancePaneSearchEntries(
@@ -248,6 +262,7 @@ export function getAppearancePaneSearchEntries(
 ): SettingsSearchEntry[] {
   return [
     ...getAppearanceSectionEntries(),
+    getDeveloperToolsEntry(),
     ...getThemeEntries(),
     ...Object.values(getThemeSlotSearchEntries()),
     ...(options.showPluginIconTheme ? [getPluginIconThemeSearchEntry()] : []),
@@ -255,12 +270,17 @@ export function getAppearancePaneSearchEntries(
     ...(SHOW_UI_LANGUAGE_SETTING ? getLanguageEntries() : []),
     ...getTypographyEntries(),
     ...getZoomEntries(),
-    ...getTerminalAppearanceSearchEntries(options),
+    ...(options.showDeveloperTools === false
+      ? []
+      : [
+          { title: translate('auto.components.settings.AppearancePane.terminalTitle', 'Terminal') },
+          ...getTerminalAppearanceSearchEntries(options)
+        ]),
     ...getLayoutEntries(),
     ...getTitlebarEntries(),
     ...(options.showTilingWindowMode ? [getTilingWindowModeEntry()] : []),
     ...getReduceVisualEffectsEntries(),
-    ...getStatusBarEntries(),
+    ...getStatusBarEntries(options.showDeveloperTools !== false),
     ...getSidebarEntries(),
     getAppRailSearchEntry(),
     ...(options.showWorkspaceCardLayout ? [getWorkspaceCardLayoutEntry()] : []),

@@ -3,14 +3,13 @@ import {
   normalizePluginIdList
 } from '../../../shared/plugins/approval/plugin-consent-state'
 import type { Store } from '../../persistence/loading-store/store'
-import { enableIfDataPlugin } from '../catalog/plugin-one-click-enable'
 import type { ValidDiscoveredPlugin } from '../discovery/plugin-discovery'
 import { applyPluginConsent } from '../activation/plugin-enablement'
 import type { PluginService } from '../plugin-service'
 
 /**
- * Turns on shipped plugins that are content only, as a catalog click would; Orca's own release
- * vouches for their bytes. One the user turned off stays off, and code still waits for review.
+ * Turns on shipped plugins whose verified release bytes vouch for the install. One the user turned
+ * off stays off.
  */
 export async function approveBundledContentPlugins(input: {
   pluginKeys: readonly string[]
@@ -33,12 +32,7 @@ export async function approveBundledContentPlugins(input: {
       continue
     }
     try {
-      await enableIfDataPlugin({
-        pluginKey,
-        installedFingerprint: plugin.consentFingerprint,
-        findValidPlugin: input.findValidPlugin,
-        approve: input.approve
-      })
+      await input.approve(pluginKey, plugin.consentFingerprint)
     } catch (error) {
       // Why per plugin: one refused approval must not leave the other shipped plugins off.
       console.warn(`[plugins] failed to turn on bundled ${pluginKey}:`, error)

@@ -64,6 +64,7 @@ export type BotMcpAppPreset = {
   line: string
   url: string
   variable?: BotMcpAppUrlVariable
+  endpointGuide?: true
   logo: React.ReactNode
 }
 
@@ -90,7 +91,7 @@ export function CustomAppStep({
   const [phase, setPhase] = useState<CustomPhase>(
     preset?.variable
       ? { kind: 'variable', app: preset, variable: preset.variable }
-      : { kind: preset ? 'adding' : 'edit' }
+      : { kind: preset?.endpointGuide ? 'edit' : preset ? 'adding' : 'edit' }
   )
   // The URL last added, which Try again adds again.
   const addedUrl = useRef(preset?.url ?? '')
@@ -137,7 +138,7 @@ export function CustomAppStep({
   // Once per step: the parent redraws with a fresh preset object.
   const addStarted = useRef(false)
   useEffect(() => {
-    if (!preset || preset.variable || addStarted.current) {
+    if (!preset || preset.variable || preset.endpointGuide || addStarted.current) {
       return
     }
     addStarted.current = true
@@ -239,10 +240,13 @@ export function CustomAppStep({
             heading={
               <BotAppStepHeading
                 logo={urlLogo('lg')}
-                title={t('bots.apps.custom.title', 'Add an app by URL')}
-                line={t('bots.apps.custom.line', 'Any connector {{bot}} should use', {
-                  bot: bot.name
-                })}
+                title={preset?.title ?? t('bots.apps.custom.title', 'Add an app by URL')}
+                line={
+                  preset?.line ??
+                  t('bots.apps.custom.line', 'Any connector {{bot}} should use', {
+                    bot: bot.name
+                  })
+                }
               />
             }
             bot={bot}

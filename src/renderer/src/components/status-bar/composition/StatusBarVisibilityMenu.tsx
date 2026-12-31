@@ -11,6 +11,7 @@ import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrom
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
 import { StatusBarPluginsMenuItem } from './StatusBarPluginsMenuItem'
+import { PLUGIN_MARKET_UI_VISIBLE } from '../../../../../shared/plugins/plugin-market-visibility'
 import { statusBarVisibilityItems } from './status-bar-visibility-items'
 import type { StatusBarController } from './use-status-bar-controller'
 
@@ -27,6 +28,7 @@ export function StatusBarVisibilityMenu({
     ownerUsage,
     recordFeatureInteraction,
     setMenuOpen,
+    showDeveloperTools,
     statusBarItems,
     toggleStatusBarItem
   } = controller
@@ -45,27 +47,30 @@ export function StatusBarVisibilityMenu({
         />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="min-w-0 w-fit" sideOffset={0} align="start">
-        {statusBarVisibilityItems(t, detectedAgentIds, ownerUsage.rateLimits).map(
-          ({ id, icon, label, feature }) => (
-            <DropdownMenuCheckboxItem
-              key={id}
-              checked={statusBarItems.includes(id)}
-              onCheckedChange={() => {
-                if (feature) {
-                  recordFeatureInteraction(feature)
-                }
-                toggleStatusBarItem(id)
-              }}
-            >
-              {icon}
-              {label}
-            </DropdownMenuCheckboxItem>
-          )
-        )}
+        {statusBarVisibilityItems(
+          t,
+          detectedAgentIds,
+          ownerUsage.rateLimits,
+          showDeveloperTools
+        ).map(({ id, icon, label, feature }) => (
+          <DropdownMenuCheckboxItem
+            key={id}
+            checked={statusBarItems.includes(id)}
+            onCheckedChange={() => {
+              if (feature) {
+                recordFeatureInteraction(feature)
+              }
+              toggleStatusBarItem(id)
+            }}
+          >
+            {icon}
+            {label}
+          </DropdownMenuCheckboxItem>
+        ))}
         {showPlugins ? (
           <>
             <DropdownMenuSeparator />
-            <StatusBarPluginsMenuItem />
+            {PLUGIN_MARKET_UI_VISIBLE ? <StatusBarPluginsMenuItem /> : null}
           </>
         ) : null}
       </DropdownMenuContent>

@@ -32,7 +32,12 @@ import {
   piSessionlessToolLimit
 } from '../launch/rpc-launch'
 import { checkPiRpcVersion, resolvePiRpcInvocation } from '../launch/rpc-launch-resolution'
-import { piModelOptionId, readPiRpcModelOptions, type PiRpcRequester } from './rpc-model-options'
+import {
+  piModelOptionId,
+  readPiRpcModelOptions,
+  visiblePiRpcModelOptions,
+  type PiRpcRequester
+} from './rpc-model-options'
 import { piRpcModelSchema } from './rpc-model-schema'
 import { piStoredCredentialProviders } from '../../pi-stored-credential-providers'
 
@@ -199,7 +204,11 @@ export function createPiModelCatalogProbe(deps: PiModelCatalogProbeDeps): AgentM
             if (unknownProvider && models.length === 0) {
               throw new AgentModelCatalogUnavailableError({ reason: 'notSignedIn' })
             }
-            return { models, origin: 'probe', ...(configured ? { configured } : {}) }
+            return {
+              models: visiblePiRpcModelOptions(models, configured?.model),
+              origin: 'probe',
+              ...(configured ? { configured } : {})
+            }
           },
           { label: 'pi', signal: options?.signal, timeoutMs: null }
         )

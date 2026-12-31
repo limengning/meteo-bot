@@ -102,6 +102,7 @@ export function createConnectorCloud({
   return new ConnectorCloud({
     userDataPath,
     origin: resolveConnectorOrigin(process.env, environment.isPackaged()),
+    computersOrigin: new URL(auth.config.apiBaseUrl).origin,
     isFenced,
     account: () => connectorAccount(userDataPath),
     ...desktopConnectorCredentials(auth.config, userDataPath),

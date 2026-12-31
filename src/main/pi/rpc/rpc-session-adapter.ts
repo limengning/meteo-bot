@@ -27,9 +27,9 @@ import * as piRelay from './relay/pi-relay-launch'
 import { piSessionKeptOutgrown, piSessionRelayOpenWork } from './relay/pi-relay-reattach'
 
 export type PiRpcSessionAdapterDeps = PiRpcSessionDeps & {
-  resolveLaunch: (input: {
-    [K in 'identity' | 'spawnToken']: StructuredAgentSessionAcquireInput[K]
-  }) => Promise<PiRpcResolvedLaunch>
+  resolveLaunch: (
+    input: Pick<StructuredAgentSessionAcquireInput, 'identity' | 'spawnToken' | 'permissionMode'>
+  ) => Promise<PiRpcResolvedLaunch>
   readProcessStartTime?: (pid: number) => Promise<number | null>
   managedExtensionsEnabled?: () => boolean
   atRestCommands?: StructuredAgentSessionAtRestCommands

@@ -36,7 +36,7 @@ export const SEEDED_PROFILE_STATE_DOMAINS = [
   'removedSshTargetTombstones'
 ]
 // Orca account session (encrypted with the app's safeStorage key).
-const SEEDED_PROFILE_FILES = ['account-session.json.enc']
+const SEEDED_PROFILE_FILES = ['account-session.json.enc', 'account-session-imeteo.json.enc']
 // Why Local State: on Windows it holds the DPAPI-wrapped key that decrypts safeStorage secrets.
 const SEEDED_ROOT_FILES = ['Local State']
 const PROFILE_INDEX_FILE = 'orca-profile-index.json'

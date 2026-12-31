@@ -29,17 +29,18 @@ export function useHostedReviewProviderRead(args: {
   host: { hostId: string; client: RpcClient | null }
   target: HostQueryTarget
   worktreeId: string
+  enabled: boolean
 }) {
-  const { queryClient, host, target, worktreeId } = args
+  const { queryClient, host, target, worktreeId, enabled } = args
   const providerQuery = useHostQuery(hostedReviewProviderQuery, host, target, NO_PROVIDER_INPUT, {
-    enabled: worktreeId !== ''
+    enabled: enabled && worktreeId !== ''
   })
-  const provider = providerQuery.data ?? null
+  const provider = enabled ? (providerQuery.data ?? null) : null
   const supportedProvider: PrSidebarProvider | null = isSupportedPrPanelProvider(provider)
     ? provider
     : null
   const refreshRepoProbe = useCallback(async (): Promise<boolean> => {
-    if (!host.client || worktreeId === '') {
+    if (!enabled || !host.client || worktreeId === '') {
       return false
     }
     try {
@@ -55,14 +56,15 @@ export function useHostedReviewProviderRead(args: {
     } catch {
       return false
     }
-  }, [host.client, host.hostId, queryClient, target, worktreeId])
+  }, [enabled, host.client, host.hostId, queryClient, target, worktreeId])
   return {
     provider,
     supportedProvider,
     isGithubRepo: supportedProvider === 'github',
     isGitLabRepo: supportedProvider === 'gitlab',
     isSupportedRepo: supportedProvider !== null,
-    probeLoaded: providerQuery.data !== undefined || isSidebarQueryReadFailed(providerQuery),
+    probeLoaded:
+      !enabled || providerQuery.data !== undefined || isSidebarQueryReadFailed(providerQuery),
     refreshRepoProbe
   }
 }

@@ -7,7 +7,7 @@ import { PickerModal } from '../../components/sheets/PickerModal'
 import type { HostProfile } from '../../host-catalog/host-profile'
 import { useConnectedHostPicker } from '../../host-catalog/selection/use-connected-host-picker'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
-import { useOpenMobileTasks } from '../../tasks/use-open-mobile-tasks'
+import { useMobileTasksHosts, useOpenMobileTasks } from '../../tasks/use-open-mobile-tasks'
 import { lastVisitedHostId } from '../../worktree/navigation/last-visited-worktree-by-host'
 import { HOME_BAR_SLOTS, useHomeTabOrder } from './home-tab-order'
 import type { HomeBarItemId, HomeTabId } from './home-tabs'
@@ -28,7 +28,13 @@ export function MobileHomeNavigation(props: {
   const { agentsBadge, botsBadge, activityBadge, connectedHosts, onSelect } = props
   const t = useMobileTranslation()
   const router = useRouter()
-  const order = useHomeTabOrder()
+  const savedOrder = useHomeTabOrder()
+  const tasksHosts = useMobileTasksHosts(connectedHosts)
+  const showTasks = tasksHosts.length > 0
+  const order = useMemo(
+    () => (showTasks ? savedOrder : savedOrder.filter((id) => id !== 'tasks')),
+    [savedOrder, showTasks]
+  )
   const [moreOpen, setMoreOpen] = useState(false)
   const afterMore = useRef<{
     id: 'tasks' | 'settings' | 'artifacts'
@@ -36,7 +42,7 @@ export function MobileHomeNavigation(props: {
     offer: ArtifactOffer
   } | null>(null)
   const openTasks = useOpenMobileTasks()
-  const tasksPicker = useConnectedHostPicker(connectedHosts)
+  const tasksPicker = useConnectedHostPicker(tasksHosts)
   const artifactsInBar = order.indexOf('artifacts') < HOME_BAR_SLOTS
   const navigationRequest = useRef(0)
   const artifacts = useArtifactHosts(connectedHosts, moreOpen)
@@ -80,11 +86,12 @@ export function MobileHomeNavigation(props: {
     () => JSON.stringify(connectedHosts.map((host) => host.id)),
     [connectedHosts]
   )
+  const tasksHostIds = JSON.stringify(tasksHosts.map((host) => host.id))
   useLayoutEffect(
     () => () => {
       navigationRequest.current++
     },
-    [props.focused, props.active, hostIds]
+    [props.focused, props.active, hostIds, tasksHostIds]
   )
 
   const open = (id: HomeBarItemId | 'settings') => {
@@ -92,7 +99,7 @@ export function MobileHomeNavigation(props: {
     if (id === 'settings') {
       router.push('/settings')
     } else if (id === 'tasks') {
-      if (connectedHosts.length === 0) {
+      if (tasksHosts.length === 0) {
         Alert.alert(t('home.more.tasksNeedsComputer', 'Connect a computer to see its tasks'))
       } else {
         // The computer last used, else ask; the others' tasks are in their own page's menu.
@@ -100,8 +107,8 @@ export function MobileHomeNavigation(props: {
           if (request !== navigationRequest.current) {
             return
           }
-          const last = connectedHosts.find((host) => host.id === lastId)
-          tasksPicker.pickHost(openTasks, last ? [last] : connectedHosts)
+          const last = tasksHosts.find((host) => host.id === lastId)
+          tasksPicker.pickHost(openTasks, last ? [last] : tasksHosts)
         })
       }
     } else if (id === 'artifacts') {
@@ -150,6 +157,7 @@ export function MobileHomeNavigation(props: {
       <HomeMoreSheet
         visible={moreOpen}
         order={order}
+        savedOrder={savedOrder}
         active={props.active}
         bottomInset={props.bottomInset}
         badges={badges}

@@ -1,6 +1,7 @@
 import { automationCreateLaunchFields, type UpdateFields } from './automation-draft-launch'
 import { translate } from '../i18n/mobile-i18n'
 import { isTuiAgent } from '../../../src/shared/agent-launch/catalog/tui-agent-config'
+import { WORKBENCH_AGENT } from '../../../src/shared/agent-launch/workbench-agent'
 import { assertAutomationExtraAgentArgs } from '../../../src/shared/automations/launch/automation-extra-agent-args-record'
 import type { RpcSendParams } from '../../../src/shared/rpc-contract/rpc-send-params'
 import type { MobileAutomation } from './automation-reply-schema'
@@ -44,8 +45,8 @@ export function newAutomationDraft(current?: MobileAutomation): AutomationDraft 
   return {
     name: current?.name ?? '',
     prompt: current?.prompt ?? '',
-    agentId: current?.agentId ?? null,
-    surface: current?.surface,
+    agentId: current?.agentId ?? WORKBENCH_AGENT,
+    surface: current ? current.surface : 'chat',
     setupId: current?.runContext
       ? automationSetupKey({ ...current.runContext, id: current.runContext.projectHostSetupId })
       : '',

@@ -1,11 +1,10 @@
 // The desktop's Linear and GitHub words (bot-linear-copy, bot-github-copy, bot-host-copy), for the phone.
 import { BOT_GITHUB_OFF } from '../../../../src/shared/connector-bot-github-contract'
 import { BOT_LINEAR_OFF } from '../../../../src/shared/connector-bot-linear-contract'
-import { BOT_CONNECTOR_NAMES } from '../../../../src/shared/bots/create/bot-templates'
+import { CONNECTOR_OFFER_NAMES } from '../../../../src/shared/bots/connectors/bot-connector-offer'
 import type { Translate } from '../../i18n/mobile-i18n'
 import { HOST_OFFLINE } from './bot-slack-operations'
 import { CONNECT_ON_HOST } from './connect-host-trip'
-import { CONNECT_UPDATE_MOBILE } from './connect-in-phone-browser'
 import { CONNECT_NOT_ROUTED } from './use-phone-connect-trip'
 
 /** Google's sign-in shares only the trip's own codes (offline, not routed). */
@@ -15,7 +14,7 @@ export function connectorAccountErrorMessage(
   hostName: string,
   t: Translate
 ): string {
-  const service = BOT_CONNECTOR_NAMES[source]
+  const service = CONNECTOR_OFFER_NAMES[source]
   switch (code) {
     case HOST_OFFLINE:
       return t('bots.items.write.offline', '{{host}} is offline.', { host: hostName })
@@ -37,12 +36,6 @@ export function connectorAccountErrorMessage(
         'bots.host.errors.notRouted',
         '{{service}}’s page has to open in imeteo’s browser for {{host}}. Reconnect {{host}}, then start again.',
         { service, host: hostName }
-      )
-    case CONNECT_UPDATE_MOBILE:
-      return t(
-        'bots.host.errors.updateMobile',
-        'Update imeteo Mobile to connect {{service}} from this phone.',
-        { service }
       )
     case CONNECT_ON_HOST:
       return t(

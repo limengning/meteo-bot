@@ -29,7 +29,12 @@ import { RailPage, RailPageScroll } from '@/components/rail-page/RailPage'
 import { RailPageRefreshButton } from '@/components/rail-page/RailPageHeader'
 import { scannedSkillSourceCount, summarizeSkillSources } from './catalog/skill-source-inventory'
 import { useSkillDiscoveryHostLabel } from './catalog/use-skill-discovery-host-label'
-import { countSkillsBySource, filterSkills, type SkillsFilterState } from './catalog/skills-filter'
+import {
+  countSkillsBySource,
+  filterSkills,
+  isUserWorkbenchSkill,
+  type SkillsFilterState
+} from './catalog/skills-filter'
 import { skillAgentByRootPath, skillAgentOptions } from './catalog/skill-agent-filter'
 import { SkillSharedLinksView } from './sharing/SkillSharedLinksView'
 import { useOwnedSkillShares } from './sharing/use-owned-skill-shares'
@@ -156,7 +161,7 @@ export default function SkillsPage(): React.JSX.Element {
   }, [loadSkills])
 
   useEffect(() => {
-    const refresh = (): void => void loadSkills()
+    const refresh = (): void => void loadSkills(true)
     window.addEventListener(INSTALLED_AGENT_SKILLS_CHANGED_EVENT, refresh)
     return () => window.removeEventListener(INSTALLED_AGENT_SKILLS_CHANGED_EVENT, refresh)
   }, [loadSkills])
@@ -223,7 +228,7 @@ export default function SkillsPage(): React.JSX.Element {
     view
   })
 
-  const skills = result?.skills ?? EMPTY_SKILLS
+  const skills = (result?.skills ?? EMPTY_SKILLS).filter(isUserWorkbenchSkill)
   const local = runtimeTarget?.kind === 'local'
   const agentByRootPath = useMemo(() => skillAgentByRootPath(result), [result])
   const agentOptions = useMemo(() => skillAgentOptions(result), [result])
@@ -432,6 +437,8 @@ export default function SkillsPage(): React.JSX.Element {
         managementOpen={managementOpen}
         marketOpen={marketOpen}
         marketPreselect={marketPreselect}
+        marketTarget={runtimeTarget}
+        marketHostLabel={hostLabel}
         onCloseShare={closeShare}
         onInstallOpenChange={changeInstallOpen}
         onManagementOpenChange={setManagementOpen}

@@ -2,6 +2,7 @@
 // Derive APNs mode from release workflow env; Expo still supplies app.json, including Fastlane version/buildNumber rewrites, for everything else.
 const APS_ENVIRONMENT =
   process.env.ORCA_IOS_APS_ENVIRONMENT === 'production' ? 'production' : 'development'
+const googleServicesFile = process.env.IMETEO_ANDROID_GOOGLE_SERVICES_FILE
 
 module.exports = ({ config }) => ({
   ...config,
@@ -11,6 +12,10 @@ module.exports = ({ config }) => ({
   ios: {
     ...config.ios,
     entitlements: { ...config.ios?.entitlements, 'aps-environment': APS_ENVIRONMENT }
+  },
+  android: {
+    ...config.android,
+    ...(googleServicesFile && { googleServicesFile })
   },
   plugins: (config.plugins ?? []).map((plugin) =>
     plugin === 'expo-notifications'

@@ -29,13 +29,15 @@ export function shouldSkipWindowsTerminalStep(isWindows: boolean): boolean {
 export type OnboardingStepSkipOptions = {
   skipIntegrations: boolean
   skipWindowsTerminal: boolean
+  skipAgentSetup?: boolean
 }
 
 export function isSkippedStepIndex(index: number, options: OnboardingStepSkipOptions): boolean {
   const step = STEPS[index]
   return (
     (options.skipIntegrations && step?.id === 'integrations') ||
-    (options.skipWindowsTerminal && step?.id === 'windows_terminal')
+    (options.skipWindowsTerminal && step?.id === 'windows_terminal') ||
+    (options.skipAgentSetup === true && (step?.id === 'agent_surface' || step?.id === 'agent'))
   )
 }
 
@@ -49,7 +51,7 @@ export function resolveStepIndex(
   while (isSkippedStepIndex(nextIndex, skipOptions)) {
     const candidate = nextIndex + (direction === 'forward' ? 1 : -1)
     if (candidate < 0 || candidate > lastIndex) {
-      return direction === 'forward' ? lastIndex : 0
+      return direction === 'forward' ? lastIndex : resolveStepIndex(0, skipOptions, 'forward')
     }
     nextIndex = candidate
   }

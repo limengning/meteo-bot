@@ -29,6 +29,79 @@
       "webDescription": "重试 Web 客户端或重新连接到配对的运行时"
     }
   },
+  "market": {
+    "search": "搜索",
+    "loading": "正在加载市场…",
+    "loadingRelease": "正在读取版本详情…",
+    "releaseFailed": "无法加载此版本。",
+    "review": "查看",
+    "reviewItem": "查看 {{name}}",
+    "empty": "本页没有匹配的结果。",
+    "previousPage": "上一页",
+    "nextPage": "下一页",
+    "page": "第 {{page}} 页",
+    "updateHost": "请更新所选主机上的工作台后再使用市场。",
+    "permissionRequired": "当前连接没有执行此操作的权限。",
+    "noLongerAvailable": "此版本已不在市场上架。",
+    "skillDescription": "查找 imeteo 开放平台发布的技能。",
+    "skillTarget": "版本 {{version}} · 在 {{host}} 上全局安装",
+    "skillTrust": "技能可能包含智能体会使用的指令或脚本。请仅安装来自可信发布者的技能。",
+    "skillConflict": "已有同名技能被修改，或不由工作台管理。未替换该技能。",
+    "waitForHost": "正在等待技能所在主机…",
+    "thisComputer": "此电脑",
+    "done": "完成",
+    "publish": {
+      "skill": "发布技能",
+      "connector": "发布连接器",
+      "public": "发布后，资源将在 imeteo 公开市场上架。",
+      "signInHint": "使用 imeteo 官网账号登录后即可发布。",
+      "signIn": "登录 imeteo",
+      "account": "发布账号：{{email}}",
+      "archive": "技能包（ZIP）",
+      "archiveHint": "ZIP 内须包含一个 SKILL.md，并在其文件头（frontmatter）中填写 name。ZIP 最大 {{size}} MiB。",
+      "name": "连接器名称",
+      "version": "版本号",
+      "notes": "版本说明（选填）",
+      "url": "HTTPS MCP 地址",
+      "urlHint": "请填写公网可访问的 Streamable HTTP 地址。地址将公开，不要包含密码、令牌或查询参数。",
+      "description": "公开描述（选填）",
+      "reading": "正在读取 ZIP 技能包…",
+      "waitSkill": "正在上传并等待平台审核…",
+      "waitConnector": "正在向开放平台提交连接器…",
+      "published": "已发布 {{name}} · 版本 {{version}}",
+      "viewMarket": "在市场中查看",
+      "cancel": "取消",
+      "console": "打开开放平台个人中心",
+      "errors": {
+        "invalid_form": "发布表单有误，请检查后重试。",
+        "invalid_zip": "请选择可读取的 ZIP 技能包。",
+        "package_too_large": "ZIP 超过上传大小限制。",
+        "invalid_skill_manifest": "ZIP 必须包含一个有效的 SKILL.md。其 name 须以小写字母或数字开头，仅含小写字母、数字或连字符，最长 64 个字符。",
+        "invalid_name": "名称须以字母或数字开头，可包含字母、数字、句点、连字符或下划线。",
+        "invalid_version": "请输入类似 1.0.0 的版本号。须以字母或数字开头，可包含字母、数字、句点、连字符、下划线或加号，最长 32 个字符。",
+        "invalid_endpoint": "请输入公网 HTTPS MCP 地址，不能包含用户名、密码、查询参数或片段。",
+        "name_taken": "该名称已被占用，只有原发布账号可以更新。",
+        "publish_in_progress": "该资源正在发布，请在开放平台个人中心查看结果。",
+        "too_many_requests": "发布过于频繁，请稍后重试。",
+        "market_initializing": "市场正在初始化，请稍后重试。",
+        "publish_unconfirmed": "未能确认发布结果，请先在开放平台个人中心查看，再决定是否重新提交。",
+        "unavailable": "当前账号服务或市场不支持发布。",
+        "account_changed": "提交前登录状态已变更，请确认发布账号后重试。",
+        "request_failed": "无法连接账号服务，请重试。"
+      }
+    },
+    "connectors": {
+      "title": "连接器市场",
+      "description": "查找 imeteo 开放平台发布的远程 MCP 服务。",
+      "search": "搜索连接器",
+      "target": "版本 {{version}} · Streamable HTTP · 添加到 {{host}}",
+      "trust": "请仅添加可信服务。如果服务需要鉴权，请添加后单独登录或配置凭据。",
+      "localName": "在此主机上的名称",
+      "alreadyAdded": "此地址已在该主机上配置。",
+      "invalidName": "名称须以字母或数字开头，可包含字母、数字、连字符或下划线。",
+      "adding": "正在添加…"
+    }
+  },
   "settings": {
     "pages": {
       "groups": {
@@ -45,7 +118,7 @@
       "orchestration": "编排",
       "automations": "自动化",
       "browserComputerUse": "浏览器与电脑操控",
-      "skillsMcp": "技能与 连接器",
+      "skillsMcp": "技能与连接器",
       "remoteHosts": "远程主机",
       "mobile": "移动端",
       "integrations": "集成",
@@ -210,6 +283,10 @@
       }
     },
     "appearance": {
+      "developerTools": {
+        "title": "显示开发工具",
+        "description": "显示项目与工作树入口、终端工具和 Git 面板。"
+      },
       "language": {
         "title": "语言",
         "description": "选择 imeteo 界面使用的语言",
@@ -604,10 +681,7 @@
     },
     "pi": {
       "title": "内置智能体",
-      "description": "内置智能体运行在 DeepSeek 的 OpenAI 兼容 API（api.deepseek.com）上。",
-      "keyDescription": "密钥保存在这台电脑并注入内置智能体。也可在“账号 → DeepSeek API”中修改同一密钥。",
       "keyEnvDescription": "正在使用环境变量 DEEPSEEK_API_KEY。",
-      "keyMissingDescription": "未配置密钥时内置智能体无法访问 DeepSeek，新会话无法回答。",
       "defaultModel": "默认模型",
       "defaultModelDescription": "新会话的启动模型；会话内手动选择与已保存的选择仍然优先。",
       "bundledDefault": "默认"
@@ -1160,12 +1234,12 @@
           "dotfiles": "隐藏配置文件",
           "sync": "同步",
           "backup": "备份",
-          "claude": "Claude",
+          "claude": "外部工具",
           "auto_save": "自动保存",
           "source": "来源",
           "share": "分享",
           "star": "星标",
-          "gsd": "GSD",
+          "gsd": "其他工具",
           "update": "更新",
           "markdown": "markdown",
           "diff": "差异",
@@ -1233,7 +1307,7 @@
         "customRules": "自定义规则",
         "cancelAdd": "取消",
         "hidden": "全部隐藏",
-        "description": "Claude Code、GSD 及其他位置",
+        "description": "外部工具创建的位置",
         "shown": "默认显示"
       },
       "openIn": {
@@ -1382,8 +1456,6 @@
       },
       "fileChangedOnDisk": "{{file}} 已在磁盘上更改",
       "pictureCurrent": "当前头像",
-      "agent": "智能体",
-      "agentModelDescription": "适用于 bot 聊天和自动化。现有主聊天和群组将在下一条消息时更新。",
       "permissions": "权限",
       "permissionsDescription": "适用于新聊天和现有主聊天。",
       "active": "已启用",
@@ -1783,13 +1855,14 @@
         "title": "智能体",
         "allOff": "全部关闭",
         "allOn": "全部开启",
-        "all": "所有智能体",
-        "someOff": "已关闭 {{count}} 个智能体",
-        "none": "无智能体",
-        "some": "{{total}} 个智能体中的 {{on}} 个",
-        "blocked": "已被你所在组织的 Claude 设置阻止",
-        "someOff_other": "{{count}} 个智能体未启用",
-        "someOff_one": "{{count}} 个智能体未启用"
+        "all": "全部",
+        "someOff": "已关闭 {{count}} 个数字员工",
+        "none": "无数字员工",
+        "some": "{{total}} 个数字员工中的 {{on}} 个",
+        "blocked": "已被你所在组织的管理设置阻止",
+        "someOff_other": "{{count}} 个数字员工未启用",
+        "someOff_one": "{{count}} 个数字员工未启用",
+        "allKnown": "所有数字员工"
       },
       "stale": "此服务器已在其他地方更改，现显示其当前状态",
       "launch": {
@@ -1833,21 +1906,22 @@
         "removing": "正在移除…"
       },
       "found": {
-        "onlyIn": "{{agents}} · 仅限 {{projects}}",
+        "projectOnly": "可导入 · 仅限 {{projects}}",
+        "importable": "可导入服务器",
         "move": "移至 imeteo",
         "actions": "{{name}} 操作",
         "copy": "复制到 imeteo",
         "open": "打开",
         "copied": "已将 {{name}} 复制到 imeteo",
-        "title": "来自你的智能体",
-        "summary": "在 {{agents}} 中找到 {{count}} 个服务器",
+        "title": "可导入连接器",
+        "summary": "找到 {{count}} 个可导入连接器",
         "moveAll": "全部移至 imeteo",
         "moved": "已将 {{name}} 移至 imeteo",
         "movedMany_other": "已将 {{count}} 个服务器移至 imeteo",
         "movedPartial": "出错前已移动 {{moved}}/{{total}} 个服务器：{{reason}}",
-        "summary_other": "在 {{agents}} 中找到 {{count}} 个服务器",
+        "summary_other": "找到 {{count}} 个可导入连接器",
         "movedMany_one": "已将 {{count}} 个服务器移至 imeteo",
-        "summary_one": "在 {{agents}} 中找到 {{count}} 个服务器"
+        "summary_one": "找到 {{count}} 个可导入连接器"
       },
       "signedInToast": "已登录 {{name}}",
       "pasteRefused": "该地址不属于此次登录",
@@ -1875,8 +1949,8 @@
       "move": {
         "title": "将 {{name}} 移至 imeteo？",
         "allTitle": "将 {{count}} 个服务器移至 imeteo？",
-        "line": "添加或复用此主机的服务器条目。imeteo 会尝试从 {{agents}} 的设置中移除符合条件的副本，并在编辑每个文件前备份该文件。",
-        "allLine": "逐个移动服务器，遇到失败时停止。imeteo 会添加或复用主机上的各个条目，尝试从 {{agents}} 的设置中移除符合条件的副本，并在编辑每个文件前备份该文件。",
+        "line": "添加或复用此主机的服务器条目，并在编辑每个文件前备份该文件。",
+        "allLine": "逐个移动服务器，遇到失败时停止。imeteo 会添加或复用主机上的各个条目，并在编辑每个文件前备份该文件。",
         "confirm": "移动",
         "allTitle_other": "将 {{count}} 个服务器移至 imeteo？",
         "allTitle_one": "将 {{count}} 个服务器移至 imeteo？"
@@ -1885,7 +1959,6 @@
       "fromPlugins": "来自插件",
       "unsupported": "{{host}} 上无法使用 连接器",
       "title": "连接器",
-      "description": "你的智能体可以使用的服务器。更改将应用于新会话",
       "retry": "重试",
       "repo": {
         "on": "在此仓库中已开启",
@@ -5393,15 +5466,15 @@
             "server_replaced_explanation": "imeteo 正以其他 SSH 用户连接主机，或者其服务器已重新安装。请在“设置”›“远程 imeteo 服务器”中打开此服务器的 ⋯ 菜单并选择“遗忘…”，然后连接 SSH 主机以配对当前服务器"
           },
           "NativeChatResumeStatusSegment": {
-            "resumingProgressLabel": "正在恢复智能体 {{value0}}/{{value1}}",
-            "chatsFailedLabel_other": "{{count}} 个智能体恢复失败",
-            "resumedLabelCount_other": "已恢复 {{count}} 个智能体",
-            "labelCount_other": "{{count}} 个智能体待恢复",
-            "checkLabelCount_other": "{{count}} 个智能体待检查",
-            "chatsFailedLabel_one": "{{count}} 个智能体恢复失败",
-            "resumedLabelCount_one": "已恢复 {{count}} 个智能体",
-            "checkLabelCount_one": "{{count}} 个智能体待检查",
-            "labelCount_one": "{{count}} 个智能体待恢复"
+            "resumingProgressLabel": "正在恢复数字员工 {{value0}}/{{value1}}",
+            "chatsFailedLabel_other": "{{count}} 个数字员工恢复失败",
+            "resumedLabelCount_other": "已恢复 {{count}} 个数字员工",
+            "labelCount_other": "{{count}} 个数字员工待恢复",
+            "checkLabelCount_other": "{{count}} 个数字员工待检查",
+            "chatsFailedLabel_one": "{{count}} 个数字员工恢复失败",
+            "resumedLabelCount_one": "已恢复 {{count}} 个数字员工",
+            "checkLabelCount_one": "{{count}} 个数字员工待检查",
+            "labelCount_one": "{{count}} 个数字员工待恢复"
           },
           "provider": {
             "extra": {
@@ -5679,7 +5752,6 @@
           "rangeAllTime": "全部时间"
         },
         "ShareUsageButton": {
-          "7d6b25323d": "分享到 X",
           "b295c1c75d": "复制图像",
           "bd82c76a70": "已复制",
           "bce08eccb9": "分享使用情况",
@@ -5870,10 +5942,8 @@
           "search": "搜索技能",
           "install": "安装",
           "installing": "正在安装…",
-          "empty": "没有找到技能",
           "loadFailed": "加载市场失败。",
-          "installFailed": "安装失败",
-          "installSuccess": "已安装"
+          "installFailed": "安装失败"
         },
         "SkillsPage": {
           "cb142070b4": "刷新",
@@ -5968,7 +6038,10 @@
         },
         "filter": {
           "allAgents": "所有智能体",
-          "sharedAgent": "共享 (.agents)"
+          "sharedAgent": "共享 (.agents)",
+          "builtIn": "内置",
+          "external": "外部",
+          "shared": "共享"
         },
         "SkillsSelectionHeader": {
           "exit": "退出选择",
@@ -6727,9 +6800,7 @@
         "SidebarFeedbackDialog": {
           "8bf619e4cf": "取消",
           "d46ddd66fc": "我们可以改进什么？",
-          "3460258a54": "关注 X",
-          "26108d3699": "加入 Discord",
-          "d245c4ef6c": "GitHub 议题",
+          "26108d3699": "官方网站",
           "9b33530b3d": "其他联系我们的方式",
           "a828fa4aee": "分享什么是有效的、什么是有问题的，或者 imeteo 接下来应该做什么",
           "0eb643f07f": "发送反馈",
@@ -6801,8 +6872,7 @@
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "重启 imeteo",
           "29c56f30ee": "检查更新",
-          "eb9884e55b": "Discord",
-          "5687ab246a": "GitHub",
+          "eb9884e55b": "官方网站",
           "5f83d86d92": "变更日志",
           "cdc87f897e": "文档",
           "e565171a7c": "键盘快捷键",
@@ -6812,8 +6882,7 @@
           "4e8f5710d3": "无法重新启动 imeteo",
           "5161eef55d": "正在重启 imeteo…",
           "f8a2c91d4e": "里程碑",
-          "b7e4d2a19c": "入门引导",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "入门引导"
         },
         "SidebarToolbar": {
           "87d0064026": "工作区板已移到底部栏",
@@ -7162,8 +7231,8 @@
           "searchHiddenPlaceholder_one": "搜索 {{count}} 个工作树…"
         },
         "WorktreeVisibilitySourceList": {
-          "claude": "Claude Code",
-          "gsd": "GSD",
+          "claude": "外部工具",
+          "gsd": "其他工具",
           "other": "其他位置",
           "custom": "自定义位置",
           "otherPath": "所列来源之外",
@@ -8220,7 +8289,6 @@
         },
         "BrowserHomePageSetting": {
           "d4ddcd0056": "保存",
-          "37a30c5bfd": "https://google.com",
           "c6cbd1c105": "主页已保存",
           "6a37540f4b": "留空以打开空白标签页。",
           "9b9df9fe19": "默认主页"
@@ -12574,7 +12642,7 @@
         },
         "shareSkills": {
           "description": "通过非公开链接分享技能，任何拥有链接的人都可以安装",
-          "allowAgentPublishing": "允许智能体和 imeteo CLI 发布技能链接",
+          "allowAgentPublishing": "允许 imeteo CLI 发布技能链接",
           "allowAgentPublishingDescription": "允许命令发布指定名称的技能。由于文件夹可能包含脚本、设置或密钥，此项默认关闭。",
           "allowAgentPublishingWebDescription": "仅限桌面端，请在主机设备上打开“设置 → 分享技能”更改此设置",
           "selectTitle": "选择一个或多个技能",
@@ -12594,7 +12662,7 @@
           "signIn": "登录 imeteo",
           "howToTitle": "如何分享技能",
           "howToDescription": "通过一个链接发布单个技能或包含多个技能的技能包",
-          "openSkillsDescription": "发布技能包、从链接安装，或管理已安装和已分享的技能",
+          "openSkillsDescription": "浏览技能市场、从链接安装，或管理你的技能。",
           "searchDescription": "通过非公开链接分享技能，任何拥有链接的人都可以安装",
           "linksReconnect": "请重新登录以管理分享链接",
           "linksUnavailable": "分享链接当前不可用",
@@ -15146,7 +15214,9 @@
           "aa97420ba4": "复制安装链接",
           "ac1eb64952": "Android",
           "711e6f4b47": "iOS",
-          "e75647ace0": "用手机相机扫描此下载二维码。已经安装 imeteo 移动端？继续到第 2 步查看配对二维码",
+          "downloadAndSignIn": "下载安装后，在手机和电脑登录同一 imeteo 官网账号即可连接。只有想扫码配对时才需要继续。",
+          "downloadHap": "下载 HAP",
+          "harmony": "鸿蒙",
           "0d9b33299e": "下载应用",
           "92ddfdfa1f": "第 1 步(共 2 步)",
           "ff48d9d520": "与另一台设备配对",
@@ -17287,7 +17357,6 @@
           "host": "主机",
           "401f40ae79": "预计，花费",
           "a7c312430d": "最后一次运行",
-          "2df8970cd5": "智能体",
           "e353ab9516": "预检查",
           "15ea446b93": "会话",
           "5405a09b1f": "运行位置",
@@ -18578,8 +18647,8 @@
         "needYou_other": "{{count}} 个需要你",
         "resuming_one": "正在恢复 {{count}} 个智能体…",
         "needYou_one": "{{count}} 个需要你",
-        "stopped_other": "{{count}} 个智能体已停止",
-        "stopped_one": "{{count}} 个智能体已停止",
+        "stopped_other": "{{count}} 个数字员工已停止",
+        "stopped_one": "{{count}} 个数字员工已停止",
         "agentsResumed_other": "已恢复 {{count}} 个智能体",
         "agentsResumed_one": "已恢复 {{count}} 个智能体",
         "showAll": "显示全部 {{total}} 个",
@@ -18975,6 +19044,7 @@
         "reattachFile": "请将其移除后重新附加",
         "reattachFiles": "请将它们移除后重新附加",
         "conversationCleared": "此对话已被清除",
+        "chatReadOnly": "此聊天仅供查看。",
         "openCurrentConversation": "请打开当前对话以继续",
         "clearUnfinished": "上一次 /clear 未完成",
         "commandRunning": "/compact 或 /clear 仍在运行",
@@ -21721,7 +21791,6 @@
         "sendShortcutSearchShortcut": "键盘快捷键",
         "followUpBehaviorCopy": "消息和图片等待至本轮结束。Cmd/Ctrl+Enter 可对单条消息反向操作。输入框为空时，会立即发送首条排队消息。",
         "inlineVisualsTitle": "内嵌可视化",
-        "inlineVisualsCopy": "允许智能体在新聊天中加入图表、示意图和原型图。",
         "inlineVisualsToggleLabel": "切换内嵌可视化",
         "behaviorTitle": "行为",
         "resumeSearchUpdate": "更新",
@@ -23658,7 +23727,7 @@
       "quitDuringMoveConfirm": "仍要退出"
     },
     "loadingActivity": "正在加载活动…",
-    "loadingBots": "正在加载 bots…",
+    "loadingBots": "正在加载数字员工…",
     "startupWorktreeRefresh": {
       "loading": "正在发现工作区…"
     },
@@ -24134,7 +24203,7 @@
       "groupDocs": "已更新设置文档",
       "groupAnswer": "重叠问题已修复，请你过目：",
       "groupPr": "#1302 新的设置页面",
-      "groupComposer": "给 {{group}} 发消息，输入 @ 提及 bot",
+      "groupComposer": "给 {{group}} 发消息，输入 @ 提及数字员工",
       "items": "事项",
       "inProgress": "进行中",
       "needsYou": "需要你",
@@ -25606,6 +25675,35 @@
       "batchNoneDeleted_one": "无法删除 {{count}} 个分支",
       "moreCount_one": "+另外 {{count}} 个"
     }
+  },
+  "workbench": {
+    "backgroundCompactionDescription": "提前生成摘要，方便继续长对话。即使聊天提前结束，摘要也可能消耗模型额度。",
+    "chatAssistant": "助理",
+    "chatOnly": "仅聊天",
+    "chatOnlyDescription": "只回复消息，不运行命令，也不使用连接器或工具。",
+    "chatPermissionsDescription": "设置此主机上新聊天的默认权限。你可以在每个聊天中单独调整。",
+    "chatPermissionsFromHost": "{{host}} 的默认聊天权限",
+    "chatPermissionsLink": "设置 → 聊天权限",
+    "chatPermissionsSaveFailed": "无法保存聊天权限。",
+    "chatPermissionsUnavailable": "无法访问此主机的权限设置。",
+    "chatUnavailable": "此主机的内置聊天不可用。请在该主机上更新或重新安装 imeteo。",
+    "checkingChat": "正在检查聊天是否可用…",
+    "composerMarkdownDescription": "预览格式，不改变消息原文。",
+    "historyReadOnly": "此聊天仅供查看。新建聊天即可继续。",
+    "idleChats": "暂停空闲聊天",
+    "idleChatsDescription": "聊天空闲时释放内存，发送新消息后恢复。",
+    "inlineVisualsDescription": "允许数字员工在新聊天中展示图表和示意图。",
+    "linkPreviewsDescription": "将鼠标悬停在链接上可查看预览。目标网站能看到 imeteo 的请求。",
+    "modelKeyMissing": "添加密钥后，即可在聊天中使用 DeepSeek。",
+    "modelKeySaved": "API 密钥保存在运行聊天的主机上。",
+    "modelKeyUnavailable": "无法访问当前主机的 API 密钥设置。",
+    "modelSettings": "模型",
+    "modelSettingsDescription": "配置聊天使用的模型和 API 密钥。",
+    "newBotSubtitle": "你的新数字员工",
+    "resumeChats": "重启后恢复聊天",
+    "resumeChatsDescription": "imeteo 重启后继续未完成的聊天。",
+    "settingsGroup": "工作台",
+    "startChat": "开始聊天"
   },
   "workspace": {
     "sourceSearch": {
@@ -27501,7 +27599,6 @@
       "google": "让 bot 在你的 Gmail、日历和云端硬盘中工作，并在收到新邮件时启动自动化",
       "addWorkspace": "添加工作区",
       "finishInBrowser": "在浏览器中完成",
-      "emptyNote": "连接 {{name}} 可以使用的 Google、Discord 及其他应用。",
       "add": "添加",
       "needYou_one": "{{count}} 个需要你",
       "needYou_other": "{{count}} 个需要你",
@@ -27795,7 +27892,6 @@
     },
     "new": {
       "fromTemplate": "模板",
-      "agentClaude": "Claude Code",
       "hostUnreachable": "无法连接到 {{host}}",
       "hostUpdate": "更新 {{host}} 上的 imeteo",
       "hostNoBots": "{{host}} 上的 imeteo 暂时无法运行 bots",
@@ -28127,7 +28223,9 @@
         "intercom": "搜索对话、联系人和文章",
         "discord": "频道、讨论串和私信",
         "telegram": "群组、话题和私信",
-        "lark": "群组、讨论串和私信"
+        "lark": "群组、讨论串和私信",
+        "wecom": "调用企业微信 MCP 操作",
+        "dingtalk": "调用钉钉 MCP 操作"
       },
       "mcp": {
         "adding": "正在添加 {{app}}…",
@@ -28721,7 +28819,6 @@
       "retryFailed": "无法重试。请稍后再试",
       "failed": "无法完成设置",
       "tryAgain": "重试",
-      "subtitle": "你的新 bot · 由你的 {{agent}} 驱动",
       "reading": "正在了解你的工作环境…",
       "read": "了解你的工作环境",
       "notSignedInOnHost": "{{agent}} 未在 {{host}} 上登录。",
@@ -28738,11 +28835,11 @@
       "mentionPaused": "已暂停",
       "mentionUnreachable": "无法联系",
       "mentionPlaceholder": "有问题尽管问，@ 或 /",
-      "mentionLabel": "提及的 bot：{{name}}",
+      "mentionLabel": "提及的数字员工：{{name}}",
       "mentionMissing": "此 bot 已不存在，此消息不会送达给它",
       "mentionStateTitle": "{{name}}：{{why}}",
-      "mentionLabelMissing": "提及的 bot：{{name}}，已不存在",
-      "mentionLabelPaused": "提及的 bot：{{name}}，已暂停",
+      "mentionLabelMissing": "提及的数字员工：{{name}}，已不存在",
+      "mentionLabelPaused": "提及的数字员工：{{name}}，已暂停",
       "mentionChatClosed": "{{name}} 的聊天“{{chat}}”已关闭，因此无法接收消息",
       "mentionChatElsewhere": "{{name}} 的聊天“{{chat}}”现在运行在另一台电脑上，因此无法接收来自此聊天的消息",
       "mentionChatNotItsChat": "该聊天不属于 {{name}}",
@@ -28755,9 +28852,9 @@
       "mentionChatsUnreadable": "无法检查 {{name}} 的聊天",
       "mentionChatUnavailable": "聊天不可用",
       "mentionChatUnverifiable": "imeteo 无法确认此聊天能否接收消息",
-      "mentionLabelChatUnavailable": "提及的 bot：{{name}}，聊天不可用",
+      "mentionLabelChatUnavailable": "提及的数字员工：{{name}}，聊天不可用",
       "mentionOwnChats": "你的其他聊天",
-      "mentionLabelChat": "提及的 bot：{{name}}，聊天"
+      "mentionLabelChat": "提及的数字员工：{{name}}，聊天"
     },
     "accessRequest": {
       "toast": "{{person}} 请求访问 {{name}}",
@@ -29049,8 +29146,8 @@
       "lookingShort": "正在巡视"
     },
     "search": {
-      "open": "搜索 bots",
-      "label": "搜索 bots",
+      "open": "搜索数字员工",
+      "label": "搜索数字员工",
       "clear": "清除搜索",
       "noMatches": "没有匹配项",
       "pausedMatches_one": "{{count}} 个已暂停的匹配项",
@@ -29360,8 +29457,8 @@
       "mentionedCount": "已提及 {{count}} 个",
       "correctMention": "请修正提及",
       "memberRemoved": "成员已移除",
-      "composerPlaceholder": "给群组发消息，@ 提及 bot",
-      "startAConversationWithThisGroupMentionBots": "开始与此群组对话。使用 @名称 或 @everyone 提及 bots",
+      "composerPlaceholder": "给群组发消息，@ 提及数字员工",
+      "startAConversationWithThisGroupMentionBots": "开始与此群组对话。使用 @名称 或 @everyone 提及数字员工",
       "repliesValue": "回复：{{value0}}",
       "repliesPrefix": "回复：",
       "whoAnswers": "默认由谁回复",
@@ -29372,7 +29469,7 @@
       "handoffsPaused": "已在 {{count}} 次移交后暂停。回复即可继续",
       "peerReplyRead": "{{reader}} 已读 {{peer}} 的回复",
       "deleteTitle": "要删除 {{name}} 吗？",
-      "deleteDescription": "其中的 bots 不会被删除",
+      "deleteDescription": "其中的数字员工不会被删除",
       "deleteConfirm": "删除群组",
       "deleteGroupMenu": "删除群组…",
       "deleteGroup": "删除群组",
@@ -29384,7 +29481,7 @@
       "useSuggestion": "使用“{{name}}”",
       "picked": "已选择 {{count}} 个",
       "filter": "筛选 bots",
-      "pickTwo": "请至少选择 2 个 bot",
+      "pickTwo": "请至少选择 2 个数字员工",
       "sameComputer": "群组中的 bots 必须位于同一台电脑上",
       "pairedComputersOnly": "群组只能添加来自已配对电脑的 bots",
       "relayedWslUnsupported": "另一台电脑的 WSL 主机上的 bots 只能与同一主机上的 bots 组成群组",
@@ -29409,7 +29506,7 @@
       "suggestMore": "{{a}}、{{b}} 及另外 {{count}} 个",
       "save": "保存",
       "tabKey": "Tab",
-      "pickOne": "请选择一个 bot",
+      "pickOne": "请选择一个数字员工",
       "newThread": "在 {{name}} 中新建对话",
       "newThreadHint": "全新开始",
       "newThreadTab": "新对话",
@@ -29432,15 +29529,15 @@
         "settings": "群组设置…",
         "members": "成员",
         "membersCount": "成员 {{count}}",
-        "noMembers": "此群组中没有 bots"
+        "noMembers": "此群组中没有数字员工"
       },
       "deliveryUnconfirmed": "投递未确认",
       "starting": "正在启动…",
       "notStarted": "尚未启动",
-      "noBotAsked": "没有 bot 被要求回复。请用 @名称 提及一个 bot，或更改“回复”设置",
+      "noBotAsked": "没有数字员工被要求回复。请用 @名称 提及一个数字员工，或更改“回复”设置",
       "continuedInNextMessage": "已在你的下一条消息中继续",
       "renameThreadNeedsHostUpdate": "需要先更新 {{host}} 上的 imeteo，才能重命名对话",
-      "pickLocalBot": "选择本机上的 bot",
+      "pickLocalBot": "选择本机上的数字员工",
       "claimWindowFailed": "无法将此分组添加到此窗口。",
       "attachmentsHostUnreachable": "无法连接到 {{host}}。请检查它是否在线且已连接，然后重试。",
       "needsTwoBots": "群组至少需要两个 bot。"
@@ -29463,7 +29560,6 @@
       "whoCanAsk": "谁可以提问",
       "name": "Bot 名称",
       "rename": "重命名 {{name}}",
-      "agent": "智能体和模型",
       "computer": "电脑",
       "deleteBot": "删除 bot…",
       "openAsFile": "以文件形式打开",
@@ -29498,7 +29594,10 @@
       "tidyUpShort": {
         "day": "每天",
         "sevenDays": "每 7 天"
-      }
+      },
+      "chat": "聊天",
+      "chatDefaultModel": "对话默认",
+      "model": "模型"
     },
     "cloudSignIn": {
       "automationScheduledOnly": "仅按计划运行：未登录 imeteo 期间，事件触发已暂停",
@@ -29522,7 +29621,6 @@
       "webhooksNotReaching": "imeteo 无法连接到 {{name}}，因此暂时无法创建 Webhook",
       "discord": "Discord 通过 imeteo 连接。请登录 imeteo 以继续。"
     },
-    "newChatWithAgent": "与 {{name}} 的新聊天 · {{agent}}",
     "webhooks": {
       "hookCount": "{{count}} 个 Webhook",
       "hookCount_one": "{{count}} 个 Webhook",
@@ -29723,9 +29821,9 @@
       "menu": "交给 bot…"
     },
     "options": {
-      "title": "Bot 选项",
-      "activeFilters_one": "Bot 选项（已启用 {{count}} 个筛选条件）",
-      "activeFilters_other": "Bot 选项（{{count}} 个筛选条件已启用）",
+      "title": "数字员工选项",
+      "activeFilters_one": "数字员工选项（已启用 {{count}} 个筛选条件）",
+      "activeFilters_other": "数字员工选项（{{count}} 个筛选条件已启用）",
       "sortBy": "排序方式",
       "sortManual": "手动",
       "sortSmart": "智能体活动",
@@ -30774,6 +30872,7 @@
       "unmuteCount": "恢复 {{count}} 个 bot 的通知"
     },
     "sideChats": "支线聊天",
+    "newSideChat": "新建支线聊天",
     "imessage": {
       "description": "在 Mac 上通过 iMessage 聊天。",
       "name": "iMessage",
@@ -30897,7 +30996,7 @@
       "size_other": "{{count}} 个机器人",
       "options": "{{name}} 的选项",
       "newChat": "新建群聊",
-      "createMenu": "新建 bot、群聊或文件夹",
+      "createMenu": "新建数字员工、群聊或文件夹",
       "saveFailed": "无法在此设备上保存 bot 文件夹。",
       "incomplete": "无法加载部分待决定的事项。",
       "openFailed": "无法打开此待决定事项。",
@@ -32035,12 +32134,17 @@
     "undo": "撤销"
   },
   "landing": {
+    "weather": {
+      "title": "气象工作台",
+      "description": "从模板创建数字员工，协助开展预报、预警监测和气象服务。",
+      "botsUnavailable": "数字员工功能已关闭。"
+    },
     "bots": {
       "custom": "自定义",
       "title": "数字员工",
       "new": "新建数字员工",
       "empty": "还没有数字员工，从模板创建第一个吧。",
-      "newCategory": "新建{{category}} bot"
+      "newCategory": "新建{{category}}数字员工"
     }
   }
 }

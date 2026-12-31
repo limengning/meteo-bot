@@ -266,7 +266,10 @@ export class AutomationService {
       inLane: (automationId, operation) => this.runInAutomationLane(automationId, operation),
       describeRefusal: (target) => {
         const canDispatch = canDispatchTo(
-          { repo: Boolean(this.availableLauncher()), bot: Boolean(this.opts.botDispatcher) },
+          {
+            repo: Boolean(this.opts.chatDispatcher ?? this.availableLauncher()),
+            bot: Boolean(this.opts.botDispatcher)
+          },
           target
         )
         return describeScheduledTickRefusal(this.store, { target, canDispatch })
@@ -322,10 +325,7 @@ export class AutomationService {
           isActive: () => !this.stopped && generation === this.dispatchGeneration,
           launcher: () => this.availableLauncher(),
           botDispatcher: this.opts.botDispatcher ?? null,
-          chatDispatcher:
-            this.allowRemoteHostScheduling || this.availableLauncher()
-              ? (this.opts.chatDispatcher ?? null)
-              : null,
+          chatDispatcher: this.opts.chatDispatcher ?? null,
           resolveTarget: this.resolveTarget,
           ...(this.opts.onRunRefused ? { onRunRefused: this.opts.onRunRefused } : {}),
           onLaunchTimedOut: () => this.opts.onRunNotLaunched?.(automation),

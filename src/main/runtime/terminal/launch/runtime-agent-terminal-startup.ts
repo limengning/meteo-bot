@@ -38,7 +38,7 @@ import {
   resolveQoderTerminalCommand
 } from './qoder-terminal-command-resolution'
 import { resolveStartupShell } from '../../../../shared/agent-launch/startup/tui-agent-startup-shell'
-import { assertTuiAgentLaunchEnabled } from '../../../agent-launch/disabled-agent-launch-refusal'
+import { WORKBENCH_CHAT_UNAVAILABLE } from '#shared/agent-launch/workbench-agent'
 import { resolveWslHostAgentLaunchInputs } from './wsl-host-agent-terminal-launch'
 
 /** No launch command could be built for a requested `startupAgent`. */
@@ -111,7 +111,7 @@ export async function resolveAgentTerminalCreateOptions(
     if (!store) {
       throw new Error('runtime_unavailable')
     }
-    assertTuiAgentLaunchEnabled(opts.startupAgent, store.getSettings().disabledTuiAgents)
+    throw new AgentLaunchUnbuildableError(WORKBENCH_CHAT_UNAVAILABLE)
   }
   if (!launchAgent || !store) {
     return opts

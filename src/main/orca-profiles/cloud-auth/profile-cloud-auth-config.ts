@@ -4,6 +4,7 @@ import {
 } from '../../../shared/network/cloud-service-url'
 import { resolvePushGatewayOrigin } from '../../runtime/push/push-gateway-origin'
 import { getAppEnvironment, hasAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
+import { IMETEO_RELAY_ORIGIN, IMETEO_WEBSITE_ORIGIN } from '#shared/network/imeteo-service-origins'
 import { isDeviceManaged } from '../managed-policy/managed-policy-state'
 
 export type OrcaCloudAuthConfig = {
@@ -23,9 +24,8 @@ export type OrcaCloudAuthConfig = {
 }
 
 const DEFAULT_SCOPE = 'openid profile email offline_access'
-const PRODUCTION_API_BASE_URL = 'https://login.onorca.dev'
 const PRODUCTION_CLIENT_ID = 'orca-desktop'
-const DEFAULT_RELAY_DIRECTOR_URL = 'https://relay.6980.site'
+const MANAGED_CLOUD_API_URL = 'https://login.onorca.dev'
 
 // Packaged main omits NODE_ENV; use packaged status to gate development auth overrides.
 // No installed environment (a bare Node import) reads as unpackaged, as Electron's absent `app` did.
@@ -50,10 +50,11 @@ export function getOrcaCloudAuthConfig(
     cleanUrl(value, allowLoopbackHttp)
   const configuredApiBaseUrl = effectiveEnv.ORCA_CLOUD_API_URL?.trim()
   // Packaged builds need defaults; first-party endpoints and public client IDs are not secrets.
+  const defaultApiBaseUrl = managed ? MANAGED_CLOUD_API_URL : IMETEO_WEBSITE_ORIGIN
   const apiBaseUrl = configuredApiBaseUrl
     ? cleanEndpointUrl(configuredApiBaseUrl)
     : packaged
-      ? PRODUCTION_API_BASE_URL
+      ? defaultApiBaseUrl
       : null
   const clientId =
     effectiveEnv.ORCA_CLOUD_CLIENT_ID?.trim() || (packaged ? PRODUCTION_CLIENT_ID : undefined)
@@ -97,7 +98,7 @@ export function getOrcaCloudAuthConfig(
         cleanEndpointUrl(effectiveEnv.ORCA_CLOUD_CONNECTOR_TOKEN_URL) ??
         endpoint(apiBaseUrl, '/v1/desktop/auth/connector-token'),
       relayDirectorUrl:
-        cleanOrigin(effectiveEnv.ORCA_RELAY_URL, allowLoopbackHttp) ?? DEFAULT_RELAY_DIRECTOR_URL,
+        cleanOrigin(effectiveEnv.ORCA_RELAY_URL, allowLoopbackHttp) ?? IMETEO_RELAY_ORIGIN,
       clientId,
       scope: effectiveEnv.ORCA_CLOUD_AUTH_SCOPE?.trim() || DEFAULT_SCOPE
     }
@@ -108,7 +109,7 @@ export function getOrcaCloudAuthConfig(
 export function getOrcaPushGatewayUrl(
   env: NodeJS.ProcessEnv = process.env,
   packaged: boolean = isPackagedOrcaBuild()
-): string {
+): string | null {
   return resolvePushGatewayOrigin(env, packaged)
 }
 

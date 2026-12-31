@@ -1,9 +1,7 @@
 import * as z from 'zod'
-import { getAppEnvironment } from '../../shared/app-lifecycle/app-environment'
 import { THIS_COMPUTER_PATH } from '../../shared/connector-computer-contract'
 import { ORCA_CLOUD_PHONE_SIGN_IN_FLAG } from '../../shared/orca-profiles/orca-cloud-capabilities'
 import { requestConnector } from '../connector-cloud/connector-cloud-request'
-import { resolveConnectorOrigin } from '../connector-cloud/connector-origin'
 import { mainSessionFetch } from '../network/main-session-fetch'
 import type { OrcaCloudAuthConfig } from '../orca-profiles/cloud-auth/profile-cloud-auth-config'
 import type { OrcaCloudSession } from '../orca-profiles/cloud-session/profile-cloud-session-store'
@@ -49,7 +47,7 @@ export async function leaveAccount(
         {
           ...asked,
           method: 'DELETE',
-          url: `${resolveConnectorOrigin(process.env, getAppEnvironment().isPackaged())}${THIS_COMPUTER_PATH}`,
+          url: new URL(THIS_COMPUTER_PATH, apiBaseUrl).href,
           headers: { 'x-orca-machine-id': machineId }
         },
         z.undefined()

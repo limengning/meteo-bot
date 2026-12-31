@@ -10,6 +10,8 @@ import type { BotCreateParams } from '../../rpc-contract/bots-params'
 import { isBotMascotId, mascotAvatar } from '../../bot-avatar'
 import { BOT_AGENTS, type Bot, type BotAgent, BotNameSchema } from '../../bot-types'
 import { tuiAgentDisplayName } from '../../agent-launch/catalog/tui-agent-display-names'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../agent-launch/agent-selection-visibility'
+import { WORKBENCH_AGENT } from '../../agent-launch/workbench-agent'
 import { BotLaunchSchema, type BotLaunch } from '../chats/bot-launch'
 import {
   BOT_CONNECTOR_NAMES,
@@ -81,6 +83,17 @@ export const BotProposalSchema = lazyZodSchema(() =>
 )
 
 export type BotProposal = z.infer<typeof BotProposalSchema>
+
+export function botProposalOnWorkbenchAgent(
+  proposal: BotProposal,
+  defaultAgent?: BotAgent
+): BotProposal & { agent: typeof WORKBENCH_AGENT } {
+  return {
+    ...proposal,
+    agent: WORKBENCH_AGENT,
+    launch: (proposal.agent ?? defaultAgent) === WORKBENCH_AGENT ? proposal.launch : undefined
+  }
+}
 
 /** A template as a proposal, for the owner to edit before creating. */
 export function templateProposal(
@@ -246,6 +259,9 @@ export function botCreateOfferRunText({
   agent,
   launch
 }: Pick<BotProposal, 'agent' | 'launch'>): string {
+  if (!AGENT_SELECTION_UI_VISIBLE) {
+    return agent === WORKBENCH_AGENT ? botCreateOfferLaunchText(launch) : ''
+  }
   return agent
     ? [tuiAgentDisplayName(agent) ?? agent, botCreateOfferLaunchText(launch)]
         .filter(Boolean)

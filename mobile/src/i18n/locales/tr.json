@@ -256,33 +256,6 @@
       "codeExpired": "Bu kodun süresi doldu veya kod daha önce kullanıldı. Bilgisayarınızda yeni bir kod gösterin."
     }
   },
-  "appMove": {
-    "play": {
-      "title": "imeteo artık Google Play'de",
-      "description": "Bu uygulama çalışmaya devam ediyor, ancak güncellemeler artık Google Play üzerinden geliyor. Geçiş birkaç dakika sürer.",
-      "installTitle": "imeteo'yı Google Play'den yükleyin",
-      "installDescription": "Bunu şimdi, nerede olursanız olun yapabilirsiniz.",
-      "openGooglePlay": "Google Play'i aç",
-      "cantUseGooglePlay": "Google Play'i kullanamıyorum"
-    },
-    "download": {
-      "title": "Yeni imeteo uygulamasını edinin",
-      "description": "Bu uygulama çalışmaya devam ediyor, ancak güncellemeler ve güvenlik düzeltmeleri artık yeni uygulama üzerinden geliyor. Geçiş birkaç dakika sürer.",
-      "installTitle": "Yeni uygulamayı indirin",
-      "installDescription": "Telefonunuz sorarsa tarayıcınızın uygulama yüklemesine izin verin.",
-      "download": "İndir",
-      "keepThisVersion": "Bu sürümü koru",
-      "keepThisVersionNote": "Güvenlik düzeltmelerini kaçıracaksınız. Size bir hafta sonra hatırlatacağız."
-    },
-    "pairTitle": "Bilgisayarınızla eşleştirin",
-    "pairDescription": "Bilgisayarınızdaki imeteo'da Ayarlar → Mobil bölümüne gidin ve kodu tarayın.",
-    "deleteTitle": "Bu uygulamayı silin",
-    "deleteDescription": "Yeni uygulama ajanlarınızı gösterdiğinde. O zamana kadar bunu kullanmaya devam edin.",
-    "dataKept": "Ajanlarınız, sohbetleriniz ve çalışma alanlarınız bilgisayarınızda kayıtlı, bu yüzden hepsini yeni uygulamada göreceksiniz.",
-    "banner": {
-      "seeHowToSwitch": "Nasıl geçiş yapılır"
-    }
-  },
   "browser": {
     "clientHost": {
       "openOnNamed": "{{device}} üzerinde görüntüleniyor",
@@ -1255,7 +1228,6 @@
         "waitingOn": "{{computer}} üzerinde onay bekleniyor"
       },
       "offer": {
-        "unknownAgent": "{{bot}}, bu uygulamanın tanımadığı bir ajanı çalıştırıyor. Ajan seçmek için düzenleyin.",
         "takesOverOne": "1 çalışma alanını devralır",
         "takesOverMany": "{{count}} çalışma alanını devralır",
         "created": "Oluşturuldu",
@@ -2082,21 +2054,12 @@
     "protocolBlockScreen": {
       "backToHosts": "Sunucular bölümüne dön",
       "getVersion": "imeteo {{version}} Sürümünü İndir",
-      "mobileTooOldAppStore": "Bu sunucu, imeteo Mobile'ın daha yeni bir sürümünü gerektiriyor. imeteo Mobile'ı App Store üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
-      "mobileTooOldGooglePlay": "Bu sunucu, imeteo Mobile'ın daha yeni bir sürümünü gerektiriyor. imeteo Mobile'ı Google Play üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
-      "mobileTooOldGitHubReleases": "Bu sunucu, imeteo Mobile'ın daha yeni bir sürümünü gerektiriyor. imeteo Mobile'ı GitHub Releases üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
-      "openAppStore": "App Store'u Aç",
-      "openGooglePlay": "Google Play'i Aç",
-      "openGitHubReleases": "GitHub Releases Sayfasını Aç",
       "refreshRecoveryNote": "Bu mesaj görünmeye devam ederse bu sunucuyu kaldırıp yeniden eşleştirin.",
       "refreshWorkspaceBody": "Bu sunucu için önbelleğe alınan çalışma alanı, sunucunun beklediğinden daha eski. Güncel sürümü indirmek için bu sunucuya yeniden bağlanın.",
       "desktopUpdateFeature": "Bu telefon için bilgisayarda daha yeni bir imeteo sürümü gerekiyor. Orada imeteo’yı açın ve güncellemeleri kontrol edin.",
       "refreshWorkspaceTitle": "Mobil çalışma alanını yenileyin",
       "updateMobileTitle": "imeteo Mobile'ı güncelleyin",
-      "updateRecoveryNote": "Zaten güncellediniz mi? Sunucular bölümüne dönüp bağlantıyı yenileyin. Bu mesaj görünmeye devam ederse bu sunucuyu kaldırıp yeniden eşleştirin.",
-      "workspaceNeedsUpdateAppStore": "Bu sunucunun mobil çalışma alanı, imeteo Mobile'ın daha yeni bir sürümünü gerektiriyor. imeteo Mobile'ı App Store üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
-      "workspaceNeedsUpdateGooglePlay": "Bu sunucunun mobil çalışma alanı, imeteo Mobile'ın daha yeni bir sürümünü gerektiriyor. imeteo Mobile'ı Google Play üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin.",
-      "workspaceNeedsUpdateGitHubReleases": "Bu sunucunun mobil çalışma alanı, imeteo Mobile'ın daha yeni bir sürümünü gerektiriyor. imeteo Mobile'ı GitHub Releases üzerinden güncelleyin, ardından bu sunucuya bağlanmayı tekrar deneyin."
+      "updateRecoveryNote": "Zaten güncellediniz mi? Sunucular bölümüne dönüp bağlantıyı yenileyin. Bu mesaj görünmeye devam ederse bu sunucuyu kaldırıp yeniden eşleştirin."
     },
     "richMarkdownEditor": {
       "imageUrl": "Görsel URL'si",
@@ -4355,7 +4318,6 @@
       "showFullOutput": "Çıktının tamamını göster"
     },
     "nativeChatRenderData": {
-      "defaultAgentLabel": "ajan",
       "emptyTitle": "{{agent}} ile sohbet başlatın",
       "errorTitle": "Konuşma yüklenemedi",
       "notFoundTitle": "Bu konuşma henüz bulunamadı",
@@ -4506,9 +4468,7 @@
       "renameChat": "Sohbeti Yeniden Adlandır",
       "chatName": "Sohbet adı",
       "renameChatFailed": "Sohbet yeniden adlandırılamadı. {{reason}}",
-      "cli": "CLI",
       "cliOnly": "Yalnızca CLI",
-      "chatOnly": "Yalnızca sohbet",
       "saveChangesTo": "{{name}} üzerindeki değişiklikler kaydedilsin mi?",
       "saveChangesToNotes": "{{count}} nottaki değişiklikler kaydedilsin mi?",
       "editsOnPhone": "Düzenlemeleriniz yalnızca bu telefonda.",
@@ -4655,7 +4615,6 @@
       "checkHostHint": "Sunucu bağlantısını kontrol edin",
       "copyNotesHint": "Bunun yerine notları kopyalayın",
       "detectingAgents": "Ajanlar Algılanıyor",
-      "newSessionHint": "Yeni ajan oturumu",
       "noEnabledAgents": "Etkin Ajan Yok",
       "otherServerAgents": "Başka Bir Sunucudaki Ajanlar",
       "pairServerHint": "Doğrudan o sunucuyla eşleştirin",
@@ -5024,7 +4983,6 @@
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "Bağlantı açılamadı. Yeniden deneyin.",
-      "socialProfile": "X'te imeteo",
       "sourceCode": "imeteo kaynak kodu",
       "tagline": "100 kat daha üretken geliştiriciler için açık kaynaklı ajan IDE'si",
       "title": "Hakkında",
@@ -5103,7 +5061,6 @@
       "tuiDescription": "Ajanı terminalden yönetin."
     },
     "menuScreen": {
-      "privacyPolicy": "Gizlilik politikası",
       "support": "Destek"
     },
     "nativeNotificationDeliverySettings": {
@@ -6731,7 +6688,6 @@
       "wslBridgeOfflineDrive": "{{distro}} üzerinden açılan Windows sürücüsü projeleri çevrimdışı. Bilgisayarınızda bunları Windows sürücü yolundan açın veya imeteo'dan kaldırın.",
       "allAutomations": "Tüm otomasyonlar",
       "schedule": "Zamanlama",
-      "agent": "Ajan",
       "project": "Proje",
       "unavailable": "Kullanılamıyor",
       "workspace": "Çalışma Alanı",
@@ -6774,7 +6730,6 @@
       "savedTarget": "Kaydedilen hedef",
       "savedWorkspace": "Kaydedilen çalışma alanı",
       "loadMoreWorkspaces": "Daha fazla çalışma alanı yükle",
-      "installAndEnableAnAgentOnThisHostThenRetry": "Bu ana makineye bir aracı yükleyip etkinleştirin, sonra tekrar deneyin.",
       "loadingAutomations": "Otomasyonlar yükleniyor…",
       "recentRuns": "Son çalıştırmalar",
       "outcome": "Sonuç",
@@ -6877,7 +6832,6 @@
       "done": "Tamam",
       "noMatchingRuns": "Eşleşen çalıştırma yok",
       "needsNewerOrca": "Otomasyonları burada çalıştırmak için gerekli",
-      "agentVerificationNeedsNewerOrca": "Bu projenin ajanlarını denetlemek daha yeni bir sürüm gerektirir.",
       "once": "Bir kez"
     },
     "orphanIssues": {
@@ -7439,8 +7393,7 @@
       "errors": {
         "signedOut": "{{service}} bağlantısını kurmak için {{host}} üzerinde imeteo oturumu açın.",
         "accountChanged": "{{host}} üzerindeki imeteo oturumu değişti. Baştan başlayın.",
-        "notRouted": "{{service}} sayfasının {{host}} üzerindeki imeteo tarayıcısında açılması gerekiyor. {{host}} bağlantısını yeniden kurup baştan başlayın.",
-        "updateMobile": "Bu telefondan {{service}} bağlantısı kurmak için imeteo Mobile'ı güncelleyin."
+        "notRouted": "{{service}} sayfasının {{host}} üzerindeki imeteo tarayıcısında açılması gerekiyor. {{host}} bağlantısını yeniden kurup baştan başlayın."
       }
     },
     "slack": {
@@ -7565,8 +7518,6 @@
       "addAnotherWorkspace": "Başka bir çalışma alanı ekle",
       "backShort": "Geri",
       "addGitHubAccess": "Repository veya kuruluş ekle",
-      "addBack": "Geri ekle",
-      "addBackNamed": "{{name}} öğesini geri ekle",
       "manageOn": "{{host}} üzerinde yönet"
     },
     "connector": {
@@ -7733,7 +7684,6 @@
         "signIn": "Linear’da oturum aç",
         "pickSubtitle": "{{name}} botunun çalışacağı çalışma alanını seçin"
       },
-      "address": "linear.app/{{urlKey}}",
       "account": {
         "unlink": "Linear hesabının bağlantısını kaldır",
         "reconnect": "Yeniden bağlan"
@@ -7795,7 +7745,6 @@
         "pickSubtitle": "Çalışabileceği repository'leri seçin",
         "ipAllowList": "Kuruluşunuzun IP izin listesi imeteo'yı engelliyor. GitHub kuruluş ayarlarınızda IP allow list altında \"Enable IP allow list configuration for installed GitHub Apps\" seçeneğini açın."
       },
-      "allRepositoriesShort": "tüm repository'ler",
       "ghSignedOut": {
         "line": "{{host}} üzerinde gh oturumu kapalı. Orada gh auth login komutunu çalıştırın.",
         "copy": "{{text}} komutunu kopyala"
@@ -7950,9 +7899,6 @@
       "staleNever": "Hiçbir zaman",
       "staleDays": "{{days}} gün",
       "paused": "Duraklatıldı",
-      "agent": "Ajan",
-      "agentAndModel": "Ajan ve model",
-      "chatDefault": "sohbet varsayılanınız",
       "computer": "Bilgisayar",
       "schedule": "Zamanlama",
       "items": "Öğeler",
@@ -7981,7 +7927,6 @@
       "computerDetail": "Bu botun sohbetlerini, araçlarını ve otomasyonlarını çalıştırır",
       "copyFailed": "Kopyalanamadı",
       "deleteDetailNoPath": "Klasörü, ruhu ve belleğiyle birlikte {{host}} üzerinde kalır.",
-      "backToAgent": "Ajan ve model bölümüne dön",
       "useChatDefaults": "Sohbet varsayılanlarını kullan",
       "declineName": "{{name}} isteğini reddet",
       "reviewName": "{{name}} öğesini incele",
@@ -8015,8 +7960,6 @@
       "description": "{{name}} ruhunu ve belleğini korur ama bu konuşmayı korumaz.",
       "sheetLabel": "Ana sohbet"
     },
-    "sideChatsWith": "{{name}} ile yan sohbetler",
-    "newAgentChat": "Yeni {{agent}} sohbeti",
     "lookAround": {
       "looking": "Bakılıyor…",
       "save": "Kaydet",
@@ -8748,17 +8691,6 @@
       "slackToo": "Botunuzun Slack'teki resmini de değiştirir.",
       "profile": "Bot profili"
     },
-    "agentSwitch": {
-      "title": "{{name}}, {{agent}} ajanına geçirilsin mi?",
-      "action": "{{agent}} ajanına geç",
-      "changesHeading": "Değişiklikler",
-      "homeChatContinuesOn": "Ana sohbet {{agent}} ile devam eder",
-      "newChatsUse": "Yeni sohbetler ve otomasyonlar {{agent}} kullanır",
-      "groupsSwitchToo": "Gruplar da geçiş yapar",
-      "staysSameHeading": "Aynı kalır",
-      "keptItems": "Ana sohbet geçmişi, bellek, beceriler ve araçlar",
-      "otherChatsKeep": "Diğer sohbetler kendi ajanını korur"
-    },
     "tools": {
       "add": "Araç ekle",
       "addButton": "Ekle",
@@ -9464,18 +9396,13 @@
       "runsOn": "Çalıştığı cihaz",
       "cantReach": "{{host}} yanıt vermiyor. Başka bir bilgisayar seçin.",
       "otherAccount": "{{host}} kendi imeteo hesabını ({{email}}) kullanır. Bu bilgisayardaki botlar, bu hesap adına paylaşım yapar ve bağlantı kurar.",
-      "agent": "Ajan",
       "computer": "Bilgisayar",
       "computerMessage": "Botun çalıştığı yer.",
-      "agentOn": "{{host}} üzerinde.",
-      "noAgent": "Yok",
       "noChatAgents": "{{host}} üzerinde kullanılabilir sohbet ajanı yok.",
       "botsOffOn": "{{host}} üzerinde botlar kapalı",
       "updateDesktopFirst": "Önce {{host}} üzerinde imeteo’yı güncelleyin",
       "checking": "Kontrol ediliyor…",
       "longerPurposeNeedsNewerOrca": "Ne için olduğu 200 karakteri aşıyor. Kısaltın ya da daha uzunları için güncelleyin.",
-      "agentAsked": "{{bot}}, {{agent}} ajanını istedi.",
-      "agentAskedUnavailableOn": "{{bot}}, {{agent}} ajanını istedi ancak {{computer}} bu ajanı çalıştıramıyor.",
       "unreachable": "{{host}} ile bağlantı kurulamadı.",
       "template": "Şablon",
       "removeTemplate": "Şablonu kaldır",
@@ -9507,7 +9434,6 @@
       "backLabel": "Botlar",
       "reconnecting": "{{owner}} kullanıcısının bilgisayarına yeniden bağlanılıyor…"
     },
-    "newAgentChatUnavailable": "Kullanılamıyor",
     "sharedAgents": {
       "ownerOffline": "{{ownerName}} kullanıcısının bilgisayarı çevrimdışı",
       "unshared": "Bu ajan artık paylaşılmıyor.",

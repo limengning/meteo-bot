@@ -3,7 +3,6 @@ import {
   agentSessionProviderHandlesEqual
 } from '../../../../shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle'
 import { claudeProviderHandle } from '../../../../shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle-encoding'
-import type { ClaudeEnvDeps } from '../../../claude/structured/launch/claude-structured-child-env'
 import { ClaudeStructuredSessionAdapter } from '../../../claude/structured/claude-structured-session-adapter'
 import type { ClaudeStructuredSessionAdapterDeps } from '../../../claude/structured/claude-structured-session-state'
 import type { ClaudeStructuredSessionEvent } from '../../../claude/structured/lifecycle/claude-structured-session-event'
@@ -23,7 +22,6 @@ import {
   type ClaudeCliFlagSupport
 } from '../../../claude/cli-capabilities/claude-cli-flag-support'
 import { noteClaudeMcpConfigRefused } from '../../../mcp-servers/mcp-agent-problems'
-import { prewarmClaudeCliFlags } from '../../../claude/cli-capabilities/claude-cli-flag-prewarm'
 import {
   claudeCliLaunchOf,
   learnClaudeMcpServersDeliveryRefusal
@@ -35,11 +33,7 @@ export type StructuredClaudeRuntimeAdapterDeps = {
   resolveAccountHome?: ClaudeAtRestCommandsDeps['resolveAccountHome']
   resolveLaunch: ClaudeStructuredSessionAdapterDeps['resolveLaunch']
   namingInputs?: ClaudeStructuredSessionAdapterDeps['namingInputs']
-  /** The binary and env the startup version prewarm asks, as a launch would. */
-  resolveClaudeCommand?: ClaudeEnvDeps['resolveCommand']
   resolveClaudeLaunchEnv?: () => Promise<Record<string, string>> | Record<string, string>
-  /** The env a Claude child inherits before auth stripping; absent inherits Orca's own. */
-  resolveClaudeInheritedEnv?: () => Promise<Record<string, string>>
   /** Asks Claude for a chat's `/` menu while it isn't running; absent reads the folders. */
   atRestCommandProbe?: ClaudeCommandCatalogProbe
   /** The resting chat's discovery flags, so the probe lists what its launch would load. */
@@ -93,18 +87,6 @@ export function createStructuredClaudeRuntimeAdapter(
   deps: StructuredClaudeRuntimeAdapterDeps
 ): ClaudeStructuredSessionAdapter {
   const { store } = deps
-  if (deps.claudeCliFlags) {
-    // Before any chat launches, so the first one rarely waits on the version check.
-    void prewarmClaudeCliFlags({
-      cliFlags: deps.claudeCliFlags,
-      store,
-      ...(deps.resolveClaudeCommand ? { resolveCommand: deps.resolveClaudeCommand } : {}),
-      ...(deps.resolveClaudeLaunchEnv ? { resolveEnv: deps.resolveClaudeLaunchEnv } : {}),
-      ...(deps.resolveClaudeInheritedEnv
-        ? { resolveInheritedEnv: deps.resolveClaudeInheritedEnv }
-        : {})
-    })
-  }
   return new ClaudeStructuredSessionAdapter({
     atRestCommands: new ClaudeAtRestCommandCatalog({
       resolveWorkspacePath: deps.resolveWorkspacePath,

@@ -4,7 +4,7 @@ import { randomBytes } from '../transport/encryption/e2ee'
 import type { SignInProblem, SignInRequest, SignInResult } from './phone-account'
 import type { SignInAttempt } from './phone-account-store'
 
-export const SIGN_IN_RETURN_ADDRESS = 'orca://auth'
+export const SIGN_IN_RETURN_ADDRESS = 'imeteo://auth'
 // Every phone sign-in of an account shares one profile at the service.
 export const PHONE_PROFILE_ID = 'phone'
 // The service takes 10 minutes for the page and 5 for its code.
@@ -44,7 +44,7 @@ export function newSignIn(
 }
 
 export function isSignInReturn(url: string): boolean {
-  return /^orca:\/\/auth\/?(?:[?#]|$)/i.test(url)
+  return /^imeteo:\/\/auth\/?(?:[?#]|$)/i.test(url)
 }
 
 /** Null for any other address, and for one that names no sign-in. */

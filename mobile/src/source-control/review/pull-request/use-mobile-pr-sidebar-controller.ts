@@ -7,6 +7,7 @@ import { useHostQuery } from '../../../query/host-query'
 import { useLastShownData } from '../../../query/use-last-shown-data'
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
 import type { ConnectionState } from '../../../transport/connection/connection-state'
+import { useLegacyWorkflows } from '../../../tasks/screen-state/use-legacy-workflows'
 import {
   NO_BRANCH,
   NO_CHECKS,
@@ -61,7 +62,9 @@ export function buildMobilePrSidebarIdentity(args: {
 }
 
 export function useMobilePrSidebarController(input: PrSidebarControllerInput) {
-  const { hostId, client, worktreeId, branch, headSha } = input
+  const { hostId, worktreeId, branch, headSha } = input
+  const hostedReviews = useLegacyWorkflows()
+  const client = hostedReviews ? input.client : null
   const t = useMobileTranslation()
   const queryClient = useQueryClient()
   const exec = useWorkspaceExecutionHost() ?? 'local'
@@ -80,7 +83,7 @@ export function useMobilePrSidebarController(input: PrSidebarControllerInput) {
     isSupportedRepo,
     probeLoaded,
     refreshRepoProbe: refreshPRSidebarRepoProbe
-  } = useHostedReviewProviderRead({ queryClient, host, target, worktreeId })
+  } = useHostedReviewProviderRead({ queryClient, host, target, worktreeId, enabled: hostedReviews })
   const reviewScope = scope && `${scope}\u0000${supportedProvider ?? 'none'}`
 
   const branchInput = useMemo(

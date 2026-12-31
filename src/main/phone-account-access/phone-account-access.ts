@@ -13,7 +13,6 @@ import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../shared/orca-profiles/orca-cl
 import type { ConnectorCloud } from '../connector-cloud/connector-cloud'
 import type { ConnectorFailure } from '../connector-cloud/connector-cloud-request'
 import type { InviteWakeEvent } from '../connector-cloud/connector-invite-wake'
-import type { ConnectorRuntimeKind } from '../connector-cloud/connector-machine'
 import { connectorRetryDelayMs } from '../connector-cloud/connector-outbox'
 import {
   isTeamFeatureBlocked,
@@ -43,7 +42,6 @@ const UNKNOWN_CODE_GRACE_MS = 60_000
 
 export type PhoneAccountAccessDeps = {
   cloud: Pick<ConnectorCloud, 'signedInAccount' | 'invites'>
-  kind: ConnectorRuntimeKind
   /** Null until this computer has its pairing key. */
   computer: () => Pick<ComputerRegisterRequest, 'name' | 'platform' | 'publicKey'> | null
   onComputerReady: (listener: () => void) => () => void
@@ -89,7 +87,7 @@ export class PhoneAccountAccess {
   }
 
   start(): void {
-    if (this.deps.kind !== 'desktop' || this.stops.length > 0) {
+    if (this.stops.length > 0) {
       return
     }
     this.stops = [
@@ -213,8 +211,12 @@ export class PhoneAccountAccess {
       return this.failed(result)
     }
     this.failures = 0
-    const { openRequests, removedSessionIds, serverNow, wake } = result.value
-    void invites.offerComputers(wake?.wakeUrl ?? null)
+    const { openRequests, removedSessionIds, serverNow, wake, pollIntervalMs } = result.value
+    if (wake) {
+      void invites.offerComputers(wake.wakeUrl)
+    } else {
+      invites.releaseComputers()
+    }
     this.phones.heard(removedSessionIds)
     this.teammates.heard(result.value.removedShareSessionIds)
     let resendMs = 0
@@ -225,7 +227,7 @@ export class PhoneAccountAccess {
     }
     // Within a sixth either way, so computers that started together drift apart.
     const jitter = 1 + ((this.deps.random ?? Math.random)() * 2 - 1) / 6
-    let nextMs = (wake?.safetyPollMs ?? REGISTER_INTERVAL_MS) * jitter
+    let nextMs = (wake?.safetyPollMs ?? pollIntervalMs ?? REGISTER_INTERVAL_MS) * jitter
     const listed = new Set(openRequests.map((request) => request.requestId))
     for (const [requestId, code] of this.codes) {
       const graceMs =
@@ -279,7 +281,6 @@ export class PhoneAccountAccess {
       phone,
       account: this.deps.cloud.signedInAccount(),
       removedSessionIds: this.deps.phones.sessionIds(),
-      kind: this.deps.kind,
       relayBlocked: relayBlocked()
     })
   }

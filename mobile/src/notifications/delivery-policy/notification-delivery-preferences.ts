@@ -1,4 +1,3 @@
-import { Platform } from 'react-native'
 import type { MobilePushFilter } from '../../../../src/shared/notifications/mobile-push-contract'
 import { createStoredSetting } from '../../storage/create-stored-setting'
 
@@ -40,9 +39,9 @@ export const {
 })
 
 export function notificationPreferencesFilter(
-  value: NotificationDeliveryPreferences
+  value: NotificationDeliveryPreferences,
+  ios: boolean
 ): MobilePushFilter {
-  const ios = Platform.OS === 'ios'
   return {
     onlyWhenDesktopAway: value.onlyWhenDesktopAway,
     onlyWhenAgentNeedsInput: value.onlyWhenAgentNeedsInput,

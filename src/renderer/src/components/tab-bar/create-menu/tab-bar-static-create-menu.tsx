@@ -40,6 +40,7 @@ export function TabBarStaticCreateMenu({
   groupId,
   showNewChat,
   terminalOnly,
+  showTerminal,
   managedBrowserCreationEnabled,
   props,
   windowsShellEntries,
@@ -52,6 +53,7 @@ export function TabBarStaticCreateMenu({
   /** Bot homes and the floating panel create their own sessions instead of a built-in chat. */
   showNewChat: boolean
   terminalOnly: boolean
+  showTerminal: boolean
   managedBrowserCreationEnabled: boolean
   windowsShellEntries: WindowsShellMenuEntry[] | undefined
   shellLaunchTarget: TabBarCreateMenuController['shellLaunchTarget']
@@ -171,10 +173,17 @@ export function TabBarStaticCreateMenu({
           }
         ]
       : []
+  const visibleTerminalItems = showTerminal ? terminalItems : []
   const items =
     newTabMenuSurface === 'floating-panel'
-      ? [...markdownItems, ...openMarkdownItems, ...terminalItems, ...browserItems]
-      : [...chatItems, ...terminalItems, ...browserItems, ...markdownItems, ...openMarkdownItems]
+      ? [...markdownItems, ...openMarkdownItems, ...visibleTerminalItems, ...browserItems]
+      : [
+          ...chatItems,
+          ...visibleTerminalItems,
+          ...browserItems,
+          ...markdownItems,
+          ...openMarkdownItems
+        ]
 
   return (
     <TabBarCreateRow

@@ -9,12 +9,12 @@ export type LogStreamChild = ChildProcessByStdio<Writable, Readable, Readable>
 
 // TCC can attribute terminal access to the detached helper independently of the main app.
 const ORCA_RESPONSIBLE_IDENTIFIERS = new Set([
-  'com.stablyai.orca',
-  'com.stablyai.orca.helper',
-  'com.stablyai.orca.dev',
-  'com.stablyai.orca.dev.helper',
-  'com.stablyai.orca.local',
-  'com.stablyai.orca.local.helper'
+  'site.imeteo.desktop',
+  'site.imeteo.desktop.helper',
+  'site.imeteo.desktop.dev',
+  'site.imeteo.desktop.dev.helper',
+  'site.imeteo.desktop.local',
+  'site.imeteo.desktop.local.helper'
 ])
 
 const WATCHED_SERVICES = new Set([

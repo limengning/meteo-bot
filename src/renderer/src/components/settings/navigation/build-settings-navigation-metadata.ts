@@ -24,6 +24,15 @@ import {
 } from './settings-navigation-remote-sections'
 import { buildWorkflowSettingsSections } from './settings-navigation-workflow-sections'
 
+const DEVELOPER_SETTINGS_SECTIONS = new Set([
+  'dev',
+  'floating-workspace',
+  'git',
+  'quick-commands',
+  'setup-guide',
+  'terminal'
+])
+
 export function buildSettingsNavigationMetadata(
   {
     isMac,
@@ -38,6 +47,7 @@ export function buildSettingsNavigationMetadata(
     mobileEmulatorCreationEnabled = !isWebClient,
     showWorkspaceCardLayout = true,
     showPluginIconTheme = false,
+    showDeveloperTools = true,
     worktreeCardStyleInSettings = false,
     sidebarAppearanceInSettings = false,
     floatingWorkspaceInSettings = false,
@@ -93,6 +103,7 @@ export function buildSettingsNavigationMetadata(
     mobileEmulatorCreationEnabled,
     showWorkspaceCardLayout,
     showPluginIconTheme,
+    showDeveloperTools,
     worktreeCardStyleInSettings,
     sidebarAppearanceInSettings,
     floatingWorkspaceInSettings,
@@ -128,15 +139,17 @@ export function buildSettingsNavigationMetadata(
     ...buildRemoteSettingsSections(options, runtimeEnvironmentsSearchEntry, t),
     // Directly above Projects, as bots sit above the projects in the sidebar.
     ...buildBotSettingsSections(options),
-    ...buildProjectSettingsSections(options, reposById, t)
-  ].map((section) => {
-    const page = getSettingsPageDefinition(section.id)
-    const pageTitle =
-      page &&
-      (page.id !== 'skills-mcp' || skillsPageAvailable) &&
-      t(page.titleKey, page.titleDefault)
-    return pageTitle && pageTitle !== section.title
-      ? { ...section, searchKeywords: [...(section.searchKeywords ?? []), pageTitle] }
-      : section
-  })
+    ...(showDeveloperTools ? buildProjectSettingsSections(options, reposById, t) : [])
+  ]
+    .filter((section) => showDeveloperTools || !DEVELOPER_SETTINGS_SECTIONS.has(section.id))
+    .map((section) => {
+      const page = getSettingsPageDefinition(section.id)
+      const pageTitle =
+        page &&
+        (page.id !== 'skills-mcp' || skillsPageAvailable) &&
+        t(page.titleKey, page.titleDefault)
+      return pageTitle && pageTitle !== section.title
+        ? { ...section, searchKeywords: [...(section.searchKeywords ?? []), pageTitle] }
+        : section
+    })
 }

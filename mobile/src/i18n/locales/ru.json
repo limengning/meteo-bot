@@ -270,33 +270,6 @@
       "codeExpired": "Срок действия этого кода истёк, или он уже использован. Покажите новый код на компьютере."
     }
   },
-  "appMove": {
-    "play": {
-      "title": "imeteo теперь в Google Play",
-      "description": "Это приложение продолжит работать, но обновления теперь выходят в Google Play. Переход займёт несколько минут.",
-      "installTitle": "Установите imeteo из Google Play",
-      "installDescription": "Это можно сделать прямо сейчас, где бы вы ни были.",
-      "openGooglePlay": "Открыть Google Play",
-      "cantUseGooglePlay": "Я не могу пользоваться Google Play"
-    },
-    "download": {
-      "title": "Новое приложение imeteo",
-      "description": "Это приложение продолжит работать, но обновления и исправления безопасности теперь выходят в новом приложении. Переход займёт несколько минут.",
-      "installTitle": "Скачайте новое приложение",
-      "installDescription": "Если телефон спросит, разрешите браузеру устанавливать приложения.",
-      "download": "Скачать",
-      "keepThisVersion": "Оставить эту версию",
-      "keepThisVersionNote": "Вы не будете получать исправления безопасности. Мы напомним через неделю."
-    },
-    "pairTitle": "Подключите его к компьютеру",
-    "pairDescription": "В imeteo на компьютере откройте «Настройки» → «Мобильный доступ» и отсканируйте код.",
-    "deleteTitle": "Удалите это приложение",
-    "deleteDescription": "Когда в новом приложении появятся ваши агенты. А до тех пор пользуйтесь этим.",
-    "dataKept": "Ваши агенты, чаты и рабочие пространства хранятся на компьютере, поэтому вы увидите их все в новом приложении.",
-    "banner": {
-      "seeHowToSwitch": "Как перейти"
-    }
-  },
   "browser": {
     "addressField": {
       "urlPlaceholder": "URL"
@@ -1351,7 +1324,6 @@
         "waiting": "Ожидание ответа"
       },
       "offer": {
-        "unknownAgent": "{{bot}} запускает агента, которого это приложение не знает. Измените, чтобы выбрать другого.",
         "takesOverOne": "Возьмёт на себя 1 рабочее пространство",
         "takesOverMany": "Возьмёт на себя рабочих пространств: {{count}}",
         "created": "Создан",
@@ -2334,21 +2306,12 @@
     "protocolBlockScreen": {
       "backToHosts": "Вернуться к серверам",
       "getVersion": "Скачать imeteo {{version}}",
-      "mobileTooOldAppStore": "Для работы с imeteo на этом сервере нужна более новая версия imeteo Mobile. Обновите imeteo Mobile через App Store, затем снова подключитесь к этому серверу.",
-      "mobileTooOldGooglePlay": "Для работы с imeteo на этом сервере нужна более новая версия imeteo Mobile. Обновите imeteo Mobile через Google Play, затем снова подключитесь к этому серверу.",
-      "mobileTooOldGitHubReleases": "Для работы с imeteo на этом сервере нужна более новая версия imeteo Mobile. Обновите imeteo Mobile через GitHub Releases, затем снова подключитесь к этому серверу.",
-      "openAppStore": "Открыть App Store",
-      "openGooglePlay": "Открыть Google Play",
-      "openGitHubReleases": "Открыть GitHub Releases",
       "refreshRecoveryNote": "Если сообщение не исчезнет, удалите этот сервер и выполните сопряжение заново.",
       "refreshWorkspaceBody": "Версия рабочего пространства этого сервера в кэше старее той, которую ожидает сервер. Подключитесь к этому серверу заново, чтобы загрузить актуальную версию.",
       "desktopUpdateFeature": "Этому телефону нужна более новая версия imeteo на компьютере. Откройте там imeteo и проверьте наличие обновлений.",
       "refreshWorkspaceTitle": "Обновите мобильное рабочее пространство",
       "updateMobileTitle": "Обновите imeteo Mobile",
-      "updateRecoveryNote": "Уже обновили? Вернитесь в раздел «Серверы» и обновите подключение. Если сообщение не исчезнет, удалите этот сервер и выполните сопряжение заново.",
-      "workspaceNeedsUpdateAppStore": "Для мобильного рабочего пространства этого сервера нужна более новая версия imeteo Mobile. Обновите imeteo Mobile через App Store, затем снова подключитесь к этому серверу.",
-      "workspaceNeedsUpdateGooglePlay": "Для мобильного рабочего пространства этого сервера нужна более новая версия imeteo Mobile. Обновите imeteo Mobile через Google Play, затем снова подключитесь к этому серверу.",
-      "workspaceNeedsUpdateGitHubReleases": "Для мобильного рабочего пространства этого сервера нужна более новая версия imeteo Mobile. Обновите imeteo Mobile через GitHub Releases, затем снова подключитесь к этому серверу."
+      "updateRecoveryNote": "Уже обновили? Вернитесь в раздел «Серверы» и обновите подключение. Если сообщение не исчезнет, удалите этот сервер и выполните сопряжение заново."
     },
     "richMarkdownEditor": {
       "imageUrl": "URL изображения",
@@ -4739,7 +4702,6 @@
       "showFullOutput": "Показать весь вывод"
     },
     "nativeChatRenderData": {
-      "defaultAgentLabel": "агент",
       "emptyTitle": "Начните чат ({{agent}})",
       "errorTitle": "Не удалось загрузить разговор",
       "errorMessage": "Не удалось прочитать разговор. Просмотр в терминале по-прежнему работает.",
@@ -4889,9 +4851,7 @@
       "renameChat": "Переименовать чат",
       "chatName": "Название чата",
       "renameChatFailed": "Не удалось переименовать чат. {{reason}}",
-      "cli": "CLI",
       "cliOnly": "Только CLI",
-      "chatOnly": "Только чат",
       "saveChangesTo": "Сохранить изменения в заметке «{{name}}»?",
       "saveChangesToNotes": "Сохранить изменения в заметках ({{count}})?",
       "editsOnPhone": "Ваши правки есть только на этом телефоне.",
@@ -5035,7 +4995,6 @@
       "checkHostHint": "Проверьте подключение к серверу",
       "copyNotesHint": "Вместо этого скопируйте заметки",
       "detectingAgents": "Поиск агентов",
-      "newSessionHint": "Новая сессия агента",
       "noEnabledAgents": "Нет включённых агентов",
       "otherServerAgents": "Агенты на другом сервере",
       "pairServerHint": "Подключите этот сервер напрямую",
@@ -5412,7 +5371,6 @@
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "Не удалось открыть ссылку. Повторите попытку.",
-      "socialProfile": "imeteo в X",
       "sourceCode": "Исходный код imeteo",
       "tagline": "IDE с открытым кодом и агентами: разработка в 100 раз быстрее",
       "title": "О приложении",
@@ -5497,7 +5455,6 @@
       "tuiDescription": "Управляйте агентом в терминале."
     },
     "menuScreen": {
-      "privacyPolicy": "Политика конфиденциальности",
       "support": "Поддержка"
     },
     "nativeNotificationDeliverySettings": {
@@ -7199,7 +7156,6 @@
       "wslBridgeOfflineDrive": "Проекты на дисках Windows, открытые через {{distro}}, в офлайне. На компьютере откройте их по пути на диске Windows или удалите из imeteo.",
       "allAutomations": "Все автоматизации",
       "schedule": "Расписание",
-      "agent": "Агент",
       "project": "Проект",
       "unavailable": "Недоступно",
       "workspace": "Рабочее пространство",
@@ -7242,7 +7198,6 @@
       "savedTarget": "Сохранённая цель",
       "savedWorkspace": "Сохранённая рабочая область",
       "loadMoreWorkspaces": "Загрузить ещё рабочие области",
-      "installAndEnableAnAgentOnThisHostThenRetry": "Установите и включите агента на этом хосте, затем повторите попытку.",
       "loadingAutomations": "Загрузка автоматизаций…",
       "recentRuns": "Недавние запуски",
       "outcome": "Результат",
@@ -7349,7 +7304,6 @@
       "done": "Готово",
       "noMatchingRuns": "Подходящих запусков нет",
       "needsNewerOrca": "Нужно, чтобы запускать здесь автоматизации",
-      "agentVerificationNeedsNewerOrca": "Для проверки агентов этого проекта нужна более новая версия.",
       "once": "Однократно"
     },
     "orphanIssues": {
@@ -7826,9 +7780,6 @@
       "staleNever": "Никогда",
       "staleDays": "Дней: {{days}}",
       "paused": "Приостановлено",
-      "agent": "Агент",
-      "agentAndModel": "Агент и модель",
-      "chatDefault": "значение чата по умолчанию",
       "computer": "Компьютер",
       "schedule": "Расписание",
       "items": "Элементы",
@@ -7859,7 +7810,6 @@
       "requests_few": "{{count}} запроса",
       "requests_many": "{{count}} запросов",
       "deleteDetailNoPath": "Его папка с душой и памятью остаётся на {{host}}.",
-      "backToAgent": "Назад к агенту и модели",
       "useChatDefaults": "Использовать настройки чата по умолчанию",
       "declineName": "Отклонить {{name}}",
       "reviewName": "Проверить {{name}}",
@@ -7896,8 +7846,6 @@
       "description": "{{name}} сохранит душу и память, но не этот разговор.",
       "sheetLabel": "Главный чат"
     },
-    "sideChatsWith": "Побочные чаты с {{name}}",
-    "newAgentChat": "Новый чат {{agent}}",
     "lookAround": {
       "looking": "Осматривается…",
       "save": "Сохранить",
@@ -8678,17 +8626,6 @@
       "outfitSecurity": "Охрана",
       "profile": "Профиль бота"
     },
-    "agentSwitch": {
-      "title": "Переключить {{name}} на {{agent}}?",
-      "action": "Переключить на {{agent}}",
-      "changesHeading": "Изменится",
-      "homeChatContinuesOn": "Главный чат продолжится в {{agent}}",
-      "newChatsUse": "Новые чаты и автоматизации будут использовать {{agent}}",
-      "groupsSwitchToo": "Группы тоже переключатся",
-      "staysSameHeading": "Останется без изменений",
-      "keptItems": "История главного чата, память, навыки и инструменты",
-      "otherChatsKeep": "Другие чаты сохранят своего агента"
-    },
     "tools": {
       "add": "Добавить инструмент",
       "addButton": "Добавить",
@@ -9413,20 +9350,15 @@
       "runsOn": "Работает на",
       "cantReach": "Не удаётся связаться с {{host}}. Выберите другой компьютер.",
       "otherAccount": "{{host}} использует собственную учётную запись imeteo ({{email}}). Его боты публикуют сообщения и подключаются от имени этой учётной записи.",
-      "agent": "Агент",
       "computer": "Компьютер",
       "computerMessage": "Где работает бот.",
-      "agentOn": "На {{host}}.",
       "botsOffOn": "Боты выключены на {{host}}",
       "updateDesktopFirst": "Сначала обновите imeteo на {{host}}",
       "checking": "Проверка…",
       "purposeLabel": "Описание бота",
-      "noAgent": "Нет",
       "purposePlaceholder": "Кто он и что делает",
       "noChatAgents": "На {{host}} нет доступных агентов для чата.",
       "longerPurposeNeedsNewerOrca": "Назначение длиннее 200 символов. Сократите его или обновите imeteo для более длинных.",
-      "agentAsked": "Бот {{bot}} запросил агента {{agent}}.",
-      "agentAskedUnavailableOn": "Бот {{bot}} запросил агента {{agent}}, но {{computer}} не может его запустить.",
       "unreachable": "Не удаётся подключиться к {{host}}.",
       "template": "Шаблон",
       "removeTemplate": "Убрать шаблон",
@@ -9681,8 +9613,6 @@
       "addWorkspace": "Добавить рабочее пространство",
       "addAnotherWorkspace": "Добавить ещё одно рабочее пространство",
       "addGitHubAccess": "Добавить репозитории или организации",
-      "addBack": "Вернуть",
-      "addBackNamed": "Вернуть {{name}}",
       "manageOn": "Управление на {{host}}"
     },
     "composio": {
@@ -9840,8 +9770,7 @@
         "handoffPick": "Выберите рабочее пространство и нажмите Authorize.",
         "signIn": "Войти в Linear",
         "pickSubtitle": "Выберите рабочее пространство, в котором работает {{name}}"
-      },
-      "address": "linear.app/{{urlKey}}"
+      }
     },
     "github": {
       "setup": {
@@ -9899,7 +9828,6 @@
         "pickSubtitle": "Выберите репозитории, в которых он может работать",
         "ipAllowList": "Список разрешённых IP-адресов вашей организации блокирует imeteo. В настройках организации GitHub в разделе IP allow list включите параметр «Enable IP allow list configuration for installed GitHub Apps»."
       },
-      "allRepositoriesShort": "все репозитории",
       "ghSignedOut": {
         "line": "В gh на {{host}} не выполнен вход. Выполните там gh auth login.",
         "copy": "Скопировать {{text}}"
@@ -10036,8 +9964,7 @@
       "errors": {
         "signedOut": "Войдите в imeteo на {{host}}, чтобы подключить {{service}}.",
         "accountChanged": "Вход в imeteo на {{host}} изменился. Начните заново.",
-        "notRouted": "Страница {{service}} должна открыться в браузере imeteo для {{host}}. Переподключите {{host}} и начните заново.",
-        "updateMobile": "Обновите imeteo Mobile, чтобы подключить {{service}} с этого телефона."
+        "notRouted": "Страница {{service}} должна открыться в браузере imeteo для {{host}}. Переподключите {{host}} и начните заново."
       }
     },
     "connector": {
@@ -10072,7 +9999,6 @@
       "backLabel": "Боты",
       "reconnecting": "Переподключение к компьютеру {{owner}}…"
     },
-    "newAgentChatUnavailable": "Недоступно",
     "sharedAgents": {
       "ownerOffline": "Компьютер пользователя {{ownerName}} не в сети",
       "unshared": "Доступ к этому агенту больше не предоставлен.",
@@ -10652,8 +10578,7 @@
     "noComputer": {
       "message": "Войдите там как {{email}}, и компьютер появится здесь.",
       "title": "Откройте imeteo на\nкомпьютере",
-      "scan": "Или отсканируйте QR-код",
-      "waiting": "Ожидание компьютера"
+      "scan": "Или отсканируйте QR-код"
     },
     "signOut": {
       "title": "Выйти из учётной записи imeteo?",

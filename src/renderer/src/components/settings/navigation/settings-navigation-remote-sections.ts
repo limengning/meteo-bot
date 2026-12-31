@@ -5,6 +5,7 @@ import { getDeveloperPermissionsPaneSearchEntries } from '@/components/settings/
 import { getExperimentalPaneSearchEntries } from '@/components/settings/advanced/experimental-search'
 import { getWslHostsSearchEntries } from '@/components/settings/wsl/hosts/wsl-hosts-search'
 import { getPluginsPaneSearchEntries } from '@/components/settings/plugins/plugins-search'
+import { PLUGIN_MARKET_UI_VISIBLE } from '../../../../../shared/plugins/plugin-market-visibility'
 import { getPrivacyPaneSearchEntries } from '@/components/settings/privacy/privacy-search'
 import { getRepositoryPaneSearchEntries } from '@/components/settings/repository/repository-search'
 import { buildSettingsProjectList } from '@/components/settings/navigation/settings-project-list'
@@ -46,7 +47,7 @@ export function buildRemoteSettingsSections(
 ): SettingsNavSection[] {
   const showDesktopOnlySettings = !isWebClient
   return [
-    ...(showDesktopOnlySettings
+    ...(showDesktopOnlySettings && PLUGIN_MARKET_UI_VISIBLE
       ? [
           {
             id: 'ssh',

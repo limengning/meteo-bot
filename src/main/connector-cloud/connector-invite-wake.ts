@@ -53,6 +53,7 @@ export type InviteWakeDeps = {
    *  shut. */
   connectorHolds: () => boolean
   origin: string
+  computersOrigin?: string
   fetchImpl?: typeof globalThis.fetch
   random?: () => number
   wakeSocketFactory?: ConnectorWakeSocketFactory
@@ -163,7 +164,7 @@ export class InviteWake {
       method: 'PUT',
       body,
       call: signIn.call,
-      url: `${this.deps.origin}${path}`,
+      url: `${this.deps.computersOrigin ?? this.deps.origin}${path}`,
       machineId,
       schema,
       fetchImpl: this.deps.fetchImpl ?? mainSessionFetch

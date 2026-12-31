@@ -18,6 +18,7 @@ export const BotGroupCreate = lazyZodSchema(() =>
   z.object({
     name: BotNameSchema,
     botIds: z.array(z.string().min(1)).min(1).max(32),
+    workflow: z.string().max(BOT_GROUP_WORKFLOW_MAX_LENGTH).optional(),
     remoteBots: RemoteBots.optional(),
     openTab: z.boolean().optional(),
     // Same shape as `ClientWriteId`; importing it puts the RPC primitives in the journal reader worker.

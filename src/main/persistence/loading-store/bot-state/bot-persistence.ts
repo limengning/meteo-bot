@@ -1,4 +1,5 @@
 import type { Bot } from '../../../../shared/bot-types'
+import { botOnWorkbenchAgent } from '#shared/bots/settings/bot-agent-setup'
 import { splitBotsByOlderBuildSupport } from '../../../../shared/bots/sharing/bot-older-build-support'
 import {
   removeBotShares,
@@ -108,7 +109,7 @@ export class BotPersistence {
   getBotsIncludingPending(): Bot[] {
     const bots = this.getBots()
     const drafts = this.runtime.state.botOfferDrafts
-    return drafts ? bots.concat(Object.values(drafts)) : bots
+    return drafts ? bots.concat(Object.values(drafts).map(botOnWorkbenchAgent)) : bots
   }
 
   getBots(): Bot[] {
@@ -141,7 +142,7 @@ export class BotPersistence {
     if (botShares !== undefined) {
       ordered = ordered.map((bot) => withStoredBotShares(bot, botShares))
     }
-    markImmutableBotSnapshot(ordered)
+    ordered = markImmutableBotSnapshot(ordered.map(botOnWorkbenchAgent))
     this.cached = {
       bots,
       botsNewerAgents,
@@ -162,7 +163,10 @@ export class BotPersistence {
     const { state } = this.runtime
     // The one place shares leave agent records: an older build saves records without fields it
     // doesn't know, and leaves the share store alone.
-    const { records, store: botShares } = splitBotShares(bots, state.botShares)
+    const { records, store: botShares } = splitBotShares(
+      bots.map(botOnWorkbenchAgent),
+      state.botShares
+    )
     if (botShares !== undefined) {
       state.botShares = botShares
     } else {

@@ -568,7 +568,7 @@
       "quitDuringMoveConfirm": "Sair mesmo assim"
     },
     "loadingActivity": "Carregando atividade…",
-    "loadingBots": "Carregando bots…",
+    "loadingBots": "Carregando funcionários digitais…",
     "createProject": {
       "errors": {
         "nameEmpty": "O nome não pode estar vazio",
@@ -3225,10 +3225,10 @@
       },
       "retry": "Tentar novamente",
       "hookTargets": {
-        "agents_one": "{{count}} agente",
+        "agents_one": "1 agent",
         "agents_other": "{{count}} agentes",
         "agents_many": "{{count}} agentes",
-        "sshHosts_one": "{{count}} host SSH",
+        "sshHosts_one": "1 SSH host",
         "sshHosts_other": "{{count}} hosts SSH",
         "sshHosts_many": "{{count}} hosts SSH"
       },
@@ -3251,7 +3251,7 @@
         "nothing": "Nada fora do app para remover.",
         "loading": "Verificando o que o imeteo instalou…",
         "done": "Removido. Exclua o app para concluir.",
-        "problems_one": "Resolva {{count}} pendência antes de excluir o app.",
+        "problems_one": "1 item needs you before you delete the app.",
         "problems_other": "Resolva {{count}} pendências antes de excluir o app.",
         "problems_many": "Resolva {{count}} pendências antes de excluir o app.",
         "stillInUse": "Alguns arquivos do imeteo ainda estão em uso, então permanecem por enquanto."
@@ -3517,8 +3517,6 @@
       "memoryNoFact": "Escreva algumas palavras primeiro.",
       "fileChangedOnDisk": "{{file}} alterado no disco.",
       "pictureCurrent": "Imagem atual",
-      "agent": "Agente",
-      "agentModelDescription": "Aplica-se a chats de bots e automações. Chats da Página Inicial e grupos existentes são atualizados na próxima mensagem.",
       "permissions": "Permissões",
       "permissionsDescription": "Aplica-se a novos chats e aos Home Chats existentes.",
       "active": "Ativo",
@@ -3829,13 +3827,14 @@
         "title": "Agentes",
         "allOff": "Desativar todos",
         "allOn": "Ativar todos",
-        "all": "Todos os agentes",
+        "all": "All agents",
         "someOff": "Agentes desativados: {{count}}",
         "none": "Nenhum agente",
         "some": "{{on}} de {{total}} agentes",
         "someOff_one": "{{count}} agente desativado",
         "someOff_other": "{{count}} agentes desativados",
-        "someOff_many": "{{count}} agentes desativados"
+        "someOff_many": "{{count}} agentes desativados",
+        "allKnown": "All digital employees"
       },
       "stale": "Este servidor foi alterado em outro lugar. Mostrando-o como está agora.",
       "launch": {
@@ -3879,23 +3878,22 @@
         "removing": "Removendo…"
       },
       "found": {
-        "onlyIn": "{{agents}} · somente {{projects}}",
         "move": "Mover para o imeteo",
         "actions": "Ações de {{name}}",
         "copy": "Copiar para o imeteo",
         "open": "Abrir",
         "copied": "{{name}} copiado para o imeteo",
         "title": "Nos seus agentes",
-        "summary": "Servidores encontrados em {{agents}}: {{count}}",
+        "summary": "Found {{count}} importable servers",
         "moveAll": "Mover todos para o imeteo",
         "moved": "{{name}} movido para o imeteo",
         "movedMany_one": "{{count}} servidor movido para o imeteo",
         "movedMany_other": "{{count}} servidores movidos para o imeteo",
         "movedPartial": "{{moved}} de {{total}} servidores movidos antes de um erro: {{reason}}",
-        "summary_one": "{{count}} servidor encontrado em {{agents}}",
-        "summary_other": "{{count}} servidores encontrados em {{agents}}",
+        "summary_one": "Found {{count}} importable server",
+        "summary_other": "Found {{count}} importable servers",
         "movedMany_many": "{{count}} servidores movidos para o imeteo",
-        "summary_many": "{{count}} servidores encontrados em {{agents}}"
+        "summary_many": "Found {{count}} importable servers"
       },
       "signedInToast": "Conectado a {{name}}",
       "pasteRefused": "Esse endereço não é deste login.",
@@ -3923,8 +3921,8 @@
       "move": {
         "title": "Mover {{name}} para o imeteo?",
         "allTitle": "Mover {{count}} servidores para o imeteo?",
-        "line": "Adicione ou reutilize a entrada de servidor deste host. O imeteo tenta remover cópias elegíveis das configurações de {{agents}}. Antes de editar cada arquivo, o imeteo faz backup dele.",
-        "allLine": "Mova um servidor por vez, parando se houver falha. O imeteo adiciona ou reutiliza cada entrada de host e tenta remover cópias elegíveis das configurações de {{agents}}. Antes de editar cada arquivo, o imeteo faz backup dele.",
+        "line": "Add or reuse this host’s server entry. imeteo will back up each file before editing it.",
+        "allLine": "Move one server at a time, stopping on failure. imeteo adds or reuses each host entry and backs up each file before editing it.",
         "confirm": "Mover",
         "allTitle_one": "Mover {{count}} servidor para o imeteo?",
         "allTitle_other": "Mover {{count}} servidores para o imeteo?",
@@ -3934,7 +3932,7 @@
       "fromPlugins": "De plugins",
       "unsupported": "Os conectores não estão disponíveis em {{host}}.",
       "title": "Conectores",
-      "description": "Servidores que seus agentes podem usar. As alterações valem para novas sessões.",
+      "description": "Servers your digital employees can use. Changes apply to new sessions.",
       "retry": "Tentar novamente",
       "repo": {
         "on": "Ativado neste repositório",
@@ -11007,7 +11005,7 @@
         },
         "BrowserHomePageSetting": {
           "d4ddcd0056": "Salvar",
-          "37a30c5bfd": "https://google.com",
+          "37a30c5bfd": "https://www.baidu.com",
           "c6cbd1c105": "Página inicial salva.",
           "6a37540f4b": "Deixe em branco para abrir uma aba vazia.",
           "9b9df9fe19": "Página Inicial Padrão"
@@ -14031,9 +14029,8 @@
         "SidebarFeedbackDialog": {
           "8bf619e4cf": "Cancelar",
           "d46ddd66fc": "O que poderíamos melhorar?",
-          "3460258a54": "Siga no X",
           "26108d3699": "Entre no Discord",
-          "d245c4ef6c": "Issues do GitHub",
+          "d245c4ef6c": "Support",
           "9b33530b3d": "Outras formas de nos contatar",
           "a828fa4aee": "Compartilhe o que está funcionando, o que está quebrado, ou o que o imeteo deveria fazer a seguir.",
           "0eb643f07f": "Enviar Feedback",
@@ -14243,7 +14240,7 @@
           "ad3d3ed7f1": "Reiniciar o imeteo",
           "29c56f30ee": "Verificar Atualizações",
           "eb9884e55b": "Discord",
-          "5687ab246a": "GitHub",
+          "5687ab246a": "Support",
           "5f83d86d92": "Changelog",
           "cdc87f897e": "Documentação",
           "e565171a7c": "Atalhos de Teclado",
@@ -14253,8 +14250,7 @@
           "4e8f5710d3": "Não foi possível reiniciar o imeteo.",
           "5161eef55d": "Reiniciando o imeteo…",
           "f8a2c91d4e": "Marcos",
-          "b7e4d2a19c": "Integração",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "Integração"
         },
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
@@ -15984,10 +15980,8 @@
           "search": "Search skills",
           "install": "Install",
           "installing": "Installing…",
-          "empty": "No skills found",
           "loadFailed": "Failed to load the marketplace.",
-          "installFailed": "Install failed",
-          "installSuccess": "Installed"
+          "installFailed": "Install failed"
         },
         "install": {
           "authorizing": "Autorizando acesso ao pacote…",
@@ -16420,7 +16414,10 @@
         },
         "filter": {
           "allAgents": "Todos os agentes",
-          "sharedAgent": "Compartilhado (.agents)"
+          "sharedAgent": "Compartilhado (.agents)",
+          "builtIn": "Built in",
+          "external": "External",
+          "shared": "Shared"
         },
         "SkillSharedLinksView": {
           "refreshFailed": "Não foi possível atualizar os links",
@@ -16668,7 +16665,6 @@
           "host": "Host",
           "401f40ae79": "Gasto est.",
           "a7c312430d": "Última execução",
-          "2df8970cd5": "Agente",
           "e353ab9516": "Pré-verificação",
           "15ea446b93": "Sessão",
           "5405a09b1f": "Local de execução",
@@ -17845,7 +17841,6 @@
           "609aa96e8b": "Uso diário"
         },
         "ShareUsageButton": {
-          "7d6b25323d": "Compartilhar no X",
           "b295c1c75d": "Copiar imagem",
           "bd82c76a70": "Copiado",
           "bce08eccb9": "Compartilhar uso",
@@ -18367,7 +18362,6 @@
           "aa97420ba4": "Copiar link de instalação",
           "ac1eb64952": "Android",
           "711e6f4b47": "iOS",
-          "e75647ace0": "Leia este QR de download com a câmera do celular. Já tem o imeteo Mobile? Continue para a etapa 2 para ver o QR de pareamento.",
           "0d9b33299e": "Baixe o app.",
           "92ddfdfa1f": "Etapa 1 de 2",
           "ff48d9d520": "Parear outro dispositivo",
@@ -23854,7 +23848,6 @@
         "markNewMessagesCopy": "Marque onde começam as novas mensagens ao voltar. Se você estava na mensagem mais recente, role até o marcador.",
         "markNewMessagesSearchUnread": "não lida",
         "inlineVisualsTitle": "Visualizações nas respostas",
-        "inlineVisualsCopy": "Permita que agentes incluam gráficos, diagramas e mockups em novos chats.",
         "inlineVisualsToggleLabel": "Ativar ou desativar visualizações nas respostas",
         "followUpBehaviorShortcutCopy": "Aguarde o fim do turno para enviar mensagens e imagens. {{shortcut}} inverte isso para uma mensagem. Com a caixa vazia, envia agora a primeira mensagem da fila.",
         "sendShortcutTitle": "Enviar mensagens com",
@@ -24193,7 +24186,7 @@
           "workspaceCountWithSize_one": "1 espaço de trabalho · {{size}}",
           "workspaceCountWithSize_other": "{{count}} espaços de trabalho · {{size}}",
           "workspaceCountWithSize_many": "{{count}} espaços de trabalho · {{size}}",
-          "workspaceCount_one": "Espaços de trabalho: {{count}}",
+          "workspaceCount_one": "1 workspace",
           "workspaceCount_other": "{{count}} espaços de trabalho",
           "workspaceCount_many": "{{count}} espaços de trabalho",
           "matchingNowWithSize": "Correspondências atuais: {{count}} · {{size}}",
@@ -24201,7 +24194,7 @@
           "workspaceCountWithSizeHide_one": "1 espaço de trabalho · {{size}} · Ocultar",
           "workspaceCountWithSizeHide_other": "{{count}} espaços de trabalho · {{size}} · Ocultar",
           "workspaceCountWithSizeHide_many": "{{count}} espaços de trabalho · {{size}} · Ocultar",
-          "workspaceCountHide_one": "Espaços de trabalho: {{count}} · Ocultar",
+          "workspaceCountHide_one": "1 workspace · Hide",
           "workspaceCountHide_other": "{{count}} espaços de trabalho · Ocultar",
           "workspaceCountHide_many": "{{count}} espaços de trabalho · Ocultar",
           "previewMatches": "Ver correspondências",
@@ -24229,7 +24222,7 @@
           "automationRunsDescription": "Exclua quando a automação terminar.",
           "orchestrationWorkers": "Excluir espaços de trabalho de workers liberados",
           "orchestrationWorkersDescription": "Exclua quando o coordenador de orquestração liberar o worker.",
-          "inactiveDescription_one": "Sem atividade há {{count}} dia.",
+          "inactiveDescription_one": "No activity for 1 day.",
           "inactiveDescription_other": "Sem atividade há {{count}} dias.",
           "inactiveDescription_many": "Sem atividade há {{count}} dias.",
           "checking": "Verificando quais espaços de trabalho correspondem…",
@@ -24261,16 +24254,16 @@
           "showFewer": "Mostrar menos",
           "waiting": "Inativo há {{elapsed}} de {{after}} dias",
           "title": "Atividade",
-          "notListed_one": "Mais {{count}} espaço de trabalho mantido não está listado.",
+          "notListed_one": "1 more kept workspace is not listed.",
           "notListed_other": "Mais {{count}} espaços de trabalho mantidos não estão listados.",
           "notListed_many": "Mais {{count}} espaços de trabalho mantidos não estão listados.",
-          "chatsDeletedCount_one": "{{count}} chat excluído",
+          "chatsDeletedCount_one": "1 chat deleted",
           "chatsDeletedCount_other": "{{count}} chats excluídos",
           "chatsDeletedCount_many": "{{count}} chats excluídos",
-          "chatsDeleted_one": "{{count}} chat de um espaço de trabalho excluído foi excluído",
+          "chatsDeleted_one": "Deleted 1 chat from a deleted workspace",
           "chatsDeleted_other": "{{count}} chats de espaços de trabalho excluídos foram excluídos",
           "chatsDeleted_many": "{{count}} chats de espaços de trabalho excluídos foram excluídos",
-          "chatsFailed_one": "Não foi possível excluir {{count}} chat",
+          "chatsFailed_one": "1 chat couldn't be deleted",
           "chatsFailed_other": "Não foi possível excluir {{count}} chats",
           "chatsFailed_many": "Não foi possível excluir {{count}} chats"
         },
@@ -24278,7 +24271,7 @@
         "updateFailed": "Não foi possível salvar as regras de limpeza.",
         "enable": {
           "title": "Ativar a regra “{{rule}}”?",
-          "description_one": "{{count}} espaço de trabalho corresponde agora. Ele será excluído alguns segundos depois que você ativar isto.",
+          "description_one": "1 workspace matches right now. It'll be deleted a few seconds after you turn this on.",
           "description_other": "{{count}} espaços de trabalho correspondem agora. Eles serão excluídos alguns segundos depois que você ativar isto.",
           "description_many": "{{count}} espaços de trabalho correspondem agora. Eles serão excluídos alguns segundos depois que você ativar isto.",
           "summary": "Total a excluir: {{count}}",
@@ -24356,22 +24349,22 @@
         "status": {
           "lastRunFailed": "A última execução {{when}} não pôde ser concluída: {{error}}",
           "lastRunNothing": "A última execução {{when}} não removeu nada.",
-          "lastRunFreed_one": "A última execução {{when}} removeu {{count}} espaço de trabalho e liberou {{size}}.",
+          "lastRunFreed_one": "Last run {{when}} removed 1 workspace and freed {{size}}.",
           "lastRunFreed_other": "A última execução {{when}} removeu {{count}} espaços de trabalho e liberou {{size}}.",
           "lastRunFreed_many": "A última execução {{when}} removeu {{count}} espaços de trabalho e liberou {{size}}.",
-          "lastRunRemoved_one": "A última execução {{when}} removeu {{count}} espaço de trabalho.",
+          "lastRunRemoved_one": "Last run {{when}} removed 1 workspace.",
           "lastRunRemoved_other": "A última execução {{when}} removeu {{count}} espaços de trabalho.",
           "lastRunRemoved_many": "A última execução {{when}} removeu {{count}} espaços de trabalho.",
           "nextRun": "Próxima execução {{when}}.",
           "justNow": "agora mesmo",
           "inUnderAMinute": "em menos de um minuto",
-          "lastRunChats_one": "A última execução {{when}} excluiu {{count}} chat de um espaço de trabalho excluído.",
+          "lastRunChats_one": "Last run {{when}} deleted 1 chat from a deleted workspace.",
           "lastRunChats_other": "A última execução {{when}} excluiu {{count}} chats de espaços de trabalho excluídos.",
           "lastRunChats_many": "A última execução {{when}} excluiu {{count}} chats de espaços de trabalho excluídos."
         },
         "change": {
           "title": "Alterar a regra “{{rule}}”?",
-          "description_one": "Esta alteração faz {{count}} espaço de trabalho a mais corresponder agora. Ele será excluído alguns segundos depois que você aplicá-la.",
+          "description_one": "This change makes 1 more workspace match right now. It'll be deleted a few seconds after you apply it.",
           "description_other": "Esta alteração faz {{count}} espaços de trabalho a mais corresponderem agora. Eles serão excluídos alguns segundos depois que você aplicá-la.",
           "description_many": "Esta alteração faz {{count}} espaços de trabalho a mais corresponderem agora. Eles serão excluídos alguns segundos depois que você aplicá-la.",
           "apply": "Aplicar"
@@ -27787,7 +27780,7 @@
       "google": "Deixe o bot trabalhar no seu Gmail, Agenda e Drive, e inicie automações quando chegarem novos e-mails.",
       "addWorkspace": "Adicionar workspace",
       "finishInBrowser": "Finalizar no navegador",
-      "emptyNote": "Conecte o Google, o Discord e outros apps que {{name}} pode usar.",
+      "emptyNote": "Connect Google, Discord and other apps {{name}} can use.",
       "add": "Adicionar",
       "addAnotherServer": "Adicionar outro servidor",
       "telegram": "Converse com o bot em grupos do Telegram, tópicos de fórum e mensagens diretas.",
@@ -27996,7 +27989,6 @@
       "wslWaking": "Despertando {{distro}}…",
       "hostWaking": "Despertando…",
       "title": "Novo bot",
-      "agentClaude": "Claude Code",
       "hostUnreachable": "Não foi possível acessar {{host}}",
       "hostUpdate": "Atualizar o imeteo em {{host}}",
       "hostNoBots": "O imeteo em {{host}} ainda não consegue executar bots",
@@ -28671,7 +28663,7 @@
       "access": "Solicitou acesso",
       "review": "Revisar",
       "openHome": "Abrir Home de {{name}}",
-      "needsYouHeading_one": "{{count}} assunto para você",
+      "needsYouHeading_one": "1 thing needs you",
       "needsYouHeading_other": "{{count}} assuntos para você",
       "needsYouHeading_many": "{{count}} assuntos para você",
       "moreAsks_one": "Mais {{count}} solicitação",
@@ -28996,7 +28988,7 @@
     "groups": {
       "handoffsPaused": "Pausado após {{count}} repasses. Responda para continuar.",
       "needsLocalBot": "Este grupo precisa de pelo menos um bot neste computador.",
-      "pickLocalBot": "Escolha um bot neste computador",
+      "pickLocalBot": "Escolha um funcionário digital neste computador",
       "newGroup": "Novo grupo",
       "peerReadItems": "{{bot}} leu uma atualização dos itens dele",
       "pairedComputersOnly": "Os grupos só podem adicionar bots de computadores pareados.",
@@ -29057,7 +29049,7 @@
       "peerFollowedUp": "{{bot}} deu seguimento",
       "peerReplyRead": "{{reader}} leu a resposta de {{peer}}",
       "deleteTitle": "Excluir {{name}}?",
-      "deleteDescription": "Os bots dele não são excluídos.",
+      "deleteDescription": "Os funcionários digitais dele não são excluídos.",
       "deleteConfirm": "Excluir grupo",
       "deleteGroupMenu": "Excluir grupo…",
       "deleteGroup": "Excluir grupo",
@@ -29069,7 +29061,7 @@
       "useSuggestion": "Usar “{{name}}”",
       "picked": "{{count}} escolhidos",
       "filter": "Filtrar bots",
-      "pickTwo": "Escolha 2 ou mais bots",
+      "pickTwo": "Escolha 2 ou mais funcionários digitais",
       "sameComputer": "Bots em um grupo precisam estar no mesmo computador.",
       "homeUnavailable": "O espaço de trabalho principal de “{{name}}” em {{host}} não está disponível.",
       "createdNotOpened": "“{{name}}” foi criado, mas não foi possível abri-lo.",
@@ -29080,7 +29072,7 @@
       "suggestMore": "{{a}}, {{b}} & mais {{count}}",
       "save": "Salvar",
       "tabKey": "Tab",
-      "pickOne": "Escolha um bot",
+      "pickOne": "Escolha um funcionário digital",
       "newThread": "Nova thread em {{name}}",
       "newThreadHint": "começa do zero",
       "newThreadTab": "Nova thread",
@@ -29374,7 +29366,6 @@
       "whoCanAsk": "Quem pode perguntar",
       "name": "Nome do bot",
       "rename": "Renomear {{name}}",
-      "agent": "Agente e modelo",
       "computer": "Computador",
       "deleteBot": "Excluir bot…",
       "openAsFile": "Abrir como arquivo",
@@ -29390,7 +29381,10 @@
       "tidyUpShort": {
         "day": "Todos os dias",
         "sevenDays": "A cada 7 dias"
-      }
+      },
+      "chat": "Chat",
+      "chatDefaultModel": "Chat default",
+      "model": "Model"
     },
     "share": {
       "cancelSignIn": "Cancelar login",
@@ -30203,7 +30197,6 @@
       "retryFailed": "Não foi possível tentar novamente. Tente daqui a pouco.",
       "failed": "Não foi possível terminar a configuração",
       "tryAgain": "Tentar novamente",
-      "subtitle": "Seu novo bot · usa seu {{agent}}",
       "reading": "Conhecendo sua configuração…",
       "read": "Conheceu sua configuração",
       "notSignedInOnHost": "{{agent}} não está conectado em {{host}}.",
@@ -30284,7 +30277,6 @@
       "mentionOwnChats": "Seus outros chats",
       "mentionLabelChat": "Bot mencionado: {{name}}, chat"
     },
-    "newChatWithAgent": "Novo chat com {{name}} · {{agent}}",
     "accessRequest": {
       "toast": "{{person}} pediu acesso a {{name}}",
       "toastMany": "{{count}} pessoas pediram acesso aos seus bots",

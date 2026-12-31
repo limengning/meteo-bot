@@ -1,10 +1,11 @@
 import { Laptop, ScanQrCode } from 'lucide-react-native'
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native'
+import { ScrollView, Text, View } from 'react-native'
 import { SheetSecondaryButton } from '../../components/sheets/SheetSecondaryButton'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { spacing } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
+import { AccountComputersList } from '../computers/AccountComputersList'
 import { accountTextStylesSheet } from './account-text-styles'
 
 // Stands in for the email so it can be bold inside the sentence.
@@ -33,12 +34,9 @@ export function AccountNoComputer(props: { email: string; onScanCode: () => void
           <Text style={styles.email}>{props.email}</Text>
           {after}
         </Text>
-        <ActivityIndicator
-          accessibilityLabel={t('account.noComputer.waiting', 'Waiting for your computer')}
-          size="small"
-          color={colors.textSecondary}
-          style={styles.waiting}
-        />
+        <View style={styles.computers}>
+          <AccountComputersList />
+        </View>
       </ScrollView>
       <View style={styles.foot}>
         <SheetSecondaryButton
@@ -56,6 +54,6 @@ const stylesSheet = themedStyleSheet((colors) => ({
   title: { marginTop: spacing.xl },
   message: { maxWidth: 310 },
   email: { fontWeight: '600', color: colors.textPrimary },
-  waiting: { alignSelf: 'flex-start', marginTop: spacing.xxl },
+  computers: { marginHorizontal: -spacing.lg, marginTop: spacing.xl },
   foot: { paddingHorizontal: spacing.lg, paddingBottom: spacing.lg }
 }))

@@ -5,6 +5,7 @@ import {
 import type { WorkspaceCreationTargetHint } from '@/lib/workspace/creation/project-host-workspace-target'
 import { selectFolderWorkspaces } from '@/store/workspaces/catalog/workspace-record-fields'
 import type { AppState } from '@/store/types'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 
 type NewWorkspaceShortcutModalData = {
   telemetrySource: 'shortcut'
@@ -54,7 +55,7 @@ export function buildNewWorkspaceShortcutModalData(
 }
 
 export function openNewWorkspaceFromShortcut(
-  state: Pick<AppState, 'activeModal' | 'activeView' | 'openModal'> &
+  state: Pick<AppState, 'activeModal' | 'activeView' | 'openModal' | 'settings'> &
     Partial<
       Pick<
         AppState,
@@ -67,7 +68,7 @@ export function openNewWorkspaceFromShortcut(
       >
     >
 ): void {
-  if (state.activeModal === 'new-workspace-composer') {
+  if (!showsDeveloperTools(state.settings) || state.activeModal === 'new-workspace-composer') {
     return
   }
   state.openModal('new-workspace-composer', buildNewWorkspaceShortcutModalData(state))

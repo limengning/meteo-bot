@@ -5,6 +5,7 @@ import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-ag
 import type { RateLimitState } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
 import type { FeatureInteractionId } from '../../../../../shared/feature-education/interactions/feature-interaction-catalog'
 import type { StatusBarItem } from '../../../../../shared/ui-chrome/ui-chrome-types'
+import { isStatusBarItemVisibleInMode } from '#shared/settings/developer-tools-visibility'
 import { ClaudeIcon, MiniMaxIcon, OpenAIIcon, OpenCodeGoIcon } from '../accounts/provider-icons'
 import {
   isAntigravityStatusBarItemAvailable,
@@ -24,7 +25,8 @@ type StatusBarVisibilityItem = {
 export function statusBarVisibilityItems(
   t: Translate,
   detectedAgentIds: TuiAgent[] | null,
-  rateLimits: RateLimitState
+  rateLimits: RateLimitState,
+  showDeveloperTools: boolean
 ): StatusBarVisibilityItem[] {
   const items: StatusBarVisibilityItem[] = [
     {
@@ -136,6 +138,9 @@ export function statusBarVisibilityItems(
     }
   ]
   return items.filter(({ id }) => {
+    if (!isStatusBarItemVisibleInMode(id, showDeveloperTools)) {
+      return false
+    }
     if (id === 'antigravity') {
       return isAntigravityStatusBarItemAvailable(
         detectedAgentIds,

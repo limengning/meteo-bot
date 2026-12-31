@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Smartphone } from 'lucide-react'
 import { AndroidLogo, IosBrandIcon } from './MobileBrandIcons'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -34,6 +34,10 @@ export function HeroIntro({ onStart }: { onStart: () => void }): React.JSX.Eleme
         <span className="mp-platform-badge">
           <AndroidLogo />
           {t('auto.components.mobile.MobileHero.ac1eb64952', 'Android')}
+        </span>
+        <span className="mp-platform-badge">
+          <Smartphone className="size-4 shrink-0" aria-hidden="true" />
+          {t('auto.components.mobile.MobileHero.harmony', 'HarmonyOS')}
         </span>
       </div>
       <div className="mp-cta-row">

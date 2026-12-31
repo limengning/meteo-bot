@@ -1,10 +1,8 @@
 import type { AutomationPageBack } from '../AutomationsPageFrame'
 import { AutomationWontFireNote } from './AutomationWontFireNote'
 import React from 'react'
-import { MessageSquare } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import type { Automation } from '../../../../../shared/automations/automation-definition'
 import type { AutomationRun } from '../../../../../shared/automations/history/automation-run'
 import { automationCadenceLabel } from './automation-when-label'
@@ -154,8 +152,8 @@ export function AutomationDetail({
       </div>
     )
   }
-  const onChatAgent = runsOnChatAgent(automation)
   const agentLabel = automationAgentLabel(automation)
+  const onChatAgent = runsOnChatAgent(automation)
   const runLocationLabel =
     automation.workspaceMode === 'new_per_run'
       ? (automation.baseBranch ??
@@ -223,20 +221,6 @@ export function AutomationDetail({
   ]
 
   const executionProperties: DetailProperty[] = [
-    {
-      key: 'agent',
-      label: t('auto.components.automations.AutomationDetail.2df8970cd5', 'Agent'),
-      value: (
-        <span className="flex min-w-0 items-center gap-2">
-          {onChatAgent ? (
-            <MessageSquare className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
-          ) : (
-            <AgentIcon agent={automation.agentId} size={14} />
-          )}
-          <span className="truncate">{agentLabel}</span>
-        </span>
-      )
-    },
     {
       key: 'host',
       label: t('auto.components.automations.AutomationDetail.host', 'Host'),

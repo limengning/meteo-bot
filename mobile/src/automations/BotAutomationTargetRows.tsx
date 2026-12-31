@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { CircleOff, MessageCircle, MessageSquare } from 'lucide-react-native'
 import type { AgentType } from '../../../src/shared/agent-status/contracts/agent-status-types'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../src/shared/agent-launch/agent-selection-visibility'
 import { getAgentSessionOptionLaunchCatalog } from '../../../src/shared/agent-session/options/agent-session-option-catalog'
 import type {
   AutomationBotResultsTo,
@@ -15,6 +16,7 @@ import { ListGroup, ListRow, SectionHeader } from '../components/list/ListGroup'
 import type { PickerOption } from '../components/sheets/PickerModal'
 import { SwitchRow } from '../host-screen/workspace-options/workspace-option-rows'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
+import type { Translate } from '../i18n/mobile-i18n'
 import { botAgentLabel } from '../bots/core/mobile-bot-sheet-copy'
 import type { PhoneBot } from '../bots/core/host-bots-operations'
 import type { PresentAutomationSheet } from './AutomationSheets'
@@ -24,12 +26,12 @@ const RUNS_IN_SAVED_CHAT = 'saved-chat'
 const SAME_AS_BOT = 'same'
 
 /** "Claude Code · Sonnet 5.5": an agent and the model its launch picks. */
-function setupLine(agent: AgentType, model: string | undefined): string {
+function setupLine(agent: AgentType, model: string | undefined, t: Translate): string {
   const label = model
     ? (getAgentSessionOptionLaunchCatalog(agent)?.models.find((entry) => entry.id === model)
         ?.label ?? model)
     : undefined
-  return [botAgentLabel(agent), label].filter(Boolean).join(' · ')
+  return [botAgentLabel(agent, t), label].filter(Boolean).join(' · ')
 }
 
 /** A row that reads as its choice, opening the choices in a sheet. */
@@ -110,13 +112,13 @@ export function BotAutomationTargetRows(props: {
     : null
   const own = setup?.own ? setup : null
   const sameAs = t('automations.botTarget.agentSameAsBot', 'Same as {{name}}', { name })
-  const botLine = setupLine(bot.agent, bot.launch?.model)
+  const botLine = setupLine(bot.agent, bot.launch?.model, t)
   const agentOptions: PickerOption<string>[] = [
     { value: SAME_AS_BOT, label: sameAs, subtitle: botLine },
-    ...(props.agents ?? []).map((agent) => ({ value: agent, label: botAgentLabel(agent) })),
+    ...(props.agents ?? []).map((agent) => ({ value: agent, label: botAgentLabel(agent, t) })),
     // Its own agent stays offered when the host no longer lists it.
     ...(own && !props.agents?.includes(own.agent)
-      ? [{ value: own.agent, label: botAgentLabel(own.agent) }]
+      ? [{ value: own.agent, label: botAgentLabel(own.agent, t) }]
       : [])
   ]
 
@@ -183,7 +185,7 @@ export function BotAutomationTargetRows(props: {
             })
           }}
         />
-        {inChat ? (
+        {!AGENT_SELECTION_UI_VISIBLE ? null : inChat ? (
           <ListRow
             title={agentTitle}
             subtitle={t('automations.botTarget.agentInChat', 'This chat’s agent')}
@@ -191,7 +193,7 @@ export function BotAutomationTargetRows(props: {
         ) : (
           <ChoiceRow
             title={agentTitle}
-            subtitle={own ? botAgentLabel(own.agent) : botLine}
+            subtitle={own ? botAgentLabel(own.agent, t) : botLine}
             sheetTitle={agentTitle}
             value={own ? own.agent : SAME_AS_BOT}
             options={agentOptions}

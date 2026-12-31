@@ -18,6 +18,7 @@ import { copyPathText } from '@/lib/clipboard/copy-path-text'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import type { DiscoveredSkill, SkillProvider } from '../../../../../shared/skills/discovery/skills'
 import { sourceKindLabel } from '../presentation/skill-display-labels'
+import { skillDisplayText } from '@/lib/skills/skill-display-text'
 import {
   SkillRowContextActions,
   SkillRowDropdownActions,
@@ -26,9 +27,9 @@ import {
 import { uiDateTimeFormat } from '@/i18n/ui-intl-formatters'
 
 const providerLabels: Record<SkillProvider, string> = {
-  codex: 'Codex',
-  claude: 'Claude',
-  'agent-skills': 'Agent Skills'
+  codex: '内置',
+  claude: '共享',
+  'agent-skills': '技能'
 }
 
 const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
@@ -202,7 +203,7 @@ export function SkillRow({
           <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3">
             <div className="flex min-w-0 items-baseline gap-2">
               <span className="min-w-0 truncate text-sm font-medium" data-skill-name>
-                {skill.name}
+                {skillDisplayText(skill.name) ?? skill.name}
               </span>
               {!skill.installed ? (
                 <Badge variant="outline" className="h-4 shrink-0 px-1 text-[10px]">
@@ -236,7 +237,7 @@ export function SkillRow({
               </span>
             </span>
             <p className="col-start-1 min-w-0 truncate text-xs leading-5 text-muted-foreground">
-              {skill.description ??
+              {skillDisplayText(skill.description) ??
                 t('auto.components.skills.SkillsPage.9963dff6d3', 'No description found.')}
             </p>
             {showReason ? (

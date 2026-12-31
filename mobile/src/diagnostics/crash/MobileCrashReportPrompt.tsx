@@ -15,6 +15,7 @@ import { SettingsNote } from '../../settings/settings-screen-frame'
 import { radii, spacing, typography } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
+import { canSubmitMobileFeedback } from '../mobile-feedback-post'
 import {
   importNativeCrashes,
   mobileCrashStore,
@@ -51,6 +52,9 @@ export function MobileCrashReportPrompt() {
   const sendInFlight = useRef(false)
   const closedDuringSend = useRef(false)
   const askNext = useCallback((): void => {
+    if (!canSubmitMobileFeedback) {
+      return
+    }
     try {
       // A launch in the background (a push, on iOS) shows no sheet; ask when someone is looking.
       if (currentAppStateStatus() !== 'active') {

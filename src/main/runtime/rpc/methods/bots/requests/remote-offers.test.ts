@@ -59,7 +59,7 @@ const DESTINATION_ID = 'bc7a8696-8465-4f75-b359-2ae9906c08d1'
 const sourceBot = makeTestBot()
 const offer = { botId: sourceBot.id, offerId: 'offer-1' }
 const create = { name: 'Release reader', agent: 'codex' } as const
-const template = { ...create, fromTemplate: { id: 'ci-failures', skills: ['ci-failure-triage'] } }
+const template = { ...create, fromTemplate: { id: 'extended-outlook', skills: [] } }
 
 let root: string
 beforeEach(() => {

@@ -1,7 +1,7 @@
 import { bindDeferredRpcOperation, defineRpcOperation } from '../../../transport/rpc/rpc-operation'
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
 import type { UnvalidatedRpcRequestPort } from '../../../transport/rpc/unvalidated-rpc-request-port'
-import type { RpcSendParams } from '../../../../../src/shared/rpc-contract/rpc-send-params'
+import type { MobileRpcSendParams as RpcSendParams } from '../../../transport/rpc/legacy-paired-host-rpc-params'
 import { hostedReviewBaseNeedsExactRefSupport } from '../../../../../src/shared/source-control/hosted-review/hosted-review-refs'
 import { hostedReviewCreateReplyBudget } from '../../../../../src/shared/source-control/hosted-review/hosted-review-create-timeout'
 import {

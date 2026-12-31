@@ -28,10 +28,8 @@ import {
   skillCloudBundleShareInstallSchema,
   skillCloudInstallEnvironmentIdSchema,
   skillCloudPackageVersionInstallSchema,
-  skillCloudShareInstallSchema,
-  skillMarketInstallSchema
+  skillCloudShareInstallSchema
 } from './skill-cloud-install-ipc-schemas'
-import { fetchMarketCatalog } from '../../market/market-client'
 import {
   skillSharePrepareIpcSchema,
   skillSharePublishIpcSchema
@@ -253,27 +251,6 @@ function registerCloudInstallHandlers(runtime: OrcaRuntimeService): void {
           sendBundleInstallProgress(event, progress)
         )
       : grant
-  })
-  handleMainWindowSkillIpc('skills:marketList', async (_event, value: unknown) => {
-    const input = z
-      .object({ keyword: z.string().max(128).optional() })
-      .strict()
-      .parse(value ?? {})
-    return fetchMarketCatalog(input.keyword ?? '')
-  })
-  handleMainWindowSkillIpc('skills:marketInstall', async (event, value: unknown) => {
-    const parsed = skillMarketInstallSchema.parse(value)
-    const input = { ...parsed, operationId: parsed.operationId ?? randomUUID() }
-    sendSkillInstallProgress(event, { operationId: input.operationId, phase: 'authorizing' })
-    if (
-      input.environmentId &&
-      !(await supportsSkillRuntimeInstall(getRuntimeEnvironmentRegistryRoot(), input.environmentId))
-    ) {
-      return { status: 'unsupported' as const, message: SKILL_INSTALL_UPDATE_REQUIRED_MESSAGE }
-    }
-    const { installMarketSkill: installMarketSkillPackage } =
-      await import('../../market/market-install')
-    return installMarketSkillPackage(runtime, input)
   })
   handleMainWindowSkillIpc('skills:cancelInstall', async (_event, value: unknown) => {
     const input = z

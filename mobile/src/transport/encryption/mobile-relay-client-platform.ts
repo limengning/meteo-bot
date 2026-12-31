@@ -31,7 +31,10 @@ export function createMobileRelayClientPlatform(
 export const MOBILE_RELAY_CLIENT_PLATFORM: RelayClientPlatform = createMobileRelayClientPlatform()
 
 function createNativeRelayWebSocket(url: string, headers?: Record<string, string>): WebSocket {
-  if (!headers || typeof navigator === 'undefined' || navigator.product !== 'ReactNative') {
+  const supportsHeaders =
+    (typeof navigator !== 'undefined' && navigator.product === 'ReactNative') ||
+    Reflect.get(WebSocket, 'orcaSupportsRequestHeaders') === true
+  if (!headers || !supportsHeaders) {
     return new WebSocket(url)
   }
   // React Native's WebSocket constructor accepts a 3rd `{ headers }` option on iOS/Android.

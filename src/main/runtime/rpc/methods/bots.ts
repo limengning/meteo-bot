@@ -14,7 +14,8 @@ import {
   type BotChatResetParams
 } from '../../../../shared/rpc-contract/bots-params'
 import { readSharedBotActivity } from '../../../bots/work/bot-activity-host'
-import { runtimeBotChats, startBotSession, botOnAgent } from '../../../bots/chats/bot-chat-session'
+import { runtimeBotChats, startBotSession } from '../../../bots/chats/bot-chat-session'
+import { botOnWorkbenchAgent } from '#shared/bots/settings/bot-agent-setup'
 import { showBotSessionTab } from '../../../bots/chats/bot-session-tab-show'
 import { readPairedBotRosters, withPairedBotRosters } from '../../../bots/hosts/paired-bot-rosters'
 import { connectedClientRosters } from '../../orchestration/federation/client-asks/client-ask-listeners'
@@ -229,7 +230,7 @@ export const BOT_METHODS = [
       if (!bot) {
         throw new Error('bot_not_found')
       }
-      const onAgent = botOnAgent(bot, params.agent)
+      const onAgent = botOnWorkbenchAgent(bot)
       const share = botShareScopeOf(context)
       if (share) {
         // A teammate picks from the agents the owner's + menu offers, and no other.

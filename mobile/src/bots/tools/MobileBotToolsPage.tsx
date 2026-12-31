@@ -96,7 +96,7 @@ export function MobileBotToolsRow(props: {
       value={
         tools === 'failed'
           ? t('bots.settings.readFailed', 'Couldn’t load')
-          : (toolsLine(tools, botAgentLabel(props.bot.agent), t, intlLocale) ?? '')
+          : (toolsLine(tools, botAgentLabel(props.bot.agent, t), t, intlLocale) ?? '')
       }
       detail={tools !== 'failed'}
       onPress={props.onOpen}
@@ -128,7 +128,7 @@ export function MobileBotToolsPage(props: {
     props.onBack.onPress()
     return true
   })
-  const agent = botAgentLabel(props.bot.agent)
+  const agent = botAgentLabel(props.bot.agent, t)
   const own = (page.tools?.own ?? []).filter(
     // Composio's own server is drawn as its apps, under Connectors.
     (tool) => !COMPOSIO_SESSION_MCP_URL.test(tool.detail)

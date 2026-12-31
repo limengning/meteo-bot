@@ -12,10 +12,7 @@ import {
   type TabBarStaticCreateMenuActions
 } from './tab-bar-static-create-menu'
 import { NewTabMenuContent } from '../menu-fit/NewTabMenuContent'
-import {
-  botHomeOffers,
-  type BotNewChatAgent
-} from '../../../../../shared/bots/settings/bot-agent-choices'
+import type { BotNewChatAgent } from '../../../../../shared/bots/settings/bot-agent-choices'
 import type { BuiltInWindowsTerminalShell } from '../../../../../shared/shell/launch/windows-terminal-shell'
 import { BotNewChatMenuItems } from '../../bots/chats/BotNewChatMenuItems'
 import type { Bot } from '../../../../../shared/bot-types'
@@ -26,6 +23,8 @@ import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../shared/agent-launch/a
 import { floatingTerminalCreateActions } from '@/components/floating-terminal/workspace/use-floating-terminal-create-actions'
 import { isFloatingWorkspaceId } from '../../../../../shared/workspace/identity/floating-workspace-worktree'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 
 export type TabBarNewTabMenuContentProps = {
   props: TabBarProps
@@ -102,11 +101,14 @@ const TabBarNewTabMenuBody = React.memo(function TabBarNewTabMenuBody({
   sharedBot,
   botGroup
 }: TabBarNewTabMenuBodyProps): React.JSX.Element {
+  const developerToolsShown = useAppStoreKey('settings', showsDeveloperTools)
+  const showTerminal = terminalOnly || developerToolsShown
   const createMenu = useTabBarCreateMenuController({
     worktreeId,
     resolvedGroupId,
     newTabMenuOpen,
     terminalOnly,
+    showTerminal,
     showAgentLaunchItems,
     includeChatOnlyInstalled: Boolean(bot && !sharedBot),
     managedBrowserCreationEnabled,
@@ -148,9 +150,6 @@ const TabBarNewTabMenuBody = React.memo(function TabBarNewTabMenuBody({
     onOpenFileTab
   }
 
-  const botOffers = bot ? botHomeOffers(bot, agentMenu, sharedBot) : null
-  const workspaceTabs = botOffers?.workspaceTabs ?? 'all'
-
   return (
     <>
       {!terminalOnly && onOpenEntry ? (
@@ -166,14 +165,16 @@ const TabBarNewTabMenuBody = React.memo(function TabBarNewTabMenuBody({
             // A group's home offers its agents only through its thread, below; a bot's
             // home searches its own chats in their place.
             hideAgents={botGroup !== null}
-            botHome={
-              bot && botOffers && !terminalOnly ? { bot, agents: botOffers.searchAgents } : null
-            }
+            botHome={bot}
             onLaunchAgentOption={launchAgentFromNewTabEntry}
-            onOpenDefaultTerminal={() => {
-              queueNewActiveTerminalFocusAfterNewTabMenuClose()
-              onNewTerminalTab()
-            }}
+            onOpenDefaultTerminal={
+              showTerminal
+                ? () => {
+                    queueNewActiveTerminalFocusAfterNewTabMenuClose()
+                    onNewTerminalTab()
+                  }
+                : undefined
+            }
             onOpenEntry={onOpenEntry}
             onQueryChange={setCreateMenuQuery}
             onQueueSwitchFocus={queueFocusAfterNewTabMenuClose}
@@ -184,15 +185,9 @@ const TabBarNewTabMenuBody = React.memo(function TabBarNewTabMenuBody({
         </>
       ) : null}
       {/* While a query is typed, the bot's chats are search results above instead. */}
-      {bot && botOffers && !terminalOnly && showStaticCreateMenuItems ? (
+      {bot && !terminalOnly && showStaticCreateMenuItems ? (
         <>
-          <BotNewChatMenuItems
-            bot={bot}
-            offers={botOffers}
-            workspaceId={worktreeId}
-            model={agentMenu}
-            runLaunch={launchAgentRow}
-          />
+          <BotNewChatMenuItems bot={bot} workspaceId={worktreeId} />
           <DropdownMenuSeparator />
         </>
       ) : null}
@@ -211,6 +206,7 @@ const TabBarNewTabMenuBody = React.memo(function TabBarNewTabMenuBody({
             !terminalOnly && bot === null && botGroup === null && newTabMenuSurface === 'tab-bar'
           }
           terminalOnly={terminalOnly}
+          showTerminal={showTerminal}
           managedBrowserCreationEnabled={managedBrowserCreationEnabled}
           windowsShellEntries={windowsShellEntries}
           shellLaunchTarget={shellLaunchTarget}
@@ -219,7 +215,7 @@ const TabBarNewTabMenuBody = React.memo(function TabBarNewTabMenuBody({
           }
         />
       ) : null}
-      {showStaticCreateMenuItems && showAgentLaunchItems && !botGroup && workspaceTabs === 'all' ? (
+      {showStaticCreateMenuItems && showAgentLaunchItems && !botGroup && !sharedBot ? (
         <>
           <DropdownMenuSeparator />
           {bot ? (

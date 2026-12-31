@@ -33,6 +33,7 @@ class Config:
         self.relay_signing_key_path: str = str(data.get("relaySigningKeyPath", ""))
         self.relay_issuer: str = str(data.get("relayIssuer", "")).rstrip("/") or self.base_url
         self.relay_token_ttl_s: int = int(data.get("relayTokenTtlSeconds", 300))
+        self.mobile_releases: dict = data.get("mobileReleases") or {}
         self.ephemeral_secret: bool = not data.get("secret")
 
 

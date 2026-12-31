@@ -8,6 +8,16 @@ import {
 import { widenSavedExecutionHostIds } from '../../../../../../shared/execution-host/managed-orcad-execution-host'
 import { useSidebarHostScopeOptions } from '../controls/use-sidebar-host-scope-options'
 
+function changedSavedHostIds(
+  current: readonly ExecutionHostId[] | null,
+  next: readonly ExecutionHostId[] | null
+): boolean {
+  if (next === null || current === null) {
+    return next !== null
+  }
+  return next.length !== current.length || next.some((hostId, index) => current[index] !== hostId)
+}
+
 /** Merged SSH rows represent two owner IDs; widen saved filters so selecting the row includes both. */
 export function SavedHostScopeWidenGate(): null {
   const { hostOptions } = useSidebarHostScopeOptions()
@@ -23,15 +33,15 @@ export function SavedHostScopeWidenGate(): null {
       visibleWorkspaceHostIds ??
       (workspaceHostScope === ALL_EXECUTION_HOSTS_SCOPE ? null : [workspaceHostScope])
     const widenedSidebar = widenSavedExecutionHostIds(hostOptions, sidebarScope)
-    if (widenedSidebar) {
+    if (changedSavedHostIds(visibleWorkspaceHostIds, widenedSidebar)) {
       setVisibleWorkspaceHostIds(widenedSidebar)
     }
     const widenedAgents = widenSavedExecutionHostIds(hostOptions, agentsVisibleHostIds)
-    if (widenedAgents) {
+    if (changedSavedHostIds(agentsVisibleHostIds, widenedAgents)) {
       setAgentsVisibleHostIds(widenedAgents)
     }
     const widenedBots = widenSavedExecutionHostIds(hostOptions, botsVisibleHostIds)
-    if (widenedBots) {
+    if (changedSavedHostIds(botsVisibleHostIds, widenedBots)) {
       setBotsVisibleHostIds(widenedBots)
     }
   }, [

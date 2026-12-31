@@ -144,7 +144,7 @@ export function ShareSkillsSettingsPane({
         <SettingsSwitchRow
           label={t(
             'auto.components.settings.shareSkills.allowAgentPublishing',
-            'Allow agents and the imeteo CLI to publish skill links'
+            'Allow the imeteo CLI to publish skill links'
           )}
           description={agentSharingDescription()}
           checked={agentSharingEnabled}
@@ -262,7 +262,7 @@ export function ShareSkillsSettingsPane({
                 <span className="block text-xs font-normal text-muted-foreground">
                   {t(
                     'auto.components.settings.shareSkills.openSkillsDescription',
-                    'Publish a bundle, install from a link, or manage installed and shared skills.'
+                    'Browse the skill marketplace, install from a link, or manage your skills.'
                   )}
                 </span>
               </span>

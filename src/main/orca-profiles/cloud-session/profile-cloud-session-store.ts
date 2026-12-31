@@ -15,7 +15,11 @@ import type {
   OrcaCloudSessionPersistence
 } from '../../../shared/orca-profiles/orca-profiles'
 import { getOrcaProfileDirectory } from '../profile-storage-paths'
-import { allowsPlaintextOrcaCloudSession } from '../cloud-auth/profile-cloud-auth-config'
+import { IMETEO_WEBSITE_ORIGIN } from '#shared/network/imeteo-service-origins'
+import {
+  allowsPlaintextOrcaCloudSession,
+  getOrcaCloudAuthConfig
+} from '../cloud-auth/profile-cloud-auth-config'
 import {
   decodeStoredOrcaCloudSession,
   sealedSessionFormat,
@@ -67,26 +71,23 @@ function rememberMemorySession(key: string, session: CachedOrcaCloudSession): vo
 }
 
 export function orcaCloudSessionKey(profileId: string, userDataPath: string): string {
-  return `${userDataPath}\0${profileId}`
-}
-
-export function getOrcaCloudSessionPath(profileId: string, userDataPath: string): string {
-  return join(getOrcaProfileDirectory(profileId, userDataPath), 'account-session.json.enc')
+  const auth = getOrcaCloudAuthConfig()
+  const usesImeteo =
+    auth.configured && new URL(auth.config.apiBaseUrl).origin === IMETEO_WEBSITE_ORIGIN
+  return join(
+    getOrcaProfileDirectory(profileId, userDataPath),
+    usesImeteo ? 'account-session-imeteo.json.enc' : 'account-session.json.enc'
+  )
 }
 
 // Disk may hold spent tokens: retry unsaved rotations on reads/quit until saved or superseded.
-const unsavedRotations = new Map<
-  string,
-  { profileId: string; userDataPath: string; session: OrcaCloudSession }
->()
+const unsavedRotations = new Map<string, OrcaCloudSession>()
 
 function writeOrcaCloudSession(
-  profileId: string,
-  userDataPath: string,
+  sessionPath: string,
   session: OrcaCloudSession,
   requireSealed = false
 ): OrcaCloudSessionPersistence {
-  const cacheKey = orcaCloudSessionKey(profileId, userDataPath)
   const secrets = getSecretStore()
   // Checked at write time: the store can change while a remote sign-in waits on the browser.
   const refusal = requireSealed ? sealedStorageRefusal(secrets) : null
@@ -100,8 +101,8 @@ function writeOrcaCloudSession(
       savedAt: Date.now(),
       ciphertext: secrets.encryptString(JSON.stringify(session)).toString('base64')
     }
-    writeSecureJsonFile(getOrcaCloudSessionPath(profileId, userDataPath), encrypted)
-    rememberMemorySession(cacheKey, { session, persistence: 'encrypted' })
+    writeSecureJsonFile(sessionPath, encrypted)
+    rememberMemorySession(sessionPath, { session, persistence: 'encrypted' })
     return 'encrypted'
   }
 
@@ -112,13 +113,13 @@ function writeOrcaCloudSession(
       savedAt: Date.now(),
       session
     }
-    writeSecureJsonFile(getOrcaCloudSessionPath(profileId, userDataPath), plaintext)
-    rememberMemorySession(cacheKey, { session, persistence: 'dev-plaintext' })
+    writeSecureJsonFile(sessionPath, plaintext)
+    rememberMemorySession(sessionPath, { session, persistence: 'dev-plaintext' })
     return 'dev-plaintext'
   }
 
   // Production refresh tokens must not fall back to plaintext; retain them in memory until restart.
-  rememberMemorySession(cacheKey, { session, persistence: 'memory-only' })
+  rememberMemorySession(sessionPath, { session, persistence: 'memory-only' })
   return 'memory-only'
 }
 
@@ -130,12 +131,7 @@ export function saveOrcaCloudSession(
 ): OrcaCloudSessionPersistence {
   const key = orcaCloudSessionKey(profileId, userDataPath)
   try {
-    const persistence = writeOrcaCloudSession(
-      profileId,
-      userDataPath,
-      session,
-      options.requireSealed
-    )
+    const persistence = writeOrcaCloudSession(key, session, options.requireSealed)
     unsavedRotations.delete(key)
     observeActiveTeamSession(userDataPath, profileId, session)
     return persistence
@@ -144,10 +140,10 @@ export function saveOrcaCloudSession(
       throw error
     }
     // Losing rotated tokens would replay spent disk tokens and risk revoking the family.
-    unsavedRotations.set(key, { profileId, userDataPath, session })
+    unsavedRotations.set(key, session)
     observeActiveTeamSession(userDataPath, profileId, session)
     try {
-      rmSync(getOrcaCloudSessionPath(profileId, userDataPath), { force: true })
+      rmSync(key, { force: true })
     } catch {
       // A spent token left on disk costs one sign-in after restart, never a loop.
     }
@@ -161,7 +157,7 @@ function retryUnsavedRotation(key: string): void {
     return
   }
   try {
-    writeOrcaCloudSession(unsaved.profileId, unsaved.userDataPath, unsaved.session)
+    writeOrcaCloudSession(key, unsaved)
     unsavedRotations.delete(key)
   } catch {
     // Retry unsaved rotation on the next read or quit flush.
@@ -182,7 +178,7 @@ export function readOrcaCloudSession(
   retryUnsavedRotation(cacheKey)
   const unsaved = unsavedRotations.get(cacheKey)
   if (unsaved) {
-    return { status: 'found', session: unsaved.session, persistence: 'memory-only' }
+    return { status: 'found', session: unsaved, persistence: 'memory-only' }
   }
   const memorySession = memorySessions.get(cacheKey)
   if (memorySession) {
@@ -195,13 +191,12 @@ export function readOrcaCloudSession(
     }
   }
 
-  const path = getOrcaCloudSessionPath(profileId, userDataPath)
-  if (!existsSync(path)) {
+  if (!existsSync(cacheKey)) {
     return { status: 'missing', persistence: 'none' }
   }
 
   try {
-    const result = decodeStoredOrcaCloudSession(readFileSync(path, 'utf-8'))
+    const result = decodeStoredOrcaCloudSession(readFileSync(cacheKey, 'utf-8'))
     if (result.status === 'found' && result.persistence !== 'none') {
       rememberMemorySession(cacheKey, { session: result.session, persistence: result.persistence })
     }
@@ -234,7 +229,7 @@ export async function readStoredTeamPolicySession(
   userDataPath: string
 ): Promise<OrcaCloudSession | undefined> {
   try {
-    const contents = await readFile(getOrcaCloudSessionPath(profileId, userDataPath), 'utf-8')
+    const contents = await readFile(orcaCloudSessionKey(profileId, userDataPath), 'utf-8')
     const result = decodeStoredOrcaCloudSession(contents)
     return result.status === 'found' ? result.session : undefined
   } catch {
@@ -247,5 +242,5 @@ export function clearOrcaCloudSession(profileId: string, userDataPath: string): 
   unsavedRotations.delete(key)
   memorySessions.delete(key)
   observeActiveTeamSession(userDataPath, profileId, undefined)
-  rmSync(getOrcaCloudSessionPath(profileId, userDataPath), { force: true })
+  rmSync(key, { force: true })
 }

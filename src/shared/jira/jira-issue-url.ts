@@ -1,5 +1,3 @@
-import type { JiraIssue, JiraSite } from './jira-types'
-
 export type ParsedJiraIssueUrl = {
   issueKey: string
   origin: string
@@ -66,58 +64,6 @@ function matchIssueRoute(url: URL): { issueKey: string; sitePath: string } | nul
       /(?:^|\/)projects\/[^/]+\/(?:issues|queues\/(?:custom\/\d+|issue))\/([^/]+)\/*$/i
     )?.[1] ?? url.searchParams.get('selectedIssue')
   return issueKey ? { issueKey, sitePath: start[1] } : null
-}
-
-export function getMatchingJiraSites(
-  parsed: ParsedJiraIssueUrl,
-  sites: readonly JiraSite[]
-): JiraSite[] {
-  return sites.filter((site) => {
-    const identity = getJiraSiteIdentity(site.siteUrl)
-    return (
-      identity !== null &&
-      identity.origin === parsed.origin &&
-      identity.sitePath === parsed.sitePath
-    )
-  })
-}
-
-export function isResolvedJiraIssueMatch(
-  site: JiraSite,
-  issue: Pick<JiraIssue, 'key' | 'siteId' | 'url'>
-): boolean {
-  // Jira resolves old keys after a move and returns the current key on the same site.
-  const canonical = parseJiraIssueUrl(issue.url)
-  return (
-    issue.siteId === site.id &&
-    canonical !== null &&
-    canonical.issueKey === issue.key.toUpperCase() &&
-    getMatchingJiraSites(canonical, [site]).length === 1
-  )
-}
-
-function getJiraSiteIdentity(
-  value: string
-): Pick<ParsedJiraIssueUrl, 'origin' | 'sitePath'> | null {
-  let url: URL
-  try {
-    url = new URL(value.trim())
-  } catch {
-    return null
-  }
-  if (
-    (url.protocol !== 'http:' && url.protocol !== 'https:') ||
-    url.username.length > 0 ||
-    url.password.length > 0 ||
-    url.search.length > 0 ||
-    url.hash.length > 0
-  ) {
-    return null
-  }
-  return {
-    origin: url.origin.toLowerCase(),
-    sitePath: normalizeSitePath(url.pathname, url.hostname)
-  }
 }
 
 function normalizeSitePath(pathname: string, hostname: string): string {

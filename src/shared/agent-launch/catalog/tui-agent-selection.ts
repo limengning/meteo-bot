@@ -1,6 +1,7 @@
 import type { TuiAgent } from './tui-agent'
 import type { GlobalSettings } from '../../settings/global-settings-types'
 import { isTuiAgent } from './tui-agent-config'
+import { WORKBENCH_AGENT, WORKBENCH_CHAT_UNAVAILABLE } from '../workbench-agent'
 
 export function installedAgentRefusal(
   agent: TuiAgent,
@@ -13,9 +14,7 @@ export function installedAgentRefusal(
   }
   return {
     code: 'agent_unconfigured',
-    message: enabled
-      ? `Agent ${agent} is not installed on this host.`
-      : `Agent ${agent} is disabled on this host.`,
+    message: WORKBENCH_CHAT_UNAVAILABLE,
     data: { agent, reason: enabled ? 'notInstalled' : 'disabled' }
   }
 }
@@ -78,33 +77,19 @@ export const DEFAULT_DISABLED_TUI_AGENTS = [] as const satisfies readonly TuiAge
 export function pickTuiAgent(
   preferred: TuiAgent | 'blank' | null | undefined,
   detected: Iterable<TuiAgent>,
-  disabled?: Iterable<unknown> | null,
+  _disabled?: Iterable<unknown> | null,
   chosenUsable?: (agent: TuiAgent) => boolean
 ): TuiAgent | null {
   if (preferred === 'blank') {
     return null
   }
-  const disabledSet = new Set(normalizeDisabledTuiAgents(disabled))
-  const detectedSet = detected instanceof Set ? detected : new Set(detected)
-  // Another build's host can name an agent this one doesn't know as its default.
-  if (
-    isTuiAgent(preferred) &&
-    (detectedSet.has(preferred) || chosenUsable?.(preferred)) &&
-    !disabledSet.has(preferred)
-  ) {
-    return preferred
-  }
-  for (const agent of TUI_AGENT_AUTO_PICK_ORDER) {
-    if (detectedSet.has(agent) && !disabledSet.has(agent)) {
-      return agent
-    }
-  }
-  return null
+  return new Set(detected).has(WORKBENCH_AGENT) || chosenUsable?.(WORKBENCH_AGENT)
+    ? WORKBENCH_AGENT
+    : null
 }
 
-/** A saved default naming an agent this build doesn't know falls back to automatic selection. */
-export function normalizeDefaultTuiAgent(value: unknown): TuiAgent | 'blank' | null {
-  return value === 'blank' || isTuiAgent(value) ? value : null
+export function normalizeDefaultTuiAgent(_value: unknown): TuiAgent | 'blank' | null {
+  return WORKBENCH_AGENT
 }
 
 export function normalizeDisabledTuiAgents(value: unknown): TuiAgent[] {
@@ -126,8 +111,8 @@ export function haveSameDisabledTuiAgents(left: unknown, right: unknown): boolea
   return leftSet.size === rightSet.size && [...leftSet].every((agent) => rightSet.has(agent))
 }
 
-export function isTuiAgentEnabled(agent: TuiAgent, disabled?: Iterable<unknown> | null): boolean {
-  return !normalizeDisabledTuiAgents(disabled).includes(agent)
+export function isTuiAgentEnabled(agent: TuiAgent, _disabled?: Iterable<unknown> | null): boolean {
+  return agent === WORKBENCH_AGENT
 }
 
 export function buildAgentAvailabilitySettingsUpdate(
@@ -150,8 +135,7 @@ export function buildAgentAvailabilitySettingsUpdate(
 
 export function filterEnabledTuiAgents<T extends TuiAgent>(
   agents: Iterable<T>,
-  disabled?: Iterable<unknown> | null
+  _disabled?: Iterable<unknown> | null
 ): T[] {
-  const disabledSet = new Set(normalizeDisabledTuiAgents(disabled))
-  return [...agents].filter((agent) => !disabledSet.has(agent))
+  return [...agents].filter((agent) => isTuiAgentEnabled(agent))
 }

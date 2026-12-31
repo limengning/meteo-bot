@@ -1,4 +1,5 @@
 import { isBotGroupMemberSession } from '../../../../src/shared/bots/groups/bot-group'
+import { WORKBENCH_AGENT } from '../../../../src/shared/agent-launch/workbench-agent'
 import { useMobileBotUpdateList } from './transcript/projection/use-mobile-bot-update-list'
 import { MobileNativeChatWaitingOnYouContext } from './transcript/turn-state/mobile-native-chat-waiting-on-you'
 import { MobileBotFirstScreen, useMobileBotFirstScreen } from './MobileBotFirstScreen'
@@ -14,7 +15,7 @@ import {
   MobileNativeChatDisclosureContext,
   useMobileNativeChatDisclosures
 } from './transcript/viewport/mobile-native-chat-disclosure-store'
-import { type NativeScrollEvent, type NativeSyntheticEvent, View } from 'react-native'
+import { type NativeScrollEvent, type NativeSyntheticEvent, Text, View } from 'react-native'
 import { MobileNativeChatSendErrorBanner } from './status/MobileNativeChatSendErrorBanner'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
@@ -154,6 +155,7 @@ export function MobileNativeChatView({
 }: Props): React.JSX.Element {
   const styles = useThemedStyles(stylesSheet)
   const t = useMobileTranslation()
+  const legacyChat = structuredActivityUi && agent != null && agent !== WORKBENCH_AGENT
   const insets = useSafeAreaInsets()
   const bottomPad = keyboardInset > 0 ? keyboardInset + insets.bottom : insets.bottom
   const rootStyle = [styles.root, liveKeyboardBottomPadStyle(bottomPad, insets.bottom)]
@@ -195,7 +197,7 @@ export function MobileNativeChatView({
   const offlineQueue = useMobileNativeChatOfflineQueue({
     scope: draftKey,
     inputLockReason: inputLockReason ?? null,
-    held: member || (structuredActivityUi ? status !== 'ready' : waitingOnYou),
+    held: legacyChat || member || (structuredActivityUi ? status !== 'ready' : waitingOnYou),
     send: onSend,
     readTargetSelection: useCallback(() => pickedTargetSelection, [pickedTargetSelection])
   })
@@ -214,7 +216,7 @@ export function MobileNativeChatView({
   const questionAnswer = useMobileBotQuestionAnswering(
     handleSend,
     { scope: sendSurfaceId, agent, draftKey, inputRef, hasAttachments, dictating },
-    !promptOwnsInput && !offlineQueue.composerHidden
+    !legacyChat && !promptOwnsInput && !offlineQueue.composerHidden
   )
 
   const loadEarlier = useCallback(() => onLoadEarlier?.(), [onLoadEarlier])
@@ -410,8 +412,22 @@ export function MobileNativeChatView({
       <GestureHandlerRootView style={styles.gestureRoot}>
         <MobileNativeChatComposerMenuHost testID="native-chat-view" style={rootStyle}>
           {body}
-          <MobileNativeChatLowerRegion scopeKey={sendSurfaceId} composerPresent={!promptOwnsInput}>
-            {lowerContent}
+          <MobileNativeChatLowerRegion
+            scopeKey={sendSurfaceId}
+            composerPresent={!legacyChat && !promptOwnsInput}
+          >
+            {legacyChat ? (
+              <View style={styles.inputLockStatusRow}>
+                <Text style={styles.inputLockStatus} accessibilityLiveRegion="polite">
+                  {t(
+                    'workbench.historyReadOnly',
+                    'This chat is read-only. Start a new chat to continue.'
+                  )}
+                </Text>
+              </View>
+            ) : (
+              lowerContent
+            )}
           </MobileNativeChatLowerRegion>
         </MobileNativeChatComposerMenuHost>
       </GestureHandlerRootView>

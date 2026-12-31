@@ -1123,8 +1123,6 @@
       "permissionDefaultTooltipTeamDisabled": "Tu equipo desactivó «{{configured}}», así que el bot se inicia en el modo «{{mode}}».",
       "fileChangedOnDisk": "{{file}} cambió en el disco.",
       "pictureCurrent": "Imagen actual",
-      "agent": "Agente",
-      "agentModelDescription": "Se aplica a chats de bots y automatizaciones. Los Home Chats y grupos existentes se actualizan con el próximo mensaje.",
       "permissions": "Permisos",
       "permissionsDescription": "Se aplica a chats nuevos y a los Home Chats existentes.",
       "active": "Activo",
@@ -1833,13 +1831,14 @@
         "title": "Agentes",
         "allOff": "Desactivar todos",
         "allOn": "Activar todos",
-        "all": "Todos los agentes",
+        "all": "All agents",
         "someOff": "Agentes desactivados: {{count}}",
         "none": "Ningún agente",
         "some": "{{on}} de {{total}} agentes",
         "someOff_one": "{{count}} agente desactivado",
         "someOff_other": "{{count}} agentes desactivados",
-        "someOff_many": "{{count}} agentes desactivados"
+        "someOff_many": "{{count}} agentes desactivados",
+        "allKnown": "All digital employees"
       },
       "stale": "Este servidor cambió en otro lugar. Se muestra tal como está ahora.",
       "launch": {
@@ -1883,23 +1882,22 @@
         "removing": "Quitando…"
       },
       "found": {
-        "onlyIn": "{{agents}} · Solo en {{projects}}",
         "move": "Mover a imeteo",
         "actions": "Acciones de {{name}}",
         "copy": "Copiar a imeteo",
         "open": "Abrir",
         "copied": "{{name}} copiado a imeteo",
         "title": "En tus agentes",
-        "summary": "Servidores encontrados en {{agents}}: {{count}}",
+        "summary": "Found {{count}} importable servers",
         "moveAll": "Mover todos a imeteo",
         "moved": "{{name}} movido a imeteo",
         "movedMany_one": "{{count}} servidor movido a imeteo",
         "movedMany_other": "{{count}} servidores movidos a imeteo",
         "movedPartial": "Se movieron {{moved}} de {{total}} servidores antes de un error: {{reason}}",
-        "summary_one": "Se encontró {{count}} servidor en {{agents}}",
-        "summary_other": "Se encontraron {{count}} servidores en {{agents}}",
+        "summary_one": "Found {{count}} importable server",
+        "summary_other": "Found {{count}} importable servers",
         "movedMany_many": "{{count}} servidores movidos a imeteo",
-        "summary_many": "Se encontraron {{count}} servidores en {{agents}}"
+        "summary_many": "Found {{count}} importable servers"
       },
       "signedInToast": "Sesión iniciada en {{name}}",
       "pasteRefused": "Esa dirección no es de este inicio de sesión.",
@@ -1927,8 +1925,8 @@
       "move": {
         "title": "¿Mover {{name}} a imeteo?",
         "allTitle": "¿Mover {{count}} servidores a imeteo?",
-        "line": "Añade o reutiliza la entrada del servidor de este host. imeteo intenta eliminar las copias elegibles de la configuración de {{agents}}. Guarda una copia de seguridad de cada archivo antes de modificarlo.",
-        "allLine": "Mueve un servidor a la vez y se detiene si falla. imeteo añade o reutiliza cada entrada de host e intenta eliminar las copias elegibles de la configuración de {{agents}}. Guarda una copia de seguridad de cada archivo antes de modificarlo.",
+        "line": "Add or reuse this host’s server entry. imeteo will back up each file before editing it.",
+        "allLine": "Move one server at a time, stopping on failure. imeteo adds or reuses each host entry and backs up each file before editing it.",
         "confirm": "Mover",
         "allTitle_one": "¿Mover {{count}} servidor a imeteo?",
         "allTitle_other": "¿Mover {{count}} servidores a imeteo?",
@@ -1938,7 +1936,7 @@
       "fromPlugins": "De plugins",
       "unsupported": "Los conectores no están disponibles en {{host}}.",
       "title": "Conectores",
-      "description": "Servidores que tus agentes pueden usar. Los cambios se aplican a las sesiones nuevas.",
+      "description": "Servers your digital employees can use. Changes apply to new sessions.",
       "retry": "Reintentar",
       "repo": {
         "on": "Activado en este repositorio",
@@ -5783,7 +5781,6 @@
           "rangeAllTime": "Todo el tiempo"
         },
         "ShareUsageButton": {
-          "7d6b25323d": "Compartir en X",
           "b295c1c75d": "Copiar imagen",
           "bd82c76a70": "Copiado",
           "bce08eccb9": "Compartir uso",
@@ -5977,10 +5974,8 @@
           "search": "Search skills",
           "install": "Install",
           "installing": "Installing…",
-          "empty": "No skills found",
           "loadFailed": "Failed to load the marketplace.",
-          "installFailed": "Install failed",
-          "installSuccess": "Installed"
+          "installFailed": "Install failed"
         },
         "SkillsPage": {
           "cb142070b4": "Actualizar",
@@ -6087,7 +6082,10 @@
         },
         "filter": {
           "allAgents": "Todos los agentes",
-          "sharedAgent": "Compartido (.agents)"
+          "sharedAgent": "Compartido (.agents)",
+          "builtIn": "Built in",
+          "external": "External",
+          "shared": "Shared"
         },
         "SkillsSelectionHeader": {
           "exit": "Salir de la selección",
@@ -6903,9 +6901,8 @@
         "SidebarFeedbackDialog": {
           "8bf619e4cf": "Cancelar",
           "d46ddd66fc": "¿Qué podríamos mejorar?",
-          "3460258a54": "Sigue en X",
           "26108d3699": "Únete a Discord",
-          "d245c4ef6c": "Issues de GitHub",
+          "d245c4ef6c": "Support",
           "9b33530b3d": "Otras formas de contactarnos",
           "a828fa4aee": "Comparte qué funciona, qué está roto o qué debería hacer imeteo después.",
           "0eb643f07f": "Enviar feedback",
@@ -6979,7 +6976,7 @@
           "ad3d3ed7f1": "Reiniciar imeteo",
           "29c56f30ee": "Buscar actualizaciones",
           "eb9884e55b": "Discord",
-          "5687ab246a": "GitHub",
+          "5687ab246a": "Support",
           "5f83d86d92": "Changelog",
           "cdc87f897e": "Documentación",
           "e565171a7c": "Atajos de teclado",
@@ -6989,8 +6986,7 @@
           "4e8f5710d3": "No se pudo reiniciar imeteo.",
           "5161eef55d": "Reiniciando imeteo...",
           "f8a2c91d4e": "Milestones",
-          "b7e4d2a19c": "Onboarding",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "Onboarding"
         },
         "SidebarToolbar": {
           "87d0064026": "El tablero de espacios de trabajo se movió a la barra inferior",
@@ -8411,7 +8407,7 @@
         },
         "BrowserHomePageSetting": {
           "d4ddcd0056": "Guardar",
-          "37a30c5bfd": "https://google.com",
+          "37a30c5bfd": "https://www.baidu.com",
           "c6cbd1c105": "Página de inicio guardada.",
           "6a37540f4b": "Déjalo vacío para abrir una pestaña en blanco.",
           "9b9df9fe19": "Página de inicio predeterminada"
@@ -15377,7 +15373,6 @@
           "aa97420ba4": "Copiar enlace de instalación",
           "ac1eb64952": "Android",
           "711e6f4b47": "iOS",
-          "e75647ace0": "Escanea este QR de descarga con la cámara de tu teléfono. ¿Ya tienes imeteo Mobile? Continúa al paso 2 para ver el QR de emparejamiento.",
           "0d9b33299e": "Descarga la app.",
           "92ddfdfa1f": "Paso 1 de 2",
           "ff48d9d520": "Emparejar otro dispositivo",
@@ -17528,7 +17523,6 @@
           "host": "Host",
           "401f40ae79": "Est. gastar",
           "a7c312430d": "última ejecución",
-          "2df8970cd5": "Agente",
           "e353ab9516": "verificación previa",
           "15ea446b93": "Sesión",
           "5405a09b1f": "Ubicación de ejecución",
@@ -21869,7 +21863,6 @@
         "sendShortcutSearchShortcut": "atajo de teclado",
         "followUpBehaviorCopy": "Retiene mensajes e imágenes hasta que termine el turno. Cmd/Ctrl+Intro invierte esto para un mensaje. Con el cuadro vacío, envía ahora el primer mensaje en espera.",
         "inlineVisualsTitle": "Elementos visuales inline",
-        "inlineVisualsCopy": "Permite que los agentes incluyan gráficos, diagramas y maquetas en chats nuevos.",
         "inlineVisualsToggleLabel": "Alternar elementos visuales inline",
         "behaviorTitle": "Comportamiento",
         "resumeSearchUpdate": "actualizar",
@@ -24814,7 +24807,7 @@
       "quitDuringMoveConfirm": "Salir de todos modos"
     },
     "loadingActivity": "Cargando actividad…",
-    "loadingBots": "Cargando bots…",
+    "loadingBots": "Cargando empleados digitales…",
     "startupWorktreeRefresh": {
       "loading": "Buscando espacios de trabajo…"
     },
@@ -28057,7 +28050,7 @@
       "addWorkspace": "Agregar espacio de trabajo",
       "finishInBrowser": "Termina en tu navegador",
       "tab": "Canales",
-      "emptyNote": "Conecta Google, Discord y otras apps que {{name}} pueda usar.",
+      "emptyNote": "Connect Google, Discord and other apps {{name}} can use.",
       "add": "Agregar",
       "needYou_one": "{{count}} te necesita",
       "needYou_other": "{{count}} te necesitan",
@@ -28101,7 +28094,6 @@
       "mentionOwnChats": "Tus otros chats",
       "mentionLabelChat": "Bot mencionado: {{name}}, chat"
     },
-    "newChatWithAgent": "Nuevo chat con {{name}} · {{agent}}",
     "avatar": {
       "intake": {
         "tooBig": "Esa imagen supera los 10 MB.",
@@ -28337,7 +28329,6 @@
       "hidePoppedOut": "Ocultar bots en ventanas aparte"
     },
     "new": {
-      "agentClaude": "Claude Code",
       "hostUnreachable": "No se puede conectar con {{host}}",
       "hostUpdate": "Actualiza imeteo en {{host}}",
       "hostNoBots": "imeteo en {{host}} aún no puede ejecutar bots",
@@ -29110,7 +29101,7 @@
       "access": "Ha solicitado acceso",
       "review": "Revisar",
       "openHome": "Abrir Home de {{name}}",
-      "needsYouHeading_one": "{{count}} asunto te necesita",
+      "needsYouHeading_one": "1 thing needs you",
       "needsYouHeading_other": "{{count}} asuntos te necesitan",
       "needsYouHeading_many": "{{count}} asuntos te necesitan",
       "moreAsks_one": "+{{count}} solicitud más",
@@ -29711,7 +29702,6 @@
       "retryFailed": "No se pudo reintentar. Prueba en un momento.",
       "failed": "No se pudo terminar la configuración",
       "tryAgain": "Reintentar",
-      "subtitle": "Tu nuevo bot · usa tu {{agent}}",
       "reading": "Conociendo tu configuración…",
       "read": "Conociendo tu configuración",
       "notSignedInOnHost": "{{agent}} no tiene sesión iniciada en {{host}}.",
@@ -29784,7 +29774,7 @@
       "handoffsPaused": "En pausa tras {{count}} traspasos. Responde para continuar.",
       "peerReplyRead": "{{reader}} leyó la respuesta de {{peer}}",
       "deleteTitle": "¿Eliminar {{name}}?",
-      "deleteDescription": "Sus bots no se eliminan.",
+      "deleteDescription": "Sus empleados digitales no se eliminan.",
       "deleteConfirm": "Eliminar grupo",
       "deleteGroupMenu": "Eliminar grupo…",
       "deleteGroup": "Eliminar grupo",
@@ -29796,12 +29786,12 @@
       "useSuggestion": "Usar «{{name}}»",
       "picked": "Selección: {{count}}",
       "filter": "Filtrar bots",
-      "pickTwo": "Elige 2 o más bots",
+      "pickTwo": "Elige 2 o más empleados digitales",
       "sameComputer": "Los bots de un grupo deben estar en el mismo equipo.",
       "pairedComputersOnly": "Los grupos solo pueden añadir bots de ordenadores emparejados.",
       "relayedWslUnsupported": "Los bots del host WSL de otro equipo solo pueden estar en un grupo con bots de ese mismo host.",
       "needsLocalBot": "Este grupo necesita al menos un bot en este ordenador.",
-      "pickLocalBot": "Elige un bot de este equipo",
+      "pickLocalBot": "Elige un empleado digital de este equipo",
       "thisComputer": "Este ordenador",
       "remoteNeedsChat": "Abre un chat con {{name}} una vez y luego añádelo al grupo.",
       "remoteReplied": "Respondió en {{computer}}",
@@ -29822,7 +29812,7 @@
       "suggestMore": "{{a}}, {{b}} y {{count}} más",
       "save": "Guardar",
       "tabKey": "Tab",
-      "pickOne": "Elige un bot",
+      "pickOne": "Elige un empleado digital",
       "newThread": "Nuevo hilo en {{name}}",
       "newThreadHint": "empieza de cero",
       "newThreadTab": "Nuevo hilo",
@@ -30281,7 +30271,6 @@
       "whoCanAsk": "Quién puede preguntar",
       "name": "Nombre del bot",
       "rename": "Cambiar el nombre de {{name}}",
-      "agent": "Agente y modelo",
       "computer": "Equipo",
       "deleteBot": "Eliminar bot…",
       "openAsFile": "Abrir como archivo",
@@ -30318,7 +30307,10 @@
       "tidyUpShort": {
         "day": "Todos los días",
         "sevenDays": "Cada 7 días"
-      }
+      },
+      "chat": "Chat",
+      "chatDefaultModel": "Chat default",
+      "model": "Model"
     },
     "failures": {
       "lookUnfinished": "La última revisión no terminó.",

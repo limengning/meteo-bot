@@ -1,7 +1,7 @@
 import React from 'react'
-import { BookOpen, CalendarClock, EyeOff, Files, Search, Smartphone } from 'lucide-react'
+import { BookOpen, CalendarClock, EyeOff, Files, House, Search, Smartphone } from 'lucide-react'
 import { useAppStore } from '@/store/index'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
 import { useShortcutKeyComboDetails } from '@/lib/keyboard/useShortcutLabel'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
@@ -24,6 +24,7 @@ import { selectAppRailVisible } from '../../app-rail/app-rail-layout'
 import { useCurrentWindowProjectClaim } from '@/lib/workspace/ownership/window-ownership-client'
 import { findProjectWindowRepo } from '@/lib/workspace/creation/project-window-create-target'
 import { appStoreActions } from '@/store/actions'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 
 export function shouldShowMobileButton(
   settings: Partial<Pick<GlobalSettings, 'showMobileButton'>> | null | undefined
@@ -71,6 +72,14 @@ const SidebarNav = React.memo(function SidebarNav({
 }) {
   const t = useTranslate()
   const botsEnabled = useBotsEnabled()
+  const developerToolsShown = useAppStoreKey('settings', showsDeveloperTools)
+  const weatherDeskActive = useAppStoreFields(
+    ['activeView', 'activeWorktreeId', 'activePendingCreationId'],
+    (state) =>
+      state.activeView === 'terminal' &&
+      state.activeWorktreeId === null &&
+      state.activePendingCreationId === null
+  )
   const projectClaim = useCurrentWindowProjectClaim()
   const repos = useAppStoreKey('repos')
   const projectName = React.useMemo(() => {
@@ -178,7 +187,34 @@ const SidebarNav = React.memo(function SidebarNav({
       </div>
       {projectScoped ? null : (
         <>
-          <SetupGuideSidebarEntry />
+          {developerToolsShown ? (
+            <SetupGuideSidebarEntry />
+          ) : (
+            <button
+              type="button"
+              aria-current={weatherDeskActive ? 'page' : undefined}
+              onClick={() => {
+                appStoreActions.setActiveWorktree(null)
+                appStoreActions.setActiveView('terminal')
+              }}
+              className={cn(
+                'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
+                weatherDeskActive
+                  ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
+                  : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
+              )}
+            >
+              <House
+                aria-hidden
+                className={cn(
+                  'size-4 shrink-0',
+                  !weatherDeskActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
+                )}
+                strokeWidth={weatherDeskActive ? 2.25 : 1.75}
+              />
+              {t('landing.weather.title', 'Weather Desk')}
+            </button>
+          )}
           {showArtifactsButton && !appRailVisible ? (
             <ContextMenu>
               <ContextMenuTrigger asChild>

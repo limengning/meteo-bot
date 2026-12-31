@@ -1,0 +1,332 @@
+:root {
+  --destructive: #e40014;
+  --status-success: #147638;
+  --font-mono:
+    'SF Mono', SFMono-Regular, 'Cascadia Mono', 'Cascadia Code', Menlo, Consolas, 'Liberation Mono',
+    ui-monospace, 'Microsoft YaHei', 'Meiryo', 'Malgun Gothic', monospace;
+}
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(
+      ellipse 45% 380px at 0 0,
+      color-mix(in srgb, var(--brand) 12%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 50% 440px at 100% 0,
+      color-mix(in srgb, var(--brand-2) 12%, transparent),
+      transparent
+    ),
+    var(--bg);
+  overflow-wrap: anywhere;
+}
+main {
+  flex: 1;
+  width: 100%;
+}
+.platform {
+  padding-block: 56px 88px;
+}
+h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.3;
+}
+h2 {
+  font-size: 20px;
+}
+.sec-head a,
+.text-link,
+.switch a,
+.readme a,
+td a,
+.card-link {
+  color: var(--brand);
+  font-weight: 600;
+}
+.sec-head a:hover,
+.text-link:hover,
+.switch a:hover,
+.readme a:hover,
+td a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.card p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.card-link,
+.meta {
+  margin-top: auto;
+  padding-top: 18px;
+}
+.card-link,
+.text-link,
+.switch,
+.desc,
+.install,
+.actions {
+  font-size: 14px;
+}
+.meta,
+.hint {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.hint {
+  margin-top: 8px;
+}
+.badges,
+.toolbar,
+.toolbar form,
+.pagination,
+.section-title,
+.actions,
+.profile,
+.install {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.section-title,
+.toolbar,
+.profile {
+  justify-content: space-between;
+}
+.section-title {
+  margin: 44px 0 18px;
+}
+.badges {
+  gap: 6px;
+}
+.badge {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+.badge.gray {
+  background: var(--bg-alt);
+  color: var(--ink-2);
+  border-color: var(--line);
+}
+.toolbar {
+  margin-block: 24px;
+}
+.toolbar nav {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+}
+.chip {
+  border-radius: 999px;
+  padding: 8px 22px;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+.chip:hover {
+  color: var(--ink);
+}
+.chip[aria-current] {
+  background: var(--bg);
+  color: var(--brand);
+}
+.toolbar form {
+  flex: 1 1 320px;
+  max-width: 440px;
+  flex-wrap: nowrap;
+}
+.toolbar input {
+  border-radius: 999px;
+  padding-inline: 18px;
+}
+.pagination:not(:empty) {
+  justify-content: center;
+  margin-top: 32px;
+}
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 36px 12px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+div.empty {
+  border-radius: var(--radius);
+  background: var(--bg-alt);
+}
+.back {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+.detail h1 {
+  margin-block: 14px;
+}
+.install:not(:empty),
+.readme pre {
+  padding: 18px;
+  background: var(--bg-alt);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+.install:not(:empty),
+.readme,
+.profile {
+  margin-top: 24px;
+}
+.readme,
+.table-wrap {
+  overflow-x: auto;
+}
+.readme {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.readme :is(h1, h2, h3) {
+  font-size: 18px;
+}
+.readme > * + * {
+  margin-top: 14px;
+}
+.readme :is(ol, ul) {
+  padding-left: 22px;
+}
+.readme :is(pre, code) {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.table-wrap {
+  padding: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+th,
+td {
+  padding: 14px 18px;
+}
+th {
+  background: var(--bg-alt);
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+td {
+  border-top: 1px solid var(--line);
+}
+.account {
+  display: grid;
+  place-items: center;
+  padding-block: 32px;
+}
+.account .panel,
+.publish {
+  width: 100%;
+  max-width: 440px;
+  padding: 36px;
+  box-shadow: var(--shadow);
+}
+.publish {
+  margin: 0 auto;
+  max-width: 660px;
+}
+.account .logo {
+  width: fit-content;
+  margin: 0 auto 22px;
+}
+.account :is(h1, .hint, .switch) {
+  text-align: center;
+}
+.account h1,
+.publish h1 {
+  font-size: 24px;
+}
+.account button {
+  width: 100%;
+  margin-top: 24px;
+}
+.switch {
+  margin-top: 22px;
+  color: var(--ink-2);
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 18px 0 6px;
+}
+input,
+textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 14px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+}
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+.actions {
+  margin-top: 26px;
+  gap: 22px;
+}
+.error,
+.success {
+  --state: var(--destructive);
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--state) 80%, var(--ink));
+  background: color-mix(in srgb, var(--state) 7%, var(--bg));
+}
+.success {
+  --state: var(--status-success);
+}
+@media (max-width: 620px) {
+  .platform {
+    padding-block: 32px 48px;
+  }
+  .sec-head {
+    margin-bottom: 28px;
+  }
+  .section-title {
+    margin-top: 32px;
+  }
+  .account .panel,
+  .panel:not(.table-wrap),
+  .card {
+    padding: 22px 18px;
+  }
+  input,
+  textarea {
+    font-size: 16px;
+  }
+  .toolbar form {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  th,
+  td {
+    font-size: 13px;
+    padding: 12px 8px;
+  }
+}

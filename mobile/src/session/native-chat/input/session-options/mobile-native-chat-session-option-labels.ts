@@ -9,6 +9,7 @@ import {
 } from '../../../../../../src/shared/native-chat/input/session-options/native-chat-session-option-labels'
 import { mobileNativeChatSessionOptionSay } from './native-chat-session-option-copy'
 import { isAgentChatPermissionMode } from '../../../../../../src/shared/agent-launch/permissions/agent-chat-permission-mode'
+import { WORKBENCH_AGENT } from '../../../../../../src/shared/agent-launch/workbench-agent'
 import { agentPermissionSettingsSourceName } from '../../../../../../src/shared/agent-launch/permissions/agent-permission-settings-source'
 import { translateClaudeBuiltinModelDescription } from '../../../../../../src/shared/agent-session/options/catalog-providers/agent-session-option-catalog-claude-codex'
 import { translateGrokBuiltinModelDescription } from '../../../../../../src/shared/agent-session/options/catalog-providers/agent-session-option-catalog-grok'
@@ -60,7 +61,7 @@ export function mobileSessionOptionSummaryValue(
       return reportedPermissionLabel(descriptor, t) ?? agentSettingsLabel(descriptor, t)
     }
     if (isAgentChatPermissionMode(choice.value)) {
-      return mobilePermissionModeLabel(choice.value, t)
+      return mobilePermissionModeLabel(choice.value, t, descriptor.kind.settingsAgent)
     }
   }
   if (!choice) {
@@ -161,7 +162,11 @@ function permissionValueLabel(
   t: Translate
 ): string | null {
   return isAgentChatPermissionMode(value)
-    ? mobilePermissionModeLabel(value, t)
+    ? mobilePermissionModeLabel(
+        value,
+        t,
+        descriptor.kind.type === 'select' ? descriptor.kind.settingsAgent : undefined
+      )
     : value === 'own'
       ? agentSettingsLabel(descriptor, t)
       : choice
@@ -176,7 +181,7 @@ function reportedPermissionLabel(descriptor: SessionOptionDescriptor, t: Transla
   }
   const reported = descriptor.kind.reportedValue
   return isAgentChatPermissionMode(reported)
-    ? mobilePermissionModeLabel(reported, t)
+    ? mobilePermissionModeLabel(reported, t, descriptor.kind.settingsAgent)
     : reported === 'plan'
       ? t('components.native-chat.composer.planMode', 'Plan')
       : null
@@ -189,6 +194,9 @@ function settingsSourceName(descriptor: SessionOptionDescriptor): string {
 }
 
 function agentSettingsLabel(descriptor: SessionOptionDescriptor, t: Translate): string {
+  if (descriptor.kind.type === 'select' && descriptor.kind.settingsAgent === WORKBENCH_AGENT) {
+    return t('workbench.chatDefaults', 'Chat defaults')
+  }
   return t('components.native-chat.composer.permissionAgentSettings', '{{agent}} settings', {
     agent: settingsSourceName(descriptor)
   })
@@ -200,6 +208,9 @@ export function mobileReportedPermissionAccessibleValue(
   t: Translate
 ): string | undefined {
   const mode = descriptor ? reportedPermissionLabel(descriptor, t) : null
+  if (descriptor?.kind.type === 'select' && descriptor.kind.settingsAgent === WORKBENCH_AGENT) {
+    return mode ?? undefined
+  }
   return mode && descriptor
     ? t(
         'components.native-chat.composer.permissionFromAgentSettings',

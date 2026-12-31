@@ -3,6 +3,7 @@ import { SkillInstallDialog } from './installation/SkillInstallDialog'
 import { SkillInstallManagementDialog } from './installation/SkillInstallManagementDialog'
 import { SkillMarketDialog } from './market/SkillMarketDialog'
 import type { DiscoveredSkill } from '../../../../shared/skills/discovery/skills'
+import type { RuntimeClientTarget } from '#shared/remote-runtime/host-catalog/runtime-client-target'
 
 export function SkillsPageDialogs({
   shareSkills,
@@ -11,6 +12,8 @@ export function SkillsPageDialogs({
   managementOpen,
   marketOpen,
   marketPreselect,
+  marketTarget,
+  marketHostLabel,
   onCloseShare,
   onInstallOpenChange,
   onManagementOpenChange,
@@ -22,6 +25,8 @@ export function SkillsPageDialogs({
   managementOpen: boolean
   marketOpen: boolean
   marketPreselect: string | null
+  marketTarget: RuntimeClientTarget | null
+  marketHostLabel: string | null
   onCloseShare: () => void
   onInstallOpenChange: (open: boolean) => void
   onManagementOpenChange: (open: boolean) => void
@@ -46,8 +51,11 @@ export function SkillsPageDialogs({
       />
       <SkillInstallManagementDialog open={managementOpen} onOpenChange={onManagementOpenChange} />
       <SkillMarketDialog
+        key={marketPreselect ?? 'browse-market'}
         open={marketOpen}
         preselectName={marketPreselect}
+        target={marketTarget}
+        hostLabel={marketHostLabel}
         onOpenChange={onMarketOpenChange}
       />
     </>

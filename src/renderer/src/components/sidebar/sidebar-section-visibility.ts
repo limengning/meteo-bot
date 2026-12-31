@@ -2,6 +2,7 @@ import { selectBotsEnabled } from '@/lib/bots-enabled'
 import { isSecondaryAppWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import type { AppState } from '@/store/types'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 
 export const SIDEBAR_SECTIONS_ID = 'sidebar-sections'
 
@@ -9,7 +10,9 @@ export function sidebarSectionVisibility(settings: GlobalSettings | null, botsEn
   const bots = botsEnabled && settings?.showBotsSection !== false
   const threads = settings?.showThreadsSection === true
   // Projects stays available if a feature is disabled or blocked by team policy.
-  const projects = settings?.showProjectsSection !== false || (!bots && !threads)
+  const projects =
+    (showsDeveloperTools(settings) && settings?.showProjectsSection !== false) ||
+    (!bots && !threads)
   return { projects, bots, threads }
 }
 

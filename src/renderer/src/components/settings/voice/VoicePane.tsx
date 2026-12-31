@@ -16,6 +16,7 @@ import {
 } from './voice-dictation-toggle'
 import { VoiceWordsSettings } from './VoiceWordsSettings'
 import { VoiceCleanupSettings } from './VoiceCleanupSettings'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 import type { SourceControlAiSettingsPatch } from '../../../../../shared/source-control/ai/settings/source-control-ai-settings-types'
 import { VoiceInputSettings } from './VoiceInputSettings'
 import { isSpeechModelDownloading } from './voice-speech-model-rows'
@@ -360,14 +361,14 @@ export function VoicePane({
         onUpdateVoiceSettings={updateVoiceSettings}
       />
 
-      {cloudBlocked ? null : (
+      {!cloudBlocked && AGENT_SELECTION_UI_VISIBLE ? (
         <VoiceCleanupSettings
           settings={settings}
           voiceSettings={voiceSettings}
           onUpdateVoiceSettings={updateVoiceSettings}
           writeSourceControlAiSettings={writeSourceControlAiSettings}
         />
-      )}
+      ) : null}
 
       <SettingsGroup title={t('components.settings.voice.advanced.title', 'Advanced')}>
         <VoiceSpeechGpuSetting

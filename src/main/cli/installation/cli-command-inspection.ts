@@ -18,7 +18,12 @@ import { extractLegacyAppImageCliWrapperTarget } from '../appimage/legacy-appima
 import { isFileMissing } from '../../../shared/errors/errno-code'
 
 // Match after-install.sh's electron-builder name variants when reclaiming packaged launchers.
-const PACKAGED_LINUX_LAUNCHER_DIRECTORIES = ['/opt/Orca', '/opt/orca-ide', '/opt/orca']
+const PACKAGED_LINUX_LAUNCHER_DIRECTORIES = [
+  '/opt/imeteo',
+  '/opt/Orca',
+  '/opt/orca-ide',
+  '/opt/orca'
+]
 
 export function isPackagedLinuxLauncherTarget(
   resolvedTarget: string,

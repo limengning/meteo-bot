@@ -104,9 +104,15 @@ function NewWorktreeModalContent(props: NewWorktreeModalProps) {
   const noteKey = visible ? durableDraftRowKey('workspaceCreate', '', hostId ?? '') : null
   const [note, setNote] = useDurableDraftField(noteKey, 'note')
   const [error, setError] = useState('')
-  const runtime = useNewWorkspaceRuntimeContext(client, visible, hostId, repoServer)
-  desktopDefaultHost.observeDesktopRuntime(!repoServer, runtime)
   const repoRuntime = useNewWorktreeRuntimeCapabilities(client, visible)
+  const runtime = useNewWorkspaceRuntimeContext(
+    client,
+    visible,
+    hostId,
+    repoServer,
+    repoRuntime.tasksSupported
+  )
+  desktopDefaultHost.observeDesktopRuntime(!repoServer, runtime)
   // The desktop's own run target is named for the desktop, whichever host the picked repo is on.
   const desktopPlatform = useHostDescriptor(hostId)?.platform ?? null
   const hostPlatform = repoServer ? desktopPlatform : repoRuntime.hostPlatform
@@ -248,9 +254,7 @@ function NewWorktreeModalContent(props: NewWorktreeModalProps) {
     tasksSupported: repoRuntime.tasksSupported,
     hasRepo: selectedRepo != null,
     githubAvailable: runtime.availableProviders.includes('github'),
-    gitlabAvailable: runtime.availableProviders.includes('gitlab'),
-    linearAvailable: runtime.availableProviders.includes('linear'),
-    jiraAvailable: runtime.jiraConnection.connected && runtime.availableProviders.includes('jira')
+    gitlabAvailable: runtime.availableProviders.includes('gitlab')
   }
   const { hostRepos, pasteRepos } = useMemo(
     () => formHostRepos(repos, repoServer),
@@ -381,8 +385,6 @@ function NewWorktreeModalContent(props: NewWorktreeModalProps) {
         selectedRepo={selectedRepo}
         repos={hostRepos}
         pasteRepos={pasteRepos}
-        jiraSiteId={runtime.jiraConnection.selection}
-        jiraSites={runtime.jiraConnection.sites}
         sshReady={!executionTarget.sshGate.requiresConnection}
         projectPickerItems={projectPickerItems}
         groupPickerItems={groupPick.options}

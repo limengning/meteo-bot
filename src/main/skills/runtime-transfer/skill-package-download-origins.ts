@@ -1,6 +1,6 @@
 /** Where a skill or bot package may be downloaded from; a dev build adds the configured test origins. */
 export function skillPackageDownloadOrigins(allowConfiguredOrigins: boolean): string[] {
-  const origins = ['https://storage.googleapis.com']
+  const origins = ['https://storage.googleapis.com', 'https://bot.6980.site']
   if (allowConfiguredOrigins && process.env.ORCA_SKILL_PACKAGE_DOWNLOAD_ORIGINS) {
     origins.push(
       ...process.env.ORCA_SKILL_PACKAGE_DOWNLOAD_ORIGINS.split(',')

@@ -45,14 +45,11 @@ type Link = SharedHostRelayLink<PhoneSharedAgent>
 type Computer = { pairedHostId: string; client: UnvalidatedRpcRequestPort }
 
 export class PhoneSharedAgents {
-  private readonly store = new PhoneSharedAgentStore()
   private readonly links = new Map<string, Link>()
   private readonly listeners = new Set<() => void>()
   private readonly held: PhoneSharedAgentHeld
-  private readonly heldPoll = new PhoneSharedAgentHeldPoll({
-    store: this.store,
-    held: () => this.held
-  })
+  private readonly heldPoll: PhoneSharedAgentHeldPoll
+  private closed = false
   // Listed by a computer but with no key here yet (its host wasn't reached): shown, not callable.
   private readonly awaitingKey = new Map<string, readonly SharedBotPhoneShare[]>()
   private readonly requestsOf = new Map<string, readonly SharedBotPhoneRequest[]>()
@@ -64,7 +61,11 @@ export class PhoneSharedAgents {
   private readonly computers = new Map<string, UnvalidatedRpcRequestPort>()
   private readonly kept = new PhoneSharedAgentKeptReads()
 
-  constructor(private readonly now: () => number = Date.now) {
+  constructor(
+    private readonly now: () => number = Date.now,
+    private readonly store = new PhoneSharedAgentStore()
+  ) {
+    this.heldPoll = new PhoneSharedAgentHeldPoll({ store, held: () => this.held })
     this.held = new PhoneSharedAgentHeld({
       store: this.store,
       now,
@@ -96,8 +97,45 @@ export class PhoneSharedAgents {
 
   /** Follows the computer's list: new shares get a key, gone ones are forgotten, the rest dial. */
   async syncComputer(pairedHostId: string, client: UnvalidatedRpcRequestPort): Promise<void> {
+    if (this.closed) {
+      return
+    }
     this.computers.set(pairedHostId, client)
     await this.follows.run(pairedHostId, client)
+  }
+
+  detachComputer(pairedHostId: string, client: UnvalidatedRpcRequestPort): void {
+    if (this.computers.get(pairedHostId) === client) {
+      this.computers.delete(pairedHostId)
+    }
+  }
+
+  close(): Promise<void> {
+    this.closed = true
+    const flushed = this.store.close()
+    this.computers.clear()
+    this.listeners.clear()
+    this.links.forEach((link) => link.close())
+    this.links.clear()
+    this.heldPoll.poll()
+    return flushed
+  }
+
+  async forgetComputer(pairedHostId: string): Promise<void> {
+    this.computers.delete(pairedHostId)
+    await this.follows.settled(pairedHostId).catch(() => {})
+    await this.ready()
+    this.awaitingKey.delete(pairedHostId)
+    this.requestsOf.delete(pairedHostId)
+    this.sharingOfferedByHost.delete(pairedHostId)
+    for (const entry of this.store.list()) {
+      if (entry.pairedHostId === pairedHostId) {
+        this.forget(entry.shareId)
+        this.kept.forget(entry.shareId)
+      }
+    }
+    this.heldPoll.poll()
+    await this.store.flushed()
   }
 
   /** Whether the computer still lists `entry` once its follow under way, if any, lands: a link that
@@ -284,6 +322,9 @@ export class PhoneSharedAgents {
 
   /** The link once any dial the phone can make with what it keeps has settled. */
   private async reach(entry: PhoneSharedAgent): Promise<SharedHostLink> {
+    if (this.closed) {
+      return 'unpaired'
+    }
     const link = this.linkFor(entry)
     const credential = phoneSharedAgentCredential(entry, this.now())
     return credential ? await link.connect(credential) : await link.settled()

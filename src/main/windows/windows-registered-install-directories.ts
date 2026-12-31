@@ -1,7 +1,7 @@
 import { loadWindowsNativeRegistry } from './windows-native-registry'
 
-// electron-builder's APP_GUID: UUID v5 of the app id, the same for every channel.
-const INSTALL_KEY = 'Software\\2b325ec9-0ed1-575f-ad70-e08307aee879'
+// electron-builder's APP_GUID: UUID v5 of the app id (site.imeteo.desktop), the same for every channel.
+const INSTALL_KEY = 'Software\\9d7fa303-7cee-539e-8fb5-916d158dd337'
 
 /** Folders the Windows installer registered, which a user can choose; empty when unreadable. */
 export function windowsRegisteredInstallDirectories(): string[] {

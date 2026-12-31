@@ -8,6 +8,8 @@ from fastapi.responses import JSONResponse
 from . import db, security
 from .config import config
 from .schemas import capabilities, cloud_summary, organizations, org_id, session_payload
+from .phone_sessions import create_phone_session, phone_session_payload, refresh_phone, revoke_phone
+from .web_account import MOBILE_CLIENT_ID, MOBILE_PROFILE_ID
 
 router = APIRouter()
 
@@ -23,16 +25,35 @@ class AuthError(Exception):
         self.code = code
 
 
-def bearer_user(authorization: str = Header(default="")) -> dict:
+def bearer_claims(authorization: str = Header(default="")) -> dict:
     if not authorization.startswith("Bearer "):
         raise AuthError("missing_token")
     claims = security.read_access_token(authorization[7:])
     if not claims:
         raise AuthError("invalid_token")
+    if "sid" in claims and not active_phone_session(claims):
+        raise AuthError("invalid_token")
+    return claims
+
+
+def active_phone_session(claims: dict):
+    return db.query_one(
+        "SELECT * FROM phone_sessions WHERE id = ? AND user_id = ? AND revoked_at IS NULL AND expires_at > ?",
+        (claims.get("sid", ""), claims.get("sub", ""), int(time.time())),
+    )
+
+
+def bearer_user(claims: dict = Depends(bearer_claims)) -> dict:
     row = db.query_one("SELECT * FROM users WHERE id = ?", (claims.get("sub", ""),))
     if not row:
         raise AuthError("invalid_token")
     return dict(row)
+
+
+def desktop_user(claims: dict = Depends(bearer_claims), user: dict = Depends(bearer_user)) -> dict:
+    if "sid" in claims:
+        raise AuthError("desktop_session_required")
+    return user
 
 
 def error_response(status: int, code: str) -> JSONResponse:
@@ -41,6 +62,13 @@ def error_response(status: int, code: str) -> JSONResponse:
 
 def client_ip(request: Request) -> str:
     return request.client.host if request.client else "unknown"
+
+
+@router.get("/v1/desktop/auth/clients/orca-mobile")
+def mobile_client():
+    if not security.relay_signing_available():
+        return error_response(503, "mobile_sign_in_unavailable")
+    return {"clientId": MOBILE_CLIENT_ID, "methods": ["email"], "accountDeletion": False}
 
 
 @router.post("/v1/desktop/auth/session")
@@ -65,12 +93,30 @@ async def exchange_session(request: Request):
     user_row = db.query_one("SELECT * FROM users WHERE id = ?", (row["user_id"],))
     if not user_row:
         return error_response(400, "invalid_grant")
-    db.execute("UPDATE oauth_codes SET used = 1 WHERE code = ?", (code,))
+    mobile = row["client_id"] == MOBILE_CLIENT_ID
+    phone_key = str(body.get("phoneKey", ""))
+    if mobile:
+        if body.get("localProfileId") != MOBILE_PROFILE_ID or not security.PUBLIC_KEY_B64.fullmatch(phone_key):
+            return error_response(400, "invalid_phone")
+        if not security.relay_signing_available():
+            return error_response(503, "mobile_sign_in_unavailable")
     token, token_hash, expires_at = security.new_refresh_token()
-    db.execute(
-        "INSERT INTO refresh_tokens (token_hash, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)",
-        (token_hash, user_row["id"], expires_at, int(time.time())),
-    )
+    with db.transaction() as conn:
+        taken = conn.execute(
+            "UPDATE oauth_codes SET used = 1 WHERE code = ? AND used = 0 AND expires_at >= ?",
+            (code, int(time.time())),
+        )
+        if not taken.rowcount:
+            return error_response(400, "invalid_grant")
+        if mobile:
+            session = create_phone_session(conn, user_row["id"], phone_key, token_hash, expires_at)
+        else:
+            conn.execute(
+                "INSERT INTO refresh_tokens (token_hash, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)",
+                (token_hash, user_row["id"], expires_at, int(time.time())),
+            )
+    if mobile:
+        return phone_session_payload(dict(user_row), token, session)
     return session_payload(dict(user_row), token)
 
 
@@ -79,7 +125,16 @@ async def refresh_session(request: Request):
     body = await request.json()
     if not refresh_limiter.allow(client_ip(request)):
         return error_response(429, "rate_limited")
-    token_hash = security.sha256(str(body.get("refreshToken", "")))
+    token = str(body.get("refreshToken", ""))
+    if "phoneKey" in body:
+        if not security.relay_signing_available():
+            return error_response(503, "mobile_sign_in_unavailable")
+        session = refresh_phone(token, str(body["phoneKey"]))
+        user = session and db.query_one("SELECT * FROM users WHERE id = ?", (session["user_id"],))
+        if not user:
+            return error_response(401, "invalid_refresh_token")
+        return phone_session_payload(dict(user), security.next_phone_refresh_token(token), session)
+    token_hash = security.sha256(token)
     row = db.query_one(
         "SELECT * FROM refresh_tokens WHERE token_hash = ? AND revoked = 0 AND expires_at > ?",
         (token_hash, int(time.time())),
@@ -105,7 +160,7 @@ def refresh_capabilities(user: dict = Depends(bearer_user)):
 
 
 @router.post("/v1/desktop/auth/profile")
-async def update_profile(request: Request, user: dict = Depends(bearer_user)):
+async def update_profile(request: Request, user: dict = Depends(desktop_user)):
     body = await request.json()
     name = str(body.get("name", "")).strip()
     if name:
@@ -126,13 +181,14 @@ async def select_org(request: Request, user: dict = Depends(bearer_user)):
     }
 
 
+@router.get("/.well-known/jwks.json")
 @router.get("/v1/desktop/auth/jwks.json")
 def relay_jwks():
     return security.relay_jwks()
 
 
 @router.post("/v1/desktop/auth/relay-token")
-async def exchange_relay_token(request: Request, user: dict = Depends(bearer_user)):
+async def exchange_relay_token(request: Request, user: dict = Depends(desktop_user)):
     if not security.relay_signing_available():
         return error_response(503, "relay_not_configured")
     if not relay_limiter.allow(client_ip(request)):
@@ -155,8 +211,36 @@ async def exchange_relay_token(request: Request, user: dict = Depends(bearer_use
 
 
 @router.post("/v1/desktop/auth/logout")
-async def logout(request: Request, user: dict = Depends(bearer_user)):
+async def logout(request: Request, authorization: str = Header(default="")):
     body = await request.json()
     token_hash = security.sha256(str(body.get("refreshToken", "")))
-    db.execute("UPDATE refresh_tokens SET revoked = 1 WHERE token_hash = ?", (token_hash,))
+    if authorization:
+        user = bearer_user(bearer_claims(authorization))
+        db.execute("UPDATE refresh_tokens SET revoked = 1 WHERE token_hash = ? AND user_id = ?", (token_hash, user["id"]))
+    else:
+        db.execute(
+            "UPDATE phone_sessions SET revoked_at = ? WHERE revoked_at IS NULL AND id = "
+            "(SELECT session_id FROM phone_refresh_tokens WHERE token_hash = ?)",
+            (int(time.time()), token_hash),
+        )
     return {"ok": True}
+
+
+def revoke_phone_session(session_id: str, user: dict = Depends(desktop_user)):
+    if not revoke_phone(user["id"], session_id):
+        return error_response(404, "session_not_found")
+    return {"ok": True}
+
+
+router.add_api_route("/v1/desktop/auth/sessions/{session_id}/revoke", revoke_phone_session, methods=["POST"])
+
+
+async def phone_opened(request: Request, user: dict = Depends(desktop_user)):
+    body = await request.json()
+    return {"done": bool(db.query_one(
+        "SELECT 1 FROM phone_sessions WHERE id = ? AND user_id = ?",
+        (str(body.get("sessionId", "")), user["id"]),
+    ))}
+
+
+router.add_api_route("/v1/desktop/auth/phone-opened", phone_opened, methods=["POST"])

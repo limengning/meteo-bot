@@ -284,6 +284,10 @@ export function useSourceControlPanelModel() {
         case 'publish':
         case 'rebase_base':
           void runRemoteAction(kind === 'rebase_base' ? 'rebase' : kind)
+          break
+        case 'create_pr':
+        case 'push_create_pr':
+          break
       }
     },
     [
@@ -311,6 +315,10 @@ export function useSourceControlPanelModel() {
       case 'sync':
       case 'publish':
         handleActionInvoke(primaryAction.kind)
+        break
+      case 'create_pr_intent':
+      case 'create_pr':
+        break
     }
   }, [handleActionInvoke, handleStageAllPrimary, primaryAction])
 

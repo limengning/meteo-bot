@@ -221,12 +221,6 @@ export function AutomationRunDetailsPage({
                 {dot}
               </span>
             )}
-            {agentLabel ? (
-              <span>
-                {agentLabel}
-                {dot}
-              </span>
-            ) : null}
             {run.outputSnapshot?.truncated ? (
               <span>
                 {t(

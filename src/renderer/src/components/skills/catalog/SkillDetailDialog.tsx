@@ -17,6 +17,7 @@ import { copyPathText } from '@/lib/clipboard/copy-path-text'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import type { DiscoveredSkill } from '../../../../../shared/skills/discovery/skills'
 import { sourceKindLabel } from '../presentation/skill-display-labels'
+import { skillDisplayText } from '@/lib/skills/skill-display-text'
 import { skillAgentLabel } from './skill-agent-filter'
 import { uiDateTimeFormat } from '@/i18n/ui-intl-formatters'
 
@@ -112,7 +113,7 @@ export function SkillDetailDialog({
 
         <div className="scrollbar-sleek max-h-[60vh] space-y-4 overflow-y-auto px-5 py-4">
           <p className="whitespace-pre-wrap text-sm leading-6">
-            {skill.description ??
+            {skillDisplayText(skill.description) ??
               t('auto.components.skills.SkillsPage.9963dff6d3', 'No description found.')}
           </p>
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 border-t border-border pt-4 text-xs">

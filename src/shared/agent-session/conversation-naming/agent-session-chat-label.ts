@@ -1,9 +1,10 @@
 import type { AgentType } from '../../agent-status/contracts/agent-status-types'
 import { formatAgentTypeLabel } from '../../agent-status/presentation/agent-type-label'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../agent-launch/agent-selection-visibility'
 
 /** Use the shared name table so unknown agents retain their own name instead of becoming Codex. */
 export function defaultAgentChatLabel(agent: AgentType | null | undefined): string {
-  return `${formatAgentTypeLabel(agent)} Chat`
+  return AGENT_SELECTION_UI_VISIBLE ? `${formatAgentTypeLabel(agent)} Chat` : 'Chat'
 }
 
 /** Resolve a pre-work empty chat tab's icon agent and default label without touching renamed, started, or bot tabs. */

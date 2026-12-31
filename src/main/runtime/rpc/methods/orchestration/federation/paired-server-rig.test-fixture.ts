@@ -13,7 +13,10 @@ import {
 import type { RuntimeRpcResponse } from '../../../../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import { OrcaRuntimeService } from '../../../../orca-runtime'
 import { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
-import { orchestrationReader } from '../../../../orchestration/db/reader-worker/orchestration-reader-client'
+import {
+  closeOrchestrationReader,
+  orchestrationReader
+} from '../../../../orchestration/db/reader-worker/orchestration-reader-client'
 import type { OrchestrationEnvironmentTransport } from '../../../../orchestration/federation/environment-transport'
 import type { OrchestrationSessionCaller } from '../../../../orchestration/addressing/orchestration-caller-identity'
 import { listeningClients } from '../../../../orchestration/federation/client-asks/client-ask-listeners'
@@ -221,11 +224,12 @@ export function usePairedServerRig() {
     await orchestrationReader().read(server.db, 'peerWorkerReportPage', { peer: '', limit: 1 })
   })
 
-  afterEach(() => {
+  afterEach(async () => {
     computer.runtime.stopOrchestrationFederationRelay()
     server.runtime.stopOrchestrationFederationRelay()
     computer.db.close()
     server.db.close()
+    await closeOrchestrationReader()
     rmSync(dir, { recursive: true, force: true })
   })
 

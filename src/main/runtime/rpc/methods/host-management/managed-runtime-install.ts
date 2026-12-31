@@ -42,6 +42,7 @@ import { noteManagedReleasesRead, provideManagedAgentDetection } from './managed
 import { hasExplicitTuiLaunchCommand } from '../../../../../shared/agent-launch/startup/tui-agent-launch-command-override'
 import { agentSessionInstallCommand } from '../../../../../shared/agent-session/lifecycle/launch/agent-session-setup-commands'
 import { removeTree } from '../../../../../shared/file-write/windows-transient-lock-removal'
+import { WORKBENCH_AGENT, WORKBENCH_CHAT_UNAVAILABLE } from '#shared/agent-launch/workbench-agent'
 
 const installations = new Map<string, ManagedRuntimeInstallation>()
 const revisionClocks = new Map<string, RevisionClock>()
@@ -180,6 +181,9 @@ function agentCliInstallation(
   const dataDirectory = getProfileUserDataPath()
   const spec = acpLaunchSpecFor(agent)
   const findExternal = async (): Promise<boolean> => {
+    if (agent === WORKBENCH_AGENT) {
+      return false
+    }
     const settings = runtime.requireStore().getSettings()
     if (!spec?.ignoreAgentCommandSetting && hasExplicitTuiLaunchCommand(settings, agent)) {
       return true
@@ -209,6 +213,14 @@ function agentCliInstallation(
     fence: (work) => stopStructuredAgentChats(agent, managedRuntime.label).then(work),
     revisions
   })
+}
+
+export async function ensureBundledChatInstalled(): Promise<void> {
+  const installation = installations.get(`cli:${WORKBENCH_AGENT}`)
+  if (!installation || !managedAgentCli(WORKBENCH_AGENT).available()) {
+    throw new Error(WORKBENCH_CHAT_UNAVAILABLE)
+  }
+  await installation.ensureInstalled()
 }
 
 /** Each installation reclaims stale releases when created, so create them every launch, not only when a client asks. */
@@ -256,6 +268,9 @@ function checkForUpdateOnUse(key: string): void {
 }
 
 function checkForUpdate(key: string): void {
+  if (key !== `cli:${WORKBENCH_AGENT}`) {
+    return
+  }
   void installations
     .get(key)
     ?.updateIfBehind()

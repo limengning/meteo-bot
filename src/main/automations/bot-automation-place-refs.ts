@@ -1,5 +1,7 @@
-import type { Automation } from '../../shared/automations/automation-definition'
-import type { AutomationUpdateInput } from '../../shared/automations/automation-definition'
+import type {
+  Automation,
+  AutomationUpdateInput
+} from '../../shared/automations/automation-definition'
 import type { ConnectorRefResolver } from '../connector-cloud/connector-ref-resolution'
 
 const AUTOMATION_CHANGED = 'automation_changed'

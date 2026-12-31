@@ -1,5 +1,12 @@
 [
   {
+    "filePath": "mobile/src/diagnostics/mobile-feedback-post.ts",
+    "kind": "object-property:error",
+    "text": "feedback unavailable",
+    "dynamic": false,
+    "count": 1
+  },
+  {
     "filePath": "mobile/app/mobile-onboarding.tsx",
     "kind": "jsx-text",
     "text": "Orca",

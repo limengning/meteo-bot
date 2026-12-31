@@ -38,6 +38,9 @@ import {
   ORCAD_FENCED_AUTOMATION
 } from '../ownership/orcad-fenced-automation'
 import { AutomationDispatchCancelledError } from './automation-dispatch-cancelled-error'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
+import { automationCanonicalDefinition } from '#shared/automations/launch/automation-launch-setup'
+import { workbenchAutomationLaunchSetup } from '#shared/automations/launch/workbench-automation-launch'
 
 type RunTarget = Extract<AutomationRunTargetResult, { ok: true }>
 
@@ -62,6 +65,18 @@ function definition(automation: Automation) {
   return configured
 }
 
+function workbenchRunDefinition(automation: Automation): Automation {
+  const canonical = automationCanonicalDefinition(automation)
+  return {
+    ...canonical,
+    ...workbenchAutomationLaunchSetup(canonical.agentId, canonical),
+    agentId: WORKBENCH_AGENT,
+    reuseSession: automation.reuseSession,
+    agentArgs: undefined,
+    extraAgentArgs: undefined
+  }
+}
+
 function destination(target: RunTarget) {
   if ('bot' in target) {
     return { cwd: target.cwd, botId: target.bot.id, workspaceId: target.workspaceId }
@@ -84,6 +99,10 @@ export async function requestAutomationDispatch(
 ): Promise<AutomationRun> {
   const expectedDefinition = structuredClone(definition(automation))
   const expectedDestination = expectedTarget.ok ? destination(expectedTarget) : undefined
+  const repoDispatcher =
+    ctx.chatDispatcher ?? (automation.surface === 'chat' ? null : ctx.launcher())
+  const launchDefinition =
+    !automation.bot && ctx.chatDispatcher ? workbenchRunDefinition(automation) : automation
   const readRun = (): AutomationRun => {
     if (!ctx.isActive()) {
       throw new AutomationDispatchCancelledError(
@@ -140,7 +159,7 @@ export async function requestAutomationDispatch(
     target,
     canDispatch: canDispatchTo(
       {
-        repo: Boolean(automation.surface === 'chat' ? ctx.chatDispatcher : ctx.launcher()),
+        repo: Boolean(repoDispatcher),
         bot: Boolean(ctx.botDispatcher)
       },
       target
@@ -182,7 +201,7 @@ export async function requestAutomationDispatch(
   ) =>
     runAutomationLaunch({
       ...ctx,
-      automation,
+      automation: launchDefinition,
       run,
       target: launchTarget,
       trackCompletion: ctx.runs.trackCompletion,
@@ -238,7 +257,7 @@ export async function requestAutomationDispatch(
         return dispatcher({
           ...request,
           // A bot's launcher adds this itself, after the run's event.
-          ...('bot' in launchTarget ? {} : { automation: { ...automation, prompt } }),
+          ...('bot' in launchTarget ? {} : { automation: { ...launchDefinition, prompt } }),
           target: latestTarget
         })
       }
@@ -252,11 +271,10 @@ export async function requestAutomationDispatch(
         )
       : refuse(automationRunFailure('noDispatchHost'))
   }
-  const dispatcher = automation.surface === 'chat' ? ctx.chatDispatcher : ctx.launcher()
-  return dispatcher
+  return repoDispatcher
     ? launchInMain(
         target,
-        dispatcher,
+        repoDispatcher,
         (latest): latest is AutomationRepoRunTarget => 'repo' in latest
       )
     : refuse(automationRunFailure('noDispatchHost'))

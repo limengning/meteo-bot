@@ -1,7 +1,7 @@
 import { translate } from '../../../i18n/mobile-i18n'
 import type { MobileHostedReviewEligibilityReply } from './hosted-review-reply-schema'
 import { getRepoIdFromWorktreeId } from '../../../../../src/shared/worktree/id'
-import type { RpcSendParams } from '../../../../../src/shared/rpc-contract/rpc-send-params'
+import type { MobileRpcSendParams as RpcSendParams } from '../../../transport/rpc/legacy-paired-host-rpc-params'
 import { hostedReviewProviderSupportsDraft } from '../../../../../src/shared/source-control/hosted-review/hosted-review-contracts'
 import { refusedRpcMessageOrFallback } from '../../../transport/rpc/rpc-refusal-message'
 import { hostedReviewCopy } from './hosted-review-copy'

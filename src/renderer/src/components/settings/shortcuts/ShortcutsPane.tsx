@@ -26,12 +26,15 @@ import type {
 } from '../../../../../shared/keybindings/types'
 import { appStoreActions } from '@/store/actions'
 import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
+import { isDeveloperToolKeybindingAction } from '#shared/keybindings/keybinding-feature-gates'
 
 const EMPTY_COMMON_OVERRIDES: KeybindingOverrides = {}
 
 export function ShortcutsPane(): React.JSX.Element {
   const t = useTranslate()
   const searchQuery = useAppStoreKey('settingsSearchQuery')
+  const showDeveloperTools = useAppStoreKey('settings', showsDeveloperTools)
   const terminalShortcutPolicy = useAppStoreKey(
     'settings',
     (settings) => settings?.terminalShortcutPolicy ?? 'orca-first'
@@ -72,7 +75,11 @@ export function ShortcutsPane(): React.JSX.Element {
   const [shortcutFilter, setShortcutFilter] = useState<ShortcutFilter>('all')
   const shortcutSearchRef = useRef<HTMLInputElement>(null)
 
-  if (!agentDashboardEnabled && recordingActionId === 'dashboard.toggle') {
+  if (
+    recordingActionId &&
+    ((!agentDashboardEnabled && recordingActionId === 'dashboard.toggle') ||
+      (!showDeveloperTools && isDeveloperToolKeybindingAction(recordingActionId)))
+  ) {
     setRecordingActionId(null)
     setRecordingBindingIndex(null)
   }
@@ -93,6 +100,7 @@ export function ShortcutsPane(): React.JSX.Element {
           managedBrowserCreationEnabled,
           mobileEmulatorCreationEnabled,
           agentDashboardEnabled,
+          showDeveloperTools,
           settingsSearchQuery: searchQuery,
           shortcutQuery,
           shortcutFilter
@@ -111,6 +119,7 @@ export function ShortcutsPane(): React.JSX.Element {
       searchQuery,
       shortcutFilter,
       shortcutQuery,
+      showDeveloperTools,
       t,
       terminalShortcutPolicy
     ]
@@ -175,7 +184,8 @@ export function ShortcutsPane(): React.JSX.Element {
     setRecordingActionId((current) => clearRecordingActionForShortcutMutation(current, actionId))
   }
 
-  const showPolicy = matchesSettingsSearch(searchQuery, getTerminalShortcutPolicySearchEntry())
+  const showPolicy =
+    showDeveloperTools && matchesSettingsSearch(searchQuery, getTerminalShortcutPolicySearchEntry())
 
   return (
     <div className="@container/shortcuts flex h-full min-h-0 flex-col gap-6 overflow-hidden">

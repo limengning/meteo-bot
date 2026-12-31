@@ -6,7 +6,7 @@ import { ArrowUpRight } from 'lucide-react-native'
 import { botLinearWorkspaces, type BotLinearLink } from '../../../../src/shared/bot-types'
 import type { ConnectorLinearWorkspace } from '../../../../src/shared/connector-bot-linear-contract'
 import { BOT_LINEAR_OFF } from '../../../../src/shared/connector-bot-linear-contract'
-import { BOT_CONNECTOR_NAMES } from '../../../../src/shared/bots/create/bot-templates'
+import { CONNECTOR_SOURCE_NAMES } from '../../../../src/shared/connectors/external-conversation-link'
 import { MobileStateView } from '../../components/feedback/MobileStateView'
 import { ListRow } from '../../components/list/ListGroup'
 import { SheetHeader } from '../../components/nav-bar/SheetHeader'
@@ -238,7 +238,7 @@ export function MobileBotLinearSetup(props: {
             >
               <ListRow
                 leading={<MobileConnectorLogo source="linear" size={20} />}
-                title={BOT_CONNECTOR_NAMES.linear}
+                title={CONNECTOR_SOURCE_NAMES.linear}
                 subtitle={t(
                   'bots.linear.connect.pickSubtitle',
                   'Pick the workspace {{name}} works in',

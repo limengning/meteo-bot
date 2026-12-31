@@ -25,8 +25,8 @@ import { MobileNewBotSources } from './MobileNewBotSources'
 import { MobileBotImportSheet, type BotImportFrom } from './MobileBotImportSheet'
 import { MobileBotShareReceiveSheet } from '../sharing/MobileBotShareReceiveSheet'
 import { useBotImportSources } from './bot-import-host-reads'
-import { BOT_NAME_MAX_LENGTH, type BotAgent } from '../../../../src/shared/bot-types'
-import { AGENT_SELECTION_UI_VISIBLE } from '../../../../src/shared/agent-launch/agent-selection-visibility'
+import { BOT_NAME_MAX_LENGTH } from '../../../../src/shared/bot-types'
+import { WORKBENCH_AGENT } from '../../../../src/shared/agent-launch/workbench-agent'
 import { botCreate } from '../core/bot-sheet-operations'
 import { sendBotCreate } from '../core/send-bot-create'
 import type { ListedBot, PhoneBot } from '../core/host-bots-operations'
@@ -35,11 +35,7 @@ import type { NewBotComputer } from './new-bot-computers'
 import { groupFieldStylesSheet } from '../../components/composer-input/composer-input-styles'
 import {
   newBotComputerNote,
-  NewBotAgentRow,
-  NewBotAskedAgentNote,
-  keptAgent,
   type NewBotSeed,
-  NewBotAgentSheet,
   NewBotComputerSheet,
   NewBotPicture,
   NewBotImportUpdateNotice,
@@ -95,8 +91,6 @@ function NewBotForm(props: NewBotSheetProps) {
   const [typedName, setTypedName] = useState<string | null>(null)
   const [purpose, setPurpose] = useState('')
   const [computerId, setComputerId] = useState(props.computerId)
-  // The owner's own pick; until then the seed's agent (`keptAgent`).
-  const [picked, setPicked] = useState<BotAgent | undefined>()
   const [draftAvatar, setDraftAvatar] = useState(() =>
     seed?.proposal.mascot && isBotMascotId(seed.proposal.mascot)
       ? mascotAvatar(seed.proposal.mascot)
@@ -111,9 +105,9 @@ function NewBotForm(props: NewBotSheetProps) {
   const proposal = seed?.proposal ?? choice?.proposal
   const name = typedName ?? proposal?.name ?? ''
   const avatar = choice?.avatar ?? draftAvatar
-  const [picking, setPicking] = useState<'template' | 'computer' | 'agent' | null>(null)
+  const [picking, setPicking] = useState<'template' | 'computer' | null>(null)
   // While the computer makes the bot the form stays as it is, as the desktop dialog does.
-  const pick = (next: 'template' | 'computer' | 'agent') => {
+  const pick = (next: 'template' | 'computer') => {
     if (!creating) {
       setPicking(next)
     }
@@ -133,10 +127,7 @@ function NewBotForm(props: NewBotSheetProps) {
   const answer = useNewBotAgentChoices(client)
   const choices = answer?.agents ?? null
   const importRead = useBotImportSources(seed ? null : client)
-  // The kept agent moves to the computer's default (else by rank) when it lacks it, as does none
-  // kept; until it answers, the kept one shows.
-  const kept = keptAgent(picked, seed, answer)
-  const agent = kept ?? answer?.defaultAgent ?? choices?.[0] ?? 'claude'
+  const agent = WORKBENCH_AGENT
   const otherAccount = useOtherOrcaAccount(
     computer?.hostId.startsWith('runtime:') ? client : null,
     computer ? props.pairedClientFor(computer.id) : null
@@ -150,7 +141,7 @@ function NewBotForm(props: NewBotSheetProps) {
   const trimmed = name.trim()
   const template = botTemplate(proposal?.templateId)
   // Until the computer says which agents it has, or when it has none, it makes no bot, as the desktop's New bot.
-  const agentsReady = client !== null && choices !== null && choices.length > 0
+  const agentsReady = client !== null && choices?.includes(agent) === true
   const ready = trimmed.length > 0 && agentsReady
 
   // An import names its bot on its own page.
@@ -230,30 +221,17 @@ function NewBotForm(props: NewBotSheetProps) {
       }}
     />
   )
-  const pickerRows = [
-    ...(choosesComputer
-      ? [
-          <NewBotRunsOnRow
-            key="runs-on"
-            computer={computer}
-            locked={locked || (!listed && props.computers.length === 0)}
-            busy={creating}
-            onPick={() => pick('computer')}
-          />
-        ]
-      : []),
-    ...(AGENT_SELECTION_UI_VISIBLE
-      ? [
-          <NewBotAgentRow
-            key="agent"
-            agent={agentsReady ? agent : null}
-            loading={client !== null && choices === null}
-            busy={creating}
-            onPick={() => pick('agent')}
-          />
-        ]
-      : [])
-  ]
+  const pickerRows = choosesComputer
+    ? [
+        <NewBotRunsOnRow
+          key="runs-on"
+          computer={computer}
+          locked={locked || (!listed && props.computers.length === 0)}
+          busy={creating}
+          onPick={() => pick('computer')}
+        />
+      ]
+    : []
   const note =
     computer?.refusal ??
     newBotComputerNote(t, {
@@ -261,7 +239,7 @@ function NewBotForm(props: NewBotSheetProps) {
       reachable: client !== null,
       canSwitch,
       otherAccount,
-      noAgents: choices?.length === 0
+      noAgents: choices !== null && !choices.includes(agent)
     })
   const pickerNote = note ? <SettingsNote>{note}</SettingsNote> : null
 
@@ -301,16 +279,6 @@ function NewBotForm(props: NewBotSheetProps) {
         }}
         onClose={() => setPicking(null)}
       />
-      {AGENT_SELECTION_UI_VISIBLE ? (
-        <NewBotAgentSheet
-          visible={props.visible && picking === 'agent'}
-          hostLabel={computer?.label ?? ''}
-          agents={choices?.length ? choices : [agent]}
-          chosen={agent}
-          onPick={setPicked}
-          onClose={() => setPicking(null)}
-        />
-      ) : null}
       <MobileBotImportSheet
         // A folder or pick from one computer never goes to another.
         key={computerId ?? ''}
@@ -415,7 +383,6 @@ function NewBotForm(props: NewBotSheetProps) {
           {pickerRows}
         </ListGroup>
         {pickerNote}
-        <NewBotAskedAgentNote seed={seed} picked={picked} answer={answer} on={computer?.label} />
         {proposal?.worktrees?.length ? (
           <SettingsNote>
             {t('bots.new.takesOverList', 'Takes over {{names}}. Their agents keep running.', {

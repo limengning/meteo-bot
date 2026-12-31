@@ -1,9 +1,6 @@
-// Settings › Connectors: the desktop's BotConnectorsSection as a page inside the bot's settings, from the same
-// list in its order: each Slack workspace, Linear workspace and GitHub org, Google, Webhooks, each app signed in
-// through Composio, then the apps the bot has as tools.
 import { useState, type ReactNode } from 'react'
 import { Plus } from 'lucide-react-native'
-import { botLinearWorkspaces, botSlackApps } from '../../../../src/shared/bot-types'
+import { botSlackApps } from '../../../../src/shared/bot-types'
 import type { BotUpdateParams } from '../../../../src/shared/rpc-contract/bots-params'
 import { ListRow, LIST_LEADING_INSET } from '../../components/list/ListGroup'
 import { SheetHeader } from '../../components/nav-bar/SheetHeader'
@@ -42,6 +39,7 @@ import { usePhoneBotSlack } from './use-phone-bot-slack'
 import { MobileBotConnectorToolPages } from './MobileBotConnectorToolPages'
 import { useBotToolsPage } from '../tools/use-bot-tools-page'
 import { PushLevels } from '../../components/bottom-drawer/BottomDrawer'
+import { useLegacyWorkflows } from '../../tasks/screen-state/use-legacy-workflows'
 
 type ConnectorsContext = {
   client: RpcClient | null
@@ -113,7 +111,12 @@ function ConnectorsPage(
   const colors = useMobileColors()
   const t = useMobileTranslation()
   const { bot, reads, hostKey } = props.routeBot
-  const [page, setPage] = useState<Page>(props.initialPage ?? { kind: 'list' })
+  const legacy = useLegacyWorkflows()
+  const [pickedPage, setPage] = useState<Page>(props.initialPage ?? { kind: 'list' })
+  const page =
+    !legacy && /^(slack|linear|github)(-|$)/.test(pickedPage.kind)
+      ? { kind: 'list' as const }
+      : pickedPage
   const chatApps = useRouteCapability(BOTS_CHAT_APP_PEOPLE_RUNTIME_CAPABILITY)
   const iMessage = usePhoneIMessage(props.client, hostKey, chatApps, reads)
   const list = () => setPage({ kind: 'list' })
@@ -131,22 +134,14 @@ function ConnectorsPage(
     hostKey,
     bot.id,
     reads,
-    slackApps.length > 0 || bot.slackPending !== undefined || page.kind === 'slack-setup'
+    page.kind === 'slack' || page.kind === 'slack-setup'
   )
   const linearPages = page.kind === 'linear' || page.kind === 'linear-setup'
-  const linear = usePhoneLinearAccount(
-    props.client,
-    hostKey,
-    botLinearWorkspaces(bot).length > 0 || linearPages,
-    reads
-  )
+  const linear = usePhoneLinearAccount(props.client, hostKey, linearPages, reads)
   const github = usePhoneGitHubAccount(
     props.client,
     hostKey,
-    bot.github !== null ||
-      page.kind === 'github' ||
-      page.kind === 'github-setup' ||
-      page.kind === 'add',
+    page.kind === 'github' || page.kind === 'github-setup',
     reads
   )
   const google = usePhoneGoogleStatus(
@@ -159,8 +154,6 @@ function ConnectorsPage(
   // Only the apps' URL servers are checked, as the desktop's Connectors does.
   const tools = useBotToolsPage(props.client, bot.id, 'apps', reads, hostKey)
   const hostBots = useHostBotsEntry(hostKey)?.bots ?? []
-  const githubState = github.view.status === 'ready' ? github.view.value : null
-  const githubInstallUrl = githubState?.installUrl ?? null
 
   // Each connector page slides in over the one it opened from.
   const levelNode = (): ReactNode => {
@@ -274,7 +267,6 @@ function ConnectorsPage(
           setPage={setPage}
           tools={tools}
           composio={composio}
-          githubInstallUrl={githubInstallUrl}
           hasWebhooks={props.webhooksRow !== null}
           onAskInChat={props.onAskInChat}
         />
@@ -284,9 +276,6 @@ function ConnectorsPage(
     const iMessageCard = iMessage.view.status === 'ready' ? iMessage.view.value : null
     const rows = connectorRows({
       bot,
-      slack: slack.view,
-      linear: linear.view,
-      githubState,
       googleEmails: (google.status?.accounts ?? []).map((account) => account.email),
       composio,
       iMessage: iMessageCard?.botId === bot.id ? iMessageCard : null,
@@ -296,7 +285,6 @@ function ConnectorsPage(
       hostName: props.hostName,
       online: props.online,
       setPage,
-      save: props.online ? props.save : null,
       t,
       colors
     })

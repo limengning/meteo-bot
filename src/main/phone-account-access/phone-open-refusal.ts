@@ -1,5 +1,4 @@
 import type { ComputerRefusal } from '../../shared/connector-computer-contract'
-import type { ConnectorRuntimeKind } from '../connector-cloud/connector-machine'
 
 /** Whether this phone may open this computer: null, or why not. Every rule on that belongs here. */
 export function phoneOpenRefusal(facts: {
@@ -9,7 +8,6 @@ export function phoneOpenRefusal(facts: {
   account: string | null
   /** The ended phone sign-ins, as Orca Cloud last listed them. */
   removedSessionIds: readonly string[]
-  kind: ConnectorRuntimeKind
   /** A company turned Orca Relay off. */
   relayBlocked: boolean
 }): ComputerRefusal | null {
@@ -18,9 +16,6 @@ export function phoneOpenRefusal(facts: {
   }
   if (facts.removedSessionIds.includes(facts.phone.sessionId)) {
     return 'phone_removed'
-  }
-  if (facts.kind !== 'desktop') {
-    return 'failed'
   }
   return facts.relayBlocked ? 'company_rule' : null
 }

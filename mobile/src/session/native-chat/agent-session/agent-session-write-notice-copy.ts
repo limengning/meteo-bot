@@ -147,6 +147,7 @@ function baseWriteNoticeSentences(
       t('session.writeNotice.reattachFiles', 'Remove them and attach them again.'),
     conversationCleared: () =>
       t('session.writeNotice.conversationCleared', 'This conversation has been cleared.'),
+    chatReadOnly: () => t('session.writeNotice.chatReadOnly', 'This chat is read-only.'),
     openCurrentConversation: () =>
       t(
         'session.writeNotice.openCurrentConversation',

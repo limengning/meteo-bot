@@ -2,6 +2,7 @@ const REQUEST_TIMEOUT_MS = 15_000
 
 /** `status` null: no answer came, so the service may or may not have acted. */
 export type ServiceAnswer = { status: number | null; body?: unknown; date?: string | null }
+export type ServiceRequest = typeof askService
 
 /** One request to Orca Cloud: a POST with a body, or a GET. Never logs, as each address and body can hold a secret. */
 export async function askService(

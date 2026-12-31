@@ -20,12 +20,15 @@ import { buildPiRpcLaunch } from './launch/rpc-launch'
 
 export async function resolvePiStartLaunch(
   deps: Pick<PiRpcSessionAdapterDeps, 'resolveLaunch'>,
-  { identity, spawnToken }: StructuredAgentSessionAcquireInput,
+  { identity, spawnToken, permissionMode }: StructuredAgentSessionAcquireInput,
   signal: AbortSignal
 ) {
   let launch: Awaited<ReturnType<PiRpcSessionAdapterDeps['resolveLaunch']>>
   try {
-    launch = await waitForPromiseWithSignal(deps.resolveLaunch({ identity, spawnToken }), signal)
+    launch = await waitForPromiseWithSignal(
+      deps.resolveLaunch({ identity, spawnToken, permissionMode }),
+      signal
+    )
   } catch (error) {
     // A start withdrawn while resolving is a close, not a failed preparation.
     throw signal.aborted ? new AgentSessionPreSpawnError(error) : launchPreparationFailure(error)

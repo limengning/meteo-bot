@@ -8,129 +8,8 @@
       name="description"
       content="imeteo 数字员工平台：气象台与服务中心十大岗位数字员工，定时值守自动产出会商分析、预报产品、预警文案与决策专报，成果一键云端分享。"
     />
+    <link rel="stylesheet" href="assets/site.css" />
     <style>
-      :root {
-        --brand: #4d6bfe;
-        --brand-2: #9c6bff;
-        --ink: #16192e;
-        --ink-2: #5b6172;
-        --line: #e8eaf3;
-        --bg: #ffffff;
-        --bg-alt: #f6f7fc;
-        --radius: 18px;
-        --shadow: 0 20px 60px rgba(35, 46, 111, 0.1);
-      }
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        font-family:
-          -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
-          'Microsoft YaHei', sans-serif;
-        color: var(--ink);
-        background: var(--bg);
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-        overflow-x: clip;
-      }
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-      img,
-      svg {
-        display: block;
-      }
-      .wrap {
-        max-width: 1180px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-
-      /* nav */
-      .nav {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        background: rgba(255, 255, 255, 0.82);
-        backdrop-filter: blur(14px);
-        border-bottom: 1px solid var(--line);
-      }
-      .nav-inner {
-        display: flex;
-        align-items: center;
-        height: 64px;
-        gap: 36px;
-      }
-      .logo {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-weight: 700;
-        font-size: 18px;
-      }
-      .logo-mark {
-        width: 32px;
-        height: 32px;
-        border-radius: 9px;
-        background: linear-gradient(135deg, var(--brand), var(--brand-2));
-        display: grid;
-        place-items: center;
-        color: #fff;
-      }
-      .nav-links {
-        display: flex;
-        gap: 28px;
-        font-size: 15px;
-        color: var(--ink-2);
-      }
-      .nav-links a:hover {
-        color: var(--ink);
-      }
-      .nav-cta {
-        margin-left: auto;
-        display: flex;
-        gap: 12px;
-        align-items: center;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        border-radius: 999px;
-        font-size: 15px;
-        font-weight: 600;
-        padding: 10px 22px;
-        cursor: pointer;
-        border: 1px solid transparent;
-        transition:
-          transform 0.15s ease,
-          box-shadow 0.15s ease,
-          background 0.15s ease;
-      }
-      .btn:hover {
-        transform: translateY(-1px);
-      }
-      .btn-primary {
-        color: #fff;
-        background: linear-gradient(135deg, var(--brand), var(--brand-2));
-        box-shadow: 0 10px 24px rgba(77, 107, 254, 0.3);
-      }
-      .btn-ghost {
-        color: var(--ink);
-        background: #fff;
-        border-color: var(--line);
-      }
-      .btn-ghost:hover {
-        border-color: #c9cfea;
-      }
-
       /* hero */
       .hero {
         position: relative;
@@ -171,18 +50,6 @@
         grid-template-columns: 1.02fr 0.98fr;
         gap: 56px;
         align-items: center;
-      }
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 13px;
-        color: var(--brand);
-        background: #eef1ff;
-        border: 1px solid #dfe5ff;
-        border-radius: 999px;
-        padding: 6px 14px;
-        font-weight: 600;
       }
       .hero h1 {
         font-size: clamp(34px, 5.2vw, 60px);
@@ -308,73 +175,8 @@
       section {
         padding: 88px 0;
       }
-      .sec-head {
-        text-align: center;
-        max-width: 660px;
-        margin: 0 auto 56px;
-      }
-      .sec-kicker {
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--brand);
-        letter-spacing: 0.12em;
-      }
-      .sec-head h2 {
-        font-size: clamp(26px, 3.4vw, 40px);
-        margin: 12px 0 14px;
-        font-weight: 800;
-      }
-      .sec-head p {
-        color: var(--ink-2);
-      }
       .alt {
         background: var(--bg-alt);
-      }
-
-      .grid-3 {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 22px;
-      }
-      .grid-2 {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 22px;
-      }
-      .card {
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        padding: 26px 24px;
-        transition:
-          transform 0.18s ease,
-          box-shadow 0.18s ease;
-      }
-      .card:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow);
-      }
-      .card h3 {
-        font-size: 17px;
-        margin: 14px 0 8px;
-        font-weight: 700;
-      }
-      .card p {
-        font-size: 14px;
-        color: var(--ink-2);
-      }
-      .icon-tile {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-        display: grid;
-        place-items: center;
-        background: #eef1ff;
-        color: var(--brand);
-      }
-      .card.violet .icon-tile {
-        background: #f3ebff;
-        color: var(--brand-2);
       }
       .card.teal .icon-tile {
         background: #e7f6f4;
@@ -577,36 +379,9 @@
         color: #9aa0b4;
       }
 
-      /* footer */
-      footer {
-        border-top: 1px solid var(--line);
-        padding: 40px 0 48px;
-        font-size: 13.5px;
-        color: var(--ink-2);
-      }
-      .foot-grid {
-        display: flex;
-        justify-content: space-between;
-        gap: 32px;
-        flex-wrap: wrap;
-      }
-      footer a:hover {
-        color: var(--ink);
-      }
-      .foot-links {
-        display: flex;
-        gap: 22px;
-      }
-
       @media (max-width: 960px) {
-        .nav-links {
-          display: none;
-        }
         .hero-grid {
           grid-template-columns: 1fr;
-        }
-        .grid-3 {
-          grid-template-columns: 1fr 1fr;
         }
         .dl {
           flex-direction: column;
@@ -617,30 +392,12 @@
         }
       }
       @media (max-width: 620px) {
-        .grid-3,
-        .grid-2 {
-          grid-template-columns: 1fr;
-        }
         .hero {
           padding-top: 56px;
         }
         .hero-stats {
           flex-wrap: wrap;
           gap: 22px;
-        }
-        .nav-cta .btn-ghost {
-          display: none;
-        }
-        .nav .btn-primary {
-          padding: 8px 16px;
-          font-size: 14px;
-        }
-        .nav-inner {
-          gap: 12px;
-          justify-content: space-between;
-        }
-        .wrap {
-          padding: 0 18px;
         }
       }
     </style>
@@ -669,17 +426,12 @@
         <div class="nav-links">
           <a href="#roles">数字员工</a>
           <a href="#features">产品能力</a>
-          <a href="#open">开放平台</a>
+          <a href="/open">开放平台</a>
           <a href="#download">下载</a>
         </div>
         <div class="nav-cta">
-          <a
-            class="btn btn-ghost"
-            href="https://bot.6980.site/v1/desktop/auth/authorize?client_id=orca-desktop"
-            title="桌面端登录入口"
-            >登录</a
-          >
-          <a class="btn btn-primary" href="#download">免费下载</a>
+          <a class="btn btn-ghost" href="/console/login">登录</a>
+          <a class="btn btn-primary" href="/console/register">注册</a>
         </div>
       </div>
     </nav>
@@ -1013,10 +765,8 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-kicker">OPEN PLATFORM</div>
-          <h2>开放平台：智云的能力生态</h2>
-          <p>
-            开发者在开放平台发布技能与连接器，每一台智云桌面端即装即用；安全扫描全程把关，能力生长在生态上。
-          </p>
+          <h2>imeteo 开放平台</h2>
+          <p>在市场查找技能和 MCP 连接器，也可以登录 imeteo 账号，发布自己的技能和连接器。</p>
         </div>
         <div class="grid-3">
           <div class="card">
@@ -1037,7 +787,7 @@
             </div>
             <h3>技能市场</h3>
             <p>
-              为数字员工装上新能力。开发者上传技能，通过安全扫描后发布上线；桌面端技能市场一键安装，开箱即用。
+              为数字员工添加新技能。技能包通过安全扫描并上线后，就能在桌面端的技能市场找到并安装。
             </p>
           </div>
           <div class="card violet">
@@ -1078,15 +828,17 @@
                 <path d="M7 9l3 3-3 3M12 15h5" />
               </svg>
             </div>
-            <h3>开发者控制台</h3>
+            <h3>个人中心</h3>
             <p>
-              官网账号即开发者身份：上传、扫描、发布封装成一键操作；技能归属保护与版本管理，改了就发、发了就能用。
+              官网、桌面端和手机端共用一个账号。登录后即可管理自己发布的技能和连接器，查看上线状态。
             </p>
           </div>
         </div>
         <div class="open-cta">
           <a class="btn btn-primary" href="/open">前往开放平台</a>
-          <div class="sub">使用官网账号登录开发者控制台，即可发布你的第一个技能</div>
+          <div class="sub">
+            <a href="/console">个人中心</a> · <a href="/console/register">注册账号</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1108,7 +860,7 @@
                   d="M3 5.5l7.5-.7v6.7H3zM3 12.5h7.5v6.7L3 18.5zM11.5 4.7L21 4v7.5h-9.5zM11.5 12.5H21V20l-9.5-.8z"
                 />
               </svg>
-              <span>Windows 下载<small>v1.4.214 · Windows 10 及以上 · 64 位</small></span>
+              <span>Windows 下载<small>v1.4.216 · Windows 10 及以上 · 64 位</small></span>
             </a>
             <a class="dl-btn" href="#" title="安装包整理中">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -1124,6 +876,22 @@
       </div>
     </section>
 
+    <section id="mobile-download">
+      <div class="wrap">
+        <div class="dl">
+          <div>
+            <h2>下载 imeteo 手机端</h2>
+            <p>手机和主机登录同一官网账号，即可打开主机上正在运行的会话，无需扫码。</p>
+          </div>
+          <div class="dl-btns">
+            <a class="dl-btn" href="/v1/mobile/downloads/android">Android APK</a>
+            <a class="dl-btn" href="/v1/mobile/downloads/ios">iOS App Store</a>
+            <a class="dl-btn" href="/v1/mobile/downloads/harmony">鸿蒙 HAP</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <div class="wrap foot-grid">
         <div>
@@ -1134,9 +902,11 @@
         <div class="foot-links">
           <a href="#roles">数字员工</a>
           <a href="#features">产品能力</a>
-          <a href="#open">开放平台</a>
+          <a href="/open">开放平台</a>
           <a href="#download">下载</a>
-          <a href="https://bot.6980.site/v1/desktop/auth/authorize?client_id=orca-desktop">登录</a>
+          <a href="#mobile-download">手机下载</a>
+          <a href="/console/login">登录</a>
+          <a href="/console/register">注册</a>
         </div>
       </div>
     </footer>

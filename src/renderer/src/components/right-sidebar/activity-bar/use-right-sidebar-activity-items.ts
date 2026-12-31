@@ -40,6 +40,7 @@ import type { Bot } from '../../../../../shared/bot-types'
 import { usePublishedBotsNeedsYou } from '../../bots/needs-you/bot-needs-you-published'
 import { useBotGroupMembers } from '../../bots/groups/use-bot-group-members'
 import { useCanViewTeammates } from '@/runtime/teammate-view/teammate-view-owner'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 
 export type RightSidebarActivityItems = {
   visibleItems: ActivityBarItem[]
@@ -90,6 +91,7 @@ export function useRightSidebarActivityItems({
   const explorerShortcut = useShortcutLabel('sidebar.explorer.toggle')
   const sourceControlShortcut = useShortcutLabel('sidebar.sourceControl.toggle')
   const portsShortcut = useShortcutLabel('sidebar.ports.toggle')
+  const showDeveloperTools = useAppStoreKey('settings', showsDeveloperTools)
   const creatingWorktree = useAppStore(selectWorktreeCreationSurfaceShown)
   const activeWorktreeId = useAppStore((s) =>
     rightSidebarOpen ? selectRightSidebarOwnerWorktreeId(s) : null
@@ -199,7 +201,8 @@ export function useRightSidebarActivityItems({
           hasRemoteHost,
           isBot,
           isGroupHome,
-          hasChatWorkers
+          hasChatWorkers,
+          showDeveloperTools
         }),
         (item) => activityItemStatus(item)
       ),
@@ -211,7 +214,8 @@ export function useRightSidebarActivityItems({
       hasRemoteHost,
       isBot,
       isGroupHome,
-      hasChatWorkers
+      hasChatWorkers,
+      showDeveloperTools
     ]
   )
 

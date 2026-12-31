@@ -29,8 +29,8 @@ the validation required before rolling out the updated images and host pins.
   when a registered target is superseded. The workflow that calls it holds read
   and invoke rights only, never those mutation permissions.
 - `apps/push` and `packages/push-contract`: the mobile push gateway that holds
-  the APNs key and sends to phones through APNs and FCM, and its wire contract.
-  Deployment and operations are owned by the private `stablyai/orca-cloud` repository.
+  provider credentials and sends to phones through APNs, FCM and Huawei Push Kit,
+  and its wire contract. Deploy a project-owned gateway for imeteo.
 - `packages/connector-contract`: the wire contract between imeteo and the
   connector service, which receives Slack, Linear and GitHub events for signed-in
   imeteo users. The hosted service is run by imeteo and is not in this repository; imeteo
@@ -49,7 +49,7 @@ key it uses for the relay, answering an encrypted challenge to mint a 24 hour
 session, then registers each paired phone's native push token and asks the
 gateway to push. The gateway queues each event as its own notification,
 enforces per-host quotas and request limits, and retires a
-registration as soon as Apple or Google reports the token unregistered.
+registration when the push provider reports the token invalid or unregistered.
 Provider push is the only ordinary mobile OS-banner path. The notification
 socket is retained only for live dismissal and reconnect tray reconciliation;
 it never creates or recovers banners. Desktop notification categories remain
@@ -65,8 +65,12 @@ and local development. Configure it with `ORCA_PUSH_PUBLIC_URL`, `ORCA_PUSH_FCM_
 `ORCA_PUSH_DATABASE_URL`, the three APNs variables (`ORCA_PUSH_APNS_KEY`,
 `ORCA_PUSH_APNS_KEY_ID`, `ORCA_PUSH_APPLE_TEAM_ID`, all three or none), and
 optionally `ORCA_PUSH_APNS_TOPIC`. The FCM credential comes from
-the runtime service account, so no key material is configured for Android. See
-[push gateway operations](https://github.com/stablyai/orca-cloud/blob/main/cloud/docs/push-gateway.md) for deployment and recovery.
+the runtime service account, so no key material is configured for Android.
+For HarmonyOS, set both `ORCA_PUSH_HARMONY_CLIENT_ID` and
+`ORCA_PUSH_HARMONY_SERVICE_ACCOUNT` (the AppGallery Connect service account JSON
+for `site.imeteo.mobile`). Keep the JSON in the gateway's secrets, not in the HAP.
+The gateway rejects HarmonyOS registrations until both are configured. Point
+the imeteo desktop host to the gateway with `ORCA_PUSH_GATEWAY_URL`.
 
 Logging is aggregate counters only. Tokens, notification titles, notification
 bodies, and full host fingerprints never reach a log line.

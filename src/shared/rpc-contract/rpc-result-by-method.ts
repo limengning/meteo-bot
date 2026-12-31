@@ -5,6 +5,8 @@ import type { BrowserRpcResults } from './browser/browser-rpc-results'
 import type { FileRpcResults } from './filesystem/file-rpc-results'
 import type { GoogleRpcResults } from './google-rpc-results'
 import type { ProjectRpcResults } from './projects/project-rpc-results'
+import type { MarketCatalogPage, MarketConnector, MarketRelease } from './market/market-params'
+import type { SkillInstallResult } from '../skills/installation/skill-install-contract'
 import type { RepoRpcResults } from './repo-rpc-results'
 import type { SkillRpcResults } from './skills/skill-rpc-results'
 import type { GitRpcResults } from './source-control/git-rpc-results'
@@ -18,6 +20,13 @@ import type { WorktreeRpcResults } from './workspaces/worktree-rpc-results'
  * What this version's host answers, checked against its handlers in rpc-result-type-parity.ts.
  * Nothing parses a reply, so an older host may still answer an older shape.
  */
+type MarketRpcResults = {
+  'market.catalog': MarketCatalogPage
+  'market.connector': MarketConnector
+  'market.skill': MarketRelease
+  'market.installSkill': SkillInstallResult
+}
+
 export type RpcResultByMethod = AccountRpcResults &
   AgentSessionRpcResults &
   ArtifactRpcResults &
@@ -26,6 +35,7 @@ export type RpcResultByMethod = AccountRpcResults &
   FileRpcResults &
   GitRpcResults &
   GoogleRpcResults &
+  MarketRpcResults &
   ProjectRpcResults &
   RepoRpcResults &
   SkillRpcResults &

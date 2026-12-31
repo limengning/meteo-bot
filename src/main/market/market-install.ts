@@ -1,162 +1,138 @@
-import { mkdir, rm, stat, writeFile } from 'node:fs/promises'
-import { randomUUID } from 'node:crypto'
-import { join } from 'node:path'
-import { app } from 'electron'
+import { createReadStream } from 'node:fs'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
 import { unzipSync } from 'fflate'
+import type { MarketSkillInstall } from '#shared/rpc-contract/market/market-params'
+import { summarizeSkillMarkdown } from '#shared/skills/discovery/skill-metadata'
+import type { SkillInstallResult } from '#shared/skills/installation/skill-install-contract'
 import {
-  SKILL_INSTALL_CAPABILITY,
-  SKILL_INSTALL_UPDATE_REQUIRED_MESSAGE
-} from '../../shared/skills/capabilities/skill-install-capability'
-import type { SkillInstallRequest } from '../../shared/skills/installation/skill-install-contract'
-import { getRuntimeEnvironmentStatus } from '../runtime/environments/status/runtime-environment-status-probe'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
-import { installSkillOnRemoteRuntime } from '../skills/runtime-transfer/skill-remote-installation'
-import { downloadMarketSkillZip, fetchMarketSkill } from './market-client'
+  rejectSkillPackagePathCollisions,
+  validateSkillPackageName,
+  validateSkillPackagePath
+} from '#shared/skills/packages/skill-package-manifest'
+import type { RuntimeSkillCommandSurface } from '../runtime/integrations/skill/runtime-skill-command-contract'
+import { SKILL_PACKAGE_OBSERVATION_LIMITS } from '../skills/package-archive/skill-package-identity'
+import { downloadMarketSkillZip } from './market-client'
 
-export type MarketInstallInput = {
-  skillName: string
-  operationId: string
-  destination: SkillInstallRequest['destination']
-  providers?: string[]
-  environmentId?: string
-  conflictResolution?: 'replace-unmodified' | 'replace-and-discard-local' | 'cancel'
+async function extractMarketSkill(zip: Uint8Array, directory: string, name: string) {
+  const limits = SKILL_PACKAGE_OBSERVATION_LIMITS
+  const seen = new Set<string>()
+  let expectedBytes = 0
+  let fileCount = 0
+  const unpacked = unzipSync(zip, {
+    filter: (entry) => {
+      const isDirectory = entry.name.endsWith('/')
+      validateSkillPackagePath(isDirectory ? entry.name.slice(0, -1) : entry.name)
+      if (seen.has(entry.name)) {
+        throw new Error('market-package-path-collision')
+      }
+      seen.add(entry.name)
+      const size = entry.compression === 0 ? entry.size : entry.originalSize
+      expectedBytes += size
+      fileCount += Number(!isDirectory)
+      if (
+        seen.size > limits.maximumEntries ||
+        fileCount > limits.maximumFiles ||
+        expectedBytes > limits.maximumTotalBytes ||
+        size > limits.maximumSingleFileBytes
+      ) {
+        throw new Error('market-package-too-large')
+      }
+      if (((entry.attrs >>> 16) & 0o170000) === 0o120000) {
+        throw new Error('market-package-symlink')
+      }
+      return !isDirectory
+    }
+  })
+  const entries = Object.entries(unpacked)
+  const manifests = entries.filter(([path]) => path.split('/').at(-1) === 'SKILL.md')
+  const manifest = manifests[0]
+  if (manifests.length !== 1 || !manifest) {
+    throw new Error('skill-package-skill-markdown-required')
+  }
+  if (summarizeSkillMarkdown(Buffer.from(manifest[1]).toString('utf8')).name !== name) {
+    throw new Error('market-package-name-mismatch')
+  }
+  const prefix = manifest[0].slice(0, -'SKILL.md'.length)
+  if (entries.some(([path]) => !path.startsWith(prefix))) {
+    throw new Error('market-package-mixed-directories')
+  }
+  rejectSkillPackagePathCollisions(
+    entries.map(([path]) => path.slice(prefix.length)),
+    'skill-package'
+  )
+  for (const [path, bytes] of entries) {
+    const destination = join(directory, ...path.slice(prefix.length).split('/'))
+    await mkdir(dirname(destination), { recursive: true, mode: 0o700 })
+    await writeFile(destination, bytes, { flag: 'wx', mode: 0o600 })
+  }
 }
 
-/**
- * Market skills install by converting the market's raw skill zip into Orca's
- * own package format with the app's packager, then staging through the
- * trusted upload channel (the market origin lives only in the main process;
- * the renderer passes just the skill name; the archive sha256 is verified by
- * the install pipeline against the packager output).
- */
 export async function installMarketSkill(
-  runtime: OrcaRuntimeService,
-  input: MarketInstallInput,
+  runtime: Pick<
+    RuntimeSkillCommandSurface,
+    | 'beginSkillUpload'
+    | 'appendSkillUploadChunk'
+    | 'commitSkillUpload'
+    | 'cancelSkillUpload'
+    | 'installSharedSkillRequest'
+  >,
+  input: MarketSkillInstall,
   signal?: AbortSignal
-) {
-  const detail = await fetchMarketSkill(input.skillName)
-  const download = await downloadMarketSkillZip(input.skillName)
-  const version = (detail.latestVersion ?? download.version ?? 'latest').replace(
-    /[^A-Za-z0-9_-]/g,
-    '-'
-  )
-
-  const workDir = join(app.getPath('userData'), 'market-downloads', randomUUID())
-  const sourceDir = join(workDir, 'skill')
+): Promise<SkillInstallResult> {
+  validateSkillPackageName(input.name)
+  const download = await downloadMarketSkillZip(input.name, input.version, signal)
+  const workDir = await mkdtemp(join(tmpdir(), 'imeteo-market-skill-'))
+  const sourceDirectory = join(workDir, 'skill')
   const archivePath = join(workDir, 'package.tar.gz')
-  await mkdir(sourceDir, { recursive: true, mode: 0o700 })
-
   try {
-    // Nacos zips usually nest entries under one top folder; strip it so SKILL.md sits at the root.
-    const entries = unzipSync(download.bytes)
-    const paths = Object.keys(entries).filter((key) => !key.endsWith('/'))
-    const prefix = paths.length
-      ? paths.reduce(
-          (acc, p) => {
-            while (acc && !p.startsWith(`${acc}/`)) {
-              acc = acc.slice(0, acc.lastIndexOf('/'))
-            }
-            return acc
-          },
-          paths[0].split('/')[0] ?? ''
-        )
-      : ''
-    for (const [entryPath, bytes] of Object.entries(entries)) {
-      if (entryPath.endsWith('/')) {
-        continue
-      }
-      const relative =
-        prefix && entryPath.startsWith(`${prefix}/`)
-          ? entryPath.slice(prefix.length + 1)
-          : entryPath
-      if (!relative || relative.includes('..')) {
-        continue
-      }
-      const target = join(sourceDir, relative)
-      await mkdir(join(target, '..'), { recursive: true, mode: 0o700 })
-      await writeFile(target, bytes)
-    }
-
-    // 动态导入：打包器静态触达 plugins 分块，会触发主进程分块隔离守卫
+    await extractMarketSkill(download, sourceDirectory, input.name)
+    signal?.throwIfAborted()
     const { createSkillPackageArchive } =
       await import('../skills/package-archive/skill-package-creation')
     const created = await createSkillPackageArchive({
-      sourceDirectory: sourceDir,
+      sourceDirectory,
       archivePath,
-      packageId: packageId(input.skillName),
-      versionId: version
+      packageId: `market_${input.name}`,
+      versionId: input.version.replaceAll('_', '__').replaceAll('.', '_d').replaceAll('+', '_p')
     })
-    const archiveBytes = await stat(archivePath)
-    if (archiveBytes.size > 40 * 1024 * 1024) {
-      throw new Error('market-package-too-large')
-    }
-
-    const packageIdentity = {
-      packageId: packageId(input.skillName),
-      versionId: version,
+    const identity = {
+      packageId: created.manifest.packageId,
+      versionId: created.manifest.versionId,
       packageDigest: created.manifest.packageDigest,
       archiveSha256: created.archiveSha256,
       compressedBytes: created.compressedBytes
     }
-    const begin = await runtime.beginSkillUpload({ package: packageIdentity })
-    const chunkBytes = begin.chunkBytes > 0 ? begin.chunkBytes : 256 * 1024
-    const archiveData = await import('node:fs/promises').then((m) => m.readFile(archivePath))
+    signal?.throwIfAborted()
+    const upload = await runtime.beginSkillUpload({ package: identity })
     try {
+      const stream = createReadStream(archivePath, { highWaterMark: upload.chunkBytes, signal })
       let offset = 0
-      while (offset < archiveData.length) {
-        const chunk = archiveData.subarray(offset, offset + chunkBytes)
+      for await (const chunk of stream) {
+        const bytes = Buffer.from(chunk)
         await runtime.appendSkillUploadChunk({
-          uploadId: begin.uploadId,
+          uploadId: upload.uploadId,
           offset,
-          bytesBase64: Buffer.from(chunk).toString('base64')
+          bytesBase64: bytes.toString('base64')
         })
-        offset += chunk.length
-        if (signal?.aborted) {
-          throw new Error('skill-install-cancelled')
-        }
+        offset += bytes.length
       }
-      await runtime.commitSkillUpload(begin.uploadId)
-    } catch (error) {
-      await runtime.cancelSkillUpload(begin.uploadId).catch(() => {})
-      throw error
-    }
-
-    const request: SkillInstallRequest = {
-      operationId: input.operationId,
-      package: packageIdentity,
-      ingress: { kind: 'staged-upload', uploadId: begin.uploadId },
-      destination: input.destination,
-      ...(input.providers ? { providers: input.providers } : {}),
-      conflictResolution: input.conflictResolution
-    }
-    if (!input.environmentId) {
-      return { status: 'ok' as const, value: await runtime.installSharedSkillRequest(request) }
-    }
-    const userDataPath = app.getPath('userData')
-    const status = await getRuntimeEnvironmentStatus(userDataPath, input.environmentId, 15_000)
-    if (
-      status.ok !== true ||
-      status.result.capabilities?.includes(SKILL_INSTALL_CAPABILITY) !== true
-    ) {
-      return { status: 'unsupported' as const, message: SKILL_INSTALL_UPDATE_REQUIRED_MESSAGE }
-    }
-    return {
-      status: 'ok' as const,
-      value: await installSkillOnRemoteRuntime({
-        userDataPath,
-        environmentId: input.environmentId,
-        request,
-        capabilities: status.result.capabilities ?? [],
-        requireHttps: app.isPackaged,
+      await runtime.commitSkillUpload(upload.uploadId)
+      return await runtime.installSharedSkillRequest(
+        {
+          operationId: input.operationId,
+          package: identity,
+          ingress: { kind: 'staged-upload', uploadId: upload.uploadId },
+          destination: { scope: 'global' },
+          conflictResolution: 'replace-unmodified'
+        },
         signal
-      })
+      )
+    } finally {
+      await runtime.cancelSkillUpload(upload.uploadId).catch(() => undefined)
     }
   } finally {
-    await rm(workDir, { recursive: true, force: true }).catch(() => {})
+    await rm(workDir, { recursive: true, force: true }).catch(() => undefined)
   }
-}
-
-function packageId(name: string): string {
-  // manifest 的 ID_PATTERN 不允许点号
-  return `market_${name}`.slice(0, 128)
 }

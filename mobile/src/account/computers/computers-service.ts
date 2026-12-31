@@ -10,13 +10,12 @@ import {
 } from '../../../../src/shared/connector-computer-contract'
 import { CONNECTOR_PATHS } from '../../../../src/shared/connectors/connector-cloud-paths'
 import type { PairingOffer } from '../../../../src/shared/remote-runtime/pairing/mobile-relay-pairing-offer'
-import { resolveMobileDeviceLabel } from '../../host-credentials/mobile-device-label'
 import { decodePairingUrl } from '../../pairing/pairing'
 import { decodeBase64Bytes } from '../../transport/encryption/base64-byte-codec'
 import { MOBILE_PAIRED_E2EE_PRIMITIVES } from '../../transport/encryption/mobile-paired-e2ee-primitives'
 import type { PhoneAccount, PhoneToken } from '../phone-account'
-import { askService, type ServiceAnswer } from '../service-request'
-import { RENEWABLE } from './phone-pass'
+import { askService, type ServiceAnswer, type ServiceRequest } from '../service-request'
+import { RENEWABLE } from './send-phone-pass'
 
 // The service holds a wait for 15 s.
 const WAIT_TIMEOUT_MS = 25_000
@@ -32,12 +31,13 @@ type Token = Extract<PhoneToken, { status: 'ok' }>
 /** Null when the list could not be had, whatever the reason: never the same as an empty one. */
 export async function listComputers(
   serviceUrl: string,
-  account: Tokens
+  account: Tokens,
+  request: ServiceRequest = askService
 ): Promise<ListedComputer[] | null> {
   let token = await account.freshToken()
   for (let tries = 0; tries < 2 && token.status === 'ok'; tries++) {
     const { accessToken } = token
-    const { status, body } = await askService(serviceUrl + CONNECTOR_PATHS.computers, {
+    const { status, body } = await request(serviceUrl + CONNECTOR_PATHS.computers, {
       accessToken
     })
     if (status !== 401) {
@@ -53,7 +53,9 @@ export async function askForCode(
   serviceUrl: string,
   account: Tokens,
   computerId: string,
-  signal: AbortSignal
+  signal: AbortSignal,
+  deviceName: string,
+  request: ServiceRequest = askService
 ): Promise<PairingOffer | OpenRefusal> {
   let refusedToken: string | undefined
   while (!signal.aborted) {
@@ -61,7 +63,7 @@ export async function askForCode(
     if (token.status !== 'ok') {
       return token.status === 'signed-out' ? 'signed-out' : 'unreachable'
     }
-    const answer = await askOnce(serviceUrl, token, computerId, signal)
+    const answer = await askOnce(serviceUrl, token, computerId, signal, deviceName, request)
     if (signal.aborted) {
       break
     }
@@ -81,24 +83,26 @@ async function askOnce(
   serviceUrl: string,
   { accessToken, phoneKey, phonePass }: Token,
   computerId: string,
-  signal: AbortSignal
+  signal: AbortSignal,
+  deviceName: string,
+  request: ServiceRequest
 ): Promise<PairingOffer | OpenRefusal | 'busy' | 'renew' | 'expired'> {
   const ask: ComputerOpenAsk = {
     v: 1,
     sealKey: phoneKey.publicKeyB64,
     phonePass: phonePass?.token,
-    deviceName: resolveMobileDeviceLabel()
+    deviceName
   }
   const path = `${CONNECTOR_PATHS.computers}/${encodeURIComponent(computerId)}/open`
-  const asked = await askService(serviceUrl + path, { body: ask, accessToken, signal })
-  const request = read(asked, ComputerOpenAskedSchema)
-  if (!request) {
+  const asked = await request(serviceUrl + path, { body: ask, accessToken, signal })
+  const open = read(asked, ComputerOpenAskedSchema)
+  if (!open) {
     return withoutAnswer(asked)
   }
-  const { requestId } = request
+  const { requestId } = open
   while (!signal.aborted) {
     const url = `${serviceUrl}${computerOpenPath(requestId)}?wait=1`
-    const waited = await askService(url, { accessToken, signal, timeoutMs: WAIT_TIMEOUT_MS })
+    const waited = await request(url, { accessToken, signal, timeoutMs: WAIT_TIMEOUT_MS })
     const state = read(waited, ComputerOpenStateSchema)
     if (!state) {
       return withoutAnswer(waited)

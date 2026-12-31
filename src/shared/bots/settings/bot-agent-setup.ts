@@ -4,6 +4,8 @@ import type { AutomationBotTarget } from '../../automation-bot-target'
 import { BOT_AGENTS, type Bot, type BotAgent } from '../../bot-types'
 import { BotLaunchSchema, botLaunchFromChoices } from '../chats/bot-launch'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
+import { WORKBENCH_AGENT } from '../../agent-launch/workbench-agent'
+import { withUnrecordedBotHomeAgents } from '../chats/bot-home-of'
 
 /** An agent with the launch that belongs to it; a launch never rides into another agent. */
 export const BotAgentSetupSchema = lazyZodSchema(() =>
@@ -35,10 +37,23 @@ export function botAutomationSetup(
   bot: Pick<Bot, 'agent' | 'launch'>
 ): BotAgentSetup & { own: boolean } {
   const own = target.runsIn === 'new' ? BotAgentSetupSchema.safeParse(target.agentSetup) : null
-  if (own?.success) {
+  if (own?.success && own.data.agent === WORKBENCH_AGENT) {
     return { ...own.data, own: true }
   }
-  return { agent: bot.agent, ...(bot.launch ? { launch: bot.launch } : {}), own: false }
+  return {
+    agent: WORKBENCH_AGENT,
+    ...(bot.agent === WORKBENCH_AGENT && bot.launch ? { launch: bot.launch } : {}),
+    own: false
+  }
+}
+
+export function botOnWorkbenchAgent(bot: Bot): Bot {
+  return bot.agent === WORKBENCH_AGENT
+    ? bot
+    : {
+        ...botOnSetup(withUnrecordedBotHomeAgents(bot, bot.agent), { agent: WORKBENCH_AGENT }),
+        permissionMode: bot.permissionMode ?? 'ask'
+      }
 }
 
 /** The bot as a conversation on `setup` runs it: same folder, identity, memory and connectors. An

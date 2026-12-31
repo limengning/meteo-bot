@@ -60,6 +60,7 @@ export function useAutomationEditorActions({
       name: '',
       prompt: '',
       agentId: defaultAgent,
+      surface: 'chat',
       extraAgentArgs: '',
       bot: null,
       projectId: target.projectId,
@@ -86,7 +87,6 @@ export function useAutomationEditorActions({
           preset: template.preset,
           time: template.time ?? baseDraft.time,
           dayOfWeek: template.dayOfWeek ?? baseDraft.dayOfWeek,
-          agentId: template.agentId ?? baseDraft.agentId,
           missedRunGraceMinutes: template.missedRunGraceMinutes ?? baseDraft.missedRunGraceMinutes
         }
       : baseDraft

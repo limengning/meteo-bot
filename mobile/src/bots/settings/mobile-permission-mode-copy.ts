@@ -1,12 +1,19 @@
 // A chat permission mode's name and what it does, in the phone's language. The keys and English match
 // the desktop composer's (native-chat-permission-mode-labels.ts), so both catalogs share translations.
 import type { AgentChatPermissionMode } from '../../../../src/shared/agent-launch/permissions/agent-chat-permission-mode'
+import { WORKBENCH_AGENT } from '../../../../src/shared/agent-launch/workbench-agent'
 import type { Translate } from '../../i18n/mobile-i18n'
 
-export function mobilePermissionModeLabel(mode: AgentChatPermissionMode, t: Translate): string {
+export function mobilePermissionModeLabel(
+  mode: AgentChatPermissionMode,
+  t: Translate,
+  agent?: string
+): string {
   switch (mode) {
     case 'ask':
-      return t('components.native-chat.composer.permissionAsk', 'Ask for approval')
+      return agent === WORKBENCH_AGENT
+        ? t('workbench.chatOnly', 'Chat only')
+        : t('components.native-chat.composer.permissionAsk', 'Ask for approval')
     case 'accept-edits':
       return t('components.native-chat.composer.permissionAcceptEdits', 'Accept edits')
     case 'auto':
@@ -23,6 +30,12 @@ export function mobilePermissionModeDescription(
 ): string {
   switch (mode) {
     case 'ask':
+      if (agent === WORKBENCH_AGENT) {
+        return t(
+          'workbench.chatOnlyDescription',
+          'Replies without running commands or using connectors and tools.'
+        )
+      }
       return agent === 'claude'
         ? t(
             'components.native-chat.composer.permissionAskDescription',
@@ -72,7 +85,7 @@ export function mobilePermissionModeCopy(
   t: Translate
 ): { label: string; description: string } {
   return {
-    label: mobilePermissionModeLabel(mode, t),
+    label: mobilePermissionModeLabel(mode, t, agent),
     description: mobilePermissionModeDescription(mode, agent, t)
   }
 }

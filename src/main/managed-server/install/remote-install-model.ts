@@ -11,6 +11,7 @@ import {
   ORCAD_VERSION_FILENAME
 } from '../../../shared/remote-runtime/orcad-distribution/orcad-artifacts'
 import { orcadStandaloneArtifactFilenames } from '../../../shared/remote-runtime/orcad-distribution/orcad-standalone-artifacts'
+import { PI_BUNDLED_RUNTIME_DIR } from '#shared/pi/pi-bundled-runtime'
 import {
   isWindowsRemoteHost,
   type RemoteHostPlatform
@@ -46,14 +47,25 @@ export const ORCAD_INSTALL_MODEL: RemoteInstallModel = {
   versionFilename: ORCAD_VERSION_FILENAME,
   installCompleteFilename: ORCAD_INSTALL_COMPLETE_FILENAME,
   // Pass the full target when known so non-compat Linux glibc slots require bin/orca-terminal-host.
-  requiredArtifacts: (host, target) =>
-    orcadArtifactFilenames(target ?? `${host.os}-${host.arch}`, [])
+  requiredArtifacts: (host, target) => requiredForTarget(orcadArtifactFilenames, host, target)
 }
 
 export const ORCAD_STANDALONE_INSTALL_MODEL: RemoteInstallModel = {
   ...ORCAD_INSTALL_MODEL,
   requiredArtifacts: (host, target) =>
-    orcadStandaloneArtifactFilenames(target ?? `${host.os}-${host.arch}`, [])
+    requiredForTarget(orcadStandaloneArtifactFilenames, host, target)
+}
+
+function requiredForTarget(
+  filenames: (target: string, assets: readonly string[]) => string[],
+  host: RemoteHostPlatform,
+  target?: string
+): string[] {
+  return target
+    ? filenames(target, [])
+    : filenames(host.relayPlatform, []).filter(
+        (file) => !file.startsWith(`${PI_BUNDLED_RUNTIME_DIR}/`)
+      )
 }
 
 export const REMOTE_INSTALL_MODELS: readonly RemoteInstallModel[] = [

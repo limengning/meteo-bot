@@ -2,7 +2,6 @@ import { automationCadenceLabel, automationNextRunDisplay } from '../details/aut
 import { useBots } from '@/lib/bot-catalog'
 import { automationWebhookUrlCopy } from '@/components/bots/webhooks/automation-webhook-url'
 import { automationTargetLabel } from '../authoring/automation-bot-target-label'
-import { automationAgentLabel, runsOnChatAgent } from '../authoring/automation-bot-runs-in-chat'
 import { AutomationWontFireMark } from '../details/AutomationWontFireNote'
 import {
   capturedAutomationOwner,
@@ -35,7 +34,6 @@ import {
 import { preloadAutomationsEditorDialog } from '../LazyAutomationsPageEditorDialog'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { cn } from '@/lib/class-names'
 import type { AutomationRun } from '../../../../../shared/automations/history/automation-run'
 import { getAutomationRunRepoId } from '../../../../../shared/automations/history/automation-run-identity'
@@ -167,10 +165,8 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
     'wslMovedProjects',
     (wslMovedProjects) => wslMovedProjectForAutomation(wslMovedProjects, automation)?.distro ?? null
   )
-  const onChatAgent = runsOnChatAgent(automation)
-  const agentLabel = automationAgentLabel(automation)
   const hostLabel = automationRowHostLabel(row, automationRepo, hostLabelById)
-  const agentTooltipLabel = `${agentLabel} · ${hostLabel} · ${formatAutomationUsageSummary(row.usageSummary ?? undefined, t, intlLocale)}`
+  const runTooltipLabel = `${hostLabel} · ${formatAutomationUsageSummary(row.usageSummary ?? undefined, t, intlLocale)}`
   const canRunNow = automationRunAvailability.canRunNow && allows(row, 'run')
   const lastRun = lastRunByAutomationId.get(automation.id)
   // Use the projected newest retained run when history is absent; the list does not download history.
@@ -286,16 +282,12 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
           <span className={cn(LIST_TABLE_STICKY_ROW_CELL_CLASS, 'gap-2.5')}>
             <Tooltip>
               <TooltipTrigger asChild>
-                <span className="flex shrink-0 items-center" aria-label={agentTooltipLabel}>
-                  {onChatAgent ? (
-                    <MessageSquare className="size-4 text-muted-foreground" aria-hidden />
-                  ) : (
-                    <AgentIcon agent={automation.agentId} size={16} />
-                  )}
+                <span className="flex shrink-0 items-center" aria-label={runTooltipLabel}>
+                  <MessageSquare className="size-4 text-muted-foreground" aria-hidden />
                 </span>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={4}>
-                {agentTooltipLabel}
+                {runTooltipLabel}
               </TooltipContent>
             </Tooltip>
             <span className="flex min-w-0 flex-col">

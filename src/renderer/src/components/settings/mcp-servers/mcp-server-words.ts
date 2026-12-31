@@ -10,8 +10,12 @@ import { isTuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent
 import type { McpWorkspacesSummary } from './mcp-server-workspace-choice'
 
 /** linear → Linear (the catalog's own name), my-tool → My tool. */
+const WORKBENCH_AGENT_SERVER_SUFFIX =
+  /\s*[-·—]?\s*(?:codex(?:\s*cli)?|opencode(?:\s*\d)?|claude(?:\s*code)?)$/i
+
 export function mcpServerTitle(name: string): string {
-  return MCP_SERVER_CATALOG.find((entry) => entry.id === name)?.name ?? botToolTitle(name)
+  const title = MCP_SERVER_CATALOG.find((entry) => entry.id === name)?.name ?? botToolTitle(name)
+  return title.replace(WORKBENCH_AGENT_SERVER_SUFFIX, '').trim() || title
 }
 
 /** The address without its scheme, or the command line. */
@@ -151,18 +155,18 @@ export function mcpAgentsSummary(
   if (on === null || total === null) {
     // Until the host lists its agents, only the ones turned off are known.
     return server.agentsOff.length === 0
-      ? t('settings.mcpServers.agents.all', 'All agents')
-      : t('settings.mcpServers.agents.someOff', '{{count}} agents off', {
+      ? t('settings.mcpServers.agents.allKnown', 'All digital employees')
+      : t('settings.mcpServers.agents.someOff', '{{count}} digital employees off', {
           count: server.agentsOff.length,
-          defaultValue_one: '{{count}} agent off'
+          defaultValue_one: '{{count}} digital employees off'
         })
   }
   if (on === total) {
     return t('settings.mcpServers.agents.all', 'All agents')
   }
   return on === 0
-    ? t('settings.mcpServers.agents.none', 'No agents')
-    : t('settings.mcpServers.agents.some', '{{on}} of {{total}} agents', { on, total })
+    ? t('settings.mcpServers.agents.none', 'No digital employees')
+    : t('settings.mcpServers.agents.some', '{{on}} of {{total}} digital employees', { on, total })
 }
 
 export function mcpWorkspacesSummaryText(summary: McpWorkspacesSummary, t: Translate): string {
@@ -192,9 +196,4 @@ export function mcpAgentProblemText(agent: string, problem: McpAgentProblem, t: 
 /** An agent as the host names it: Orca's label for one it knows, else the host's id. */
 export function mcpAgentLabel(agent: string): string {
   return isTuiAgent(agent) ? getAgentLabel(agent) : agent
-}
-
-/** "Claude Code, Codex and Gemini CLI". */
-export function mcpAgentNames(agents: readonly string[], locale: string): string {
-  return new Intl.ListFormat(locale, { type: 'conjunction' }).format(agents.map(mcpAgentLabel))
 }

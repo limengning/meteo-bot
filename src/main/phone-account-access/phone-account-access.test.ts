@@ -182,11 +182,10 @@ const opened = (index = 0, key = phone.secretKey, requestId = 'open-1') => {
   return url === null ? null : decodePairingOffer(url)
 }
 
-function build(kind: 'desktop' | 'serve' = 'desktop'): PhoneAccountAccess {
+function build(): PhoneAccountAccess {
   const passes = new PhonePassVerifier({ origin: AUTH, fetchImpl: authFetch })
   return new PhoneAccountAccess({
     cloud: connector,
-    kind,
     computer: () => ({
       name: 'Studio Mac',
       platform: 'darwin',
@@ -319,7 +318,7 @@ afterEach(async () => {
 })
 
 describe('when a computer calls Orca Cloud', () => {
-  it('makes no request signed out, switched off or on a server, and stops at once when turned off', async () => {
+  it('makes no request signed out or switched off, and stops at once when turned off', async () => {
     access.start()
     await settle(2 * HOUR_MS)
     signIn({ [ORCA_CLOUD_PHONE_SIGN_IN_FLAG]: false })
@@ -330,17 +329,13 @@ describe('when a computer calls Orca Cloud', () => {
     account = null
     signIn({ 'mobile.signInWithPass': true })
     await settle(2 * HOUR_MS)
-    const headless = build('serve')
-    account = 'ada'
     access.stop()
-    headless.start()
-    await settle(2 * HOUR_MS)
-    headless.stop()
     expect(cloud.requests).toEqual([])
     expect(auth.fetches).toEqual([])
     expect(connectorCloud.requests).toEqual([])
     expect(wake.dialed).toEqual([])
 
+    account = 'ada'
     access.start()
     await settle()
     expect(cloud.registered).toEqual([

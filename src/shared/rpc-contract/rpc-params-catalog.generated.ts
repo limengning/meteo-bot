@@ -600,6 +600,12 @@ import { StatusGetParams } from './host-management/status-params'
 import { WslHostReconnectParams } from './host-management/wsl-host-reconnect-params'
 import { LinkPreviewGetParams } from './link-preview/link-preview-params'
 import {
+  MarketCatalogParams,
+  MarketConnectorParams,
+  MarketDetailParams,
+  MarketSkillInstallParams
+} from './market/market-params'
+import {
   McpServerAdd,
   McpServerAgentFilesAllow,
   McpServerConnect,
@@ -1845,6 +1851,10 @@ export const RPC_PARAMS_BY_METHOD = {
   'managedServer.update': ManagedServerUpdate,
   'markdown.readTab': ReadMarkdownTab,
   'markdown.saveTab': SaveMarkdownTab,
+  'market.catalog': MarketCatalogParams,
+  'market.connector': MarketConnectorParams,
+  'market.installSkill': MarketSkillInstallParams,
+  'market.skill': MarketDetailParams,
   'mcpServers.add': McpServerAdd,
   'mcpServers.agentFiles.allow': McpServerAgentFilesAllow,
   'mcpServers.cancelProblems': McpServerProblemsCancel,

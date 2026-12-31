@@ -10,7 +10,7 @@ import {
   GITHUB_BOT_MENTION,
   type ConnectorGitHubInstallation
 } from '../../../../src/shared/connector-bot-github-contract'
-import { BOT_CONNECTOR_NAMES } from '../../../../src/shared/bots/create/bot-templates'
+import { CONNECTOR_SOURCE_NAMES } from '../../../../src/shared/connectors/external-conversation-link'
 import { joinSentences } from '../../../../src/shared/text/sentence-joining'
 import { MobileStateView } from '../../components/feedback/MobileStateView'
 import { ListRow } from '../../components/list/ListGroup'
@@ -186,7 +186,7 @@ export function MobileBotGitHubSetup(props: {
             >
               <ListRow
                 leading={<MobileConnectorLogo source="github" size={20} />}
-                title={BOT_CONNECTOR_NAMES.github}
+                title={CONNECTOR_SOURCE_NAMES.github}
                 subtitle={t(
                   'bots.github.connect.pickSubtitle',
                   'Choose the repositories it can work in'

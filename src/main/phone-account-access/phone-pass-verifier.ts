@@ -41,7 +41,9 @@ export class PhonePassVerifier {
   private ahead = 0
 
   /** `origin`: the sign-in service, which is also the issuer it signs as. */
-  constructor(private readonly deps: { origin: string; fetchImpl: typeof globalThis.fetch }) {}
+  constructor(
+    private readonly deps: { origin: string; jwksPath?: string; fetchImpl: typeof globalThis.fetch }
+  ) {}
 
   async verify(token: string | undefined): Promise<PhonePass | PhonePassProblem> {
     if (!token) {
@@ -96,7 +98,8 @@ export class PhonePassVerifier {
       return false
     }
     try {
-      const response = await this.deps.fetchImpl(`${this.deps.origin}/.well-known/jwks.json`, {
+      const { origin, jwksPath = '/.well-known/jwks.json' } = this.deps
+      const response = await this.deps.fetchImpl(new URL(jwksPath, origin), {
         redirect: 'error',
         signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
       })

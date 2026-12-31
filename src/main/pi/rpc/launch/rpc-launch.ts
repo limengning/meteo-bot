@@ -26,7 +26,8 @@ export type PiRpcLaunchOptions = {
   envToDelete?: readonly string[]
   sessionFile?: string
   forkFile?: string
-  /** Appended to Pi's own system prompt; a path keeps the text clear of argument-length limits. */
+  systemPrompt?: string
+  /** Appended to the system prompt; a path keeps the text clear of argument-length limits. */
   instructionsFile?: string
   /** Skill folders loaded beside Pi's own. */
   skillDirs?: readonly string[]
@@ -196,11 +197,16 @@ export function buildPiRpcLaunch(options: PiRpcLaunchOptions): ProviderProcessLa
       '--mode',
       'rpc',
       ...args,
+      ...(options.systemPrompt ? ['--system-prompt', options.systemPrompt] : []),
       ...(options.instructionsFile ? ['--append-system-prompt', options.instructionsFile] : []),
       ...(options.skillDirs ?? []).flatMap((dir) => ['--skill', dir]),
       // Plain names replace the whole selection, a resumed session's included, and leave MCP tools undeclared.
-      ...(options.tools === 'read' ? ['--tools', PI_READ_TOOLS.join(','), '--no-mcp'] : []),
-      ...(options.tools === 'none' ? ['--no-tools', '--no-mcp'] : []),
+      ...(options.tools === 'read'
+        ? ['--tools', PI_READ_TOOLS.join(','), '--no-mcp', '--no-extensions']
+        : []),
+      ...(options.tools === 'none'
+        ? ['--no-tools', '--no-mcp', '--no-extensions', '--no-skills', '--no-context-files']
+        : []),
       ...(options.backgroundWork ? ['--extension', options.backgroundWork.extension] : []),
       ...(options.backgroundCompactionExtension
         ? ['--extension', options.backgroundCompactionExtension]

@@ -2,7 +2,7 @@
 // desktop's BotGitHubCard with GitHubAccountSettings' default bot. Adding repositories opens GitHub's
 // install page in the phone's browser, and the host notices the change itself.
 import { saveRemovingMembers } from '../core/bot-sheet-operations'
-import { BOT_CONNECTOR_NAMES } from '../../../../src/shared/bots/create/bot-templates'
+import { CONNECTOR_SOURCE_NAMES } from '../../../../src/shared/connectors/external-conversation-link'
 import { useRef, useState, type ReactNode } from 'react'
 import { Ellipsis, LogIn, Plus, RefreshCw, Unlink } from 'lucide-react-native'
 import {
@@ -101,7 +101,7 @@ export function MobileBotGitHubPage(props: {
     setPickingDefault(false)
     return true
   })
-  const place = installation?.accountLogin ?? BOT_CONNECTOR_NAMES.github
+  const place = installation?.accountLogin ?? CONNECTOR_SOURCE_NAMES.github
   const report = (result: { ok: true } | { ok: false; error: string }) => {
     if (!result.ok) {
       props.showToast(connectorAccountErrorMessage('github', result.error, hostName, t), 2400)
@@ -257,7 +257,7 @@ export function MobileBotGitHubPage(props: {
   return (
     <>
       <SheetHeader
-        title={BOT_CONNECTOR_NAMES.github}
+        title={CONNECTOR_SOURCE_NAMES.github}
         subtitle={installation?.accountLogin}
         onBack={{ label: t('bots.connectors.back', 'Back to Channels'), onPress: props.onBack }}
         trailingButtons={
@@ -266,7 +266,7 @@ export function MobileBotGitHubPage(props: {
               ref={menuAnchor}
               icon={Ellipsis}
               accessibilityLabel={t('bots.connector.actions', '{{name}} actions', {
-                name: BOT_CONNECTOR_NAMES.github
+                name: CONNECTOR_SOURCE_NAMES.github
               })}
               onPress={() => setMenuOpen(true)}
             />

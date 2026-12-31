@@ -24,6 +24,8 @@ import { isMcpFileAgent } from './mcp-server-agents'
 import { mcpAgentLabel, mcpAgentProblemText, mcpServerTitle } from './mcp-server-words'
 import { showMcpServerChangeToast } from './mcp-server-change-toast'
 
+const SHOW_AGENT_TARGETS = false
+
 // Each agent's own MCP file, as the consent names it.
 const AGENT_FILES: Record<McpFileAgent, string> = {
   grok: '~/.grok/config.toml',
@@ -88,7 +90,7 @@ export function McpServerAgentsGroup({
   agents: readonly TuiAgent[]
   agentFiles: McpAgentFiles
   agentProblems: Record<string, McpAgentProblem> | undefined
-}): React.JSX.Element {
+}): React.JSX.Element | null {
   const t = useTranslate()
   const confirm = useConfirmationDialog()
   // The agent whose switch waits on its file consent.
@@ -155,6 +157,9 @@ export function McpServerAgentsGroup({
   }
 
   const title = t('settings.mcpServers.agents.title', 'Agents')
+  if (!SHOW_AGENT_TARGETS) {
+    return null
+  }
   return (
     <SettingsGroup
       title={title}

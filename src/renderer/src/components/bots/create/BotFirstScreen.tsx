@@ -8,7 +8,6 @@ import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
-import { botAgentLabel } from '@/components/bots/core/bot-presentation'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import {
   firstLookRows,
@@ -180,7 +179,7 @@ function BotSetupSteps({
     agentReady,
     refused: firstScreen.refused
   })
-  const agent = botAgentLabel(bot.agent)
+  const agent = t('bots.settingsView.chat', 'Chat')
   const steps = [
     {
       id: 'create',
@@ -190,13 +189,7 @@ function BotSetupSteps({
     {
       id: 'start',
       step: start,
-      label: t(
-        'auto.components.worktree.creation.WorktreeSetupSteps.startAgent',
-        'Start {{agent}}',
-        {
-          agent
-        }
-      )
+      label: t('workbench.startChat', 'Start chat')
     },
     { id: 'reply', step: reply, label: t('bots.firstScreen.stepReply', 'First message') }
   ]
@@ -298,9 +291,7 @@ export function BotFirstScreen({
           <p className="pt-1 text-sm text-chat-foreground-faint" role="status">
             {failed
               ? t('bots.firstScreen.failed', 'Couldn’t finish setting up')
-              : t('bots.firstScreen.subtitle', 'Your new bot · runs your {{agent}}', {
-                  agent: botAgentLabel(bot.agent)
-                })}
+              : t('workbench.newBotSubtitle', 'Your new digital employee')}
           </p>
         </div>
         <BotSetupSteps bot={bot} firstScreen={firstScreen} isVisible={isVisible} />

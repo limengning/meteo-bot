@@ -166,7 +166,6 @@ beforeEach(async () => {
     new PhoneAccountAccess({
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: it only calls what the stand-in has.
       cloud: cloud as unknown as ConstructorParameters<typeof PhoneAccountAccess>[0]['cloud'],
-      kind: 'desktop',
       computer: () => ({
         name: 'Studio Mac',
         platform: 'darwin',

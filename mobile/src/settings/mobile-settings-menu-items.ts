@@ -6,13 +6,13 @@ import {
   MessageSquare,
   Mic,
   MonitorSmartphone,
-  Shield,
   SunMoon,
   Terminal,
   Wrench
 } from 'lucide-react-native'
 import type { MobileSettingsMenuItem } from './mobile-settings-menu'
 import type { Translate } from '../i18n/mobile-i18n'
+import { IMETEO_SOURCE_URL } from '../../../src/shared/network/imeteo-service-origins'
 
 /** Settings' groups: paired hosts, how the app looks and sounds, its surfaces, then help. */
 export function mobileSettingsMenuGroups({
@@ -98,18 +98,11 @@ export function mobileSettingsMenuGroups({
         onPress: () => push('/about')
       },
       {
-        id: 'privacyPolicy',
-        label: t('settings.menuScreen.privacyPolicy', 'Privacy policy'),
-        icon: Shield,
-        external: true,
-        onPress: () => openExternal('https://orca.dev/privacy')
-      },
-      {
         id: 'support',
         label: t('settings.menuScreen.support', 'Support'),
         icon: LifeBuoy,
         external: true,
-        onPress: () => openExternal('https://github.com/stablyai/orca/issues')
+        onPress: () => openExternal(`${IMETEO_SOURCE_URL}/issues`)
       }
     ]
   ]

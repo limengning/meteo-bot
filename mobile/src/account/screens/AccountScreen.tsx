@@ -123,16 +123,18 @@ export function AccountScreen() {
           onPress={() => setAskingSignOut(true)}
         />
       </SettingsSection>
-      <SettingsSection>
-        <ListRow
-          title={t('account.delete.action', 'Delete account')}
-          destructive
-          accessory={busy === 'delete' ? spinner : undefined}
-          busy={busy === 'delete'}
-          disabled={busy === 'sign-out'}
-          onPress={() => void run('delete', askToDelete)}
-        />
-      </SettingsSection>
+      {accountOn(state)?.accountDeletion && (
+        <SettingsSection>
+          <ListRow
+            title={t('account.delete.action', 'Delete account')}
+            destructive
+            accessory={busy === 'delete' ? spinner : undefined}
+            busy={busy === 'delete'}
+            disabled={busy === 'sign-out'}
+            onPress={() => void run('delete', askToDelete)}
+          />
+        </SettingsSection>
+      )}
     </SettingsScreen>
   )
 }

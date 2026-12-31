@@ -11,7 +11,8 @@ const { stat } = require('node:fs/promises')
 const { join, resolve } = require('node:path')
 const {
   PI_BUNDLED_RUNTIME_DIR,
-  piBundledRuntimeAsset
+  piBundledRuntimeAsset,
+  piBundledServerArchive
 } = require('../src/shared/pi/pi-bundled-runtime.ts')
 
 const ROOT = join(__dirname, '..')
@@ -137,6 +138,17 @@ async function verifyPackagedPiRuntime(resourcesDir, platform, arch) {
   return archive
 }
 
+async function stageBundledPiForServer(outDir, target) {
+  const relativeArchive = piBundledServerArchive(target)
+  if (!relativeArchive) {
+    return
+  }
+  const [platform, arch] = target.split('-')
+  const archive = await ensureBundledPiRuntime({ platform, arch })
+  mkdirSync(join(outDir, PI_BUNDLED_RUNTIME_DIR), { recursive: true })
+  copyFileSync(archive, join(outDir, relativeArchive))
+}
+
 function argument(name) {
   const index = process.argv.indexOf(name)
   return index === -1 ? null : process.argv[index + 1]
@@ -158,5 +170,6 @@ module.exports = {
   bundledPiCacheDir,
   bundledPiRuntimeExtraResources,
   ensureBundledPiRuntime,
+  stageBundledPiForServer,
   verifyPackagedPiRuntime
 }

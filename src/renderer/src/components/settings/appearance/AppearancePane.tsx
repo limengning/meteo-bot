@@ -20,6 +20,7 @@ import { getAppRailSearchEntry } from '../../app-rail/app-rail-search-entry'
 import { getAppIconEntries } from './appearance-app-icon-search'
 import {
   getCodeEditorThemeEntries,
+  getDeveloperToolsEntry,
   getLanguageEntries,
   getLayoutEntries,
   getStatusBarEntries,
@@ -56,6 +57,7 @@ import {
 } from '@/runtime/hosts/selection/settings-host-scope'
 import { appStoreActions } from '@/store/actions'
 import { usePluginIconThemeStore } from '@/store/plugins/appearance/plugin-icon-themes'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 
 type AppearancePaneProps = {
   settings: GlobalSettings
@@ -104,6 +106,7 @@ export function AppearancePane({
     ? getLeftSidebarAppearanceEntry()
     : undefined
   const hasPluginIconThemes = usePluginIconThemeStore((state) => state.entries.length > 0)
+  const showDeveloperTools = showsDeveloperTools(settings)
 
   useLayoutEffect(() => {
     if (!appearanceAccordionDeepLink) {
@@ -132,6 +135,7 @@ export function AppearancePane({
 
   const interfaceSearchEntries = [
     { title: interfaceTitle },
+    getDeveloperToolsEntry(t),
     ...getThemeEntries(),
     ...Object.values(getThemeSlotSearchEntries()),
     ...(hasPluginIconThemes ? [getPluginIconThemeSearchEntry()] : []),
@@ -155,7 +159,7 @@ export function AppearancePane({
       title: windowSidebarTitle,
       description: windowSidebarSummary
     },
-    ...getStatusBarEntries(),
+    ...getStatusBarEntries(showDeveloperTools),
     ...getSidebarEntries(),
     ...getLayoutEntries(),
     ...(tilingWindowModeEntry ? [tilingWindowModeEntry] : []),
@@ -166,7 +170,8 @@ export function AppearancePane({
   ]
 
   const interfaceMatches = matchesSettingsSearch(searchQuery, interfaceSearchEntries)
-  const terminalMatches = matchesSettingsSearch(searchQuery, terminalSearchEntries)
+  const terminalMatches =
+    showDeveloperTools && matchesSettingsSearch(searchQuery, terminalSearchEntries)
   const windowMatches = matchesSettingsSearch(searchQuery, windowSearchEntries)
   const interfaceLabelMatches = matchesSettingsSearch(searchQuery, { title: interfaceTitle })
   const terminalLabelMatches = matchesSettingsSearch(searchQuery, { title: terminalTitle })

@@ -12,6 +12,7 @@ import {
   useMobileSlackMirror
 } from './slack-mirror/use-mobile-slack-mirror'
 import { MobileSlackMirrorSheet } from './slack-mirror/MobileSlackMirrorSheet'
+import { useLegacyWorkflows } from '../../tasks/screen-state/use-legacy-workflows'
 
 /** Gives the open chat its bot's identity: the route's bot, for the chat sessions it owns. */
 export function MobileSessionBotIdentity({
@@ -34,10 +35,11 @@ export function MobileSessionBotIdentity({
   )
   const [sheetOpen, setSheetOpen] = useState(false)
   const openSheet = useCallback(() => setSheetOpen(true), [])
+  const legacy = useLegacyWorkflows()
   // Only a chat this bot owns can be its Slack thread's.
   const slackMirror = useMobileSlackMirror(
     turnBot ? (routeBot?.bot ?? null) : null,
-    client,
+    legacy ? client : null,
     connState,
     chatSessionId,
     openSheet

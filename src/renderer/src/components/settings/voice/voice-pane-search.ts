@@ -133,19 +133,23 @@ export const getVoicePaneSearchEntries = createLocalizedCatalog(() => [
       ['auto.components.settings.voice.pane.search.fillerWordsKeyword', 'filler words']
     ])
   },
-  {
-    title: translate('components.settings.voice.cleanup.label', 'AI cleanup'),
-    description: translate(
-      'auto.components.settings.voice.pane.search.cleanupDescription',
-      'Let your agent fix punctuation, numbers and spoken corrections before insertion.'
-    ),
-    keywords: searchKeywords([
-      ['auto.components.settings.voice.pane.search.7640ed9848', 'voice'],
-      ['auto.components.settings.voice.pane.search.089d31a45b', 'dictation'],
-      ['auto.components.settings.voice.pane.search.cleanupKeyword', 'correction word'],
-      ['auto.components.settings.voice.pane.search.cleanupScratchKeyword', 'scratch that']
-    ])
-  },
+  ...(AGENT_SELECTION_UI_VISIBLE
+    ? [
+        {
+          title: translate('components.settings.voice.cleanup.label', 'AI cleanup'),
+          description: translate(
+            'auto.components.settings.voice.pane.search.cleanupDescription',
+            'Let your agent fix punctuation, numbers and spoken corrections before insertion.'
+          ),
+          keywords: searchKeywords([
+            ['auto.components.settings.voice.pane.search.7640ed9848', 'voice'],
+            ['auto.components.settings.voice.pane.search.089d31a45b', 'dictation'],
+            ['auto.components.settings.voice.pane.search.cleanupKeyword', 'correction word'],
+            ['auto.components.settings.voice.pane.search.cleanupScratchKeyword', 'scratch that']
+          ])
+        }
+      ]
+    : []),
   {
     title: translate(
       'auto.components.settings.voice.pane.search.silenceStopTitle',
@@ -208,3 +212,4 @@ export const getVoicePaneSearchEntries = createLocalizedCatalog(() => [
     ])
   }
 ])
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'

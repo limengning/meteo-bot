@@ -16,7 +16,7 @@ export function SidebarLoadingStatus({
     section === 'activity'
       ? t('sidebar.loadingActivity', 'Loading activity…')
       : section === 'bots'
-        ? t('sidebar.loadingBots', 'Loading bots…')
+        ? t('sidebar.loadingBots', 'Loading digital employees…')
         : t('sidebar.startupWorktreeRefresh.loading', 'Loading workspaces…')
   return <DelayedLoadingStatus label={label} delayMs={delayMs} className="mx-3 mb-2 empty:mb-0" />
 }

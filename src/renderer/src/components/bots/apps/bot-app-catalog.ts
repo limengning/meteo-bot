@@ -3,6 +3,7 @@
 // their own. A new MCP app is one BOT_MCP_APPS entry and its logo in BotAppBrandLogo.
 import { translate } from '@/i18n/i18n'
 import type { BotConnector } from '../connectors/bot-connectors'
+import { DOMESTIC_BOT_CONNECTOR_IDS } from '../../../../../shared/connectors/domestic-bot-connectors'
 import {
   BOT_APP_CATEGORIES,
   BOT_MCP_APPS,
@@ -76,6 +77,11 @@ export const DIRECT_APPS: readonly BotDirectApp[] = [
     })
   )
 ]
+
+/** Add lists domestic direct connectors first and keeps the older routes out of the new surface. */
+export function isDomesticDirectApp(app: BotDirectApp): boolean {
+  return app.route === 'mcp' || DOMESTIC_BOT_CONNECTOR_IDS.some((id) => id === app.connector)
+}
 
 /** A row's one line: what the app does for the bot, before it is added. */
 export function directAppLine(app: BotDirectApp): string {

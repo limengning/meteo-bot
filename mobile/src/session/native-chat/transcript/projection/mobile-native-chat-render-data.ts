@@ -1,5 +1,6 @@
 import { foldAutomationRunCards } from '../../../../../../src/shared/native-chat/transcript/native-chat-transcript-projection'
 import { formatAgentTypeLabel } from '../../../../../../src/shared/agent-status/presentation/agent-type-label'
+import { AGENT_SELECTION_UI_VISIBLE } from '../../../../../../src/shared/agent-launch/agent-selection-visibility'
 import { describeLoadError } from '../../../../components/feedback/load-error-description'
 import type { NativeChatEmptyStateCopy } from '../../../../../../src/shared/native-chat/native-chat-empty-state'
 import { isRootAgentJournalItem } from '../../../../../../src/shared/agent-session/journal/agent-session-journal-producer'
@@ -68,13 +69,14 @@ export function mobileNativeChatEmptyState(
   /** A sent /clear hid the old rows: a blank list until its divider lands, not new-chat copy. */
   clearing = false
 ): MobileNativeChatEmptyState | null {
-  const agentLabel = agent
-    ? formatAgentTypeLabel(agent)
-    : t('session.nativeChatRenderData.defaultAgentLabel', 'the agent')
+  const agentLabel =
+    agent && AGENT_SELECTION_UI_VISIBLE
+      ? formatAgentTypeLabel(agent)
+      : t('workbench.chatAssistant', 'Assistant')
   // A new chat shows who it is with.
   const newChat = () => ({
     ...mobileNativeChatEmptyStateCopy('empty', agentLabel, t),
-    agent: agent ?? undefined
+    agent: AGENT_SELECTION_UI_VISIBLE ? (agent ?? undefined) : undefined
   })
   switch (status) {
     // Agents like Codex report no session id until the first prompt; greet as a new chat like desktop.

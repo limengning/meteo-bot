@@ -1,4 +1,5 @@
 import { isGooglePlayInstall, useWallAppUpdate } from '../../app-update/use-wall-app-update'
+import { mobileDownloadUrl } from '../../app-update/imeteo-update-source'
 import { openExternalLink } from '../../platform/external-links/external-link'
 import { leaveHostRoute } from '../../host-route-exit'
 import { useRouteHandoff } from '../../navigation/route-handoff'
@@ -11,10 +12,6 @@ import type { CompatVerdict } from '../../transport/connection/protocol-compat'
 import type { MobileWebBundleCompatVerdict } from '../../transport/web-bundle/mobile-web-bundle-compat'
 import type { PageRouteRefusalVerdict } from '../../mobile-web-shell/routing/page-route-policy'
 import { HostUpdateNotice } from '../../host-update-notice/HostUpdateNotice'
-
-const RELEASES_URL = 'https://github.com/stablyai/orca/releases'
-const IOS_APP_STORE_URL = 'itms-apps://apps.apple.com/app/orca-ide/id6766130217'
-const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=dev.orca.app'
 
 // Protocol/bundle/page-route walls are terminal: no native workspace fallback; update the relevant app or bundle.
 export type BlockedVerdict =
@@ -47,31 +44,15 @@ function blockRemedy(verdict: BlockedVerdict): BlockRemedy {
   }
 }
 
-// Play installs may only update through Play; other Android installs came from GitHub Releases.
-function mobileUpdateChannel(): 'app-store' | 'google-play' | 'github-releases' {
-  if (Platform.OS === 'ios') {
-    return 'app-store'
-  }
-  return isGooglePlayInstall ? 'google-play' : 'github-releases'
-}
-
 function mobileUpdateChannelTarget(t: Translate): { label: string; url: string } {
-  switch (mobileUpdateChannel()) {
-    case 'app-store':
-      return {
-        label: t('components.protocolBlockScreen.openAppStore', 'Open App Store'),
-        url: IOS_APP_STORE_URL
-      }
-    case 'google-play':
-      return {
-        label: t('components.protocolBlockScreen.openGooglePlay', 'Open Google Play'),
-        url: GOOGLE_PLAY_URL
-      }
-    case 'github-releases':
-      return {
-        label: t('components.protocolBlockScreen.openGitHubReleases', 'Open GitHub Releases'),
-        url: RELEASES_URL
-      }
+  return {
+    label: t('components.protocolBlockScreen.openDownloads', 'Get imeteo Mobile'),
+    url:
+      Platform.OS === 'web'
+        ? mobileDownloadUrl('harmony')
+        : Platform.OS === 'ios'
+          ? mobileDownloadUrl('ios')
+          : mobileDownloadUrl('android', isGooglePlayInstall ? 'play' : 'default')
   }
 }
 
@@ -98,42 +79,10 @@ function blockBody(
       'The workspace cached for this host is older than the host expects. Reconnect to this host to download the current one.'
     )
   }
-  if (verdict.reason === 'mobile-too-old') {
-    switch (mobileUpdateChannel()) {
-      case 'app-store':
-        return t(
-          'components.protocolBlockScreen.mobileTooOldAppStore',
-          'This host needs a newer imeteo Mobile app. Update imeteo Mobile from the App Store, then try this host again.'
-        )
-      case 'google-play':
-        return t(
-          'components.protocolBlockScreen.mobileTooOldGooglePlay',
-          'This host needs a newer imeteo Mobile app. Update imeteo Mobile from Google Play, then try this host again.'
-        )
-      case 'github-releases':
-        return t(
-          'components.protocolBlockScreen.mobileTooOldGitHubReleases',
-          'This host needs a newer imeteo Mobile app. Update imeteo Mobile from GitHub Releases, then try this host again.'
-        )
-    }
-  }
-  switch (mobileUpdateChannel()) {
-    case 'app-store':
-      return t(
-        'components.protocolBlockScreen.workspaceNeedsUpdateAppStore',
-        "This host's mobile workspace needs a newer imeteo Mobile app. Update imeteo Mobile from the App Store, then try this host again."
-      )
-    case 'google-play':
-      return t(
-        'components.protocolBlockScreen.workspaceNeedsUpdateGooglePlay',
-        "This host's mobile workspace needs a newer imeteo Mobile app. Update imeteo Mobile from Google Play, then try this host again."
-      )
-    case 'github-releases':
-      return t(
-        'components.protocolBlockScreen.workspaceNeedsUpdateGitHubReleases',
-        "This host's mobile workspace needs a newer imeteo Mobile app. Update imeteo Mobile from GitHub Releases, then try this host again."
-      )
-  }
+  return t(
+    'components.protocolBlockScreen.mobileNeedsUpdate',
+    'This host needs a newer imeteo Mobile app. Update it from the imeteo website and try again.'
+  )
 }
 
 /** Where this phone gets a newer Orca Mobile: the known update, else its store. */

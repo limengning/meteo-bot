@@ -2,6 +2,8 @@ import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { SettingsNavInstallStatus, SettingsNavSection } from './settings-navigation-types'
 import { isBotsSettingsSection } from '../bots/bot-settings-section-ids'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
+import { PLUGIN_MARKET_UI_VISIBLE } from '../../../../../shared/plugins/plugin-market-visibility'
 
 // Sidebar pages group the existing sections; each section keeps its own id, visibility and deep links.
 export type SettingsPageGroupId = 'top' | 'agents' | 'connections' | 'workspace' | 'app' | 'pinned'
@@ -23,7 +25,13 @@ export const SETTINGS_PAGE_GROUPS: readonly {
   titleDefault: string
 }[] = [
   { id: 'top', titleKey: null, titleDefault: '' },
-  { id: 'agents', titleKey: 'settings.pages.groups.agents', titleDefault: 'Agents' },
+  {
+    id: 'agents',
+    titleKey: AGENT_SELECTION_UI_VISIBLE
+      ? 'settings.pages.groups.agents'
+      : 'workbench.settingsGroup',
+    titleDefault: AGENT_SELECTION_UI_VISIBLE ? 'Agents' : 'Workbench'
+  },
   { id: 'connections', titleKey: 'settings.pages.groups.connections', titleDefault: 'Connections' },
   { id: 'workspace', titleKey: 'settings.pages.groups.workspace', titleDefault: 'Workspace' },
   { id: 'app', titleKey: 'settings.pages.groups.app', titleDefault: 'App' }
@@ -45,18 +53,22 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
     titleDefault: 'Appearance',
     members: ['appearance']
   },
-  {
-    id: 'plugins',
-    group: 'top',
-    titleKey: 'settings.pages.plugins',
-    titleDefault: 'Plugins',
-    members: ['plugins']
-  },
+  ...(PLUGIN_MARKET_UI_VISIBLE
+    ? [
+        {
+          id: 'plugins',
+          group: 'top' as const,
+          titleKey: 'settings.pages.plugins',
+          titleDefault: 'Plugins',
+          members: ['plugins']
+        }
+      ]
+    : []),
   {
     id: 'agents',
     group: 'agents',
-    titleKey: 'settings.pages.agents',
-    titleDefault: 'Agents',
+    titleKey: AGENT_SELECTION_UI_VISIBLE ? 'settings.pages.agents' : 'workbench.modelSettings',
+    titleDefault: AGENT_SELECTION_UI_VISIBLE ? 'Agents' : 'Models',
     members: ['agents']
   },
   {

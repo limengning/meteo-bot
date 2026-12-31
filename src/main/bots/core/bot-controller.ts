@@ -52,6 +52,7 @@ import { suspendBotOwnSkillsSync } from '../skills/bot-own-skills-suspend'
 import { newBotRecord } from '../create/bot-new-record'
 import type { FolderWorkspace } from '../../../shared/folder-workspaces/folder-workspace-types'
 import type { BotHomeOf } from '../../../shared/bots/chats/bot-home-of'
+import { WORKBENCH_AGENT } from '#shared/agent-launch/workbench-agent'
 
 /** Where a new bot came from, kept on its record. */
 export type BotOrigin = Partial<Pick<Bot, 'sharedFrom' | 'templateId'>>
@@ -205,14 +206,14 @@ export class BotController {
   }
 
   /** A hidden home for a bot group, made as a bot's is: `<bots root>/group-<slug>` in Bots. */
-  createGroupHome(name: string, agent: Bot['agent']) {
+  createGroupHome(name: string, _agent: Bot['agent']) {
     return this.serialize(() =>
       makeBotsHome(
         this.deps,
         requireBotStore(this.deps.getStore()),
         `group-${botFolderName(name)}`,
         name,
-        agent
+        WORKBENCH_AGENT
       )
     )
   }
@@ -222,9 +223,13 @@ export class BotController {
     return this.serialize(async () => {
       const store = requireBotStore(this.deps.getStore())
       const home = await readBotHomePicture(this.deps, requireStoredBot(store, botId))
-      const updates = typeof edit === 'function' ? edit(home.bot) : edit
+      let updates = typeof edit === 'function' ? edit(home.bot) : edit
       if (updates === null) {
         return home.bot
+      }
+      if (updates.agent !== undefined && updates.agent !== WORKBENCH_AGENT) {
+        const { agent: _legacyAgent, launch: _legacyLaunch, ...remaining } = updates
+        updates = remaining
       }
       const pictureChoice = [updates.avatar, updates.avatarColor, updates.avatarOutfit].some(
         (value) => value !== undefined

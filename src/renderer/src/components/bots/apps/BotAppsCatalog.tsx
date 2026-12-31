@@ -27,6 +27,7 @@ import { webhookSetUpDraft } from '../webhooks/use-webhooks-connector'
 import {
   BOT_APP_CATEGORIES,
   botAppCategoryName,
+  isDomesticDirectApp,
   DIRECT_APPS,
   type BotAppCategory,
   type BotDirectApp
@@ -103,6 +104,9 @@ export function BotAppsCatalog({
   const toolApps = botToolApps(useBotTools(bot, 'none').view)
   // A connector shows once it can be added or when the bot already has it.
   const direct: DirectRow[] = DIRECT_APPS.flatMap((app): DirectRow[] => {
+    if (!isDomesticDirectApp(app)) {
+      return []
+    }
     if (app.route === 'mcp') {
       const tool = toolApps.find((entry) => entry.app?.id === app.id)?.tool
       const tag = tool && botMcpAppUrlTag(app, tool.detail)

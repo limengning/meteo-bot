@@ -17,6 +17,7 @@ export type SettingsNavigationBuildOptions = {
   mobileEmulatorCreationEnabled: boolean
   showWorkspaceCardLayout: boolean
   showPluginIconTheme?: boolean
+  showDeveloperTools?: boolean
   worktreeCardStyleInSettings: boolean
   sidebarAppearanceInSettings: boolean
   /** Frozen cohort: only profiles from before the new default keep the Floating Workspace section. */

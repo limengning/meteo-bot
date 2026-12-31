@@ -1,5 +1,6 @@
 import { PUSH_DEFAULTS } from '@orca-cloud/push-contract/push-limits'
 import { z } from 'zod'
+import type { HarmonyPushCredentials } from './providers/harmony/harmony-push-client.js'
 
 export const PUSH_DATABASE_POOL_MAX = 10
 
@@ -32,6 +33,11 @@ const EnvSchema = z.object({
   ),
   ORCA_PUSH_APNS_TOPIC: z.string().min(1).max(255).default(PUSH_DEFAULTS.apnsTopic),
   ORCA_PUSH_FCM_PROJECT_ID: z.string().regex(/^[a-z0-9-]{4,64}$/),
+  ORCA_PUSH_HARMONY_CLIENT_ID: z
+    .string()
+    .regex(/^\d{1,32}$/)
+    .optional(),
+  ORCA_PUSH_HARMONY_SERVICE_ACCOUNT: OptionalTextSchema,
   // How many proxies append to x-forwarded-for after the client. 0 is Cloud Run
   // alone; raise it to 1 when a load balancer fronts the service.
   ORCA_PUSH_TRUSTED_PROXY_HOPS: z.coerce.number().int().nonnegative().max(8).default(0)
@@ -47,6 +53,7 @@ export type PushConfig = {
   dataDir: string
   databasePoolMax: number
   apns?: ApnsCredentials
+  harmony?: HarmonyPushCredentials
   apnsTopic: string
   fcmProjectId: string
   trustedProxyHops: number
@@ -99,6 +106,7 @@ export function loadPushConfig(env: NodeJS.ProcessEnv = process.env): PushConfig
       ])
     )
   )
+  const harmony = readHarmonyCredentials(parsed)
   return {
     mode: parsed.ORCA_PUSH_MODE,
     port: parsed.PORT,
@@ -107,8 +115,43 @@ export function loadPushConfig(env: NodeJS.ProcessEnv = process.env): PushConfig
     dataDir: parsed.ORCA_PUSH_DATA_DIR,
     databasePoolMax: parsed.ORCA_PUSH_DATABASE_POOL_MAX ?? PUSH_DATABASE_POOL_MAX,
     apns: readApnsCredentials(parsed),
+    ...(harmony && { harmony }),
     apnsTopic: parsed.ORCA_PUSH_APNS_TOPIC,
     fcmProjectId: parsed.ORCA_PUSH_FCM_PROJECT_ID,
     trustedProxyHops: parsed.ORCA_PUSH_TRUSTED_PROXY_HOPS
+  }
+}
+
+const HarmonyServiceAccountSchema = z.object({
+  project_id: z.string().regex(/^\d{1,32}$/),
+  key_id: z.string().min(1),
+  sub_account: z.string().min(1),
+  private_key: z.string().startsWith('-----BEGIN PRIVATE KEY-----')
+})
+
+function readHarmonyCredentials(
+  parsed: z.infer<typeof EnvSchema>
+): HarmonyPushCredentials | undefined {
+  const { ORCA_PUSH_HARMONY_CLIENT_ID: clientId, ORCA_PUSH_HARMONY_SERVICE_ACCOUNT: account } =
+    parsed
+  if (!clientId && !account) {
+    return undefined
+  }
+  if (!clientId || !account) {
+    throw new Error('HarmonyOS Push Kit client id and service account must be configured together')
+  }
+  try {
+    const value = HarmonyServiceAccountSchema.parse(JSON.parse(account))
+    return {
+      projectId: value.project_id,
+      clientId,
+      keyId: value.key_id,
+      issuer: value.sub_account,
+      keyPem: value.private_key
+    }
+  } catch {
+    throw new Error(
+      'ORCA_PUSH_HARMONY_SERVICE_ACCOUNT must be an AppGallery Connect service account JSON'
+    )
   }
 }

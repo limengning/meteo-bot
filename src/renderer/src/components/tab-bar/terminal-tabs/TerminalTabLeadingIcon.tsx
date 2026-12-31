@@ -1,4 +1,6 @@
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
+import { MessageSquare } from 'lucide-react'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { cn } from '@/lib/class-names'
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
@@ -37,10 +39,14 @@ function TerminalTabAgentIdentityIcon({
   return (
     <span
       className={cn('inline-flex', !isActive && 'opacity-70', className)}
-      data-agent-icon={agent}
+      data-agent-icon={AGENT_SELECTION_UI_VISIBLE ? agent : undefined}
       aria-hidden
     >
-      <AgentIcon agent={agent} size={12} />
+      {AGENT_SELECTION_UI_VISIBLE ? (
+        <AgentIcon agent={agent} size={12} />
+      ) : (
+        <MessageSquare className="size-3" />
+      )}
     </span>
   )
 }

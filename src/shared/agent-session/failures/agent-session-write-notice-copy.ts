@@ -60,6 +60,7 @@ export const AGENT_SESSION_WRITE_NOTICE_COPY = {
   reattachFile: 'Remove it and attach it again.',
   reattachFiles: 'Remove them and attach them again.',
   conversationCleared: 'This conversation has been cleared.',
+  chatReadOnly: 'This chat is read-only.',
   openCurrentConversation: 'Open the current conversation to continue.',
   clearUnfinished: "The last /clear didn't finish.",
   commandRunning: 'A /compact or /clear is still running.',

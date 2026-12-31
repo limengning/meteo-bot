@@ -1,6 +1,5 @@
 import { useRef } from 'react'
-import { ActivityIndicator } from 'react-native'
-import { FileText, Globe, SquareTerminal, UserRound } from 'lucide-react-native'
+import { FileText, Globe, MessageSquarePlus, SquareTerminal, UserRound } from 'lucide-react-native'
 import {
   ActionSheetContent,
   type ActionSheetAction
@@ -12,42 +11,31 @@ import {
   ListRow,
   SectionHeader
 } from '../../components/list/ListGroup'
-import { MobileAgentIcon } from '../../components/icons/MobileAgentIcon'
 import { SheetHeader } from '../../components/nav-bar/SheetHeader'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { spacing } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
-import type { MobileNewTabAgentOption } from '../agent-launch/mobile-new-tab-agent-options'
-import type { NewTabAgentSurfaceChoice } from '../agent-launch/use-mobile-new-tab-agent-options'
-import { MobileSegmentedControl } from '../../components/controls/MobileSegmentedControl'
 import {
   WINDOWS_GIT_BASH_SHELL,
   type BuiltInWindowsTerminalShell
 } from '../../../../src/shared/shell/launch/windows-terminal-shell'
 
-/** A bot's home: a new Home Chat, then a side chat with the bot on each agent, in place of the agents. */
 export type MobileNewTabBotActions = {
   homeChat: ActionSheetAction
-  sideChatsTitle: string
-  sideChats: ActionSheetAction[]
+  sideChat: ActionSheetAction
 }
 
 type Props = {
   visible: boolean
   workspaceName: string
-  agentOptions: readonly MobileNewTabAgentOption[]
-  /** Chat or CLI for the agents below; null where the host can't take a pick. */
-  surfaceChoice: NewTabAgentSurfaceChoice | null
-  /** Loading, none, other-server or error; shown instead of the agent grid. */
-  agentStatusRow: ActionSheetAction | null
   bot: MobileNewTabBotActions | null
   canCreateBrowser: boolean
   /** The profile a new browser tab opens in; null hides the row (one profile, or an older host). */
   browserProfileLabel: string | null
   canCreateMarkdownNote: boolean
   onClose: () => void
-  onCreateAgent: (option: MobileNewTabAgentOption) => void
+  onCreateChat?: () => void
   /** Desktop's Windows shell entries the host would start, its default first; empty keeps one Terminal row. */
   terminalShells: readonly BuiltInWindowsTerminalShell[]
   onCreateTerminal: (shell?: BuiltInWindowsTerminalShell) => void
@@ -78,15 +66,12 @@ function windowsShellLabel(
 export function MobileNewTabSheet({
   visible,
   workspaceName,
-  agentOptions,
-  surfaceChoice,
-  agentStatusRow,
   bot,
   canCreateBrowser,
   browserProfileLabel,
   canCreateMarkdownNote,
   onClose,
-  onCreateAgent,
+  onCreateChat,
   terminalShells,
   onCreateTerminal,
   onCreateBrowser,
@@ -106,7 +91,6 @@ export function MobileNewTabSheet({
     onClose()
     action()
   }
-  const showAgentRows = bot === null && agentStatusRow === null && agentOptions.length > 0
   const iconColor = colors.textSecondary
   return (
     <BottomDrawer
@@ -124,78 +108,22 @@ export function MobileNewTabSheet({
         {...(workspaceName ? { subtitle: workspaceName } : {})}
       />
       {bot ? (
-        <>
-          {/* The Home Chat's confirm opens once this sheet has gone. */}
-          <ActionSheetContent
-            actions={[{ ...bot.homeChat, onPress: () => closeThen(bot.homeChat.onPress) }]}
-          />
-          <SectionHeader title={bot.sideChatsTitle} />
-          <ActionSheetContent
-            actions={bot.sideChats.map((action) => ({
-              ...action,
-              onPress: () => closeAndRun(action.onPress)
-            }))}
-          />
-        </>
-      ) : null}
-      {showAgentRows && surfaceChoice ? (
-        <MobileSegmentedControl
-          segments={[
-            { value: 'chat', label: t('session.sheets.chat', 'Chat') },
-            { value: 'terminal', label: t('session.sheets.cli', 'CLI') }
+        <ActionSheetContent
+          actions={[
+            { ...bot.homeChat, onPress: () => closeThen(bot.homeChat.onPress) },
+            { ...bot.sideChat, onPress: () => closeAndRun(bot.sideChat.onPress) }
           ]}
-          selected={surfaceChoice.selected}
-          onSelect={surfaceChoice.onSelect}
-          fill
-          onSheet
-          testIDPrefix="new-tab-agent-surface-"
-          style={styles.surfaceChoice}
         />
       ) : null}
       {bot ? <SectionHeader title={t('session.sheets.more', 'More')} /> : null}
-      {/* One group: the agents, then the other kinds of tab. Rows that act carry no chevron. */}
-      <ListGroup
-        separatorInset={LIST_LEADING_INSET}
-        style={
-          bot ? undefined : showAgentRows && surfaceChoice ? styles.underChoice : styles.actions
-        }
-      >
-        {bot === null && agentStatusRow ? (
+      <ListGroup separatorInset={LIST_LEADING_INSET} style={bot ? undefined : styles.actions}>
+        {!bot && onCreateChat ? (
           <ListRow
-            key="agentStatus"
-            title={agentStatusRow.label}
-            subtitle={agentStatusRow.hint}
-            value={agentStatusRow.status}
-            leading={
-              agentStatusRow.icon ? <agentStatusRow.icon size={16} color={iconColor} /> : undefined
-            }
-            accessory={
-              agentStatusRow.loading ? (
-                <ActivityIndicator size="small" color={colors.textSecondary} />
-              ) : undefined
-            }
-            disabled={agentStatusRow.disabled}
-            busy={agentStatusRow.loading}
-            onPress={agentStatusRow.onPress}
+            title={t('session.sheets.newChat', 'New chat')}
+            leading={<MessageSquarePlus size={16} color={iconColor} />}
+            onPress={() => closeAndRun(onCreateChat)}
           />
         ) : null}
-        {showAgentRows
-          ? agentOptions.map((option) => (
-              <ListRow
-                key={option.agent}
-                title={option.label}
-                leading={<MobileAgentIcon agentId={option.agent} size={AGENT_MARK_SIZE} />}
-                value={
-                  surfaceChoice?.selected !== 'chat' && option.chatOnly
-                    ? t('session.sheets.chatOnly', 'Chat only')
-                    : surfaceChoice?.selected === 'chat' && option.cliOnly
-                      ? t('session.sheets.cliOnly', 'CLI only')
-                      : undefined
-                }
-                onPress={() => closeAndRun(() => onCreateAgent(option))}
-              />
-            ))
-          : null}
         {terminalShells.length > 0 ? (
           terminalShells.map((shell) => (
             <ListRow
@@ -246,11 +174,6 @@ export function MobileNewTabSheet({
   )
 }
 
-// An agent's mark is drawn a little larger than the 16 pt icons, in the same 24 pt slot.
-const AGENT_MARK_SIZE = 18
-
 const stylesSheet = themedStyleSheet(() => ({
-  surfaceChoice: { marginTop: spacing.lg },
-  underChoice: { marginTop: spacing.md },
   actions: { marginTop: spacing.lg }
 }))

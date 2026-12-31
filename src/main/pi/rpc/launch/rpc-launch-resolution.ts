@@ -50,7 +50,7 @@ import type { StructuredAgentSessionLogger } from '../../../native-chat/agent-se
 import { linkedSkillsSection } from '../../../native-chat/native-chat-skill-roots'
 import { writeAcpInstructionsFile } from '../../../acp/launch/acp-instructions'
 import { deliverHostMcpServersBesideConfig } from '../../../mcp-servers/session-host-mcp-delivery'
-import { withSessionMcpToolsEnv } from '../../../mcp-servers/session-mcp-tools'
+import { SessionMcpTools, withSessionMcpToolsEnv } from '../../../mcp-servers/session-mcp-tools'
 import {
   PI_BOT_TOOLS_EXTENSION_FILE,
   PI_BOT_TOOLS_EXTENSION_SOURCE,
@@ -62,6 +62,19 @@ import {
   readWindowsDiscoveryPath
 } from '../../../pty/environment/windows-app-path'
 import { resolveDiscoveryWindowsPiShimAsync } from './rpc-windows-shim-resolution'
+import {
+  installedManagedAgentVersion,
+  managedAgentCommand
+} from '../../../managed-agent-cli/managed-agent-cli-registry'
+import { PI_BUNDLED_RUNTIME_VERSION } from '#shared/pi/pi-bundled-runtime'
+import { WORKBENCH_CHAT_UNAVAILABLE } from '#shared/agent-launch/workbench-agent'
+import { AgentSessionPreSpawnError } from '../../../native-chat/agent-session-wire/providers/structured-agent-session-adapter-errors'
+import { isAgentFullAccessBlocked } from '#shared/agent-launch/permissions/agent-full-access-policy'
+import { PI_MANAGED_CLI } from '../../pi-managed-runtime'
+
+const WORKBENCH_SYSTEM_PROMPT =
+  'You are an assistant in the imeteo weather workbench. Follow the digital employee’s role when one is provided. Distinguish observations from forecasts, name the time and location when available, and never invent weather data or actions. Refer to your role rather than the underlying implementation unless asked.'
+const WORKBENCH_FULL_ACCESS_TOOLS = 'read,bash,edit,write,mcp__*'
 
 export type PiRpcResolvedLaunch = PiRpcLaunchOptions & {
   previous: AgentSessionProviderHandleLink | null
@@ -72,6 +85,7 @@ export type PiRpcResolvedLaunch = PiRpcLaunchOptions & {
   shrinksImages?: true
   /** Pi >= 1.0.4 accepts `--no-tools --no-mcp` (used by isolated background-compaction helpers). */
   supportsLimitedTools?: true
+  bundledRuntime?: string
 }
 export type PiRpcLaunchPartDeps = {
   resolveCommand?: typeof resolveCliCommand
@@ -96,13 +110,52 @@ export async function resolvePiRpcCommandAsync(
   commandSettings: StructuredAgentCommandSettings = {},
   resolve?: typeof resolveCliCommand
 ): Promise<StructuredAgentCommand> {
+  if (!resolve) {
+    try {
+      const resolved = await resolveStructuredAgentCommandAsync('pi', commandSettings, {
+        pathEnv: readWindowsDiscoveryPath(env) ?? env.PATH ?? env.Path ?? null,
+        homePath: env.HOME ?? env.USERPROFILE
+      })
+      return await resolveDiscoveryWindowsPiShimAsync(resolved, env, commandSettings)
+    } catch {
+      if (!PI_MANAGED_CLI.available()) {
+        throw new AgentSessionPreSpawnError(WORKBENCH_CHAT_UNAVAILABLE, { reason: 'cliMissing' })
+      }
+    }
+    if (!installedBundledPiCommand() && PI_MANAGED_CLI.available()) {
+      const { ensureBundledChatInstalled } =
+        await import('../../../runtime/rpc/methods/host-management/managed-runtime-install')
+      await ensureBundledChatInstalled().catch((error: unknown) => {
+        throw new AgentSessionPreSpawnError(
+          new Error(WORKBENCH_CHAT_UNAVAILABLE, { cause: error }),
+          {
+            reason: 'launchPreparationFailed'
+          }
+        )
+      })
+    }
+    return bundledPiRpcCommand()
+  }
   const homePath = env.HOME ?? env.USERPROFILE
   const pathEnv = readWindowsDiscoveryPath(env) ?? env.PATH ?? env.Path ?? null
   const opts = { pathEnv, ...(homePath ? { homePath } : {}) }
-  const resolved = resolve
-    ? resolveStructuredAgentCommand('pi', commandSettings, opts, { resolve })
-    : await resolveStructuredAgentCommandAsync('pi', commandSettings, opts)
+  const resolved = resolveStructuredAgentCommand('pi', commandSettings, opts, { resolve })
   return resolveDiscoveryWindowsPiShimAsync(resolved, env, commandSettings)
+}
+
+function installedBundledPiCommand(): string | null {
+  return PI_MANAGED_CLI.available() &&
+    installedManagedAgentVersion('pi') === PI_BUNDLED_RUNTIME_VERSION
+    ? managedAgentCommand('pi')
+    : null
+}
+
+export function bundledPiRpcCommand(): StructuredAgentCommand {
+  const command = installedBundledPiCommand()
+  if (!command) {
+    throw new AgentSessionPreSpawnError(WORKBENCH_CHAT_UNAVAILABLE, { reason: 'cliMissing' })
+  }
+  return { command, prefixArgs: [] }
 }
 
 export function checkPiRpcVersion(
@@ -147,6 +200,7 @@ export function resolvePiRpcInvocation(deps: {
       inheritWindowsDiscoveryPath(sourceEnv, env)
       assertStructuredAgentResolutionCurrent(deps.operation)
       env.PI_CODING_AGENT_DIR = deps.accountDir
+      env.PI_SKIP_VERSION_CHECK = '1'
       // Orca's saved DeepSeek key stands in for Pi's /login unless the environment brings its own.
       let injectedDeepSeekApiKey: true | undefined
       if (env.DEEPSEEK_API_KEY === undefined) {
@@ -219,7 +273,6 @@ export function piRpcLaunchPart(
         forkFile = source
       }
     }
-    // Recheck each launch because the PATH binary may have changed.
     const launchVersion = await checkPiRpcVersion(
       { command, prefixArgs, cwd, env },
       deps.probeVersion
@@ -227,28 +280,37 @@ export function piRpcLaunchPart(
     if (launchVersion.status === 'tooOld') {
       throw AgentCliInstallationError.tooOld('pi', launchVersion)
     }
-    const visuals = await basis.visuals()
+    const chatOnly =
+      isAgentFullAccessBlocked() ||
+      (!basis.readOnly &&
+        (basis.permissionMode ?? record.permissionMode ?? 'ask') !== 'full-access')
+    const tools = piToolLimit(chatOnly ? 'reply-only' : basis.readOnly, launchVersion)
+    const visuals = tools === 'none' ? null : await basis.visuals()
     const linked = await basis.linkedSkills()
     // Only a folder with skills; Pi loads every SKILL.md under it, links included.
     const linkedRoot = linked.projects.length > 0 ? linked.root : null
     // A bot's own skills too: Pi skips its home's .agents/skills links until the user trusts the
     // folder, and drops a skill it reaches both ways because both resolve to the same file.
-    const skillDirs = [
-      ...(visuals ? [visuals.skill.skillsRoot] : []),
-      ...(await basis.ownSkills()),
-      ...(linkedRoot ? [linkedRoot.skillsRoot] : [])
-    ]
+    const skillDirs =
+      tools === 'none'
+        ? []
+        : [
+            ...(visuals ? [visuals.skill.skillsRoot] : []),
+            ...(await basis.ownSkills()),
+            ...(linkedRoot ? [linkedRoot.skillsRoot] : [])
+          ]
     const instructions = await basis.instructions(
-      linkedSkillsSection(linked, linkedRoot ? [] : linked.projects)
+      tools === 'none' ? undefined : linkedSkillsSection(linked, linkedRoot ? [] : linked.projects)
     )
     const instructionsFile = instructions
       ? await writeAcpInstructionsFile(deps.dataDirectory, identity.sessionId, instructions)
       : undefined
-    const tools = piToolLimit(basis.readOnly, launchVersion)
     // Pi registers each server beside its own; a host-list server named like one of them stays out.
-    const botTools = await deliverHostMcpServersBesideConfig(basis, 'pi', { env, cwd })
+    const botTools = tools
+      ? SessionMcpTools.none
+      : await deliverHostMcpServersBesideConfig(basis, 'pi', { env, cwd })
     const botServers = piBotToolsConfig(botTools)
-    const roster = preparePiChatRoster(deps, accountHome.path)
+    const roster = tools ? null : preparePiChatRoster(deps, accountHome.path)
     const rosterExtension = roster && (await roster)
     const backgroundWork = await (
       deps.ensureBackgroundWorkBridge ??
@@ -272,16 +334,20 @@ export function piRpcLaunchPart(
         command,
         prefixArgs,
         fullAccess: deps.resolveFullAccess?.() ?? true,
-        // Scoped models only seed a new conversation; resumes keep their own model. The model
-        // picker and bot-saved choices still override it.
-        ...(sessionFile === undefined && forkFile === undefined && injectedDeepSeekApiKey
-          ? {
-              extraArgs: [
+        ...(!deps.resolveCommand
+          ? { bundledRuntime: PI_BUNDLED_RUNTIME_VERSION, systemPrompt: WORKBENCH_SYSTEM_PROMPT }
+          : {}),
+        extraArgs: [
+          ...(!deps.resolveCommand && tools === null
+            ? ['--tools', WORKBENCH_FULL_ACCESS_TOOLS]
+            : []),
+          ...(sessionFile === undefined && forkFile === undefined && injectedDeepSeekApiKey
+            ? [
                 '--model',
                 piDeepseekModelArg(deps.resolveDefaultModel?.() ?? PI_DEFAULT_DEEPSEEK_MODEL)
               ]
-            }
-          : {}),
+            : [])
+        ],
         previous,
         ...(sessionFile || forkFile
           ? { lineage: piConversationFiles(record.providerHandleChain) }

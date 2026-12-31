@@ -9,7 +9,7 @@ export function getMcpServersPaneSearchEntries(t: Translate = translate): Settin
       title: t('settings.mcpServers.title', 'Connectors'),
       description: t(
         'settings.mcpServers.description',
-        'Servers your agents can use. Changes apply to new sessions.'
+        'Servers your digital employees can use. Changes apply to new sessions.'
       ),
       keywords: searchKeywords(
         [

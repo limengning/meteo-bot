@@ -1,7 +1,7 @@
 // Add an MCP server: the catalog bots use for apps, filtered by the same chips, then the step an Add
 // opens (a site to pick, Custom server). A server that needs a sign-in goes on to its browser sign-in.
 import React, { useRef, useState } from 'react'
-import { Plus } from 'lucide-react'
+import { Plus, Store } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
@@ -30,12 +30,14 @@ import {
   type McpCatalogView
 } from './McpServersCatalog'
 import { McpCustomServerStep } from './McpCustomServerStep'
+import { McpMarketStep } from './McpMarketStep'
 import { mcpServerNeedsSignIn, mcpServerTitle } from './mcp-server-words'
 import { showMcpServerChangeToast } from './mcp-server-change-toast'
 import type { McpSignInServer } from './McpServerSignInDialog'
 
 type Step =
   | { kind: 'custom'; initial?: BotToolServer; headerPrefixes?: Record<string, string> }
+  | { kind: 'market' }
   | { kind: 'variable'; entry: McpServerCatalogEntry }
   | { kind: 'adding'; entry: McpServerCatalogEntry }
 
@@ -44,6 +46,18 @@ type Step =
  * in. The value's fixed start (`Bearer `) is added on save, so a pasted bare token works.
  */
 function customStart(entry: McpServerCatalogEntry): Step {
+  if (entry.endpointGuide) {
+    return {
+      kind: 'custom',
+      initial: {
+        name: entry.id,
+        url: entry.url,
+        transport: 'http',
+        headers: { Authorization: '' }
+      },
+      headerPrefixes: { Authorization: 'Bearer ' }
+    }
+  }
   const headers = entry.headers ?? []
   return {
     kind: 'custom',
@@ -60,12 +74,14 @@ function Catalog({
   servers,
   onAdd,
   onCustom,
+  onMarket,
   onManage,
   onClose
 }: {
   servers: readonly McpServerView[]
   onAdd: (entry: McpServerCatalogEntry) => void
   onCustom: () => void
+  onMarket: () => void
   onManage: (server: McpServerView) => void
   onClose: () => void
 }): React.JSX.Element {
@@ -118,13 +134,19 @@ function Catalog({
         </Button>
       }
       chips={
-        <BotAppsChips
-          view={view}
-          onView={pick}
-          categories={categories}
-          categoryName={(category) => mcpCategoryName(category, t)}
-          composio={false}
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="outline" size="sm" onClick={onMarket}>
+            <Store />
+            {t('market.connectors.title', 'Connector marketplace')}
+          </Button>
+          <BotAppsChips
+            view={view}
+            onView={pick}
+            categories={categories}
+            categoryName={(category) => mcpCategoryName(category, t)}
+            composio={false}
+          />
+        </div>
       }
       listRef={listRef}
     >
@@ -162,6 +184,7 @@ export function McpServersAddDialog({
 }): React.JSX.Element {
   const t = useTranslate()
   const [step, setStep] = useState<Step | null>(null)
+  const [marketAdding, setMarketAdding] = useState(false)
   // Each opening's adds answer only that opening: one from before a close must not close or reset a later one.
   const opening = useRef(0)
   const close = (): void => {
@@ -209,16 +232,52 @@ export function McpServersAddDialog({
   }
   const title = t('settings.mcpServers.add.title', 'Add a connector')
   return (
-    <Dialog open={open} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!marketAdding) {
+          if (next) {
+            onOpenChange(true)
+          } else {
+            close()
+          }
+        }
+      }}
+    >
       <DialogContent
         size="flush"
+        surface={step?.kind === 'market' ? 'security' : undefined}
         showCloseButton={false}
-        aria-describedby={undefined}
-        data-step={step !== null}
+        {...(step?.kind === 'market' ? {} : { 'aria-describedby': undefined })}
+        data-step={step !== null && step.kind !== 'market'}
         data-form={step?.kind === 'custom'}
         className="flex h-175 max-h-[calc(100vh-4rem)] flex-col overflow-hidden sm:max-w-[min(57.5rem,calc(100vw-4rem))] data-[step=true]:h-auto data-[step=true]:sm:max-w-115 data-[form=true]:sm:max-w-120"
       >
-        {step?.kind === 'custom' ? (
+        {step?.kind === 'market' ? (
+          <McpMarketStep
+            target={target}
+            servers={servers}
+            busy={marketAdding}
+            onBack={() => setStep(null)}
+            onClose={close}
+            onAdd={async (name, url) => {
+              const asked = opening.current
+              setMarketAdding(true)
+              void addMcpServer(target, {
+                config: { name, url, transport: 'http', headers: [] },
+                ...(workspaces ? { workspaces } : {})
+              })
+                .then((server) => {
+                  if (opening.current === asked) {
+                    added(server)
+                  }
+                })
+                .finally(() => {
+                  setMarketAdding(false)
+                })
+            }}
+          />
+        ) : step?.kind === 'custom' ? (
           <McpCustomServerStep
             target={target}
             servers={servers}
@@ -276,6 +335,7 @@ export function McpServersAddDialog({
             servers={servers}
             onAdd={pickEntry}
             onCustom={() => setStep({ kind: 'custom' })}
+            onMarket={() => setStep({ kind: 'market' })}
             onManage={(server) => {
               close()
               onManage(server)

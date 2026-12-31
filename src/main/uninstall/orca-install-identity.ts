@@ -25,12 +25,9 @@ export type OrcaInstallIdentityInput = {
 }
 
 // Every channel (stable, RC, dev builds) ships this bundle id; see config/electron-builder.config.cjs.
-const ORCA_BUNDLE_ID = 'com.stablyai.orca'
-// Cask tokens from Casks/orca.rb and Casks/orca@rc.rb.
-const ORCA_CASKS = ['orca', 'orca@rc']
-const CASKROOMS = ['/opt/homebrew/Caskroom', '/usr/local/Caskroom']
-const LINUX_PACKAGE_NAME = 'orca-ide'
-const LINUX_PACKAGE_EXECUTABLE = '/opt/Orca/orca-ide'
+const ORCA_BUNDLE_ID = 'site.imeteo.desktop'
+const LINUX_PACKAGE_NAME = 'imeteo-ide'
+const LINUX_PACKAGE_EXECUTABLE = '/opt/imeteo/orca-ide'
 
 function pathExists(path: string): Promise<boolean> {
   return access(path).then(
@@ -74,8 +71,8 @@ async function otherMacBuild(
 function windowsInstallDirs(env: NodeJS.ProcessEnv): string[] {
   return [
     ...windowsRegisteredInstallDirectories(),
-    env.LOCALAPPDATA ? win32.join(env.LOCALAPPDATA, 'Programs', 'Orca') : null,
-    env.ProgramFiles ? win32.join(env.ProgramFiles, 'Orca') : null
+    env.LOCALAPPDATA ? win32.join(env.LOCALAPPDATA, 'Programs', 'imeteo') : null,
+    env.ProgramFiles ? win32.join(env.ProgramFiles, 'imeteo') : null
   ].filter((dir): dir is string => dir !== null)
 }
 
@@ -87,7 +84,7 @@ async function otherWindowsBuild(
   for (const dir of windowsInstallDirs(input.env)) {
     if (
       dir.toLowerCase() !== own?.toLowerCase() &&
-      (await input.exists(win32.join(dir, 'Orca.exe')))
+      (await input.exists(win32.join(dir, 'imeteo.exe')))
     ) {
       return `imeteo in ${dir}`
     }
@@ -95,14 +92,9 @@ async function otherWindowsBuild(
   return null
 }
 
-async function homebrewCask(input: Required<OrcaInstallIdentityInput>): Promise<string | null> {
-  for (const cask of ORCA_CASKS) {
-    for (const root of CASKROOMS) {
-      if (await input.exists(posix.join(root, cask))) {
-        return cask
-      }
-    }
-  }
+// This product ships no Homebrew cask (Casks/*.rb vendored in-repo are upstream Orca's, a
+// different identity now), so an install in /Applications is a plain app copy.
+function homebrewCask(): null {
   return null
 }
 
@@ -127,7 +119,7 @@ export async function resolveOrcaInstallIdentity(
       return { ...none, installKind: 'unknown', appPath: null, otherOrcaBuildName }
     }
     // A cask installs into /Applications; a copy elsewhere is the user's own.
-    const cask = dirname(appPath) === '/Applications' ? await homebrewCask(input) : null
+    const cask = dirname(appPath) === '/Applications' ? homebrewCask() : null
     return cask
       ? {
           installKind: 'mac-homebrew',

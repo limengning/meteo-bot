@@ -9,6 +9,7 @@ import { getExecutionHostIdForWorktree } from '@/lib/workspace/ownership/worktre
 import { launchOnboardingCompletionAgent } from './onboarding-completion-agent-launch'
 import { ONBOARDING_FINAL_STEP } from '../../../../shared/onboarding/onboarding-defaults'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
+import { showsDeveloperTools } from '#shared/settings/developer-tools-visibility'
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import { buildWindowsTerminalSnapshotPayload } from './windows-terminal-onboarding-telemetry'
@@ -84,6 +85,7 @@ export function useOnboardingFlowActions({
   updateSettings,
   skipOptions
 }: OnboardingFlowActionsArgs) {
+  const developerToolsShown = showsDeveloperTools(settings)
   // Latch synchronously: busyLabel commits too late to stop shortcut autorepeat from skipping a step.
   const nextInFlightRef = useRef(false)
   const complete = useCallback(
@@ -92,7 +94,14 @@ export function useOnboardingFlowActions({
       path: 'workspace' | 'add_project_modal',
       agent?: TuiAgent | null
     ): Promise<boolean> => {
-      const closed = await closeWith('completed', ONBOARDING_FINAL_STEP, path)
+      const closed = await closeWith(
+        'completed',
+        ONBOARDING_FINAL_STEP,
+        developerToolsShown ? path : undefined
+      )
+      if (!developerToolsShown) {
+        return closed
+      }
       if (closed && !worktreeId && path === 'add_project_modal') {
         openModal('add-repo')
       } else if (closed && worktreeId) {
@@ -100,7 +109,7 @@ export function useOnboardingFlowActions({
       }
       return closed
     },
-    [closeWith, openModal, worktreeId]
+    [closeWith, developerToolsShown, openModal, worktreeId]
   )
 
   const next = useCallback(
@@ -119,12 +128,12 @@ export function useOnboardingFlowActions({
           trackCurrentStepCompleted(advancedVia)
           if (currentStep.id === 'notifications') {
             setBusyLabel(
-              worktreeId
-                ? translate('components.onboarding.flow.actions.continue', 'Continue')
-                : translate(
+              developerToolsShown && !worktreeId
+                ? translate(
                     'components.onboarding.flow.actions.openingAddProject',
                     'Opening Add Project...'
                   )
+                : translate('components.onboarding.flow.actions.continue', 'Continue')
             )
             await complete(
               workspaceExecutionHostId,
@@ -166,6 +175,7 @@ export function useOnboardingFlowActions({
       complete,
       currentStep.id,
       currentStep.stepNumber,
+      developerToolsShown,
       getNextStepIndex,
       worktreeId,
       selectedAgent,

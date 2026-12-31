@@ -6,7 +6,7 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 
-const APP_ID = 'com.stablyai.orca'
+const APP_ID = 'site.imeteo.desktop'
 const LSREGISTER =
   '/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister'
 const SYSTEM_DB = '/Library/Application Support/com.apple.TCC/TCC.db'
@@ -129,7 +129,7 @@ function createObserver({ scratch, proof, sources }) {
     probe,
     join(import.meta.dirname, 'macos-privacy-probe.swift')
   ])
-  const installed = join(scratch, 'installed', 'Orca.app')
+  const installed = join(scratch, 'installed', 'imeteo.app')
   mkdirSync(join(scratch, 'installed'))
   // Running the two source apps may have registered them; only the installed one should count.
   for (const source of sources) {

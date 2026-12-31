@@ -18,6 +18,29 @@ export type SkillsFilterState = {
 
 export const SKILLS_FILTER_QUERY_MAX_BYTES = 2 * 1024
 
+const DEVELOPMENT_SKILL_NAMES = new Set([
+  'alma-send-file',
+  'computer-use',
+  'create-statusline',
+  'lead',
+  'legion',
+  'match-settings-to-the-task',
+  'openai-docs',
+  'orca-cli',
+  'orca-computer-use',
+  'orca-per-workspace-env',
+  'orchestration',
+  'plan',
+  'review-agent',
+  'skill-creator',
+  'skill-installer',
+  'swarm'
+])
+
+export function isUserWorkbenchSkill(skill: DiscoveredSkill): boolean {
+  return !DEVELOPMENT_SKILL_NAMES.has(skill.name)
+}
+
 export function isSkillsFilterQueryTooLarge(
   query: string,
   maxBytes = SKILLS_FILTER_QUERY_MAX_BYTES
@@ -53,7 +76,7 @@ export function filterSkills(
   const query = normalize(filters.query)
   // Why: macOS can store a skill folder's name decomposed (NFD) while typed text is composed (NFC).
   const { composed: composedQuery } = toComposedSearchQuery(query)
-  return skills.filter((skill) => {
+  return skills.filter(isUserWorkbenchSkill).filter((skill) => {
     if (filters.sourceKind !== 'all' && skill.sourceKind !== filters.sourceKind) {
       return false
     }

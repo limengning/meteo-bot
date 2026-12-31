@@ -1,6 +1,6 @@
 import type { ExecutionHostId } from '../execution-host/execution-host'
 import type { CheckStatus, ProviderCheckSummary } from '../github/pull-requests/pull-request-types'
-import type { HostedReviewDecision } from '../worktree/review-state-contracts'
+import type { HostedReviewDecision } from '../source-control/hosted-review/hosted-review-contracts'
 
 // Why: flat owner/repo is inadequate — projects nest (`group/subgroup/project`) and self-hosted hosts must travel with the path for URL/glab targeting.
 // `subfolder` is the instance's relative URL root: API paths omit it, web URLs need it.

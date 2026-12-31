@@ -1672,10 +1672,10 @@
       },
       "retry": "Réessayer",
       "hookTargets": {
-        "agents_one": "{{count}} agent",
+        "agents_one": "1 agent",
         "agents_other": "{{count}} agents",
         "agents_many": "{{count}} agents",
-        "sshHosts_one": "{{count}} hôte SSH",
+        "sshHosts_one": "1 SSH host",
         "sshHosts_other": "{{count}} hôtes SSH",
         "sshHosts_many": "{{count}} hôtes SSH"
       },
@@ -1698,7 +1698,7 @@
         "nothing": "Rien à supprimer en dehors de l'application.",
         "loading": "Vérification de ce qu'imeteo a installé…",
         "done": "Supprimé. Supprimez l'application pour terminer.",
-        "problems_one": "{{count}} élément nécessite votre intervention avant de supprimer l'application.",
+        "problems_one": "1 item needs you before you delete the app.",
         "problems_other": "{{count}} éléments nécessitent votre intervention avant de supprimer l'application.",
         "problems_many": "{{count}} éléments nécessitent votre intervention avant de supprimer l'application.",
         "stillInUse": "Certains fichiers d'imeteo sont encore utilisés, ils restent donc pour l'instant."
@@ -1773,8 +1773,6 @@
       "permissionDefaultTooltipTeamDisabled": "Votre équipe a désactivé « {{configured}} ». Le bot démarre donc en mode « {{mode}} ».",
       "fileChangedOnDisk": "{{file}} a été modifié sur le disque.",
       "pictureCurrent": "Image actuelle",
-      "agent": "Agent",
-      "agentModelDescription": "S’applique aux chats des bots et aux automatisations. Les Home Chats et groupes existants sont mis à jour au prochain message.",
       "permissions": "Autorisations",
       "permissionsDescription": "S’applique aux nouveaux chats et aux Home Chats existants.",
       "active": "Actif",
@@ -2482,14 +2480,15 @@
         "title": "Agents",
         "allOff": "Tout désactiver",
         "allOn": "Tout activer",
-        "all": "Tous les agents",
+        "all": "All agents",
         "someOff": "{{count}} agents désactivés",
         "none": "Aucun agent",
         "some": "{{on}} agents sur {{total}}",
         "blocked": "Bloqué par les paramètres Claude de votre organisation",
         "someOff_one": "{{count}} agent désactivé",
         "someOff_other": "{{count}} agents désactivés",
-        "someOff_many": "{{count}} agents désactivés"
+        "someOff_many": "{{count}} agents désactivés",
+        "allKnown": "All digital employees"
       },
       "stale": "Ce serveur a été modifié ailleurs. Il est affiché dans son état actuel.",
       "launch": {
@@ -2533,23 +2532,22 @@
         "removing": "Suppression…"
       },
       "found": {
-        "onlyIn": "{{agents}} · {{projects}} uniquement",
         "move": "Déplacer vers imeteo",
         "actions": "Actions pour {{name}}",
         "copy": "Copier vers imeteo",
         "open": "Ouvrir",
         "copied": "{{name}} copié vers imeteo",
         "title": "Dans vos agents",
-        "summary": "{{count}} serveurs trouvés dans {{agents}}",
+        "summary": "Found {{count}} importable servers",
         "moveAll": "Tout déplacer vers imeteo",
         "moved": "{{name}} déplacé vers imeteo",
         "movedMany_one": "{{count}} serveur déplacé vers imeteo",
         "movedMany_other": "{{count}} serveurs déplacés vers imeteo",
         "movedPartial": "{{moved}} serveurs sur {{total}} déplacés avant une erreur : {{reason}}",
-        "summary_one": "{{count}} serveur trouvé dans {{agents}}",
-        "summary_other": "{{count}} serveurs trouvés dans {{agents}}",
+        "summary_one": "Found {{count}} importable server",
+        "summary_other": "Found {{count}} importable servers",
         "movedMany_many": "{{count}} serveurs déplacés vers imeteo",
-        "summary_many": "{{count}} serveurs trouvés dans {{agents}}"
+        "summary_many": "Found {{count}} importable servers"
       },
       "signedInToast": "Connecté à {{name}}",
       "pasteRefused": "Cette adresse ne provient pas de cette connexion.",
@@ -2577,8 +2575,8 @@
       "move": {
         "title": "Déplacer {{name}} vers imeteo ?",
         "allTitle": "Déplacer {{count}} serveurs vers imeteo ?",
-        "line": "Ajoute ou réutilise l’entrée serveur de cet hôte. imeteo tente de supprimer les copies éligibles des paramètres de {{agents}}. imeteo sauvegarde chaque fichier avant de le modifier.",
-        "allLine": "Déplace les serveurs un par un et s’arrête en cas d’échec. imeteo ajoute ou réutilise chaque entrée d’hôte et tente de supprimer les copies éligibles des paramètres de {{agents}}. imeteo sauvegarde chaque fichier avant de le modifier.",
+        "line": "Add or reuse this host’s server entry. imeteo will back up each file before editing it.",
+        "allLine": "Move one server at a time, stopping on failure. imeteo adds or reuses each host entry and backs up each file before editing it.",
         "confirm": "Déplacer",
         "allTitle_one": "Déplacer {{count}} serveur vers imeteo ?",
         "allTitle_other": "Déplacer {{count}} serveurs vers imeteo ?",
@@ -2588,7 +2586,7 @@
       "fromPlugins": "Issus des plugins",
       "unsupported": "Les connecteurs ne sont pas disponibles sur {{host}}.",
       "title": "Connecteurs",
-      "description": "Serveurs que vos agents peuvent utiliser. Les modifications s'appliquent aux nouvelles sessions.",
+      "description": "Servers your digital employees can use. Changes apply to new sessions.",
       "retry": "Réessayer",
       "repo": {
         "on": "Activé dans ce dépôt",
@@ -6433,7 +6431,6 @@
           "rangeAllTime": "Depuis toujours"
         },
         "ShareUsageButton": {
-          "7d6b25323d": "Partager sur X",
           "b295c1c75d": "Copier l'image",
           "bd82c76a70": "Copié",
           "bce08eccb9": "Partager l'utilisation",
@@ -6627,10 +6624,8 @@
           "search": "Search skills",
           "install": "Install",
           "installing": "Installing…",
-          "empty": "No skills found",
           "loadFailed": "Failed to load the marketplace.",
-          "installFailed": "Install failed",
-          "installSuccess": "Installed"
+          "installFailed": "Install failed"
         },
         "SkillsPage": {
           "cb142070b4": "Actualiser",
@@ -6993,7 +6988,10 @@
         },
         "filter": {
           "allAgents": "Tous les agents",
-          "sharedAgent": "Partagé (.agents)"
+          "sharedAgent": "Partagé (.agents)",
+          "builtIn": "Built in",
+          "external": "External",
+          "shared": "Shared"
         },
         "SkillsSelectionHeader": {
           "exit": "Quitter la sélection",
@@ -7568,9 +7566,8 @@
         "SidebarFeedbackDialog": {
           "8bf619e4cf": "Annuler",
           "d46ddd66fc": "Que pouvons-nous améliorer ?",
-          "3460258a54": "Suivre sur X",
           "26108d3699": "Rejoindre Discord",
-          "d245c4ef6c": "Issues GitHub",
+          "d245c4ef6c": "Support",
           "9b33530b3d": "Autres moyens de nous contacter",
           "a828fa4aee": "Partagez ce qui fonctionne, ce qui est cassé, ou ce qu'imeteo devrait faire ensuite.",
           "0eb643f07f": "Envoyer un commentaire",
@@ -7644,7 +7641,7 @@
           "ad3d3ed7f1": "Redémarrer imeteo",
           "29c56f30ee": "Rechercher des mises à jour",
           "eb9884e55b": "Discord",
-          "5687ab246a": "GitHub",
+          "5687ab246a": "Support",
           "5f83d86d92": "Journal des modifications",
           "cdc87f897e": "Docs",
           "e565171a7c": "Raccourcis clavier",
@@ -7654,8 +7651,7 @@
           "4e8f5710d3": "Impossible de redémarrer imeteo.",
           "5161eef55d": "Redémarrage d'imeteo…",
           "f8a2c91d4e": "Jalons",
-          "b7e4d2a19c": "Prise en main",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "Prise en main"
         },
         "SidebarToolbar": {
           "87d0064026": "Tableau des espaces de travail déplacé dans la barre inférieure",
@@ -9061,7 +9057,7 @@
         },
         "BrowserHomePageSetting": {
           "d4ddcd0056": "Enregistrer",
-          "37a30c5bfd": "https://google.com",
+          "37a30c5bfd": "https://www.baidu.com",
           "c6cbd1c105": "Page d'accueil enregistrée.",
           "6a37540f4b": "Laissez vide pour ouvrir un onglet vierge.",
           "9b9df9fe19": "Page d'accueil par défaut"
@@ -16027,7 +16023,6 @@
           "aa97420ba4": "Copier le lien d'installation",
           "ac1eb64952": "Android",
           "711e6f4b47": "iOS",
-          "e75647ace0": "Scannez ce QR de téléchargement avec l’appareil photo de votre téléphone. Vous avez déjà imeteo Mobile ? Passez à l’étape 2 pour le QR d’association.",
           "0d9b33299e": "Téléchargez l’app.",
           "92ddfdfa1f": "Étape 1 sur 2",
           "ff48d9d520": "Appairer un autre appareil",
@@ -18146,7 +18141,6 @@
         "AutomationDetail": {
           "401f40ae79": "Dépense est.",
           "a7c312430d": "Dernière exécution",
-          "2df8970cd5": "Agent",
           "e353ab9516": "Pré-vérification",
           "15ea446b93": "Session",
           "5405a09b1f": "Lieu d'exécution",
@@ -22696,7 +22690,6 @@
         "sendShortcutSearchShortcut": "raccourci clavier",
         "followUpBehaviorCopy": "Gardez les messages et images en attente jusqu’à la fin du tour. Cmd/Ctrl+Entrée inverse ce comportement pour un message. Si la zone est vide, cela envoie immédiatement le premier message en attente.",
         "inlineVisualsTitle": "Visuels intégrés",
-        "inlineVisualsCopy": "Autorisez les agents à inclure des graphiques, diagrammes et maquettes dans les nouveaux chats.",
         "inlineVisualsToggleLabel": "Activer/désactiver les visuels intégrés",
         "behaviorTitle": "Comportement",
         "resumeSearchUpdate": "mise à jour",
@@ -23036,7 +23029,7 @@
           "workspaceCountWithSize_one": "1 espace de travail · {{size}}",
           "workspaceCountWithSize_other": "{{count}} espaces de travail · {{size}}",
           "workspaceCountWithSize_many": "{{count}} espaces de travail · {{size}}",
-          "workspaceCount_one": "{{count}} espace de travail",
+          "workspaceCount_one": "1 workspace",
           "workspaceCount_other": "{{count}} espaces de travail",
           "workspaceCount_many": "{{count}} espaces de travail",
           "matchingNowWithSize": "Correspondances actuelles : {{count}} · {{size}}",
@@ -23044,7 +23037,7 @@
           "workspaceCountWithSizeHide_one": "1 espace de travail · {{size}} · Masquer",
           "workspaceCountWithSizeHide_other": "{{count}} espaces de travail · {{size}} · Masquer",
           "workspaceCountWithSizeHide_many": "{{count}} espaces de travail · {{size}} · Masquer",
-          "workspaceCountHide_one": "{{count}} espace de travail · Masquer",
+          "workspaceCountHide_one": "1 workspace · Hide",
           "workspaceCountHide_other": "{{count}} espaces de travail · Masquer",
           "workspaceCountHide_many": "{{count}} espaces de travail · Masquer",
           "previewMatches": "Voir les correspondances",
@@ -23072,7 +23065,7 @@
           "automationRunsDescription": "Supprimez une fois l’automatisation terminée.",
           "orchestrationWorkers": "Supprimer les espaces de travail des workers libérés",
           "orchestrationWorkersDescription": "Supprimez une fois que le coordinateur d’orchestration libère le worker.",
-          "inactiveDescription_one": "Aucune activité depuis {{count}} jour.",
+          "inactiveDescription_one": "No activity for 1 day.",
           "inactiveDescription_other": "Aucune activité depuis {{count}} jours.",
           "inactiveDescription_many": "Aucune activité depuis {{count}} jours.",
           "checking": "Recherche des espaces de travail correspondants…",
@@ -23104,16 +23097,16 @@
           "showFewer": "Afficher moins",
           "waiting": "Inactivité : {{elapsed}} / {{after}} j",
           "title": "Activité",
-          "notListed_one": "{{count}} autre espace de travail conservé n'est pas listé.",
+          "notListed_one": "1 more kept workspace is not listed.",
           "notListed_other": "{{count}} autres espaces de travail conservés ne sont pas listés.",
           "notListed_many": "{{count}} autres espaces de travail conservés ne sont pas listés.",
-          "chatsDeletedCount_one": "{{count}} chat supprimé",
+          "chatsDeletedCount_one": "1 chat deleted",
           "chatsDeletedCount_other": "{{count}} chats supprimés",
           "chatsDeletedCount_many": "{{count}} chats supprimés",
-          "chatsDeleted_one": "{{count}} chat d'un espace de travail supprimé a été supprimé",
+          "chatsDeleted_one": "Deleted 1 chat from a deleted workspace",
           "chatsDeleted_other": "{{count}} chats d'espaces de travail supprimés ont été supprimés",
           "chatsDeleted_many": "{{count}} chats d'espaces de travail supprimés ont été supprimés",
-          "chatsFailed_one": "{{count}} chat n'a pas pu être supprimé",
+          "chatsFailed_one": "1 chat couldn't be deleted",
           "chatsFailed_other": "{{count}} chats n'ont pas pu être supprimés",
           "chatsFailed_many": "{{count}} chats n'ont pas pu être supprimés"
         },
@@ -23121,7 +23114,7 @@
         "updateFailed": "Impossible d'enregistrer les règles de nettoyage.",
         "enable": {
           "title": "Activer « {{rule}} » ?",
-          "description_one": "{{count}} espace de travail correspond en ce moment. Il sera supprimé quelques secondes après l'activation.",
+          "description_one": "1 workspace matches right now. It'll be deleted a few seconds after you turn this on.",
           "description_other": "{{count}} espaces de travail correspondent en ce moment. Ils seront supprimés quelques secondes après l'activation.",
           "description_many": "{{count}} espaces de travail correspondent en ce moment. Ils seront supprimés quelques secondes après l'activation.",
           "summary": "À supprimer : {{count}}",
@@ -23199,22 +23192,22 @@
         "status": {
           "lastRunFailed": "La dernière exécution ({{when}}) n'a pas pu se terminer : {{error}}",
           "lastRunNothing": "La dernière exécution ({{when}}) n'a rien supprimé.",
-          "lastRunFreed_one": "La dernière exécution ({{when}}) a supprimé {{count}} espace de travail et libéré {{size}}.",
+          "lastRunFreed_one": "Last run {{when}} removed 1 workspace and freed {{size}}.",
           "lastRunFreed_other": "La dernière exécution ({{when}}) a supprimé {{count}} espaces de travail et libéré {{size}}.",
           "lastRunFreed_many": "La dernière exécution ({{when}}) a supprimé {{count}} espaces de travail et libéré {{size}}.",
-          "lastRunRemoved_one": "La dernière exécution ({{when}}) a supprimé {{count}} espace de travail.",
+          "lastRunRemoved_one": "Last run {{when}} removed 1 workspace.",
           "lastRunRemoved_other": "La dernière exécution ({{when}}) a supprimé {{count}} espaces de travail.",
           "lastRunRemoved_many": "La dernière exécution ({{when}}) a supprimé {{count}} espaces de travail.",
           "nextRun": "Prochaine exécution {{when}}.",
           "justNow": "à l'instant",
           "inUnderAMinute": "dans moins d'une minute",
-          "lastRunChats_one": "La dernière exécution ({{when}}) a supprimé {{count}} chat d'un espace de travail supprimé.",
+          "lastRunChats_one": "Last run {{when}} deleted 1 chat from a deleted workspace.",
           "lastRunChats_other": "La dernière exécution ({{when}}) a supprimé {{count}} chats d'espaces de travail supprimés.",
           "lastRunChats_many": "La dernière exécution ({{when}}) a supprimé {{count}} chats d'espaces de travail supprimés."
         },
         "change": {
           "title": "Modifier « {{rule}} » ?",
-          "description_one": "Avec cette modification, {{count}} espace de travail de plus correspond en ce moment. Il sera supprimé quelques secondes après l'application.",
+          "description_one": "This change makes 1 more workspace match right now. It'll be deleted a few seconds after you apply it.",
           "description_other": "Avec cette modification, {{count}} espaces de travail de plus correspondent en ce moment. Ils seront supprimés quelques secondes après l'application.",
           "description_many": "Avec cette modification, {{count}} espaces de travail de plus correspondent en ce moment. Ils seront supprimés quelques secondes après l'application.",
           "apply": "Appliquer"
@@ -24217,7 +24210,7 @@
       "quitDuringMoveConfirm": "Quitter quand même"
     },
     "loadingActivity": "Chargement de l’activité…",
-    "loadingBots": "Chargement des bots…",
+    "loadingBots": "Chargement des employés numériques…",
     "startupWorktreeRefresh": {
       "loading": "Recherche des espaces de travail…"
     },
@@ -28057,7 +28050,7 @@
       "addWorkspace": "Ajouter un espace de travail",
       "finishInBrowser": "Terminez dans votre navigateur",
       "tab": "Canaux",
-      "emptyNote": "Connectez Google, Discord et les autres applications que {{name}} peut utiliser.",
+      "emptyNote": "Connect Google, Discord and other apps {{name}} can use.",
       "add": "Ajouter",
       "needYou_one": "{{count}} à traiter",
       "needYou_other": "{{count}} à traiter",
@@ -28101,7 +28094,6 @@
       "mentionOwnChats": "Vos autres chats",
       "mentionLabelChat": "Bot mentionné : {{name}}, chat"
     },
-    "newChatWithAgent": "Nouveau chat avec {{name}} · {{agent}}",
     "upcoming": {
       "empty": "Demandez à {{name}} dans le chat d’exécuter quelque chose selon un horaire ou lorsqu’un événement se produit.",
       "lookFirst": "Après votre premier chat · puis {{every}}",
@@ -28274,7 +28266,6 @@
       "hidePoppedOut": "Masquer les bots détachés"
     },
     "new": {
-      "agentClaude": "Claude Code",
       "hostUnreachable": "Impossible de joindre {{host}}",
       "hostUpdate": "Mettre à jour imeteo sur {{host}}",
       "hostNoBots": "imeteo sur {{host}} ne peut pas encore exécuter de bots",
@@ -29047,7 +29038,7 @@
       "access": "A demandé un accès",
       "review": "Examiner",
       "openHome": "Ouvrir Home de {{name}}",
-      "needsYouHeading_one": "{{count}} point à traiter",
+      "needsYouHeading_one": "1 thing needs you",
       "needsYouHeading_other": "{{count}} points à traiter",
       "needsYouHeading_many": "{{count}} points à traiter",
       "moreAsks_one": "+{{count}} demande supplémentaire",
@@ -29608,7 +29599,6 @@
       "retryFailed": "Impossible de réessayer. Réessayez dans un instant.",
       "failed": "Impossible de terminer la configuration",
       "tryAgain": "Réessayer",
-      "subtitle": "Votre nouveau bot · utilise votre {{agent}}",
       "reading": "Découverte de votre configuration…",
       "read": "Découverte de votre configuration",
       "notSignedInOnHost": "{{agent}} n’est pas connecté sur {{host}}.",
@@ -29680,7 +29670,7 @@
       "handoffsPaused": "En pause après {{count}} transferts. Répondez pour continuer.",
       "peerReplyRead": "{{reader}} a lu la réponse de {{peer}}",
       "deleteTitle": "Supprimer {{name}} ?",
-      "deleteDescription": "Ses bots ne sont pas supprimés.",
+      "deleteDescription": "Ses employés numériques ne sont pas supprimés.",
       "deleteConfirm": "Supprimer le groupe",
       "deleteGroupMenu": "Supprimer le groupe…",
       "deleteGroup": "Supprimer le groupe",
@@ -29692,7 +29682,7 @@
       "useSuggestion": "Utiliser « {{name}} »",
       "picked": "Sélection : {{count}}",
       "filter": "Filtrer les bots",
-      "pickTwo": "Sélectionnez au moins 2 bots",
+      "pickTwo": "Sélectionnez au moins 2 employés numériques",
       "sameComputer": "Les bots d’un groupe doivent être sur le même ordinateur.",
       "pairedComputersOnly": "Les groupes ne peuvent ajouter que des bots provenant d’ordinateurs associés.",
       "relayedWslUnsupported": "Les bots de l’hôte WSL d’un autre ordinateur ne peuvent être dans un groupe qu’avec des bots de ce même hôte.",
@@ -29717,7 +29707,7 @@
       "suggestMore": "{{a}}, {{b}} et {{count}} de plus",
       "save": "Enregistrer",
       "tabKey": "Tab",
-      "pickOne": "Sélectionnez un bot",
+      "pickOne": "Sélectionnez un employé numérique",
       "newThread": "Nouveau fil dans {{name}}",
       "newThreadHint": "repart de zéro",
       "newThreadTab": "Nouveau fil",
@@ -29749,7 +29739,7 @@
       "continuedInNextMessage": "Poursuivi avec votre message suivant",
       "renameThreadNeedsHostUpdate": "Mettez à jour imeteo sur {{host}} pour renommer les fils.",
       "peerReadItems": "{{bot}} a lu une mise à jour de ses éléments",
-      "pickLocalBot": "Choisissez un bot sur cet ordinateur",
+      "pickLocalBot": "Choisissez un employé numérique sur cet ordinateur",
       "claimWindowFailed": "Impossible d’ajouter ce groupe à cette fenêtre.",
       "attachmentsHostUnreachable": "Impossible de joindre {{host}}. Vérifiez qu’il est en ligne et connecté, puis réessayez.",
       "needsTwoBots": "Un groupe nécessite au moins deux bots."
@@ -30040,7 +30030,6 @@
       "whoCanAsk": "Qui peut solliciter le bot",
       "name": "Nom du bot",
       "rename": "Renommer {{name}}",
-      "agent": "Agent et modèle",
       "computer": "Ordinateur",
       "deleteBot": "Supprimer le bot…",
       "openAsFile": "Ouvrir le fichier",
@@ -30077,7 +30066,10 @@
       "tidyUpShort": {
         "day": "Tous les jours",
         "sevenDays": "Tous les 7 jours"
-      }
+      },
+      "chat": "Chat",
+      "chatDefaultModel": "Chat default",
+      "model": "Model"
     },
     "failures": {
       "lookUnfinished": "Le dernier tour d’horizon ne s’est pas terminé.",

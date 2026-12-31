@@ -1,6 +1,7 @@
 import { toast } from 'sonner'
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Check, Copy } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Copy, Smartphone } from 'lucide-react'
+import type { MobilePlatform } from '#shared/network/imeteo-service-origins'
 import { useClipboardTextCopyFeedback } from '@/hooks/clipboard/use-clipboard-text-copy-feedback'
 import { cn } from '../../lib/class-names'
 import type { PairingNetworkInterface } from '../../../../shared/remote-runtime/pairing/pairing-address-auto-selection'
@@ -12,7 +13,7 @@ import { MobileHeroPairingStep } from './MobileHeroPairingStep'
 import { MobileAndroidInstallHelp } from './MobileAndroidInstallHelp'
 import { useTranslate } from '@/i18n/use-translate'
 
-export type Platform = 'ios' | 'android'
+export type Platform = MobilePlatform
 export type StepIndex = 0 | 1
 
 type HeroFlowProps = {
@@ -145,8 +146,8 @@ export function HeroFlow({
               </h2>
               <p className="mp-lead-sm">
                 {t(
-                  'auto.components.mobile.MobileHero.e75647ace0',
-                  "Scan this download QR with your phone's camera. Already have imeteo Mobile? Continue to step 2 for the pairing QR."
+                  'auto.components.mobile.MobileHero.downloadAndSignIn',
+                  'Download the app and sign in with the same imeteo website account on both devices. Continue only if you want to pair by QR code instead.'
                 )}
               </p>
               <div className="mp-tab-toggle">
@@ -167,6 +168,15 @@ export function HeroFlow({
                 >
                   <AndroidLogo />
                   {t('auto.components.mobile.MobileHero.ac1eb64952', 'Android')}
+                </button>
+                <button
+                  type="button"
+                  className={cn(platform === 'harmony' && 'is-active')}
+                  aria-pressed={platform === 'harmony'}
+                  onClick={() => onPlatformChange('harmony')}
+                >
+                  <Smartphone className="size-4 shrink-0" aria-hidden="true" />
+                  {t('auto.components.mobile.MobileHero.harmony', 'HarmonyOS')}
                 </button>
               </div>
               <div className="mp-inline-actions">

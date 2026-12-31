@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { isLongSkillDescription } from './skill-description-length'
+import { skillDisplayText } from '@/lib/skills/skill-display-text'
 
 /** Descriptions include long trigger documentation; disclose the rest after the opening lines. */
 export function SkillDescriptionDisclosure({
@@ -17,7 +18,11 @@ export function SkillDescriptionDisclosure({
   if (!description) {
     return null
   }
-  const long = isLongSkillDescription(description)
+  const displayDescription = skillDisplayText(description)
+  if (!displayDescription) {
+    return null
+  }
+  const long = isLongSkillDescription(displayDescription)
   return (
     <div className={cn('space-y-0.5', className)}>
       <p
@@ -26,7 +31,7 @@ export function SkillDescriptionDisclosure({
           long && !expanded && 'line-clamp-2'
         )}
       >
-        {description}
+        {displayDescription}
       </p>
       {long ? (
         <Button

@@ -164,6 +164,22 @@ describe('commitExchangedCloudSession', () => {
     rmSync(userDataPath, { recursive: true, force: true })
   })
 
+  it('does not expose an existing upstream credential after switching to imeteo Cloud', async () => {
+    vi.stubEnv('ORCA_CLOUD_CLIENT_ID', 'orca-desktop')
+    vi.stubEnv('ORCA_CLOUD_API_URL', 'https://login.onorca.dev')
+    signInAs(exchangeFor('upstream-user', 'upstream-token'))
+
+    vi.stubEnv('ORCA_CLOUD_API_URL', 'https://bot.6980.site')
+    expect(getCurrentOrcaProfileAuthStatus(userDataPath).state).toBe('reconnect-required')
+    await expect(commit(exchangeFor('imeteo-user', 'imeteo-token'))).resolves.toMatchObject({
+      status: 'committed'
+    })
+    expect(storedRefreshToken()).toBe('imeteo-token')
+
+    vi.stubEnv('ORCA_CLOUD_API_URL', 'https://login.onorca.dev')
+    expect(storedRefreshToken()).toBe('upstream-token')
+  })
+
   it.each([true, false])(
     'retains a failed lock write on revocation (disk restored: %s)',
     (restored) => {
@@ -395,7 +411,7 @@ describe('commitExchangedCloudSession', () => {
       commit(exchangeFor('user-b', 'b-token'), { requireSealedStorage: true })
     ).resolves.toEqual({
       status: 'refused',
-      error: "Orca can't save your sign-in on this host: the keyring uses basic_text."
+      error: expect.stringContaining('the keyring uses basic_text.')
     })
     expect(await revokedTokens()).toEqual(['b-token'])
     expect(linkedUserId()).toBe('user-a')

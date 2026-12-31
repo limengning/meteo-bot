@@ -1,5 +1,6 @@
 /** Standalone Bun slot manifest helpers (zero Node.js, node-pty, or @parcel/watcher).
- * Keep erasable-only TypeScript with zero relative imports so Node build scripts can load via type stripping. */
+ * Keep erasable-only TypeScript so Node build scripts can load via type stripping. */
+import { piBundledServerArchive } from '../../pi/pi-bundled-runtime.ts'
 
 /** Native executable binaries across POSIX and Windows (`.exe`) for format/arch verification. */
 export function isOrcadNativeBinaryArtifact(filename: string): boolean {
@@ -131,6 +132,7 @@ export function orcadStandaloneArtifactFilenames(
     '.build-hash',
     '.aot',
     ...orcadStandaloneTargetNativeArtifacts(target),
+    ...bundledChatFiles(target),
     ...(mobileWebAssets ?? [])
   ]
 }
@@ -144,5 +146,16 @@ export function orcadStandaloneTemplateCommonFilenames(
 
 /** Files stored under a standalone Bun template's `targets/<target>/`. */
 export function orcadStandaloneTemplateTargetFilenames(target: string): string[] {
-  return ['.server-target', '.build-hash', '.aot', ...orcadStandaloneTargetNativeArtifacts(target)]
+  return [
+    '.server-target',
+    '.build-hash',
+    '.aot',
+    ...orcadStandaloneTargetNativeArtifacts(target),
+    ...bundledChatFiles(target)
+  ]
+}
+
+function bundledChatFiles(target: string): string[] {
+  const archive = piBundledServerArchive(target)
+  return archive ? [archive] : []
 }

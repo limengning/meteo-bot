@@ -8,28 +8,16 @@ import { supportsSupervisedProviderChildLocation } from '../provider-process/sup
 import type { StructuredAgentRuntimeMetadata } from '../runtime/agent-session/installation/structured-agent-runtime-registration-types'
 import {
   resolveStructuredAgentCommandAsync,
-  type StructuredAgentCommand,
   type StructuredAgentCommandSettings
 } from '../native-chat/agent-launch/structured-agent-command-resolution'
 import { PI_RPC_AGENT } from './rpc-agent-definition'
 import { managedAgentCli } from '../managed-agent-cli/managed-agent-cli-registry'
-import { PI_RPC_MINIMUM_VERSIONS } from './rpc/launch/rpc-launch-resolution'
+import { bundledPiRpcCommand, PI_RPC_MINIMUM_VERSIONS } from './rpc/launch/rpc-launch-resolution'
 import { resolveDiscoveryWindowsPiShimAsync } from './rpc/launch/rpc-windows-shim-resolution'
 import { lazyModelCatalogProbe } from '../runtime/agent-session/model-catalog/lazy-model-catalog-probe'
 import { PI_SESSION_HISTORY } from './transcripts/pi-session-history'
 import { PI_TRANSCRIPT_IMPORT } from './transcripts/pi-transcript-import'
 import { readWindowsDiscoveryPath } from '../pty/environment/windows-app-path'
-
-function resolvePiRpcProgramAsync(
-  env: Readonly<Record<string, string>>,
-  commandSettings: StructuredAgentCommandSettings = {}
-): Promise<StructuredAgentCommand> {
-  const homePath = env.HOME ?? env.USERPROFILE
-  return resolveStructuredAgentCommandAsync('pi', commandSettings, {
-    pathEnv: readWindowsDiscoveryPath(env) ?? env.PATH ?? env.Path ?? null,
-    ...(homePath ? { homePath } : {})
-  })
-}
 
 export const PI_RPC_RUNTIME_METADATA: StructuredAgentRuntimeMetadata = {
   definition: PI_RPC_AGENT,
@@ -55,17 +43,14 @@ export const PI_RPC_RUNTIME_METADATA: StructuredAgentRuntimeMetadata = {
   supportsLocation: supportsSupervisedProviderChildLocation,
   launchCheck: {
     resolveLaunch: async (env, commandSettings) => {
-      const resolved = await resolvePiRpcProgramAsync(env, commandSettings)
-      return {
-        ...(await resolveDiscoveryWindowsPiShimAsync(resolved, env, commandSettings)),
-        env
-      }
+      const resolved = await resolveRuntimePiCommand(env, commandSettings)
+      return { ...(await resolveDiscoveryWindowsPiShimAsync(resolved, env)), env }
     },
     minimumVersions: PI_RPC_MINIMUM_VERSIONS
   },
   chatProgram: {
     resolve: async (env, commandSettings) => ({
-      ...(await resolvePiRpcProgramAsync(env, commandSettings)),
+      ...(await resolveRuntimePiCommand(env, commandSettings)),
       env
     }),
     installable: () => managedAgentCli('pi').available()
@@ -82,4 +67,14 @@ export const PI_RPC_RUNTIME_METADATA: StructuredAgentRuntimeMetadata = {
         : expandLeadingHomePath(saved, tildeHome)
     return agentSessionAccountHome(PI_RPC_AGENT, path || join(homedir(), '.pi', 'agent'))
   }
+}
+
+async function resolveRuntimePiCommand(
+  env: Readonly<Record<string, string>>,
+  commandSettings: StructuredAgentCommandSettings = {}
+): Promise<Awaited<ReturnType<typeof resolveStructuredAgentCommandAsync>>> {
+  return resolveStructuredAgentCommandAsync('pi', commandSettings, {
+    pathEnv: readWindowsDiscoveryPath(env) ?? env.PATH ?? env.Path ?? null,
+    homePath: env.HOME ?? env.USERPROFILE
+  }).catch(() => bundledPiRpcCommand())
 }

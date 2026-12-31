@@ -7,6 +7,7 @@ import { NATIVE_CHAT_RESUME_SETTING_SECTION_ID } from './native-chat-resume-sett
 import { NATIVE_CHAT_USAGE_LIMIT_CONTINUE_SETTING_SECTION_ID } from './native-chat-usage-limit-continue-setting-target'
 import { getNativeChatSendShortcutLabel } from '@/lib/keyboard/native-chat-send-shortcut-label'
 import { getChatBehaviorCompactionEntries } from './chat-behavior-compaction-search'
+import { AGENT_SELECTION_UI_VISIBLE } from '#shared/agent-launch/agent-selection-visibility'
 
 export const getChatBehaviorTitle = (t: Translate = translate): string =>
   t('components.settings.nativeChat.behaviorTitle', 'Behavior')
@@ -14,14 +15,21 @@ export const getChatBehaviorTitle = (t: Translate = translate): string =>
 export const getChatBehaviorEntriesByKey = createLocalizedCatalog(() => ({
   resumeOnRestart: {
     targetSectionId: NATIVE_CHAT_RESUME_SETTING_SECTION_ID,
-    title: translate(
-      'auto.components.settings.ExperimentalPane.nativeChat.resumeTitle',
-      'Resume running agents on restart'
-    ),
-    description: translate(
-      'auto.components.settings.ExperimentalPane.nativeChat.resumeCopy',
-      'Continue interrupted chats when imeteo restarts. After this computer reboots, also reopen supported terminal agents and ask those that were working to continue.'
-    ),
+    title: AGENT_SELECTION_UI_VISIBLE
+      ? translate(
+          'auto.components.settings.ExperimentalPane.nativeChat.resumeTitle',
+          'Resume running agents on restart'
+        )
+      : translate('workbench.resumeChats', 'Resume chats on restart'),
+    description: AGENT_SELECTION_UI_VISIBLE
+      ? translate(
+          'auto.components.settings.ExperimentalPane.nativeChat.resumeCopy',
+          'Continue interrupted chats when imeteo restarts. After this computer reboots, also reopen supported terminal agents and ask those that were working to continue.'
+        )
+      : translate(
+          'workbench.resumeChatsDescription',
+          'Continue interrupted chats when imeteo restarts.'
+        ),
     keywords: searchKeywords([
       ['components.settings.nativeChat.resumeSearchUpdate', 'update'],
       ['components.settings.nativeChat.resumeSearchRelaunch', 'relaunch']
@@ -44,11 +52,18 @@ export const getChatBehaviorEntriesByKey = createLocalizedCatalog(() => ({
   },
   idleStop: {
     targetSectionId: 'chat-idle-stop',
-    title: translate('components.settings.nativeChat.idleStopTitle', 'Stop idle agents after'),
-    description: translate(
-      'components.settings.nativeChat.idleStopCopy',
-      'Free memory until your next message restarts the agent. Choose Never for agents that work between turns.'
-    ),
+    title: AGENT_SELECTION_UI_VISIBLE
+      ? translate('components.settings.nativeChat.idleStopTitle', 'Stop idle agents after')
+      : translate('workbench.idleChats', 'Pause idle chats after'),
+    description: AGENT_SELECTION_UI_VISIBLE
+      ? translate(
+          'components.settings.nativeChat.idleStopCopy',
+          'Free memory until your next message restarts the agent. Choose Never for agents that work between turns.'
+        )
+      : translate(
+          'workbench.idleChatsDescription',
+          'Free up memory when a chat is idle. It resumes when you send another message.'
+        ),
     keywords: searchKeywords([
       ['components.settings.nativeChat.idleStopSearchIdle', 'idle'],
       ['components.settings.nativeChat.idleStopSearchTimeout', 'timeout'],
@@ -129,10 +144,15 @@ export const getChatBehaviorEntriesByKey = createLocalizedCatalog(() => ({
   linkPreviews: {
     targetSectionId: 'chat-link-previews',
     title: translate('components.settings.nativeChat.linkPreviewsTitle', 'Link previews'),
-    description: translate(
-      'components.settings.nativeChat.linkPreviewsCopy',
-      'Hover over web links in chat or the terminal to preview them. The site can see imeteo’s request.'
-    ),
+    description: AGENT_SELECTION_UI_VISIBLE
+      ? translate(
+          'components.settings.nativeChat.linkPreviewsCopy',
+          'Hover over web links in chat or the terminal to preview them. The site can see imeteo’s request.'
+        )
+      : translate(
+          'workbench.linkPreviewsDescription',
+          'Hover over links to preview them. The linked site can see imeteo’s request.'
+        ),
     keywords: searchKeywords([
       ['components.settings.nativeChat.linkPreviewsSearchUnfurl', 'unfurl'],
       ['components.settings.nativeChat.linkPreviewsSearchHover', 'hover card']
@@ -175,10 +195,15 @@ export const getChatBehaviorEntriesByKey = createLocalizedCatalog(() => ({
       'components.settings.nativeChat.composerMarkdownTitle',
       'Format Markdown as you type'
     ),
-    description: translate(
-      'components.settings.nativeChat.composerMarkdownCopy',
-      'Preview formatting in the message box. The agent receives your original Markdown.'
-    ),
+    description: AGENT_SELECTION_UI_VISIBLE
+      ? translate(
+          'components.settings.nativeChat.composerMarkdownCopy',
+          'Preview formatting in the message box. The agent receives your original Markdown.'
+        )
+      : translate(
+          'workbench.composerMarkdownDescription',
+          'Preview formatting without changing your original message.'
+        ),
     keywords: searchKeywords([
       ['components.settings.nativeChat.composerMarkdownSearchMarkdown', 'markdown'],
       ['components.settings.nativeChat.composerMarkdownSearchRichText', 'rich text']
@@ -247,6 +272,25 @@ export const getChatBehaviorEntriesByKey = createLocalizedCatalog(() => ({
   }
 }))
 
+const WORKBENCH_CHAT_BEHAVIOR_KEYS = [
+  'resumeOnRestart',
+  'idleStop',
+  'backgroundCompaction',
+  'sendShortcut',
+  'queueFollowUps',
+  'scrollToLatestOnSend',
+  'markNewMessages',
+  'linkPreviews',
+  'composerSpellcheck',
+  'composerMarkdown'
+] as const
+
 export function getChatBehaviorSearchEntries(t?: Translate): SettingsSearchEntry[] {
-  return [{ title: getChatBehaviorTitle(t) }, ...Object.values(getChatBehaviorEntriesByKey())]
+  const entries = getChatBehaviorEntriesByKey()
+  return [
+    { title: getChatBehaviorTitle(t) },
+    ...(AGENT_SELECTION_UI_VISIBLE
+      ? Object.values(entries)
+      : WORKBENCH_CHAT_BEHAVIOR_KEYS.map((key) => entries[key]))
+  ]
 }

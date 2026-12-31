@@ -14,14 +14,14 @@
 ; be closed", whose silent default quits before any file has been changed. A silent install first
 ; keeps scanning for up to about 20 s more without stopping anything: a CLI call started during the
 ; restart exits on its own, and an app the user opened meanwhile is theirs. If still blocked it
-; names the process in %LOCALAPPDATA%\Orca\update-blocked.txt and, when the updater asked for a
+; names the process in %LOCALAPPDATA%\imeteo\update-blocked.txt and, when the updater asked for a
 ; relaunch (--force-run), reopens the app without elevation before quitting.
 ; A process this non-elevated installer cannot open (UAC-elevated, or another user's) is skipped,
 ; as the stock check skipped one whose path it could not read; the uninstaller's rollback still
-; guards the files it holds. Before scanning, the installer writes %LOCALAPPDATA%\Orca\install.lock
+; guards the files it holds. Before scanning, the installer writes %LOCALAPPDATA%\imeteo\install.lock
 ; with its PID (removed in customInstall or on Quit) so a paired SSH orcad running an elevated
 ; Session 0 browser sidecar stops it and holds restart until the install completes. While the scan
-; finds no openable process in $INSTDIR, a sharing-violation probe on Orca.exe waits out the
+; finds no openable process in $INSTDIR, a sharing-violation probe on imeteo.exe waits out the
 ; initial grace window for an invisible sidecar to finish exiting without prompting or terminating.
 !define ORCA_UPDATE_EXIT_GRACE_MS 22000
 ; Extra scans a silent install makes, without terminating anything, before it gives up.
@@ -33,7 +33,7 @@
   !error "orca-process-check.nsh assumes a 32-bit NSIS (PROCESSENTRY32W is 556 bytes)"
 !endif
 
-; Sync %LOCALAPPDATA%\Orca\install.lock with windowsInstallLockPath() in
+; Sync %LOCALAPPDATA%\imeteo\install.lock with windowsInstallLockPath() in
 ; src/shared/remote-runtime/serve-supervisor/serve-bundle-coordination.ts.
 !macro ORCA_WRITE_INSTALL_LOCK PID_REG
   Push $R4
@@ -42,9 +42,9 @@
   ${If} $installMode == "all"
     SetShellVarContext current
   ${EndIf}
-  CreateDirectory "$LOCALAPPDATA\Orca"
-  StrCpy $R5 "$LOCALAPPDATA\Orca\install.lock.${PID_REG}.tmp"
-  StrCpy $R6 "$LOCALAPPDATA\Orca\install.lock"
+  CreateDirectory "$LOCALAPPDATA\imeteo"
+  StrCpy $R5 "$LOCALAPPDATA\imeteo\install.lock.${PID_REG}.tmp"
+  StrCpy $R6 "$LOCALAPPDATA\imeteo\install.lock"
   ClearErrors
   FileOpen $R4 "$R5" w
   ${IfNot} ${Errors}
@@ -73,7 +73,7 @@
   ${If} $installMode == "all"
     SetShellVarContext current
   ${EndIf}
-  Delete "$LOCALAPPDATA\Orca\install.lock"
+  Delete "$LOCALAPPDATA\imeteo\install.lock"
   ClearErrors
   ${If} $installMode == "all"
     SetShellVarContext all
@@ -131,10 +131,10 @@
   ${If} $installMode == "all"
     SetShellVarContext current
   ${EndIf}
-  CreateDirectory "$LOCALAPPDATA\Orca"
+  CreateDirectory "$LOCALAPPDATA\imeteo"
   ClearErrors
   ; w truncates any stale marker from an earlier blocked attempt.
-  FileOpen $R4 "$LOCALAPPDATA\Orca\update-blocked.txt" w
+  FileOpen $R4 "$LOCALAPPDATA\imeteo\update-blocked.txt" w
   ${IfNot} ${Errors}
     FileWriteUTF16LE /BOM $R4 "pid=${PID_REG}$\r$\nimage=${IMAGE_REG}$\r$\n"
     FileClose $R4

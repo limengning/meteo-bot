@@ -90,11 +90,3 @@ export type HostedReviewCreationEligibility = {
 export function supportsHostedReviewCreation(_provider: string | null | undefined): boolean {
   return false
 }
-
-/** A hosted-review decision the owner saved with a link, as worktrees display it. */
-export type HostedReviewDecision = {
-  state: HostedReviewState
-  provider: HostedReviewProvider
-  number?: number
-  url?: string
-}

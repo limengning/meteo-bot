@@ -6,12 +6,7 @@ import {
   type BotOfferReadEntry
 } from '../../../../src/shared/bots/requests/bot-offer-agent-read-cache'
 import type { BotNewChatAgent } from '../../../../src/shared/bots/settings/bot-agent-choices'
-import {
-  BOT_AGENTS,
-  BOT_NEW_AGENT_PRIORITY,
-  isBotAgent,
-  type BotAgent
-} from '../../../../src/shared/bot-types'
+import { BOT_AGENTS, BOT_NEW_AGENT_PRIORITY, type BotAgent } from '../../../../src/shared/bot-types'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { bindDeferredRpcOperation, defineRpcOperation } from '../../transport/rpc/rpc-operation'
 import { rpcResultVariant } from '../../transport/rpc/rpc-operation-result-reader'
@@ -118,30 +113,6 @@ export function forgetOfferAgentChoices(client: RpcClient, stale: NewBotAgentCho
 
 export async function readBotAgentChoices(client: RpcClient): Promise<BotAgent[]> {
   return (await readNewBotAgentChoices(client)).agents
-}
-
-/** The agents the host's + menu offers a side chat with a bot on `ownAgent`; null when the host
- *  can't say. A host older than that list gives those New bot can start there as they are, leaving
- *  out one turned off or one that would install first, but not the bot's own unless it is turned
- *  off; the oldest, which don't say why, give New bot's list. */
-export async function readHostNewChatAgents(
-  client: RpcClient,
-  ownAgent: string
-): Promise<BotNewChatAgent<string, string>[] | null> {
-  const choices = await readNewBotAgentChoices(client)
-  if (choices.newChatAgents) {
-    return choices.newChatAgents
-  }
-  if (choices.failed) {
-    return null
-  }
-  const startable = choices.agents.flatMap((agent) =>
-    choices.unavailable?.[agent] === undefined ? [{ agent }] : []
-  )
-  const ownOff = isBotAgent(ownAgent) && choices.unavailable?.[ownAgent] === 'off'
-  return ownOff || startable.some(({ agent }) => agent === ownAgent)
-    ? startable
-    : [{ agent: ownAgent }, ...startable]
 }
 
 const orcaAccountStatusRead = bindDeferredRpcOperation(

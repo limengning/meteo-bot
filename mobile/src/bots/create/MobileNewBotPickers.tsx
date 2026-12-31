@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react'
-import { ActivityIndicator, Pressable, View } from 'react-native'
+import { Pressable, View } from 'react-native'
 import { Shuffle } from 'lucide-react-native'
 import type { BotAgent } from '../../../../src/shared/bot-types'
 import { ActionSheetModal } from '../../components/sheets/ActionSheetModal'
 import { HostKindIcon } from '../../components/icons/HostKindIcon'
 import { ListGroup, ListRow } from '../../components/list/ListGroup'
 import { HostUpdateNotice } from '../../host-update-notice/HostUpdateNotice'
-import { SettingsNote } from '../../settings/settings-screen-frame'
-import { MobileAgentIcon } from '../../components/icons/MobileAgentIcon'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { radii, spacing } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
@@ -19,7 +17,6 @@ import {
   type BotProposal
 } from '../../../../src/shared/bots/create/bot-proposal'
 import type { MobileBotAvatarSource } from '../host-bot-row-facts'
-import { botAgentLabel } from '../core/mobile-bot-sheet-copy'
 import { BOT_HERO_FACE, MobileBotAvatar } from '../avatars/MobileBotAvatar'
 import { botComputerUpdateTarget, type NewBotComputer } from './new-bot-computers'
 import {
@@ -126,34 +123,6 @@ export function NewBotRunsOnRow(props: {
   )
 }
 
-/** Agent: the chosen agent, which opens the computer's choices; null when the computer has none. */
-export function NewBotAgentRow(props: {
-  agent: BotAgent | null
-  /** The computer hasn't said which agents it has yet: the row waits, as the desktop's picker does. */
-  loading: boolean
-  busy: boolean
-  onPick: () => void
-}) {
-  const colors = useMobileColors()
-  const t = useMobileTranslation()
-  const { agent } = props
-  return (
-    <ListRow
-      title={t('bots.new.agent', 'Agent')}
-      value={
-        props.loading ? undefined : agent ? botAgentLabel(agent) : t('bots.new.noAgent', 'None')
-      }
-      {...(agent ? { valueIcon: <MobileAgentIcon agentId={agent} size={14} /> } : {})}
-      accessory={
-        props.loading ? <ActivityIndicator size="small" color={colors.textMuted} /> : undefined
-      }
-      picker={agent !== null}
-      busy={props.loading || props.busy}
-      {...(agent ? { onPress: props.onPick } : {})}
-    />
-  )
-}
-
 /** The one thing true of the chosen computer that stops or changes the bot, under its rows. */
 export function newBotComputerNote(
   t: ReturnType<typeof useMobileTranslation>,
@@ -214,32 +183,6 @@ export function NewBotComputerSheet(props: {
             }
           : {}),
         onPress: () => props.onPick(computer.id)
-      }))}
-    />
-  )
-}
-
-export function NewBotAgentSheet(props: {
-  visible: boolean
-  hostLabel: string
-  agents: readonly BotAgent[]
-  chosen: BotAgent
-  onPick: (agent: BotAgent) => void
-  onClose: () => void
-}) {
-  const t = useMobileTranslation()
-  return (
-    <ActionSheetModal
-      visible={props.visible}
-      title={t('bots.new.agent', 'Agent')}
-      message={t('bots.new.agentOn', 'On {{host}}.', { host: props.hostLabel })}
-      onClose={props.onClose}
-      actions={props.agents.map((agent) => ({
-        id: agent,
-        label: botAgentLabel(agent),
-        renderIcon: () => <MobileAgentIcon agentId={agent} size={16} />,
-        checked: agent === props.chosen,
-        onPress: () => props.onPick(agent)
       }))}
     />
   )
@@ -308,34 +251,6 @@ export function isOlderHostPurposeRefusal(error: unknown, purpose: string): bool
   )
 }
 
-/** The agent a card asked for, which the computer only offers to install first: not picked at first. */
-export function askedNotRunnable(
-  seed: NewBotSeed | undefined,
-  agent: BotAgent,
-  answer: NewBotAgentChoices | null
-): boolean {
-  return Boolean(
-    seed?.askedBy && seed.agent === agent && answer?.unavailable?.[agent] !== undefined
-  )
-}
-
-/** The owner's pick, else the seed's agent, while the computer offers it; until it answers, kept. A
- *  card's asked-for agent the computer would only install first isn't picked for the owner. */
-export function keptAgent(
-  picked: BotAgent | undefined,
-  seed: NewBotSeed | undefined,
-  answer: NewBotAgentChoices | null
-): BotAgent | undefined {
-  const wanted = picked ?? seed?.agent
-  const choices = answer?.agents
-  if (!wanted || !choices?.length) {
-    return wanted
-  }
-  return choices.includes(wanted) && (picked || !askedNotRunnable(seed, wanted, answer))
-    ? wanted
-    : undefined
-}
-
 export type NewBotSeed = {
   proposal: BotProposal
   /** The card's asked-for agent, else the proposer's; absent when this build doesn't know it. */
@@ -351,31 +266,3 @@ export type NewBotSeed = {
 
 /** Under Agent, until the owner picks one (`picked`): the agent a bot's card asked for (`askedBy`), and when
  *  the computer `on` can't run it, so the form shows the computer's own. */
-export function NewBotAskedAgentNote(props: {
-  seed: NewBotSeed | undefined
-  picked: BotAgent | undefined
-  answer: NewBotAgentChoices | null
-  on: string | undefined
-}) {
-  const t = useMobileTranslation()
-  const { seed, answer } = props
-  if (!seed?.askedBy || !seed.agent || props.picked || !answer?.agents.length) {
-    return null
-  }
-  const values = {
-    bot: seed.askedBy,
-    agent: botAgentLabel(seed.agent),
-    computer: props.on || t('bots.link.computer', 'your computer')
-  }
-  return (
-    <SettingsNote>
-      {answer.agents.includes(seed.agent) && !askedNotRunnable(seed, seed.agent, answer)
-        ? t('bots.new.agentAsked', '{{bot}} asked for {{agent}}.', values)
-        : t(
-            'bots.new.agentAskedUnavailableOn',
-            '{{bot}} asked for {{agent}}, which {{computer}} can’t run.',
-            values
-          )}
-    </SettingsNote>
-  )
-}

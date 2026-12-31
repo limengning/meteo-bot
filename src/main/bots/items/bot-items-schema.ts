@@ -8,6 +8,7 @@ import {
 } from '../../sqlite/sqlite-schema-write-floor'
 import { ensureActiveItemLinksTable } from './bot-items-cleanup-holds-read'
 import { ensureItemSlackIntentsTable } from './bot-item-slack-intents'
+import { ensureBotPrWatchesTable } from './bot-items-pr-watch-table'
 import {
   BOT_ITEMS_NEEDS_YOU_ACCOUNTS_INDEX_STEP,
   BOT_ITEMS_PR_WATCH_STEP,
@@ -267,6 +268,7 @@ export function migrateBotItems(db: SyncDatabase): SqliteSchemaAccess {
   const access = migrateSqliteSchema(db, BOT_ITEMS_MIGRATIONS)
   if (access === 'current') {
     ensureItemsAccountsColumn(db)
+    ensureBotPrWatchesTable(db)
     db.exec(BOT_ITEMS_INDEX_SQL)
     ensureActiveItemLinksTable(db, ACTIVE_ITEM_LINKS_TRIGGERS_SQL)
     ensureItemSlackIntentsTable(db)

@@ -1,7 +1,7 @@
 // One Linear workspace's page in Connectors: the desktop's BotLinearCard with the workspace's part of
 // LinearAccountSettings. How to ask, who the host is linked as and its default bot, Who can ask, Remove.
 import { saveRemovingMembers } from '../core/bot-sheet-operations'
-import { BOT_CONNECTOR_NAMES } from '../../../../src/shared/bots/create/bot-templates'
+import { CONNECTOR_SOURCE_NAMES } from '../../../../src/shared/connectors/external-conversation-link'
 import { useRef, useState, type ReactNode } from 'react'
 import { Ellipsis, LogIn, Plus, Unlink } from 'lucide-react-native'
 import {
@@ -199,7 +199,7 @@ export function MobileBotLinearPage(props: {
   return (
     <>
       <SheetHeader
-        title={BOT_CONNECTOR_NAMES.linear}
+        title={CONNECTOR_SOURCE_NAMES.linear}
         subtitle={place}
         onBack={{ label: t('bots.connectors.back', 'Back to Channels'), onPress: props.onBack }}
         trailingButtons={
@@ -207,7 +207,7 @@ export function MobileBotLinearPage(props: {
             ref={menuAnchor}
             icon={Ellipsis}
             accessibilityLabel={t('bots.connector.actions', '{{name}} actions', {
-              name: BOT_CONNECTOR_NAMES.linear
+              name: CONNECTOR_SOURCE_NAMES.linear
             })}
             onPress={() => setMenuOpen(true)}
           />

@@ -1,5 +1,7 @@
-import type { RpcMethodName } from '../../../../../src/shared/rpc-contract/rpc-params-catalog.generated'
-import type { RpcSendParams } from '../../../../../src/shared/rpc-contract/rpc-send-params'
+import type {
+  MobileRpcMethodName as RpcMethodName,
+  MobileRpcSendParams as RpcSendParams
+} from '../../../transport/rpc/legacy-paired-host-rpc-params'
 import { mobileRepoSelectorFromWorktreeId } from '../creation/mobile-hosted-review-service'
 
 // Preserve fork owner/repo and GHES host across RPC or actions may target a same-named github.com repository.

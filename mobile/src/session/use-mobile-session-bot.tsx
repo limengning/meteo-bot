@@ -1,5 +1,6 @@
 import type { MobileSessionBotScope } from './mobile-session-bot-scope'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { MessageSquarePlus } from 'lucide-react-native'
 import { useHostUpdateToast } from '../host-update-notice/HostUpdateNotice'
 import {
   BOTS_ITEMS_RUNTIME_CAPABILITY,
@@ -23,19 +24,12 @@ import { MobileBotAvatar } from '../bots/avatars/MobileBotAvatar'
 import { botHomeChatReset, botSessionStart } from '../bots/core/bot-sheet-operations'
 import { mobileAgentSessionRefusalText } from './native-chat/agent-session/mobile-agent-session-refusal-text'
 import { readAgentSessionErrorRefusal } from '../../../src/shared/agent-session/failures/agent-session-write-failure'
-import { readHostNewChatAgents } from '../bots/create/new-bot-host-reads'
-import type { RpcClient } from '../transport/rpc/rpc-client-contract'
-import { isBotAgent, type BotAgent } from '../../../src/shared/bot-types'
-import {
-  hostBotSideChatAgents,
-  type BotNewChatAgent
-} from '../../../src/shared/bots/settings/bot-agent-choices'
-import { MobileAgentIcon } from '../components/icons/MobileAgentIcon'
+import { WORKBENCH_AGENT } from '../../../src/shared/agent-launch/workbench-agent'
 import { botStatusLine } from '../bots/host-bot-row-facts'
 import { botHomeWorktreeId, hostBotsKey } from '../bots/core/host-bots-read'
 import { readListedHostBots } from '../bots/core/host-bot-store'
 import { readBotItemNumberTarget } from '../bots/items/bot-item-number-open'
-import { botAgentLabel, botStatusFromDots } from '../bots/core/mobile-bot-sheet-copy'
+import { botStatusFromDots } from '../bots/core/mobile-bot-sheet-copy'
 import { useRouteBot } from '../bots/panel/use-route-bot'
 import { useNow } from '../hooks/use-now'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
@@ -70,7 +64,7 @@ export function useMobileSessionBot(
   const { fetchSessionTabs } = scope.tabReconciliation
   const { showToast } = scope.feedback
   const { getSendCompletionGeneration } = scope.nativeChat
-  const { showCreateTabDrawer, botItemsPageSlot } = scope.sheets
+  const { botItemsPageSlot } = scope.sheets
   const { canDockItems, activePanel, setActivePanel } = scope.screenLayout
   const { handlePanelTap } = scope.panelRoutes
   const executionHost = useWorkspaceExecutionHost()
@@ -286,37 +280,6 @@ export function useMobileSessionBot(
       : { status, line: botStatusLine(status, routeBot.bot.paused, t) }
   }, [routeBot, visibleTabs, now, t])
 
-  // The agents enabled on the host, as its + menu lists them, read as + opens; only the bot's own
-  // until then, or when the host can't say. A list read for another bot, agent, host or connection
-  // is never shown.
-  const routeBotAgent = routeBot?.bot.agent
-  const sideChatsKey =
-    routeBotId && routeBotsKey && routeBotAgent
-      ? `${routeBotsKey}\n${routeBotId}\n${routeBotAgent}`
-      : null
-  const [agentChoices, setAgentChoices] = useState<{
-    client: RpcClient
-    key: string
-    agents: readonly BotNewChatAgent<string, string>[] | null
-  } | null>(null)
-  useEffect(() => {
-    if (!showCreateTabDrawer || !client || !sideChatsKey || !routeBotAgent) {
-      return
-    }
-    let live = true
-    void readHostNewChatAgents(client, routeBotAgent).then((agents) => {
-      if (live) {
-        setAgentChoices({ client, key: sideChatsKey, agents })
-      }
-    })
-    return () => {
-      live = false
-    }
-  }, [showCreateTabDrawer, client, sideChatsKey, routeBotAgent])
-  const hostAgents =
-    agentChoices?.client === client && agentChoices.key === sideChatsKey
-      ? agentChoices.agents
-      : null
   const [confirmingHomeChat, setConfirmingHomeChat] = useState(false)
 
   // Opens the chat the host made, armed before asking so a tab picked meanwhile wins over it.
@@ -342,12 +305,12 @@ export function useMobileSessionBot(
     }
   }
 
-  const startSideChat = (botId: string, agent: BotAgent | undefined) => {
+  const startSideChat = (botId: string) => {
     if (client) {
       void openBotChat(
         async () =>
           botSessionStart.interpret(
-            await botSessionStart.request(client, { botId, ...(agent ? { agent } : {}) })
+            await botSessionStart.request(client, { botId, agent: WORKBENCH_AGENT })
           ).sessionId
       )
     }
@@ -378,41 +341,11 @@ export function useMobileSessionBot(
         renderIcon: () => <MobileBotAvatar avatar={routeBot.avatar} size={16} />,
         onPress: () => setConfirmingHomeChat(true)
       },
-      sideChatsTitle: t('bots.sideChatsWith', 'Side chats with {{name}}', {
-        name: routeBot.bot.name
-      }),
-      // An agent this build can't name is left out, but for the bot's own: a chat on that names
-      // none, so the host starts its own. Another the host can't start a chat on now stays listed,
-      // as on desktop, but can't be tapped. The bot's own stays tappable when listed, as before (a
-      // host still checking its agents calls every one unavailable); if it can't start, the host's
-      // refusal says why.
-      sideChats: hostBotSideChatAgents(
-        routeBot.bot,
-        hostAgents?.filter(({ agent }) => isBotAgent(agent) || agent === routeBot.bot.agent) ?? null
-      ).map(({ agent, unavailable }) => {
-        const agentName = botAgentLabel(agent)
-        const unavailableLabel =
-          unavailable && agent !== routeBot.bot.agent
-            ? t('bots.newAgentChatUnavailable', 'Unavailable')
-            : undefined
-        const chatAccessibilityLabel = t('bots.newAgentChat', 'New {{agent}} Chat', {
-          agent: agentName
-        })
-        return {
-          id: agent,
-          label: agentName,
-          accessibilityLabel: unavailableLabel
-            ? `${chatAccessibilityLabel}, ${unavailableLabel}`
-            : chatAccessibilityLabel,
-          renderIcon: () => <MobileAgentIcon agentId={agent} size={16} />,
-          ...(unavailableLabel ? { disabled: true, status: unavailableLabel } : {}),
-          onPress: () =>
-            startSideChat(
-              routeBot.bot.id,
-              agent !== routeBot.bot.agent && isBotAgent(agent) ? agent : undefined
-            )
-        }
-      })
+      sideChat: {
+        label: t('bots.newSideChat', 'New side chat'),
+        icon: MessageSquarePlus,
+        onPress: () => startSideChat(routeBot.bot.id)
+      }
     }
   }
 

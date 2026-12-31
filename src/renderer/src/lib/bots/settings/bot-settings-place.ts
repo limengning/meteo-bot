@@ -49,7 +49,7 @@ export function useBotSettingsPlace(host: BotSettingsHost, botId: string): BotSe
 export function botSettingsPageTitle(page: BotSettingsPage): string {
   switch (page) {
     case 'agent':
-      return translate('bots.settingsView.agent', 'Agent and model')
+      return translate('bots.settingsView.model', 'Model')
     case 'permissions':
       return translate('settings.bots.permissions', 'Permissions')
     case 'computer':

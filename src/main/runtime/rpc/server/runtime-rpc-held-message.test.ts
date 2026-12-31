@@ -12,6 +12,7 @@ import {
   sealBotTeamShareHeldMessage,
   type BotTeamShareHeldMessage
 } from '../../../../shared/bots/sharing/bot-team-share-seal'
+import { makeTestBot } from '../../../../shared/bots/core/bot.test-fixture'
 import { NODE_PAIRED_E2EE_PRIMITIVES } from '../../../../shared/remote-runtime/e2ee/node/paired-e2ee-node-primitives'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
 import { setStructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
@@ -60,7 +61,7 @@ const person = (userId: string) => ({
   role: 'member' as const
 })
 const share = (accountId: string, name: string) => ({
-  kind: 'account',
+  kind: 'account' as const,
   shareId: `share-${accountId}`,
   accountId,
   name,
@@ -90,13 +91,14 @@ beforeEach(async () => {
   vi.spyOn(runtime.parts.orchestration, 'getOrchestrationDb').mockReturnValue(db)
   vi.spyOn(runtime.parts.chatHost, 'ensureStructuredAgentSessionHost').mockResolvedValue(undefined)
   vi.spyOn(runtime.bots, 'assertEnabled').mockReturnValue(undefined)
-  const bot = {
+  const bot = makeTestBot({
     id: 'bot-1',
+    agent: 'pi',
     folderWorkspaceId: 'home-1',
     shares: [share('acct-alice', 'Alice'), share('acct-bob', 'Bob')]
-  }
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the share checks, guard and start read only a bot's id, home folder and shares.
-  vi.spyOn(runtime.bots, 'list').mockReturnValue([bot] as unknown as Bot[])
+  })
+  vi.spyOn(runtime.bots, 'list').mockReturnValue([bot])
+  vi.spyOn(runtime.bots, 'setHome').mockResolvedValue(bot)
   db.botConversationActsFor.recordBotConversationActsFor(OWN_CHAT, {
     actsFor: [person('acct-alice')]
   })

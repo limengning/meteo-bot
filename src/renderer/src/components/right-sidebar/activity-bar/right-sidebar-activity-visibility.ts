@@ -12,7 +12,10 @@ type RightSidebarActivityVisibilityState = {
   isGroupHome?: boolean
   /** The focused native chat has started orchestration workers, which the Activity panel lists. */
   hasChatWorkers?: boolean
+  showDeveloperTools?: boolean
 }
+
+const DEVELOPER_ACTIVITY_ITEMS = new Set(['source-control', 'workspaces', 'ports'])
 
 export function getVisibleRightSidebarActivityItems(
   items: ActivityBarItem[],
@@ -23,7 +26,8 @@ export function getVisibleRightSidebarActivityItems(
     hasRemoteHost,
     isBot,
     isGroupHome = false,
-    hasChatWorkers = false
+    hasChatWorkers = false,
+    showDeveloperTools = true
   }: RightSidebarActivityVisibilityState
 ): ActivityBarItem[] {
   if (isGroupHome) {
@@ -40,6 +44,7 @@ export function getVisibleRightSidebarActivityItems(
   return items.filter(
     (item) =>
       !item.botPageOnly &&
+      (showDeveloperTools || !DEVELOPER_ACTIVITY_ITEMS.has(item.id)) &&
       (item.botOnly
         ? hasChatWorkers
         : (!item.gitOnly ||
