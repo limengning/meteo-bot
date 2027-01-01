@@ -15,6 +15,11 @@
       "pluginKey": "stablyai.orca-office-word",
       "path": "stablyai.orca-office-word",
       "contentHash": "42c02f35fb9c096638563db6d2b32ad7ada310efa9b1fe5748c99c057386d72e"
+    },
+    {
+      "pluginKey": "stablyai.orca-office-studio",
+      "path": "stablyai.orca-office-studio",
+      "contentHash": "501dbad3346d3c325434d3b689d65071548ad60920e5febf061c5c58c85f426f"
     }
   ]
 }

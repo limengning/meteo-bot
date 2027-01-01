@@ -14,6 +14,12 @@
 *.html text eol=lf
 # Bundled plugin trees are byte-hashed; CRLF checkout would break the pinned hash.
 /resources/plugins/** text eol=lf
+# Binary assets inside bundled plugin trees must survive byte-exactly (tree hash pins them).
+/resources/plugins/launch/stablyai.orca-office-studio/assets/** binary
+/resources/plugins/launch/stablyai.orca-office-studio/editor/excalidraw/assets/** binary
+/resources/plugins/launch/stablyai.orca-office-studio/editor/vendor/** binary
+/resources/plugins/launch/stablyai.orca-office-studio/editor/drawio/images/** binary
+/resources/plugins/launch/stablyai.orca-office-studio/templates/** binary
 # Keep patch diffs stable; pnpm hashes them with LF normalization.
 # CRLF upstream sources still need git -c core.autocrlf=input apply (windows-process-tree-gyp-rebuild.mjs).
 /config/patches/*.patch -text
